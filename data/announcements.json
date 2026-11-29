@@ -4079,7 +4079,7 @@
   }
  },
  "x_media": {
-  "at": "2026-11-29T22:00+09:00",
+  "at": "2026-11-29T22:10+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-11-29T17:10+09:00",
@@ -4476,18 +4476,16 @@
   "since_id": "2126914049346609469"
  },
  "x_official_votes": {
-  "at": "2026-11-29T19:10+09:00",
+  "at": "2026-11-29T22:10+09:00",
   "deep": 1,
   "last": {
-   "official": [
-    "HIGHER_twt"
-   ],
+   "official": [],
    "read": 1,
    "verified": [
-    "HIGHER_twt:business"
+    "bluevotes_:blue"
    ]
   },
-  "since_id": "2126949287636738085",
+  "since_id": "2126986725813850546",
   "v": 2
  },
  "x_show_photos": {
