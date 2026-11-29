@@ -713,7 +713,7 @@ def vote_wins(store):
 
 FANCAM_POST = re.compile(r"직캠|FANCAM|FAN\s?CAM|풀캠|FULL\s?CAM|페이스캠|FACE\s?CAM|세로캠|Choreo", re.I)
 X_AUTO_VERIFIED = False  # 목록에 없는 인증 계정 자동 찾기 검색 (X 비용 커서 꺼 둠)
-A2O_MENTION = re.compile(r"A2O\s?SOUL|A2OSOUL|에이투오\s?소울|에이투오소울|@a2o\.soul\b", re.I)  # @a2o.soul = 공식 인스타 태그
+A2O_MENTION = re.compile(r"A2O[\s_]?SOUL|A2OSOUL|에이투오\s?소울|에이투오소울|@a2o\.soul\b", re.I)  # @a2o.soul = 공식 인스타 태그
 
 
 def official_extract(caption, posted, today):
@@ -1537,12 +1537,13 @@ def collect(cfg, rescan=False):
         if vendors:
             vst = store.setdefault("x_vendors", {})
             names = {v["handle"].lower(): v["name"] for v in vendors}
-            base = ("(\"A2O SOUL\" OR A2OSOUL OR 에이투오소울 OR \"에이투오 소울\") "
+            base = ("(\"A2O SOUL\" OR A2OSOUL OR A2O_SOUL OR 에이투오소울 OR \"에이투오 소울\") "
                     "(팬사인회 OR 사인회 OR 영상통화 OR 영통 OR fansign OR \"fan sign\" OR \"video call\") ")
             # 검색어는 512자 제한 → 판매처를 몇 개씩 나눠서
             groups, cur = [], []
             for v in vendors:
-                if cur and len(base) + len(" OR ".join("from:" + h for h in cur + [v["handle"]])) + 30 > 500:
+                # 바이트 기준(한글 3바이트)·긴 쪽(포카 검색어) 기준으로 여유 있게 — 509바이트 검색어가 400으로 실패한 적 있음
+                if cur and len(base.encode()) + 40 + len(" OR ".join("from:" + h for h in cur + [v["handle"]])) + 30 > 450:
                     groups.append(cur)
                     cur = []
                 cur.append(v["handle"])
@@ -1556,7 +1557,7 @@ def collect(cfg, rescan=False):
                 except Exception as e:  # noqa: BLE001
                     print(f"[공지] X 판매처 검색 실패: {e}")
             # 럭키드로우·특전 포카 공지 (팬싸 단어가 없는 글) — 새 포카 소식용, 따로 since_id
-            pc_base = ("(\"A2O SOUL\" OR A2OSOUL OR 에이투오소울 OR \"에이투오 소울\") "
+            pc_base = ("(\"A2O SOUL\" OR A2OSOUL OR A2O_SOUL OR 에이투오소울 OR \"에이투오 소울\") "
                        "(럭키드로우 OR \"럭키 드로우\" OR \"lucky draw\" OR 미공개 OR 포토카드) -팬사인회 -영상통화 -fansign ")
             pc_posts = []
             for g in groups:
@@ -1604,7 +1605,7 @@ def collect(cfg, rescan=False):
                 print(f"[매체] 아이디 확인 실패: {e}")
         # 매 수집(약 10분마다) — since_id로 새 글만 읽어서 비용 적음. 매체 콘텐츠는 빨리 퍼 나르는 게 중요
         if cfg["x_media"] and (not mst.get("at") or now - datetime.fromisoformat(mst["at"]) >= timedelta(minutes=8)):
-            base = "(\"A2O SOUL\" OR A2OSOUL OR 에이투오소울 OR \"에이투오 소울\") "
+            base = "(\"A2O SOUL\" OR A2OSOUL OR A2O_SOUL OR 에이투오소울 OR \"에이투오 소울\") "
             live = [v["handle"] for v in cfg["x_media"] if v["handle"] not in (mst.get("missing") or [])]
             groups, cur = [], []
             for h in live:
@@ -1659,7 +1660,7 @@ def collect(cfg, rescan=False):
         sposts = sst.setdefault("posts", {})
         show_day = rules.SHOW_WEEKDAY and any(v == now.weekday() for v in rules.SHOW_WEEKDAY.values()) and 14 <= now.hour <= 21
         if not sst.get("at") or now - datetime.fromisoformat(sst["at"]) >= (timedelta(hours=1) if show_day else timedelta(hours=3)):
-            q = ("(\"A2O SOUL\" OR A2OSOUL OR 에이투오소울 OR \"에이투오 소울\") "
+            q = ("(\"A2O SOUL\" OR A2OSOUL OR A2O_SOUL OR 에이투오소울 OR \"에이투오 소울\") "
                  "(더쇼 OR THESHOW OR \"THE SHOW\" OR 쇼챔피언 OR 쇼챔 OR SHOWCHAMPION OR 엠카 OR 엠카운트다운 OR MCOUNTDOWN OR 뮤직뱅크 OR 뮤뱅 OR MUSICBANK "
                  "OR 음악중심 OR 음중 OR MUSICCORE OR 인기가요 OR 인가 OR INKIGAYO) (has:images OR has:videos) is:verified -is:retweet -is:reply")  # 공식(인증) 계정 사진만 쓰니 검색부터 인증 계정만
             try:
@@ -1720,7 +1721,7 @@ def collect(cfg, rescan=False):
         # 오프라인 음반 매장 — 'A2O SOUL + 입고' 글 검색(6시간마다): 아는 매장은 입고 확인 날짜 갱신, 모르는 계정은 새 매장 후보로
         sst = store.setdefault("x_stores", {})
         if not sst.get("at") or now - datetime.fromisoformat(sst["at"]) >= timedelta(hours=6):
-            query = ("(\"A2O SOUL\" OR A2OSOUL OR 에이투오소울 OR \"에이투오 소울\") "
+            query = ("(\"A2O SOUL\" OR A2OSOUL OR A2O_SOUL OR 에이투오소울 OR \"에이투오 소울\") "
                      "(입고 OR 재입고 OR 신보 OR \"NEW RELEASE\" OR 매장) -from:A2O_SOUL -is:retweet -is:reply")
             try:
                 posts = xposts.search_posts(query, since_id=sst.get("since_id"), max_results=100, pages=1 if sst.get("since_id") else 3)
@@ -1773,7 +1774,7 @@ def collect(cfg, rescan=False):
                      for sh, tm in air.items())
         gap = timedelta(minutes=10) if on_air else timedelta(hours=3)
         if ost.get("deep") != 1 or not ost.get("at") or now - datetime.fromisoformat(ost["at"]) >= gap:
-            query = ("(\"A2O SOUL\" OR A2OSOUL OR 에이투오소울 OR \"에이투오 소울\") "
+            query = ("(\"A2O SOUL\" OR A2OSOUL OR A2O_SOUL OR 에이투오소울 OR \"에이투오 소울\") "
                      "(투표 OR 사전투표 OR 1위후보 OR \"1위 후보\" OR vote OR voting OR nominee OR nominees "
                      "OR 라디오 OR RADIO OR 보이는라디오 OR 희망곡 OR 컬투쇼 OR 영스트리트 OR 러브게임 OR 가요광장 OR FM4U OR 파워FM OR 쿨FM) "
                      # X 비용 아끼기: 인증 계정 글만 (투표 앱·방송사는 다 인증) + 인증이 없을 수 있는 투표 앱 계정
