@@ -422,7 +422,10 @@ if ("serviceWorker" in navigator) {
       const iso = `${calY}-${String(calM).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const list = byDay[iso] || [];
       // 칸에는 같은 이름(총공·총공)은 한 번만
-      const chips = [...new Map(list.map((e) => [`${e.group}|${shortOf(e)}`, e])).values()];
+      // 공식 일정(음방·행사·투표·생일)이 앞, 팬 총공·스밍은 뒤
+      const isFan = (e) => e.type === "총공" || e.short === "스밍";
+      const chips = [...new Map(list.map((e) => [`${e.group}|${shortOf(e)}`, e])).values()]
+        .sort((a, b) => isFan(a) - isFan(b));
       const cell = el("button", { type: "button", class: `cal-cell${iso === todayKst ? " is-today" : ""}${iso === calSel ? " is-sel" : ""}${iso < todayKst ? " past" : ""}`,
         "aria-label": `${iso} ${list.length}` },
         el("span", { class: "cal-d" }, String(d)),
