@@ -4028,6 +4028,27 @@
    "permalink": "https://x.com/JumpUp_ent/status/2126194953974165823",
    "timestamp": "2026-11-27T06:02:34.000Z",
    "vendor": "Jumpup"
+  },
+  "xv:2126979488130961658": {
+   "caption": "💝 A2O SOUL DEBUT ALBUM [SUPERSTAR] FAN SIGN EVENT 💝\n\n📢 응모 마감 D-DAY‼\n\n🗓️ 이벤트 일시 : 12/6 (일) 16:00 (KST)\n🗓️ 응모 기간 : ~ 11/29 (일) 23:59 (KST)\n\n💜 대면 - 30명\n\n#A2O #A2OSOUL\n#SUPERSTAR\n#Dancing_in_the_Dark https://twitter.com/jumpup_ent/status/2126194953974165823",
+   "excerpt": "💝 A2O SOUL DEBUT ALBUM [SUPERSTAR] FAN SIGN EVENT 💝\n\n📢 응모 마감 D-DAY‼\n\n🗓️ 이벤트 일시 : 12/6 (일) 16:00 (KST)\n🗓️ 응모 기간 : ~ 11/29 (일) 23:59 (KST)\n\n💜 ",
+   "items": [
+    {
+     "apply_end": "2026-11-29 23:59",
+     "confidence": 0.85,
+     "date": "2026-12-06",
+     "end_date": null,
+     "kind": "event",
+     "place": null,
+     "short": "팬싸",
+     "time": "16:00",
+     "title": "Jumpup 팬사인회",
+     "url": null
+    }
+   ],
+   "permalink": "https://x.com/JumpUp_ent/status/2126979488130961658",
+   "timestamp": "2026-11-29T10:00:01.000Z",
+   "vendor": "Jumpup"
   }
  },
  "rules_version": 14,
@@ -4048,7 +4069,7 @@
   }
  },
  "x_media": {
-  "at": "2026-11-29T18:50+09:00",
+  "at": "2026-11-29T19:00+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-11-29T17:10+09:00",
@@ -4870,7 +4891,7 @@
   }
  },
  "x_vendors": {
-  "since_id": "2126194953974165823",
+  "since_id": "2126979488130961658",
   "since_id_pc": "2123657597698072762"
  },
  "x_vote_tl": {
