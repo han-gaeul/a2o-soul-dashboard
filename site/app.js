@@ -333,6 +333,18 @@ if ("serviceWorker" in navigator) {
       return { ...e, group: groupOf(e), time: e.time || (show && showTime[show]) || e.time };
     })
     .sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
+  // 같은 날 같은 총공(시간만 다른 것)은 한 줄로 — '멜론 스밍·다운 총공 06:00~08:00 · 11:30~13:30 …'
+  {
+    const seen = {};
+    for (let i = 0; i < allEvents.length; i++) {
+      const e = allEvents[i];
+      const m = e.type === "총공" && /^(.*?)\s*\(~(\d\d:\d\d)\)\s*$/.exec(e.title || "");
+      if (!m) continue;
+      const k = `${e.date}|${m[1]}`, part = { label: `${e.time || ""}~${m[2]}`, url: e.url };
+      if (seen[k]) { seen[k].parts.push(part); allEvents.splice(i--, 1); continue; }
+      allEvents[i] = seen[k] = { ...e, title: m[1], url: "", parts: [part] };
+    }
+  }
   const upcomingEvents = allEvents.filter((e) => e.date >= todayKst);
   // 달력에 넣을 생일은 보는 달 기준으로 (목록은 30일 이내만)
   const birthdaysIn = (y, mo) => (data.members || []).filter((m) => (m.birthday || "").startsWith(String(mo).padStart(2, "0") + "-"))
@@ -347,7 +359,8 @@ if ("serviceWorker" in navigator) {
   const evTabs = el("div", { class: "filter-row ev-tabs" });
   const viewBtn = el("button", { type: "button", class: "ev-view" });
   const calBox = el("div", { class: "cal" });
-  const pass = (e) => evGroup === "all" || e.group === evGroup;
+  let hideStream = pref.get("hideStream", false);  // 총공 숨기기
+  const pass = (e) => (evGroup === "all" || e.group === evGroup) && !(hideStream && e.type === "총공");
 
   function evItem(e) {
     const d = new Date(`${e.date}T00:00:00Z`);
@@ -408,12 +421,13 @@ if ("serviceWorker" in navigator) {
       if (!visible(d)) continue;
       const iso = `${calY}-${String(calM).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const list = byDay[iso] || [];
-      const groups = [...new Set(list.map((e) => e.group))];
+      // 칸에는 같은 이름(총공·총공)은 한 번만
+      const chips = [...new Map(list.map((e) => [`${e.group}|${shortOf(e)}`, e])).values()];
       const cell = el("button", { type: "button", class: `cal-cell${iso === todayKst ? " is-today" : ""}${iso === calSel ? " is-sel" : ""}${iso < todayKst ? " past" : ""}`,
         "aria-label": `${iso} ${list.length}` },
         el("span", { class: "cal-d" }, String(d)),
-        el("span", { class: "cal-evs" }, ...list.slice(0, 2).map((e) => el("span", { class: `cal-ev ev-${e.group}` }, shortOf(e))),
-          list.length > 2 ? el("span", { class: "cal-more" }, `+${list.length - 2}`) : null));
+        el("span", { class: "cal-evs" }, ...chips.slice(0, 2).map((e) => el("span", { class: `cal-ev ev-${e.group}` }, shortOf(e))),
+          chips.length > 2 ? el("span", { class: "cal-more" }, `+${chips.length - 2}`) : null));
       cell.addEventListener("click", () => { calSel = iso; renderCal(); });
       grid.append(cell);
     }
@@ -432,12 +446,16 @@ if ("serviceWorker" in navigator) {
   }
 
   function renderEvents() {
+    const up = upcomingEvents.filter((e) => !(hideStream && e.type === "총공"));
+    const hs = upcomingEvents.some((e) => e.type === "총공")
+      ? el("button", { type: "button", class: `ev-hide${hideStream ? " on" : ""}` }, hideStream ? t("ev_show_stream") : t("ev_hide_stream")) : null;
+    hs?.addEventListener("click", () => { hideStream = !hideStream; pref.set("hideStream", hideStream); renderEvents(); });
     evTabs.replaceChildren(...EV_GROUPS.filter(([k]) => k === "all" || allEvents.some((e) => e.group === k)).map(([k, label]) => {
-      const n = k === "all" ? upcomingEvents.length : upcomingEvents.filter((e) => e.group === k).length;
+      const n = k === "all" ? up.length : up.filter((e) => e.group === k).length;
       const b = el("button", { type: "button", class: k === evGroup ? "on" : "" }, `${t(label)} ${n}`);
       b.addEventListener("click", () => { evGroup = k; pref.set("evGroup", k); renderEvents(); });
       return b;
-    }));
+    }), ...(hs ? [hs] : []));
     viewBtn.textContent = evView === "cal" ? `☰ ${t("ev_list")}` : `📅 ${t("ev_cal")}`;
     if (evView === "cal") {
       $("events").hidden = true; calBox.hidden = false; renderCal();
