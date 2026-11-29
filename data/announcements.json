@@ -8,7 +8,7 @@
   "xo:2125499982279221448||🎧K-POP K탑 CHART"
  ],
  "ig_media": {
-  "at": "2026-11-29T14:10+09:00",
+  "at": "2026-11-29T14:40+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -4001,7 +4001,7 @@
   }
  },
  "x_media": {
-  "at": "2026-11-29T14:30+09:00",
+  "at": "2026-11-29T14:40+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-11-28T17:10+09:00",
@@ -4381,12 +4381,24 @@
     "permalink": "https://x.com/DazedKorea/status/2126848773137781240",
     "timestamp": "2026-11-29T01:20:37.000Z",
     "video": false
+   },
+   "2126914049346609469": {
+    "author": "kpop_sbs",
+    "author_name": "SBSKPOP X INKIGAYO",
+    "caption": "[👔] 261129 #착장인가\n\n잠시 후 오후 3시 25분!\n#인기가요 에서 만나요❤\n\n#에이투오소울 #A2O #A2OSOUL #Dancing_in_the_Dark @A2O_SOUL https://x.com/kpop_sbs/status/2126914049346609469/photo/1",
+    "images": [
+     "https://pbs.twimg.com/media/HYRLQMLaIAAZzV4.jpg",
+     "https://pbs.twimg.com/media/HYRLQuOasAA4BQg.jpg"
+    ],
+    "permalink": "https://x.com/kpop_sbs/status/2126914049346609469",
+    "timestamp": "2026-11-29T05:40:00.000Z",
+    "video": false
    }
   },
-  "since_id": "2126848773137781240"
+  "since_id": "2126914049346609469"
  },
  "x_official_votes": {
-  "at": "2026-11-29T14:30+09:00",
+  "at": "2026-11-29T14:40+09:00",
   "deep": 1,
   "last": {
    "official": [],
@@ -4823,7 +4835,7 @@
    "id": "1556541258696622080",
    "since_id": "2126903988335341973"
   },
-  "at": "2026-11-29T14:30+09:00",
+  "at": "2026-11-29T14:40+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2126252188607655960"
