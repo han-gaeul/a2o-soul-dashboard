@@ -362,6 +362,9 @@ if ("serviceWorker" in navigator) {
   let hideStream = pref.get("hideStream", false);  // 총공 숨기기
   const pass = (e) => (evGroup === "all" || e.group === evGroup) && !(hideStream && e.type === "총공");
 
+  // 일정 색: 음방(show)·생일(anniv)·투표(vote)·공식 행사(event)·팬 총공·스밍(fan) — 달력 칸과 목록 칩 같이
+  const evCls = (e) => `ev-${e.group}${e.group === "etc" ? (e.vote ? " ev-vote" : e.type === "총공" || e.short === "스밍" ? " ev-fan" : " ev-event") : ""}`;
+
   function evItem(e) {
     const d = new Date(`${e.date}T00:00:00Z`);
     const wd = t("weekdays");
@@ -381,7 +384,7 @@ if ("serviceWorker" in navigator) {
     if (e.parts) title = el("span", {}, tx(e), " ", ...e.parts.flatMap((p, i) => [i ? " · " : "", p.url ? ext(p.url, p.label) : p.label]));
     title.classList.add("what");
     const live = e.type === "음방" && e.date >= todayKst ? liveLink(e.title) : null;
-    return el("li", { class: `ev-${e.group}` }, whenEl, el("div", {}, e.type ? el("span", { class: "chip" }, tc(e.type)) : null, title, live, tipBy(e)));
+    return el("li", { class: `ev-${e.group}` }, whenEl, el("div", {}, e.type ? el("span", { class: `chip ${evCls(e)}` }, tc(e.type)) : null, title, live, tipBy(e)));
   }
 
   // 팬 제보 크레딧 — yml 항목의 credit: "@아이디" (의견·제보 폼에서 아이디를 적은 경우)
@@ -429,7 +432,7 @@ if ("serviceWorker" in navigator) {
       const cell = el("button", { type: "button", class: `cal-cell${iso === todayKst ? " is-today" : ""}${iso === calSel ? " is-sel" : ""}${iso < todayKst ? " past" : ""}`,
         "aria-label": `${iso} ${list.length}` },
         el("span", { class: "cal-d" }, String(d)),
-        el("span", { class: "cal-evs" }, ...chips.slice(0, 2).map((e) => el("span", { class: `cal-ev ev-${e.group}${e.group === "etc" ? (e.vote ? " ev-vote" : e.type === "총공" || e.short === "스밍" ? " ev-fan" : " ev-event") : ""}` }, shortOf(e))),
+        el("span", { class: "cal-evs" }, ...chips.slice(0, 2).map((e) => el("span", { class: `cal-ev ${evCls(e)}` }, shortOf(e))),
           chips.length > 2 ? el("span", { class: "cal-more" }, `+${chips.length - 2}`) : null));
       cell.addEventListener("click", () => { calSel = iso; renderCal(); });
       grid.append(cell);
