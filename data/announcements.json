@@ -4001,7 +4001,7 @@
   }
  },
  "x_media": {
-  "at": "2026-11-29T14:40+09:00",
+  "at": "2026-11-29T14:50+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-11-28T17:10+09:00",
@@ -4398,7 +4398,7 @@
   "since_id": "2126914049346609469"
  },
  "x_official_votes": {
-  "at": "2026-11-29T14:40+09:00",
+  "at": "2026-11-29T14:50+09:00",
   "deep": 1,
   "last": {
    "official": [],
@@ -4409,7 +4409,7 @@
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-11-29T13:50+09:00",
+  "at": "2026-11-29T14:50+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -4492,9 +4492,21 @@
     ],
     "permalink": "https://x.com/MBC_entertain/status/2125903247118589973",
     "timestamp": "2026-11-26T10:43:26.000Z"
+   },
+   "2126914049346609469": {
+    "author": "kpop_sbs",
+    "author_name": "SBSKPOP X INKIGAYO",
+    "caption": "[👔] 261129 #착장인가\n\n잠시 후 오후 3시 25분!\n#인기가요 에서 만나요❤\n\n#에이투오소울 #A2O #A2OSOUL #Dancing_in_the_Dark @A2O_SOUL https://x.com/kpop_sbs/status/2126914049346609469/photo/1",
+    "full": true,
+    "images": [
+     "https://pbs.twimg.com/media/HYRLQMLaIAAZzV4.jpg",
+     "https://pbs.twimg.com/media/HYRLQuOasAA4BQg.jpg"
+    ],
+    "permalink": "https://x.com/kpop_sbs/status/2126914049346609469",
+    "timestamp": "2026-11-29T05:40:00.000Z"
    }
   },
-  "since_id": "2126889029383622937"
+  "since_id": "2126915030423904736"
  },
  "x_stores": {
   "at": "2026-11-29T14:01+09:00",
@@ -4835,7 +4847,7 @@
    "id": "1556541258696622080",
    "since_id": "2126903988335341973"
   },
-  "at": "2026-11-29T14:40+09:00",
+  "at": "2026-11-29T14:50+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2126252188607655960"
