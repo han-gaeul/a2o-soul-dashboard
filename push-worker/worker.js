@@ -420,13 +420,29 @@ async function x2Callback(env, url) {
   return back(`@${name} 연결됐어요`);
 }
 // OAuth2 토큰은 2시간이면 만료 → 올릴 때 새로 받기 (refresh token은 쓸 때마다 바뀌어서 같이 저장)
-async function x2Fresh(env, acct) {
-  if (acct.exp > Date.now()) return acct;
-  const r = await fetch("https://api.x.com/2/oauth2/token", { method: "POST", headers: o2Auth(env),
-    body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: acct.refresh, client_id: env.X_CLIENT_ID }) });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.access_token) throw new Error(`X 로그인이 만료됐어요 — 'X 계정 연결'을 다시 눌러 주세요 (${r.status})`);
-  return x2Save(env, j, acct.screen_name);
+// 주의: 이미 쓴 refresh token을 다시 쓰면 X가 연결 자체를 끊어 버림(→ '로그인 만료' 반복). 그래서
+//  ① 같은 실행 안에서는 메모리에 둔 최신 토큰을 씀 (사진 올리기 + 글 올리기가 각각 갱신하던 문제)
+//  ② 갱신 실패하면 KV에 다른 실행이 저장한 새 토큰이 있는지 보고 그걸로 한 번 더
+//  ③ 매분 cron에서 만료 20분 전에 미리 갱신 (올리는 순간 여러 곳이 동시에 갱신하지 않게)
+let _acctMem = null;
+async function x2Fresh(env, acct, ahead = 0) {
+  if (_acctMem && (_acctMem.at || 0) >= (acct.at || 0)) acct = _acctMem;
+  if (acct.exp > Date.now() + ahead) return acct;
+  const refresh = async (a) => {
+    const r = await fetch("https://api.x.com/2/oauth2/token", { method: "POST", headers: o2Auth(env),
+      body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: a.refresh, client_id: env.X_CLIENT_ID }) });
+    return { r, j: await r.json().catch(() => ({})) };
+  };
+  let { r, j } = await refresh(acct);
+  if (!r.ok || !j.access_token) {
+    const cur = await env.SUBS.get("_twacct", { type: "json", cacheTtl: 60 }).catch(() => null);
+    if (cur && cur.v === 2 && cur.refresh && cur.refresh !== acct.refresh) {
+      if (cur.exp > Date.now() + ahead) return (_acctMem = cur);
+      ({ r, j } = await refresh(cur));
+    }
+  }
+  if (!r.ok || !j.access_token) throw new Error(`X 로그인이 만료됐어요 — 'X 계정 연결'을 다시 눌러 주세요 (${r.status} ${(j.error || "").slice(0, 40)})`);
+  return (_acctMem = await x2Save(env, j, acct.screen_name));
 }
 
 // 사진 올리기 (OAuth 2.0 + media.write 권한) → media id. 실패하면 null (글만 올림)
@@ -882,7 +898,11 @@ export default {
   // 크론을 '* * * * *'(매분)로 두면 예약 트윗을 정확한 시각에 올림 — 수집 실행은 10분마다 그대로
   async scheduled(event, env, ctx) {
     const t = new Date(event.scheduledTime);
-    ctx.waitUntil(postScheduled(env));
+    // 토큰 미리 갱신(만료 20분 전) → 그다음 예약 글 — 같은 실행에서 순서대로라 갱신이 겹치지 않음
+    ctx.waitUntil((async () => {
+      try { const a = await xAccount(env); if (a && a.v === 2) await x2Fresh(env, a, 20 * 60000); } catch (e) { console.log("토큰 미리 갱신 실패", e.message); }
+      await postScheduled(env);
+    })());
     if (t.getUTCMinutes() % 10 !== 0) return;
     ctx.waitUntil(dispatch(env, "10분 정기"));
     if (t.getUTCHours() === 3 && t.getUTCMinutes() < 10) ctx.waitUntil(renewYoutube(env));
