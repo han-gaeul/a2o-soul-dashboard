@@ -303,7 +303,7 @@ if ("serviceWorker" in navigator) {
   }
   const voteEvents = [...voteBuckets.values()].map((vs) => {
     const v = vs[0];
-    const base = { date: v.end.slice(0, 10), time: v.end.slice(11), type: t("votes"), short: short(v.show) || t("votes") };
+    const base = { date: v.end.slice(0, 10), time: v.end.slice(11), type: t("votes"), short: short(v.show) || t("votes"), vote: true };
     if (vs.length === 1) return { ...base, title: `🗳 ${[tc(v.show), tc(v.title)].filter(Boolean).join(" ")}`, url: v.url };
     // 제목 끝의 같은 말('투표 (애프터)')은 묶음 제목으로, 앞부분은 각 링크 이름으로
     const words = vs.map((x) => tc(x.title).split(" "));
@@ -422,11 +422,14 @@ if ("serviceWorker" in navigator) {
       const iso = `${calY}-${String(calM).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const list = byDay[iso] || [];
       // 칸에는 같은 이름(총공·총공)은 한 번만
-      const chips = [...new Map(list.map((e) => [`${e.group}|${shortOf(e)}`, e])).values()];
+      // 공식 일정(음방·행사·투표·생일)이 앞, 팬 총공·스밍은 뒤
+      const isFan = (e) => e.type === "총공" || e.short === "스밍";
+      const chips = [...new Map(list.map((e) => [`${e.group}|${shortOf(e)}`, e])).values()]
+        .sort((a, b) => isFan(a) - isFan(b));
       const cell = el("button", { type: "button", class: `cal-cell${iso === todayKst ? " is-today" : ""}${iso === calSel ? " is-sel" : ""}${iso < todayKst ? " past" : ""}`,
         "aria-label": `${iso} ${list.length}` },
         el("span", { class: "cal-d" }, String(d)),
-        el("span", { class: "cal-evs" }, ...chips.slice(0, 2).map((e) => el("span", { class: `cal-ev ev-${e.group}` }, shortOf(e))),
+        el("span", { class: "cal-evs" }, ...chips.slice(0, 2).map((e) => el("span", { class: `cal-ev ev-${e.group}${e.group === "etc" ? (e.vote ? " ev-vote" : e.type === "총공" || e.short === "스밍" ? " ev-fan" : " ev-event") : ""}` }, shortOf(e))),
           chips.length > 2 ? el("span", { class: "cal-more" }, `+${chips.length - 2}`) : null));
       cell.addEventListener("click", () => { calSel = iso; renderCal(); });
       grid.append(cell);
