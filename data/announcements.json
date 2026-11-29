@@ -8,7 +8,7 @@
   "xo:2125499982279221448||🎧K-POP K탑 CHART"
  ],
  "ig_media": {
-  "at": "2026-11-29T11:00+09:00",
+  "at": "2026-11-29T11:30+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -3987,7 +3987,7 @@
   }
  },
  "x_media": {
-  "at": "2026-11-29T11:20+09:00",
+  "at": "2026-11-29T11:30+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-11-28T17:10+09:00",
@@ -4494,6 +4494,13 @@
    "id": "2122910820325847040",
    "posts": [
     {
+     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.29. 11:30-13:30\n(음원점수 반영-스밍40%/다운60%)\n\n점심 먹기 전에 깔끔하게 스밍 돌리기 \n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
+     "images": [],
+     "permalink": "https://x.com/A2OSOUL_STREAM/status/2126865982769562069",
+     "timestamp": "2026-11-29T02:29:00.000Z",
+     "tweet_id": "2126865982769562069"
+    },
+    {
      "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.29. 06:00-08:00\n(음원점수 반영-스밍40%/다운60%)\n\n일요일 아침부터 시작되는 에투솔 스밍 ㄱㄱ💙\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
      "images": [],
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2126782935504146801",
@@ -4775,16 +4782,9 @@
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2124057476660429184",
      "timestamp": "2026-11-21T08:29:00.000Z",
      "tweet_id": "2124057476660429184"
-    },
-    {
-     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.21. 15:00-16:00\n(음원점수 반영-스밍40%/다운60%)\n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
-     "images": [],
-     "permalink": "https://x.com/A2OSOUL_STREAM/status/2124019727983145044",
-     "timestamp": "2026-11-21T05:59:00.000Z",
-     "tweet_id": "2124019727983145044"
     }
    ],
-   "since_id": "2126782935504146801"
+   "since_id": "2126865982769562069"
   }
  },
  "x_vendors": {
@@ -4812,7 +4812,7 @@
    "id": "1556541258696622080",
    "since_id": "2126602011542274230"
   },
-  "at": "2026-11-29T11:00+09:00",
+  "at": "2026-11-29T11:30+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2126252188607655960"
@@ -4823,7 +4823,7 @@
   },
   "kpopidol_en": {
    "id": "1133645883965263872",
-   "since_id": "2126850631604506711"
+   "since_id": "2126864724356935769"
   },
   "mnetplus": {
    "id": "1506519992665526276",
@@ -4835,7 +4835,7 @@
   },
   "myloveidol_kpop": {
    "id": "2999130457",
-   "since_id": "2126847863288471577"
+   "since_id": "2126862711191408887"
   },
   "twt_my1pick": {
    "id": "1139074639374704641",
