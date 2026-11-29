@@ -426,7 +426,7 @@ if ("serviceWorker" in navigator) {
       const cell = el("button", { type: "button", class: `cal-cell${iso === todayKst ? " is-today" : ""}${iso === calSel ? " is-sel" : ""}${iso < todayKst ? " past" : ""}`,
         "aria-label": `${iso} ${list.length}` },
         el("span", { class: "cal-d" }, String(d)),
-        el("span", { class: "cal-evs" }, ...chips.slice(0, 2).map((e) => el("span", { class: `cal-ev ev-${e.group}${e.group === "etc" ? (e.vote ? " ev-vote" : " ev-event") : ""}` }, shortOf(e))),
+        el("span", { class: "cal-evs" }, ...chips.slice(0, 2).map((e) => el("span", { class: `cal-ev ev-${e.group}${e.group === "etc" ? (e.vote ? " ev-vote" : e.type === "총공" || e.short === "스밍" ? " ev-fan" : " ev-event") : ""}` }, shortOf(e))),
           chips.length > 2 ? el("span", { class: "cal-more" }, `+${chips.length - 2}`) : null));
       cell.addEventListener("click", () => { calSel = iso; renderCal(); });
       grid.append(cell);
