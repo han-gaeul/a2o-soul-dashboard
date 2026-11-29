@@ -1704,6 +1704,24 @@
    "permalink": "https://x.com/A2O_SOUL/status/2126840479467893035",
    "timestamp": "2026-11-29T00:47:39.000Z"
   },
+  "x:2126917824471879962": {
+   "caption": "[#인기가요]\n잠시 후, 3시 25분 '인기가요'에 A2O SOUL이 출연합니다.\n팬 여러분의 많은 시청 부탁드립니다. \n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark",
+   "excerpt": "[#인기가요]\n잠시 후, 3시 25분 '인기가요'에 A2O SOUL이 출연합니다.\n팬 여러분의 많은 시청 부탁드립니다. \n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark",
+   "items": [
+    {
+     "confidence": 0.9,
+     "date": "2026-11-29",
+     "end_date": null,
+     "kind": "music_show",
+     "place": null,
+     "time": "15:25",
+     "title": "인기가요 출연",
+     "url": null
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2126917824471879962",
+   "timestamp": "2026-11-29T05:55:00.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -3987,7 +4005,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2126840479467893035"
+   "since_id": "2126917824471879962"
   }
  },
  "x_fans": {
@@ -4001,7 +4019,7 @@
   }
  },
  "x_media": {
-  "at": "2026-11-29T14:50+09:00",
+  "at": "2026-11-29T15:01+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-11-28T17:10+09:00",
@@ -4398,7 +4416,7 @@
   "since_id": "2126914049346609469"
  },
  "x_official_votes": {
-  "at": "2026-11-29T14:50+09:00",
+  "at": "2026-11-29T15:01+09:00",
   "deep": 1,
   "last": {
    "official": [],
@@ -4528,6 +4546,13 @@
   "A2OSOUL_STREAM": {
    "id": "2122910820325847040",
    "posts": [
+    {
+     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.29. 15:00-16:00\n(음원점수 반영-스밍40%/다운60%)\n\n졸릴 때 쯤 에투솔 한번 돌리기 ㄱ\n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
+     "images": [],
+     "permalink": "https://x.com/A2OSOUL_STREAM/status/2126918830974758971",
+     "timestamp": "2026-11-29T05:59:00.000Z",
+     "tweet_id": "2126918830974758971"
+    },
     {
      "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.29. 11:30-13:30\n(음원점수 반영-스밍40%/다운60%)\n\n점심 먹기 전에 깔끔하게 스밍 돌리기 \n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
      "images": [],
@@ -4810,16 +4835,9 @@
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2124068920269451767",
      "timestamp": "2026-11-21T09:14:28.000Z",
      "tweet_id": "2124068920269451767"
-    },
-    {
-     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.21. 17:30-19:00\n(음원점수 반영-스밍40%/다운60%)\n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
-     "images": [],
-     "permalink": "https://x.com/A2OSOUL_STREAM/status/2124057476660429184",
-     "timestamp": "2026-11-21T08:29:00.000Z",
-     "tweet_id": "2124057476660429184"
     }
    ],
-   "since_id": "2126865982769562069"
+   "since_id": "2126918830974758971"
   }
  },
  "x_vendors": {
@@ -4847,7 +4865,7 @@
    "id": "1556541258696622080",
    "since_id": "2126903988335341973"
   },
-  "at": "2026-11-29T14:50+09:00",
+  "at": "2026-11-29T15:01+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2126252188607655960"
