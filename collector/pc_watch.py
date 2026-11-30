@@ -30,7 +30,7 @@ import xposts  # noqa: E402
 
 ACCOUNT = "soultemplates"
 # 템플릿 계정 말고도 X 검색으로 새 포카 글 후보를 모아 이슈로 알려 줌 (자동으로 올리진 않음 — 확인·허락 후 직접 추가)
-GROUP_Q = '(에이투오소울 OR 에투소 OR "A2O SOUL" OR A2OSOUL OR "에이투오 소울" OR エトゥソ OR #ตลาดนัดA2Osoul) '  # 일본어 줄임말·태국 장터 태그
+GROUP_Q = '(에이투오소울 OR 에투소 OR "A2O SOUL" OR A2OSOUL OR A2O_SOUL OR "에이투오 소울" OR エトゥソ OR #ตลาดนัดA2Osoul) '  # 일본어 줄임말·태국 장터 태그
 TAIL_Q = ' has:images -is:retweet -is:reply -from:soultemplates'
 SEARCHES = [
     # 포카 단어 (여러 언어)
