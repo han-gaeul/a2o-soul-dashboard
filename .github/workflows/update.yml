@@ -118,11 +118,22 @@ jobs:
           APPROVALS_FILE: ${{ runner.temp }}/approvals.md
         run: python collector/collect.py ${{ github.event_name == 'push' && '--build' || '' }} ${{ inputs.rescan && '--rescan' || '' }}
 
+      # 투표 마감 임박 트윗 이미지: 새 투표가 있을 때만 Playwright 설치해서 만듦 (tools/make_vote_cards.py)
+      - name: Vote cards
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          if [ "$(python tools/make_vote_cards.py --check)" = "1" ]; then
+            pip install -q playwright
+            python -m playwright install --with-deps chromium > /dev/null
+            python tools/make_vote_cards.py
+          fi
+
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          git add data site/img/tw
           if ! git diff --cached --quiet; then
             git commit -m "data: $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
             # 그사이 PR이 머지되면 push가 거절될 수 있어서 최대 3번 다시 시도
