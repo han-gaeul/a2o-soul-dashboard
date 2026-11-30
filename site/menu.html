@@ -40,6 +40,10 @@
             mask: radial-gradient(circle 9px at 0 64%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 9px at 100% 64%, #0000 98%, #000) right/51% 100% no-repeat; }
   .ticket .top { display: flex; justify-content: space-between; font: 500 12px ui-monospace, Menlo, monospace; color: var(--muted); }
   .ticket .menu { font-size: clamp(32px, 10vw, 46px); font-weight: 800; line-height: 1.15; margin: 14px 64px 4px 0; word-break: keep-all; letter-spacing: -0.02em; }
+  .ticket .mnrow { display: flex; align-items: center; gap: 12px; margin: 12px 64px 4px 0; }
+  .ticket .pic { flex: none; width: 64px; height: 64px; font-size: 52px; line-height: 64px; text-align: center; }
+  .ticket .pic img { width: 64px; height: 64px; display: block; }
+  .ticket .mnrow .menu { margin: 0; min-width: 0; }
   .ticket .cat { color: var(--chip-fg); font-weight: 700; }
   .ticket hr { border: 0; border-top: 2px dashed var(--line); margin: 16px 0 12px; }
   .ticket .note { font-size: 14px; color: var(--muted); min-height: 1.4em; }
@@ -94,7 +98,7 @@
 
   <article class="ticket" id="mnTicket" aria-live="polite">
     <div class="top"><span id="mnNo">No. 0001</span><span id="mnMealT"></span></div>
-    <div class="menu" id="mnMenu"></div>
+    <div class="mnrow"><div class="pic" id="mnPic" aria-hidden="true"></div><div class="menu" id="mnMenu"></div></div>
     <div class="cat" id="mnCat"></div>
     <div class="stamp" aria-hidden="true" data-mn="mn_stamp">맛있게</div>
     <hr>

@@ -48,6 +48,9 @@
   dish("해물찜|Haemul-jjim|ヘムルチム|海鲜炖;해물파전|Haemul-pajeon|ヘムルパジョン|海鲜煎饼;치즈김치볶음밥|Cheese kimchi-bokkeumbap|チーズキムチポックムパ|芝士泡菜炒饭;두바이 초콜릿|Dubai chocolate|ドバイチョコ|迪拜巧克力;망고 말랭이|Dried mango|ドライマンゴー|芒果干");
   const CATS = ["any", ...Object.keys(MENU)];
   const SOUP = new Set(["김치찌개", "된장찌개", "순두부찌개", "부대찌개", "갈비탕", "육개장", "칼국수", "순댓국", "콩나물국밥", "감자탕", "닭볶음탕", "짬뽕", "울면", "마라탕", "라멘", "우동", "쌀국수", "똠얌꿍", "샤브샤브", "잔치국수", "라면", "컵라면", "스키야키"]);
+  // 메뉴 그림: 이모지가 있으면 이모지, 없는 한식 등은 직접 그린 아이콘(site/img/menu/*.svg)
+  const EMO = {"김치찌개": "🍲", "된장찌개": "🍲", "순두부찌개": "🍲", "제육볶음": "🥘", "부대찌개": "🍲", "갈비탕": "🍲", "육개장": "🍲", "칼국수": "🍜", "불고기 백반": "🍱", "순댓국": "🍲", "콩나물국밥": "🍲", "수제비": "🍲", "삼겹살": "🥓", "닭갈비": "🥘", "감자탕": "🍲", "곱창": "🥘", "찜닭": "🍗", "닭볶음탕": "🍲", "라면": "🍜", "닭발": "🍗", "편의점 야식 세트": "🏪", "마파두부밥": "🍛", "잡채밥": "🍛", "울면": "🍜", "마라탕": "🍲", "마라샹궈": "🥘", "양꼬치": "🍢", "군만두": "🥟", "라멘": "🍜", "규동": "🍚", "오야코동": "🍚", "우동": "🍜", "소바": "🍜", "카레라이스": "🍛", "텐동": "🍤", "초밥": "🍣", "회덮밥": "🍚", "야키토리": "🍢", "스키야키": "🍲", "크림 파스타": "🍝", "토마토 파스타": "🍝", "햄버거": "🍔", "샌드위치": "🥪", "리조또": "🍚", "오므라이스": "🍳", "스테이크": "🥩", "피자": "🍕", "치킨": "🍗", "만두": "🥟", "잔치국수": "🍜", "컵라면": "🍜", "쌀국수": "🍜", "팟타이": "🍝", "카오팟": "🍛", "분짜": "🍜", "나시고랭": "🍛", "반미": "🥖", "똠얌꿍": "🍲", "푸팟퐁커리": "🦀", "월남쌈": "🥗", "포케": "🥗", "샐러드": "🥗", "편의점 도시락": "🍱", "컵밥": "🍚", "유부초밥": "🍣", "샤브샤브": "🍲", "해물찜": "🦐", "두바이 초콜릿": "🍫", "망고 말랭이": "🥭"};
+  const SVG = {"김밥": "gimbap", "떡볶이": "tteokbokki", "떡볶이+튀김 세트": "tteokbokki", "라볶이": "rabokki", "치즈 라볶이": "rabokki", "순대": "sundae", "짜장면": "jajangmyeon", "짬뽕": "jjamppong", "냉면": "naengmyeon", "쫄면": "jjolmyeon", "비빔밥": "bibimbap", "김치볶음밥": "kimchi-bokkeumbap", "치즈김치볶음밥": "kimchi-bokkeumbap", "볶음밥": "bokkeumbap", "족발": "jokbal", "수육": "suyuk", "보쌈": "suyuk", "해물파전": "pajeon", "탕수육": "tangsuyuk", "돈카츠": "tonkatsu"};
   const NO_MAP = new Set(["편의점 야식 세트", "편의점 도시락", "컵밥", "컵라면", "라면"]);  // 식당에서 안 파는 것
   const dn = (k) => (D[k] || [k])[DI] || k;
 
@@ -126,6 +129,9 @@
     $("mnNo").textContent = "No. " + String(no).padStart(4, "0");
     $("mnMealT").textContent = t("mn_ticket", { m: t("mn_meal_" + meal) });
     $("mnMenu").textContent = dn(menu);
+    const pic = $("mnPic");
+    if (SVG[menu]) { const im = document.createElement("img"); im.src = "img/menu/" + SVG[menu] + ".svg"; im.alt = ""; pic.replaceChildren(im); }
+    else pic.textContent = EMO[menu] || "🍽️";
     $("mnCat").textContent = label;
     $("mnNote").textContent = note;
     const mp = $("mnMap");
@@ -188,31 +194,36 @@
     g.font = `800 64px ${F}`; g.fillText(t("mn_title"), W / 2, 150);
     g.fillStyle = "#6b6b7b"; g.font = `500 34px ${F}`; g.fillText(t("mn_img_sub"), W / 2, 210);
     // 식권
-    const x = 110, y = 300, w = W - 220, h = 720, r = 24;
+    const x = 110, y = 270, w = W - 220, h = 760, r = 24;
     g.save(); g.shadowColor = "rgba(40,20,90,.12)"; g.shadowBlur = 40; g.shadowOffsetY = 12;
     g.fillStyle = "#fffdf6"; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); g.restore();
     g.fillStyle = bg;
-    for (const cx of [x, x + w]) { g.beginPath(); g.arc(cx, y + 470, 26, 0, Math.PI * 2); g.fill(); }
+    for (const cx of [x, x + w]) { g.beginPath(); g.arc(cx, y + 560, 26, 0, Math.PI * 2); g.fill(); }
     g.fillStyle = "#6b6b7b"; g.font = `500 32px ui-monospace, Menlo, monospace`;
     g.textAlign = "left"; g.fillText($("mnNo").textContent, x + 50, y + 80);
     g.textAlign = "right"; g.fillText($("mnMealT").textContent, x + w - 50, y + 80);
-    g.textAlign = "center"; g.fillStyle = "#16161d";
+    g.textAlign = "center";
+    if (SVG[cur.menu]) {
+      const im = new Image(); im.src = "img/menu/" + SVG[cur.menu] + ".svg";
+      try { await im.decode(); g.drawImage(im, W / 2 - 90, y + 110, 180, 180); } catch (_) { /* 그림 없이 */ }
+    } else { g.font = `150px ${F}`; g.fillText(EMO[cur.menu] || "🍽️", W / 2, y + 260); }
+    g.fillStyle = "#16161d";
     const name = dn(cur.menu);
     let size = 120; g.font = `800 ${size}px ${F}`;
     while (g.measureText(name).width > w - 100 && size > 56) { size -= 6; g.font = `800 ${size}px ${F}`; }
-    g.fillText(name, W / 2, y + 290);
-    g.fillStyle = "#5534d6"; g.font = `700 40px ${F}`; g.fillText(cur.label, W / 2, y + 370);
+    g.fillText(name, W / 2, y + 400);
+    g.fillStyle = "#5534d6"; g.font = `700 40px ${F}`; g.fillText(cur.label, W / 2, y + 480);
     g.strokeStyle = "#d9d4e8"; g.lineWidth = 4; g.setLineDash([16, 14]);
-    g.beginPath(); g.moveTo(x + 50, y + 470); g.lineTo(x + w - 50, y + 470); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(x + 50, y + 560); g.lineTo(x + w - 50, y + 560); g.stroke(); g.setLineDash([]);
     g.fillStyle = "#4a4a58"; g.font = `500 34px ${F}`;
-    const words = cur.note.split(" "); let line = "", ly = y + 560;
+    const words = cur.note.split(" "); let line = "", ly = y + 640;
     for (const wd of words) {
       const test = line ? line + " " + wd : wd;
       if (g.measureText(test).width > w - 120 && line) { g.fillText(line, W / 2, ly); line = wd; ly += 50; } else line = test;
     }
     if (line) g.fillText(line, W / 2, ly);
     // 도장
-    g.save(); g.translate(x + w - 130, y + 190); g.rotate(-0.25);
+    g.save(); g.translate(x + w - 120, y + 170); g.rotate(-0.25);
     g.strokeStyle = "#d8352a"; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 70, 0, Math.PI * 2); g.stroke();
     g.fillStyle = "#d8352a"; g.font = `800 30px ${F}`; g.fillText(t("mn_stamp"), 0, 11); g.restore();
     g.fillStyle = "#6c4cf5"; g.font = `700 36px ${F}`; g.fillText("a2osoul-tracker.com", W / 2, 1230);

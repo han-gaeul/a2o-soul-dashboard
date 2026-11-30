@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><ellipse cx="32" cy="44" rx="29" ry="13" fill="#d9d3cb"/><ellipse cx="32" cy="42" rx="27" ry="11.5" fill="#f4f1ec"/>
+<g fill="#d9922f"><path d="M12 38 c0 -4 4 -6 8 -6 s7 2 7 5 s-3 6 -8 6 s-7 -2 -7 -5z"/><path d="M25 33 c0 -4 4 -6 8 -6 s7 2 7 5 s-3 6 -8 6 s-7 -2 -7 -5z"/><path d="M38 38 c0 -4 4 -6 8 -6 s7 2 7 5 s-3 6 -8 6 s-7 -2 -7 -5z"/><path d="M22 42 c0 -4 4 -5 8 -5 s7 2 7 4 s-3 5 -8 5 s-7 -2 -7 -4z"/></g>
+<g fill="#f3c46b"><ellipse cx="18" cy="36" rx="4" ry="1.6"/><ellipse cx="31" cy="31" rx="4" ry="1.6"/><ellipse cx="44" cy="36" rx="4" ry="1.6"/><ellipse cx="28" cy="40.4" rx="4" ry="1.5"/></g>
+<path d="M14 33 c8 -4 30 -6 38 1" fill="none" stroke="#f08a5a" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+<g><rect x="33" y="40" width="5" height="2.4" rx="1" fill="#f08a2a"/><rect x="19" y="30" width="5" height="2.2" rx="1" fill="#6fb54a"/><circle cx="46" cy="31" r="2" fill="#f4e7b5"/><rect x="42" y="42" width="4" height="2.2" rx="1" fill="#d6331f"/></g></svg>
