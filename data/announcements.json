@@ -8,7 +8,7 @@
   "xo:2125499982279221448||🎧K-POP K탑 CHART"
  ],
  "ig_media": {
-  "at": "2026-11-30T08:40+09:00",
+  "at": "2026-11-30T09:10+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -4107,7 +4107,7 @@
   }
  },
  "x_media": {
-  "at": "2026-11-30T03:40+09:00",
+  "at": "2026-11-30T09:10+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-11-29T17:10+09:00",
@@ -4504,20 +4504,20 @@
   "since_id": "2127029038300750262"
  },
  "x_official_votes": {
-  "at": "2026-11-30T01:11+09:00",
+  "at": "2026-11-30T09:10+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 1,
+   "read": 2,
    "verified": [
-    "a2osoulvote:blue"
+    "ishkpopvotes:blue"
    ]
   },
-  "since_id": "2127056102286311667",
+  "since_id": "2127174228390928525",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-11-30T03:00+09:00",
+  "at": "2026-11-30T09:10+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -4617,7 +4617,7 @@
   "since_id": "2127086071565685078"
  },
  "x_stores": {
-  "at": "2026-11-30T02:10+09:00",
+  "at": "2026-11-30T09:10+09:00",
   "candidates": {},
   "seen": {
    "ksendy_official": {
@@ -4636,6 +4636,13 @@
   "A2OSOUL_STREAM": {
    "id": "2122910820325847040",
    "posts": [
+    {
+     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.30. 06:00-08:00\n(음원점수 반영-스밍40%/다운60%)\n\n막방을 했다고 스밍을 게을리 하면 안 됩니다\n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
+     "images": [],
+     "permalink": "https://x.com/A2OSOUL_STREAM/status/2127145323466543476",
+     "timestamp": "2026-11-29T20:59:00.000Z",
+     "tweet_id": "2127145323466543476"
+    },
     {
      "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.29. 23:00-26:00\n(음원점수 반영-스밍40%/다운60%)\n\n오늘도 고생 많으셨음\n하루의 피로를 스밍으로 풀기 ㄱㄱ\n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
      "images": [],
@@ -4916,16 +4923,9 @@
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2124130582615720394",
      "timestamp": "2026-11-21T13:19:29.000Z",
      "tweet_id": "2124130582615720394"
-    },
-    {
-     "caption": "영등포 타임스퀘어 전광판에 우리애들을 비출 수 있는 기회입니다!! 다들 투표 당장해주세요! https://twitter.com/A20SOUL_VOTE/status/2124096290544132158",
-     "images": [],
-     "permalink": "https://x.com/A2OSOUL_STREAM/status/2124120522632147135",
-     "timestamp": "2026-11-21T12:39:31.000Z",
-     "tweet_id": "2124120522632147135"
     }
    ],
-   "since_id": "2127039626884112786"
+   "since_id": "2127145323466543476"
   }
  },
  "x_vendors": {
@@ -4953,7 +4953,7 @@
    "id": "1556541258696622080",
    "since_id": "2127039881985794213"
   },
-  "at": "2026-11-30T08:40+09:00",
+  "at": "2026-11-30T09:10+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2126921599240827368"
@@ -4964,7 +4964,7 @@
   },
   "kpopidol_en": {
    "id": "1133645883965263872",
-   "since_id": "2127053216621986005"
+   "since_id": "2127176594368389351"
   },
   "mnetplus": {
    "id": "1506519992665526276",
@@ -4976,7 +4976,7 @@
   },
   "myloveidol_kpop": {
    "id": "2999130457",
-   "since_id": "2127040885678633406"
+   "since_id": "2127176337748336646"
   },
   "twt_my1pick": {
    "id": "1139074639374704641",
