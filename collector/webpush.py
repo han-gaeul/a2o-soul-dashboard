@@ -97,7 +97,8 @@ def candidates(dash, site, now):
         if start <= now and timedelta(0) < end - now <= timedelta(hours=3):
             name = " · ".join(x for x in [v.get("show"), v.get("title")] if x)
             out.append((f"vt|{v['end']}|{name}", "vote", "vote",
-                        {"name": name, "t": v["end"][11:], "url": site + "#vote", "parts": [v.get("show"), v.get("title")], "tr": tr}))
+                        {"name": name, "t": v["end"][11:], "url": site + "#vote", "parts": [v.get("show"), v.get("title")], "tr": tr,
+                         "card": vote_card_name(v)}))
     lives = (dash.get("info") or {}).get("show_live") or []
     # 일정에 시간이 없으면 기본 방송 시간 → 투표 가이드의 방송 시간 ('화 18:00 · SBS Life')으로 덮어씀
     air = {"더쇼": "18:00", "쇼챔피언": "18:00", "엠카운트다운": "18:00", "뮤직뱅크": "17:15", "음악중심": "15:15", "인기가요": "15:20"}
@@ -465,6 +466,8 @@ def tweet_text(kind, data):
     for m_en, m_ko in mems:  # 멤버 개인 게시글이면 이름 해시태그 (한글·영어)
         tags += f" #{m_ko} #{re.sub(r'[^A-Za-z0-9]', '', m_en)}" if m_ko else f" #{re.sub(r'[^A-Za-z0-9]', '', m_en)}"
 
+    if kind == "vote" and data.get("card") and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / data["card"]).exists():
+        links, url, quote = [""], None, ""  # 투표 마감: 카드 이미지가 있으면 링크 없이 (앱 이름·마감 시각은 이미지에)
     if kind in NO_LINK_KINDS:  # X는 링크 있는 글 올리기가 13배 넘게 비쌈($0.20 vs $0.015) → 링크 없어도 되는 글은 빼고 올림
         links, url, quote = [""], None, ""
 
@@ -483,6 +486,13 @@ def tweet_text(kind, data):
 LIVE_IMG = {"더쇼": "theshow", "쇼챔피언": "showchampion", "엠카운트다운": "mcountdown", "뮤직뱅크": "musicbank", "음악중심": "musiccore", "인기가요": "inkigayo"}
 
 
+def vote_card_name(v):
+    """투표 마감 임박 카드 파일 이름 (tools/make_vote_cards.py가 만듦)"""
+    import hashlib
+    key = "|".join(str(v.get(k) or "") for k in ("end", "show", "title", "app"))
+    return f"vote_{hashlib.sha1(key.encode()).hexdigest()[:10]}.jpg"
+
+
 def tweet_image(kind, data, site):
     """트윗에 붙일 사진 (사이트에 있는 것만): 음방 '곧 시작'·'생방송 중' 카드 — site/img/live/<방송>-soon|live.jpg"""
     if kind == "show" and (data.get("soon") or data.get("now")):
@@ -494,6 +504,8 @@ def tweet_image(kind, data, site):
     name = None
     if kind == "birthday":
         name = f"bday_{data.get('name')}.jpg"
+    elif kind == "vote":
+        name = data.get("card")
     elif kind == "views":
         m = re.search(r"(?:youtu\.be/|v=)([\w-]{11})", data.get("url") or "")
         name = f"views_{m.group(1)}_{data.get('n')}.jpg" if m else None

@@ -35,6 +35,17 @@
   .line { position: absolute; inset: 0; opacity: .14; }
   .win .wl { font-size: 26px; font-weight: 700; display: grid; gap: 6px; }
   body.win { background: linear-gradient(125deg, #f5b301 0%, #f06292 50%, #7b5cf5 100%); }
+  body.vote { background: linear-gradient(125deg, #2f5bea 0%, #5b3df5 55%, #a34fe0 100%); color: #fff; }
+  .vote .kicker { color: #fff; opacity: .9; }
+  .vote .big { font-size: 104px; white-space: nowrap; }
+  .vote .sub { font-size: 34px; line-height: 1.25; max-width: 560px; word-break: keep-all; }
+  .vote .app { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #3b2bb8; font-weight: 900; font-size: 30px;
+    padding: 12px 24px; border-radius: 18px; align-self: flex-start; }
+  .vote .tags span { background: rgba(255,255,255,.22); }
+  .clock { position: absolute; right: 80px; top: 120px; width: 400px; height: 400px; border-radius: 50%; background: rgba(255,255,255,.14);
+    border: 10px solid rgba(255,255,255,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .clock b { font-size: 112px; font-weight: 900; letter-spacing: -.03em; line-height: 1; }
+  .clock span { font-size: 34px; font-weight: 800; opacity: .9; margin-top: 10px; }
 </style></head>
 <body>
 <div class="conf" id="conf"></div>
@@ -67,6 +78,14 @@
     const mo = document.createElement("div"); mo.className = "mosaic";
     for (const src of (q.get("imgs") || "").split("|").filter(Boolean)) { const im = document.createElement("img"); im.src = src; mo.append(im); }
     document.body.append(mo);
+  } else if (kind === "vote") {  // ?kind=vote&time=12:00&day=오늘&date=11.30 (월)&show=더쇼&title=…&app=빅크(BIGC)
+    left.innerHTML = `<div class="emoji">🗳️</div><div class="kicker">VOTE CLOSING SOON · 투표 마감 임박</div>
+      <div class="big">${esc(q.get("day"))} 마감!</div>
+      <div class="sub">${q.get("show") ? esc(q.get("show")) + " · " : ""}${esc(q.get("title"))}</div>
+      ${q.get("app") ? `<div class="app">📱 ${esc(q.get("app"))}에서 투표</div>` : ""}
+      <div class="tags"><span>#A2O_SOUL</span><span>#에이투오소울</span></div>`;
+    const ck = document.createElement("div"); ck.className = "clock";
+    ck.innerHTML = `<b>${esc(q.get("time"))}</b><span>${esc(q.get("date"))} KST</span>`; document.body.append(ck);
   } else if (kind === "views") {  // ?kind=views&n=500&unit=만&song=Dancing in the Dark&label=Official MV
     left.innerHTML = `<div class="emoji">🎉</div><div class="kicker">A2O SOUL · ${esc(q.get("label"))}</div>
       <div class="big">${esc(q.get("n"))}<small>뷰 돌파!</small></div>
