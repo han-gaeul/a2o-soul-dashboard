@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6c4cf5">
+<title>오늘 뭐 먹지찬 · SOUL Tracker</title>
+<meta name="description" content="지찬(MOON)을 위한 점메추·저메추 자판기 — A2O SOUL 멤버 추천 메뉴까지">
+<meta property="og:title" content="오늘 뭐 먹지찬 · SOUL Tracker">
+<meta property="og:description" content="지찬(MOON)을 위한 점메추·저메추 자판기">
+<meta property="og:image" content="https://a2osoul-tracker.com/og.png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { --ticket: #fffdf6; --stamp: #d8352a; }
+  @media (prefers-color-scheme: dark) { :root { --ticket: #22222c; --stamp: #ff6b5e; } }
+  .mn { max-width: 520px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left)); display: grid; gap: 16px; }
+  .mn-back { font-size: 13px; color: var(--muted); }
+  .mn h1 { font-size: 30px; }
+  .mn .sub { margin: 6px 0 0; color: var(--muted); }
+  .mn .free { display: inline-block; margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--chip-fg); background: var(--chip); border-radius: 999px; padding: 3px 10px; }
+  .mn .ctx { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  .mn .lbl { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
+  .mn .machine { display: grid; gap: 16px; }
+  .mn .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--chip); border-radius: 12px; }
+  .mn .seg button, .mn .chips button { font: inherit; color: var(--text); background: transparent; border: 0; border-radius: 9px; padding: 9px 8px; cursor: pointer; }
+  .mn .seg button[aria-pressed="true"] { background: var(--card); color: var(--chip-fg); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .mn .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mn .chips button { background: var(--chip); padding: 7px 12px; font-size: 14px; border: 1px solid transparent; border-radius: 999px; }
+  .mn .chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--chip-fg); font-weight: 700; }
+  .mn .go { font: inherit; font-size: 19px; font-weight: 800; padding: 14px; border: 0; border-radius: 12px; background: var(--accent-bg); color: #fff; cursor: pointer; }
+  .mn .slot { height: 10px; border-radius: 5px; background: var(--text); opacity: .85; margin: 0 22%; }
+  .mn button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ticket { position: relative; background: var(--ticket); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: -22px 10px 0;
+    -webkit-mask: radial-gradient(circle 9px at 0 64%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 9px at 100% 64%, #0000 98%, #000) right/51% 100% no-repeat;
+            mask: radial-gradient(circle 9px at 0 64%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 9px at 100% 64%, #0000 98%, #000) right/51% 100% no-repeat; }
+  .ticket .top { display: flex; justify-content: space-between; font: 500 12px ui-monospace, Menlo, monospace; color: var(--muted); }
+  .ticket .menu { font-size: clamp(32px, 10vw, 46px); font-weight: 800; line-height: 1.15; margin: 14px 64px 4px 0; word-break: keep-all; letter-spacing: -0.02em; }
+  .ticket .cat { color: var(--chip-fg); font-weight: 700; }
+  .ticket hr { border: 0; border-top: 2px dashed var(--line); margin: 16px 0 12px; }
+  .ticket .note { font-size: 14px; color: var(--muted); min-height: 1.4em; }
+  .ticket .stamp { position: absolute; right: 16px; top: 42px; width: 62px; height: 62px; border: 2px solid var(--stamp); color: var(--stamp); border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; transform: rotate(-14deg); opacity: .85; text-align: center; line-height: 1.1; }
+  .ticket.print { animation: mnPrint .45s ease-out; }
+  @keyframes mnPrint { from { transform: translateY(-14px); opacity: .3; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .ticket.print { animation: none; } }
+  .mn .share { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mn .share button { font: inherit; font-weight: 700; padding: 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  .mn .share #mnX { background: #000; color: #fff; border-color: #000; }
+  .mn .msg { margin: -8px 0 0; font-size: 13px; color: var(--muted); min-height: 1.2em; text-align: center; }
+  .mn .ask { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .mn .ask button { font: inherit; text-align: left; background: var(--card); color: var(--text); border: 1px dashed var(--line); border-radius: 10px; padding: 9px 11px; cursor: pointer; min-width: 0; }
+  .mn .ask b { display: block; font-size: 14px; }
+  .mn .ask span { font-size: 12px; color: var(--muted); }
+  .mn .hist-head { display: flex; justify-content: space-between; align-items: center; }
+  .mn .hist-head button { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+  .mn ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .mn ol li { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+  .mn ol li .muted { font-size: 12px; }
+  .mn footer { font-size: 12px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<main class="mn">
+  <a class="mn-back" id="mnBack" href="./#members" data-mn="mn_back">← SOUL Tracker</a>
+  <header style="display:block;margin:0">
+    <h1 data-mn="mn_title">오늘 뭐 먹지찬</h1>
+    <p class="sub" data-mn="mn_sub">오늘도 점메추 지옥에 빠진 지찬이를 위한 메뉴 자판기</p>
+    <p class="free" data-mn="mn_free">누구나 자유롭게 써도 돼요 · 무료</p>
+    <p class="ctx" id="mnCtx"></p>
+  </header>
+
+  <section class="card machine">
+    <div>
+      <div class="lbl" data-mn="mn_when">언제</div>
+      <div class="seg" id="mnMeal">
+        <button type="button" data-meal="lunch">점심</button>
+        <button type="button" data-meal="dinner">저녁</button>
+        <button type="button" data-meal="night">야식</button>
+      </div>
+    </div>
+    <div>
+      <div class="lbl" data-mn="mn_kind">종류</div>
+      <div class="chips" id="mnCats"></div>
+    </div>
+    <button type="button" class="go" id="mnGo" data-mn="mn_go">식권 뽑기</button>
+    <div class="slot" aria-hidden="true"></div>
+  </section>
+
+  <article class="ticket" id="mnTicket" aria-live="polite">
+    <div class="top"><span id="mnNo">No. 0001</span><span id="mnMealT"></span></div>
+    <div class="menu" id="mnMenu"></div>
+    <div class="cat" id="mnCat"></div>
+    <div class="stamp" aria-hidden="true" data-mn="mn_stamp">맛있게</div>
+    <hr>
+    <div class="note" id="mnNote"></div>
+  </article>
+
+  <div class="share">
+    <button type="button" id="mnSave" data-mn="mn_save">이미지 저장</button>
+    <button type="button" id="mnX" data-mn="mn_x">𝕏에 올리기</button>
+  </div>
+  <p class="msg" id="mnMsg" role="status"></p>
+
+  <section>
+    <div class="lbl" data-mn="mn_ask">멤버한테 물어보기</div>
+    <div class="ask" id="mnAsk"></div>
+  </section>
+
+  <section class="card">
+    <div class="hist-head"><div class="lbl" style="margin:0" data-mn="mn_hist">최근 뽑은 메뉴</div><button type="button" id="mnClear" data-mn="mn_clear">지우기</button></div>
+    <ol id="mnHist" style="margin-top:10px"></ol>
+  </section>
+
+  <footer data-mn="mn_footer">비공식 팬메이드 페이지 · 멤버 추천은 공식 콘텐츠·프로필과 팬 제보 기준</footer>
+</main>
+<script src="i18n.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
