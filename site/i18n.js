@@ -827,3 +827,9 @@ window.I18N = {
   const V = {"ko": {"mn_b_rain": "국물·전 자주", "mn_b_hot": "시원한 메뉴 자주", "mn_b_cold": "국물 자주", "mn_b_night": "야식 자주"}, "en": {"mn_b_rain": "More soup & jeon", "mn_b_hot": "More cool dishes", "mn_b_cold": "More soup", "mn_b_night": "More late-night snacks"}, "ja": {"mn_b_rain": "スープ・ジョン多め", "mn_b_hot": "冷たいメニュー多め", "mn_b_cold": "スープ多め", "mn_b_night": "夜食多め"}, "zh": {"mn_b_rain": "汤和煎饼更多", "mn_b_hot": "清凉菜单更多", "mn_b_cold": "汤类更多", "mn_b_night": "夜宵更多"}, "es": {"mn_b_rain": "Más sopa y jeon", "mn_b_hot": "Más platos fríos", "mn_b_cold": "Más sopa", "mn_b_night": "Más snacks nocturnos"}, "id": {"mn_b_rain": "Lebih sering kuah & jeon", "mn_b_hot": "Lebih sering menu dingin", "mn_b_cold": "Lebih sering kuah", "mn_b_night": "Lebih sering camilan malam"}, "th": {"mn_b_rain": "ซุปกับจอนบ่อยขึ้น", "mn_b_hot": "เมนูเย็นบ่อยขึ้น", "mn_b_cold": "ซุปบ่อยขึ้น", "mn_b_night": "มื้อดึกบ่อยขึ้น"}, "pt": {"mn_b_rain": "Mais sopa e jeon", "mn_b_hot": "Mais pratos frios", "mn_b_cold": "Mais sopa", "mn_b_night": "Mais lanches noturnos"}, "fil": {"mn_b_rain": "Mas madalas ang sabaw at jeon", "mn_b_hot": "Mas madalas ang malamig", "mn_b_cold": "Mas madalas ang sabaw", "mn_b_night": "Mas madalas ang midnight snack"}, "vi": {"mn_b_rain": "Nhiều món nước & jeon hơn", "mn_b_hot": "Nhiều món mát hơn", "mn_b_cold": "Nhiều món nước hơn", "mn_b_night": "Nhiều món ăn khuya hơn"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+
+// 오늘 뭐 먹지찬: 근처 식당 찾기 (한국어는 네이버 지도, 그 밖은 구글 지도)
+(() => {
+  const V = {"ko": "근처에서 찾기", "en": "Find it nearby", "ja": "近くで探す", "zh": "在附近找", "es": "Buscar cerca", "id": "Cari di sekitar", "th": "หาร้านใกล้ๆ", "pt": "Achar perto de mim", "fil": "Hanapin sa malapit", "vi": "Tìm quán gần đây"};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].mn_map = v;
+})();

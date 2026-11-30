@@ -47,6 +47,8 @@
   .ticket.print { animation: mnPrint .45s ease-out; }
   @keyframes mnPrint { from { transform: translateY(-14px); opacity: .3; } to { transform: none; opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .ticket.print { animation: none; } }
+  .mn .map { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: -4px; padding: 10px; border-radius: 10px; background: var(--chip); color: var(--chip-fg); font-weight: 700; font-size: 14px; }
+  .mn .map i { font-style: normal; }
   .mn .share { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .mn .share button { font: inherit; font-weight: 700; padding: 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
   .mn .share #mnX { background: #000; color: #fff; border-color: #000; }
@@ -99,6 +101,7 @@
     <div class="note" id="mnNote"></div>
   </article>
 
+  <a class="map" id="mnMap" href="#" target="_blank" rel="noopener"><i aria-hidden="true">📍</i> <span data-mn="mn_map">근처에서 찾기</span></a>
   <div class="share">
     <button type="button" id="mnSave" data-mn="mn_save">이미지 저장</button>
     <button type="button" id="mnX" data-mn="mn_x">𝕏에 올리기</button>

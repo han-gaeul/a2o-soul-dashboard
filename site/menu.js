@@ -48,6 +48,7 @@
   dish("해물찜|Haemul-jjim|ヘムルチム|海鲜炖;해물파전|Haemul-pajeon|ヘムルパジョン|海鲜煎饼;치즈김치볶음밥|Cheese kimchi-bokkeumbap|チーズキムチポックムパ|芝士泡菜炒饭;두바이 초콜릿|Dubai chocolate|ドバイチョコ|迪拜巧克力;망고 말랭이|Dried mango|ドライマンゴー|芒果干");
   const CATS = ["any", ...Object.keys(MENU)];
   const SOUP = new Set(["김치찌개", "된장찌개", "순두부찌개", "부대찌개", "갈비탕", "육개장", "칼국수", "순댓국", "콩나물국밥", "감자탕", "닭볶음탕", "짬뽕", "울면", "마라탕", "라멘", "우동", "쌀국수", "똠얌꿍", "샤브샤브", "잔치국수", "라면", "컵라면", "스키야키"]);
+  const NO_MAP = new Set(["편의점 야식 세트", "편의점 도시락", "컵밥", "컵라면", "라면"]);  // 식당에서 안 파는 것
   const dn = (k) => (D[k] || [k])[DI] || k;
 
   // 멤버: 콜 순서. fav = [메뉴, 종류, 문구 키], dessert = 후식
@@ -127,6 +128,10 @@
     $("mnMenu").textContent = dn(menu);
     $("mnCat").textContent = label;
     $("mnNote").textContent = note;
+    const mp = $("mnMap");
+    mp.hidden = NO_MAP.has(menu);
+    mp.href = LANG === "ko" ? "https://map.naver.com/p/search/" + encodeURIComponent(menu)
+      : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dn(menu) + (DI >= 2 ? "" : " near me"));
     const tk = $("mnTicket");
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { tk.classList.remove("print"); void tk.offsetWidth; tk.classList.add("print"); }
     if (!save) return;
