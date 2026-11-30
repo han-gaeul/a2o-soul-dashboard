@@ -1123,7 +1123,8 @@ if ("serviceWorker" in navigator) {
         weeks[k] = { ...(weeks[k] || { label: mon(x.start) }), ...(x.out ? { rtOut: true, rtCut: x.cut } : { rt: x.sales, rtRank: x.rank, rtVers: x.versions || [] }) };
       }
       const curWk = wkOf(new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10));
-      for (let k = 1; k <= curWk; k++) weeks[k] ||= { label: mon(new Date(rel.getTime() + (k - 1) * 7 * 86400000).toISOString().slice(0, 10)) };
+      // 주차 날짜는 한터 기준(발매 주 월요일부터 7일씩) — 리테일(일요일 시작) 날짜가 섞이지 않게
+      for (let k = 1; k <= curWk; k++) weeks[k] = { ...(weeks[k] || {}), label: mon(new Date(rel.getTime() + (k - 1) * 7 * 86400000).toISOString().slice(0, 10)) };
       const cell = (lab, v, rank, vers, out, cut, kCut, kOut, empty) => el("td", { "data-l": lab }, el("div", { class: "cv" }, ...(v != null
         ? [n(v), vers && vers.length > 1 ? null : (rank ? el("small", { class: "muted" }, ` #${rank}`) : null),
            ...(vers && vers.length > 1 ? vers.map((x) => el("div", { class: "muted small ver" }, el("i", {}, x.name.replace(/^.*?\((.+)\)$/, "$1")), " ", el("span", { class: "nw" }, `${n(x.sales)} #${x.rank}`))) : [])]
@@ -1134,7 +1135,7 @@ if ("serviceWorker" in navigator) {
           cum ? el("div", { class: "now-tile big" }, el("span", { class: "muted small" }, t("sales_cum")), el("b", {}, n(cum)), el("small", { class: "muted" }, "Hanteo")) : null,
           hs.first_week ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_first")), el("b", {}, n(hs.first_week)), el("small", { class: "muted" }, `${mon(sl.release)} 7${t("sales_days")}${hs.week_rank ? ` · ${t("sales_wk_rank", { n: hs.week_rank })}` : ""}`)) : null,
           hw.length ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_last_week")), el("b", {}, n(hw.at(-1).sales)), el("small", { class: "muted" }, `${mon(hw.at(-1).start)} · #${hw.at(-1).rank}`)) : null,
-          yest ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_yday")), el("b", {}, n(yest.sales)), el("small", { class: "muted" }, `${yest.date.slice(5).replace("-", "/")} · #${yest.rank}`)) : null),
+          yest ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t(yest.date === new Date(Date.now() + 9 * 3600000 - 86400000).toISOString().slice(0, 10) ? "sales_yday" : "sales_latest_day")), el("b", {}, n(yest.sales)), el("small", { class: "muted" }, `${yest.date.slice(5).replace("-", "/")} · #${yest.rank}`)) : null),
         el("table", { class: "sp-table sales-weeks" },
           el("thead", {}, el("tr", {}, el("th", {}, t("sales_week")), el("th", {}, "Hanteo"), el("th", {}, "Circle"), el("th", {}, t("sales_retail")))),
           el("tbody", {}, ...weeks.map((w, k) => w ? el("tr", {},

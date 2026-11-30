@@ -98,27 +98,59 @@ HT_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/53
 
 
 def update_hanteo_chart(d):
-    """한터 공식 일간·주간 음반 차트에서 SUPERSTAR 판매량 (집계 날짜는 차트 페이지의 '집계 기준')"""
-    hc = d.setdefault("hanteo_chart", {"daily": {}, "weekly": {}})
+    """한터 공식 일간·주간 차트 API에서 SUPERSTAR 판매량 — 관측 기록만 남김 (날짜는 resolve_hanteo가 정함)
+    차트 페이지의 '집계 기준' 날짜는 API보다 한 발행 늦게 바뀔 때가 있어 날짜가 하루·한 주 밀려 저장되던 문제가 있었음 (2026-11)"""
+    hc = d.setdefault("hanteo_chart", {})
+    obs = hc.setdefault("obs", {"daily": [], "weekly": []})
+    now = datetime.now(KST).isoformat(timespec="minutes")
     for term in ("daily", "weekly"):
         try:
-            html = requests.get(f"https://www.hanteochart.com/ko/charts/album/{term}", headers=HT_UA, timeout=20).text
-            ds = re.findall(r"(\d{4})\.(\d{2})\.(\d{2})", html[html.find("집계 기준"):][:120])
             j = requests.get(f"https://www.hanteochart.com/api/chart-sales?type=album&term={term}&genre=basic", headers=HT_UA, timeout=20).json()
         except Exception as e:  # noqa: BLE001
             print(f"[판매량] 한터 {term} 실패: {type(e).__name__}")
             continue
-        if not ds:
-            print(f"[판매량] 한터 {term}: 집계 날짜 못 읽음")
-            continue
         x = next((r for r in j.get("sales") or [] if str(r.get("targetIdx")) == HT_TARGET), None)
-        key = "-".join(ds[0])
-        if x:
-            row = {"rank": int(x["rank"]), "sales": int(x["salesVolume"])}
-            if term == "weekly" and len(ds) > 1:
-                row["end"] = "-".join(ds[1])
-            hc[term][key] = row
-        print(f"[판매량] 한터 {term} {key}: {x and x['salesVolume']}장 {x and x['rank']}위" if x else f"[판매량] 한터 {term} {key}: 100위 밖")
+        if not x:
+            print(f"[판매량] 한터 {term}: 100위 밖")
+            continue
+        row = {"rank": int(x["rank"]), "sales": int(x["salesVolume"])}
+        last = obs[term][-1] if obs[term] else None
+        if not last or (last["rank"], last["sales"]) != (row["rank"], row["sales"]):  # 같은 발행본이면 다시 안 적음
+            obs[term].append({"at": now, **row})
+            obs[term] = obs[term][-80:]
+        print(f"[판매량] 한터 {term}: {row['sales']}장 {row['rank']}위")
+
+
+def _monday(day):
+    return day - timedelta(days=day.weekday())
+
+
+def resolve_hanteo(hc):
+    """관측(본 시각·순위·판매량) → 집계 날짜. 지난 발행본 페이지 순위(날짜가 주소에 있어 확실)와 순위가 맞는 날짜만 씀
+    일간: 본 날의 하루·이틀 전 중 순위가 같은 날 (순위를 아직 모르면 보류)
+    주간: 본 주의 지난주 (월요일 낮 12시 전에 본 건 지지난주일 수도 있어 순위로 확인)"""
+    rk = hc.get("ranks") or {}
+    rd, rw = rk.get("daily") or {}, rk.get("weekly") or {}
+    obs = hc.get("obs") or {}
+    daily, weekly = {}, {}
+    for o in obs.get("daily") or []:
+        t = datetime.fromisoformat(o["at"])
+        for back in (1, 2):
+            k = (t.date() - timedelta(days=back)).isoformat()
+            if rd.get(k) == o["rank"]:
+                daily[k] = {"rank": o["rank"], "sales": o["sales"]}
+                break
+    for o in obs.get("weekly") or []:
+        t = datetime.fromisoformat(o["at"])
+        last = _monday(t.date()) - timedelta(days=7)
+        cands = [last, last - timedelta(days=7)] if t.weekday() == 0 and t.hour < 12 else [last]
+        for c in cands:
+            y, w, _ = c.isocalendar()
+            r = rw.get(f"{y}-W{w:02d}")
+            if r == o["rank"] or (r is None and len(cands) == 1):
+                weekly[c.isoformat()] = {"rank": o["rank"], "sales": o["sales"], "end": (c + timedelta(days=6)).isoformat()}
+                break
+    return {k: daily[k] for k in sorted(daily)}, {k: weekly[k] for k in sorted(weekly) if k >= _monday(RELEASE).isoformat()}
 
 
 HT_RANK = re.compile(r'"rank":(\d+),"rankDiff":-?\d+,"targetIdx":"' + HT_TARGET + '"')
@@ -201,8 +233,8 @@ def run(xposts=None):
     d = load()
     update_circle(d)
     update_retail(d)
-    update_hanteo_chart(d)
     update_hanteo_ranks(d)
+    update_hanteo_chart(d)
     if xposts is not None and xposts.enabled():
         update_hanteo(d, xposts)
     d["checked"] = datetime.now(KST).isoformat(timespec="minutes")
@@ -217,8 +249,9 @@ def summary():
     weeks = [{"week": k, **v} for k, v in sorted((d.get("circle") or {}).items()) if v and (v.get("sales") or v.get("out"))]
     hc = d.get("hanteo_chart") or {}
     first_end = (RELEASE + timedelta(days=6)).isoformat()
-    ht_days = [{"date": k, **v} for k, v in sorted((hc.get("daily") or {}).items()) if k > first_end]  # 초동 이후 일간
-    ht_weeks = [{"start": k, **v} for k, v in sorted((hc.get("weekly") or {}).items())]
+    hd_, hw_ = resolve_hanteo(hc)
+    ht_days = [{"date": k, **v} for k, v in hd_.items() if k > first_end]  # 초동 이후 일간
+    ht_weeks = [{"start": k, **v} for k, v in hw_.items() if k > RELEASE.isoformat()]  # 초동 주 다음부터
     if not days and not weeks and not ht_weeks:
         return None
     first = sum(v for k, v in days if k <= 7) if len([k for k, _ in days if k <= 7]) == 7 else None
