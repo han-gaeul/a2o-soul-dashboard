@@ -66,6 +66,35 @@
   .mn ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
   .mn ol li { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
   .mn ol li .muted { font-size: 12px; }
+  .mn .seg.two { grid-template-columns: 1fr 1fr; margin: 12px 0 4px; }
+  .mn .hist-head .fd-add { text-decoration: none; color: var(--chip-fg); background: var(--chip); font-size: 13px; font-weight: 700; border-radius: 999px; padding: 6px 12px; }
+  .fd-add { font: inherit; font-size: 13px; font-weight: 700; color: var(--chip-fg); background: var(--chip); border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .fd-list { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 0; }
+  .fd-list li { display: grid; gap: 3px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .fd-list li:last-child { border-bottom: 0; }
+  .fd-list .nm { font-weight: 700; font-size: 15px; }
+  .fd-list .sub { font-size: 12px; color: var(--muted); }
+  .fd-list .note { font-size: 14px; }
+  .fd-list .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 12px; margin-top: 2px; }
+  .fd-list .acts a { color: var(--chip-fg); font-weight: 700; }
+  .fd-list .acts button { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+  .fd-list .badge { font-size: 11px; font-weight: 700; color: #a86b00; background: #fff3cf; border-radius: 999px; padding: 2px 8px; }
+  .fd-list .hid { opacity: .5; }
+  .fd-more { font: inherit; font-size: 13px; margin-top: 8px; width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); cursor: pointer; }
+  .fd-msg { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .fd-dlg { border: 0; border-radius: 16px; padding: 0; max-height: calc(100dvh - 32px); overflow: auto; width: min(440px, calc(100vw - 24px)); background: var(--card); color: var(--text); }
+  .fd-dlg::backdrop { background: rgba(0,0,0,.45); }
+  .fd-dlg form { padding: 20px; display: grid; gap: 12px; }
+  .fd-dlg h2 { margin: 0; font-size: 18px; }
+  .fd-dlg label { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
+  .fd-dlg input, .fd-dlg select { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); min-width: 0; }
+  .fd-dlg .seg.two { margin: 0; }
+  .fd-rules { font-size: 12px; color: var(--muted); margin: 0; background: var(--chip); padding: 10px 12px; border-radius: 10px; line-height: 1.5; }
+  .fd-err { font-size: 13px; color: var(--hot); margin: 0; min-height: 1em; }
+  .fd-dlg .share { margin-top: 4px; }
+  .mn .fd-dlg .share .fd-submit { background: var(--accent-bg); color: #fff; border-color: var(--accent-bg); }
+  .fd-login { font: inherit; font-weight: 700; padding: 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; width: 100%; }
+  @media (prefers-color-scheme: dark) { .fd-list .badge { color: #ffd36b; background: #3a2c12; } }
   .mn footer { font-size: 12px; color: var(--muted); text-align: center; }
 </style>
 </head>
@@ -112,10 +141,41 @@
   </div>
   <p class="msg" id="mnMsg" role="status"></p>
 
+  <section class="card fd-here" id="fdHere" hidden>
+    <div class="lbl" id="fdHereT"></div>
+    <ul class="fd-list" id="fdHereList"></ul>
+  </section>
+
   <section>
     <div class="lbl" data-mn="mn_ask">멤버한테 물어보기</div>
     <div class="ask" id="mnAsk"></div>
   </section>
+
+  <section class="card fd" id="fdSec">
+    <div class="hist-head"><div class="lbl" style="margin:0" data-mn="fd_title">🍽 팬 추천 맛집</div><button type="button" class="fd-add" id="fdAdd" data-mn="fd_add">+ 맛집 추천하기</button></div>
+    <div class="seg two" id="fdScope"><button type="button" data-s="kr" aria-pressed="true" data-mn="fd_kr">국내</button><button type="button" data-s="global" aria-pressed="false" data-mn="fd_global">해외</button></div>
+    <ul class="fd-list" id="fdList"></ul>
+    <button type="button" class="fd-more" id="fdMore" hidden data-mn="fd_more">더 보기</button>
+    <p class="fd-msg" id="fdMsg" data-mn="fd_loading">불러오는 중…</p>
+  </section>
+
+  <dialog class="fd-dlg" id="fdDlg">
+    <form id="fdForm" method="dialog">
+      <h2 data-mn="fd_add_title">맛집 추천하기</h2>
+      <div id="fdLoginBox"></div>
+      <label><span data-mn="fd_name">가게 이름</span><input id="fdName" maxlength="40" required></label>
+      <div class="seg two" id="fdFormScope"><button type="button" data-s="kr" aria-pressed="true" data-mn="fd_kr">국내</button><button type="button" data-s="global" aria-pressed="false" data-mn="fd_global">해외</button></div>
+      <label><span data-mn="fd_area">지역</span><input id="fdArea" maxlength="30" required></label>
+      <label><span data-mn="fd_menu">메뉴</span><select id="fdMenu"></select></label>
+      <input id="fdMenuOther" maxlength="30" hidden>
+      <label><span data-mn="fd_map">지도 링크</span><input id="fdMapUrl" type="url" inputmode="url" required></label>
+      <label><span data-mn="fd_note">한 줄 추천 (선택)</span><input id="fdNote" maxlength="120"></label>
+      <label><span data-mn="fd_visit">멤버가 다녀간 곳이면 공식 출처 링크 (선택)</span><input id="fdVisit" type="url" inputmode="url"></label>
+      <p class="fd-rules" data-mn="fd_rules"></p>
+      <p class="fd-err" id="fdErr" role="alert"></p>
+      <div class="share"><button type="button" id="fdCancel" data-mn="fd_cancel">취소</button><button type="submit" id="fdSubmit" class="fd-submit" data-mn="fd_submit">등록</button></div>
+    </form>
+  </dialog>
 
   <section class="card">
     <div class="hist-head"><div class="lbl" style="margin:0" data-mn="mn_hist">최근 뽑은 메뉴</div><button type="button" id="mnClear" data-mn="mn_clear">지우기</button></div>

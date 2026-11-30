@@ -84,7 +84,8 @@
   let hist = store.get("mn_hist", []);
   let no = store.get("mn_no", 1);
   let last = "";
-  let cur = null;  // 지금 식권 {menu, label, note}
+  let cur = null;
+  let onShow = () => {};  // 식권이 바뀔 때 (팬 맛집 목록 갱신)  // 지금 식권 {menu, label, note}
 
   const items = (c) => {
     const m = MENU[c];
@@ -128,6 +129,7 @@
     $("mnNo").textContent = "No. " + String(no).padStart(4, "0");
     $("mnMealT").textContent = t("mn_ticket", { m: t("mn_meal_" + meal) });
     $("mnMenu").textContent = dn(menu);
+    onShow();
     const pic = $("mnPic");
     pic.textContent = EMO[menu] || ""; pic.hidden = !EMO[menu];
     $("mnCat").textContent = label;
@@ -298,6 +300,117 @@
   $("mnClear").onclick = () => { hist = []; store.set("mn_hist", hist); renderHist(); };
   $("mnSave").onclick = onSave;
   $("mnX").onclick = onShareX;
+  // ---------- 팬 추천 맛집 (워커 /food/*) — 구글 로그인한 사람만 등록, 신고 3번이면 숨김 ----------
+  {
+    const API = "https://push.a2osoul-tracker.com";
+    const dev = (() => { try { let d = JSON.parse(localStorage.getItem("dev")); if (!d) { d = crypto.getRandomValues(new Uint32Array(4)).join("-"); localStorage.setItem("dev", JSON.stringify(d)); } return d; } catch (_) { return "x"; } })();
+    const gtok = () => { try { const x = JSON.parse(sessionStorage.getItem("gtoken") || "null"); return x && x.exp > Date.now() ? x.t : ""; } catch (_) { return ""; } };
+    const api = async (path, body) => {
+      const tok = gtok();
+      const r = await fetch(API + path, { method: body ? "POST" : "GET", body: body ? JSON.stringify(body) : undefined,
+        headers: { "Content-Type": "application/json", "X-Device": dev, ...(tok ? { Authorization: "Bearer " + tok } : {}) } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error === "login" ? t("fd_need_login") : j.error || String(r.status));
+      return j;
+    };
+    let items = [], me = { login: false, admin: false }, scope = "kr", shown = 8;
+    const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const safe = (u) => (/^https:\/\//.test(u || "") ? u : "");
+    const menuName = (m) => (D[m] ? dn(m) : m);
+    function row(it) {
+      const li = mk("li", it.hidden ? "hid" : "");
+      const top = mk("div"); top.append(mk("span", "nm", it.name));
+      if (it.visit) { top.append(" "); top.append(mk("span", "badge", t("fd_visit_badge"))); }
+      li.append(top, mk("div", "sub", `${it.area} · ${menuName(it.menu)}`));
+      if (it.note) li.append(mk("div", "note", it.note));
+      const acts = mk("div", "acts");
+      const a = mk("a", "", t("fd_map_link")); a.href = safe(it.map); a.target = "_blank"; a.rel = "noopener nofollow"; acts.append(a);
+      if (it.visit) { const s2 = mk("a", "", t("fd_src")); s2.href = safe(it.visit); s2.target = "_blank"; s2.rel = "noopener nofollow"; acts.append(s2); }
+      const btn = (label, fn) => { const b = mk("button", "", label); b.type = "button"; b.onclick = fn; acts.append(b); };
+      if (it.mine || me.admin) btn(t("fd_delete"), async () => { if (!confirm(t("fd_delete_q"))) return; try { await api("/food/delete", { id: it.id }); load(); } catch (e) { alert(e.message); } });
+      if (!it.mine && me.login) btn(t("fd_report"), async () => { if (!confirm(t("fd_report_q"))) return; try { await api("/food/report", { id: it.id }); alert(t("fd_reported")); load(); } catch (e) { alert(e.message); } });
+      if (me.admin) {
+        btn(it.hidden ? "보이기" : "숨기기", () => api("/food/admin", { id: it.id, action: it.hidden ? "show" : "hide" }).then(load));
+        if (it.visitPending) btn("방문 확인", () => api("/food/admin", { id: it.id, action: "verify" }).then(load));
+        if (it.visit) btn("방문 해제", () => api("/food/admin", { id: it.id, action: "unverify" }).then(load));
+      }
+      li.append(acts);
+      return li;
+    }
+    function render() {
+      const list = items.filter((x) => x.scope === scope);
+      $("fdList").replaceChildren(...list.slice(0, shown).map(row));
+      $("fdMore").hidden = list.length <= shown;
+      $("fdMsg").textContent = list.length ? "" : t("fd_empty");
+      document.querySelectorAll("#fdScope button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === scope));
+      renderHere();
+    }
+    function renderHere() {
+      if (!cur) return;
+      const here = items.filter((x) => x.menu === cur.menu && !x.hidden);
+      $("fdHere").hidden = !here.length;
+      if (!here.length) return;
+      $("fdHereT").textContent = t("fd_here", { m: dn(cur.menu) });
+      $("fdHereList").replaceChildren(...here.slice(0, 3).map(row));
+    }
+    onShow = () => setTimeout(renderHere);
+    async function load() {
+      try { const j = await api("/food/list"); items = j.items || []; me = j; render(); }
+      catch (_) { $("fdMsg").textContent = t("fd_fail"); }
+    }
+    document.querySelectorAll("#fdScope button").forEach((b) => { b.onclick = () => { scope = b.dataset.s; shown = 8; render(); }; });
+    $("fdMore").onclick = () => { shown += 8; render(); };
+
+    // 등록 폼
+    let fscope = "kr";
+    const dlg = $("fdDlg");
+    const sel = $("fdMenu");
+    sel.replaceChildren(...Object.keys(D).filter((k) => !["두바이 초콜릿", "망고 말랭이"].includes(k))
+      .sort((a, b) => dn(a).localeCompare(dn(b), LANG)).map((k) => { const o = mk("option", "", dn(k)); o.value = k; return o; }),
+      Object.assign(mk("option", "", t("fd_menu_other")), { value: "__other" }));
+    sel.onchange = () => { $("fdMenuOther").hidden = sel.value !== "__other"; };
+    $("fdMenuOther").placeholder = t("fd_menu_ph");
+    const setScope = (v) => { fscope = v; document.querySelectorAll("#fdFormScope button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === v)); $("fdArea").placeholder = t(v === "kr" ? "fd_area_ph_kr" : "fd_area_ph_global"); };
+    document.querySelectorAll("#fdFormScope button").forEach((b) => { b.onclick = () => setScope(b.dataset.s); });
+    $("fdMapUrl").placeholder = t("fd_map_ph"); $("fdVisit").placeholder = t("fd_visit_ph");
+    const loginBox = () => {
+      const box = $("fdLoginBox");
+      if (gtok()) { box.replaceChildren(mk("p", "fd-msg", "✓ " + t("fd_logged"))); return; }
+      const b = mk("button", "fd-login", "G  " + t("fd_login")); b.type = "button";
+      b.onclick = async () => {
+        let GID = "";
+        try { GID = ((await (await fetch("data/dashboard.json")).json()).push || {}).google_client_id || ""; } catch (_) { /* 무시 */ }
+        if (!GID) { $("fdErr").textContent = t("fd_fail"); return; }
+        const go = () => { google.accounts.id.initialize({ client_id: GID, callback: (r) => {
+          const exp = JSON.parse(atob(r.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000;
+          try { sessionStorage.setItem("gtoken", JSON.stringify({ t: r.credential, exp })); } catch (_) { /* 무시 */ }
+          loginBox(); load();
+        } }); google.accounts.id.prompt(); };
+        if (window.google && window.google.accounts) return go();
+        const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.onload = go; document.head.append(sc);
+      };
+      box.replaceChildren(b);
+    };
+    $("fdAdd").onclick = () => {
+      $("fdErr").textContent = ""; setScope(scope); loginBox();
+      if (cur && D[cur.menu]) sel.value = cur.menu;
+      $("fdMenuOther").hidden = sel.value !== "__other";
+      dlg.showModal();
+    };
+    $("fdCancel").onclick = () => dlg.close();
+    $("fdForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!gtok()) { $("fdErr").textContent = t("fd_need_login"); return; }
+      const menu = sel.value === "__other" ? $("fdMenuOther").value.trim() : sel.value;
+      const body = { name: $("fdName").value.trim(), area: $("fdArea").value.trim(), scope: fscope, menu, map: $("fdMapUrl").value.trim(), note: $("fdNote").value.trim(), visit_src: $("fdVisit").value.trim() };
+      if (!body.name || !body.area || !body.menu || !body.map) { $("fdErr").textContent = t("fd_need"); return; }
+      $("fdSubmit").disabled = true;
+      try { await api("/food/add", body); dlg.close(); $("fdForm").reset(); scope = fscope; $("mnMsg").textContent = t("fd_done"); load(); }
+      catch (er) { $("fdErr").textContent = er.message; }
+      $("fdSubmit").disabled = false;
+    });
+    load();
+  }
   renderControls(); renderHist();
   show("김치찌개", t("mn_cat_kr"), t("mn_notes")[0], false);
 })();
