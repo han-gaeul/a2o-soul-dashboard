@@ -42,10 +42,7 @@ SEARCHES = [
               'OR 점프업 OR 점업 OR Jumpup OR 엠넷플러스 OR 엠플 OR 앰플 OR 올리브영 OR 올영 OR 사운드웨이브 OR 사웨 OR 케타포 OR Ktown4u '
               'OR 팬싸 OR 영통 OR 팬사인회 OR 공방 OR 럭키)' + TAIL_Q,
     # (멤버 이름 + 포카 단어 검색은 X 비용 때문에 뺌 — 11/30)
-    # 그룹명·멤버명 둘 다 없는 글: 지금 A2O SOUL 특전을 하는 판매처 + 특전 포카 (다른 그룹 글도 섞일 수 있음)
-    '(위드뮤 OR 위뮤 OR Withmuu OR 뮤직플랜트 OR 뮤플 OR 뮤직아트 OR 뮤아 OR Musicart OR 메이크스타 OR 메스 OR Makestar '
-    'OR 점프업 OR 점업 OR Jumpup OR 애플뮤직 OR 애뮤 OR 엠넷플러스 OR 엠플 OR 앰플 OR 사운드웨이브 OR 사웨 OR 케타포 OR 올리브영 OR 올영) '
-    '(특전 OR 미공포 OR 드볼 OR 럭드 OR 럭키드로우 OR 앨포 OR 팬싸 OR 영통) (포카 OR 포토카드 OR 미공포 OR pc)' + TAIL_Q,
+    # (그룹명 없이 판매처 이름만으로 찾는 검색은 뺌 — 다른 그룹 글이 대부분이라 X 비용만 듦, 11/30)
 ]
 DRIVE_FOLDER = "1_0U3zTDV2WDvJc3R8auhuenZF_oYTw1r"  # @soultemplates 공개 드라이브 (트윗에 링크된 폴더)
 AUTO = []  # 일반 계정 사진에서 자동으로 자른 카드 [(파일, 글, 작성자)]
