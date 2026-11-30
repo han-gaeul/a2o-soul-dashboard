@@ -41,10 +41,7 @@ SEARCHES = [
     GROUP_Q + '(위드뮤 OR 위뮤 OR Withmuu OR 메이크스타 OR 메스 OR Makestar OR 뮤직아트 OR 뮤아 OR Musicart OR 뮤직플랜트 OR 뮤플 OR 애플뮤직 OR 애뮤 '
               'OR 점프업 OR 점업 OR Jumpup OR 엠넷플러스 OR 엠플 OR 앰플 OR 올리브영 OR 올영 OR 사운드웨이브 OR 사웨 OR 케타포 OR Ktown4u '
               'OR 팬싸 OR 영통 OR 팬사인회 OR 공방 OR 럭키)' + TAIL_Q,
-    # 그룹명 없는 글: 멤버 이름 + 포카 단어 (한 글자 이름 문·준은 오탐이 많아 영문만)
-    '(서하 OR 소라 OR 테오 OR 가쿠 OR 한성 OR 루시엔 OR 시원 OR 알루어 OR 타이 OR 소노 OR 자이 OR 에이든 OR 제트 '
-    'OR MOON OR SORA OR SEOHA OR TEO OR GAKU OR JUNE OR HANSUNG OR LUCIEN OR SEEONE OR ALURE OR TAI OR SONO OR ZAI OR AYDEN OR ZET) '
-    '(포카 OR 미공포 OR 앨포 OR 특전포카 OR 럭드 OR photocard OR トレカ)' + TAIL_Q,
+    # (멤버 이름 + 포카 단어 검색은 X 비용 때문에 뺌 — 11/30)
     # 그룹명·멤버명 둘 다 없는 글: 지금 A2O SOUL 특전을 하는 판매처 + 특전 포카 (다른 그룹 글도 섞일 수 있음)
     '(위드뮤 OR 위뮤 OR Withmuu OR 뮤직플랜트 OR 뮤플 OR 뮤직아트 OR 뮤아 OR Musicart OR 메이크스타 OR 메스 OR Makestar '
     'OR 점프업 OR 점업 OR Jumpup OR 애플뮤직 OR 애뮤 OR 엠넷플러스 OR 엠플 OR 앰플 OR 사운드웨이브 OR 사웨 OR 케타포 OR 올리브영 OR 올영) '
@@ -136,11 +133,11 @@ def drive_templates(state, tmp):
 def search_candidates(state):
     """X 검색(여러 묶음) → 새 포카 글 후보 마크다운 목록(댓글 하나씩, 없으면 None).
     처음 한 번은 최근 7일을 깊게(묶음마다 최대 300개), 이후엔 since_id 이후 새 글을 묶음마다 최대 200개."""
-    # X 비용 아끼기: 템플릿 확인은 3시간마다, 이 검색은 6시간마다만
+    # X 비용 아끼기: 템플릿 확인은 3시간마다, 이 검색은 12시간마다만 (하루 2번)
     from datetime import datetime, timedelta, timezone
     now = datetime.now(timezone.utc)
-    if state.get("search_at") and now - datetime.fromisoformat(state["search_at"]) < timedelta(hours=5, minutes=50):
-        print("[포카 검색] 6시간 안 지나서 건너뜀")
+    if state.get("search_at") and now - datetime.fromisoformat(state["search_at"]) < timedelta(hours=11, minutes=50):
+        print("[포카 검색] 12시간 안 지나서 건너뜀")
         return None
     state["search_at"] = now.isoformat(timespec="minutes")
     deep = state.get("search_v") != 4  # 4: 일반 계정 사진 자동 자르기 시작 — 7일치 한 번 다시 (묶음마다 최대 200개)
