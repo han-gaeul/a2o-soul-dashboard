@@ -26,26 +26,26 @@
   const D = {};  // 한국어 이름 → [ko, en, ja, zh]
   const dish = (s) => s.split(";").map((x) => { const a = x.split("|").map((y) => y.trim()); D[a[0]] = a; return a[0]; });
   const MENU = {
-    kr: { both: dish("김치찌개|Kimchi stew|キムチチゲ|泡菜汤;된장찌개|Soybean paste stew|テンジャンチゲ|大酱汤;순두부찌개|Soft tofu stew|スンドゥブチゲ|嫩豆腐汤;제육볶음|Spicy stir-fried pork|豚肉の辛炒め|辣炒猪肉;비빔밥|Bibimbap|ビビンバ|拌饭;김치볶음밥|Kimchi fried rice|キムチチャーハン|泡菜炒饭;부대찌개|Army stew|プデチゲ|部队锅;갈비탕|Short rib soup|カルビタン|排骨汤;육개장|Spicy beef soup|ユッケジャン|辣牛肉汤;칼국수|Kalguksu|カルグクス|刀切面;수육|Boiled pork slices|スユク|白切肉;냉면|Naengmyeon|冷麺|冷面;불고기 백반|Bulgogi set meal|プルコギ定食|烤肉套餐;순댓국|Sundae soup|スンデクッ|血肠汤饭;콩나물국밥|Bean sprout rice soup|コンナムルクッパ|豆芽汤饭"),
-          dinner: dish("삼겹살|Pork belly BBQ|サムギョプサル|烤五花肉;닭갈비|Dakgalbi|タッカルビ|铁板鸡;보쌈|Bossam|ポッサム|菜包肉;족발|Jokbal|チョッパル|猪蹄;감자탕|Pork bone stew|カムジャタン|土豆排骨汤;곱창|Gopchang|ホルモン焼き|烤肠;찜닭|Jjimdak|チムタク|安东炖鸡;닭볶음탕|Spicy braised chicken|タッポックムタン|辣炖鸡块"),
-          night: dish("라면|Ramyeon|韓国ラーメン|韩式拉面;닭발|Spicy chicken feet|タッパル|辣鸡爪;편의점 야식 세트|Convenience store snack haul|コンビニ夜食セット|便利店夜宵") },
-    cn: { both: dish("짜장면|Jajangmyeon|ジャージャー麺|炸酱面;짬뽕|Jjamppong|チャンポン|炒码面;볶음밥|Fried rice|チャーハン|炒饭;마파두부밥|Mapo tofu rice|麻婆豆腐丼|麻婆豆腐饭;잡채밥|Japchae rice|チャプチェ丼|杂菜饭;울면|Ulmyeon|ウルミョン|卤面"),
-          dinner: dish("탕수육|Sweet and sour pork|酢豚|糖醋肉;마라탕|Malatang|麻辣湯|麻辣烫;마라샹궈|Mala xiangguo|麻辣香鍋|麻辣香锅;양꼬치|Lamb skewers|羊串|羊肉串"),
-          night: dish("군만두|Fried dumplings|焼き餃子|煎饺") },
+    kr: { both: dish("김치찌개|Kimchi-jjigae|キムチチゲ|泡菜汤;된장찌개|Doenjang-jjigae|テンジャンチゲ|大酱汤;순두부찌개|Sundubu-jjigae|スンドゥブチゲ|嫩豆腐汤;제육볶음|Jeyuk-bokkeum|チェユクポックム|辣炒猪肉;비빔밥|Bibimbap|ビビンバ|拌饭;김치볶음밥|Kimchi-bokkeumbap|キムチポックムパ|泡菜炒饭;부대찌개|Budae-jjigae|プデチゲ|部队锅;갈비탕|Galbitang|カルビタン|排骨汤;육개장|Yukgaejang|ユッケジャン|辣牛肉汤;칼국수|Kalguksu|カルグクス|刀切面;수육|Suyuk|スユク|白切肉;냉면|Naengmyeon|ネンミョン|冷面;불고기 백반|Bulgogi-baekban|プルコギペクパン|烤肉套餐;순댓국|Sundaeguk|スンデクッ|血肠汤饭;콩나물국밥|Kongnamul-gukbap|コンナムルクッパ|豆芽汤饭"),
+          dinner: dish("삼겹살|Samgyeopsal|サムギョプサル|烤五花肉;닭갈비|Dakgalbi|タッカルビ|铁板鸡;보쌈|Bossam|ポッサム|菜包肉;족발|Jokbal|チョッパル|猪蹄;감자탕|Gamjatang|カムジャタン|土豆排骨汤;곱창|Gopchang|コプチャン|烤牛小肠;찜닭|Jjimdak|チムタク|安东炖鸡;닭볶음탕|Dakbokkeumtang|タッポックムタン|辣炖鸡块"),
+          night: dish("라면|Ramyeon|ラミョン|韩式拉面;닭발|Dakbal|タッパル|辣鸡爪;편의점 야식 세트|Convenience store snack haul|コンビニ夜食セット|便利店夜宵") },
+    cn: { both: dish("짜장면|Jajangmyeon|チャジャンミョン|炸酱面;짬뽕|Jjamppong|チャンポン|炒码面;볶음밥|Bokkeumbap|ポックムパ|炒饭;마파두부밥|Mapadubu-bap|マパドゥブパ|麻婆豆腐饭;잡채밥|Japchae-bap|チャプチェパ|杂菜饭;울면|Ulmyeon|ウルミョン|卤面"),
+          dinner: dish("탕수육|Tangsuyuk|タンスユク|糖醋肉;마라탕|Maratang|マラタン|麻辣烫;마라샹궈|Mara-syanggwo|マラシャングォ|麻辣香锅;양꼬치|Yang-kkochi|ヤンコチ|羊肉串"),
+          night: dish("군만두|Gunmandu|クンマンドゥ|煎饺") },
     jp: { both: dish("돈카츠|Tonkatsu|とんかつ|炸猪排;라멘|Ramen|ラーメン|日式拉面;규동|Gyudon|牛丼|牛肉饭;오야코동|Oyakodon|親子丼|亲子丼;우동|Udon|うどん|乌冬面;소바|Soba|そば|荞麦面;카레라이스|Curry rice|カレーライス|咖喱饭;텐동|Tendon|天丼|天妇罗盖饭"),
           dinner: dish("초밥|Sushi|寿司|寿司;회덮밥|Raw fish rice bowl|海鮮丼|生鱼片拌饭;야키토리|Yakitori|焼き鳥|日式烤鸡串;스키야키|Sukiyaki|すき焼き|寿喜烧") },
     west: { both: dish("크림 파스타|Cream pasta|クリームパスタ|奶油意面;토마토 파스타|Tomato pasta|トマトパスタ|番茄意面;햄버거|Burger|ハンバーガー|汉堡;샌드위치|Sandwich|サンドイッチ|三明治;리조또|Risotto|リゾット|意式烩饭;오므라이스|Omurice|オムライス|蛋包饭"),
-            dinner: dish("스테이크|Steak|ステーキ|牛排;피자|Pizza|ピザ|披萨;치킨|Korean fried chicken|チキン|炸鸡"),
+            dinner: dish("스테이크|Steak|ステーキ|牛排;피자|Pizza|ピザ|披萨;치킨|Chicken|チキン|炸鸡"),
             night: ["치킨", "피자"] },
-    snack: { both: dish("떡볶이|Tteokbokki|トッポッキ|炒年糕;김밥|Gimbap|キンパ|紫菜包饭;라볶이|Rabokki|ラッポッキ|拉面炒年糕;쫄면|Jjolmyeon|チョルミョン|筋面;순대|Sundae|スンデ|米肠;만두|Dumplings|餃子|饺子;잔치국수|Janchi noodles|チャンチグクス|喜面"),
-             dinner: dish("떡볶이+튀김 세트|Tteokbokki & fried snacks|トッポッキ＆天ぷらセット|炒年糕炸物套餐;치즈 라볶이|Cheese rabokki|チーズラッポッキ|芝士拉面炒年糕"),
-             night: dish("컵라면|Cup noodles|カップラーメン|杯面").concat(["떡볶이"]) },
+    snack: { both: dish("떡볶이|Tteokbokki|トッポッキ|炒年糕;김밥|Gimbap|キンパ|紫菜包饭;라볶이|Rabokki|ラッポッキ|拉面炒年糕;쫄면|Jjolmyeon|チョルミョン|筋面;순대|Sundae|スンデ|米肠;만두|Mandu|マンドゥ|饺子;잔치국수|Janchi-guksu|チャンチグクス|喜面"),
+             dinner: dish("떡볶이+튀김 세트|Tteokbokki & twigim set|トッポッキ＆ティギムセット|炒年糕炸物套餐;치즈 라볶이|Cheese rabokki|チーズラッポッキ|芝士拉面炒年糕"),
+             night: dish("컵라면|Cup ramyeon|カップラミョン|杯面").concat(["떡볶이"]) },
     sea: { both: dish("쌀국수|Pho|フォー|越南河粉;팟타이|Pad thai|パッタイ|泰式炒河粉;카오팟|Khao pad|カオパット|泰式炒饭;분짜|Bun cha|ブンチャー|烤肉米粉;나시고랭|Nasi goreng|ナシゴレン|印尼炒饭;반미|Banh mi|バインミー|越南法棍"),
            dinner: dish("똠얌꿍|Tom yum goong|トムヤムクン|冬阴功汤;푸팟퐁커리|Pu pad pong curry|プーパッポンカリー|咖喱炒蟹;월남쌈|Fresh spring rolls|生春巻き|越南春卷") },
     light: { both: dish("포케|Poke bowl|ポケ|夏威夷盖饭;샐러드|Salad|サラダ|沙拉;편의점 도시락|Convenience store lunchbox|コンビニ弁当|便利店盒饭;컵밥|Cup rice|カップご飯|杯饭;유부초밥|Inari sushi|いなり寿司|豆皮寿司"),
              dinner: dish("샤브샤브|Shabu-shabu|しゃぶしゃぶ|涮涮锅").concat(["월남쌈"]) },
   };
-  dish("해물찜|Braised seafood|ヘムルチム|海鲜炖;해물파전|Seafood pancake|海鮮チヂミ|海鲜煎饼;치즈김치볶음밥|Cheese kimchi fried rice|チーズキムチチャーハン|芝士泡菜炒饭;두바이 초콜릿|Dubai chocolate|ドバイチョコ|迪拜巧克力;망고 말랭이|Dried mango|ドライマンゴー|芒果干");
+  dish("해물찜|Haemul-jjim|ヘムルチム|海鲜炖;해물파전|Haemul-pajeon|ヘムルパジョン|海鲜煎饼;치즈김치볶음밥|Cheese kimchi-bokkeumbap|チーズキムチポックムパ|芝士泡菜炒饭;두바이 초콜릿|Dubai chocolate|ドバイチョコ|迪拜巧克力;망고 말랭이|Dried mango|ドライマンゴー|芒果干");
   const CATS = ["any", ...Object.keys(MENU)];
   const SOUP = new Set(["김치찌개", "된장찌개", "순두부찌개", "부대찌개", "갈비탕", "육개장", "칼국수", "순댓국", "콩나물국밥", "감자탕", "닭볶음탕", "짬뽕", "울면", "마라탕", "라멘", "우동", "쌀국수", "똠얌꿍", "샤브샤브", "잔치국수", "라면", "컵라면", "스키야키"]);
   const dn = (k) => (D[k] || [k])[DI] || k;
