@@ -26,8 +26,8 @@
   const D = {};  // 한국어 이름 → [ko, en, ja, zh]
   const dish = (s) => s.split(";").map((x) => { const a = x.split("|").map((y) => y.trim()); D[a[0]] = a; return a[0]; });
   const MENU = {
-    kr: { both: dish("김치찌개|Kimchi-jjigae|キムチチゲ|泡菜汤;된장찌개|Doenjang-jjigae|テンジャンチゲ|大酱汤;순두부찌개|Sundubu-jjigae|スンドゥブチゲ|嫩豆腐汤;제육볶음|Jeyuk-bokkeum|チェユクポックム|辣炒猪肉;비빔밥|Bibimbap|ビビンバ|拌饭;김치볶음밥|Kimchi-bokkeumbap|キムチポックムパ|泡菜炒饭;부대찌개|Budae-jjigae|プデチゲ|部队锅;갈비탕|Galbitang|カルビタン|排骨汤;육개장|Yukgaejang|ユッケジャン|辣牛肉汤;칼국수|Kalguksu|カルグクス|刀切面;수육|Suyuk|スユク|白切肉;냉면|Naengmyeon|ネンミョン|冷面;불고기 백반|Bulgogi-baekban|プルコギペクパン|烤肉套餐;순댓국|Sundaeguk|スンデクッ|血肠汤饭;콩나물국밥|Kongnamul-gukbap|コンナムルクッパ|豆芽汤饭"),
-          dinner: dish("삼겹살|Samgyeopsal|サムギョプサル|烤五花肉;닭갈비|Dakgalbi|タッカルビ|铁板鸡;보쌈|Bossam|ポッサム|菜包肉;족발|Jokbal|チョッパル|猪蹄;감자탕|Gamjatang|カムジャタン|土豆排骨汤;곱창|Gopchang|コプチャン|烤牛小肠;찜닭|Jjimdak|チムタク|安东炖鸡;닭볶음탕|Dakbokkeumtang|タッポックムタン|辣炖鸡块"),
+    kr: { both: dish("김치찌개|Kimchi-jjigae|キムチチゲ|泡菜汤;된장찌개|Doenjang-jjigae|テンジャンチゲ|大酱汤;순두부찌개|Sundubu-jjigae|スンドゥブチゲ|嫩豆腐汤;제육볶음|Jeyuk-bokkeum|チェユクポックム|辣炒猪肉;비빔밥|Bibimbap|ビビンバ|拌饭;김치볶음밥|Kimchi-bokkeumbap|キムチポックムパ|泡菜炒饭;부대찌개|Budae-jjigae|プデチゲ|部队锅;갈비탕|Galbitang|カルビタン|排骨汤;육개장|Yukgaejang|ユッケジャン|辣牛肉汤;칼국수|Kalguksu|カルグクス|刀切面;수육|Suyuk|スユク|白切肉;냉면|Naengmyeon|ネンミョン|冷面;불고기 백반|Bulgogi-baekban|プルコギペクパン|烤肉套餐;순댓국|Sundaeguk|スンデクッ|血肠汤饭;콩나물국밥|Kongnamul-gukbap|コンナムルクッパ|豆芽汤饭;수제비|Sujebi|スジェビ|面片汤"),
+          dinner: dish("삼겹살|Samgyeopsal|サムギョプサル|烤五花肉;닭갈비|Dakgalbi|タッカルビ|铁板鸡;보쌈|Bossam|ポッサム|菜包肉;족발|Jokbal|チョッパル|猪蹄;감자탕|Gamjatang|カムジャタン|土豆排骨汤;곱창|Gopchang|コプチャン|烤牛小肠;찜닭|Jjimdak|チムタク|安东炖鸡;닭볶음탕|Dakbokkeumtang|タッポックムタン|辣炖鸡块").concat(["해물파전"]),
           night: dish("라면|Ramyeon|ラミョン|韩式泡面;닭발|Dakbal|タッパル|辣鸡爪;편의점 야식 세트|Convenience store snack haul|コンビニ夜食セット|便利店夜宵") },
     cn: { both: dish("짜장면|Jajangmyeon|チャジャンミョン|炸酱面;짬뽕|Jjamppong|チャンポン|炒码面;볶음밥|Bokkeumbap|ポックムパ|炒饭;마파두부밥|Mapadubu-bap|マパドゥブパ|麻婆豆腐饭;잡채밥|Japchae-bap|チャプチェパ|杂菜饭;울면|Ulmyeon|ウルミョン|卤面"),
           dinner: dish("탕수육|Tangsuyuk|タンスユク|糖醋肉;마라탕|Maratang|マラタン|麻辣烫;마라샹궈|Mara-syanggwo|マラシャングォ|麻辣香锅;양꼬치|Yang-kkochi|ヤンコチ|羊肉串"),
@@ -48,6 +48,9 @@
   dish("해물찜|Haemul-jjim|ヘムルチム|海鲜炖;해물파전|Haemul-pajeon|ヘムルパジョン|海鲜煎饼;치즈김치볶음밥|Cheese kimchi-bokkeumbap|チーズキムチポックムパ|芝士泡菜炒饭;두바이 초콜릿|Dubai chocolate|ドバイチョコ|迪拜巧克力;망고 말랭이|Dried mango|ドライマンゴー|芒果干");
   const CATS = ["any", ...Object.keys(MENU)];
   const SOUP = new Set(["김치찌개", "된장찌개", "순두부찌개", "부대찌개", "갈비탕", "육개장", "칼국수", "순댓국", "콩나물국밥", "감자탕", "닭볶음탕", "짬뽕", "울면", "마라탕", "라멘", "우동", "쌀국수", "똠얌꿍", "샤브샤브", "잔치국수", "라면", "컵라면", "스키야키"]);
+  // 메뉴 그림: 맞는 이모지가 있는 메뉴만 (없는 한식은 그림 없이 — 사진·아이콘은 나중에)
+  const EMO = {"김치찌개": "🍲", "된장찌개": "🍲", "순두부찌개": "🍲", "제육볶음": "🥘", "부대찌개": "🍲", "갈비탕": "🍲", "육개장": "🍲", "칼국수": "🍜", "불고기 백반": "🍱", "순댓국": "🍲", "콩나물국밥": "🍲", "수제비": "🍲", "삼겹살": "🥓", "닭갈비": "🥘", "감자탕": "🍲", "곱창": "🥘", "찜닭": "🍗", "닭볶음탕": "🍲", "라면": "🍜", "닭발": "🍗", "편의점 야식 세트": "🏪", "마파두부밥": "🍛", "잡채밥": "🍛", "울면": "🍜", "마라탕": "🍲", "마라샹궈": "🥘", "양꼬치": "🍢", "군만두": "🥟", "라멘": "🍜", "규동": "🍚", "오야코동": "🍚", "우동": "🍜", "소바": "🍜", "카레라이스": "🍛", "텐동": "🍤", "초밥": "🍣", "회덮밥": "🍚", "야키토리": "🍢", "스키야키": "🍲", "크림 파스타": "🍝", "토마토 파스타": "🍝", "햄버거": "🍔", "샌드위치": "🥪", "리조또": "🍚", "오므라이스": "🍳", "스테이크": "🥩", "피자": "🍕", "치킨": "🍗", "만두": "🥟", "잔치국수": "🍜", "컵라면": "🍜", "쌀국수": "🍜", "팟타이": "🍝", "카오팟": "🍛", "분짜": "🍜", "나시고랭": "🍛", "반미": "🥖", "똠얌꿍": "🍲", "푸팟퐁커리": "🦀", "월남쌈": "🥗", "포케": "🥗", "샐러드": "🥗", "편의점 도시락": "🍱", "컵밥": "🍚", "유부초밥": "🍣", "샤브샤브": "🍲", "해물찜": "🦐", "두바이 초콜릿": "🍫", "망고 말랭이": "🥭"};
+  const NO_MAP = new Set(["편의점 야식 세트", "편의점 도시락", "컵밥", "컵라면", "라면"]);  // 식당에서 안 파는 것
   const dn = (k) => (D[k] || [k])[DI] || k;
 
   // 멤버: 콜 순서. fav = [메뉴, 종류, 문구 키], dessert = 후식
@@ -72,7 +75,10 @@
 
   const $ = (id) => document.getElementById(id);
   const now = new Date(), mon = now.getMonth() + 1, hr = now.getHours();
-  const COLD = mon === 12 || mon <= 2 || mon === 11;
+  let COLD = mon === 12 || mon <= 2 || mon === 11;  // 날씨를 못 받으면 계절로
+  let WX = null;  // 서울 지금 날씨 {temp, kind: clear|cloudy|rain|snow}
+  const RAINY = new Set(["해물파전", "칼국수", "수제비", "잔치국수", "짬뽕"]);
+  const COOL = new Set(["냉면", "쫄면", "소바", "샐러드", "포케", "월남쌈", "회덮밥", "초밥"]);
   let meal = hr >= 21 || hr < 4 ? "night" : hr >= 15 ? "dinner" : "lunch";
   let cat = store.get("mn_cat", "any"); if (!CATS.includes(cat)) cat = "any";
   let hist = store.get("mn_hist", []);
@@ -84,7 +90,11 @@
     const m = MENU[c];
     return [...new Set([...m.both, ...(meal !== "lunch" ? m.dinner || [] : []), ...(meal === "night" ? m.night || [] : [])])].map((x) => [x, c]);
   };
-  const weight = ([x, c]) => (COLD && SOUP.has(x) ? 2 : 1) * (meal === "night" && (MENU[c].night || []).includes(x) ? 3 : 1);
+  const HOT = () => WX && WX.temp >= 27;
+  const weight = ([x, c]) => (COLD && SOUP.has(x) ? 2 : 1)
+    * (WX && (WX.kind === "rain" || WX.kind === "snow") && (RAINY.has(x) || SOUP.has(x)) ? 2 : 1)
+    * (HOT() && COOL.has(x) ? 3 : 1)
+    * (meal === "night" && (MENU[c].night || []).includes(x) ? 3 : 1);
   const pool = (cats, homeOf) => {
     const out = [];
     cats.forEach((c) => items(c).forEach((it) => {
@@ -95,7 +105,14 @@
     return out;
   };
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
-  const ctxNote = (x) => (meal === "night" && hr >= 21 ? t("mn_note_night") : COLD && SOUP.has(x) ? t("mn_note_cold") : null);
+  const ctxNote = (x) => {
+    if (meal === "night" && hr >= 21) return t("mn_note_night");
+    if (WX && WX.kind === "rain" && (RAINY.has(x) || SOUP.has(x))) return t("mn_note_rain");
+    if (WX && WX.kind === "snow" && SOUP.has(x)) return t("mn_note_snow");
+    if (HOT() && COOL.has(x)) return t("mn_note_hot");
+    if (COLD && SOUP.has(x)) return t("mn_note_cold");
+    return null;
+  };
 
   function renderControls() {
     document.querySelectorAll("#mnMeal button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.meal === meal));
@@ -111,8 +128,14 @@
     $("mnNo").textContent = "No. " + String(no).padStart(4, "0");
     $("mnMealT").textContent = t("mn_ticket", { m: t("mn_meal_" + meal) });
     $("mnMenu").textContent = dn(menu);
+    const pic = $("mnPic");
+    pic.textContent = EMO[menu] || ""; pic.hidden = !EMO[menu];
     $("mnCat").textContent = label;
     $("mnNote").textContent = note;
+    const mp = $("mnMap");
+    mp.hidden = NO_MAP.has(menu);
+    mp.href = LANG === "ko" ? "https://map.naver.com/p/search/" + encodeURIComponent(menu)
+      : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dn(menu) + (DI >= 2 ? "" : " near me"));
     const tk = $("mnTicket");
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { tk.classList.remove("print"); void tk.offsetWidth; tk.classList.add("print"); }
     if (!save) return;
@@ -169,31 +192,34 @@
     g.font = `800 64px ${F}`; g.fillText(t("mn_title"), W / 2, 150);
     g.fillStyle = "#6b6b7b"; g.font = `500 34px ${F}`; g.fillText(t("mn_img_sub"), W / 2, 210);
     // 식권
-    const x = 110, y = 300, w = W - 220, h = 720, r = 24;
+    const x = 110, y = 270, w = W - 220, h = 760, r = 24;
     g.save(); g.shadowColor = "rgba(40,20,90,.12)"; g.shadowBlur = 40; g.shadowOffsetY = 12;
     g.fillStyle = "#fffdf6"; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); g.restore();
     g.fillStyle = bg;
-    for (const cx of [x, x + w]) { g.beginPath(); g.arc(cx, y + 470, 26, 0, Math.PI * 2); g.fill(); }
+    for (const cx of [x, x + w]) { g.beginPath(); g.arc(cx, y + 560, 26, 0, Math.PI * 2); g.fill(); }
     g.fillStyle = "#6b6b7b"; g.font = `500 32px ui-monospace, Menlo, monospace`;
     g.textAlign = "left"; g.fillText($("mnNo").textContent, x + 50, y + 80);
     g.textAlign = "right"; g.fillText($("mnMealT").textContent, x + w - 50, y + 80);
-    g.textAlign = "center"; g.fillStyle = "#16161d";
+    g.textAlign = "center";
+    const up = EMO[cur.menu] ? 0 : 90;  // 그림이 없으면 이름을 위로
+    if (EMO[cur.menu]) { g.font = `150px ${F}`; g.fillText(EMO[cur.menu], W / 2, y + 260); }
+    g.fillStyle = "#16161d";
     const name = dn(cur.menu);
     let size = 120; g.font = `800 ${size}px ${F}`;
     while (g.measureText(name).width > w - 100 && size > 56) { size -= 6; g.font = `800 ${size}px ${F}`; }
-    g.fillText(name, W / 2, y + 290);
-    g.fillStyle = "#5534d6"; g.font = `700 40px ${F}`; g.fillText(cur.label, W / 2, y + 370);
+    g.fillText(name, W / 2, y + 400 - up);
+    g.fillStyle = "#5534d6"; g.font = `700 40px ${F}`; g.fillText(cur.label, W / 2, y + 480 - up);
     g.strokeStyle = "#d9d4e8"; g.lineWidth = 4; g.setLineDash([16, 14]);
-    g.beginPath(); g.moveTo(x + 50, y + 470); g.lineTo(x + w - 50, y + 470); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(x + 50, y + 560); g.lineTo(x + w - 50, y + 560); g.stroke(); g.setLineDash([]);
     g.fillStyle = "#4a4a58"; g.font = `500 34px ${F}`;
-    const words = cur.note.split(" "); let line = "", ly = y + 560;
+    const words = cur.note.split(" "); let line = "", ly = y + 640;
     for (const wd of words) {
       const test = line ? line + " " + wd : wd;
       if (g.measureText(test).width > w - 120 && line) { g.fillText(line, W / 2, ly); line = wd; ly += 50; } else line = test;
     }
     if (line) g.fillText(line, W / 2, ly);
     // 도장
-    g.save(); g.translate(x + w - 130, y + 190); g.rotate(-0.25);
+    g.save(); g.translate(x + w - 120, y + 170); g.rotate(-0.25);
     g.strokeStyle = "#d8352a"; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 70, 0, Math.PI * 2); g.stroke();
     g.fillStyle = "#d8352a"; g.font = `800 30px ${F}`; g.fillText(t("mn_stamp"), 0, 11); g.restore();
     g.fillStyle = "#6c4cf5"; g.font = `700 36px ${F}`; g.fillText("a2osoul-tracker.com", W / 2, 1230);
@@ -229,15 +255,39 @@
   document.title = t("mn_title") + " · SOUL Tracker";
   document.querySelectorAll("[data-mn]").forEach((n) => { n.textContent = t(n.dataset.mn); });
   $("mnBack").href = "./" + (LANG === "ko" ? "" : "?lang=" + LANG) + "#members";
-  {
-    const parts = [t("mn_ctx_now", { t: `${mon}/${now.getDate()} ${String(hr).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}` })];
-    if (COLD) parts.push(t("mn_ctx_cold"));
-    if (meal === "night") parts.push(t("mn_ctx_night"));
-    $("mnCtx").textContent = parts.join(" · ");
+  function renderCtx() {
+    const chip = (icon, text, cls, title) => {
+      const c = document.createElement("span"); c.className = "cx" + (cls ? " " + cls : "");
+      const i = document.createElement("i"); i.textContent = icon; i.setAttribute("aria-hidden", "true");
+      c.append(i, document.createTextNode(text)); if (title) c.title = title; return c;
+    };
+    const out = [chip("🕑", `${String(hr).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`)];
+    if (WX) out.push(chip({ clear: "☀️", cloudy: "☁️", rain: "🌧️", snow: "❄️" }[WX.kind], t("mn_wx", { t: Math.round(WX.temp), w: t("mn_wx_" + WX.kind) })));
+    if (WX && (WX.kind === "rain" || WX.kind === "snow")) out.push(chip("🍲", t("mn_b_rain"), "up", t("mn_ctx_rain")));
+    else if (HOT()) out.push(chip("🧊", t("mn_b_hot"), "up", t("mn_ctx_hot")));
+    else if (COLD) out.push(chip("🍲", t("mn_b_cold"), "up", t("mn_ctx_cold")));
+    if (meal === "night") out.push(chip("🌙", t("mn_b_night"), "up", t("mn_ctx_night")));
+    $("mnCtx").replaceChildren(...out);
   }
+  renderCtx();
+  // 서울 날씨 (Open-Meteo, 키 없음) — 못 받으면 계절 기준 그대로
+  (async () => {
+    try {
+      const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 6000);
+      const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=temperature_2m,weather_code&timezone=Asia%2FSeoul", { signal: ac.signal });
+      clearTimeout(tm);
+      const c = (await r.json()).current;
+      if (!c || typeof c.temperature_2m !== "number") return;
+      const w = c.weather_code;
+      const kind = (w >= 71 && w <= 77) || w === 85 || w === 86 ? "snow" : (w >= 51 && w <= 67) || (w >= 80 && w <= 82) || w >= 95 ? "rain" : w <= 1 ? "clear" : "cloudy";
+      WX = { temp: c.temperature_2m, kind };
+      COLD = WX.temp <= 8;
+      renderCtx();
+    } catch (_) { /* 계절 기준 */ }
+  })();
   document.querySelectorAll("#mnMeal button").forEach((b) => {
     b.textContent = t("mn_meal_" + b.dataset.meal);
-    b.onclick = () => { meal = b.dataset.meal; renderControls(); $("mnMealT").textContent = t("mn_ticket", { m: t("mn_meal_" + meal) }); };
+    b.onclick = () => { meal = b.dataset.meal; renderControls(); renderCtx(); $("mnMealT").textContent = t("mn_ticket", { m: t("mn_meal_" + meal) }); };
   });
   $("mnAsk").replaceChildren(...MEMBERS.map((mb) => {
     const b = document.createElement("button"), s1 = document.createElement("b"), s2 = document.createElement("span");

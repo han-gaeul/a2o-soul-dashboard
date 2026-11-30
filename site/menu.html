@@ -19,8 +19,11 @@
   .mn-back { font-size: 13px; color: var(--muted); }
   .mn h1 { font-size: 30px; }
   .mn .sub { margin: 6px 0 0; color: var(--muted); }
-  .mn .free { display: inline-block; margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--chip-fg); background: var(--chip); border-radius: 999px; padding: 3px 10px; }
-  .mn .ctx { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  .mn .free { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+  .mn .ctx { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  .mn .cx { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--text); font-variant-numeric: tabular-nums; }
+  .mn .cx i { font-style: normal; font-size: 14px; line-height: 1; }
+  .mn .cx.up { background: var(--chip); border-color: transparent; color: var(--chip-fg); }
   .mn .lbl { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
   .mn .machine { display: grid; gap: 16px; }
   .mn .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--chip); border-radius: 12px; }
@@ -37,6 +40,10 @@
             mask: radial-gradient(circle 9px at 0 64%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 9px at 100% 64%, #0000 98%, #000) right/51% 100% no-repeat; }
   .ticket .top { display: flex; justify-content: space-between; font: 500 12px ui-monospace, Menlo, monospace; color: var(--muted); }
   .ticket .menu { font-size: clamp(32px, 10vw, 46px); font-weight: 800; line-height: 1.15; margin: 14px 64px 4px 0; word-break: keep-all; letter-spacing: -0.02em; }
+  .ticket .mnrow { display: flex; align-items: center; gap: 12px; margin: 12px 64px 4px 0; }
+  .ticket .pic { flex: none; width: 64px; height: 64px; font-size: 52px; line-height: 64px; text-align: center; }
+  .ticket .pic img { width: 64px; height: 64px; display: block; }
+  .ticket .mnrow .menu { margin: 0; min-width: 0; }
   .ticket .cat { color: var(--chip-fg); font-weight: 700; }
   .ticket hr { border: 0; border-top: 2px dashed var(--line); margin: 16px 0 12px; }
   .ticket .note { font-size: 14px; color: var(--muted); min-height: 1.4em; }
@@ -44,6 +51,8 @@
   .ticket.print { animation: mnPrint .45s ease-out; }
   @keyframes mnPrint { from { transform: translateY(-14px); opacity: .3; } to { transform: none; opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .ticket.print { animation: none; } }
+  .mn .map { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: -4px; padding: 10px; border-radius: 10px; background: var(--chip); color: var(--chip-fg); font-weight: 700; font-size: 14px; }
+  .mn .map i { font-style: normal; }
   .mn .share { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .mn .share button { font: inherit; font-weight: 700; padding: 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
   .mn .share #mnX { background: #000; color: #fff; border-color: #000; }
@@ -66,8 +75,8 @@
   <header style="display:block;margin:0">
     <h1 data-mn="mn_title">오늘 뭐 먹지찬</h1>
     <p class="sub" data-mn="mn_sub">오늘도 점메추 지옥에 빠진 지찬이를 위한 메뉴 자판기</p>
-    <p class="free" data-mn="mn_free">누구나 자유롭게 써도 돼요 · 무료</p>
-    <p class="ctx" id="mnCtx"></p>
+    <p class="free">✓ <span data-mn="mn_free">누구나 자유롭게 써도 돼요</span></p>
+    <div class="ctx" id="mnCtx"></div>
   </header>
 
   <section class="card machine">
@@ -89,13 +98,14 @@
 
   <article class="ticket" id="mnTicket" aria-live="polite">
     <div class="top"><span id="mnNo">No. 0001</span><span id="mnMealT"></span></div>
-    <div class="menu" id="mnMenu"></div>
+    <div class="mnrow"><div class="pic" id="mnPic" aria-hidden="true"></div><div class="menu" id="mnMenu"></div></div>
     <div class="cat" id="mnCat"></div>
     <div class="stamp" aria-hidden="true" data-mn="mn_stamp">맛있게</div>
     <hr>
     <div class="note" id="mnNote"></div>
   </article>
 
+  <a class="map" id="mnMap" href="#" target="_blank" rel="noopener"><i aria-hidden="true">📍</i> <span data-mn="mn_map">근처에서 찾기</span></a>
   <div class="share">
     <button type="button" id="mnSave" data-mn="mn_save">이미지 저장</button>
     <button type="button" id="mnX" data-mn="mn_x">𝕏에 올리기</button>
