@@ -244,13 +244,18 @@
   document.querySelectorAll("[data-mn]").forEach((n) => { n.textContent = t(n.dataset.mn); });
   $("mnBack").href = "./" + (LANG === "ko" ? "" : "?lang=" + LANG) + "#members";
   function renderCtx() {
-    const parts = [t("mn_ctx_now", { t: `${mon}/${now.getDate()} ${String(hr).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}` })];
-    if (WX) parts.push(t("mn_wx", { t: Math.round(WX.temp), w: t("mn_wx_" + WX.kind) }));
-    if (WX && (WX.kind === "rain" || WX.kind === "snow")) parts.push(t("mn_ctx_rain"));
-    else if (HOT()) parts.push(t("mn_ctx_hot"));
-    else if (COLD) parts.push(t("mn_ctx_cold"));
-    if (meal === "night") parts.push(t("mn_ctx_night"));
-    $("mnCtx").textContent = parts.join(" · ");
+    const chip = (icon, text, cls, title) => {
+      const c = document.createElement("span"); c.className = "cx" + (cls ? " " + cls : "");
+      const i = document.createElement("i"); i.textContent = icon; i.setAttribute("aria-hidden", "true");
+      c.append(i, document.createTextNode(text)); if (title) c.title = title; return c;
+    };
+    const out = [chip("🕑", `${String(hr).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`)];
+    if (WX) out.push(chip({ clear: "☀️", cloudy: "☁️", rain: "🌧️", snow: "❄️" }[WX.kind], t("mn_wx", { t: Math.round(WX.temp), w: t("mn_wx_" + WX.kind) })));
+    if (WX && (WX.kind === "rain" || WX.kind === "snow")) out.push(chip("🍲", t("mn_b_rain"), "up", t("mn_ctx_rain")));
+    else if (HOT()) out.push(chip("🧊", t("mn_b_hot"), "up", t("mn_ctx_hot")));
+    else if (COLD) out.push(chip("🍲", t("mn_b_cold"), "up", t("mn_ctx_cold")));
+    if (meal === "night") out.push(chip("🌙", t("mn_b_night"), "up", t("mn_ctx_night")));
+    $("mnCtx").replaceChildren(...out);
   }
   renderCtx();
   // 서울 날씨 (Open-Meteo, 키 없음) — 못 받으면 계절 기준 그대로
@@ -270,7 +275,7 @@
   })();
   document.querySelectorAll("#mnMeal button").forEach((b) => {
     b.textContent = t("mn_meal_" + b.dataset.meal);
-    b.onclick = () => { meal = b.dataset.meal; renderControls(); $("mnMealT").textContent = t("mn_ticket", { m: t("mn_meal_" + meal) }); };
+    b.onclick = () => { meal = b.dataset.meal; renderControls(); renderCtx(); $("mnMealT").textContent = t("mn_ticket", { m: t("mn_meal_" + meal) }); };
   });
   $("mnAsk").replaceChildren(...MEMBERS.map((mb) => {
     const b = document.createElement("button"), s1 = document.createElement("b"), s2 = document.createElement("span");
