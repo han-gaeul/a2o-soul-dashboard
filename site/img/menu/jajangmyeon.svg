@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M4 30 h56 c0 15 -12 26 -28 26 S4 45 4 30z" fill="#f4f1ec"/><path d="M8 40 c6 8 14 12 24 12 s18 -4 24 -12" fill="none" stroke="#c9302c" stroke-width="2.4" stroke-dasharray="4 3"/>
-<ellipse cx="32" cy="30" rx="28" ry="9" fill="#e9e4dc"/><ellipse cx="32" cy="30" rx="25" ry="7.5" fill="#f3d58a"/>
-<g fill="none" stroke="#e7bf62" stroke-width="1.4"><path d="M10 31 q6 -4 12 0 t12 0 t12 0 t10 0"/><path d="M12 34 q6 -3 12 0 t12 0 t12 0"/></g>
-<path d="M14 29 c3 -6 12 -8 18 -8 s15 2 18 8 c-5 4 -12 5 -18 5 s-13 -1 -18 -5z" fill="#2b1a12"/><path d="M20 25 c4 -2 9 -3 12 -3" stroke="#5a3a28" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-<g fill="#6a8f3a"><rect x="27" y="19" width="12" height="2" rx="1" transform="rotate(-8 33 20)"/><rect x="30" y="22" width="11" height="2" rx="1" transform="rotate(10 35 23)"/><rect x="25" y="23" width="10" height="2" rx="1" transform="rotate(-20 30 24)"/></g><g fill="#a9cf6f"><rect x="28" y="19.4" width="10" height=".8" rx=".4" transform="rotate(-8 33 20)"/></g>
-<g fill="#4a2e1e"><circle cx="22" cy="28" r="1.4"/><circle cx="42" cy="28" r="1.4"/><circle cx="36" cy="30" r="1.1"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="bowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8e4de"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#d6d0c8"/></linearGradient>
+<radialGradient id="sauce" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#6b4027"/><stop offset=".6" stop-color="#3a2014"/><stop offset="1" stop-color="#1f100a"/></radialGradient>
+<linearGradient id="nd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#e9b85a"/></linearGradient>
+<filter id="sh"><feGaussianBlur stdDeviation="1.6"/></filter>
+</defs>
+<ellipse cx="32" cy="56" rx="22" ry="4.5" fill="#000" opacity=".2" filter="url(#sh)"/>
+<path d="M4 28 h56 c0 16 -12 28 -28 28 S4 44 4 28z" fill="url(#bowl)"/>
+<path d="M12 36 c3 8 9 13 15 14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+<ellipse cx="32" cy="28" rx="28" ry="9" fill="#f7f4ef"/><ellipse cx="32" cy="28.5" rx="25.5" ry="7.6" fill="url(#nd)"/>
+<g fill="none" stroke="#d9a54a" stroke-width="1.2" opacity=".8"><path d="M9 29 q6 -4 12 0 t12 0 t12 0 t10 0"/><path d="M11 32 q6 -3 12 0 t12 0 t12 0 t8 0"/></g>
+<path d="M13 28 c2 -7 11 -10 19 -10 s17 3 19 10 c-4 4 -11 5.5 -19 5.5 s-15 -1.5 -19 -5.5z" fill="url(#sauce)"/>
+<g fill="#7a4a2c"><rect x="20" y="23" width="3" height="3" rx=".7" transform="rotate(12 21 24)"/><rect x="38" y="26" width="3" height="3" rx=".7"/><rect x="29" y="27" width="2.6" height="2.6" rx=".6" fill="#e9d6a5"/><rect x="42" y="22" width="2.6" height="2.6" rx=".6" fill="#e9d6a5"/></g>
+<path d="M18 25 c5 -4 12 -5 16 -5" stroke="#a7724c" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/><path d="M19 24.6 c4 -3 9 -4 12 -4" stroke="#e3b48a" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".8"/>
+<g stroke-linecap="round"><path d="M26 17 l14 -2" stroke="#3f8a2a" stroke-width="2.2"/><path d="M28 20 l13 1.5" stroke="#4f9e30" stroke-width="2.2"/><path d="M27 18.5 l12 -4" stroke="#5aab35" stroke-width="2"/></g>
+<g stroke="#c8ef9a" stroke-width=".7" stroke-linecap="round"><path d="M27 16.6 l12 -1.8"/><path d="M29 19.6 l11 1.3"/></g>
+</svg>
