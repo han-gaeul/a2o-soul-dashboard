@@ -833,3 +833,9 @@ window.I18N = {
   const V = {"ko": "근처에서 찾기", "en": "Find it nearby", "ja": "近くで探す", "zh": "在附近找", "es": "Buscar cerca", "id": "Cari di sekitar", "th": "หาร้านใกล้ๆ", "pt": "Achar perto de mim", "fil": "Hanapin sa malapit", "vi": "Tìm quán gần đây"};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].mn_map = v;
 })();
+
+// 판매량: 마지막 일간 집계가 어제가 아닐 때
+(() => {
+  const V = {"ko": "최근 일간", "en": "Latest day", "ja": "直近の日間", "zh": "最近日榜", "es": "Último día", "id": "Hari terakhir", "th": "รายวันล่าสุด", "pt": "Último dia", "fil": "Pinakahuling araw", "vi": "Ngày gần nhất"};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].sales_latest_day = v;
+})();
