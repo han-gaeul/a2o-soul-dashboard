@@ -58,7 +58,7 @@
   // 색종이
   const cols = kind === "views" ? ["#fff", "#ffd6f2", "#c9bcff"] : ["#a78bfa", "#f9a8d4", "#93c5fd", "#fcd34d", "#fff"];
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < 38; i++) {
+  for (let i = 0; i < (kind === "vote" ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
     const c = document.createElement("i");
     Object.assign(c.style, { left: `${rnd() * 1200}px`, top: `${rnd() * 675}px`, background: cols[i % cols.length], transform: `rotate(${rnd() * 180}deg)` });
     conf.append(c);
