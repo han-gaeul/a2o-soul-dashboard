@@ -4173,7 +4173,7 @@
   }
  },
  "x_media": {
-  "at": "2026-11-30T15:50+09:00",
+  "at": "2026-11-30T16:01+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-11-29T17:10+09:00",
@@ -4576,9 +4576,20 @@
     "permalink": "https://x.com/myidolmiim/status/2127266542287265831",
     "timestamp": "2026-11-30T05:00:41.000Z",
     "video": false
+   },
+   "2127296578709082589": {
+    "author": "kpop_sbs",
+    "author_name": "SBSKPOP X INKIGAYO",
+    "caption": "[📽#안방1열풀캠] 에이투오 소울 - Dancing in the Dark\n\n#인기가요 #에이투오소울 #A2O #A2OSOUL #Dancing_in_the_Dark @A2O_SOUL\n\n📌https://youtu.be/ktZItGg8m6o https://x.com/kpop_sbs/status/2127296578709082589/photo/1",
+    "images": [
+     "https://pbs.twimg.com/media/HYRt9PYa4AATGJQ.jpg"
+    ],
+    "permalink": "https://x.com/kpop_sbs/status/2127296578709082589",
+    "timestamp": "2026-11-30T07:00:02.000Z",
+    "video": false
    }
   },
-  "since_id": "2127266542287265831"
+  "since_id": "2127296578709082589"
  },
  "x_official_votes": {
   "at": "2026-11-30T15:10+09:00",
