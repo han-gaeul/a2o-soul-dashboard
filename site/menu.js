@@ -26,8 +26,8 @@
   const D = {};  // 한국어 이름 → [ko, en, ja, zh]
   const dish = (s) => s.split(";").map((x) => { const a = x.split("|").map((y) => y.trim()); D[a[0]] = a; return a[0]; });
   const MENU = {
-    kr: { both: dish("김치찌개|Kimchi-jjigae|キムチチゲ|泡菜汤;된장찌개|Doenjang-jjigae|テンジャンチゲ|大酱汤;순두부찌개|Sundubu-jjigae|スンドゥブチゲ|嫩豆腐汤;제육볶음|Jeyuk-bokkeum|チェユクポックム|辣炒猪肉;비빔밥|Bibimbap|ビビンバ|拌饭;김치볶음밥|Kimchi-bokkeumbap|キムチポックムパ|泡菜炒饭;부대찌개|Budae-jjigae|プデチゲ|部队锅;갈비탕|Galbitang|カルビタン|排骨汤;육개장|Yukgaejang|ユッケジャン|辣牛肉汤;칼국수|Kalguksu|カルグクス|刀切面;수육|Suyuk|スユク|白切肉;냉면|Naengmyeon|ネンミョン|冷面;불고기 백반|Bulgogi-baekban|プルコギペクパン|烤肉套餐;순댓국|Sundaeguk|スンデクッ|血肠汤饭;콩나물국밥|Kongnamul-gukbap|コンナムルクッパ|豆芽汤饭"),
-          dinner: dish("삼겹살|Samgyeopsal|サムギョプサル|烤五花肉;닭갈비|Dakgalbi|タッカルビ|铁板鸡;보쌈|Bossam|ポッサム|菜包肉;족발|Jokbal|チョッパル|猪蹄;감자탕|Gamjatang|カムジャタン|土豆排骨汤;곱창|Gopchang|コプチャン|烤牛小肠;찜닭|Jjimdak|チムタク|安东炖鸡;닭볶음탕|Dakbokkeumtang|タッポックムタン|辣炖鸡块"),
+    kr: { both: dish("김치찌개|Kimchi-jjigae|キムチチゲ|泡菜汤;된장찌개|Doenjang-jjigae|テンジャンチゲ|大酱汤;순두부찌개|Sundubu-jjigae|スンドゥブチゲ|嫩豆腐汤;제육볶음|Jeyuk-bokkeum|チェユクポックム|辣炒猪肉;비빔밥|Bibimbap|ビビンバ|拌饭;김치볶음밥|Kimchi-bokkeumbap|キムチポックムパ|泡菜炒饭;부대찌개|Budae-jjigae|プデチゲ|部队锅;갈비탕|Galbitang|カルビタン|排骨汤;육개장|Yukgaejang|ユッケジャン|辣牛肉汤;칼국수|Kalguksu|カルグクス|刀切面;수육|Suyuk|スユク|白切肉;냉면|Naengmyeon|ネンミョン|冷面;불고기 백반|Bulgogi-baekban|プルコギペクパン|烤肉套餐;순댓국|Sundaeguk|スンデクッ|血肠汤饭;콩나물국밥|Kongnamul-gukbap|コンナムルクッパ|豆芽汤饭;수제비|Sujebi|スジェビ|面片汤"),
+          dinner: dish("삼겹살|Samgyeopsal|サムギョプサル|烤五花肉;닭갈비|Dakgalbi|タッカルビ|铁板鸡;보쌈|Bossam|ポッサム|菜包肉;족발|Jokbal|チョッパル|猪蹄;감자탕|Gamjatang|カムジャタン|土豆排骨汤;곱창|Gopchang|コプチャン|烤牛小肠;찜닭|Jjimdak|チムタク|安东炖鸡;닭볶음탕|Dakbokkeumtang|タッポックムタン|辣炖鸡块").concat(["해물파전"]),
           night: dish("라면|Ramyeon|ラミョン|韩式泡面;닭발|Dakbal|タッパル|辣鸡爪;편의점 야식 세트|Convenience store snack haul|コンビニ夜食セット|便利店夜宵") },
     cn: { both: dish("짜장면|Jajangmyeon|チャジャンミョン|炸酱面;짬뽕|Jjamppong|チャンポン|炒码面;볶음밥|Bokkeumbap|ポックムパ|炒饭;마파두부밥|Mapadubu-bap|マパドゥブパ|麻婆豆腐饭;잡채밥|Japchae-bap|チャプチェパ|杂菜饭;울면|Ulmyeon|ウルミョン|卤面"),
           dinner: dish("탕수육|Tangsuyuk|タンスユク|糖醋肉;마라탕|Maratang|マラタン|麻辣烫;마라샹궈|Mara-syanggwo|マラシャングォ|麻辣香锅;양꼬치|Yang-kkochi|ヤンコチ|羊肉串"),
@@ -72,7 +72,10 @@
 
   const $ = (id) => document.getElementById(id);
   const now = new Date(), mon = now.getMonth() + 1, hr = now.getHours();
-  const COLD = mon === 12 || mon <= 2 || mon === 11;
+  let COLD = mon === 12 || mon <= 2 || mon === 11;  // 날씨를 못 받으면 계절로
+  let WX = null;  // 서울 지금 날씨 {temp, kind: clear|cloudy|rain|snow}
+  const RAINY = new Set(["해물파전", "칼국수", "수제비", "잔치국수", "짬뽕"]);
+  const COOL = new Set(["냉면", "쫄면", "소바", "샐러드", "포케", "월남쌈", "회덮밥", "초밥"]);
   let meal = hr >= 21 || hr < 4 ? "night" : hr >= 15 ? "dinner" : "lunch";
   let cat = store.get("mn_cat", "any"); if (!CATS.includes(cat)) cat = "any";
   let hist = store.get("mn_hist", []);
@@ -84,7 +87,11 @@
     const m = MENU[c];
     return [...new Set([...m.both, ...(meal !== "lunch" ? m.dinner || [] : []), ...(meal === "night" ? m.night || [] : [])])].map((x) => [x, c]);
   };
-  const weight = ([x, c]) => (COLD && SOUP.has(x) ? 2 : 1) * (meal === "night" && (MENU[c].night || []).includes(x) ? 3 : 1);
+  const HOT = () => WX && WX.temp >= 27;
+  const weight = ([x, c]) => (COLD && SOUP.has(x) ? 2 : 1)
+    * (WX && (WX.kind === "rain" || WX.kind === "snow") && (RAINY.has(x) || SOUP.has(x)) ? 2 : 1)
+    * (HOT() && COOL.has(x) ? 3 : 1)
+    * (meal === "night" && (MENU[c].night || []).includes(x) ? 3 : 1);
   const pool = (cats, homeOf) => {
     const out = [];
     cats.forEach((c) => items(c).forEach((it) => {
@@ -95,7 +102,14 @@
     return out;
   };
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
-  const ctxNote = (x) => (meal === "night" && hr >= 21 ? t("mn_note_night") : COLD && SOUP.has(x) ? t("mn_note_cold") : null);
+  const ctxNote = (x) => {
+    if (meal === "night" && hr >= 21) return t("mn_note_night");
+    if (WX && WX.kind === "rain" && (RAINY.has(x) || SOUP.has(x))) return t("mn_note_rain");
+    if (WX && WX.kind === "snow" && SOUP.has(x)) return t("mn_note_snow");
+    if (HOT() && COOL.has(x)) return t("mn_note_hot");
+    if (COLD && SOUP.has(x)) return t("mn_note_cold");
+    return null;
+  };
 
   function renderControls() {
     document.querySelectorAll("#mnMeal button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.meal === meal));
@@ -229,12 +243,31 @@
   document.title = t("mn_title") + " · SOUL Tracker";
   document.querySelectorAll("[data-mn]").forEach((n) => { n.textContent = t(n.dataset.mn); });
   $("mnBack").href = "./" + (LANG === "ko" ? "" : "?lang=" + LANG) + "#members";
-  {
+  function renderCtx() {
     const parts = [t("mn_ctx_now", { t: `${mon}/${now.getDate()} ${String(hr).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}` })];
-    if (COLD) parts.push(t("mn_ctx_cold"));
+    if (WX) parts.push(t("mn_wx", { t: Math.round(WX.temp), w: t("mn_wx_" + WX.kind) }));
+    if (WX && (WX.kind === "rain" || WX.kind === "snow")) parts.push(t("mn_ctx_rain"));
+    else if (HOT()) parts.push(t("mn_ctx_hot"));
+    else if (COLD) parts.push(t("mn_ctx_cold"));
     if (meal === "night") parts.push(t("mn_ctx_night"));
     $("mnCtx").textContent = parts.join(" · ");
   }
+  renderCtx();
+  // 서울 날씨 (Open-Meteo, 키 없음) — 못 받으면 계절 기준 그대로
+  (async () => {
+    try {
+      const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 6000);
+      const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=temperature_2m,weather_code&timezone=Asia%2FSeoul", { signal: ac.signal });
+      clearTimeout(tm);
+      const c = (await r.json()).current;
+      if (!c || typeof c.temperature_2m !== "number") return;
+      const w = c.weather_code;
+      const kind = (w >= 71 && w <= 77) || w === 85 || w === 86 ? "snow" : (w >= 51 && w <= 67) || (w >= 80 && w <= 82) || w >= 95 ? "rain" : w <= 1 ? "clear" : "cloudy";
+      WX = { temp: c.temperature_2m, kind };
+      COLD = WX.temp <= 8;
+      renderCtx();
+    } catch (_) { /* 계절 기준 */ }
+  })();
   document.querySelectorAll("#mnMeal button").forEach((b) => {
     b.textContent = t("mn_meal_" + b.dataset.meal);
     b.onclick = () => { meal = b.dataset.meal; renderControls(); $("mnMealT").textContent = t("mn_ticket", { m: t("mn_meal_" + meal) }); };
