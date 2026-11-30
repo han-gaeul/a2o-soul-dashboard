@@ -1332,3 +1332,7 @@ button.pc { min-width: 0; }
 .donate-btn small { font-weight: 500; opacity: .85; font-size: 12px; }
 .donate-btn.sub { background: var(--chip); color: var(--text); }
 @media (min-width: 721px) { #donateDlg { width: min(480px, calc(100vw - 32px)); } }
+.menu-link { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; margin-top: 14px; }
+.menu-link b { font-size: 16px; }
+.menu-link .muted { grid-column: 1; font-size: 13px; }
+.menu-link-go { grid-column: 2; grid-row: 1 / span 2; font-size: 22px; color: var(--muted); }
