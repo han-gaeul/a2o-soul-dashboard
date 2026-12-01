@@ -405,10 +405,14 @@
       $("fdStep1").hidden = st !== "search";
       $("fdPicked").hidden = st !== "picked";
       $("fdManual").hidden = st !== "manual";
-      $("fdStep2").hidden = st === "search";
-      $("fdSubmit").disabled = st === "search";
+      $("fdLoading").hidden = st !== "loading";
+      $("fdStep2").hidden = st === "search" || st === "loading";
+      $("fdSubmit").disabled = st === "search" || st === "loading";
       $("fdErr").textContent = "";
+      setRes("");
     };
+    // 지도 링크를 못 읽었을 때 안내 (가게 이름 칸 바로 위)
+    const setRes = (kind) => { const el = $("fdResolve"); el.hidden = kind !== "fail"; el.textContent = kind === "fail" ? t("fd_resolve_fail") : ""; };
     const pickPlace = (x) => {
       $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdMapUrl").value = x.map;
       $("fdPickedName").textContent = x.name; $("fdPickedSub").textContent = [x.area || x.addr, x.cat].filter(Boolean).join(" · ");
@@ -418,14 +422,14 @@
       $("fdName").value = hint || ""; $("fdArea").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); $("fdName").focus();
       if (!mapUrl || !gtok()) return;
       // 붙여 넣은 지도 링크에서 가게 이름·지역 읽어 오기 (못 읽으면 직접 입력)
-      $("fdErr").textContent = t("fd_resolving");
+      step("loading");  // 다 불러올 때까지 로딩 화면만
       api(`/food/resolve?lang=${LANG}&url=${encodeURIComponent(mapUrl)}${hint ? "&name=" + encodeURIComponent(hint) : ""}`).then((j) => {
-        if ($("fdMapUrl").value !== mapUrl) return;
-        $("fdErr").textContent = j.name ? "" : t("fd_resolve_fail");
+        if ($("fdMapUrl").value !== mapUrl || $("fdLoading").hidden) return;
+        step("manual"); setRes(j.name ? "" : "fail");
         if (j.name && (!$("fdName").value || $("fdName").value === hint)) $("fdName").value = j.name.slice(0, 40);
         if (j.area && !$("fdArea").value) $("fdArea").value = j.area.slice(0, 30);
         if (j.scope && j.scope !== fscope) setScope(j.scope);
-      }).catch(() => { $("fdErr").textContent = t("fd_resolve_fail"); });
+      }).catch(() => { if ($("fdMapUrl").value === mapUrl && !$("fdLoading").hidden) { step("manual"); setRes("fail"); } });
     };
     $("fdManualBtn").onclick = () => goManual("");
     $("fdBackSearch").onclick = () => step("search");
