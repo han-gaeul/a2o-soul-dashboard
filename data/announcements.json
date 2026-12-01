@@ -8,7 +8,7 @@
   "xo:2125499982279221448||🎧K-POP K탑 CHART"
  ],
  "ig_media": {
-  "at": "2026-12-01T11:00+09:00",
+  "at": "2026-12-01T11:31+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -4215,7 +4215,7 @@
   }
  },
  "x_media": {
-  "at": "2026-12-01T11:20+09:00",
+  "at": "2026-12-01T11:31+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-11-30T17:10+09:00",
@@ -4776,6 +4776,13 @@
    "id": "2122910820325847040",
    "posts": [
     {
+     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.12.01. 11:30-13:30\n(음원점수 반영-스밍40%/다운60%)\n\n막방 끝났다고 방심하지 말고 틀어둡시다 \n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
+     "images": [],
+     "permalink": "https://x.com/A2OSOUL_STREAM/status/2127590758425243980",
+     "timestamp": "2026-12-01T02:29:00.000Z",
+     "tweet_id": "2127590758425243980"
+    },
+    {
      "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.12.01. 06:00-08:00\n(음원점수 반영-스밍40%/다운60%)\n\n아침에 댄인닥 들으면 완전 신남\n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
      "images": [],
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2127507711281500380",
@@ -5051,18 +5058,9 @@
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2124691655492305071",
      "timestamp": "2026-11-23T02:29:00.000Z",
      "tweet_id": "2124691655492305071"
-    },
-    {
-     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.21. 23:00-26:00\n(음원점수 반영-스밍40%/다운60%)\n새벽 시간 정말 중요합니다..! \n주말 밤도 함께 Dancing in the dark해요! \n\nhttps://muzip.link/V4DxIT https://x.com/A2OSOUL_STREAM/status/2124502912202047502/photo/1",
-     "images": [
-      "https://pbs.twimg.com/media/HXuNGfyboAAVVLa.jpg"
-     ],
-     "permalink": "https://x.com/A2OSOUL_STREAM/status/2124502912202047502",
-     "timestamp": "2026-11-22T13:59:00.000Z",
-     "tweet_id": "2124502912202047502"
     }
    ],
-   "since_id": "2127507711281500380"
+   "since_id": "2127590758425243980"
   }
  },
  "x_vendors": {
@@ -5076,7 +5074,7 @@
   },
   "HIGHER_twt": {
    "id": "1627593409719578626",
-   "since_id": "2127334325809029204"
+   "since_id": "2127591056145625561"
   },
   "KTOPSTAR_offcl": {
    "id": "1801139352342515712",
@@ -5090,18 +5088,18 @@
    "id": "1556541258696622080",
    "since_id": "2127387185066266805"
   },
-  "at": "2026-12-01T11:00+09:00",
+  "at": "2026-12-01T11:31+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2127339301893537796"
   },
   "idolchamp1": {
    "id": "842271014520147968",
-   "since_id": "2127578950490804431"
+   "since_id": "2127591013023621297"
   },
   "kpopidol_en": {
    "id": "1133645883965263872",
-   "since_id": "2127583461401858286"
+   "since_id": "2127589682334847308"
   },
   "mnetplus": {
    "id": "1506519992665526276",
@@ -5113,7 +5111,7 @@
   },
   "myloveidol_kpop": {
    "id": "2999130457",
-   "since_id": "2127583467185881344"
+   "since_id": "2127589682653639118"
   },
   "twt_my1pick": {
    "id": "1139074639374704641",
