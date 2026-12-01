@@ -372,7 +372,7 @@
     $("fdMenuOther").placeholder = t("fd_menu_ph");
     const setScope = (v) => { fscope = v; document.querySelectorAll("#fdFormScope button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === v)); $("fdArea").placeholder = t(v === "kr" ? "fd_area_ph_kr" : "fd_area_ph_global"); };
     document.querySelectorAll("#fdFormScope button").forEach((b) => { b.onclick = () => setScope(b.dataset.s); });
-    $("fdMapUrl").placeholder = t("fd_map_ph"); $("fdVisit").placeholder = t("fd_visit_ph");
+    $("fdMapUrl").placeholder = t("fd_map_ph");
     const loginBox = () => {
       const box = $("fdLoginBox");
       if (gtok()) { box.replaceChildren(mk("p", "fd-msg", "✓ " + t("fd_logged"))); return; }
