@@ -405,8 +405,9 @@
     // 가게 검색 → 고르면 이름·지역·지도 링크 채움 (국내 카카오·네이버, 해외 구글)
     $("fdQ").placeholder = t("fd_q_ph2");
     // 단계: 1) 가게 고르기(검색 또는 직접 입력) → 2) 메뉴·한 줄 추천
-    const MAPRE = /^https:\/\/(naver\.me|(m\.)?map\.naver\.com|kko\.to|(place\.)?map\.kakao\.com|maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i;
+    const MAPRE = /^https:\/\/(naver\.me|(m\.)?map\.naver\.com|maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i;
     // 앱 '공유'로 복사한 글('[네이버 지도]\n가게 이름\n주소\nhttps://naver.me/…')에서 링크·가게 이름 꺼내기
+    const KAKAO = /https:\/\/(kko\.to|(place\.)?map\.kakao\.com)\//i;
     const mapIn = (txt) => {
       const url = (String(txt).match(/https:\/\/[^\s]+/) || [])[0] || "";
       if (!MAPRE.test(url)) return null;
@@ -425,23 +426,7 @@
       setRes("");
     };
     // 지도 링크를 못 읽었을 때 안내 (가게 이름 칸 바로 위)
-    const setRes = (kind) => { const el = $("fdResolve"); el.hidden = !kind; el.textContent = kind === "fail" ? t("fd_resolve_fail") : kind === "name" ? t("fd_resolve_name") : ""; };
-    // 카카오 링크: 장소 번호만 알고 이름은 못 읽음 → 이름을 치면 같은 장소를 찾아 주소·종류 채움
-    let kidLink = "", kidTimer = 0;
-    const fill = (j) => {
-      if (j.area) $("fdArea").value = j.area.slice(0, 30);
-      if (j.addr) $("fdAddr").value = j.addr.slice(0, 100);
-      if (j.kind && !fkind) setKind(j.kind);
-    };
-    $("fdName").addEventListener("input", () => {
-      clearTimeout(kidTimer);
-      const link = kidLink, nm = $("fdName").value.trim();
-      if (!link || nm.length < 2) return;
-      kidTimer = setTimeout(() => api(`/food/resolve?lang=${LANG}&url=${encodeURIComponent(link)}&name=${encodeURIComponent(nm)}`).then((j) => {
-        if ($("fdMapUrl").value !== link || $("fdName").value.trim() !== nm) return;
-        if (j.addr) { fill(j); setRes(""); }
-      }).catch(() => {}), 700);
-    });
+    const setRes = (kind) => { const el = $("fdResolve"); el.hidden = !kind; el.textContent = kind === "fail" ? t("fd_resolve_fail") : ""; };
     const pickPlace = (x) => {
       $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdAddr").value = (x.addr || "").slice(0, 100); $("fdMapUrl").value = x.map;
       if (x.kind) setKind(x.kind);
@@ -449,14 +434,13 @@
       step("picked");
     };
     const goManual = (mapUrl, hint) => {
-      kidLink = ""; $("fdName").value = hint || ""; $("fdArea").value = ""; $("fdAddr").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); $("fdName").focus();
+      $("fdName").value = hint || ""; $("fdArea").value = ""; $("fdAddr").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); $("fdName").focus();
       if (!mapUrl || !gtok()) return;
       // 붙여 넣은 지도 링크에서 가게 이름·지역 읽어 오기 (못 읽으면 직접 입력)
       step("loading");  // 다 불러올 때까지 로딩 화면만
       api(`/food/resolve?lang=${LANG}&url=${encodeURIComponent(mapUrl)}${hint ? "&name=" + encodeURIComponent(hint) : ""}`).then((j) => {
         if ($("fdMapUrl").value !== mapUrl || $("fdLoading").hidden) return;
-        step("manual"); setRes(j.name ? "" : j.kid ? "name" : "fail"); kidLink = j.kid && !j.name ? mapUrl : "";
-        if (j.dbg) { const pre = document.createElement("pre"); pre.style.cssText = "font-size:10px;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto;user-select:all"; pre.textContent = j.dbg.join("\n"); $("fdResolve").append(pre); }  // 운영자에게만: 못 읽은 원인
+        step("manual"); setRes(j.name ? "" : "fail");
         if (j.name && (!$("fdName").value || $("fdName").value === hint)) $("fdName").value = j.name.slice(0, 40);
         if (j.area && !$("fdArea").value) $("fdArea").value = j.area.slice(0, 30);
         if (j.addr && !$("fdAddr").value) $("fdAddr").value = j.addr.slice(0, 100);
@@ -469,7 +453,8 @@
     $("fdRepick").onclick = () => step("search");
     const fdSearch = async () => {
       const q = $("fdQ").value.trim(); if (!q) return;
-      const mq = mapIn(q); if (mq) { goManual(mq.url, mq.name); return; }  // 지도 링크를 붙여 넣었으면 바로 직접 입력으로
+      const mq = mapIn(q); if (mq) { goManual(mq.url, mq.name); return; }
+      if (KAKAO.test(q)) { $("fdQMsg").textContent = t("fd_kakao_no"); return; }  // 지도 링크를 붙여 넣었으면 바로 직접 입력으로
       if (!gtok()) { $("fdQMsg").textContent = t("fd_q_login"); return; }
       $("fdQMsg").textContent = t("fd_loading"); $("fdQList").replaceChildren();
       try {
@@ -493,6 +478,7 @@
       clearTimeout(qTimer);
       const v = $("fdQ").value.trim();
       const mv = mapIn(v); if (mv) return goManual(mv.url, mv.name);
+      if (KAKAO.test(v)) { $("fdQMsg").textContent = t("fd_kakao_no"); return; }  // 카카오맵 링크는 안 받음 (카카오가 서버 읽기를 막음)
       if (fscope === "kr" && v.length >= 2) qTimer = setTimeout(fdSearch, 500);
     });
     document.querySelectorAll("#fdFormScope button").forEach((b) => b.addEventListener("click", () => { $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; }));

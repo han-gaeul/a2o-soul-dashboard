@@ -363,7 +363,7 @@ async function board(req, env, url) {
 
 // ---------- 팬 추천 맛집 (menu.html) — 구글 로그인한 사람만 등록, 신고 3번이면 숨김 + 등록한 사람 30일 차단 ----------
 // '멤버 방문' 표시는 공식 출처 링크가 있고 관리자가 확인(verify)한 것만. 멤버 목격·실시간 위치 제보는 받지 않음
-const FOOD_MAP = /^https:\/\/(naver\.me|(m\.)?map\.naver\.com|kko\.to|(place\.)?map\.kakao\.com|maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i;
+const FOOD_MAP = /^https:\/\/(naver\.me|(m\.)?map\.naver\.com|maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i;
 const FOOD_SRC = /^https:\/\/((www\.|m\.)?(x|twitter|instagram|youtube)\.com|youtu\.be|weverse\.io)\//i;
 const foodPub = (r, me) => ({ id: r.id, name: r.name, area: r.area, scope: r.scope, menu: r.menu, kind: r.kind || "", addr: r.addr || "", map: r.map, note: r.note,
   visit: r.verified ? r.visit_src : "", visitPending: !!(r.visit_src && !r.verified && me.admin), at: r.at, hidden: !!r.hidden,
@@ -395,7 +395,7 @@ async function foodSearch(env, q, scope, lang) {
     ]);
     for (const d of kk?.documents || []) {
       const addr = d.road_address_name || d.address_name;
-      out.push({ kid: String(d.id || ""), name: d.place_name, addr, area: area2(addr), cat: String(d.category_name || "").split(" > ").pop(), food: /^(음식점|카페)/.test(d.category_name || ""), kind: foodKind(d.category_name, /^(음식점|카페)/.test(d.category_name || "")), map: String(d.place_url || "").replace(/^http:/, "https:"), src: "kakao" });
+      out.push({ name: d.place_name, addr, area: area2(addr), cat: String(d.category_name || "").split(" > ").pop(), food: /^(음식점|카페)/.test(d.category_name || ""), kind: foodKind(d.category_name, /^(음식점|카페)/.test(d.category_name || "")), map: "https://map.naver.com/p/search/" + encodeURIComponent(d.place_name + " " + addr), src: "kakao" });  // 지도 링크는 네이버 지도로 통일
     }
     const key = (n, a) => strip(n).replace(/\s/g, "") + "|" + area2(a);
     const seen = new Set(out.map((x) => key(x.name, x.addr)));
@@ -420,25 +420,21 @@ async function foodSearch(env, q, scope, lang) {
 // 지도 페이지 제목이 서비스 이름뿐이면(네이버 플레이스 등) 가게 이름이 아님
 const GENERIC = /^(네이버\s*(플레이스|지도|맵)?|NAVER(\s*(Map|Place))?|카카오\s*맵|Kakao\s*Map|Google\s*Maps?|지도)$/i;
 const sameName = (a, b) => { const n = (x) => String(x || "").toLowerCase().replace(/[\s·.,()\-]/g, ""); const x = n(a), y = n(b); return !!x && !!y && (x.includes(y) || y.includes(x)); };
-async function foodResolve(env, link, lang, hint, admin) {
-  const dbg = [];
+async function foodResolve(env, link, lang, hint) {
   if (!FOOD_MAP.test(link)) return { error: "map" };
   const UA = { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1", "Accept-Language": "ko-KR,ko;q=0.9" };
   let u = link;
   for (let i = 0; i < 6; i++) {
-    const r = await fetch(u, { redirect: "manual", headers: UA }).catch((e) => { dbg.push("ERR " + u + " " + e); return null; });
+    const r = await fetch(u, { redirect: "manual", headers: UA }).catch(() => null);
     const loc = r && r.status >= 300 && r.status < 400 ? r.headers.get("location") : null;
-    if (r) dbg.push(r.status + " " + u + (loc ? " → " + loc : ""));
     if (!loc) break;
     u = new URL(loc, u).toString();
   }
-  let name = "", scope = "kr", addr0 = "", kid = "";
-  const dec = (x) => { try { return decodeURIComponent(x); } catch (_) { return x; } };
+  let name = "", scope = "kr", addr0 = "";
   const og = async (page, pre) => {
-    const html = pre != null ? pre : await fetch(page, { headers: UA }).then((r) => { dbg.push("GET " + r.status + " " + page); return r.text(); }).catch((e) => { dbg.push("ERR " + page + " " + e); return ""; });
-    dbg.push("len " + html.length + " " + (html.match(/<title>[^<]*/i) || [""])[0]);
+    const html = pre != null ? pre : await fetch(page, { headers: UA }).then((r) => r.text()).catch(() => "");
     const d = html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)/i);
-    if (d && /[시도군구]\s/.test(d[1])) addr0 = d[1].replace(/&amp;/g, "&").replace(/\s*\([^)]*\)\s*$/, "").trim();  // 카카오맵: 설명 = 주소
+    if (d && /[시도군구]\s/.test(d[1])) addr0 = d[1].replace(/&amp;/g, "&").replace(/\s*\([^)]*\)\s*$/, "").trim();  // 설명이 주소면 사용
     for (const re of [/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)/i, /<title>([^<]+)/i]) {
       const m = html.match(re);
       const v = m ? m[1].replace(/&amp;/g, "&").replace(/\s*[:|\-]\s*(네이버.*|NAVER.*|카카오맵.*|Kakao.*)$/i, "").trim() : "";
@@ -447,44 +443,24 @@ async function foodResolve(env, link, lang, hint, admin) {
     return "";
   };
   const g = u.match(/google\.[a-z.]+\/maps\/place\/([^/@?]+)/i);
-  if (g) { name = decodeURIComponent(g[1].replace(/\+/g, " ")); scope = /대한민국|South Korea|Korea/i.test(decodeURIComponent(u)) ? "kr" : "global"; }
+  // 구글 링크는 가게 이름이 두 번 인코딩돼 오기도 함(%25EC…) → 바뀌지 않을 때까지 풀기
+  const dec = (x) => { let v = String(x || ""); for (let i = 0; i < 3 && /%[0-9a-f]{2}/i.test(v); i++) { try { v = decodeURIComponent(v); } catch (_) { break; } } return v; };
+  if (g) { name = dec(g[1].replace(/\+/g, " ")).replace(/\+/g, " ").trim(); scope = /대한민국|South Korea|Korea/i.test(dec(u)) || /[가-힣]/.test(name) ? "kr" : "global"; }
   else if (/naver\.com/i.test(u)) {
     const id = (u.match(/place\/(\d+)/) || u.match(/[?&]pinId=(\d+)/) || [])[1];
     if (id) for (const k of ["restaurant", "place"]) { name = await og(`https://m.place.naver.com/${k}/${id}/home`); if (name) break; }
-  } else if (/kakao\.com|kko\.to/i.test(u)) {
-    // kko.to → applink.map.kakao.com(자바스크립트로 이동) → place.map.kakao.com/<id>: 중간 페이지에서 장소 번호를 찾아 장소 페이지를 직접 읽음
-    let id = (u.match(/place\.map\.kakao\.com\/(?:m\/)?(\d+)/) || [])[1];
-    let html = "";
-    if (!id) {
-      html = await fetch(u, { headers: UA }).then((r) => r.text()).catch(() => "");
-      dbg.push("mid " + html.length + " " + html.replace(/\s+/g, " ").slice(0, 1500));
-      const hay = dec(u) + " " + dec(html).replace(/\\\//g, "/");
-      id = (hay.match(/place\.map\.kakao\.com\/(?:m\/)?(\d+)/) || hay.match(/(?:itemId|placeId|confirmid|place_id|id)["'=:\s]+(\d{5,})/i) || [])[1];
-      // 자바스크립트·meta 새로고침으로 넘기는 페이지면 그 주소를 한 번 더 따라가서 찾기
-      const next = (hay.match(/(?:location(?:\.href)?\s*=|location\.replace\(|url=)\s*["']?(https?:\/\/[^"'\s)>]+)/i) || [])[1];
-      if (!id && next) {
-        dbg.push("next " + next);
-        const h2 = await fetch(next.replace(/&amp;/g, "&"), { headers: UA }).then(async (r) => { dbg.push("GET " + r.status + " " + r.url); return r.url + " " + await r.text(); }).catch(() => "");
-        const hay2 = dec(h2).replace(/\\\//g, "/");
-        id = (hay2.match(/place\.map\.kakao\.com\/(?:m\/)?(\d+)/) || [])[1];
-      }
-    }
-    // place.map.kakao.com은 서버 요청을 403으로 막음 → map.kakao.com/?itemId= 페이지에 이름(og:title)·주소(og:description)가 있음
-    kid = id || "";
-    if (id) { for (const pg of [`https://map.kakao.com/?itemId=${id}`, `https://place.map.kakao.com/${id}`]) { name = await og(pg); if (name) break; } }
-    else name = await og(u, html || null);
   }
   // 앱 '공유'로 붙여 넣은 글에 가게 이름이 있으면 그걸 우선
   const h0 = String(hint || "").trim();
   if (h0 && !GENERIC.test(h0)) name = h0;
-  // 카카오는 서버 요청을 막아 이름을 못 읽음 → 장소 번호만 알려 주고, 이름을 입력하면 카카오 검색 결과의 같은 번호로 정확히 찾음
-  if (!name || GENERIC.test(name)) return kid ? { map: link, kid } : { map: link, via: u, dbg };  // via: 못 읽었을 때 어디서 멈췄는지 (원인 확인용)
+  if (!name || GENERIC.test(name)) return { map: link };
   const hits = await foodSearch(env, name, scope, lang).catch(() => []);
   // 이름이 같은 가게 중 주소까지 맞는 곳 우선 (지점 구분), 이름이 다르면 지역·업종 안 채움
   const sameAddr = (a) => addr0 && a && addr0.replace(/\s/g, "").startsWith(String(a).replace(/\s/g, "").slice(0, 12));
   const gu = (a) => String(a || "").split(" ").slice(0, 2).join(" ");
-  const h = (kid && hits.find((x) => x.kid === kid)) || hits.find((x) => sameName(x.name, name) && sameAddr(x.addr)) || hits.find((x) => sameName(x.name, name) && (!addr0 || gu(x.addr) === gu(addr0)));
+  const h = hits.find((x) => sameName(x.name, name) && sameAddr(x.addr)) || hits.find((x) => sameName(x.name, name) && (!addr0 || gu(x.addr) === gu(addr0)));
   const addr = addr0 || (h ? h.addr : "");
+  if (g && h && /대한민국|South Korea|Korea/i.test(h.addr || "")) scope = "kr";
   return { map: link, name, area: addr ? addr.split(" ").slice(0, 2).join(" ") : "", addr, cat: h ? h.cat : "", kind: h ? h.kind || "" : "", scope };
 }
 async function food(req, env, url) {
@@ -514,7 +490,7 @@ async function food(req, env, url) {
   }
   if (p === "/food/resolve") {
     if (!me.uid) return json(req, { error: "login" }, 401);
-    return json(req, await foodResolve(env, clean(url.searchParams.get("url"), 300), url.searchParams.get("lang") || "ko", clean(url.searchParams.get("name"), 40), me.admin));
+    return json(req, await foodResolve(env, clean(url.searchParams.get("url"), 300), url.searchParams.get("lang") || "ko", clean(url.searchParams.get("name"), 40)));
   }
   if (p === "/food/search") {
     if (!me.uid) return json(req, { error: "login" }, 401);  // 검색 한도 보호: 로그인한 사람만
@@ -543,7 +519,7 @@ async function food(req, env, url) {
     const scope = body.scope === "global" ? "global" : "kr";
     const map = clean(body.map, 300), src = clean(body.visit_src, 300);
     if (!name || !area || !menu) return json(req, { error: "가게 이름·지역·메뉴를 써 주세요" }, 400);
-    if (!FOOD_MAP.test(map)) return json(req, { error: "지도 링크는 네이버·카카오·구글 지도 주소만 넣을 수 있어요" }, 400);
+    if (!FOOD_MAP.test(map)) return json(req, { error: "지도 링크는 네이버 지도(국내)·구글 지도(해외) 주소만 넣을 수 있어요" }, 400);
     if (src && !FOOD_SRC.test(src)) return json(req, { error: "멤버 방문 출처는 공식 X·인스타·유튜브·위버스 링크만 넣을 수 있어요" }, 400);
     if (PRIVATE.test(name + "\n" + area + "\n" + note)) return json(req, { error: "전화번호·계좌·메신저 아이디 같은 개인정보는 쓸 수 없어요" }, 400);
     if (LINK.test(name + area + note)) return json(req, { error: "링크는 지도 링크 칸에만 넣어 주세요" }, 400);
