@@ -365,11 +365,9 @@
     let fscope = "kr";
     const dlg = $("fdDlg");
     const sel = $("fdMenu");
-    sel.replaceChildren(...Object.keys(D).filter((k) => !["두바이 초콜릿", "망고 말랭이"].includes(k))
-      .sort((a, b) => dn(a).localeCompare(dn(b), LANG)).map((k) => { const o = mk("option", "", dn(k)); o.value = k; return o; }),
-      Object.assign(mk("option", "", t("fd_menu_other")), { value: "__other" }));
-    sel.onchange = () => { $("fdMenuOther").hidden = sel.value !== "__other"; };
-    $("fdMenuOther").placeholder = t("fd_menu_ph");
+    // 메뉴는 직접 입력. 사전에 있는 메뉴 이름과 같으면 그 메뉴로 묶임 (필터·이모지)
+    sel.placeholder = t("fd_menu_ph");
+    const menuKey = (v) => Object.keys(D).find((k) => k === v || dn(k) === v) || v;
     const setScope = (v) => { fscope = v; document.querySelectorAll("#fdFormScope button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === v)); $("fdArea").placeholder = t(v === "kr" ? "fd_area_ph_kr" : "fd_area_ph_global"); };
     document.querySelectorAll("#fdFormScope button").forEach((b) => { b.onclick = () => setScope(b.dataset.s); });
     $("fdMapUrl").placeholder = t("fd_map_ph");
@@ -411,16 +409,8 @@
       $("fdSubmit").disabled = st === "search";
       $("fdErr").textContent = "";
     };
-    // 메뉴 미리 고르기: 가게 이름·업종에 메뉴 이름이 있으면 그 메뉴, 없으면 업종을 '직접 입력'에 채움
-    const guessMenu = (name, cat, food) => {
-      const hit = Object.keys(D).filter((k) => `${cat || ""} ${name || ""}`.includes(k)).sort((a, b) => b.length - a.length)[0];
-      if (hit) { sel.value = hit; $("fdMenuOther").hidden = true; return; }
-      const c = String(cat || "").trim();
-      if (food && c && !/음식점|식당|한식|중식|일식|양식|레스토랑|Restaurant/i.test(c)) { sel.value = "__other"; $("fdMenuOther").hidden = false; $("fdMenuOther").value = c.slice(0, 30); }
-    };
     const pickPlace = (x) => {
       $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdMapUrl").value = x.map;
-      guessMenu(x.name, x.cat, x.food);
       $("fdPickedName").textContent = x.name; $("fdPickedSub").textContent = [x.area || x.addr, x.cat].filter(Boolean).join(" · ");
       step("picked");
     };
@@ -435,7 +425,6 @@
         if (j.name && (!$("fdName").value || $("fdName").value === hint)) $("fdName").value = j.name.slice(0, 40);
         if (j.area && !$("fdArea").value) $("fdArea").value = j.area.slice(0, 30);
         if (j.scope && j.scope !== fscope) setScope(j.scope);
-        if (j.name) guessMenu(j.name, j.cat, j.food);
       }).catch(() => { $("fdErr").textContent = t("fd_resolve_fail"); });
     };
     $("fdManualBtn").onclick = () => goManual("");
@@ -474,15 +463,13 @@
     $("fdAdd").onclick = () => {
       $("fdForm").reset(); $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; step("search");
       setScope(scope); loginBox();
-      if (cur && D[cur.menu]) sel.value = cur.menu;
-      $("fdMenuOther").hidden = sel.value !== "__other";
       dlg.showModal(); setTimeout(() => $("fdQ").focus(), 50);
     };
     $("fdCancel").onclick = () => dlg.close();
     $("fdForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!gtok()) { $("fdErr").textContent = t("fd_need_login"); return; }
-      const menu = sel.value === "__other" ? $("fdMenuOther").value.trim() : sel.value;
+      const menu = menuKey(sel.value.trim());
       const body = { name: $("fdName").value.trim(), area: $("fdArea").value.trim(), scope: fscope, menu, map: $("fdMapUrl").value.trim(), note: $("fdNote").value.trim(), visit_src: $("fdVisit").value.trim() };
       if (!body.name || !body.area || !body.menu || !body.map) { $("fdErr").textContent = t("fd_need"); return; }
       $("fdSubmit").disabled = true;

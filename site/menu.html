@@ -270,11 +270,9 @@
       </div>
       <div class="fd-step" id="fdStep2" hidden>
         <p class="fd-stepT" data-mn="fd_s2">2. 어떤 메뉴를 추천해요?</p>
-        <label><span data-mn="fd_menu">메뉴</span><select id="fdMenu"></select></label>
-        <input id="fdMenuOther" maxlength="30" hidden>
+        <label><span data-mn="fd_menu">메뉴</span><input id="fdMenu" maxlength="30" autocomplete="off"></label>
         <label><span data-mn="fd_note">한 줄 추천 (선택)</span><input id="fdNote" maxlength="120"></label>
         <input id="fdVisit" type="hidden">
-        <p class="fd-rules" data-mn="fd_rules"></p>
       </div>
       <p class="fd-err" id="fdErr" role="alert"></p>
       <div class="share"><button type="button" id="fdCancel" data-mn="fd_cancel">취소</button><button type="submit" id="fdSubmit" class="fd-submit" data-mn="fd_submit" disabled>등록</button></div>
