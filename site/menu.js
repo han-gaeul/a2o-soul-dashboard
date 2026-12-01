@@ -84,7 +84,8 @@
   let hist = store.get("mn_hist", []);
   let no = store.get("mn_no", 1);
   let last = "";
-  let cur = null;  // 지금 식권 {menu, label, note}
+  let cur = null;
+  let onShow = () => {};  // 식권이 바뀔 때 (팬 맛집 목록 갱신)  // 지금 식권 {menu, label, note}
 
   const items = (c) => {
     const m = MENU[c];
@@ -128,6 +129,7 @@
     $("mnNo").textContent = "No. " + String(no).padStart(4, "0");
     $("mnMealT").textContent = t("mn_ticket", { m: t("mn_meal_" + meal) });
     $("mnMenu").textContent = dn(menu);
+    onShow();
     const pic = $("mnPic");
     pic.textContent = EMO[menu] || ""; pic.hidden = !EMO[menu];
     $("mnCat").textContent = label;
@@ -298,6 +300,249 @@
   $("mnClear").onclick = () => { hist = []; store.set("mn_hist", hist); renderHist(); };
   $("mnSave").onclick = onSave;
   $("mnX").onclick = onShareX;
+  // ---------- 팬 추천 맛집 (워커 /food/*) — 구글 로그인한 사람만 등록, 신고 3번이면 숨김 ----------
+  {
+    const API = "https://push.a2osoul-tracker.com";
+    const dev = (() => { try { let d = JSON.parse(localStorage.getItem("dev")); if (!d) { d = crypto.getRandomValues(new Uint32Array(4)).join("-"); localStorage.setItem("dev", JSON.stringify(d)); } return d; } catch (_) { return "x"; } })();
+    const gtok = () => { try { const x = JSON.parse(sessionStorage.getItem("gtoken") || "null"); return x && x.exp > Date.now() ? x.t : ""; } catch (_) { return ""; } };
+    const api = async (path, body) => {
+      const tok = gtok();
+      const r = await fetch(API + path, { method: body ? "POST" : "GET", body: body ? JSON.stringify(body) : undefined,
+        headers: { "Content-Type": "application/json", "X-Device": dev, ...(tok ? { Authorization: "Bearer " + tok } : {}) } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error === "login" ? t("fd_need_login") : j.error || String(r.status));
+      return j;
+    };
+    let items = [], me = { login: false, admin: false }, scope = "kr", shown = 8;
+    const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const safe = (u) => (/^https:\/\//.test(u || "") ? u : "");
+    const menuName = (m) => (D[m] ? dn(m) : m);
+    function row(it) {
+      const li = mk("li", it.hidden ? "hid" : "");
+      const top = mk("div"); top.append(mk("span", "nm", it.name));
+      if (it.visit) { top.append(" "); top.append(mk("span", "badge", t("fd_visit_badge"))); }
+      li.append(top, mk("div", "sub", `${it.area} · ${menuName(it.menu)}`));
+      if (it.note) li.append(mk("div", "note", it.note));
+      const acts = mk("div", "acts");
+      const a = mk("a", "", t("fd_map_link")); a.href = safe(it.map); a.target = "_blank"; a.rel = "noopener nofollow"; acts.append(a);
+      if (it.visit) { const s2 = mk("a", "", t("fd_src")); s2.href = safe(it.visit); s2.target = "_blank"; s2.rel = "noopener nofollow"; acts.append(s2); }
+      const btn = (label, fn) => { const b = mk("button", "", label); b.type = "button"; b.onclick = fn; acts.append(b); };
+      if (it.mine || me.admin) btn(t("fd_delete"), async () => { if (!confirm(t("fd_delete_q"))) return; try { await api("/food/delete", { id: it.id }); load(); } catch (e) { alert(e.message); } });
+      if (!it.mine && me.login) btn(t("fd_report"), async () => { if (!confirm(t("fd_report_q"))) return; try { await api("/food/report", { id: it.id }); alert(t("fd_reported")); load(); } catch (e) { alert(e.message); } });
+      if (me.admin) {
+        btn(it.hidden ? "보이기" : "숨기기", () => api("/food/admin", { id: it.id, action: it.hidden ? "show" : "hide" }).then(load));
+        if (it.visitPending) btn("방문 확인", () => api("/food/admin", { id: it.id, action: "verify" }).then(load));
+        if (it.visit) btn("방문 해제", () => api("/food/admin", { id: it.id, action: "unverify" }).then(load));
+      }
+      li.append(acts);
+      return li;
+    }
+    function render() {
+      const list = items.filter((x) => x.scope === scope);
+      $("fdList").replaceChildren(...list.slice(0, shown).map(row));
+      $("fdMore").hidden = list.length <= shown;
+      $("fdMsg").textContent = list.length ? "" : t("fd_empty");
+      document.querySelectorAll("#fdScope button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === scope));
+      renderHere();
+    }
+    function renderHere() {
+      if (!cur) return;
+      const here = items.filter((x) => x.menu === cur.menu && !x.hidden);
+      $("fdHere").hidden = !here.length;
+      if (!here.length) return;
+      $("fdHereT").textContent = t("fd_here", { m: dn(cur.menu) });
+      $("fdHereList").replaceChildren(...here.slice(0, 3).map(row));
+    }
+    onShow = () => setTimeout(renderHere);
+    async function load() {
+      try { const j = await api("/food/list"); items = j.items || []; me = j; render(); }
+      catch (_) { $("fdMsg").textContent = t("fd_fail"); }
+    }
+    document.querySelectorAll("#fdScope button").forEach((b) => { b.onclick = () => { scope = b.dataset.s; shown = 8; render(); }; });
+    $("fdMore").onclick = () => { shown += 8; render(); };
+
+    // 등록 폼
+    let fscope = "kr";
+    const dlg = $("fdDlg");
+    const sel = $("fdMenu");
+    sel.replaceChildren(...Object.keys(D).filter((k) => !["두바이 초콜릿", "망고 말랭이"].includes(k))
+      .sort((a, b) => dn(a).localeCompare(dn(b), LANG)).map((k) => { const o = mk("option", "", dn(k)); o.value = k; return o; }),
+      Object.assign(mk("option", "", t("fd_menu_other")), { value: "__other" }));
+    sel.onchange = () => { $("fdMenuOther").hidden = sel.value !== "__other"; };
+    $("fdMenuOther").placeholder = t("fd_menu_ph");
+    const setScope = (v) => { fscope = v; document.querySelectorAll("#fdFormScope button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === v)); $("fdArea").placeholder = t(v === "kr" ? "fd_area_ph_kr" : "fd_area_ph_global"); };
+    document.querySelectorAll("#fdFormScope button").forEach((b) => { b.onclick = () => setScope(b.dataset.s); });
+    $("fdMapUrl").placeholder = t("fd_map_ph"); $("fdVisit").placeholder = t("fd_visit_ph");
+    const loginBox = () => {
+      const box = $("fdLoginBox");
+      if (gtok()) { box.replaceChildren(mk("p", "fd-msg", "✓ " + t("fd_logged"))); return; }
+      const b = mk("button", "fd-login", "G  " + t("fd_login")); b.type = "button";
+      b.onclick = async () => {
+        let GID = "";
+        try { GID = ((await (await fetch("data/dashboard.json")).json()).push || {}).google_client_id || ""; } catch (_) { /* 무시 */ }
+        if (!GID) { $("fdErr").textContent = t("fd_fail"); return; }
+        const go = () => { google.accounts.id.initialize({ client_id: GID, callback: (r) => {
+          const exp = JSON.parse(atob(r.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000;
+          try { sessionStorage.setItem("gtoken", JSON.stringify({ t: r.credential, exp })); } catch (_) { /* 무시 */ }
+          loginBox(); load();
+        } }); google.accounts.id.prompt(); };
+        if (window.google && window.google.accounts) return go();
+        const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.onload = go; document.head.append(sc);
+      };
+      box.replaceChildren(b);
+    };
+    $("fdAdd").onclick = () => {
+      $("fdErr").textContent = ""; setScope(scope); loginBox();
+      if (cur && D[cur.menu]) sel.value = cur.menu;
+      $("fdMenuOther").hidden = sel.value !== "__other";
+      dlg.showModal();
+    };
+    $("fdCancel").onclick = () => dlg.close();
+    $("fdForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!gtok()) { $("fdErr").textContent = t("fd_need_login"); return; }
+      const menu = sel.value === "__other" ? $("fdMenuOther").value.trim() : sel.value;
+      const body = { name: $("fdName").value.trim(), area: $("fdArea").value.trim(), scope: fscope, menu, map: $("fdMapUrl").value.trim(), note: $("fdNote").value.trim(), visit_src: $("fdVisit").value.trim() };
+      if (!body.name || !body.area || !body.menu || !body.map) { $("fdErr").textContent = t("fd_need"); return; }
+      $("fdSubmit").disabled = true;
+      try { await api("/food/add", body); dlg.close(); $("fdForm").reset(); scope = fscope; $("mnMsg").textContent = t("fd_done"); load(); }
+      catch (er) { $("fdErr").textContent = er.message; }
+      $("fdSubmit").disabled = false;
+    });
+    load();
+
+    // 오늘의 팬 픽 — 기기당 하루 5개, 로그인 없이
+    let picks = { top: [], mine: [] };
+    const pkBtn = $("pkBtn");
+    const renderPk = () => {
+      const top = picks.top || [];
+      const max = Math.max(1, ...top.map((x) => x.n));
+      $("pkList").replaceChildren(...top.map((x) => {
+        const li = mk("li"); const bar = mk("span", "bar"); const fill = mk("i"); fill.style.width = (100 * x.n / max) + "%"; bar.append(fill);
+        li.append(mk("span", "", (EMO[x.menu] ? EMO[x.menu] + " " : "") + menuName(x.menu)), mk("span", "sub", t("pk_count", { n: x.n })), bar);
+        return li;
+      }));
+      $("pkMsg").textContent = top.length ? "" : t("pk_empty");
+      const mine = picks.mine || [];
+      pkBtn.disabled = !cur || mine.includes(cur.menu) || mine.length >= 5;
+      pkBtn.textContent = cur && mine.includes(cur.menu) ? t("pk_done") : mine.length >= 5 ? t("pk_limit") : t("pk_btn");
+    };
+    const loadPk = async () => { try { picks = await api("/food/picks"); renderPk(); } catch (_) { $("pkMsg").textContent = t("fd_fail"); } };
+    pkBtn.onclick = async () => {
+      if (!cur) return; pkBtn.disabled = true;
+      try { await api("/food/pick", { menu: cur.menu }); await loadPk(); }
+      catch (e) { $("mnMsg").textContent = e.message === "limit" ? t("pk_limit") : t("fd_fail"); renderPk(); }
+    };
+    const prevShow = onShow;
+    onShow = () => { prevShow(); setTimeout(renderPk); };
+    loadPk();
+  }
+
+  // ---------- 모드: 식권 뽑기 / 메뉴 월드컵 / 룰렛 ----------
+  {
+    const modes = { vend: "mvVend", wc: "mvWc", rl: "mvRl" };
+    let mode = store.get("mn_mode", "vend"); if (!modes[mode]) mode = "vend";
+    const setMode = (m) => {
+      mode = m; store.set("mn_mode", m);
+      for (const [k, id] of Object.entries(modes)) $(id).hidden = k !== m;
+      document.querySelectorAll("#mnMode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === m));
+      if (m === "rl") drawWheel(rlRot);
+    };
+    document.querySelectorAll("#mnMode button").forEach((b) => { b.onclick = () => setMode(b.dataset.mode); });
+    const uniq = (cats) => { const seen = new Set(), out = []; for (const [x, c] of pool(cats).sort(() => Math.random() - .5)) if (!seen.has(x)) { seen.add(x); out.push([x, c]); } return out; };
+    const toTicket = () => { const tk = $("mnTicket"); if (tk.getBoundingClientRect().top < 0 || tk.getBoundingClientRect().top > innerHeight * .6) tk.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); };
+
+    // 메뉴 월드컵: 16강(후보가 모자라면 8강)
+    let wcLeft = [], wcNext = [], wcSize = 16;
+    const wcBtn = (el, [x]) => { const i = document.createElement("i"); i.textContent = EMO[x] || "🍽️"; i.setAttribute("aria-hidden", "true"); const sp = document.createElement("span"); sp.textContent = dn(x); el.replaceChildren(i, sp); };
+    const wcRender = () => {
+      if (wcLeft.length < 2) {
+        if (wcNext.length === 1) {
+          const [x, c] = wcNext[0];
+          $("wcGame").hidden = true; $("wcStartBox").hidden = false; $("wcStart").textContent = t("wc_again");
+          last = x; show(x, t("wc_win"), t("mn_cat_" + c)); toTicket(); return;
+        }
+        wcLeft = wcNext; wcNext = [];
+      }
+      const n = wcLeft.length + wcNext.length * 2;
+      $("wcRound").textContent = (n === 2 ? t("wc_final") : t("wc_round", { n })) + ` · ${wcNext.length + 1}/${n / 2}`;
+      wcBtn($("wcA"), wcLeft[0]); wcBtn($("wcB"), wcLeft[1]);
+    };
+    const wcChoose = (i) => { wcNext.push(wcLeft[i]); wcLeft = wcLeft.slice(2); wcRender(); };
+    $("wcA").onclick = () => wcChoose(0); $("wcB").onclick = () => wcChoose(1);
+    $("wcStart").onclick = () => {
+      const all = uniq(cat === "any" ? Object.keys(MENU) : [cat]);
+      wcSize = all.length >= 16 ? 16 : 8;
+      if (all.length < wcSize) { const more = uniq(Object.keys(MENU)).filter(([x]) => !all.some(([y]) => y === x)); all.push(...more); }
+      wcLeft = all.slice(0, wcSize); wcNext = [];
+      $("wcStartBox").hidden = true; $("wcGame").hidden = false; wcRender();
+    };
+
+    // 룰렛: 후보 2~8개
+    let rlItems = store.get("mn_rl", []).filter((x) => typeof x === "string").slice(0, 8), rlRot = 0, spinning = false;
+    const COLORS = ["#ffd6e0", "#d8ecff", "#e3f7d4", "#fff1c2", "#eadcff", "#ffe0cc", "#d4f3ef", "#f4e1d2"];
+    const label = (x) => (D[x] ? dn(x) : x);
+    function drawWheel(rot) {
+      const cv = $("rlCanvas"), g = cv.getContext("2d"), W = cv.width, R = W / 2 - 6;
+      g.clearRect(0, 0, W, W);
+      const n = rlItems.length;
+      if (!n) { g.fillStyle = "#eeeaf8"; g.beginPath(); g.arc(W / 2, W / 2, R, 0, Math.PI * 2); g.fill(); return; }
+      for (let i = 0; i < n; i++) {
+        const a0 = rot + (i / n) * Math.PI * 2 - Math.PI / 2, a1 = a0 + Math.PI * 2 / n;
+        g.fillStyle = COLORS[i % COLORS.length]; g.beginPath(); g.moveTo(W / 2, W / 2); g.arc(W / 2, W / 2, R, a0, a1); g.closePath(); g.fill();
+        g.strokeStyle = "#ffffff"; g.lineWidth = 3; g.stroke();
+        const mid = (a0 + a1) / 2, flip = Math.cos(mid) < 0;  // 왼쪽 절반은 글자가 뒤집히지 않게
+        g.save(); g.translate(W / 2, W / 2); g.rotate(flip ? mid + Math.PI : mid); g.textAlign = flip ? "left" : "right"; g.fillStyle = "#2a2240";
+        let fs = 30; g.font = `700 ${fs}px Pretendard Variable, Pretendard, sans-serif`;
+        const txt = (EMO[rlItems[i]] ? EMO[rlItems[i]] + " " : "") + label(rlItems[i]);
+        while (g.measureText(txt).width > R - 50 && fs > 16) { fs -= 2; g.font = `700 ${fs}px Pretendard Variable, Pretendard, sans-serif`; }
+        g.fillText(txt, flip ? -(R - 18) : R - 18, fs / 3); g.restore();
+      }
+      g.fillStyle = "#ffffff"; g.beginPath(); g.arc(W / 2, W / 2, 34, 0, Math.PI * 2); g.fill();
+    }
+    const rlRender = () => {
+      $("rlChips").replaceChildren(...rlItems.map((x, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label(x) + " ✕"; b.onclick = () => { rlItems.splice(i, 1); rlSave(); }; return b; }));
+      drawWheel(rlRot);
+    };
+    const rlSave = () => { store.set("mn_rl", rlItems); rlRender(); };
+    $("rlInput").placeholder = t("rl_ph");
+    $("rlForm").addEventListener("submit", (e) => { e.preventDefault(); const v = $("rlInput").value.trim(); if (!v || rlItems.length >= 8 || rlItems.includes(v)) return; const k = Object.keys(D).find((k) => k === v || dn(k) === v) || v; rlItems.push(k); $("rlInput").value = ""; rlSave(); });
+    $("rlFill").onclick = () => { for (const [x] of uniq(cat === "any" ? Object.keys(MENU) : [cat])) { if (rlItems.length >= 6) break; if (!rlItems.includes(x)) rlItems.push(x); } rlSave(); };
+    $("rlClear").onclick = () => { rlItems = []; rlSave(); };
+    $("rlSpin").onclick = () => {
+      if (spinning) return;
+      if (rlItems.length < 2) { $("rlMsg").textContent = t("rl_need"); return; }
+      $("rlMsg").textContent = "";
+      const n = rlItems.length, win = Math.floor(Math.random() * n);
+      // 바늘(위쪽) 아래에 win 칸 가운데가 오도록
+      const target = -((win + .5) / n) * Math.PI * 2;
+      const base = rlRot - (rlRot % (Math.PI * 2));
+      const end = base - Math.PI * 2 * 5 + target;
+      const finish = () => { rlRot = end % (Math.PI * 2); drawWheel(rlRot); spinning = false; const x = rlItems[win]; last = x; show(x, t("rl_win"), D[x] ? t("mn_cat_" + (Object.keys(MENU).find((c) => [...MENU[c].both, ...(MENU[c].dinner || []), ...(MENU[c].night || [])].includes(x)) || "any")) : ""); toTicket(); };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { rlRot = end; return finish(); }
+      spinning = true; const t0 = performance.now(), from = rlRot, dur = 3200;
+      const step = (now) => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); drawWheel(from + (end - from) * e); if (p < 1) requestAnimationFrame(step); else finish(); };
+      requestAnimationFrame(step);
+    };
+    rlRender();
+    setMode(mode);
+  }
+
+  // ---------- 지찬이·멤버들 메뉴 기록 (menu-log.json, 공식 콘텐츠만) ----------
+  (async () => {
+    try {
+      const log = await (await fetch("menu-log.json", { cache: "no-cache" })).json();
+      const nm = (w) => { const m = MEMBERS.find((x) => x.n === w); return m ? mname(m) : w; };
+      $("lgList").replaceChildren(...log.sort((a, b) => (a.date < b.date ? 1 : -1)).map((x) => {
+        const li = document.createElement("li");
+        const d = document.createElement("span"); d.className = "d"; d.textContent = x.date.slice(5).replace("-", "/");
+        const body = document.createElement("span"); body.textContent = `${nm(x.who)} · ${(EMO[x.menu] ? EMO[x.menu] + " " : "")}${D[x.menu] ? dn(x.menu) : x.menu}`;
+        const k = document.createElement("span"); k.className = "k"; k.textContent = t(x.kind === "ate" ? "lg_ate" : "lg_pick"); body.append(k);
+        const a = document.createElement("a"); a.textContent = t("fd_src"); a.target = "_blank"; a.rel = "noopener"; if (/^https:\/\//.test(x.src || "")) a.href = x.src;
+        li.append(d, body, a); return li;
+      }));
+    } catch (_) { $("lgSec").hidden = true; }
+  })();
   renderControls(); renderHist();
   show("김치찌개", t("mn_cat_kr"), t("mn_notes")[0], false);
 })();

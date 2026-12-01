@@ -361,6 +361,92 @@ async function board(req, env, url) {
   return json(req, { error: "not found" }, 404);
 }
 
+// ---------- 팬 추천 맛집 (menu.html) — 구글 로그인한 사람만 등록, 신고 3번이면 숨김 + 등록한 사람 30일 차단 ----------
+// '멤버 방문' 표시는 공식 출처 링크가 있고 관리자가 확인(verify)한 것만. 멤버 목격·실시간 위치 제보는 받지 않음
+const FOOD_MAP = /^https:\/\/(naver\.me|(m\.)?map\.naver\.com|kko\.to|(place\.)?map\.kakao\.com|maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i;
+const FOOD_SRC = /^https:\/\/((www\.|m\.)?(x|twitter|instagram|youtube)\.com|youtu\.be|weverse\.io)\//i;
+const foodPub = (r, me) => ({ id: r.id, name: r.name, area: r.area, scope: r.scope, menu: r.menu, map: r.map, note: r.note,
+  visit: r.verified ? r.visit_src : "", visitPending: !!(r.visit_src && !r.verified && me.admin), at: r.at, hidden: !!r.hidden,
+  mine: !!(me.uid && r.uid === me.uid) });
+async function food(req, env, url) {
+  if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
+  await schema(env);
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS food (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, area TEXT, scope TEXT, menu TEXT, map TEXT, note TEXT,
+    visit_src TEXT, verified INTEGER DEFAULT 0, uid TEXT, dev TEXT, hidden INTEGER DEFAULT 0, reports INTEGER DEFAULT 0, at INTEGER)`).run();
+  const me = await who(req, env);
+  const p = url.pathname;
+  if (p === "/food/list") {
+    const menu = clean(url.searchParams.get("menu"), 30);
+    let q = "SELECT * FROM food WHERE 1=1", args = [];
+    if (!me.admin) q += " AND hidden = 0";
+    if (menu) { q += " AND menu = ?"; args.push(menu); }
+    const rows = (await env.DB.prepare(q + " ORDER BY id DESC LIMIT 200").bind(...args).all()).results;
+    return json(req, { login: !!me.uid, admin: me.admin, banned: me.banned, items: rows.map((r) => foodPub(r, me)) });
+  }
+  // 오늘의 팬 픽: 로그인 없이, 기기당 하루 5개 (KST 날짜)
+  const kday = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+  if (p === "/food/picks") {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS food_picks (day TEXT, menu TEXT, dev TEXT, PRIMARY KEY (day, dev, menu))").run();
+    const rows = (await env.DB.prepare("SELECT menu, COUNT(*) AS n FROM food_picks WHERE day = ? GROUP BY menu ORDER BY n DESC, menu LIMIT 10").bind(kday).all()).results;
+    const mine = me.dev ? (await env.DB.prepare("SELECT menu FROM food_picks WHERE day = ? AND dev = ?").bind(kday, me.dev).all()).results.map((r) => r.menu) : [];
+    return json(req, { day: kday, top: rows, mine });
+  }
+  if (req.method !== "POST") return json(req, { error: "not found" }, 404);
+  const body = await req.json().catch(() => ({}));
+  if (p === "/food/pick") {
+    const menu = clean(body.menu, 30);
+    if (!menu || !me.dev || !/^[가-힣A-Za-z0-9 +·&-]+$/.test(menu)) return json(req, { error: "bad menu" }, 400);
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS food_picks (day TEXT, menu TEXT, dev TEXT, PRIMARY KEY (day, dev, menu))").run();
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM food_picks WHERE day = ? AND dev = ?").bind(kday, me.dev).first("n");
+    if (n >= 5) return json(req, { error: "limit" }, 429);
+    await env.DB.prepare("INSERT OR IGNORE INTO food_picks (day, menu, dev) VALUES (?, ?, ?)").bind(kday, menu, me.dev).run();
+    return json(req, { ok: true });
+  }
+  if (!me.uid) return json(req, { error: "login" }, 401);
+  if (me.banned) return json(req, { error: `신고가 많아 ${new Date(me.banned + 9 * 36e5).toISOString().slice(0, 10)}까지 등록할 수 없어요` }, 403);
+
+  if (p === "/food/add") {
+    const name = clean(body.name, 40), area = clean(body.area, 30), menu = clean(body.menu, 30), note = clean(body.note, 120);
+    const scope = body.scope === "global" ? "global" : "kr";
+    const map = clean(body.map, 300), src = clean(body.visit_src, 300);
+    if (!name || !area || !menu) return json(req, { error: "가게 이름·지역·메뉴를 써 주세요" }, 400);
+    if (!FOOD_MAP.test(map)) return json(req, { error: "지도 링크는 네이버·카카오·구글 지도 주소만 넣을 수 있어요" }, 400);
+    if (src && !FOOD_SRC.test(src)) return json(req, { error: "멤버 방문 출처는 공식 X·인스타·유튜브·위버스 링크만 넣을 수 있어요" }, 400);
+    if (PRIVATE.test(name + "\n" + area + "\n" + note)) return json(req, { error: "전화번호·계좌·메신저 아이디 같은 개인정보는 쓸 수 없어요" }, 400);
+    if (LINK.test(name + area + note)) return json(req, { error: "링크는 지도 링크 칸에만 넣어 주세요" }, 400);
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM food WHERE at > ? AND (uid = ? OR dev = ?)").bind(Date.now() - 864e5, me.uid, me.dev).first("n");
+    if (n >= 10 && !me.admin) return json(req, { error: "오늘은 더 등록할 수 없어요 (하루 10곳)" }, 429);
+    const r = await env.DB.prepare("INSERT INTO food (name, area, scope, menu, map, note, visit_src, uid, dev, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(name, area, scope, menu, map, note, src || null, me.uid, me.dev, Date.now()).run();
+    return json(req, { ok: true, id: r.meta.last_row_id });
+  }
+  const row = await env.DB.prepare("SELECT * FROM food WHERE id = ?").bind(Number(body.id)).first();
+  if (!row) return json(req, { error: "없는 맛집이에요" }, 404);
+  if (p === "/food/delete") {
+    if (!(me.admin || row.uid === me.uid)) return json(req, { error: "등록한 사람만 지울 수 있어요" }, 403);
+    await env.DB.prepare("DELETE FROM food WHERE id = ?").bind(row.id).run();
+    return json(req, { ok: true });
+  }
+  if (p === "/food/report") {
+    const reporter = `u:${me.uid}`;
+    if (row.uid === me.uid) return json(req, { error: "내가 등록한 곳은 신고할 수 없어요" }, 400);
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO reports (kind, target, who, at) VALUES ('f', ?, ?, ?)").bind(row.id, reporter, Date.now()).run();
+    if (!r.meta.changes) return json(req, { ok: true, already: true });
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM reports WHERE kind = 'f' AND target = ?").bind(row.id).first("n");
+    await env.DB.prepare(`UPDATE food SET reports = ? ${n >= 3 ? ", hidden = 1" : ""} WHERE id = ?`).bind(n, row.id).run();
+    if (n >= 3) await banAuthor(env, row, `맛집 신고 3회 (f${row.id})`);
+    return json(req, { ok: true, hidden: n >= 3 });
+  }
+  if (p === "/food/admin") {
+    if (!me.admin) return json(req, { error: "forbidden" }, 403);
+    const set = { hide: "hidden = 1", show: "hidden = 0", verify: "verified = 1", unverify: "verified = 0" }[body.action];
+    if (!set) return json(req, { error: "unknown action" }, 400);
+    await env.DB.prepare(`UPDATE food SET ${set} WHERE id = ?`).bind(row.id).run();
+    return json(req, { ok: true });
+  }
+  return json(req, { error: "not found" }, 404);
+}
+
 // ---------- X(트위터) 자동 글: 수집기가 초안을 만들고, 관리자가 tweet.html에서 확인 후 올림 ----------
 // secrets: TWEET_KEY(관리 비밀번호) · X_API_KEY · X_API_SECRET (+ 올릴 계정은 tweet.html의 'X 계정 연결', 또는 X_ACCESS_TOKEN·X_ACCESS_SECRET)
 const sameKey = async (a, b) => typeof a === "string" && !!b && a.length === b.length
@@ -760,6 +846,7 @@ export default {
     if (url.pathname === "/yt-hook") return youtubeHook(req, env);
     if (url.pathname === "/pc/mine") return myPhotocards(req, env);
     if (url.pathname.startsWith("/board/")) return board(req, env, url);
+    if (url.pathname.startsWith("/food/")) return food(req, env, url);
     if (url.pathname.startsWith("/tweet/")) return tweets(req, env, url);
     if (req.method === "GET" && url.pathname === "/yt-renew") { // 10분에 한 번만
       if (Date.now() - (Number(await env.SUBS.get("_renew_at")) || 0) < 600000) return json(req, { ok: true, skipped: "10분 안에 이미 갱신" });
