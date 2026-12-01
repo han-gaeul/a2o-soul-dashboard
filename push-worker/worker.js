@@ -368,6 +368,40 @@ const FOOD_SRC = /^https:\/\/((www\.|m\.)?(x|twitter|instagram|youtube)\.com|you
 const foodPub = (r, me) => ({ id: r.id, name: r.name, area: r.area, scope: r.scope, menu: r.menu, map: r.map, note: r.note,
   visit: r.verified ? r.visit_src : "", visitPending: !!(r.visit_src && !r.verified && me.admin), at: r.at, hidden: !!r.hidden,
   mine: !!(me.uid && r.uid === me.uid) });
+// 맛집 등록 폼의 가게 검색 — 국내: 카카오 로컬·네이버(API HUB) 지역 검색, 해외: 구글 Places Text Search(Pro) (키는 워커 Secret, 없는 건 건너뜀)
+// 사용자가 고른 한 곳만 폼에 채워지고 등록됨 — 검색 결과를 따로 쌓아 두지 않음
+async function foodSearch(env, q, scope, lang) {
+  const strip = (t) => String(t || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
+  const area2 = (a) => String(a || "").split(" ").slice(0, 2).join(" ");
+  const out = [];
+  if (scope === "kr") {
+    const [kk, nv] = await Promise.all([
+      env.KAKAO_REST_KEY ? fetch("https://dapi.kakao.com/v2/local/search/keyword.json?size=8&query=" + encodeURIComponent(q), { headers: { Authorization: "KakaoAK " + env.KAKAO_REST_KEY } }).then((r) => r.json()).catch(() => null) : null,
+      // 네이버 지역 검색: 2026-07 이후 신규 발급은 NAVER API HUB (헤더·주소가 개발자센터와 다름)
+      env.NAVER_HUB_KEY_ID ? fetch("https://naverapihub.apigw.ntruss.com/search/v1/local?display=5&query=" + encodeURIComponent(q), { headers: { "X-NCP-APIGW-API-KEY-ID": env.NAVER_HUB_KEY_ID, "X-NCP-APIGW-API-KEY": env.NAVER_HUB_KEY || "" } }).then((r) => r.json()).catch(() => null) : null,
+    ]);
+    for (const d of kk?.documents || []) {
+      const addr = d.road_address_name || d.address_name;
+      out.push({ name: d.place_name, addr, area: area2(addr), cat: String(d.category_name || "").split(" > ").pop(), map: String(d.place_url || "").replace(/^http:/, "https:"), src: "kakao" });
+    }
+    const key = (n, a) => strip(n).replace(/\s/g, "") + "|" + area2(a);
+    const seen = new Set(out.map((x) => key(x.name, x.addr)));
+    for (const d of nv?.items || []) {
+      const name = strip(d.title), addr = d.roadAddress || d.address;
+      if (seen.has(key(name, addr))) continue;
+      out.push({ name, addr, area: area2(addr), cat: String(d.category || "").split(">").pop(), map: "https://map.naver.com/p/search/" + encodeURIComponent(name + " " + addr), src: "naver" });
+    }
+  } else if (env.GOOGLE_PLACES_KEY) {
+    const r = await fetch("https://places.googleapis.com/v1/places:searchText", { method: "POST",
+      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": env.GOOGLE_PLACES_KEY, "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.googleMapsUri" },
+      body: JSON.stringify({ textQuery: q, pageSize: 8, languageCode: lang }) }).then((x) => x.json()).catch(() => null);
+    for (const d of r?.places || []) {
+      const parts = String(d.formattedAddress || "").split(",").map((x) => x.trim()).filter(Boolean);
+      out.push({ name: d.displayName?.text || "", addr: d.formattedAddress || "", area: parts.slice(-2).join(", "), cat: "", map: d.googleMapsUri, src: "google" });
+    }
+  }
+  return out.filter((x) => x.name && FOOD_MAP.test(x.map || "")).slice(0, 10);
+}
 async function food(req, env, url) {
   if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
   await schema(env);
@@ -390,6 +424,12 @@ async function food(req, env, url) {
     const rows = (await env.DB.prepare("SELECT menu, COUNT(*) AS n FROM food_picks WHERE day = ? GROUP BY menu ORDER BY n DESC, menu LIMIT 10").bind(kday).all()).results;
     const mine = me.dev ? (await env.DB.prepare("SELECT menu FROM food_picks WHERE day = ? AND dev = ?").bind(kday, me.dev).all()).results.map((r) => r.menu) : [];
     return json(req, { day: kday, top: rows, mine });
+  }
+  if (p === "/food/search") {
+    if (!me.uid) return json(req, { error: "login" }, 401);  // 검색 한도 보호: 로그인한 사람만
+    const q = clean(url.searchParams.get("q"), 40);
+    if (!q) return json(req, { items: [] });
+    return json(req, { items: await foodSearch(env, q, url.searchParams.get("scope") === "global" ? "global" : "kr", url.searchParams.get("lang") || "ko") });
   }
   if (req.method !== "POST") return json(req, { error: "not found" }, 404);
   const body = await req.json().catch(() => ({}));

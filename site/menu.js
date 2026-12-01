@@ -391,6 +391,32 @@
       };
       box.replaceChildren(b);
     };
+    // 가게 검색 → 고르면 이름·지역·지도 링크 채움 (국내 카카오·네이버, 해외 구글)
+    $("fdQ").placeholder = t("fd_q_ph");
+    const fdSearch = async () => {
+      const q = $("fdQ").value.trim(); if (!q) return;
+      if (!gtok()) { $("fdQMsg").textContent = t("fd_q_login"); return; }
+      $("fdQMsg").textContent = t("fd_loading"); $("fdQList").replaceChildren();
+      try {
+        const j = await api(`/food/search?scope=${fscope}&lang=${LANG}&q=${encodeURIComponent(q)}`);
+        const items = j.items || [];
+        $("fdQMsg").textContent = items.length ? (fscope === "global" ? "Powered by Google" : "") : t("fd_q_none");
+        $("fdQList").replaceChildren(...items.map((x) => {
+          const li = mk("li"), b = mk("button"); b.type = "button";
+          const top = mk("b", "", x.name); top.append(mk("span", "srcb " + x.src, t("fd_src_" + x.src)));
+          b.append(top, mk("small", "", [x.cat, x.addr].filter(Boolean).join(" · ")));
+          b.onclick = () => {
+            $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdMapUrl").value = x.map;
+            $("fdQList").querySelectorAll("button").forEach((y) => y.setAttribute("aria-pressed", y === b));
+          };
+          li.append(b); return li;
+        }));
+      } catch (e) { $("fdQMsg").textContent = e.message; }
+    };
+    $("fdQBtn").onclick = fdSearch;
+    $("fdQ").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); fdSearch(); } });
+    document.querySelectorAll("#fdFormScope button").forEach((b) => b.addEventListener("click", () => { $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; }));
+
     $("fdAdd").onclick = () => {
       $("fdErr").textContent = ""; setScope(scope); loginBox();
       if (cur && D[cur.menu]) sel.value = cur.menu;
