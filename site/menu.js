@@ -392,9 +392,32 @@
       box.replaceChildren(b);
     };
     // 가게 검색 → 고르면 이름·지역·지도 링크 채움 (국내 카카오·네이버, 해외 구글)
-    $("fdQ").placeholder = t("fd_q_ph");
+    $("fdQ").placeholder = t("fd_q_ph2");
+    // 단계: 1) 가게 고르기(검색 또는 직접 입력) → 2) 메뉴·한 줄 추천
+    const MAPRE = /^https:\/\/(naver\.me|(m\.)?map\.naver\.com|kko\.to|(place\.)?map\.kakao\.com|maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i;
+    const step = (st) => {
+      $("fdStep1").hidden = st !== "search";
+      $("fdPicked").hidden = st !== "picked";
+      $("fdManual").hidden = st !== "manual";
+      $("fdStep2").hidden = st === "search";
+      $("fdSubmit").disabled = st === "search";
+      $("fdErr").textContent = "";
+    };
+    const pickPlace = (x) => {
+      $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdMapUrl").value = x.map;
+      // 가게 업종·이름에 메뉴 이름이 들어 있으면 그 메뉴를 미리 골라 둠 (예: 칼국수집 → 칼국수)
+      const hit = Object.keys(D).filter((k) => (x.cat + " " + x.name).includes(k)).sort((a, b) => b.length - a.length)[0];
+      if (hit) { sel.value = hit; $("fdMenuOther").hidden = true; }
+      $("fdPickedName").textContent = x.name; $("fdPickedSub").textContent = [x.area || x.addr, x.cat].filter(Boolean).join(" · ");
+      step("picked");
+    };
+    const goManual = (mapUrl) => { $("fdName").value = ""; $("fdArea").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); (mapUrl ? $("fdName") : $("fdName")).focus(); };
+    $("fdManualBtn").onclick = () => goManual("");
+    $("fdBackSearch").onclick = () => step("search");
+    $("fdRepick").onclick = () => step("search");
     const fdSearch = async () => {
       const q = $("fdQ").value.trim(); if (!q) return;
+      if (MAPRE.test(q)) { goManual(q); return; }  // 지도 링크를 붙여 넣었으면 바로 직접 입력으로
       if (!gtok()) { $("fdQMsg").textContent = t("fd_q_login"); return; }
       $("fdQMsg").textContent = t("fd_loading"); $("fdQList").replaceChildren();
       try {
@@ -405,23 +428,29 @@
           const li = mk("li"), b = mk("button"); b.type = "button";
           const top = mk("b", "", x.name); top.append(mk("span", "srcb " + x.src, t("fd_src_" + x.src)));
           b.append(top, mk("small", "", [x.cat, x.addr].filter(Boolean).join(" · ")));
-          b.onclick = () => {
-            $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdMapUrl").value = x.map;
-            $("fdQList").querySelectorAll("button").forEach((y) => y.setAttribute("aria-pressed", y === b));
-          };
+          b.onclick = () => pickPlace(x);
           li.append(b); return li;
         }));
       } catch (e) { $("fdQMsg").textContent = e.message; }
     };
     $("fdQBtn").onclick = fdSearch;
     $("fdQ").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); fdSearch(); } });
+    // 국내는 치는 대로 검색 (구글은 유료라 엔터·버튼으로만)
+    let qTimer = 0;
+    $("fdQ").addEventListener("input", () => {
+      clearTimeout(qTimer);
+      const v = $("fdQ").value.trim();
+      if (MAPRE.test(v)) return goManual(v);
+      if (fscope === "kr" && v.length >= 2) qTimer = setTimeout(fdSearch, 500);
+    });
     document.querySelectorAll("#fdFormScope button").forEach((b) => b.addEventListener("click", () => { $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; }));
 
     $("fdAdd").onclick = () => {
-      $("fdErr").textContent = ""; setScope(scope); loginBox();
+      $("fdForm").reset(); $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; step("search");
+      setScope(scope); loginBox();
       if (cur && D[cur.menu]) sel.value = cur.menu;
       $("fdMenuOther").hidden = sel.value !== "__other";
-      dlg.showModal();
+      dlg.showModal(); setTimeout(() => $("fdQ").focus(), 50);
     };
     $("fdCancel").onclick = () => dlg.close();
     $("fdForm").addEventListener("submit", async (e) => {

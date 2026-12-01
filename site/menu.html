@@ -133,6 +133,16 @@
   .fd-qlist small { font-size: 12px; color: var(--muted); }
   .fd-qlist .srcb { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; margin-left: 6px; color: #fff; vertical-align: 2px; }
   .srcb.kakao { background: #3c1e1e; } .srcb.naver { background: #03c75a; } .srcb.google { background: #4285f4; }
+  .fd-step { display: grid; gap: 10px; }
+  .fd-stepT { margin: 0; font-size: 15px; font-weight: 700; }
+  .fd-link { font: inherit; font-size: 13px; justify-self: start; background: none; border: 0; padding: 0; color: var(--chip-fg); font-weight: 700; cursor: pointer; }
+  .fd-picked { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--chip); }
+  .fd-picked div { display: grid; gap: 2px; min-width: 0; }
+  .fd-picked b { font-size: 16px; }
+  .fd-picked small { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  .fd-more-opt summary { font-size: 13px; color: var(--muted); cursor: pointer; }
+  .fd-more-opt label { margin-top: 8px; }
+  .mn .fd-dlg .share .fd-submit:disabled { opacity: .45; cursor: default; }
   .mn footer { font-size: 12px; color: var(--muted); text-align: center; }
 </style>
 </head>
@@ -237,25 +247,39 @@
   </section>
 
   <dialog class="fd-dlg" id="fdDlg">
-    <form id="fdForm" method="dialog">
+    <form id="fdForm" method="dialog" novalidate>
       <h2 data-mn="fd_add_title">맛집 추천하기</h2>
       <div id="fdLoginBox"></div>
-      <div class="seg two" id="fdFormScope"><button type="button" data-s="kr" aria-pressed="true" data-mn="fd_kr">국내</button><button type="button" data-s="global" aria-pressed="false" data-mn="fd_global">해외</button></div>
-      <div class="fd-search">
-        <div class="rl-add"><input id="fdQ" maxlength="40" autocomplete="off" enterkeyhint="search"><button type="button" id="fdQBtn" data-mn="fd_q_btn">검색</button></div>
+      <div class="fd-step" id="fdStep1">
+        <p class="fd-stepT" data-mn="fd_s1">1. 어떤 가게예요?</p>
+        <div class="seg two" id="fdFormScope"><button type="button" data-s="kr" aria-pressed="true" data-mn="fd_kr">국내</button><button type="button" data-s="global" aria-pressed="false" data-mn="fd_global">해외</button></div>
+        <div class="rl-add"><input id="fdQ" maxlength="300" autocomplete="off" enterkeyhint="search"><button type="button" id="fdQBtn" data-mn="fd_q_btn">검색</button></div>
         <ul class="fd-qlist" id="fdQList"></ul>
         <p class="fd-msg" id="fdQMsg" style="margin:0"></p>
+        <button type="button" class="fd-link" id="fdManualBtn" data-mn="fd_manual">검색에 없어요 · 직접 입력</button>
       </div>
-      <label><span data-mn="fd_name">가게 이름</span><input id="fdName" maxlength="40" required></label>
-      <label><span data-mn="fd_area">지역</span><input id="fdArea" maxlength="30" required></label>
-      <label><span data-mn="fd_menu">메뉴</span><select id="fdMenu"></select></label>
-      <input id="fdMenuOther" maxlength="30" hidden>
-      <label><span data-mn="fd_map">지도 링크</span><input id="fdMapUrl" type="url" inputmode="url" required></label>
-      <label><span data-mn="fd_note">한 줄 추천 (선택)</span><input id="fdNote" maxlength="120"></label>
-      <label><span data-mn="fd_visit">멤버가 다녀간 곳이면 공식 출처 링크 (선택)</span><input id="fdVisit" type="url" inputmode="url"></label>
-      <p class="fd-rules" data-mn="fd_rules"></p>
+      <div class="fd-picked" id="fdPicked" hidden>
+        <div><b id="fdPickedName"></b><small id="fdPickedSub"></small></div>
+        <button type="button" class="fd-link" id="fdRepick" data-mn="fd_repick">다시 고르기</button>
+      </div>
+      <div class="fd-step" id="fdManual" hidden>
+        <button type="button" class="fd-link" id="fdBackSearch" data-mn="fd_back_search">← 검색으로</button>
+        <label><span data-mn="fd_name">가게 이름</span><input id="fdName" maxlength="40"></label>
+        <label><span data-mn="fd_area">지역</span><input id="fdArea" maxlength="30"></label>
+        <label><span data-mn="fd_map">지도 링크</span><input id="fdMapUrl" type="url" inputmode="url"></label>
+      </div>
+      <div class="fd-step" id="fdStep2" hidden>
+        <p class="fd-stepT" data-mn="fd_s2">2. 어떤 메뉴를 추천해요?</p>
+        <label><span data-mn="fd_menu">메뉴</span><select id="fdMenu"></select></label>
+        <input id="fdMenuOther" maxlength="30" hidden>
+        <label><span data-mn="fd_note">한 줄 추천 (선택)</span><input id="fdNote" maxlength="120"></label>
+        <details class="fd-more-opt"><summary data-mn="fd_visit_sum">멤버가 다녀간 곳이에요 (선택)</summary>
+          <label><span data-mn="fd_visit">멤버가 다녀간 곳이면 공식 출처 링크 (선택)</span><input id="fdVisit" type="url" inputmode="url"></label>
+        </details>
+        <p class="fd-rules" data-mn="fd_rules"></p>
+      </div>
       <p class="fd-err" id="fdErr" role="alert"></p>
-      <div class="share"><button type="button" id="fdCancel" data-mn="fd_cancel">취소</button><button type="submit" id="fdSubmit" class="fd-submit" data-mn="fd_submit">등록</button></div>
+      <div class="share"><button type="button" id="fdCancel" data-mn="fd_cancel">취소</button><button type="submit" id="fdSubmit" class="fd-submit" data-mn="fd_submit" disabled>등록</button></div>
     </form>
   </dialog>
 
