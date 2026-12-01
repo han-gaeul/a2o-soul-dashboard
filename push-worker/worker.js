@@ -469,7 +469,9 @@ async function foodResolve(env, link, lang, hint, admin) {
         id = (hay2.match(/place\.map\.kakao\.com\/(?:m\/)?(\d+)/) || [])[1];
       }
     }
-    name = id ? await og(`https://place.map.kakao.com/${id}`) : await og(u, html || null);
+    // place.map.kakao.com은 서버 요청을 403으로 막음 → map.kakao.com/?itemId= 페이지에 이름(og:title)·주소(og:description)가 있음
+    if (id) { for (const pg of [`https://map.kakao.com/?itemId=${id}`, `https://place.map.kakao.com/${id}`]) { name = await og(pg); if (name) break; } }
+    else name = await og(u, html || null);
   }
   // 앱 '공유'로 붙여 넣은 글에 가게 이름이 있으면 그걸 우선
   const h0 = String(hint || "").trim();
