@@ -368,7 +368,7 @@ const FOOD_SRC = /^https:\/\/((www\.|m\.)?(x|twitter|instagram|youtube)\.com|you
 const foodPub = (r, me) => ({ id: r.id, name: r.name, area: r.area, scope: r.scope, menu: r.menu, map: r.map, note: r.note,
   visit: r.verified ? r.visit_src : "", visitPending: !!(r.visit_src && !r.verified && me.admin), at: r.at, hidden: !!r.hidden,
   mine: !!(me.uid && r.uid === me.uid) });
-// 맛집 등록 폼의 가게 검색 — 국내: 카카오·네이버 지역 검색, 해외: 구글 장소 검색 (키는 워커 Secret, 없는 건 건너뜀)
+// 맛집 등록 폼의 가게 검색 — 국내: 카카오 로컬·네이버(API HUB) 지역 검색, 해외: 구글 Places Text Search(Pro) (키는 워커 Secret, 없는 건 건너뜀)
 // 사용자가 고른 한 곳만 폼에 채워지고 등록됨 — 검색 결과를 따로 쌓아 두지 않음
 async function foodSearch(env, q, scope, lang) {
   const strip = (t) => String(t || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
@@ -377,7 +377,8 @@ async function foodSearch(env, q, scope, lang) {
   if (scope === "kr") {
     const [kk, nv] = await Promise.all([
       env.KAKAO_REST_KEY ? fetch("https://dapi.kakao.com/v2/local/search/keyword.json?size=8&query=" + encodeURIComponent(q), { headers: { Authorization: "KakaoAK " + env.KAKAO_REST_KEY } }).then((r) => r.json()).catch(() => null) : null,
-      env.NAVER_CLIENT_ID ? fetch("https://openapi.naver.com/v1/search/local.json?display=5&query=" + encodeURIComponent(q), { headers: { "X-Naver-Client-Id": env.NAVER_CLIENT_ID, "X-Naver-Client-Secret": env.NAVER_CLIENT_SECRET || "" } }).then((r) => r.json()).catch(() => null) : null,
+      // 네이버 지역 검색: 2026-07 이후 신규 발급은 NAVER API HUB (헤더·주소가 개발자센터와 다름)
+      env.NAVER_HUB_KEY_ID ? fetch("https://naverapihub.apigw.ntruss.com/search/v1/local?display=5&query=" + encodeURIComponent(q), { headers: { "X-NCP-APIGW-API-KEY-ID": env.NAVER_HUB_KEY_ID, "X-NCP-APIGW-API-KEY": env.NAVER_HUB_KEY || "" } }).then((r) => r.json()).catch(() => null) : null,
     ]);
     for (const d of kk?.documents || []) {
       const addr = d.road_address_name || d.address_name;
