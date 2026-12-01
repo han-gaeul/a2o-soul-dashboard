@@ -317,11 +317,19 @@
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const safe = (u) => (/^https:\/\//.test(u || "") ? u : "");
     const menuName = (m) => (D[m] ? dn(m) : m);
+    // 맛집 음식 종류 (예전 글은 메뉴 사전에서 추정)
+    const KINDS = ["kr", "cn", "jp", "west", "snack", "sea", "etc"];
+    const KEMO = { kr: "🍚", cn: "🥟", jp: "🍣", west: "🍝", snack: "🍢", sea: "🍜", etc: "🍴" };
+    const kindOf = (m) => Object.keys(MENU).find((c) => Object.values(MENU[c]).some((l) => l.includes(m))) || "";
+    const kindLabel = (k) => (KEMO[k] || "") + " " + t(k === "etc" ? "fd_kind_etc" : "mn_cat_" + k);
     function row(it) {
       const li = mk("li", it.hidden ? "hid" : "");
       const top = mk("div"); top.append(mk("span", "nm", it.name));
       if (it.visit) { top.append(" "); top.append(mk("span", "badge", t("fd_visit_badge"))); }
-      li.append(top, mk("div", "sub", `${it.area} · ${menuName(it.menu)}`));
+      const sub = mk("div", "sub"); const k = it.kind || kindOf(it.menu);
+      if (KINDS.includes(k)) sub.append(mk("span", "kind", kindLabel(k)));
+      sub.append(`${it.area} · ${menuName(it.menu)}`);
+      li.append(top, sub);
       if (it.note) li.append(mk("div", "note", it.note));
       const acts = mk("div", "acts");
       const a = mk("a", "", t("fd_map_link")); a.href = safe(it.map); a.target = "_blank"; a.rel = "noopener nofollow"; acts.append(a);
@@ -368,6 +376,11 @@
     // 메뉴는 직접 입력. 사전에 있는 메뉴 이름과 같으면 그 메뉴로 묶임 (필터·이모지)
     sel.placeholder = t("fd_menu_ph");
     const menuKey = (v) => Object.keys(D).find((k) => k === v || dn(k) === v) || v;
+    let fkind = "";
+    const setKind = (k) => { fkind = k; document.querySelectorAll("#fdKinds button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k)); };
+    $("fdKinds").replaceChildren(...KINDS.map((k) => { const b = mk("button", "", kindLabel(k)); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-pressed", "false"); b.onclick = () => setKind(k); return b; }));
+    // 사전에 있는 메뉴를 쓰면 종류 자동 선택 (안 골랐을 때만)
+    sel.addEventListener("input", () => { const k = kindOf(menuKey(sel.value.trim())); if (k && !fkind) setKind(k); });
     const setScope = (v) => { fscope = v; document.querySelectorAll("#fdFormScope button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === v)); $("fdArea").placeholder = t(v === "kr" ? "fd_area_ph_kr" : "fd_area_ph_global"); };
     document.querySelectorAll("#fdFormScope button").forEach((b) => { b.onclick = () => setScope(b.dataset.s); });
     $("fdMapUrl").placeholder = t("fd_map_ph");
@@ -465,7 +478,7 @@
     document.querySelectorAll("#fdFormScope button").forEach((b) => b.addEventListener("click", () => { $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; }));
 
     $("fdAdd").onclick = () => {
-      $("fdForm").reset(); $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; step("search");
+      $("fdForm").reset(); setKind(""); $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; step("search");
       setScope(scope); loginBox();
       dlg.showModal(); setTimeout(() => $("fdQ").focus(), 50);
     };
@@ -474,8 +487,9 @@
       e.preventDefault();
       if (!gtok()) { $("fdErr").textContent = t("fd_need_login"); return; }
       const menu = menuKey(sel.value.trim());
-      const body = { name: $("fdName").value.trim(), area: $("fdArea").value.trim(), scope: fscope, menu, map: $("fdMapUrl").value.trim(), note: $("fdNote").value.trim(), visit_src: $("fdVisit").value.trim() };
+      const body = { name: $("fdName").value.trim(), area: $("fdArea").value.trim(), scope: fscope, menu, kind: fkind, map: $("fdMapUrl").value.trim(), note: $("fdNote").value.trim(), visit_src: $("fdVisit").value.trim() };
       if (!body.name || !body.area || !body.menu || !body.map) { $("fdErr").textContent = t("fd_need"); return; }
+      if (!body.kind) { $("fdErr").textContent = t("fd_need_kind"); return; }
       $("fdSubmit").disabled = true;
       try { await api("/food/add", body); dlg.close(); $("fdForm").reset(); scope = fscope; $("mnMsg").textContent = t("fd_done"); load(); }
       catch (er) { $("fdErr").textContent = er.message; }

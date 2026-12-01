@@ -365,7 +365,7 @@ async function board(req, env, url) {
 // '멤버 방문' 표시는 공식 출처 링크가 있고 관리자가 확인(verify)한 것만. 멤버 목격·실시간 위치 제보는 받지 않음
 const FOOD_MAP = /^https:\/\/(naver\.me|(m\.)?map\.naver\.com|kko\.to|(place\.)?map\.kakao\.com|maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i;
 const FOOD_SRC = /^https:\/\/((www\.|m\.)?(x|twitter|instagram|youtube)\.com|youtu\.be|weverse\.io)\//i;
-const foodPub = (r, me) => ({ id: r.id, name: r.name, area: r.area, scope: r.scope, menu: r.menu, map: r.map, note: r.note,
+const foodPub = (r, me) => ({ id: r.id, name: r.name, area: r.area, scope: r.scope, menu: r.menu, kind: r.kind || "", map: r.map, note: r.note,
   visit: r.verified ? r.visit_src : "", visitPending: !!(r.visit_src && !r.verified && me.admin), at: r.at, hidden: !!r.hidden,
   mine: !!(me.uid && r.uid === me.uid) });
 // 맛집 등록 폼의 가게 검색 — 국내: 카카오 로컬·네이버(API HUB) 지역 검색, 해외: 구글 Places Text Search(Pro) (키는 워커 Secret, 없는 건 건너뜀)
@@ -446,6 +446,7 @@ async function food(req, env, url) {
   await schema(env);
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS food (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, area TEXT, scope TEXT, menu TEXT, map TEXT, note TEXT,
     visit_src TEXT, verified INTEGER DEFAULT 0, uid TEXT, dev TEXT, hidden INTEGER DEFAULT 0, reports INTEGER DEFAULT 0, at INTEGER)`).run();
+  await env.DB.prepare("ALTER TABLE food ADD COLUMN kind TEXT").run().catch(() => {});  // 음식 종류(한식·중식…) — 이미 있으면 무시
   const me = await who(req, env);
   const p = url.pathname;
   if (p === "/food/list") {
@@ -490,6 +491,7 @@ async function food(req, env, url) {
 
   if (p === "/food/add") {
     const name = clean(body.name, 40), area = clean(body.area, 30), menu = clean(body.menu, 30), note = clean(body.note, 120);
+    const kind = ["kr", "cn", "jp", "west", "snack", "sea", "etc"].includes(body.kind) ? body.kind : null;
     const scope = body.scope === "global" ? "global" : "kr";
     const map = clean(body.map, 300), src = clean(body.visit_src, 300);
     if (!name || !area || !menu) return json(req, { error: "가게 이름·지역·메뉴를 써 주세요" }, 400);
@@ -499,8 +501,8 @@ async function food(req, env, url) {
     if (LINK.test(name + area + note)) return json(req, { error: "링크는 지도 링크 칸에만 넣어 주세요" }, 400);
     const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM food WHERE at > ? AND (uid = ? OR dev = ?)").bind(Date.now() - 864e5, me.uid, me.dev).first("n");
     if (n >= 10 && !me.admin) return json(req, { error: "오늘은 더 등록할 수 없어요 (하루 10곳)" }, 429);
-    const r = await env.DB.prepare("INSERT INTO food (name, area, scope, menu, map, note, visit_src, uid, dev, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(name, area, scope, menu, map, note, src || null, me.uid, me.dev, Date.now()).run();
+    const r = await env.DB.prepare("INSERT INTO food (name, area, scope, menu, kind, map, note, visit_src, uid, dev, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(name, area, scope, menu, kind, map, note, src || null, me.uid, me.dev, Date.now()).run();
     return json(req, { ok: true, id: r.meta.last_row_id });
   }
   const row = await env.DB.prepare("SELECT * FROM food WHERE id = ?").bind(Number(body.id)).first();
