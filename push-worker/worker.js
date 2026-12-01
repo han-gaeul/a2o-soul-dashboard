@@ -402,6 +402,35 @@ async function foodSearch(env, q, scope, lang) {
   }
   return out.filter((x) => x.name && FOOD_MAP.test(x.map || "")).slice(0, 10);
 }
+// 지도 공유 링크(naver.me·kko.to·maps.app.goo.gl 등) → 가게 이름·지역
+// 짧은 링크는 리다이렉트를 따라가고, 이름은 주소(구글) 또는 페이지 og:title(네이버·카카오)에서 읽은 뒤 장소 검색으로 지역을 찾음
+async function foodResolve(env, link, lang) {
+  if (!FOOD_MAP.test(link)) return { error: "map" };
+  const UA = { "User-Agent": "Mozilla/5.0 (compatible; a2osoul-tracker/1.0)" };
+  let u = link;
+  for (let i = 0; i < 6; i++) {
+    const r = await fetch(u, { redirect: "manual", headers: UA }).catch(() => null);
+    const loc = r && r.status >= 300 && r.status < 400 ? r.headers.get("location") : null;
+    if (!loc) break;
+    u = new URL(loc, u).toString();
+  }
+  let name = "", scope = "kr";
+  const og = async (page) => {
+    const html = await fetch(page, { headers: UA }).then((r) => r.text()).catch(() => "");
+    const m = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)/i) || html.match(/<title>([^<]+)/i);
+    return m ? m[1].replace(/&amp;/g, "&").replace(/\s*[:|\-]\s*(네이버.*|NAVER.*|카카오맵.*|Kakao.*)$/i, "").trim() : "";
+  };
+  const g = u.match(/google\.[a-z.]+\/maps\/place\/([^/@?]+)/i);
+  if (g) { name = decodeURIComponent(g[1].replace(/\+/g, " ")); scope = /대한민국|South Korea|Korea/i.test(decodeURIComponent(u)) ? "kr" : "global"; }
+  else if (/naver\.com/i.test(u)) {
+    const id = (u.match(/place\/(\d+)/) || u.match(/[?&]pinId=(\d+)/) || [])[1];
+    name = id ? await og(`https://m.place.naver.com/place/${id}/home`) : "";
+  } else if (/kakao\.com/i.test(u)) name = await og(u);
+  if (!name) return { map: link };
+  const hits = await foodSearch(env, name, scope, lang).catch(() => []);
+  const h = hits[0];
+  return { map: link, name, area: h ? h.area : "", cat: h ? h.cat : "", scope };
+}
 async function food(req, env, url) {
   if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
   await schema(env);
@@ -424,6 +453,10 @@ async function food(req, env, url) {
     const rows = (await env.DB.prepare("SELECT menu, COUNT(*) AS n FROM food_picks WHERE day = ? GROUP BY menu ORDER BY n DESC, menu LIMIT 10").bind(kday).all()).results;
     const mine = me.dev ? (await env.DB.prepare("SELECT menu FROM food_picks WHERE day = ? AND dev = ?").bind(kday, me.dev).all()).results.map((r) => r.menu) : [];
     return json(req, { day: kday, top: rows, mine });
+  }
+  if (p === "/food/resolve") {
+    if (!me.uid) return json(req, { error: "login" }, 401);
+    return json(req, await foodResolve(env, clean(url.searchParams.get("url"), 300), url.searchParams.get("lang") || "ko"));
   }
   if (p === "/food/search") {
     if (!me.uid) return json(req, { error: "login" }, 401);  // 검색 한도 보호: 로그인한 사람만

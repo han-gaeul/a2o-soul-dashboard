@@ -403,15 +403,33 @@
       $("fdSubmit").disabled = st === "search";
       $("fdErr").textContent = "";
     };
+    // 메뉴 미리 고르기: 가게 이름·업종에 메뉴 이름이 있으면 그 메뉴, 없으면 업종을 '직접 입력'에 채움
+    const guessMenu = (name, cat) => {
+      const hit = Object.keys(D).filter((k) => `${cat || ""} ${name || ""}`.includes(k)).sort((a, b) => b.length - a.length)[0];
+      if (hit) { sel.value = hit; $("fdMenuOther").hidden = true; return; }
+      const c = String(cat || "").trim();
+      if (c && !/음식점|식당|한식|중식|일식|양식|레스토랑|Restaurant/i.test(c)) { sel.value = "__other"; $("fdMenuOther").hidden = false; $("fdMenuOther").value = c.slice(0, 30); }
+    };
     const pickPlace = (x) => {
       $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdMapUrl").value = x.map;
-      // 가게 업종·이름에 메뉴 이름이 들어 있으면 그 메뉴를 미리 골라 둠 (예: 칼국수집 → 칼국수)
-      const hit = Object.keys(D).filter((k) => (x.cat + " " + x.name).includes(k)).sort((a, b) => b.length - a.length)[0];
-      if (hit) { sel.value = hit; $("fdMenuOther").hidden = true; }
+      guessMenu(x.name, x.cat);
       $("fdPickedName").textContent = x.name; $("fdPickedSub").textContent = [x.area || x.addr, x.cat].filter(Boolean).join(" · ");
       step("picked");
     };
-    const goManual = (mapUrl) => { $("fdName").value = ""; $("fdArea").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); (mapUrl ? $("fdName") : $("fdName")).focus(); };
+    const goManual = (mapUrl) => {
+      $("fdName").value = ""; $("fdArea").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); $("fdName").focus();
+      if (!mapUrl || !gtok()) return;
+      // 붙여 넣은 지도 링크에서 가게 이름·지역 읽어 오기 (못 읽으면 직접 입력)
+      $("fdErr").textContent = t("fd_resolving");
+      api(`/food/resolve?lang=${LANG}&url=${encodeURIComponent(mapUrl)}`).then((j) => {
+        if ($("fdMapUrl").value !== mapUrl) return;
+        $("fdErr").textContent = j.name ? "" : t("fd_resolve_fail");
+        if (j.name && !$("fdName").value) $("fdName").value = j.name.slice(0, 40);
+        if (j.area && !$("fdArea").value) $("fdArea").value = j.area.slice(0, 30);
+        if (j.scope && j.scope !== fscope) setScope(j.scope);
+        if (j.name) guessMenu(j.name, j.cat);
+      }).catch(() => { $("fdErr").textContent = t("fd_resolve_fail"); });
+    };
     $("fdManualBtn").onclick = () => goManual("");
     $("fdBackSearch").onclick = () => step("search");
     $("fdRepick").onclick = () => step("search");
