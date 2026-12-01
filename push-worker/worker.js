@@ -383,8 +383,25 @@ async function food(req, env, url) {
     const rows = (await env.DB.prepare(q + " ORDER BY id DESC LIMIT 200").bind(...args).all()).results;
     return json(req, { login: !!me.uid, admin: me.admin, banned: me.banned, items: rows.map((r) => foodPub(r, me)) });
   }
+  // 오늘의 팬 픽: 로그인 없이, 기기당 하루 5개 (KST 날짜)
+  const kday = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+  if (p === "/food/picks") {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS food_picks (day TEXT, menu TEXT, dev TEXT, PRIMARY KEY (day, dev, menu))").run();
+    const rows = (await env.DB.prepare("SELECT menu, COUNT(*) AS n FROM food_picks WHERE day = ? GROUP BY menu ORDER BY n DESC, menu LIMIT 10").bind(kday).all()).results;
+    const mine = me.dev ? (await env.DB.prepare("SELECT menu FROM food_picks WHERE day = ? AND dev = ?").bind(kday, me.dev).all()).results.map((r) => r.menu) : [];
+    return json(req, { day: kday, top: rows, mine });
+  }
   if (req.method !== "POST") return json(req, { error: "not found" }, 404);
   const body = await req.json().catch(() => ({}));
+  if (p === "/food/pick") {
+    const menu = clean(body.menu, 30);
+    if (!menu || !me.dev || !/^[가-힣A-Za-z0-9 +·&-]+$/.test(menu)) return json(req, { error: "bad menu" }, 400);
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS food_picks (day TEXT, menu TEXT, dev TEXT, PRIMARY KEY (day, dev, menu))").run();
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM food_picks WHERE day = ? AND dev = ?").bind(kday, me.dev).first("n");
+    if (n >= 5) return json(req, { error: "limit" }, 429);
+    await env.DB.prepare("INSERT OR IGNORE INTO food_picks (day, menu, dev) VALUES (?, ?, ?)").bind(kday, menu, me.dev).run();
+    return json(req, { ok: true });
+  }
   if (!me.uid) return json(req, { error: "login" }, 401);
   if (me.banned) return json(req, { error: `신고가 많아 ${new Date(me.banned + 9 * 36e5).toISOString().slice(0, 10)}까지 등록할 수 없어요` }, 403);
 

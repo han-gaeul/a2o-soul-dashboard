@@ -95,6 +95,36 @@
   .mn .fd-dlg .share .fd-submit { background: var(--accent-bg); color: #fff; border-color: var(--accent-bg); }
   .fd-login { font: inherit; font-weight: 700; padding: 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; width: 100%; }
   @media (prefers-color-scheme: dark) { .fd-list .badge { color: #ffd36b; background: #3a2c12; } }
+  .mn .modes { margin-top: -4px; }
+  .mv-intro { margin: 0; font-size: 14px; color: var(--muted); }
+  .wc-round { font-size: 13px; font-weight: 700; color: var(--chip-fg); text-align: center; margin-bottom: 8px; }
+  .wc-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; }
+  .wc-pick { font: inherit; display: grid; place-items: center; gap: 6px; min-height: 120px; padding: 14px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--ticket); color: var(--text); cursor: pointer; font-size: 17px; font-weight: 800; word-break: keep-all; }
+  .wc-pick i { font-style: normal; font-size: 40px; line-height: 1; }
+  .wc-pick:hover { border-color: var(--accent); }
+  .wc-vs { align-self: center; font-weight: 800; color: var(--muted); font-size: 13px; }
+  .rl-add { display: flex; gap: 8px; }
+  .rl-add input { font: inherit; font-size: 16px; flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
+  .rl-add button, .rl-tools button { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  .rl-tools { display: flex; gap: 8px; }
+  .rl-chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 8px; }
+  .rl-chips button { font: inherit; font-size: 13px; background: var(--chip); color: var(--chip-fg); border: 0; border-radius: 999px; padding: 5px 10px; cursor: pointer; }
+  .rl-wheel { position: relative; width: min(280px, 100%); margin: 4px auto 0; aspect-ratio: 1; max-width: 100%; }
+  .rl-wheel canvas { width: 100%; height: 100%; display: block; }
+  .rl-pin { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 22px; color: var(--stamp); }
+  .pk-btn { font: inherit; font-weight: 700; padding: 11px; margin-top: -8px; border-radius: 10px; border: 1px dashed var(--accent); background: transparent; color: var(--chip-fg); cursor: pointer; }
+  .pk-btn:disabled { opacity: .55; cursor: default; }
+  .pk-list { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; counter-reset: pk; }
+  .mn .pk-list li { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 8px; align-items: center; font-variant-numeric: tabular-nums; }
+  .pk-list li::before { counter-increment: pk; content: counter(pk); font-weight: 800; color: var(--chip-fg); }
+  .pk-list .bar { display: block; grid-column: 2 / 4; height: 6px; border-radius: 3px; background: var(--chip); overflow: hidden; }
+  .pk-list .bar i { display: block; height: 100%; background: var(--accent-bg); }
+  .lg-list { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 0; }
+  .lg-list li { display: grid; grid-template-columns: 3.4em 1fr auto; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .lg-list li:last-child { border-bottom: 0; }
+  .lg-list .d { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .lg-list .k { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--chip); color: var(--chip-fg); margin-left: 6px; }
+  .lg-list a { font-size: 12px; color: var(--chip-fg); font-weight: 700; white-space: nowrap; }
   .mn footer { font-size: 12px; color: var(--muted); text-align: center; }
 </style>
 </head>
@@ -108,7 +138,13 @@
     <div class="ctx" id="mnCtx"></div>
   </header>
 
-  <section class="card machine">
+  <div class="seg three modes" id="mnMode" role="tablist">
+    <button type="button" data-mode="vend" aria-pressed="true" data-mn="md_vend">식권 뽑기</button>
+    <button type="button" data-mode="wc" aria-pressed="false" data-mn="md_wc">메뉴 월드컵</button>
+    <button type="button" data-mode="rl" aria-pressed="false" data-mn="md_rl">룰렛</button>
+  </div>
+
+  <section class="card machine" id="mvVend">
     <div>
       <div class="lbl" data-mn="mn_when">언제</div>
       <div class="seg" id="mnMeal">
@@ -125,6 +161,26 @@
     <div class="slot" aria-hidden="true"></div>
   </section>
 
+  <section class="card machine" id="mvWc" hidden>
+    <p class="mv-intro" data-mn="wc_intro">16개 메뉴 중에 지찬이가 먹을 하나를 골라 주세요</p>
+    <div id="wcStartBox"><button type="button" class="go" id="wcStart" data-mn="wc_start">월드컵 시작</button></div>
+    <div id="wcGame" hidden>
+      <div class="wc-round" id="wcRound"></div>
+      <div class="wc-pair"><button type="button" class="wc-pick" id="wcA"></button><span class="wc-vs">VS</span><button type="button" class="wc-pick" id="wcB"></button></div>
+    </div>
+    <div class="slot" aria-hidden="true"></div>
+  </section>
+
+  <section class="card machine" id="mvRl" hidden>
+    <p class="mv-intro" data-mn="rl_intro">후보를 넣고 돌려요 (2~8개)</p>
+    <form class="rl-add" id="rlForm"><input id="rlInput" maxlength="20" autocomplete="off"><button type="submit" data-mn="rl_add">추가</button></form>
+    <div class="rl-chips" id="rlChips"></div>
+    <div class="rl-tools"><button type="button" id="rlFill" data-mn="rl_fill">랜덤으로 채우기</button><button type="button" id="rlClear" data-mn="rl_clear">비우기</button></div>
+    <div class="rl-wheel"><canvas id="rlCanvas" width="560" height="560"></canvas><span class="rl-pin" aria-hidden="true">▼</span></div>
+    <button type="button" class="go" id="rlSpin" data-mn="rl_spin">돌리기</button>
+    <p class="fd-msg" id="rlMsg" role="status"></p>
+  </section>
+
   <article class="ticket" id="mnTicket" aria-live="polite">
     <div class="top"><span id="mnNo">No. 0001</span><span id="mnMealT"></span></div>
     <div class="mnrow"><div class="pic" id="mnPic" aria-hidden="true"></div><div class="menu" id="mnMenu"></div></div>
@@ -139,7 +195,14 @@
     <button type="button" id="mnSave" data-mn="mn_save">이미지 저장</button>
     <button type="button" id="mnX" data-mn="mn_x">𝕏에 올리기</button>
   </div>
+  <button type="button" class="pk-btn" id="pkBtn" data-mn="pk_btn">🙋 지찬이한테 이거 추천</button>
   <p class="msg" id="mnMsg" role="status"></p>
+
+  <section class="card" id="pkSec">
+    <div class="lbl" data-mn="pk_title">오늘 팬들이 추천한 메뉴</div>
+    <ol class="pk-list" id="pkList"></ol>
+    <p class="fd-msg" id="pkMsg" data-mn="fd_loading">불러오는 중…</p>
+  </section>
 
   <section class="card fd-here" id="fdHere" hidden>
     <div class="lbl" id="fdHereT"></div>
@@ -149,6 +212,12 @@
   <section>
     <div class="lbl" data-mn="mn_ask">멤버한테 물어보기</div>
     <div class="ask" id="mnAsk"></div>
+  </section>
+
+  <section class="card" id="lgSec">
+    <div class="lbl" data-mn="lg_title">지찬이·멤버들 메뉴 기록</div>
+    <p class="fd-msg" style="margin:0 0 4px" data-mn="lg_note">공식 콘텐츠에 나온 것만 모아요</p>
+    <ul class="lg-list" id="lgList"></ul>
   </section>
 
   <section class="card fd" id="fdSec">
