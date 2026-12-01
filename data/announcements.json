@@ -3958,6 +3958,35 @@
    "permalink": "https://x.com/HIGHER_twt/status/2127660420802470252",
    "timestamp": "2026-12-01T07:05:48.000Z"
   },
+  "xo:2127674057411932324": {
+   "caption": "✦ MBC 쇼! 음악중심 972회 STAGE M PICK 투표 중간 발표 ✦\n\nMuniverse에서 내가 매주 뽑는 쇼! 음악중심 레전드 무대\n972회 선두를 달리고 있는 스테이지 TOP 5를 공개합니다.\n\n최종 트로피의 주인공은 12/5 토요일\n<쇼! 음악중심> 방송에서 확인하세요!\n\n🗳️ 뮤니버스에서 #스테이지엠픽 투표하기:\n🔗 https://t.co/7N5lLl6IZg\n\n#장민호 #윤수현 #베스티 #나연 #투모로우바이투게더 #엔하이픈 #하이키 #앰퍼샌드원 #이즈나 #키라스 #롱샷 #키빗업 #언차일드 #하트오브우먼 #키비츠 #이예지 #에이투오소울 #노이 #ノイ\n\n— Muniverse",
+   "excerpt": "✦ MBC 쇼! 음악중심 972회 STAGE M PICK 투표 중간 발표 ✦\n\nMuniverse에서 내가 매주 뽑는 쇼! 음악중심 레전드 무대\n972회 선두를 달리고 있는 스테이지 TOP 5를 공개합니다.\n\n최종 트로피의 주인공은 12/5 토요일\n<쇼",
+   "items": [
+    {
+     "app": "뮤니버스(MUNIVERSE)",
+     "confidence": 0.6,
+     "date": null,
+     "end": null,
+     "end_date": null,
+     "kind": "vote",
+     "place": null,
+     "show": "음악중심",
+     "start": null,
+     "time": null,
+     "title": "음악중심 투표",
+     "url": null
+    }
+   ],
+   "permalink": "https://x.com/muniverse_io/status/2127674057411932324",
+   "timestamp": "2026-12-01T08:00:00.000Z"
+  },
+  "xo:2127674058326352234": {
+   "caption": "✦ MBC Show! Music Core EP.972 STAGE M PICK Interim Results ✦\n\nOn Muniverse, I pick my favorite legendary stages from \nShow! Music Core each week!\nCheck out the TOP 5 stages leading the 972nd episode.\n\nThe winner of the final trophy is confirmed\non Saturday, 12/5 on <Show! Music Core>!\n\n🗳️ Vote #STAGEMPICK at 'Muniverse':\n🔗 https://t.co/7N5lLl6IZg\n\n#JANGMINHO #YoonSoohyun #BESTie #NAYEON #TOMORROW_X_TOGETHER #ENHYPEN #H1KEY #AMPERSANDONE #izna #KIIRAS #LNGSHOT #KEYVITUP #UNCHILD #HEARTOFWOMAN #Keyveatz #LeeYeJi #A2OSOUL #neu\n\n— muniverse_io",
+   "excerpt": "✦ MBC Show! Music Core EP.972 STAGE M PICK Interim Results ✦\n\nOn Muniverse, I pick my favorite legendary stages from \nShow! Music Core each ",
+   "items": [],
+   "permalink": "https://x.com/muniverse_io/status/2127674058326352234",
+   "timestamp": "2026-12-01T08:00:00.000Z"
+  },
   "xv:2119672177347981651": {
    "caption": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아트리움\n\n[ONLINE] 뮤직아트 온라인몰\n🛒온라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 23:59 (KST)\n\n[OFFLINE] 영풍문고 스타필드수원점 내 음반매장\n🛒오프라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 21:00 (KST)\n\n🌠응모자 전원 미공개 셀카 포토카드 15종 중 1종 랜덤 증정\n\n🔗https://t.co/I1sj0S6DOk",
    "excerpt": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아",
@@ -4287,7 +4316,7 @@
   }
  },
  "x_media": {
-  "at": "2026-12-01T16:50+09:00",
+  "at": "2026-12-01T17:00+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-11-30T17:10+09:00",
@@ -4708,18 +4737,22 @@
   "since_id": "2127320339491475738"
  },
  "x_official_votes": {
-  "at": "2026-12-01T16:50+09:00",
+  "at": "2026-12-01T17:00+09:00",
   "deep": 1,
   "last": {
-   "official": [],
-   "read": 0,
-   "verified": []
+   "official": [
+    "muniverse_io"
+   ],
+   "read": 1,
+   "verified": [
+    "muniverse_io:blue"
+   ]
   },
-  "since_id": "2127598800319422709",
+  "since_id": "2127674057411932324",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-01T16:00+09:00",
+  "at": "2026-12-01T17:00+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -4822,7 +4855,7 @@
     "timestamp": "2026-11-29T05:40:00.000Z"
    }
   },
-  "since_id": "2127608538365374830"
+  "since_id": "2127674057411932324"
  },
  "x_stores": {
   "at": "2026-12-01T15:11+09:00",
@@ -5143,7 +5176,7 @@
   },
   "HIGHER_twt": {
    "id": "1627593409719578626",
-   "since_id": "2127660420802470252"
+   "since_id": "2127674077858955558"
   },
   "KTOPSTAR_offcl": {
    "id": "1801139352342515712",
@@ -5157,7 +5190,7 @@
    "id": "1556541258696622080",
    "since_id": "2127669441882423762"
   },
-  "at": "2026-12-01T16:50+09:00",
+  "at": "2026-12-01T17:00+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2127650089313386926"
@@ -5168,19 +5201,19 @@
   },
   "kpopidol_en": {
    "id": "1133645883965263872",
-   "since_id": "2127657714268672265"
+   "since_id": "2127674316578074742"
   },
   "mnetplus": {
    "id": "1506519992665526276",
-   "since_id": "2127658963751858558"
+   "since_id": "2127674071869497651"
   },
   "muniverse_io": {
    "id": "1912737786052112386",
-   "since_id": "2127643864349741223"
+   "since_id": "2127674058326352234"
   },
   "myloveidol_kpop": {
    "id": "2999130457",
-   "since_id": "2127657721461940693"
+   "since_id": "2127674065532182964"
   },
   "twt_my1pick": {
    "id": "1139074639374704641",
