@@ -125,6 +125,14 @@
   .lg-list .d { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
   .lg-list .k { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--chip); color: var(--chip-fg); margin-left: 6px; }
   .lg-list a { font-size: 12px; color: var(--chip-fg); font-weight: 700; white-space: nowrap; }
+  .fd-search { display: grid; gap: 6px; }
+  .fd-qlist { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; max-height: 240px; overflow: auto; }
+  .fd-qlist button { font: inherit; width: 100%; text-align: left; display: grid; gap: 2px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
+  .fd-qlist button[aria-pressed="true"] { border-color: var(--accent); }
+  .fd-qlist b { font-size: 15px; }
+  .fd-qlist small { font-size: 12px; color: var(--muted); }
+  .fd-qlist .srcb { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; margin-left: 6px; color: #fff; vertical-align: 2px; }
+  .srcb.kakao { background: #3c1e1e; } .srcb.naver { background: #03c75a; } .srcb.google { background: #4285f4; }
   .mn footer { font-size: 12px; color: var(--muted); text-align: center; }
 </style>
 </head>
@@ -232,8 +240,13 @@
     <form id="fdForm" method="dialog">
       <h2 data-mn="fd_add_title">맛집 추천하기</h2>
       <div id="fdLoginBox"></div>
-      <label><span data-mn="fd_name">가게 이름</span><input id="fdName" maxlength="40" required></label>
       <div class="seg two" id="fdFormScope"><button type="button" data-s="kr" aria-pressed="true" data-mn="fd_kr">국내</button><button type="button" data-s="global" aria-pressed="false" data-mn="fd_global">해외</button></div>
+      <div class="fd-search">
+        <div class="rl-add"><input id="fdQ" maxlength="40" autocomplete="off" enterkeyhint="search"><button type="button" id="fdQBtn" data-mn="fd_q_btn">검색</button></div>
+        <ul class="fd-qlist" id="fdQList"></ul>
+        <p class="fd-msg" id="fdQMsg" style="margin:0"></p>
+      </div>
+      <label><span data-mn="fd_name">가게 이름</span><input id="fdName" maxlength="40" required></label>
       <label><span data-mn="fd_area">지역</span><input id="fdArea" maxlength="30" required></label>
       <label><span data-mn="fd_menu">메뉴</span><select id="fdMenu"></select></label>
       <input id="fdMenuOther" maxlength="30" hidden>
