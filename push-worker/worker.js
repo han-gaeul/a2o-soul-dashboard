@@ -433,6 +433,7 @@ async function foodResolve(env, link, lang, hint, admin) {
     u = new URL(loc, u).toString();
   }
   let name = "", scope = "kr", addr0 = "";
+  const dec = (x) => { try { return decodeURIComponent(x); } catch (_) { return x; } };
   const og = async (page, pre) => {
     const html = pre != null ? pre : await fetch(page, { headers: UA }).then((r) => { dbg.push("GET " + r.status + " " + page); return r.text(); }).catch((e) => { dbg.push("ERR " + page + " " + e); return ""; });
     dbg.push("len " + html.length + " " + (html.match(/<title>[^<]*/i) || [""])[0]);
@@ -450,22 +451,30 @@ async function foodResolve(env, link, lang, hint, admin) {
   else if (/naver\.com/i.test(u)) {
     const id = (u.match(/place\/(\d+)/) || u.match(/[?&]pinId=(\d+)/) || [])[1];
     if (id) for (const k of ["restaurant", "place"]) { name = await og(`https://m.place.naver.com/${k}/${id}/home`); if (name) break; }
-  } else if (/kakao\.com/i.test(u)) {
+  } else if (/kakao\.com|kko\.to/i.test(u)) {
     // kko.to → applink.map.kakao.com(자바스크립트로 이동) → place.map.kakao.com/<id>: 중간 페이지에서 장소 번호를 찾아 장소 페이지를 직접 읽음
     let id = (u.match(/place\.map\.kakao\.com\/(?:m\/)?(\d+)/) || [])[1];
     let html = "";
     if (!id) {
       html = await fetch(u, { headers: UA }).then((r) => r.text()).catch(() => "");
       dbg.push("mid " + html.length + " " + html.replace(/\s+/g, " ").slice(0, 1500));
-      const hay = decodeURIComponent(u) + " " + html.replace(/\\\//g, "/");
+      const hay = dec(u) + " " + dec(html).replace(/\\\//g, "/");
       id = (hay.match(/place\.map\.kakao\.com\/(?:m\/)?(\d+)/) || hay.match(/(?:itemId|placeId|confirmid|place_id|id)["'=:\s]+(\d{5,})/i) || [])[1];
+      // 자바스크립트·meta 새로고침으로 넘기는 페이지면 그 주소를 한 번 더 따라가서 찾기
+      const next = (hay.match(/(?:location(?:\.href)?\s*=|location\.replace\(|url=)\s*["']?(https?:\/\/[^"'\s)>]+)/i) || [])[1];
+      if (!id && next) {
+        dbg.push("next " + next);
+        const h2 = await fetch(next.replace(/&amp;/g, "&"), { headers: UA }).then(async (r) => { dbg.push("GET " + r.status + " " + r.url); return r.url + " " + await r.text(); }).catch(() => "");
+        const hay2 = dec(h2).replace(/\\\//g, "/");
+        id = (hay2.match(/place\.map\.kakao\.com\/(?:m\/)?(\d+)/) || [])[1];
+      }
     }
     name = id ? await og(`https://place.map.kakao.com/${id}`) : await og(u, html || null);
   }
   // 앱 '공유'로 붙여 넣은 글에 가게 이름이 있으면 그걸 우선
   const h0 = String(hint || "").trim();
   if (h0 && !GENERIC.test(h0)) name = h0;
-  if (!name || GENERIC.test(name)) return admin ? { map: link, via: u, dbg } : { map: link, via: u };  // via: 못 읽었을 때 어디서 멈췄는지 (원인 확인용)
+  if (!name || GENERIC.test(name)) return { map: link, via: u, dbg };  // dbg: 공개 링크 이동 기록뿐 (원인 확인용)  // via: 못 읽었을 때 어디서 멈췄는지 (원인 확인용)
   const hits = await foodSearch(env, name, scope, lang).catch(() => []);
   // 이름이 같은 가게 중 주소까지 맞는 곳 우선 (지점 구분), 이름이 다르면 지역·업종 안 채움
   const sameAddr = (a) => addr0 && a && addr0.replace(/\s/g, "").startsWith(String(a).replace(/\s/g, "").slice(0, 12));
