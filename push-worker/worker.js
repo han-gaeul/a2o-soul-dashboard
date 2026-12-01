@@ -430,9 +430,11 @@ async function foodResolve(env, link, lang, hint) {
     if (!loc) break;
     u = new URL(loc, u).toString();
   }
-  let name = "", scope = "kr";
-  const og = async (page) => {
-    const html = await fetch(page, { headers: UA }).then((r) => r.text()).catch(() => "");
+  let name = "", scope = "kr", addr0 = "";
+  const og = async (page, pre) => {
+    const html = pre != null ? pre : await fetch(page, { headers: UA }).then((r) => r.text()).catch(() => "");
+    const d = html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)/i);
+    if (d && /[시도군구]\s/.test(d[1])) addr0 = d[1].replace(/&amp;/g, "&").replace(/\s*\([^)]*\)\s*$/, "").trim();  // 카카오맵: 설명 = 주소
     for (const re of [/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)/i, /<title>([^<]+)/i]) {
       const m = html.match(re);
       const v = m ? m[1].replace(/&amp;/g, "&").replace(/\s*[:|\-]\s*(네이버.*|NAVER.*|카카오맵.*|Kakao.*)$/i, "").trim() : "";
@@ -445,14 +447,28 @@ async function foodResolve(env, link, lang, hint) {
   else if (/naver\.com/i.test(u)) {
     const id = (u.match(/place\/(\d+)/) || u.match(/[?&]pinId=(\d+)/) || [])[1];
     if (id) for (const k of ["restaurant", "place"]) { name = await og(`https://m.place.naver.com/${k}/${id}/home`); if (name) break; }
-  } else if (/kakao\.com/i.test(u)) name = await og(u);
+  } else if (/kakao\.com/i.test(u)) {
+    // kko.to → applink.map.kakao.com(자바스크립트로 이동) → place.map.kakao.com/<id>: 중간 페이지에서 장소 번호를 찾아 장소 페이지를 직접 읽음
+    let id = (u.match(/place\.map\.kakao\.com\/(?:m\/)?(\d+)/) || [])[1];
+    let html = "";
+    if (!id) {
+      html = await fetch(u, { headers: UA }).then((r) => r.text()).catch(() => "");
+      const hay = decodeURIComponent(u) + " " + html.replace(/\\\//g, "/");
+      id = (hay.match(/place\.map\.kakao\.com\/(?:m\/)?(\d+)/) || hay.match(/(?:itemId|placeId|confirmid|place_id|id)["'=:\s]+(\d{5,})/i) || [])[1];
+    }
+    name = id ? await og(`https://place.map.kakao.com/${id}`) : await og(u, html || null);
+  }
   // 앱 '공유'로 붙여 넣은 글에 가게 이름이 있으면 그걸 우선
   const h0 = String(hint || "").trim();
   if (h0 && !GENERIC.test(h0)) name = h0;
-  if (!name || GENERIC.test(name)) return { map: link };
+  if (!name || GENERIC.test(name)) return { map: link, via: u };  // via: 못 읽었을 때 어디서 멈췄는지 (원인 확인용)
   const hits = await foodSearch(env, name, scope, lang).catch(() => []);
-  const h = hits.find((x) => sameName(x.name, name));  // 이름이 다른 가게면 지역·업종은 채우지 않음
-  return { map: link, name, area: h ? h.area : "", addr: h ? h.addr : "", cat: h ? h.cat : "", kind: h ? h.kind || "" : "", scope };
+  // 이름이 같은 가게 중 주소까지 맞는 곳 우선 (지점 구분), 이름이 다르면 지역·업종 안 채움
+  const sameAddr = (a) => addr0 && a && addr0.replace(/\s/g, "").startsWith(String(a).replace(/\s/g, "").slice(0, 12));
+  const gu = (a) => String(a || "").split(" ").slice(0, 2).join(" ");
+  const h = hits.find((x) => sameName(x.name, name) && sameAddr(x.addr)) || hits.find((x) => sameName(x.name, name) && (!addr0 || gu(x.addr) === gu(addr0)));
+  const addr = addr0 || (h ? h.addr : "");
+  return { map: link, name, area: addr ? addr.split(" ").slice(0, 2).join(" ") : "", addr, cat: h ? h.cat : "", kind: h ? h.kind || "" : "", scope };
 }
 async function food(req, env, url) {
   if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
