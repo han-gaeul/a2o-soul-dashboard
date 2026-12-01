@@ -440,6 +440,7 @@
       api(`/food/resolve?lang=${LANG}&url=${encodeURIComponent(mapUrl)}${hint ? "&name=" + encodeURIComponent(hint) : ""}`).then((j) => {
         if ($("fdMapUrl").value !== mapUrl || $("fdLoading").hidden) return;
         step("manual"); setRes(j.name ? "" : "fail");
+        if (j.dbg) { const pre = document.createElement("pre"); pre.style.cssText = "font-size:10px;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto;user-select:all"; pre.textContent = j.dbg.join("\n"); $("fdResolve").append(pre); }  // 운영자에게만: 못 읽은 원인
         if (j.name && (!$("fdName").value || $("fdName").value === hint)) $("fdName").value = j.name.slice(0, 40);
         if (j.area && !$("fdArea").value) $("fdArea").value = j.area.slice(0, 30);
         if (j.addr && !$("fdAddr").value) $("fdAddr").value = j.addr.slice(0, 100);

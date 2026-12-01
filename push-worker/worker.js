@@ -420,19 +420,22 @@ async function foodSearch(env, q, scope, lang) {
 // 지도 페이지 제목이 서비스 이름뿐이면(네이버 플레이스 등) 가게 이름이 아님
 const GENERIC = /^(네이버\s*(플레이스|지도|맵)?|NAVER(\s*(Map|Place))?|카카오\s*맵|Kakao\s*Map|Google\s*Maps?|지도)$/i;
 const sameName = (a, b) => { const n = (x) => String(x || "").toLowerCase().replace(/[\s·.,()\-]/g, ""); const x = n(a), y = n(b); return !!x && !!y && (x.includes(y) || y.includes(x)); };
-async function foodResolve(env, link, lang, hint) {
+async function foodResolve(env, link, lang, hint, admin) {
+  const dbg = [];
   if (!FOOD_MAP.test(link)) return { error: "map" };
   const UA = { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1", "Accept-Language": "ko-KR,ko;q=0.9" };
   let u = link;
   for (let i = 0; i < 6; i++) {
-    const r = await fetch(u, { redirect: "manual", headers: UA }).catch(() => null);
+    const r = await fetch(u, { redirect: "manual", headers: UA }).catch((e) => { dbg.push("ERR " + u + " " + e); return null; });
     const loc = r && r.status >= 300 && r.status < 400 ? r.headers.get("location") : null;
+    if (r) dbg.push(r.status + " " + u + (loc ? " → " + loc : ""));
     if (!loc) break;
     u = new URL(loc, u).toString();
   }
   let name = "", scope = "kr", addr0 = "";
   const og = async (page, pre) => {
-    const html = pre != null ? pre : await fetch(page, { headers: UA }).then((r) => r.text()).catch(() => "");
+    const html = pre != null ? pre : await fetch(page, { headers: UA }).then((r) => { dbg.push("GET " + r.status + " " + page); return r.text(); }).catch((e) => { dbg.push("ERR " + page + " " + e); return ""; });
+    dbg.push("len " + html.length + " " + (html.match(/<title>[^<]*/i) || [""])[0]);
     const d = html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)/i);
     if (d && /[시도군구]\s/.test(d[1])) addr0 = d[1].replace(/&amp;/g, "&").replace(/\s*\([^)]*\)\s*$/, "").trim();  // 카카오맵: 설명 = 주소
     for (const re of [/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)/i, /<title>([^<]+)/i]) {
@@ -453,6 +456,7 @@ async function foodResolve(env, link, lang, hint) {
     let html = "";
     if (!id) {
       html = await fetch(u, { headers: UA }).then((r) => r.text()).catch(() => "");
+      dbg.push("mid " + html.length + " " + html.replace(/\s+/g, " ").slice(0, 1500));
       const hay = decodeURIComponent(u) + " " + html.replace(/\\\//g, "/");
       id = (hay.match(/place\.map\.kakao\.com\/(?:m\/)?(\d+)/) || hay.match(/(?:itemId|placeId|confirmid|place_id|id)["'=:\s]+(\d{5,})/i) || [])[1];
     }
@@ -461,7 +465,7 @@ async function foodResolve(env, link, lang, hint) {
   // 앱 '공유'로 붙여 넣은 글에 가게 이름이 있으면 그걸 우선
   const h0 = String(hint || "").trim();
   if (h0 && !GENERIC.test(h0)) name = h0;
-  if (!name || GENERIC.test(name)) return { map: link, via: u };  // via: 못 읽었을 때 어디서 멈췄는지 (원인 확인용)
+  if (!name || GENERIC.test(name)) return admin ? { map: link, via: u, dbg } : { map: link, via: u };  // via: 못 읽었을 때 어디서 멈췄는지 (원인 확인용)
   const hits = await foodSearch(env, name, scope, lang).catch(() => []);
   // 이름이 같은 가게 중 주소까지 맞는 곳 우선 (지점 구분), 이름이 다르면 지역·업종 안 채움
   const sameAddr = (a) => addr0 && a && addr0.replace(/\s/g, "").startsWith(String(a).replace(/\s/g, "").slice(0, 12));
@@ -497,7 +501,7 @@ async function food(req, env, url) {
   }
   if (p === "/food/resolve") {
     if (!me.uid) return json(req, { error: "login" }, 401);
-    return json(req, await foodResolve(env, clean(url.searchParams.get("url"), 300), url.searchParams.get("lang") || "ko", clean(url.searchParams.get("name"), 40)));
+    return json(req, await foodResolve(env, clean(url.searchParams.get("url"), 300), url.searchParams.get("lang") || "ko", clean(url.searchParams.get("name"), 40), me.admin));
   }
   if (p === "/food/search") {
     if (!me.uid) return json(req, { error: "login" }, 401);  // 검색 한도 보호: 로그인한 사람만
