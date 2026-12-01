@@ -328,7 +328,7 @@
       if (it.visit) { top.append(" "); top.append(mk("span", "badge", t("fd_visit_badge"))); }
       const sub = mk("div", "sub"); const k = it.kind || kindOf(it.menu);
       if (KINDS.includes(k)) sub.append(mk("span", "kind", kindLabel(k)));
-      sub.append(`${it.area} · ${menuName(it.menu)}`);
+      sub.append(`${it.addr || it.area} · ${menuName(it.menu)}`);
       li.append(top, sub);
       if (it.note) li.append(mk("div", "note", it.note));
       const acts = mk("div", "acts");
@@ -427,12 +427,13 @@
     // 지도 링크를 못 읽었을 때 안내 (가게 이름 칸 바로 위)
     const setRes = (kind) => { const el = $("fdResolve"); el.hidden = kind !== "fail"; el.textContent = kind === "fail" ? t("fd_resolve_fail") : ""; };
     const pickPlace = (x) => {
-      $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdMapUrl").value = x.map;
+      $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdAddr").value = (x.addr || "").slice(0, 100); $("fdMapUrl").value = x.map;
+      if (x.kind) setKind(x.kind);
       $("fdPickedName").textContent = x.name; $("fdPickedSub").textContent = [x.area || x.addr, x.cat].filter(Boolean).join(" · ");
       step("picked");
     };
     const goManual = (mapUrl, hint) => {
-      $("fdName").value = hint || ""; $("fdArea").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); $("fdName").focus();
+      $("fdName").value = hint || ""; $("fdArea").value = ""; $("fdAddr").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); $("fdName").focus();
       if (!mapUrl || !gtok()) return;
       // 붙여 넣은 지도 링크에서 가게 이름·지역 읽어 오기 (못 읽으면 직접 입력)
       step("loading");  // 다 불러올 때까지 로딩 화면만
@@ -441,6 +442,8 @@
         step("manual"); setRes(j.name ? "" : "fail");
         if (j.name && (!$("fdName").value || $("fdName").value === hint)) $("fdName").value = j.name.slice(0, 40);
         if (j.area && !$("fdArea").value) $("fdArea").value = j.area.slice(0, 30);
+        if (j.addr && !$("fdAddr").value) $("fdAddr").value = j.addr.slice(0, 100);
+        if (j.kind && !fkind) setKind(j.kind);
         if (j.scope && j.scope !== fscope) setScope(j.scope);
       }).catch(() => { if ($("fdMapUrl").value === mapUrl && !$("fdLoading").hidden) { step("manual"); setRes("fail"); } });
     };
@@ -487,7 +490,7 @@
       e.preventDefault();
       if (!gtok()) { $("fdErr").textContent = t("fd_need_login"); return; }
       const menu = menuKey(sel.value.trim());
-      const body = { name: $("fdName").value.trim(), area: $("fdArea").value.trim(), scope: fscope, menu, kind: fkind, map: $("fdMapUrl").value.trim(), note: $("fdNote").value.trim(), visit_src: $("fdVisit").value.trim() };
+      const body = { name: $("fdName").value.trim(), area: $("fdArea").value.trim(), addr: $("fdAddr").value.trim(), scope: fscope, menu, kind: fkind, map: $("fdMapUrl").value.trim(), note: $("fdNote").value.trim(), visit_src: $("fdVisit").value.trim() };
       if (!body.name || !body.area || !body.menu || !body.map) { $("fdErr").textContent = t("fd_need"); return; }
       if (!body.kind) { $("fdErr").textContent = t("fd_need_kind"); return; }
       $("fdSubmit").disabled = true;

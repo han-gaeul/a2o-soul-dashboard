@@ -880,3 +880,8 @@ window.I18N = {
   const V = {"ko": {"fd_kind": "종류", "fd_kind_etc": "기타", "fd_need_kind": "음식 종류를 골라 주세요"}, "en": {"fd_kind": "Cuisine", "fd_kind_etc": "Other", "fd_need_kind": "Please pick a cuisine"}, "ja": {"fd_kind": "ジャンル", "fd_kind_etc": "その他", "fd_need_kind": "料理のジャンルを選んでください"}, "zh": {"fd_kind": "类型", "fd_kind_etc": "其他", "fd_need_kind": "请选择菜系"}, "es": {"fd_kind": "Tipo de cocina", "fd_kind_etc": "Otro", "fd_need_kind": "Elige el tipo de cocina"}, "id": {"fd_kind": "Jenis masakan", "fd_kind_etc": "Lainnya", "fd_need_kind": "Pilih jenis masakannya"}, "th": {"fd_kind": "ประเภทอาหาร", "fd_kind_etc": "อื่นๆ", "fd_need_kind": "โปรดเลือกประเภทอาหาร"}, "pt": {"fd_kind": "Tipo de cozinha", "fd_kind_etc": "Outro", "fd_need_kind": "Escolha o tipo de cozinha"}, "fil": {"fd_kind": "Uri ng pagkain", "fd_kind_etc": "Iba pa", "fd_need_kind": "Pumili ng uri ng pagkain"}, "vi": {"fd_kind": "Loại món", "fd_kind_etc": "Khác", "fd_need_kind": "Hãy chọn loại món"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+// 오늘 뭐 먹지찬: 맛집 주소
+(() => {
+  const V = {"ko": {"fd_addr": "주소"}, "en": {"fd_addr": "Address"}, "ja": {"fd_addr": "住所"}, "zh": {"fd_addr": "地址"}, "es": {"fd_addr": "Dirección"}, "id": {"fd_addr": "Alamat"}, "th": {"fd_addr": "ที่อยู่"}, "pt": {"fd_addr": "Endereço"}, "fil": {"fd_addr": "Address"}, "vi": {"fd_addr": "Địa chỉ"}};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
+})();
