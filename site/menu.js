@@ -395,6 +395,14 @@
     $("fdQ").placeholder = t("fd_q_ph2");
     // 단계: 1) 가게 고르기(검색 또는 직접 입력) → 2) 메뉴·한 줄 추천
     const MAPRE = /^https:\/\/(naver\.me|(m\.)?map\.naver\.com|kko\.to|(place\.)?map\.kakao\.com|maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i;
+    // 앱 '공유'로 복사한 글('[네이버 지도]\n가게 이름\n주소\nhttps://naver.me/…')에서 링크·가게 이름 꺼내기
+    const mapIn = (txt) => {
+      const url = (String(txt).match(/https:\/\/[^\s]+/) || [])[0] || "";
+      if (!MAPRE.test(url)) return null;
+      const name = String(txt).split(/\n/).map((l) => l.replace(/https:\/\/\S+/g, "").replace(/^\s*\[[^\]]*\]\s*/, "").trim())
+        .find((l) => l && l.length <= 40 && !/[시군구]\s|[로길동]\s*\d/.test(l)) || "";
+      return { url, name };
+    };
     const step = (st) => {
       $("fdStep1").hidden = st !== "search";
       $("fdPicked").hidden = st !== "picked";
@@ -404,30 +412,30 @@
       $("fdErr").textContent = "";
     };
     // 메뉴 미리 고르기: 가게 이름·업종에 메뉴 이름이 있으면 그 메뉴, 없으면 업종을 '직접 입력'에 채움
-    const guessMenu = (name, cat) => {
+    const guessMenu = (name, cat, food) => {
       const hit = Object.keys(D).filter((k) => `${cat || ""} ${name || ""}`.includes(k)).sort((a, b) => b.length - a.length)[0];
       if (hit) { sel.value = hit; $("fdMenuOther").hidden = true; return; }
       const c = String(cat || "").trim();
-      if (c && !/음식점|식당|한식|중식|일식|양식|레스토랑|Restaurant/i.test(c)) { sel.value = "__other"; $("fdMenuOther").hidden = false; $("fdMenuOther").value = c.slice(0, 30); }
+      if (food && c && !/음식점|식당|한식|중식|일식|양식|레스토랑|Restaurant/i.test(c)) { sel.value = "__other"; $("fdMenuOther").hidden = false; $("fdMenuOther").value = c.slice(0, 30); }
     };
     const pickPlace = (x) => {
       $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdMapUrl").value = x.map;
-      guessMenu(x.name, x.cat);
+      guessMenu(x.name, x.cat, x.food);
       $("fdPickedName").textContent = x.name; $("fdPickedSub").textContent = [x.area || x.addr, x.cat].filter(Boolean).join(" · ");
       step("picked");
     };
-    const goManual = (mapUrl) => {
-      $("fdName").value = ""; $("fdArea").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); $("fdName").focus();
+    const goManual = (mapUrl, hint) => {
+      $("fdName").value = hint || ""; $("fdArea").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); $("fdName").focus();
       if (!mapUrl || !gtok()) return;
       // 붙여 넣은 지도 링크에서 가게 이름·지역 읽어 오기 (못 읽으면 직접 입력)
       $("fdErr").textContent = t("fd_resolving");
-      api(`/food/resolve?lang=${LANG}&url=${encodeURIComponent(mapUrl)}`).then((j) => {
+      api(`/food/resolve?lang=${LANG}&url=${encodeURIComponent(mapUrl)}${hint ? "&name=" + encodeURIComponent(hint) : ""}`).then((j) => {
         if ($("fdMapUrl").value !== mapUrl) return;
         $("fdErr").textContent = j.name ? "" : t("fd_resolve_fail");
-        if (j.name && !$("fdName").value) $("fdName").value = j.name.slice(0, 40);
+        if (j.name && (!$("fdName").value || $("fdName").value === hint)) $("fdName").value = j.name.slice(0, 40);
         if (j.area && !$("fdArea").value) $("fdArea").value = j.area.slice(0, 30);
         if (j.scope && j.scope !== fscope) setScope(j.scope);
-        if (j.name) guessMenu(j.name, j.cat);
+        if (j.name) guessMenu(j.name, j.cat, j.food);
       }).catch(() => { $("fdErr").textContent = t("fd_resolve_fail"); });
     };
     $("fdManualBtn").onclick = () => goManual("");
@@ -435,7 +443,7 @@
     $("fdRepick").onclick = () => step("search");
     const fdSearch = async () => {
       const q = $("fdQ").value.trim(); if (!q) return;
-      if (MAPRE.test(q)) { goManual(q); return; }  // 지도 링크를 붙여 넣었으면 바로 직접 입력으로
+      const mq = mapIn(q); if (mq) { goManual(mq.url, mq.name); return; }  // 지도 링크를 붙여 넣었으면 바로 직접 입력으로
       if (!gtok()) { $("fdQMsg").textContent = t("fd_q_login"); return; }
       $("fdQMsg").textContent = t("fd_loading"); $("fdQList").replaceChildren();
       try {
@@ -458,7 +466,7 @@
     $("fdQ").addEventListener("input", () => {
       clearTimeout(qTimer);
       const v = $("fdQ").value.trim();
-      if (MAPRE.test(v)) return goManual(v);
+      const mv = mapIn(v); if (mv) return goManual(mv.url, mv.name);
       if (fscope === "kr" && v.length >= 2) qTimer = setTimeout(fdSearch, 500);
     });
     document.querySelectorAll("#fdFormScope button").forEach((b) => b.addEventListener("click", () => { $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; }));
