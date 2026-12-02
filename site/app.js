@@ -215,7 +215,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("hashchange", () => { showTab(); openRoute(); });
   let openRoute = () => {};
   const SITE = location.href.split("#")[0];
-  const shareLink = (hash) => `${SITE}#${hash.split("/").map(encodeURIComponent).join("/")}`;
+  const shareLink = (hash) => { const u = new URL(SITE); u.searchParams.set("src", "share"); return `${u.href}#${hash.split("/").map(encodeURIComponent).join("/")}`; };  // 공유한 링크로 들어오면 '공유 링크'로 셈
   function toast(msg) {
     const n = el("div", { class: "toast" }, msg);
     (document.querySelector("dialog[open]") || document.body).append(n); // 열린 창 위에 보이게
