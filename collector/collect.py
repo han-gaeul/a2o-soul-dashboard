@@ -1963,12 +1963,12 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
         secs.append(("멤버를 못 찾은 직캠", "`members.yml`의 `aliases`에 표기를 추가하거나 `targets.yml` `videos:`에서 직접 지정", odd))
     # 2) 공식 채널 업로드가 2주 넘게 없음
     stale = []
-    for label, cid in official:
+    for label, cid, *rest in official:
         last = max((kst_date(v["published_at"]) for v in videos if v.get("channel_id") == cid and v.get("published_at")), default="")
-        if last and (date.fromisoformat(today) - date.fromisoformat(last)).days > 14:
+        if last and (date.fromisoformat(today) - date.fromisoformat(last)).days > (rest[0] if rest else 14):  # stale_days (targets.yml)
             stale.append(f"- {label}: 마지막 영상 {last}")
     if stale:
-        secs.append(("2주 넘게 새 영상이 없는 공식 채널", "채널 ID가 바뀌었거나 수집이 막혔는지 확인", stale))
+        secs.append(("오래 새 영상이 없는 공식 채널", "채널 ID가 바뀌었거나 수집이 막혔는지 확인", stale))
     # 3) 사진·서명 없는 멤버
     no_photo = [m["name"] for m in members if not m.get("photo")]
     no_sign = [m["name"] for m in members if not m.get("signature")]
@@ -2411,7 +2411,7 @@ def build(cfg):
     }
     save_json("dashboard.json", dashboard)
     write_calendar(cfg, [e for e in all_events if e.get("auto") and not e.get("anniv") and not e.get("past")] + annivs)
-    official = [(registry["channels"].get(channel_id(c), {}).get("title") or channel_id(c), channel_id(c))
+    official = [(registry["channels"].get(channel_id(c), {}).get("title") or channel_id(c), channel_id(c), int(c.get("stale_days") or 14))
                 for c in cfg["channels"] if (c.get("kpi") or c.get("mv")) and channel_id(c)]
     write_health(cfg, videos, members, today, official, stores_state.get("candidates") or {}, media_state)
     print(f"dashboard.json 생성: 영상 {len(videos)}개 (MV {len(mvs)}, 직캠 {len(fancams)}), 일정 {len(dashboard['events'])}개")
