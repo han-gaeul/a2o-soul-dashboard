@@ -2264,6 +2264,12 @@ def build(cfg):
         for n in notices:
             if f.get("match") and str(f["match"]) in n["title"] and (not f.get("date") or str(f["date"]) == n.get("date")):
                 n.update({k: str(f[k]) for k in keys if f.get(k)})
+    # drop: 자동으로 잘못 읽은 공지 빼기 (match 제목 + date) — 공지 카드·일정 둘 다
+    for d_ in fs.get("drop") or []:
+        hit = lambda x: str(d_.get("match", "")) in x.get("title", "") and (not d_.get("date") or str(d_["date"]) == x.get("date"))  # noqa: E731
+        if d_.get("match"):
+            notices[:] = [n for n in notices if not hit(n)]
+            auto_events[:] = [e for e in auto_events if not hit(e)]
     for a in fs.get("add") or []:
         if not (a.get("date") and a.get("title")) or str(a["date"]) < today:
             continue
