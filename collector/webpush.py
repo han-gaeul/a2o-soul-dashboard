@@ -421,6 +421,17 @@ def _josa(word, with_final, without_final):
     return with_final if 0xAC00 <= c <= 0xD7A3 and (c - 0xAC00) % 28 else without_final
 
 
+def _src_x(text):
+    """트래커 X 글의 사이트 링크에 ?src=xbot (데이터 탭 '들어온 곳'에서 따로 셈). 링크 길이는 X가 23자로 세서 글자 수 영향 없음."""
+    def add(m):
+        u = m.group(0)
+        base, _, frag = u.partition("#")
+        if "src=" in base:
+            return u
+        return base + ("&" if "?" in base else "?") + "src=xbot" + ("#" + frag if frag else "")
+    return re.sub(r"https://a2osoul-tracker\.com/[^\s]*", add, text)
+
+
 def tweet_text(kind, data):
     """알림 내용 → X 글 초안: 한국어 + 영어 한 줄 + 링크 + 해시태그(그룹·곡·활동·멤버). 280자 넘으면 활동 태그 → 영어 줄 순서로 뺌."""
     en, links, quote = "", [], ""  # quote: 맨 끝에 붙이는 글 주소 → X가 인용으로 보여줌
@@ -509,7 +520,7 @@ def tweet_text(kind, data):
     def build(with_en, with_era):
         tag2 = " ".join(x for x in (ACTIVE_TAG, song, ERA_TAGS if with_era else "") if x)
         lines = [title] + ([body] if body else []) + ([en] if with_en and en else []) + [""] + (links or [f"👉 {url}" if url else ""]) + ["", tags, tag2] + ([quote] if quote else [])
-        return re.sub(r"\n{3,}", "\n\n", "\n".join(x for x in lines if x is not None)).strip()
+        return _src_x(re.sub(r"\n{3,}", "\n\n", "\n".join(x for x in lines if x is not None)).strip())
 
     for opt in ((True, True), (True, False), (False, False)):
         out = build(*opt)

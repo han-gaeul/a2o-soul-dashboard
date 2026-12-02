@@ -253,7 +253,7 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
   const shareText = () => t("mn_share_text", { m: t("mn_meal_" + meal), f: dn(cur.menu) }) + "\n#A2OSOUL #MOON #문지찬";
-  const siteUrl = () => "https://a2osoul-tracker.com/menu.html" + (LANG === "ko" ? "" : "?lang=" + LANG);
+  const siteUrl = () => "https://a2osoul-tracker.com/menu.html?src=share" + (LANG === "ko" ? "" : "&lang=" + LANG);  // 공유 링크로 들어온 수 세기
   async function onSave() {
     const blob = await ticketImage(); if (!blob) return;
     download(blob); $("mnMsg").textContent = t("mn_saved");
@@ -764,7 +764,7 @@
     $("moX").onclick = async () => {
       if (!mo || !mo.top.length) return;
       const blob = await moImage(); const file = blob && new File([blob], moFile(), { type: "image/png" });
-      const url = "https://a2osoul-tracker.com/menu.html" + (LANG === "ko" ? "" : "?lang=" + LANG);
+      const url = "https://a2osoul-tracker.com/menu.html?src=share" + (LANG === "ko" ? "" : "&lang=" + LANG);
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
         try { await navigator.share({ files: [file], text: moText() + "\n" + url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
       }
