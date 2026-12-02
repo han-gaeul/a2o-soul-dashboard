@@ -2730,7 +2730,8 @@ if ("serviceWorker" in navigator) {
     let token = GAUTH.get();
     let me = { login: false, admin: false, banned: 0, boards: ["qna"] };
     let board = "qna", cat = "", before = 0;
-    const CATS = { qna: ["질문", "정보", "후기", "사담"], trade: ["구해요", "드려요", "교환해요"] };
+    const CATS = { qna: ["질문", "정보", "후기", "사담"], trade: ["구해요", "드려요", "교환해요"], wish: ["콘텐츠", "굿즈·앨범", "일정·공지", "해외 팬", "기타"] };
+    let sort = "new";  // 건의함: 최신순 / 공감순
     const api = async (path, opts = {}) => {
       const r = await fetch(API + path, { ...opts, headers: { "Content-Type": "application/json", "X-Device": dev, ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(opts.headers || {}) } });
       const j = await r.json().catch(() => ({}));
@@ -2777,28 +2778,30 @@ if ("serviceWorker" in navigator) {
       $("cmBoards").replaceChildren(...me.boards.map((b) => Object.assign(el("button", { type: "button", class: b === board ? "on" : "" }, t(`cm_b_${b}`)),
         { onclick: () => { board = b; cat = ""; refresh(); } })),
         ...(me.login ? [] : [el("span", { class: "muted small" }, t("cm_more_login"))]));
-      $("cmWarn").hidden = board !== "trade";
-      $("cmWarn").textContent = t("cm_trade_warn");
+      $("cmWarn").hidden = board !== "trade" && board !== "wish";
+      $("cmWarn").textContent = t(board === "wish" ? "cm_wish_rules" : "cm_trade_warn");
       $("cmCats").replaceChildren(...["", ...CATS[board]].map((c) => Object.assign(el("button", { type: "button", class: c === cat ? "on" : "" }, c ? tc(c) : t("ev_all")),
-        { onclick: () => { cat = c; load(true); drawHead(); } })));
+        { onclick: () => { cat = c; load(true); drawHead(); } })),
+        ...(board === "wish" ? [el("span", { class: "cm-sep" }, "·"), ...["new", "likes"].map((k) => Object.assign(el("button", { type: "button", class: k === sort ? "on" : "" }, t(k === "new" ? "cm_sort_new" : "cm_sort_like")),
+          { onclick: () => { sort = k; load(true); drawHead(); } }))] : []));
     };
     const row = (x) => {
       const li = el("li", { class: `cm-row${x.pinned ? " pin" : ""}${x.hidden ? " hid" : ""}` },
         el("span", { class: "chip" }, x.pinned ? "📌" : tc(x.cat)),
-        el("div", { class: "cm-main" }, el("b", {}, x.title, x.img ? " 🖼" : "", x.comments ? el("span", { class: "cm-cn" }, ` [${x.comments}]`) : ""),
-          el("span", { class: "muted small" }, `${x.nick}${x.login ? " ✓" : ""} · ${ago(x.at)}${x.member ? ` · ${x.member}` : ""}`)));
+        el("div", { class: "cm-main" }, el("b", {}, x.held ? "⏳ " : "", x.title, x.img ? " 🖼" : "", x.comments ? el("span", { class: "cm-cn" }, ` [${x.comments}]`) : ""),
+          el("span", { class: "muted small" }, `${x.nick}${x.login ? " ✓" : ""} · ${ago(x.at)}${x.member ? ` · ${x.member}` : ""}`, board === "wish" ? el("span", { class: "cm-like-n" }, ` · 💜 ${x.likes || 0}`) : "")));
       li.onclick = () => view(x.id);
       return li;
     };
     async function load(reset) {
       if (reset) { before = 0; $("cmList").replaceChildren(); }
       try {
-        const q = new URLSearchParams({ b: board, ...(cat ? { cat } : {}), ...(before ? { before } : {}) });
+        const q = new URLSearchParams({ b: board, ...(cat ? { cat } : {}), ...(before ? { before } : {}), ...(board === "wish" && sort === "likes" ? { sort: "likes" } : {}) });
         const j = await api(`/board/list?${q}`);
         $("cmList").append(...(reset ? j.pins : []).map(row), ...j.posts.map(row));
         if (reset && !j.pins.length && !j.posts.length) $("cmList").append(empty(t("cm_empty")));
         before = j.posts.length ? j.posts[j.posts.length - 1].id : before;
-        $("cmMore").hidden = j.posts.length < 20;
+        $("cmMore").hidden = j.posts.length < 20 || (board === "wish" && sort === "likes");
       } catch (e) { $("cmList").replaceChildren(err(e)); }
     }
     $("cmMore").onclick = () => load(false);
@@ -2835,6 +2838,10 @@ if ("serviceWorker" in navigator) {
           el("div", { class: "muted small" }, `${tc(p.cat)}${p.member ? ` · ${p.member}` : ""} · ${p.nick}${p.login ? " ✓" : ""} · ${ago(p.at)}${p.edited ? ` · ${t("cm_edited")}` : ""}`),
           p.img ? el("img", { class: "cm-img", src: `${API}/board/img?id=${id}`, alt: "" }) : "",
           el("div", { class: "cm-text cm-body" }, p.body),
+          p.held ? el("p", { class: "cm-warn small" }, t("cm_held")) : "",
+          p.board === "wish" && !p.held ? (() => { const b = el("button", { type: "button", class: `cm-like${p.liked ? " on" : ""}` }, `💜 ${t("cm_like")} ${p.likes || 0}`);
+            b.onclick = async () => { b.disabled = true; try { const r = await api("/board/like", { method: "POST", body: JSON.stringify({ id }) }); b.textContent = `💜 ${t("cm_like")} ${r.likes}`; b.classList.toggle("on", r.liked); load(true); } catch (e) { alert(e.message); } b.disabled = false; };
+            return b; })() : "",
           el("div", { class: "cm-acts" }, (p.mine || p.anonPw || me.admin) ? delBtn({ ref: { id }, anonPw: p.anonPw, after: () => { dlg.close(); load(true); } }) : "",
             p.mine ? Object.assign(el("button", { type: "button", class: "linkbtn" }, t("cm_edit")), { onclick: () => form(p) }) : "",
             p.mine ? "" : repBtn({ id }), shareBtn(() => share(`post/${id}`, p.title)), ...adminBtns({ id })),
@@ -2848,7 +2855,7 @@ if ("serviceWorker" in navigator) {
     function form(edit) {
       if (me.banned) return alertBox(t("cm_banned"));
       const title = el("input", { class: "cm-in", placeholder: t("cm_t_ph"), maxlength: 80, value: edit?.title || "" });
-      const text = el("textarea", { class: "cm-in", rows: 8, placeholder: t(board === "trade" ? "cm_b_ph_trade" : "cm_b_ph"), maxlength: 3000 }, edit?.body || "");
+      const text = el("textarea", { class: "cm-in", rows: 8, placeholder: t(board === "trade" ? "cm_b_ph_trade" : board === "wish" ? "cm_b_ph_wish" : "cm_b_ph"), maxlength: 3000 }, edit?.body || "");
       const catSel = el("select", { class: "sel" }, ...CATS[board].map((c) => el("option", { value: c }, tc(c))));
       const memSel = el("select", { class: "sel" }, el("option", { value: "" }, t("cm_member")), ...data.members.map((m) => el("option", { value: m.name }, m.name)));
       const nick = el("input", { class: "cm-in", placeholder: t("cm_nick"), maxlength: 16, value: pref.get("cmNick", "") });
@@ -2879,7 +2886,7 @@ if ("serviceWorker" in navigator) {
         !edit && me.login ? el("label", { class: "small cm-file" }, "🖼 ", t("cm_photo"), " ", file) : "",
         !edit && !me.login ? el("div", { class: "cm-pair" }, nick, pw) : "",
         !me.login ? el("p", { class: "muted small" }, t("cm_anon_note")) : "",
-        board === "trade" ? el("p", { class: "cm-warn small" }, t("cm_trade_warn")) : "",
+        board === "trade" ? el("p", { class: "cm-warn small" }, t("cm_trade_warn")) : board === "wish" ? el("p", { class: "cm-warn small" }, t("cm_wish_rules")) : "",
         msg, send);
     }
     $("cmWrite").onclick = () => form(null);

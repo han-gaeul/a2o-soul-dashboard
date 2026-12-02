@@ -2,6 +2,38 @@
 # 원문(members.yml·info.yml·howto.yml 등)을 고치면 여기 왼쪽도 똑같이 고쳐야 번역이 나와요. 없으면 한국어로 보여요.
 # 번역 봉사자분들이 고쳐 주셔도 돼요. en 영어 · ja 일본어 · zh 중국어 · es 스페인어 · id 인도네시아어 · th 태국어 · pt 포르투갈어(브라질)
 
+"콘텐츠":
+  en: "Content"
+  ja: "コンテンツ"
+  zh: "内容"
+  es: "Contenido"
+  id: "Konten"
+  th: "คอนเทนต์"
+  pt: "Conteúdo"
+"굿즈·앨범":
+  en: "Merch & albums"
+  ja: "グッズ・アルバム"
+  zh: "周边·专辑"
+  es: "Merch y álbumes"
+  id: "Merch & album"
+  th: "สินค้า·อัลบั้ม"
+  pt: "Produtos e álbuns"
+"일정·공지":
+  en: "Schedule & notices"
+  ja: "日程・告知"
+  zh: "日程·公告"
+  es: "Agenda y avisos"
+  id: "Jadwal & pengumuman"
+  th: "ตารางงาน·ประกาศ"
+  pt: "Agenda e avisos"
+"해외 팬":
+  en: "Global fans"
+  ja: "海外ファン"
+  zh: "海外粉丝"
+  es: "Fans internacionales"
+  id: "Fans luar negeri"
+  th: "แฟนต่างประเทศ"
+  pt: "Fãs internacionais"
 "투표":
   en: "Vote"
   ja: "投票"
