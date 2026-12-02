@@ -3776,7 +3776,7 @@
    "time": "18:00",
    "title": "Mnet Plus 단체 영상통화",
    "type": "행사",
-   "url": null
+   "url": "https://x.com/mnetplusmerch/status/2119988541203861752"
   },
   {
    "auto": true,
@@ -11376,7 +11376,7 @@
    "key": "manual|2026-12-05|Mnet Plus 단체 영상통화",
    "kind": "event",
    "label": "행사",
-   "post": "",
+   "post": "https://x.com/mnetplusmerch/status/2119988541203861752",
    "short": "영통",
    "time": "18:00",
    "title": "Mnet Plus 단체 영상통화"
