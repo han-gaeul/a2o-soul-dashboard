@@ -38,13 +38,16 @@
     .mn-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
     /* 식권 나오는 구멍(검은 줄)은 식권이 바로 아래 있을 때(폰)만 — 넓은 화면은 식권이 옆에 있어서 숨김 */
     .mn .machine .slot { display: none; }
-    /* 세 모드(식권·월드컵·룰렛) 칸 높이 맞추기: 버튼은 아래로 */
-    .mn .machine { min-height: 360px; align-content: space-between; }
-    #mvWc .wc-pick { min-height: 190px; } #mvWc .wc-pick i { font-size: 52px; }
-    #mvRl { grid-template-columns: minmax(0, 1fr) 210px; column-gap: 20px; row-gap: 12px; align-content: center; }
-    #mvRl > * { grid-column: 1; }
-    #mvRl > .rl-wheel { grid-column: 2; grid-row: 1 / span 5; width: 210px; margin: 0; align-self: center; }
-    #mvRl > .rl-chips:empty { display: none; }
+    /* 세 모드(식권·월드컵·룰렛) 칸 높이 맞추기: 내용은 위, 버튼은 맨 아래 (사이 공백 안 벌어지게) */
+    #mvVend:not([hidden]), #mvWc:not([hidden]) { display: flex; flex-direction: column; gap: 16px; min-height: 300px; }
+    #mvVend > .go { margin-top: auto; }
+    #mvWc > #wcStartBox:not([hidden]) { flex: 1; display: grid; place-items: center; }
+    #mvWc .wc-pick { min-height: 170px; } #mvWc .wc-pick i { font-size: 48px; }
+    /* 룰렛: 위에 입력, 가운데 넣은 메뉴, 아래 돌리기 · 원판은 오른쪽 */
+    #mvRl:not([hidden]) { display: grid; min-height: 300px; grid-template-columns: minmax(0, 1fr) 210px; grid-template-rows: auto auto 1fr auto auto auto; column-gap: 20px; row-gap: 10px; }
+    #mvRl > .mv-intro { grid-area: 1 / 1; } #mvRl > .rl-add { grid-area: 2 / 1; } #mvRl > .rl-chips { grid-area: 3 / 1; align-content: start; }
+    #mvRl > .rl-tools { grid-area: 4 / 1; } #mvRl > .go { grid-area: 5 / 1; } #mvRl > .fd-msg { grid-area: 6 / 1 / 7 / 3; }
+    #mvRl > .rl-wheel { grid-area: 1 / 2 / 6 / 3; width: 210px; margin: 0; align-self: center; }
     .mn-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
     .mn-row3 .ask { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
     .mn-row4 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
