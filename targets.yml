@@ -22,6 +22,7 @@ channels:
     kpi: true
     mv: true
   - id: UCn-SYb1TUz-1itK_uz4imUA   # A2O WORLD (공용)
+    stale_days: 60   # 레이블 공용 채널이라 컴백 때만 올라옴 — 2주 알림 대신 60일
     filter: soul
     kpi: false
     mv: true
