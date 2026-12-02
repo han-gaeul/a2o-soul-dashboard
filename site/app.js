@@ -1823,16 +1823,12 @@ if ("serviceWorker" in navigator) {
     const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(label || "");
     return el("span", { class: "pc-lbl" }, el("span", {}, m ? m[1] : label || ""), el("span", {}, m ? `(${m[2]})` : "\u00a0"));
   };
-  // 구글 로그인 토큰 (커뮤니티·내 포카가 같이 씀) — sessionStorage 'gtoken', 바뀌면 'gtoken' 이벤트
-  const gtok = () => { try { const x = JSON.parse(sessionStorage.getItem("gtoken") || "null"); return x && x.exp > Date.now() ? x.t : ""; } catch (_) { return ""; } };
+  // 구글 로그인 토큰 (커뮤니티·내 포카·맛집이 같이 씀) — gauth.js: 워커 세션 30일(localStorage), 바뀌면 'gtoken' 이벤트
+  const gtok = () => GAUTH.get();
   const gLogin = () => {
     const GID = (data.push || {}).google_client_id || "";
     if (!GID) return;
-    const go = () => { google.accounts.id.initialize({ client_id: GID, callback: (r) => {
-      const exp = JSON.parse(atob(r.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000;
-      try { sessionStorage.setItem("gtoken", JSON.stringify({ t: r.credential, exp })); } catch (_) {}
-      window.dispatchEvent(new CustomEvent("gtoken", { detail: r.credential }));
-    } }); google.accounts.id.prompt(); };
+    const go = () => { google.accounts.id.initialize({ client_id: GID, callback: (r) => GAUTH.save(r.credential) }); google.accounts.id.prompt(); };
     if (window.google?.accounts) return go();
     const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.onload = go; document.head.append(sc);
   };
@@ -2679,7 +2675,7 @@ if ("serviceWorker" in navigator) {
     const API = ((data.push || {}).api || "").replace(/\/$/, "");
     const GID = (data.push || {}).google_client_id || "";
     const dev = (() => { let d = pref.get("dev", ""); if (!d) { d = crypto.getRandomValues(new Uint32Array(4)).join("-"); pref.set("dev", d); } return d; })();
-    let token = (() => { try { const x = JSON.parse(sessionStorage.getItem("gtoken") || "null"); return x && x.exp > Date.now() ? x.t : ""; } catch (_) { return ""; } })();
+    let token = GAUTH.get();
     let me = { login: false, admin: false, banned: 0, boards: ["qna"] };
     let board = "qna", cat = "", before = 0;
     const CATS = { qna: ["질문", "정보", "후기", "사담"], trade: ["구해요", "드려요", "교환해요"] };
@@ -2714,17 +2710,13 @@ if ("serviceWorker" in navigator) {
     // 구글 로그인 (Google Identity Services) — 이메일은 서버에 저장하지 않음
     const login = () => {
       if (!GID) return alertBox(t("cm_login_soon"));
-      const go = () => { google.accounts.id.initialize({ client_id: GID, callback: (r) => {
-        const exp = JSON.parse(atob(r.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000;
-        token = r.credential; try { sessionStorage.setItem("gtoken", JSON.stringify({ t: token, exp })); } catch (_) {}
-        window.dispatchEvent(new CustomEvent("gtoken", { detail: token }));
-      } }); google.accounts.id.prompt(); };
+      const go = () => { google.accounts.id.initialize({ client_id: GID, callback: (r) => GAUTH.save(r.credential) }); google.accounts.id.prompt(); };
       if (window.google?.accounts) return go();
       const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.onload = go; document.head.append(sc);
     };
     window.addEventListener("gtoken", (e) => { token = e.detail; refresh(); });
     const alertBox = (msg) => open(t("cm_title"), el("p", {}, msg));
-    const logout = () => { token = ""; try { sessionStorage.removeItem("gtoken"); } catch (_) {} board = "qna"; refresh(); };
+    const logout = () => { token = ""; GAUTH.clear(); board = "qna"; refresh(); };
 
     const drawHead = () => {
       $("cmAuth").replaceChildren(me.login

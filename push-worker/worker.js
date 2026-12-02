@@ -153,21 +153,47 @@ async function schema(env) {
 }
 const sha = async (s) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s))).slice(0, 24);
 
-// 요청한 사람: 구글 로그인(ID 토큰 확인) 또는 익명 + IP·기기 해시
+// 로그인 유지: 구글 ID 토큰(1시간)을 확인한 뒤 우리 세션 토큰(30일)을 줌 — "s1.<내용>.<서명>", 서명 키는 BOARD_SALT
+const SESS_DAYS = 30;
+const s64 = (s) => btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const uns64 = (s) => atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4));
+async function sessSig(env, s) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(env.BOARD_SALT + ":sess"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return s64(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(s)))));
+}
+async function googleUser(env, idToken) {
+  if (!env.GOOGLE_CLIENT_ID) return null;
+  const r = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
+  if (!r.ok) return null;
+  const t = await r.json();
+  if (!(t.aud === env.GOOGLE_CLIENT_ID && Number(t.exp) * 1000 > Date.now() && t.email_verified !== "false")) return null;
+  return { uid: await sha((env.BOARD_SALT || "a2o") + "g:" + t.sub),
+    admin: (env.ADMIN_EMAILS || "").split(",").map((x) => x.trim().toLowerCase()).includes(String(t.email || "").toLowerCase()) };
+}
+async function sessIssue(req, env) {
+  const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
+  if (!env.BOARD_SALT || !m) return json(req, { error: "session" }, 400);  // 서명 키 없으면 발급 안 함 (사이트는 구글 토큰으로 계속 동작)
+  const u = await googleUser(env, m[1]);
+  if (!u) return json(req, { error: "login" }, 401);
+  const exp = Date.now() + SESS_DAYS * 864e5;
+  const body = s64(JSON.stringify({ u: u.uid, a: u.admin ? 1 : 0, e: exp }));
+  return json(req, { token: `s1.${body}.${await sessSig(env, body)}`, exp });
+}
+async function sessCheck(env, tok) {
+  const [, body, sig] = tok.split(".");
+  if (!env.BOARD_SALT || !body || !sig || sig !== await sessSig(env, body)) return null;
+  try { const x = JSON.parse(uns64(body)); return x.e > Date.now() ? { uid: x.u, admin: !!x.a } : null; } catch (_) { return null; }
+}
+
+// 요청한 사람: 로그인(세션 토큰 또는 구글 ID 토큰) 또는 익명 + IP·기기 해시
 async function who(req, env) {
   const salt = env.BOARD_SALT || "a2o";
   const dev = await sha(salt + "dev:" + (req.headers.get("X-Device") || "").slice(0, 64));
   const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
   let uid = null, admin = false;
-  if (m && env.GOOGLE_CLIENT_ID) {
-    const r = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(m[1])}`);
-    if (r.ok) {
-      const t = await r.json();
-      if (t.aud === env.GOOGLE_CLIENT_ID && Number(t.exp) * 1000 > Date.now() && t.email_verified !== "false") {
-        uid = await sha(salt + "g:" + t.sub);
-        admin = (env.ADMIN_EMAILS || "").split(",").map((x) => x.trim().toLowerCase()).includes(String(t.email || "").toLowerCase());
-      }
-    }
+  if (m) {
+    const u = m[1].startsWith("s1.") ? await sessCheck(env, m[1]) : await googleUser(env, m[1]);
+    if (u) ({ uid, admin } = u);
   }
   const keys = [uid && `u:${uid}`, `d:${dev}`].filter(Boolean);
   const ban = await env.DB.prepare(`SELECT until FROM bans WHERE key IN (${keys.map(() => "?").join(",")}) AND until > ? ORDER BY until DESC LIMIT 1`)
@@ -953,6 +979,7 @@ export default {
     if (url.pathname === "/ft") return json(req, { t: arrived });  // GET = 시계 맞추기, POST = 모의 제출
 
     if (url.pathname === "/yt-hook") return youtubeHook(req, env);
+    if (url.pathname === "/auth/google" && req.method === "POST") return sessIssue(req, env);
     if (url.pathname === "/pc/mine") return myPhotocards(req, env);
     if (url.pathname.startsWith("/board/")) return board(req, env, url);
     if (url.pathname.startsWith("/food/")) return food(req, env, url);
