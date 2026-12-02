@@ -1007,6 +1007,13 @@ async function tweets(req, env, url) {
       const wk = new Date(Date.now() + 9 * 3600e3 - 6 * 864e5).toISOString().slice(0, 10);
       const ws = await env.DB.prepare("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? GROUP BY k").bind(wk).all().catch(() => ({ results: [] }));
       devices.week = Object.fromEntries((ws.results || []).map((x) => [x.k, x.n]));
+      // 기간 바꿔 보기(30일·전체) + 주간 요약(그전 7일)
+      const kd = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
+      const sums = async (q, ...a) => Object.fromEntries((((await env.DB.prepare(q).bind(...a).all().catch(() => ({ results: [] }))).results) || []).map((x) => [x.k, x.n]));
+      devices.month = await sums("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? GROUP BY k", kd(29));
+      devices.all = await sums("SELECT k, SUM(n) AS n FROM dev_split GROUP BY k");
+      devices.prev_week = await sums("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? AND day < ? GROUP BY k", kd(13), kd(6));
+      devices.all_from = ((await env.DB.prepare("SELECT MIN(day) AS d FROM dev_split").first().catch(() => null)) || {}).d || "";
     } catch (_) { /* 아직 기록 없음 */ }
     return json(req, { total, topics, langs, history: hist.slice(-30), x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices });
   }
@@ -1115,6 +1122,28 @@ export default {
         await all();
       }
       return json(req, { ok: true });
+    }
+
+    // 이벤트 세기: 알림 눌러 들어옴(push:주제) · 바깥 링크(out:사이트) · 먹지찬 기능(act:이름) — 기기마다 하루 한 번, 날짜별 합계만
+    if (req.method === "POST" && url.pathname === "/ev") {
+      if (!/^https:\/\/(www\.)?a2osoul-tracker\.com$/.test(req.headers.get("Origin") || "")) return json(req, { ok: false }, 403);
+      const b = await req.json().catch(() => ({}));
+      const k = typeof (b && b.k) === "string" && /^(push|out|act):[a-z0-9._-]{1,40}$/.test(b.k) ? b.k : "";
+      if (!k) return json(req, { ok: false }, 400);
+      const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      await env.DB.prepare("INSERT INTO dev_split (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1").bind(day, k).run().catch(() => {});
+      return json(req, { ok: true });
+    }
+    // 평소보다 많이 들어오는지 (수집기가 10분마다 확인 → 관리자 알림): 지금 시각의 오늘 숫자 vs 지난 7일 같은 시각 평균
+    if (req.method === "GET" && url.pathname === "/dev/spike") {
+      if (!(await isAdmin(req, env))) return json(req, { error: "forbidden" }, 403);
+      const now = new Date(Date.now() + 9 * 3600e3), day = now.toISOString().slice(0, 10), hk = "hour:" + String(now.getUTCHours()).padStart(2, "0");
+      const from = new Date(now.getTime() - 7 * 864e5).toISOString().slice(0, 10);
+      const cur = await env.DB.prepare("SELECT n FROM dev_split WHERE day = ? AND k = ?").bind(day, hk).first().catch(() => null);
+      const past = await env.DB.prepare("SELECT day, n FROM dev_split WHERE day >= ? AND day < ? AND k = ?").bind(from, day, hk).all().catch(() => ({ results: [] }));
+      const ps = (past.results || []).map((x) => x.n), avg = ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : 0;
+      const refs = await env.DB.prepare("SELECT k, n FROM dev_split WHERE day = ? AND (k LIKE 'ref:%' OR k LIKE 'cc:%') ORDER BY n DESC").bind(day).all().catch(() => ({ results: [] }));
+      return json(req, { day, hour: now.getUTCHours(), now: (cur && cur.n) || 0, avg, days: ps.length, today: Object.fromEntries((refs.results || []).map((x) => [x.k, x.n])) });
     }
 
     // 많이 보는 탭: 기기마다 탭별 하루 한 번 (날짜별 합계만)
