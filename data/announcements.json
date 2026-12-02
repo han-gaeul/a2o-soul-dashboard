@@ -8,7 +8,7 @@
   "xo:2125499982279221448||🎧K-POP K탑 CHART"
  ],
  "ig_media": {
-  "at": "2026-12-02T11:30+09:00",
+  "at": "2026-12-02T12:00+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -4310,6 +4310,29 @@
    "permalink": "https://x.com/applemusic_m/status/2127281478166102191",
    "timestamp": "2026-11-30T06:00:02.000Z",
    "vendor": "Apple Music"
+  },
+  "xv:2127960969351733699": {
+   "caption": "[#MM] NEW EVENT! I A2O SOUL EP [SUPERSTAR]  GROUP VIDEO CALL EVENT & OFFLINE SIGNING EVENT ✨\n\n📢단체 영상통화 이벤트와 대면사인회 이벤트는\n별개의 이벤트이며, 별도 응모와 추첨으로 진행됩니다.\n\n📅 응모 기간: 2026.12.02(수) 12:00 ~ 2026.12.04(금) 23:59 (KST)\n✔️ 응모 방법: SOUL Ver. 또는 CONSTELLATION Ver. 앨범 구매 고객 대상으로 추첨을 통해 해당 이벤트 참여 기회 제공.\n\n📣당첨자 발표 : 2026.12.05(토) 14:00 (KST) 이후\n\n※ 두 이벤트에 중복 응모 및 중복 당첨이 가능합니다.\n※ 단체 영상통화 이벤트와 대면사인회 이벤트는 동일한 특전입니다.\n\n🔗 KR) https://t.co/JYlKVyZtrk\n\n#MnetPlusMerch #엠넷플러스머치\n#MnetPlus #엠넷플러스\n#Mnet #엠넷 #KPOP #케이팝\n#A2O #A2OSOUL\n@A2O_SOUL\n\n[이미지]\nA20 SOUL DEBUT ALBUM [SUPERSTAR]\nGROUP VIDEO CALL EVENT\n& OFFLINE SIGNING EVENT\n2026. 12. 02 (수) 12:00 ~ 2026. 12. 04 (금) 23:59 (KST)\nSOUL Ver. / CONSTELLATION Ver. 구매고객 대상 FHS 통해\n단체 영상통화 이벤트와 대면 사인회 이벤트 당첨자 선정\n2026.12. 05 (토) 14:00 (KST) 이후\n단체 영상통화 이벤트 : 2026. 12. 13 (일) 16:00 (KST)\n대면 사인회 이벤트: 2026. 12. 13 (일) 18:00 (KST)\n(na)  Mnet Plus Merch\nA20 SOUL DEBUT ALBUM [SUPERSTAR]\nGROUP VIDEO CALL EVENT\n& OFFLINE SIGNING EVENT\n\\ 00 . Exclusive Photo Card                      !  모피 Exclusive Photo Card\n© ad ntaire  ape harrg eds | #4\n< tMustoad    「개1 ~1\n닌너비쇠소녀퇴치 | 비느버서스느터회\n넘비서스아처   버비성스나뻐선\n응모 앨범 구매자 대상,                             당첨자 전원에게 사인 포토카드 1장\n단독 미공개 포토카드 1장 랜덤 증정                                    랜덤 증정\n(아티스트별 1종, 종 15종)\n00  Mnet Plus Merch",
+   "excerpt": "[#MM] NEW EVENT! I A2O SOUL EP [SUPERSTAR]  GROUP VIDEO CALL EVENT & OFFLINE SIGNING EVENT ✨\n\n📢단체 영상통화 이벤트와 대면사인회 이벤트는\n별개의 이벤트이며, 별도 응모와 추첨으",
+   "items": [
+    {
+     "announce": "2026-12-05",
+     "apply_end": "2026-12-04 23:59",
+     "apply_start": "2026-12-02 12:00",
+     "confidence": 0.85,
+     "date": "2026-12-02",
+     "end_date": null,
+     "kind": "event",
+     "place": null,
+     "short": "영통",
+     "time": "12:00",
+     "title": "Mnet Plus Merch 영상통화 팬사인회",
+     "url": null
+    }
+   ],
+   "permalink": "https://x.com/mnetplusmerch/status/2127960969351733699",
+   "timestamp": "2026-12-02T03:00:05.000Z",
+   "vendor": "Mnet Plus Merch"
   }
  },
  "rules_version": 14,
@@ -4330,7 +4353,7 @@
   }
  },
  "x_media": {
-  "at": "2026-12-02T11:50+09:00",
+  "at": "2026-12-02T12:00+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-01T17:10+09:00",
@@ -4751,23 +4774,18 @@
   "since_id": "2127320339491475738"
  },
  "x_official_votes": {
-  "at": "2026-12-02T09:00+09:00",
+  "at": "2026-12-02T12:00+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 5,
-   "verified": [
-    "TOP100KPOP:blue",
-    "a2osoulvote:blue",
-    "dearlylu:blue",
-    "ishkpopvotes:blue"
-   ]
+   "read": 0,
+   "verified": []
   },
   "since_id": "2127898963265372358",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-02T09:00+09:00",
+  "at": "2026-12-02T12:00+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -5181,13 +5199,13 @@
   }
  },
  "x_vendors": {
-  "since_id": "2127281478166102191",
+  "since_id": "2127960969351733699",
   "since_id_pc": "2123657597698072762"
  },
  "x_vote_tl": {
   "BIGCChoice": {
    "id": "1875087340986933248",
-   "since_id": "2127598578507915616"
+   "since_id": "2127961115711975611"
   },
   "HIGHER_twt": {
    "id": "1627593409719578626",
@@ -5205,7 +5223,7 @@
    "id": "1556541258696622080",
    "since_id": "2127945854824628512"
   },
-  "at": "2026-12-02T11:30+09:00",
+  "at": "2026-12-02T12:00+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2127697340740092330"
@@ -5216,7 +5234,7 @@
   },
   "kpopidol_en": {
    "id": "1133645883965263872",
-   "since_id": "2127943762341224479"
+   "since_id": "2127960964444381193"
   },
   "mnetplus": {
    "id": "1506519992665526276",
@@ -5228,11 +5246,11 @@
   },
   "myloveidol_kpop": {
    "id": "2999130457",
-   "since_id": "2127943738307834343"
+   "since_id": "2127960964360265843"
   },
   "twt_my1pick": {
    "id": "1139074639374704641",
-   "since_id": "2127719359518773529"
+   "since_id": "2127954294146249142"
   }
  }
 }
