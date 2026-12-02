@@ -12,6 +12,8 @@ import requests
 API = "https://api.x.com/2"
 # 이번 실행의 X 사용량 (추정용): 읽은 글 수(글당 $0.005)·사용자 조회(건당 $0.01)·402(크레딧 부족) 여부
 USAGE = {"reads": 0, "users": 0, "err402": 0}
+# 응답에 딸려 온 것(이미지·영상 media, 사용자 users, 인용·원글 tweets) 수 — X가 이것도 '읽기'로 세는지 확인용 (워커엔 안 보냄)
+INC = Counter()
 # 어디서 읽었는지 (부른 파일:줄 · 계정/검색어 앞부분) → 읽은 글 수. 로그에만 찍음 (비용 줄일 곳 찾기용)
 BY = Counter()
 
@@ -42,6 +44,9 @@ def _get(path, params=None, tag=None):
         n = len(d) if isinstance(d, list) else (1 if d else 0)
         USAGE["reads"] += n
         BY[_where(tag or (params or {}).get("query", "")[:50])] += n
+        for k, v in (j.get("includes") or {}).items():
+            if isinstance(v, list):
+                INC[k] += len(v)
     return j
 
 
@@ -62,6 +67,7 @@ def _report():
         if r.json().get("alert"):  # 오늘 처음 402 → 관리자에게 알림
             webpush.alert_admin(api, priv, "⚠️ X 크레딧 부족", "수집·자동 글이 멈췄어요 — console.x.com에서 충전해 주세요")
         print(f"[X] 사용량 기록: 글 {USAGE['reads']} · 사용자 조회 {USAGE['users']}" + (f" · 402 {USAGE['err402']}" if USAGE["err402"] else ""))
+        print("[X] 딸려 온 것: " + " · ".join(f"{k} {v}" for k, v in sorted(INC.items())) if INC else "[X] 딸려 온 것: 없음")
         for k, n in BY.most_common():
             if n:
                 print(f"[X] 읽음 {n:>4} · {k}")
