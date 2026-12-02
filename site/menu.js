@@ -381,6 +381,12 @@
       if (it.note) li.append(mk("div", "note", it.note));
       const acts = mk("div", "acts");
       const a = mk("a", "", t("fd_map_link")); a.href = safe(it.map); a.target = "_blank"; a.rel = "noopener nofollow"; acts.append(a);
+      // 가봤어요 👍 (로그인 없이 기기당 하나, 다시 누르면 취소)
+      const lk = mk("button", "like"); lk.type = "button";
+      const drawLk = () => { lk.textContent = `👍 ${t("fd_like")}${it.likes ? " " + it.likes : ""}`; lk.setAttribute("aria-pressed", !!it.liked); };
+      drawLk();
+      lk.onclick = async () => { lk.disabled = true; try { const j = await api("/food/like", { id: it.id }); it.likes = j.likes; it.liked = j.liked; drawLk(); } catch (e) { alert(e.message); } lk.disabled = false; };
+      acts.append(lk);
       if (it.visit) { const s2 = mk("a", "", t("fd_src")); s2.href = safe(it.visit); s2.target = "_blank"; s2.rel = "noopener nofollow"; acts.append(s2); }
       const btn = (label, fn) => { const b = mk("button", "", label); b.type = "button"; b.onclick = fn; acts.append(b); };
       if (it.mine || me.admin) btn(t("fd_delete"), async () => { if (!confirm(t("fd_delete_q"))) return; try { await api("/food/delete", { id: it.id }); load(); } catch (e) { alert(e.message); } });
@@ -413,7 +419,8 @@
     function render() {
       const base = items.filter((x) => x.scope === scope);
       renderFilter(base);
-      const list = base.filter((x) => (!fKind || kindIt(x) === fKind) && (!fArea || regionOf(x) === fArea));
+      const list = base.filter((x) => (!fKind || kindIt(x) === fKind) && (!fArea || regionOf(x) === fArea))
+        .sort((x, y) => (y.likes || 0) - (x.likes || 0) || y.id - x.id);  // 가봤어요 많은 순, 같으면 최신
       $("fdList").replaceChildren(...list.slice(0, shown).map(row));
       $("fdMore").hidden = list.length <= shown;
       $("fdMsg").textContent = list.length ? "" : t("fd_empty");
