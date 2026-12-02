@@ -1210,5 +1210,7 @@ export default {
     if (t.getUTCHours() === 3 && t.getUTCMinutes() < 10) ctx.waitUntil(renewYoutube(env));
     // 포카 템플릿 확인: 3시간마다 (GitHub 자체 예약 실행은 자주 밀리거나 건너뛰어서 여기서 깨움)
     if (t.getUTCHours() % 3 === 0 && t.getUTCMinutes() >= 40 && t.getUTCMinutes() < 50) ctx.waitUntil(dispatch(env, "3시간 정기", "photocards.yml"));
+    // Spotify 재생 수: GitHub 예약 실행이 몇 시간씩 밀려서 여기서 깨움 — 13:00·19:00 KST (안 바뀌었으면 기록 안 함)
+    if ((t.getUTCHours() === 4 || t.getUTCHours() === 10) && t.getUTCMinutes() >= 0 && t.getUTCMinutes() < 10) ctx.waitUntil(dispatch(env, "Spotify 정기", "spotify.yml"));
   },
 };

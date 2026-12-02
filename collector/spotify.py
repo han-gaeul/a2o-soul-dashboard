@@ -38,6 +38,10 @@ def main():
     if not counts:
         sys.exit("[Spotify] 재생 수를 못 읽었어요 (페이지 구조 바뀜?)")
     day = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
+    prev = [d for d in sorted(data["days"]) if d < day]
+    if prev and data["days"][prev[-1]] == counts:  # 아직 Spotify 숫자가 안 바뀜 → 오늘 칸을 만들지 않음 (하루 재생 0으로 보이는 것 방지)
+        print(f"[Spotify] 아직 갱신 전 ({prev[-1]}와 같음) — 기록 안 함")
+        return
     data["days"][day] = counts
     data["days"] = dict(sorted(data["days"].items())[-120:])
     PATH.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
