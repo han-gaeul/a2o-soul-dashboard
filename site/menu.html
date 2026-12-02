@@ -15,11 +15,20 @@
 <style>
   :root { --ticket: #fffdf6; --stamp: #d8352a; }
   @media (prefers-color-scheme: dark) { :root { --ticket: #22222c; --stamp: #ff6b5e; } }
-  .mn-cols, .mn-l, .mn-r { display: grid; gap: 16px; align-content: start; min-width: 0; }
+  .mn-hero, .mn-ctl, .mn-res, .mn-row3, .mn-row4, .mn-fd, .mn-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+  .mn-row3 > section { margin: 0; }
+  @media (min-width: 960px) { .mn-row3 > section:not(.card) { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: 0 6px 20px rgba(40, 20, 90, .04); } }
   @media (min-width: 960px) {
-    .mn { max-width: 1080px !important; }
-    .mn-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-    .mn > header, .mn > .mn-back { max-width: none; }
+    .mn { max-width: 1120px !important; }
+    .mn > header { display: grid !important; grid-template-columns: 1fr auto; column-gap: 24px; align-items: end; }
+    .mn > header > h1, .mn > header > .sub, .mn > header > .free { grid-column: 1; }
+    .mn > header > #mnBell, .mn > header > #mnBellMsg, .mn > header > .ctx { grid-column: 2; justify-self: end; }
+    .mn > header > #mnBell { grid-row: 1; }
+    .mn > header > .ctx { grid-row: 2 / span 2; align-self: start; }
+    .mn-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .mn-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .mn-row3 .ask { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .mn-row4 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
   }
   .mn { max-width: 520px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left)); display: grid; gap: 16px; }
   .mn-back { font-size: 13px; color: var(--muted); }
@@ -199,7 +208,7 @@
     <div class="ctx" id="mnCtx"></div>
   </header>
 
-  <div class="mn-cols"><div class="mn-l">
+  <div class="mn-hero"><div class="mn-ctl">
   <div class="seg three modes" id="mnMode" role="tablist">
     <button type="button" data-mode="vend" aria-pressed="true" data-mn="md_vend">식권 뽑기</button>
     <button type="button" data-mode="wc" aria-pressed="false" data-mn="md_wc">메뉴 월드컵</button>
@@ -242,7 +251,7 @@
     <button type="button" class="go" id="rlSpin" data-mn="rl_spin">돌리기</button>
     <p class="fd-msg" id="rlMsg" role="status"></p>
   </section>
-
+  </div><div class="mn-res">
   <article class="ticket" id="mnTicket" aria-live="polite">
     <div class="top"><span id="mnNo">No. 0001</span><span id="mnMealT"></span></div>
     <div class="mnrow"><div class="pic" id="mnPic" aria-hidden="true"></div><div class="menu" id="mnMenu"></div></div>
@@ -251,7 +260,6 @@
     <hr>
     <div class="note" id="mnNote"></div>
   </article>
-
   <a class="map" id="mnMap" href="#" target="_blank" rel="noopener"><i aria-hidden="true">📍</i> <span data-mn="mn_map">근처에서 찾기</span></a>
   <div class="share">
     <button type="button" id="mnSave" data-mn="mn_save">이미지 저장</button>
@@ -259,12 +267,9 @@
   </div>
   <button type="button" class="pk-btn" id="pkBtn" data-mn="pk_btn">🙋 지찬이한테 이거 추천</button>
   <p class="msg" id="mnMsg" role="status"></p>
+  </div></div>
 
-  <section class="card">
-    <div class="hist-head"><div class="lbl" style="margin:0" data-mn="mn_hist">최근 뽑은 메뉴</div><button type="button" id="mnClear" data-mn="mn_clear">지우기</button></div>
-    <ol id="mnHist" style="margin-top:10px"></ol>
-  </section>
-  </div><div class="mn-r">
+  <div class="mn-row3">
   <section class="card" id="pkSec">
     <div class="lbl" data-mn="pk_title">오늘 팬들이 추천한 메뉴</div>
     <ol class="pk-list" id="pkList"></ol>
@@ -278,24 +283,19 @@
       <div class="share" id="moShare"><button type="button" id="moSave" data-mn="mo_save">이미지 저장</button><button type="button" id="moX" data-mn="mo_share">𝕏 공유</button></div>
     </div>
   </section>
-
-  <section class="card fd-here" id="fdHere" hidden>
-    <div class="lbl" id="fdHereT"></div>
-    <ul class="fd-list" id="fdHereList"></ul>
-  </section>
-
   <section>
     <div class="lbl" data-mn="mn_ask">멤버한테 물어보기</div>
     <div class="ask" id="mnAsk"></div>
   </section>
-
   <section class="card" id="lgSec">
     <div class="hist-head"><div class="lbl" style="margin:0" data-mn="lg_title">지찬이·멤버들 메뉴 기록</div><button type="button" class="fd-add" id="lgAdd" data-mn="lg_tip">+ 제보하기</button></div>
     <p class="fd-msg" style="margin:0 0 4px" data-mn="lg_note">공식 콘텐츠에 나온 것만 모아요</p>
     <ul class="lg-list" id="lgList"></ul>
     <div id="lgPend" hidden></div>
   </section>
+  </div>
 
+  <div class="mn-row4"><div class="mn-fd">
   <section class="card fd" id="fdSec">
     <div class="hist-head"><div class="lbl" style="margin:0" data-mn="fd_title">🍽 팬 추천 맛집</div><button type="button" class="fd-add" id="fdAdd" data-mn="fd_add">+ 맛집 추천하기</button></div>
     <div class="seg two" id="fdScope"><button type="button" data-s="kr" aria-pressed="true" data-mn="fd_kr">국내</button><button type="button" data-s="global" aria-pressed="false" data-mn="fd_global">해외</button></div>
@@ -309,6 +309,16 @@
     <button type="button" class="fd-more" id="fdMore" hidden data-mn="fd_more">더 보기</button>
     <p class="fd-msg" id="fdMsg" data-mn="fd_loading">불러오는 중…</p>
   </section>
+  </div><div class="mn-side">
+  <section class="card fd-here" id="fdHere" hidden>
+    <div class="lbl" id="fdHereT"></div>
+    <ul class="fd-list" id="fdHereList"></ul>
+  </section>
+  <section class="card">
+    <div class="hist-head"><div class="lbl" style="margin:0" data-mn="mn_hist">최근 뽑은 메뉴</div><button type="button" id="mnClear" data-mn="mn_clear">지우기</button></div>
+    <ol id="mnHist" style="margin-top:10px"></ol>
+  </section>
+  </div></div>
 
   <dialog class="fd-dlg" id="fdDlg">
     <form id="fdForm" method="dialog" novalidate>
@@ -361,8 +371,6 @@
     </form>
   </dialog>
 
-
-  </div></div>
   <footer data-mn="mn_footer">비공식 팬메이드 페이지 · 멤버 추천은 공식 콘텐츠·프로필과 팬 제보 기준</footer>
 </main>
 <script src="i18n.js"></script>
