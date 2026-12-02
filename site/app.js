@@ -135,6 +135,23 @@ if ("serviceWorker" in navigator) {
         .then((r) => { if (r.ok) { localStorage.setItem("dv_day", todayKst); if (isNew) localStorage.setItem("dv_first", todayKst); } }).catch(() => {});
     }
   } catch (_) { /* 저장 공간 막힘 등 */ }
+  // 이벤트 세기 (기기마다 하루 한 번, 날짜별 합계만): 알림 눌러 들어옴 · 바깥 링크
+  function ev(k) {
+    try {
+      if (!/a2osoul-tracker\.com$/.test(location.hostname)) return;
+      const key = "ev_" + todayKst, seen = (localStorage.getItem(key) || "").split("|");
+      if (seen.includes(k)) return;
+      Object.keys(localStorage).filter((x) => x.startsWith("ev_") && x !== key).forEach((x) => localStorage.removeItem(x));
+      localStorage.setItem(key, [...seen.filter(Boolean), k].join("|"));
+      fetch("https://push.a2osoul-tracker.com/ev", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ k }), keepalive: true }).catch(() => {});
+    } catch (_) { /* 무시 */ }
+  }
+  { const sp = new URLSearchParams(location.search).get("src") || ""; if (/^push_[a-z]{2,12}$/.test(sp)) ev("push:" + sp.slice(5)); }
+  document.addEventListener("click", (e) => {  // 바깥 링크: 사이트 이름(도메인)만
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    try { const u = new URL(a.href, location.href); if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) ev("out:" + u.hostname.replace(/^(www|m|mobile)\./, "").toLowerCase().slice(0, 40)); } catch (_) { /* 무시 */ }
+  }, true);
   // 많이 보는 탭: 탭마다 하루 한 번 '열었어요'만 보냄 (날짜별 합계만)
   function tabHit(tab) {
     try {

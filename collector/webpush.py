@@ -77,6 +77,31 @@ def alert_admin(api, priv, title, body, tag="x-credit"):
                 print(f"[X] 관리자 알림 실패: {type(e).__name__}")
 
 
+def spike_check(api, priv, state):
+    """평소보다 3배 넘게 들어오면 관리자 기기로 알림 (같은 시각엔 한 번만). state: push_state.json"""
+    try:
+        r = requests.get(api.rstrip("/") + "/dev/spike", headers={"Authorization": f"Bearer {_admin_token(priv)}"}, timeout=20)
+        if r.status_code != 200:
+            return state
+        j = r.json()
+    except Exception as e:  # noqa: BLE001
+        print(f"[급증] 확인 실패: {type(e).__name__}")
+        return state
+    key = f"{j.get('day')}|{j.get('hour')}"
+    now, avg = j.get("now") or 0, j.get("avg") or 0
+    if now < 30 or (j.get("days") or 0) < 3 or now < avg * 3 or state.get("spike") == key:
+        return state
+    t = j.get("today") or {}
+    refs = sorted(((k[4:], v) for k, v in t.items() if k.startswith("ref:")), key=lambda x: -x[1])[:2]
+    ccs = sorted(((k[3:], v) for k, v in t.items() if k.startswith("cc:")), key=lambda x: -x[1])[:2]
+    rn = {"direct": "직접", "x": "X", "instagram": "인스타", "ig": "인스타(링크)", "kakao": "카톡", "google": "구글", "naver": "네이버", "youtube": "유튜브", "weibo": "웨이보", "other": "그 밖"}
+    body = f"{j['hour']}시대 {now}대 (지난 7일 평균 {avg:.0f}대)\n오늘 들어온 곳: " + " · ".join(f"{rn.get(k, k)} {v}" for k, v in refs) + " / 나라: " + " · ".join(f"{k} {v}" for k, v in ccs)
+    alert_admin(api, priv, "📈 평소보다 많이 들어오는 중", body, tag="spike")
+    print(f"[급증] 알림: {body}")
+    state["spike"] = key
+    return state
+
+
 def _kst(s):
     return datetime.fromisoformat(s).replace(tzinfo=KST)
 
@@ -579,6 +604,8 @@ def _run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
     """state: {'sent': [...]} — 바뀐 state를 돌려줌."""
     push = cfg.get("push") or {}
     priv = os.environ.get("VAPID_PRIVATE_KEY")
+    if priv and push.get("api"):
+        state = spike_check(push["api"], priv, state)
     now = datetime.now(KST)
     cands = candidates(dash, site, now)
     sent = set(state.get("sent") or [])
@@ -619,6 +646,9 @@ def _run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
             if topic not in (s.get("topics") or []):
                 continue
             title, body, url = compose(kind, data, s.get("lang") or "en", videos if kind == "video" else None)
+            if url.startswith(site):  # 알림 눌러 들어온 수 세기 (데이터 탭 '알림 누르고 들어옴')
+                u0, _, frag = url.partition("#")
+                url = u0 + ("&" if "?" in u0 else "?") + "src=push_" + topic + ("#" + frag if frag else "")
             try:
                 webpush(subscription_info=s["sub"], data=json.dumps({"title": title, "body": body, "url": url, "tag": key[:60]}, ensure_ascii=False),
                         vapid_private_key=priv, vapid_claims={"sub": "https://a2osoul-tracker.com"}, ttl=3 * 3600, timeout=15)

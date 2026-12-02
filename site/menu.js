@@ -300,6 +300,25 @@
   $("mnClear").onclick = () => { hist = []; store.set("mn_hist", hist); renderHist(); };
   $("mnSave").onclick = onSave;
   $("mnX").onclick = onShareX;
+  // 이벤트 세기 (기기마다 하루 한 번, 날짜별 합계만): 먹지찬 기능 · 알림 눌러 들어옴 · 바깥 링크
+  const ev = (k) => {
+    try {
+      if (!/a2osoul-tracker\.com$/.test(location.hostname)) return;
+      const d = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date()), key = "ev_" + d, seen = (localStorage.getItem(key) || "").split("|");
+      if (seen.includes(k)) return;
+      localStorage.setItem(key, [...seen.filter(Boolean), k].join("|"));
+      fetch("https://push.a2osoul-tracker.com/ev", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ k }), keepalive: true }).catch(() => {});
+    } catch (_) { /* 무시 */ }
+  };
+  window.__mnEv = ev;
+  { const sp = new URLSearchParams(location.search).get("src") || ""; if (/^push_[a-z]{2,12}$/.test(sp)) ev("push:" + sp.slice(5)); }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (a) { try { const u = new URL(a.href, location.href); if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) ev("out:" + u.hostname.replace(/^(www|m|mobile)\./, "").toLowerCase().slice(0, 40)); } catch (_) { /* 무시 */ } }
+    const id = e.target.closest && e.target.closest("button")?.id;  // 먹지찬 기능 누른 기기 수
+    const ACT = { mnGo: "vend", wcStart: "wc", rlSpin: "roulette", mnSave: "save", mnX: "share_x", pkBtn: "pick", moBtn: "month", fdAdd: "food_add", lgAdd: "tip" };
+    if (id && ACT[id]) ev("act:" + ACT[id]);
+  }, true);
   // 많이 보는 탭: 먹지찬 페이지도 하루 한 번 '열었어요' (날짜별 합계만)
   try {
     const d = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date()), k = "tv_" + d, seen = (localStorage.getItem(k) || "").split(",");
@@ -736,7 +755,7 @@
         if (wcNext.length === 1) {
           const [x, c] = wcNext[0];
           $("wcGame").hidden = true; $("wcStartBox").hidden = false; $("wcStart").textContent = t("wc_again");
-          last = x; show(x, t("wc_win"), t("mn_cat_" + c)); toTicket(); return;
+          last = x; show(x, t("wc_win"), t("mn_cat_" + c)); toTicket(); window.__mnEv && window.__mnEv("act:wc_done"); return;
         }
         wcLeft = wcNext; wcNext = [];
       }
