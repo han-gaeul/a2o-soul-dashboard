@@ -386,8 +386,13 @@
           .map(([k, c]) => { try { return `${new Intl.DisplayNames(["ko"], { type: "region" }).of(k.slice(3))} ${c}`; } catch (_) { return `${k.slice(3)} ${c}`; } });
         const MODE = { app: "앱(홈 화면)", web: "브라우저", kakao: "카톡", instagram: "인스타", line: "라인", naver: "네이버", facebook: "페북", inapp: "기타 앱 안" };
         const modes = Object.entries(sp).filter(([k]) => k.startsWith("mode:")).sort((a, b) => b[1] - a[1]).map(([k, c]) => `${MODE[k.slice(5)] || k.slice(5)} ${pct(k)}%`);
+        const ccName = (k) => { try { return new Intl.DisplayNames(["ko"], { type: "region" }).of(k); } catch (_) { return k; } };
+        const ccSum = (pre) => Object.entries(s.devices.cc_total || {}).filter(([k]) => k.startsWith(pre)).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, c]) => `${ccName(k.slice(pre.length))} ${n(c)}`);
+        const ccAll = ccSum("cc:"), ccNew = ccSum("ccnew:");
         $("devs").querySelector("small").textContent += `\n오늘: 모바일 ${pct("type:mobile")}% · PC ${pct("type:pc")}% · 태블릿 ${pct("type:tablet")}%`
-          + (modes.length ? `\n여는 곳: ${modes.join(" · ")}` : "") + (ccs.length ? `\n나라: ${ccs.join(" · ")}` : "");
+          + (modes.length ? `\n여는 곳: ${modes.join(" · ")}` : "") + (ccs.length ? `\n나라: ${ccs.join(" · ")}` : "")
+          + (ccAll.length ? `\n나라 누적(날마다 쓴 기기 합): ${ccAll.join(" · ")}` : "")
+          + (ccNew.length ? `\n나라별 새 기기(${(s.devices.ccnew_from || "").slice(5).split("-").map(Number).join("/")}부터): ${ccNew.join(" · ")}` : "");
         bars($("devs").querySelector(".trend"), v.slice(-7).map((x) => ({ d: x.day, v: x.active, sub: `새 ${n(x.fresh || 0)}` })), n);
         $("devs").hidden = $("devsSep").hidden = false;
       }

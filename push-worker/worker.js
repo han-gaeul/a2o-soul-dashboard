@@ -993,6 +993,10 @@ async function tweets(req, env, url) {
       devices = { days: (r.results || []).reverse(), total: (t && t.n) || 0 };
       const sp = await env.DB.prepare("SELECT k, n FROM dev_split WHERE day = ?").bind(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)).all().catch(() => ({ results: [] }));
       devices.today = Object.fromEntries((sp.results || []).map((x) => [x.k, x.n]));
+      // 나라별 누적: cc = 날짜별 합(기기·일, 같은 기기도 날마다 셈) · ccnew = 처음 온 기기 수(12/2부터 셈)
+      const cs = await env.DB.prepare("SELECT k, SUM(n) AS n, MIN(day) AS d FROM dev_split WHERE k LIKE 'cc%' GROUP BY k").all().catch(() => ({ results: [] }));
+      devices.cc_total = Object.fromEntries((cs.results || []).map((x) => [x.k, x.n]));
+      devices.ccnew_from = (cs.results || []).filter((x) => x.k.startsWith("ccnew:")).reduce((m, x) => (!m || x.d < m ? x.d : m), "");
     } catch (_) { /* 아직 기록 없음 */ }
     return json(req, { total, topics, langs, history: hist.slice(-30), x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices });
   }
@@ -1082,7 +1086,7 @@ export default {
       const split = (k) => env.DB.prepare("INSERT INTO dev_split (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1").bind(day, k);
       const all = () => env.DB.batch([
         env.DB.prepare("INSERT INTO devices (day, active, fresh) VALUES (?, 1, ?) ON CONFLICT(day) DO UPDATE SET active = active + 1, fresh = fresh + excluded.fresh").bind(day, b && b.new ? 1 : 0),
-        split("type:" + type), split("cc:" + cc), split("mode:" + mode)]);
+        split("type:" + type), split("cc:" + cc), split("mode:" + mode), ...(b && b.new ? [split("ccnew:" + cc)] : [])]);
       try { await all(); } catch (_) {
         await env.DB.batch([
           env.DB.prepare("CREATE TABLE IF NOT EXISTS devices (day TEXT PRIMARY KEY, active INTEGER DEFAULT 0, fresh INTEGER DEFAULT 0)"),
