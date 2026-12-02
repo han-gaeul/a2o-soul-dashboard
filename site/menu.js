@@ -300,6 +300,54 @@
   $("mnClear").onclick = () => { hist = []; store.set("mn_hist", hist); renderHist(); };
   $("mnSave").onclick = onSave;
   $("mnX").onclick = onShareX;
+  // ---------- 점심 알림 (매일 11:30 KST 웹푸시, 'lunch' 주제) — 메인 사이트 알림 설정과 같은 구독을 씀 ----------
+  (async () => {
+    const btn = $("mnBell"), msg = $("mnBellMsg");
+    const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+    const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    let cfg = {};
+    try { cfg = (await (await fetch("data/dashboard.json")).json()).push || {}; } catch (_) { return; }
+    if (!cfg.api || !cfg.vapid_public || !(supported || ios)) return;
+    const getP = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } };
+    const setP = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { /* 무시 */ } };
+    const keyBytes = (b64) => Uint8Array.from(atob(b64.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64.length + 3) % 4)), (c) => c.charCodeAt(0));
+    const API = cfg.api.replace(/\/$/, "");
+    if (supported) navigator.serviceWorker.register("sw.js").catch(() => {});
+    const getSub = async () => (supported ? (await navigator.serviceWorker.ready).pushManager.getSubscription() : null);
+    const say = (m) => { msg.textContent = m; msg.hidden = !m; };
+    const draw = async () => {
+      const on = !!(await getSub().catch(() => null)) && getP("pushTopics", []).includes("lunch");
+      btn.setAttribute("aria-pressed", on); btn.textContent = on ? t("lunch_onstate") : t("lunch_on"); btn.hidden = false;
+      return on;
+    };
+    await draw();
+    btn.onclick = async () => {
+      if (!supported || (ios && !standalone)) return say(t("push_ios"));
+      btn.disabled = true;
+      try {
+        const sub = await getSub();
+        const cur = sub ? getP("pushTopics", ["notice", "vote", "show", "video", "birthday"]) : [];  // 메인에서 켠 기존 알림은 그대로 둠
+        const was = sub && cur.includes("lunch");
+        if (was) {  // 끄기: 점심만 빼고, 남은 알림이 없으면 구독 해제
+          const topics = cur.filter((k) => k !== "lunch");
+          if (topics.length) await fetch(API + "/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sub: sub.toJSON(), topics, lang: LANG }) });
+          else { await fetch(API + "/unsubscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {}); await sub.unsubscribe().catch(() => {}); }
+          setP("pushTopics", topics); say(t("lunch_off_ok"));
+        } else {
+          if ((await Notification.requestPermission()) !== "granted") return say(t("push_denied"));
+          const reg = await navigator.serviceWorker.ready;
+          const s2 = sub || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(cfg.vapid_public) }));
+          const topics = [...new Set([...cur, "lunch"])];
+          const r = await fetch(API + "/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sub: s2.toJSON(), topics, lang: LANG }) });
+          if (!r.ok) throw new Error(r.status);
+          setP("pushTopics", topics); say(t("lunch_ok"));
+        }
+      } catch (_) { say(t("push_fail")); }
+      finally { btn.disabled = false; draw(); }
+    };
+  })();
+
   // ---------- 팬 추천 맛집 (워커 /food/*) — 구글 로그인한 사람만 등록, 신고 3번이면 숨김 ----------
   {
     const API = "https://push.a2osoul-tracker.com";
