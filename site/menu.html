@@ -150,6 +150,10 @@
   .lg-list li:last-child { border-bottom: 0; }
   .lg-list .d { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
   .lg-list .k { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--chip); color: var(--chip-fg); margin-left: 6px; }
+  #lgPend { margin-top: 10px; padding: 10px; border-radius: 10px; background: var(--chip); font-size: 13px; display: grid; gap: 8px; }
+  #lgPend[hidden] { display: none; }
+  #lgPend .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  #lgPend button { font: inherit; font-size: 12px; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
   .lg-list a { font-size: 12px; color: var(--chip-fg); font-weight: 700; white-space: nowrap; }
   .fd-search { display: grid; gap: 6px; }
   .fd-qlist { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; max-height: 240px; overflow: auto; }
@@ -261,9 +265,10 @@
   </section>
 
   <section class="card" id="lgSec">
-    <div class="lbl" data-mn="lg_title">지찬이·멤버들 메뉴 기록</div>
+    <div class="hist-head"><div class="lbl" style="margin:0" data-mn="lg_title">지찬이·멤버들 메뉴 기록</div><button type="button" class="fd-add" id="lgAdd" data-mn="lg_tip">+ 제보하기</button></div>
     <p class="fd-msg" style="margin:0 0 4px" data-mn="lg_note">공식 콘텐츠에 나온 것만 모아요</p>
     <ul class="lg-list" id="lgList"></ul>
+    <div id="lgPend" hidden></div>
   </section>
 
   <section class="card fd" id="fdSec">
@@ -314,6 +319,20 @@
       </div>
       <p class="fd-err" id="fdErr" role="alert"></p>
       <div class="share"><button type="button" id="fdCancel" data-mn="fd_cancel">취소</button><button type="submit" id="fdSubmit" class="fd-submit" data-mn="fd_submit" disabled>등록</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="fd-dlg" id="lgDlg">
+    <form id="lgForm" method="dialog" novalidate>
+      <h2 data-mn="lg_tip_title">멤버 메뉴 제보</h2>
+      <p class="fd-msg" data-mn="lg_tip_note"></p>
+      <label><span data-mn="lg_who">멤버</span><select id="lgWho"></select></label>
+      <label><span data-mn="lg_date">날짜</span><input id="lgDate" type="date"></label>
+      <label><span data-mn="fd_menu">메뉴</span><input id="lgMenu" maxlength="30" autocomplete="off"></label>
+      <div class="seg two" id="lgKind"><button type="button" data-k="ate" aria-pressed="true" data-mn="lg_ate">먹었어요</button><button type="button" data-k="pick" aria-pressed="false" data-mn="lg_pick">골랐어요</button></div>
+      <label><span data-mn="lg_src">출처 링크</span><input id="lgSrc" type="url" maxlength="300" placeholder="https://"></label>
+      <p class="fd-err" id="lgErr" role="alert"></p>
+      <div class="share"><button type="button" id="lgCancel" data-mn="fd_cancel">취소</button><button type="submit" class="fd-submit" id="lgSubmit" data-mn="lg_send">보내기</button></div>
     </form>
   </dialog>
 
