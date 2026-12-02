@@ -58,6 +58,10 @@
   .st-c .stat > span:last-child:empty { display: none; }
   .st-c .stat:has(> span:last-child:empty) { grid-template-columns: auto 1fr; }
   .cc-t { width: 100%; }
+  .tip { position: relative; display: inline-block; margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--muted); cursor: help; }
+  .tip::after { content: attr(data-tip); position: absolute; left: 0; top: 22px; z-index: 20; width: max-content; max-width: 300px; white-space: pre-line; padding: 10px 12px; border-radius: 10px;
+    background: var(--text); color: var(--card); font-size: 12px; line-height: 1.5; box-shadow: 0 8px 24px rgba(0,0,0,.18); opacity: 0; pointer-events: none; transition: opacity .12s; }
+  .tip:hover::after, .tip:focus::after, .tip.on::after { opacity: 1; }
   .rng { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--muted); justify-self: end; }
   .tw .rng button { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
   .tw .rng button[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent-bg); color: #fff; }
@@ -442,6 +446,14 @@
   setRng(RNG);
   $("weekImg").onclick = () => weekImg();
   setView((() => { try { return localStorage.getItem("tw_view") === "data" ? "data" : "draft"; } catch (_) { return "draft"; } })());  // 모달 바깥 누르면 닫기
+  // 제목 옆 ⓘ: 마우스 올리거나 누르면 설명
+  const tip = (id, text) => {
+    const b = $(id).querySelector("b"); b.querySelector(".tip")?.remove();
+    const x = document.createElement("span"); x.className = "tip"; x.tabIndex = 0; x.textContent = "ⓘ"; x.dataset.tip = text; x.setAttribute("aria-label", text);
+    x.onclick = (e) => { e.stopPropagation(); x.classList.toggle("on"); };
+    b.append(x);
+  };
+  document.addEventListener("click", () => document.querySelectorAll(".tip.on").forEach((x) => x.classList.remove("on")));
   const el2 = (tag, kids) => { const e = document.createElement(tag); if (Array.isArray(kids)) e.append(...kids); else e.textContent = kids; return e; };
   const setStat = (id, cls, icon, title, sub) => {
     const el = $(id); el.className = "stat " + cls;
@@ -580,7 +592,9 @@
           const rows = codes.map((c) => [c, sp["cc:" + c] || 0, tot["cc:" + c] || 0, tot["ccnew:" + c] || 0, tot["ccapp:" + c] || 0, appBase["cc:" + c] || 0]).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
           const hasApp = !!s.devices.cc_since_app && Object.keys(tot).some((k) => k.startsWith("ccapp:"));
           const appFrom = s.devices.ccapp_from ? s.devices.ccapp_from.slice(5).split("-").map(Number).join("/") : "";
-          setStat("ccs", "", "🌏", `나라 ${codes.length}곳`, `누적 = 날마다 쓴 기기를 더한 수 (같은 기기도 날마다 셈)${from ? `\n새 기기 = 처음 온 기기만 (${from}부터)` : ""}${hasApp && appFrom ? `\n앱으로 = 홈 화면 앱으로 연 비율 (${appFrom}부터)` : ""}${Object.keys(s.devices.week || {}).some((k) => k.startsWith("cl:")) ? `\n주 언어 · 다시 온(오늘 처음이 아닌 기기 비율)은 ${RNG_L[RNG]} 기준` : ""}`);
+          const ccTip = `누적 = 날마다 쓴 기기를 더한 수 (같은 기기도 날마다 셈)${from ? `\n새 기기 = 처음 온 기기만 (${from}부터)` : ""}${hasApp && appFrom ? `\n앱으로 = 홈 화면 앱으로 연 비율 (${appFrom}부터)` : ""}${Object.keys(s.devices.week || {}).some((k) => k.startsWith("cl:")) ? `\n주 언어 · 다시 온(오늘 처음이 아닌 기기 비율)은 ${RNG_L[RNG]} 기준` : ""}`;
+          setStat("ccs", "", "🌏", `나라 ${codes.length}곳`, "");
+          tip("ccs", ccTip);  // 설명은 ⓘ에 (마우스 올리거나 누르면)
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
           // 나라별 언어·며칠째 (최근 7일 합, cl:나라:언어 · ca:나라:며칠째)
           const wk2 = (RNG === "30" ? s.devices.month : RNG === "all" ? s.devices.all : s.devices.week) || s.devices.week || {};
@@ -633,10 +647,10 @@
           setStat(id, "", icon, title, note);
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
           const head = () => tr(["", "오늘", RL], "th"), row = (r) => tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), n(r[2])], "td");
-          $(id).querySelector(".cc-t").replaceChildren(head(), ...rows.slice(0, 6).map(row));  // 칸 높이 맞추려고 6줄까지
+          $(id).querySelector(".cc-t").replaceChildren(head(), ...rows.slice(0, 8).map(row));  // 나라 표처럼 8줄까지, 넘치면 전체 보기
           // 6줄 넘으면 '전체 보기' → 모달
           $(id).querySelector(".cc-more")?.remove();
-          if (rows.length > 6) {
+          if (rows.length > 8) {
             const mb = el2("button", `전체 보기 (${rows.length}개)`); mb.type = "button"; mb.className = "cc-more";
             mb.onclick = () => { const dlg = $("ccDlg"); dlg.querySelector("h3").textContent = `${icon} ${title}`; dlg.querySelector(".cc-t").replaceChildren(head(), ...rows.map(row)); dlg.showModal(); };
             $(id).querySelector(".cc-t").after(mb);
