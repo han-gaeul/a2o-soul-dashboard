@@ -21939,6 +21939,15 @@
    "th": "ระหว่างกลับบ้าน",
    "zh": "下班·放学路上"
   },
+  "투표": {
+   "en": "Vote",
+   "es": "Votación",
+   "id": "Voting",
+   "ja": "投票",
+   "pt": "Votação",
+   "th": "โหวต",
+   "zh": "投票"
+  },
   "투표 기간은 응원 탭 '투표'에서 확인 (마감 임박하면 빨갛게 표시)": {
    "en": "Check voting periods under 'Votes' in the Support tab (shown in red when closing soon)",
    "es": "Consulta los plazos en 'Votaciones' de la pestaña Apoyo (en rojo si cierran pronto)",
