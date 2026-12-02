@@ -102,6 +102,32 @@ def spike_check(api, priv, state):
     return state
 
 
+def _norm(x):
+    return re.sub(r"[\s_'‘’\"·\-]+", "", (x or "").lower())
+
+
+def _cam_posts_like(base, dash, now):
+    """직캠 묶음 제목(base)과 같은 곡·같은 종류(직캠/페이스캠)의 매체·방송사 X 글 (6시간 안) → [{url, handle}] (리트윗 대상)."""
+    m = re.search(r"['‘’\"]([^'‘’\"]{2,60})['‘’\"]", base)
+    if not m:
+        return []
+    song = _norm(m.group(1))
+    face = bool(re.search(r"페이스캠|face\s?cam", base, re.I))
+    # 같은 곡이라도 방송이 다르면 다른 직캠 — 제목에 방송 이름이 있으면 글에도 있어야 함
+    SHOWS = [(r"inkigayo|인기가요", "인기가요|inkigayo"), (r"music\s?bank|뮤직뱅크|뮤뱅", "뮤직뱅크|뮤뱅|musicbank"), (r"music\s?core|음악중심|음중", "음악중심|음중|musiccore"),
+             (r"m\s?countdown|엠카", "엠카|mcountdown"), (r"show\s?champion|쇼챔", "쇼챔|showchampion"), (r"the\s?show|더쇼", "더쇼|theshow")]
+    need = next((k for b_, k in SHOWS if re.search(b_, base, re.I)), None)
+    out = []
+    for x in dash.get("media_posts_tw") or []:
+        t = x.get("text") or ""
+        if not x.get("at") or not (timedelta(0) <= now - _kst(x["at"]) < timedelta(hours=6)):
+            continue
+        kind_ok = re.search(r"페이스캠|face\s?cam", t, re.I) if face else re.search(r"직캠|fan\s?cam|focus", t, re.I) and not re.search(r"페이스캠|face\s?cam", t, re.I)
+        if kind_ok and song and song in _norm(t) and (not need or re.search(need, _norm(t))):
+            out.append({"url": x["url"], "handle": x.get("name") or "", "ids": []})
+    return out
+
+
 def _kst(s):
     return datetime.fromisoformat(s).replace(tzinfo=KST)
 
@@ -265,6 +291,8 @@ def candidates(dash, site, now):
             out.append(_cancel(f"vd|{v['id']}"))
         ids = {v["id"] for v, _ in lst}
         hits = [p for p in dash.get("media_cams") or [] if ids & set(p["ids"])]
+        if not hits:  # 안전장치: 링크를 못 읽었어도 방송사·매체가 같은 곡 직캠(또는 페이스캠) 글을 6시간 안에 올렸으면 그 글로 봄
+            hits = _cam_posts_like(base, dash, now)
         if hits:  # 방송사 공식 계정이 묶어서 올렸으면 그 글을 리트윗 (우리 예약 글은 취소)
             for p in hits:
                 out.append((f"rt|{p['url']}", "media", "media", {"name": p.get("handle") or "", "title": base[:100], "url": p["url"],
