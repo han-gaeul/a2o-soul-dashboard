@@ -2894,6 +2894,7 @@ if ("serviceWorker" in navigator) {
     async function refresh() {
       if (!API) return;
       try { me = await api("/board/me"); } catch (e) { me = { login: false, admin: false, banned: 0, boards: ["qna"] }; if (token) { token = ""; } }
+      me.boards = me.boards.filter((b) => b !== "wish" || me.admin);  // 팬 건의함: 전달 경로 정할 때까지 운영자만 보임
       if (!me.boards.includes(board)) board = "qna";
       drawHead(); load(true);
     }
