@@ -326,6 +326,28 @@
   $("mnClear").onclick = () => { hist = []; store.set("mn_hist", hist); renderHist(); };
   $("mnSave").onclick = onSave;
   $("mnX").onclick = onShareX;
+  { const todayKst = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+  // 기기 수 세기 (메인 사이트와 같은 방식·같은 저장값이라 하루에 한 번만 셈): 먹지찬으로 바로 들어온 기기도 셈 — '왔어요'만 보냄 (처음 온 기기면 new) — 아이디·개인 정보 없음 (개인정보처리방침)
+  try {
+    if (localStorage.getItem("dv_day") !== todayKst && /a2osoul-tracker\.com$/.test(location.hostname)) {
+      const isNew = !localStorage.getItem("dv_first");
+      // 처음 온 지 며칠째인지 (다시 오는 기기 보기) · 들어온 곳(?src= 우선, 없으면 이전 페이지 주소의 사이트 이름만)
+      const age = isNew ? 0 : Math.max(0, Math.round((Date.parse(todayKst) - Date.parse(localStorage.getItem("dv_first"))) / 864e5)) || 0;
+      const src = (new URLSearchParams(location.search).get("src") || "").toLowerCase();
+      let rh = ""; try { rh = document.referrer ? new URL(document.referrer).hostname : ""; } catch (_) { /* 무시 */ }
+      const ref = /^[a-z0-9_-]{1,16}$/.test(src) ? src : !rh || rh === location.hostname ? "direct"
+        : /(^|\.)(t\.co|twitter\.com|x\.com)$/.test(rh) ? "x" : /instagram\./.test(rh) ? "instagram" : /kakao/.test(rh) ? "kakao"
+        : /google\./.test(rh) ? "google" : /naver\./.test(rh) ? "naver" : /daum\./.test(rh) ? "daum" : /youtube\.|youtu\.be/.test(rh) ? "youtube"
+        : /threads\./.test(rh) ? "threads" : /weibo\./.test(rh) ? "weibo" : /bing\./.test(rh) ? "bing" : "other";
+      fetch("https://push.a2osoul-tracker.com/hit", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ new: isNew ? 1 : 0, age, ref, lang: LANG,
+        mode: window.matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "app"
+          : /KAKAOTALK/i.test(navigator.userAgent) ? "kakao" : /Instagram/i.test(navigator.userAgent) ? "instagram" : /\bLine\//i.test(navigator.userAgent) ? "line"
+          : /NAVER\(inapp/i.test(navigator.userAgent) ? "naver" : /FBAN|FBAV/i.test(navigator.userAgent) ? "facebook" : /; wv\)|Twitter/i.test(navigator.userAgent) ? "inapp" : "web",
+        type: /iPad|Tablet/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "tablet" : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "pc" }), keepalive: true })
+        .then((r) => { if (r.ok) { localStorage.setItem("dv_day", todayKst); if (isNew) localStorage.setItem("dv_first", todayKst); } }).catch(() => {});
+    }
+  } catch (_) { /* 저장 공간 막힘 등 */ }
+  }
   // 이벤트 세기 (기기마다 하루 한 번, 날짜별 합계만): 먹지찬 기능 · 알림 눌러 들어옴 · 바깥 링크
   const ev = (k) => {
     try {
