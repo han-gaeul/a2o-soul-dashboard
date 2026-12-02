@@ -630,8 +630,15 @@
           const sumT = perDev ? today.active : rows.reduce((x, r) => x + r[1], 0), pc = (v) => (sumT ? ` (${Math.round((v / sumT) * 100)}%)` : "");
           setStat(id, "", icon, title, note);
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
-          $(id).querySelector(".cc-t").replaceChildren(tr(["", "오늘", RL], "th"), ...rows.slice(0, 6).map((r) => tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), n(r[2])], "td")),  // 칸 높이 맞추려고 6줄까지
-            ...(rows.length > 6 ? [Object.assign(tr([`외 ${rows.length - 6}개: ${rows.slice(6).map((r) => names[r[0]] || r[0]).join(" · ")}`, "", ""], "td"), { className: "more-r" })] : []));
+          const head = () => tr(["", "오늘", RL], "th"), row = (r) => tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), n(r[2])], "td");
+          $(id).querySelector(".cc-t").replaceChildren(head(), ...rows.slice(0, 6).map(row));  // 칸 높이 맞추려고 6줄까지
+          // 6줄 넘으면 '전체 보기' → 모달
+          $(id).querySelector(".cc-more")?.remove();
+          if (rows.length > 6) {
+            const mb = el2("button", `전체 보기 (${rows.length}개)`); mb.type = "button"; mb.className = "cc-more";
+            mb.onclick = () => { const dlg = $("ccDlg"); dlg.querySelector("h3").textContent = `${icon} ${title}`; dlg.querySelector(".cc-t").replaceChildren(head(), ...rows.map(row)); dlg.showModal(); };
+            $(id).querySelector(".cc-t").after(mb);
+          }
           $(id).hidden = $(id + "Sep").hidden = false;
         };
         tbl("dvRef", "🔗", "들어온 곳", "하루 처음 들어올 때 기준 · 링크에 ?src=ig 처럼 붙이면 그 이름으로 셈", "ref:",
