@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SOUL Tracker 타임라인</title>
+<style>
+  :root { --bg: #f6f6f9; --card: #fff; --text: #16161d; --muted: #6b6b7b; --line: #e6e6ee; --accent: #6c4cf5; --chip: #efeafe; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111118; --card: #1a1a24; --text: #f0f0f5; --muted: #9a9aab; --line: #2a2a36; --chip: #262040; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p.sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  a.v { display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: inherit; }
+  a.v .d { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  a.v b { display: block; font-size: 15px; } a.v span.s { font-size: 12px; color: var(--muted); }
+  a.v .n { font-size: 12px; font-weight: 800; color: var(--accent); background: var(--chip); border-radius: 999px; padding: 3px 9px; }
+  label { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<script>
+// 사이트 옛 버전 보기 (운영자용·릴스 촬영용) — GitHub 기록의 그 시점 파일을 jsDelivr에서 불러와 그대로 띄움
+// ?v=번호 → 그 버전 화면. 데이터(data/*)도 그 시점 것으로 바꿔 읽음
+const REPO = "https://cdn.jsdelivr.net/gh/han-gaeul/a2o-soul-dashboard@";
+const V = [
+  ["2026.11.10", "첫 대시보드", "유튜브 구독자·MV 조회수만", "49a3defc7b", "093e503a"],
+  ["2026.11.10", "멤버 탭·직캠·앱 설치", "그날 저녁까지 12번 고침", "76cd01eba1", "99d46166"],
+  ["2026.11.11", "응원 탭·다국어", "팬 기능이 생긴 날", "4a1963492b", "5cb29d81"],
+  ["2026.11.13", "15명 사진 띠·포토카드", "포카 137장", "077b032b8a", "efbd67f2"],
+  ["2026.11.16", "🔔 알림 받기", "웹 푸시 알림", "7dcb3422d3", "37ca7d07"],
+  ["2026.11.17", "🏆 첫 1위", "더쇼 1위 축하 배너", "4a2cb1e201", "a6c84413"],
+  ["2026.11.18", "하단 탭바·화면 스타일", "휴대폰 화면 개편", "c4758851b0", "4ff56156"],
+  ["2026.11.22", "투표 탭", "투표만 따로 모아 보기", "2869ac64eb", "fe5ae03f"],
+  ["2026.11.30", "🍱 오늘 뭐 먹지찬", "지찬이 점메추 자판기 첫 버전", "0495d381df", "3306ffa5", "menu.html"],
+  ["2026.12.01", "월드컵·룰렛·팬 맛집", "먹지찬 2차", "1a7101b320", "c15ad8dd", "menu.html"],
+  ["2026.12.02", "맛집 지도·점심 알림·월간 결산", "먹지찬 지금", "5e976f6514", "eaed8e58", "menu.html"],
+  ["2026.12.02", "지금의 SOUL Tracker", "한눈에 맨 위 먹지찬 배너", "e4a62113df", "eaed8e58"],
+];
+const q = new URLSearchParams(location.search);
+const i = Number(q.get("v"));
+if (q.has("v") && V[i]) {
+  const [date, title, , site, data, page = "index.html"] = V[i];
+  const B = `${REPO}${site}/site/`, DB = `${REPO}${data}/`;
+  const badge = q.get("badge") !== "0";
+  fetch(B + page).then((r) => r.text()).then((html) => {
+    const inj = `<base href="${B}"><script>(()=>{const f=window.fetch;window.fetch=(u,o)=>{let s=typeof u==="string"?u:u.url;if(/^(\\.\\.\\/)?data\\//.test(s))s=${JSON.stringify(DB)}+s.replace(/^(\\.\\.\\/)?/,"");return f(s,o);};` +
+      `try{navigator.serviceWorker&&(navigator.serviceWorker.register=()=>Promise.reject())}catch(_){}})();<\/script>`;
+    const tag = badge ? `<div onclick="this.remove()" style="position:fixed;z-index:99999;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(22,22,29,.82);color:#fff;font:700 13px/1.3 -apple-system,'Apple SD Gothic Neo',sans-serif;padding:8px 14px;border-radius:999px;white-space:nowrap">${date} · ${title}</div>` : "";
+    document.open(); document.write(html.replace(/<head>/i, "<head>" + inj).replace(/<\/body>/i, tag + "</body>")); document.close();
+  });
+} else {
+  document.addEventListener("DOMContentLoaded", () => {
+    const ol = document.getElementById("list"), cb = document.getElementById("badge");
+    const draw = () => ol.replaceChildren(...V.map(([d, t, s], k) => {
+      const a = document.createElement("a"); a.className = "v"; a.href = `?v=${k}${cb.checked ? "" : "&badge=0"}`;
+      a.innerHTML = `<span class="d"></span><span><b></b><span class="s"></span></span><span class="n">v${k + 1}</span>`;
+      a.querySelector(".d").textContent = d; a.querySelector("b").textContent = t; a.querySelector(".s").textContent = s;
+      const li = document.createElement("li"); li.append(a); return li;
+    }));
+    cb.onchange = draw; draw();
+  });
+}
+</script>
+<main>
+  <h1>SOUL Tracker 타임라인</h1>
+  <p class="sub">처음 만든 날부터 지금까지 — 누르면 그 시점 사이트가 열려요 (뒤로 가기로 돌아오기)</p>
+  <label><input type="checkbox" id="badge" checked> 화면 아래에 날짜 표시 (누르면 사라짐)</label>
+  <ol id="list"></ol>
+</main>
+</body>
+</html>
