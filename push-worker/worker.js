@@ -561,6 +561,15 @@ async function food(req, env, url) {
     }
     return json(req, { error: "not found" }, 404);
   }
+  // 월간 결산: 한 달 동안 팬 픽 TOP 5 (m=YYYY-MM, 없으면 이번 달 KST)
+  if (p === "/food/month") {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS food_picks (day TEXT, menu TEXT, dev TEXT, PRIMARY KEY (day, dev, menu))").run();
+    let m = clean(url.searchParams.get("m"), 7);
+    if (!/^\d{4}-\d{2}$/.test(m)) m = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 7);
+    const top = (await env.DB.prepare("SELECT menu, COUNT(*) AS n FROM food_picks WHERE day LIKE ? GROUP BY menu ORDER BY n DESC, menu LIMIT 5").bind(m + "-%").all()).results;
+    const tot = await env.DB.prepare("SELECT COUNT(*) AS n, COUNT(DISTINCT dev) AS people FROM food_picks WHERE day LIKE ?").bind(m + "-%").first();
+    return json(req, { month: m, top, total: tot.n || 0, people: tot.people || 0 });
+  }
   // 오늘의 팬 픽: 로그인 없이, 기기당 하루 5개 (KST 날짜)
   const kday = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   if (p === "/food/picks") {

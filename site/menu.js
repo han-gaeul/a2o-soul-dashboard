@@ -638,6 +638,72 @@
     const prevShow = onShow;
     onShow = () => { prevShow(); setTimeout(renderPk); };
     loadPk();
+
+    // 월간 결산: 이번 달 / 지난 달 팬 픽 TOP 5 + 공유 이미지
+    let mo = null, moOff = 0;
+    const monthKey = (off) => { const d = new Date(Date.now() + 9 * 3600e3); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - off); return d.toISOString().slice(0, 7); };
+    const monthName = (m) => new Intl.DateTimeFormat(LANG === "pt" ? "pt-BR" : LANG, { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(m + "-01T00:00:00Z"));
+    const renderMo = () => {
+      document.querySelectorAll("#moSeg button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.o) === moOff));
+      if (!mo) return;
+      $("moT").textContent = t("mo_title", { m: monthName(mo.month) });
+      const max = Math.max(1, ...mo.top.map((x) => x.n));
+      $("moList").replaceChildren(...mo.top.map((x) => {
+        const li = mk("li"); const bar = mk("span", "bar"); const fill = mk("i"); fill.style.width = (100 * x.n / max) + "%"; bar.append(fill);
+        li.append(mk("span", "", (EMO[x.menu] ? EMO[x.menu] + " " : "") + menuName(x.menu)), mk("span", "sub", t("mo_count", { n: x.n })), bar);
+        return li;
+      }));
+      $("moMsg").textContent = mo.top.length ? t("mo_total", { p: mo.people, n: mo.total }) : t("mo_empty");
+      $("moShare").hidden = !mo.top.length;
+    };
+    const loadMo = async () => { mo = null; $("moMsg").textContent = t("fd_loading"); $("moList").replaceChildren(); renderMo();
+      try { mo = await api("/food/month?m=" + monthKey(moOff)); } catch (_) { $("moMsg").textContent = t("fd_fail"); return; } renderMo(); };
+    $("moBtn").onclick = () => { const open = $("moBox").hidden; $("moBox").hidden = !open; if (open) loadMo(); };
+    document.querySelectorAll("#moSeg button").forEach((b) => { b.onclick = () => { moOff = Number(b.dataset.o); loadMo(); }; });
+    async function moImage() {
+      try { await document.fonts.load("800 64px 'Pretendard Variable'"); } catch (_) { /* 무시 */ }
+      const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const g = cv.getContext("2d");
+      const F = "'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans Thai', sans-serif";
+      const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#efeafe"); bg.addColorStop(1, "#dfe8ff");
+      g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      g.textAlign = "center"; g.fillStyle = "#5534d6"; g.font = `700 40px ${F}`; g.fillText(t("mn_title"), W / 2, 130);
+      g.fillStyle = "#16161d"; g.font = `800 68px ${F}`; g.fillText(t("mo_title", { m: monthName(mo.month) }), W / 2, 220);
+      g.fillStyle = "#6b6b7b"; g.font = `500 34px ${F}`; g.fillText(t("mo_sub"), W / 2, 280);
+      const x = 90, w = W - 180, max = Math.max(1, ...mo.top.map((r) => r.n));
+      mo.top.forEach((r, i) => {
+        const y = 340 + i * 160, h = 136;
+        g.save(); g.shadowColor = "rgba(40,20,90,.10)"; g.shadowBlur = 30; g.shadowOffsetY = 8;
+        g.fillStyle = i === 0 ? "#fffbe9" : "#fffdf6"; g.beginPath(); g.roundRect(x, y, w, h, 24); g.fill(); g.restore();
+        g.fillStyle = "#ece7fb"; g.beginPath(); g.roundRect(x + 200, y + h - 30, (w - 240) * r.n / max, 12, 6); g.fill();
+        g.textAlign = "center"; g.fillStyle = i === 0 ? "#d8352a" : "#5534d6"; g.font = `800 56px ${F}`; g.fillText(String(i + 1), x + 60, y + 86);
+        g.font = `72px ${F}`; g.fillText(EMO[r.menu] || "🍴", x + 145, y + 92);
+        g.textAlign = "left"; g.fillStyle = "#16161d";
+        let size = 52; g.font = `800 ${size}px ${F}`; const nm = menuName(r.menu);
+        while (g.measureText(nm).width > w - 420 && size > 30) { size -= 4; g.font = `800 ${size}px ${F}`; }
+        g.fillText(nm, x + 200, y + 76);
+        g.textAlign = "right"; g.fillStyle = "#6b6b7b"; g.font = `600 34px ${F}`; g.fillText(t("mo_count", { n: r.n }), x + w - 40, y + 76);
+      });
+      g.textAlign = "center"; g.fillStyle = "#4a4a58"; g.font = `500 32px ${F}`; g.fillText(t("mo_total", { p: mo.people, n: mo.total }), W / 2, 1180);
+      g.fillStyle = "#6c4cf5"; g.font = `700 36px ${F}`; g.fillText("a2osoul-tracker.com", W / 2, 1240);
+      g.fillStyle = "#6b6b7b"; g.font = `500 26px ${F}`; g.fillText("#A2OSOUL  #MOON  #문지찬", W / 2, 1290);
+      return new Promise((res) => cv.toBlob(res, "image/png"));
+    }
+    const moFile = () => `menu-${mo.month}.png`;
+    const moText = () => t("mo_share_text", { m: monthName(mo.month), f: menuName(mo.top[0].menu) }) + "\n#A2OSOUL #MOON #문지찬";
+    const dl = (blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = moFile(); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    $("moSave").onclick = async () => { if (!mo || !mo.top.length) return; const b = await moImage(); if (b) { dl(b); $("moMsg").textContent = t("mn_saved"); } };
+    $("moX").onclick = async () => {
+      if (!mo || !mo.top.length) return;
+      const blob = await moImage(); const file = blob && new File([blob], moFile(), { type: "image/png" });
+      const url = "https://a2osoul-tracker.com/menu.html" + (LANG === "ko" ? "" : "?lang=" + LANG);
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], text: moText() + "\n" + url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      if (blob) dl(blob);
+      $("moMsg").textContent = t("mn_x_attach");
+      window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(moText()) + "&url=" + encodeURIComponent(url), "_blank", "noopener");
+    };
   }
 
   // ---------- 모드: 식권 뽑기 / 메뉴 월드컵 / 룰렛 ----------
