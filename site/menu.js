@@ -300,6 +300,14 @@
   $("mnClear").onclick = () => { hist = []; store.set("mn_hist", hist); renderHist(); };
   $("mnSave").onclick = onSave;
   $("mnX").onclick = onShareX;
+  // 많이 보는 탭: 먹지찬 페이지도 하루 한 번 '열었어요' (날짜별 합계만)
+  try {
+    const d = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date()), k = "tv_" + d, seen = (localStorage.getItem(k) || "").split(",");
+    if (/a2osoul-tracker\.com$/.test(location.hostname) && !seen.includes("menu")) {
+      localStorage.setItem(k, [...seen.filter(Boolean), "menu"].join(","));
+      fetch("https://push.a2osoul-tracker.com/tab", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ tab: "menu" }), keepalive: true }).catch(() => {});
+    }
+  } catch (_) { /* 무시 */ }
   // ---------- 점심 알림 (매일 11:30 KST 웹푸시, 'lunch' 주제) — 메인 사이트 알림 설정과 같은 구독을 씀 ----------
   (async () => {
     const btn = $("mnBell"), msg = $("mnBellMsg");

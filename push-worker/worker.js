@@ -997,6 +997,10 @@ async function tweets(req, env, url) {
       const cs = await env.DB.prepare("SELECT k, SUM(n) AS n, MIN(day) AS d FROM dev_split WHERE k LIKE 'cc%' GROUP BY k").all().catch(() => ({ results: [] }));
       devices.cc_total = Object.fromEntries((cs.results || []).map((x) => [x.k, x.n]));
       devices.ccnew_from = (cs.results || []).filter((x) => x.k.startsWith("ccnew:")).reduce((m, x) => (!m || x.d < m ? x.d : m), "");
+      // 최근 7일 합 (언어·들어온 곳·며칠째·시각·탭)
+      const wk = new Date(Date.now() + 9 * 3600e3 - 6 * 864e5).toISOString().slice(0, 10);
+      const ws = await env.DB.prepare("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? GROUP BY k").bind(wk).all().catch(() => ({ results: [] }));
+      devices.week = Object.fromEntries((ws.results || []).map((x) => [x.k, x.n]));
     } catch (_) { /* 아직 기록 없음 */ }
     return json(req, { total, topics, langs, history: hist.slice(-30), x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices });
   }
@@ -1083,16 +1087,36 @@ export default {
       const cc = String((req.cf && req.cf.country) || "XX").slice(0, 2);
       // 앱(홈 화면에 추가해서 연 것) · 웹(브라우저) · 인앱(카톡·인스타 등 앱 안 브라우저)
       const mode = ["app", "web", "kakao", "instagram", "line", "naver", "facebook", "inapp"].includes(b && b.mode) ? b.mode : "web";
+      // 더 나눠 보기 (전부 날짜별 합계만): 사이트 언어 · 들어온 곳 · 처음 온 지 며칠째 · 들어온 시각(KST) · 나라별 홈 화면 앱
+      const age = Math.max(0, Number(b && b.age) || 0);
+      const extra = [
+        "lang:" + (/^(ko|en|ja|zh|es|id|th|pt|fil|vi)$/.test(b && b.lang) ? b.lang : "etc"),
+        "ref:" + (/^[a-z0-9_-]{1,16}$/.test(b && b.ref) ? b.ref : "direct"),
+        "age:" + (b && b.new ? "new" : age < 1 ? "d0" : age < 7 ? "d1" : age < 30 ? "d7" : "d30"),
+        "hour:" + String(new Date(Date.now() + 9 * 3600e3).getUTCHours()).padStart(2, "0"),
+        ...(mode === "app" ? ["ccapp:" + cc] : [])];
       const split = (k) => env.DB.prepare("INSERT INTO dev_split (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1").bind(day, k);
       const all = () => env.DB.batch([
         env.DB.prepare("INSERT INTO devices (day, active, fresh) VALUES (?, 1, ?) ON CONFLICT(day) DO UPDATE SET active = active + 1, fresh = fresh + excluded.fresh").bind(day, b && b.new ? 1 : 0),
-        split("type:" + type), split("cc:" + cc), split("mode:" + mode), ...(b && b.new ? [split("ccnew:" + cc)] : [])]);
+        split("type:" + type), split("cc:" + cc), split("mode:" + mode), ...(b && b.new ? [split("ccnew:" + cc)] : []),
+        ...extra.map(split)]);
       try { await all(); } catch (_) {
         await env.DB.batch([
           env.DB.prepare("CREATE TABLE IF NOT EXISTS devices (day TEXT PRIMARY KEY, active INTEGER DEFAULT 0, fresh INTEGER DEFAULT 0)"),
           env.DB.prepare("CREATE TABLE IF NOT EXISTS dev_split (day TEXT, k TEXT, n INTEGER DEFAULT 0, PRIMARY KEY (day, k))")]);
         await all();
       }
+      return json(req, { ok: true });
+    }
+
+    // 많이 보는 탭: 기기마다 탭별 하루 한 번 (날짜별 합계만)
+    if (req.method === "POST" && url.pathname === "/tab") {
+      if (!/^https:\/\/(www\.)?a2osoul-tracker\.com$/.test(req.headers.get("Origin") || "")) return json(req, { ok: false }, 403);
+      const b = await req.json().catch(() => ({}));
+      const tab = /^[a-z]{2,12}$/.test(b && b.tab) ? b.tab : "";
+      if (!tab) return json(req, { ok: false }, 400);
+      const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      await env.DB.prepare("INSERT INTO dev_split (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1").bind(day, "tab:" + tab).run().catch(() => {});
       return json(req, { ok: true });
     }
 
