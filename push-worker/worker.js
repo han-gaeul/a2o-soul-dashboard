@@ -526,6 +526,41 @@ async function food(req, env, url) {
     const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM food_likes WHERE fid = ?").bind(id).first("n");
     return json(req, { likes: n, liked: !had });
   }
+  // 멤버 메뉴 기록 제보: 로그인 없이 기기당 하루 3개 → 운영자 확인 뒤에만 공개
+  if (p.startsWith("/food/tip")) {
+    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS menu_tips (id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT, who TEXT, menu TEXT, kind TEXT, src TEXT,
+      dev TEXT, uid TEXT, status TEXT DEFAULT 'pending', at INTEGER)`).run();
+    const tb = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+    const pubTip = (r) => ({ id: r.id, date: r.day, who: r.who, menu: r.menu, kind: r.kind, src: r.src, status: r.status });
+    if (p === "/food/tips") {
+      const ok = (await env.DB.prepare("SELECT * FROM menu_tips WHERE status = 'ok' ORDER BY day DESC, id DESC LIMIT 300").all()).results.map(pubTip);
+      const pending = me.admin ? (await env.DB.prepare("SELECT * FROM menu_tips WHERE status = 'pending' ORDER BY id DESC LIMIT 50").all()).results.map(pubTip) : [];
+      return json(req, { items: ok, pending, admin: me.admin });
+    }
+    if (p === "/food/tip" && req.method === "POST") {
+      if (me.banned) return json(req, { error: "banned" }, 403);
+      const day = clean(tb.date, 10), who = clean(tb.who, 20), menu = clean(tb.menu, 30), src = clean(tb.src, 300);
+      const kind = tb.kind === "pick" ? "pick" : "ate";
+      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day > today || day < "2025-01-01") return json(req, { error: "날짜를 확인해 주세요" }, 400);
+      if (!who || !menu) return json(req, { error: "멤버와 메뉴를 적어 주세요" }, 400);
+      if (!/^https:\/\/[^\s]+$/.test(src)) return json(req, { error: "출처 링크(https://…)를 넣어 주세요" }, 400);
+      const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM menu_tips WHERE dev = ? AND at > ?").bind(me.dev, Date.now() - 864e5).first("n");
+      if (n >= 3) return json(req, { error: "제보는 하루 3개까지예요" }, 429);
+      await env.DB.prepare("INSERT INTO menu_tips (day, who, menu, kind, src, dev, uid, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(day, who, menu, kind, src, me.dev, me.uid, Date.now()).run();
+      return json(req, { ok: true });
+    }
+    if (p === "/food/tipadmin" && req.method === "POST") {
+      if (!me.admin) return json(req, { error: "forbidden" }, 403);
+      const st = { ok: "ok", hide: "hidden" }[tb.action];
+      if (st) await env.DB.prepare("UPDATE menu_tips SET status = ? WHERE id = ?").bind(st, Number(tb.id) || 0).run();
+      else if (tb.action === "del") await env.DB.prepare("DELETE FROM menu_tips WHERE id = ?").bind(Number(tb.id) || 0).run();
+      else return json(req, { error: "unknown action" }, 400);
+      return json(req, { ok: true });
+    }
+    return json(req, { error: "not found" }, 404);
+  }
   // 오늘의 팬 픽: 로그인 없이, 기기당 하루 5개 (KST 날짜)
   const kday = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   if (p === "/food/picks") {

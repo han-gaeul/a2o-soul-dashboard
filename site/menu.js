@@ -730,20 +730,72 @@
     setMode(mode);
   }
 
-  // ---------- 지찬이·멤버들 메뉴 기록 (menu-log.json, 공식 콘텐츠만) ----------
+  // ---------- 지찬이·멤버들 메뉴 기록 (menu-log.json + 운영자가 확인한 팬 제보) ----------
   (async () => {
-    try {
-      const log = await (await fetch("menu-log.json", { cache: "no-cache" })).json();
-      const nm = (w) => { const m = MEMBERS.find((x) => x.n === w); return m ? mname(m) : w; };
-      $("lgList").replaceChildren(...log.sort((a, b) => (a.date < b.date ? 1 : -1)).map((x) => {
+    const API = "https://push.a2osoul-tracker.com";
+    const dev = (() => { try { let d = JSON.parse(localStorage.getItem("dev")); if (!d) { d = crypto.getRandomValues(new Uint32Array(4)).join("-"); localStorage.setItem("dev", JSON.stringify(d)); } return d; } catch (_) { return "x"; } })();
+    const api = async (path, body) => {
+      const tok = window.GAUTH ? GAUTH.get() : "";
+      const r = await fetch(API + path, { method: body ? "POST" : "GET", body: body ? JSON.stringify(body) : undefined,
+        headers: { "Content-Type": "application/json", "X-Device": dev, ...(tok ? { Authorization: "Bearer " + tok } : {}) } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || String(r.status));
+      return j;
+    };
+    const nm = (w) => { if (w === "ALL") return t("lg_all"); const m = MEMBERS.find((x) => x.n === w); return m ? mname(m) : w; };
+    const label = (x) => `${nm(x.who)} · ${(EMO[x.menu] ? EMO[x.menu] + " " : "")}${D[x.menu] ? dn(x.menu) : x.menu}`;
+    let base = [];
+    try { base = await (await fetch("menu-log.json", { cache: "no-cache" })).json(); } catch (_) { /* 없어도 제보는 보임 */ }
+    const draw = (tips) => {
+      const seen = new Set(base.map((x) => `${x.date}|${x.who}|${x.menu}`));
+      const all = base.concat(tips.filter((x) => !seen.has(`${x.date}|${x.who}|${x.menu}`)));
+      $("lgList").replaceChildren(...all.sort((a, b) => (a.date < b.date ? 1 : -1)).map((x) => {
         const li = document.createElement("li");
         const d = document.createElement("span"); d.className = "d"; d.textContent = x.date.slice(5).replace("-", "/");
-        const body = document.createElement("span"); body.textContent = `${nm(x.who)} · ${(EMO[x.menu] ? EMO[x.menu] + " " : "")}${D[x.menu] ? dn(x.menu) : x.menu}`;
+        const body = document.createElement("span"); body.textContent = label(x);
         const k = document.createElement("span"); k.className = "k"; k.textContent = t(x.kind === "ate" ? "lg_ate" : "lg_pick"); body.append(k);
-        const a = document.createElement("a"); a.textContent = t("fd_src"); a.target = "_blank"; a.rel = "noopener"; if (/^https:\/\//.test(x.src || "")) a.href = x.src;
+        const a = document.createElement("a"); a.textContent = t("fd_src"); a.target = "_blank"; a.rel = "noopener nofollow"; if (/^https:\/\//.test(x.src || "")) a.href = x.src;
         li.append(d, body, a); return li;
       }));
-    } catch (_) { $("lgSec").hidden = true; }
+      $("lgSec").hidden = false;
+    };
+    const load = async () => {
+      let j = { items: [], pending: [] };
+      try { j = await api("/food/tips"); } catch (_) { /* 워커 없으면 기본 기록만 */ }
+      draw(j.items || []);
+      const pend = j.pending || [];
+      $("lgPend").hidden = !pend.length;
+      $("lgPend").replaceChildren(...(pend.length ? [Object.assign(document.createElement("b"), { textContent: t("lg_pending", { n: pend.length }) })] : []), ...pend.map((x) => {
+        const row = document.createElement("div"); row.className = "row";
+        const a = document.createElement("a"); a.textContent = `${x.date} ${label(x)} (${t(x.kind === "ate" ? "lg_ate" : "lg_pick")})`; a.target = "_blank"; a.rel = "noopener nofollow"; if (/^https:\/\//.test(x.src || "")) a.href = x.src;
+        row.append(a);
+        for (const [act, txt] of [["ok", "올리기"], ["hide", "숨기기"], ["del", "삭제"]]) {
+          const b = document.createElement("button"); b.type = "button"; b.textContent = txt;
+          b.onclick = async () => { try { await api("/food/tipadmin", { id: x.id, action: act }); load(); } catch (e) { alert(e.message); } };
+          row.append(b);
+        }
+        return row;
+      }));
+    };
+    load();
+    // 제보 폼
+    const dlg = $("lgDlg");
+    $("lgWho").replaceChildren(...MEMBERS.map((m) => Object.assign(document.createElement("option"), { value: m.n, textContent: mname(m) })),
+      Object.assign(document.createElement("option"), { value: "ALL", textContent: t("lg_all") }));
+    let lkind = "ate";
+    document.querySelectorAll("#lgKind button").forEach((b) => { b.onclick = () => { lkind = b.dataset.k; document.querySelectorAll("#lgKind button").forEach((x) => x.setAttribute("aria-pressed", x === b)); }; });
+    const todayK = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    $("lgAdd").onclick = () => { $("lgForm").reset(); $("lgErr").textContent = ""; $("lgWho").value = "MOON"; $("lgDate").value = todayK(); $("lgDate").max = todayK(); $("lgSubmit").disabled = false; dlg.showModal(); };
+    $("lgCancel").onclick = () => dlg.close();
+    $("lgForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const body = { who: $("lgWho").value, date: $("lgDate").value, menu: $("lgMenu").value.trim(), kind: lkind, src: $("lgSrc").value.trim() };
+      if (!body.menu || !body.date) { $("lgErr").textContent = t("lg_need"); return; }
+      if (!/^https:\/\/\S+$/.test(body.src)) { $("lgErr").textContent = t("lg_need_src"); return; }
+      $("lgSubmit").disabled = true;
+      try { await api("/food/tip", body); dlg.close(); alert(t("lg_tip_ok")); load(); }
+      catch (err) { $("lgErr").textContent = err.message; $("lgSubmit").disabled = false; }
+    };
   })();
   renderControls(); renderHist();
   show("김치찌개", t("mn_cat_kr"), t("mn_notes")[0], false);
