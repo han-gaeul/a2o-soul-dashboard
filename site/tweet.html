@@ -485,7 +485,7 @@
   };
   const OUTN = { "youtube.com": "유튜브", "youtu.be": "유튜브", "x.com": "X", "twitter.com": "X", "instagram.com": "인스타", "melon.com": "멜론", "genie.co.kr": "지니", "music.bugs.co.kr": "벅스", "music-flo.com": "FLO",
     "open.spotify.com": "Spotify", "music.apple.com": "Apple Music", "ktown4u.com": "케이타운포유", "aladin.co.kr": "알라딘", "yes24.com": "예스24", "music.youtube.com": "유튜브 뮤직", "weverse.io": "위버스",
-    "mnetplus.world": "엠넷플러스", "idolchamp.com": "아이돌챔프", "mubeat.tv": "뮤빗", "weibo.com": "웨이보", "bilibili.com": "빌리빌리", "tiktok.com": "틱톡", "naver.me": "네이버", "map.naver.com": "네이버 지도", "maps.app.goo.gl": "구글 지도" };
+    "mnetplus.world": "엠넷플러스", "idolchamp.com": "아이돌챔프", "mubeat.tv": "뮤빗", "weibo.com": "웨이보", "bilibili.com": "빌리빌리", "tiktok.com": "틱톡", "naver.me": "네이버 지도", "map.naver.com": "네이버 지도", "naver.com": "네이버", "maps.app.goo.gl": "구글 지도", "google.maps": "구글 지도", "google.com": "구글", "sports.khan.co.kr": "스포츠경향", "news.naver.com": "네이버 뉴스", "n.news.naver.com": "네이버 뉴스", "sports.news.naver.com": "네이버 스포츠", "entertain.naver.com": "네이버 연예", "map.kakao.com": "카카오맵" };
   // 이번 주 요약: 최근 7일 vs 그전 7일 (기기·새 기기·유입·구독·늘어난 나라)
   const weekly = (s) => {
     const d = s.devices || {}, days = d.days || [], n = (x) => Number(Math.round(x)).toLocaleString();
@@ -650,7 +650,9 @@
           { overview: "한눈에", notice: "공지", cheer: "응원", vote: "투표", collab: "콜라보", mv: "MV", members: "멤버", videos: "영상", guide: "가이드", community: "커뮤니티", menu: "먹지찬" }, null, true);
         tbl("dvPush", "🔔", "알림 누르고 들어옴", "푸시 알림을 눌러 들어온 기기 수 (주제별)", "push:",
           { show: "음방·라이브", notice: "공지", vote: "투표", video: "새 영상", birthday: "생일", lunch: "점심(먹지찬)" });
-        tbl("dvOut", "🖱", "많이 누른 바깥 링크", "사이트에서 눌러 나간 곳 (사이트 이름만, 기기 수)", "out:", OUTN);
+        // 바깥 링크 이름: 'mnmap.' = 먹지찬 근처에서 찾기, 'food.' = 팬 맛집 지도 링크
+        const outName = (k) => { const nm = (h) => OUTN[h] || h; return k.startsWith("mnmap.") ? `📍 근처에서 찾기 · ${nm(k.slice(6))}` : k.startsWith("food.") ? `🍽 팬 맛집 지도 · ${nm(k.slice(5))}` : nm(k); };
+        tbl("dvOut", "🖱", "많이 누른 바깥 링크", "사이트에서 눌러 나간 곳 (사이트 이름만, 기기 수)", "out:", new Proxy({}, { get: (_, k) => (typeof k === "string" ? outName(k) : undefined) }));
         tbl("dvAct", "🍱", "먹지찬 기능", "그 기능을 쓴 기기 수", "act:",
           { vend: "식권 뽑기", wc: "월드컵 시작", wc_done: "월드컵 끝까지", roulette: "룰렛", save: "이미지 저장", share_x: "X 공유", pick: "지찬이한테 추천", month: "월간 결산", food_add: "맛집 추천 열기", tip: "메뉴 제보 열기" });
         weekly(s);
