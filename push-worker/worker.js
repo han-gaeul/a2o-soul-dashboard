@@ -1090,9 +1090,9 @@ export default {
       // 더 나눠 보기 (전부 날짜별 합계만): 사이트 언어 · 들어온 곳 · 처음 온 지 며칠째 · 들어온 시각(KST) · 나라별 홈 화면 앱
       const age = Math.max(0, Number(b && b.age) || 0);
       const extra = [
-        "lang:" + (/^(ko|en|ja|zh|es|id|th|pt|fil|vi)$/.test(b && b.lang) ? b.lang : "etc"),
-        "ref:" + (/^[a-z0-9_-]{1,16}$/.test(b && b.ref) ? b.ref : "direct"),
-        "age:" + (b && b.new ? "new" : age < 1 ? "d0" : age < 7 ? "d1" : age < 30 ? "d7" : "d30"),
+        "lang:" + (typeof (b && b.lang) === "string" && /^(ko|en|ja|zh|es|id|th|pt|fil|vi)$/.test(b.lang) ? b.lang : "unknown"),
+        "ref:" + (typeof (b && b.ref) === "string" && /^[a-z0-9_-]{1,16}$/.test(b.ref) ? b.ref : "unknown"),  // 예전 화면(캐시)은 ref를 안 보냄
+        "age:" + (b && b.new ? "new" : !(b && "age" in b) ? "unknown" : age < 1 ? "d0" : age < 7 ? "d1" : age < 30 ? "d7" : "d30"),
         "hour:" + String(new Date(Date.now() + 9 * 3600e3).getUTCHours()).padStart(2, "0"),
         ...(mode === "app" ? ["ccapp:" + cc] : [])];
       const split = (k) => env.DB.prepare("INSERT INTO dev_split (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1").bind(day, k);
