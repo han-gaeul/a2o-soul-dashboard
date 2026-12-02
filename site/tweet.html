@@ -58,6 +58,12 @@
   .st-c .stat > span:last-child:empty { display: none; }
   .st-c .stat:has(> span:last-child:empty) { grid-template-columns: auto 1fr; }
   .cc-t { width: 100%; }
+  /* 초안 / 데이터 탭 */
+  .vtabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--chip); border-radius: 12px; justify-self: start; }
+  .tw .vtabs button { border: 0; background: transparent; padding: 8px 16px; border-radius: 9px; color: var(--muted); }
+  .tw .vtabs button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  body[data-v="draft"] #kpis, body[data-v="draft"] .st-g { display: none !important; }
+  body[data-v="data"] #msg, body[data-v="data"] #warn, body[data-v="data"] #list { display: none !important; }
   .cc-dlg { border: 0; border-radius: 16px; padding: 0; width: min(560px, calc(100vw - 32px)); max-height: min(80vh, 760px); background: var(--card); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
   .cc-dlg::backdrop { background: rgba(0,0,0,.4); }
   .cc-dlg-h { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 10px; background: var(--card); border-bottom: 1px solid var(--line); }
@@ -200,6 +206,8 @@
       <button type="button" id="load" class="icon" title="새로고침" aria-label="새로고침">↻</button>
     </div>
   </div>
+
+  <nav class="vtabs" id="vtabs" hidden role="tablist"><button type="button" data-v="draft" aria-pressed="true">✍️ 초안</button><button type="button" data-v="data" aria-pressed="false">📊 데이터</button></nav>
 
   <!-- 로그인 전: 비밀번호만 -->
   <form class="panel" id="login">
@@ -382,7 +390,15 @@
     }));
   };
   const diff = (a, b, unit) => (b == null ? "" : `어제보다 ${a - b >= 0 ? "+" : ""}${Number(a - b).toLocaleString()}${unit}`);
-  document.addEventListener("click", (e) => { if (e.target.id === "ccDlg") e.target.close(); });  // 모달 바깥 누르면 닫기
+  document.addEventListener("click", (e) => { if (e.target.id === "ccDlg") e.target.close(); });
+  // 초안 / 데이터 탭 (마지막에 본 탭 기억)
+  const setView = (v) => {
+    document.body.dataset.v = v;
+    document.querySelectorAll("#vtabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
+    try { localStorage.setItem("tw_view", v); } catch (_) { /* 무시 */ }
+  };
+  document.querySelectorAll("#vtabs button").forEach((b) => { b.onclick = () => { setView(b.dataset.v); window.scrollTo({ top: 0 }); }; });
+  setView((() => { try { return localStorage.getItem("tw_view") === "data" ? "data" : "draft"; } catch (_) { return "draft"; } })());  // 모달 바깥 누르면 닫기
   const el2 = (tag, kids) => { const e = document.createElement(tag); if (Array.isArray(kids)) e.append(...kids); else e.textContent = kids; return e; };
   const setStat = (id, cls, icon, title, sub) => {
     const el = $(id); el.className = "stat " + cls;
@@ -543,7 +559,7 @@
     try {
       const j = await call("/tweet/list", {});
       store.set("tw_key", $("key").value);
-      $("login").hidden = true; $("status").hidden = false;
+      $("login").hidden = true; $("status").hidden = false; $("vtabs").hidden = false;
       $("warn").replaceChildren();
       // 연결 상태: ✅ 새 계정 연결됨 / ⚠️ Cloudflare 시크릿 토큰 계정으로 올라감 / ❌ 없음
       if (j.connected) setStat("acct", "ok", "✅", `@${j.account.replace(/^@/, "")}`, "이 계정으로 올라가요");
