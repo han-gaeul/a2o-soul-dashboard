@@ -28,6 +28,15 @@ function t(key, vars = {}) {
 }
 document.documentElement.lang = LANG === "pt" ? "pt-BR" : LANG;
 document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.dataset.i18n); });
+// 오늘 뭐 먹지찬 배너 (한눈에 맨 위): ✕로 숨기면 이 기기에서 계속 숨김 — 멤버 탭 링크로는 계속 들어갈 수 있음
+{
+  const h = document.getElementById("menuHero"), x = document.getElementById("menuHeroX");
+  if (h && x) {
+    if (pref.get("menuHeroHidden", false)) h.hidden = true;
+    x.setAttribute("aria-label", t("mn_hero_hide")); x.title = t("mn_hero_hide");
+    x.onclick = () => { pref.set("menuHeroHidden", true); h.hidden = true; };
+  }
+}
 (function langSelect() {
   const sel = document.getElementById("lang");
   for (const l of LANGS) {
