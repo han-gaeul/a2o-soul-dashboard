@@ -58,6 +58,13 @@
   .st-c .stat > span:last-child:empty { display: none; }
   .st-c .stat:has(> span:last-child:empty) { grid-template-columns: auto 1fr; }
   .cc-t { width: 100%; }
+  .cc-dlg { border: 0; border-radius: 16px; padding: 0; width: min(560px, calc(100vw - 32px)); max-height: min(80vh, 760px); background: var(--card); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  .cc-dlg::backdrop { background: rgba(0,0,0,.4); }
+  .cc-dlg-h { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 10px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .cc-dlg-h h3 { margin: 0; font-size: 16px; }
+  .cc-dlg-b { padding: 4px 16px 16px; overflow: auto; max-height: calc(min(80vh, 760px) - 56px); }
+  .cc-dlg .cc-t { font-size: 13px; }
+  .cc-dlg .cc-t th { position: sticky; top: 0; background: var(--card); }
   .st-c.wide { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
   @media (max-width: 520px) { .st-c, .st-c.wide { grid-template-columns: 1fr; } }
   .st-c .stat > span:nth-child(2) { min-width: 0; }
@@ -228,6 +235,7 @@
     <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i></div>
   </section>
 
+  <dialog class="cc-dlg" id="ccDlg"><div class="cc-dlg-h"><h3></h3><button type="button" class="ghost" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="cc-dlg-b"><table class="cc-t"></table></div></dialog>
   <p class="msg" id="msg" role="status"></p>
   <div id="warn"></div>
   <div id="list" style="display:grid;gap:12px"></div>
@@ -363,7 +371,6 @@
     } else { const w = document.createElement("span"); w.className = "st"; w.textContent = when(d.at); li.append(w); }
     return li;
   };
-  let ccOpen = false;
   // 맨 위 큰 숫자 (순서 고정)
   const KPI_ORDER = ["dev", "fresh", "visit", "subs", "x"], kpiV = {};
   const kpi = (k, label, value, sub, cls) => {
@@ -375,6 +382,7 @@
     }));
   };
   const diff = (a, b, unit) => (b == null ? "" : `어제보다 ${a - b >= 0 ? "+" : ""}${Number(a - b).toLocaleString()}${unit}`);
+  document.addEventListener("click", (e) => { if (e.target.id === "ccDlg") e.target.close(); });  // 모달 바깥 누르면 닫기
   const el2 = (tag, kids) => { const e = document.createElement(tag); if (Array.isArray(kids)) e.append(...kids); else e.textContent = kids; return e; };
   const setStat = (id, cls, icon, title, sub) => {
     const el = $(id); el.className = "stat " + cls;
@@ -454,17 +462,26 @@
         if (codes.length) {
           const ccName = (k) => { try { return new Intl.DisplayNames(["ko"], { type: "region" }).of(k); } catch (_) { return k; } };
           const from = s.devices.ccnew_from ? s.devices.ccnew_from.slice(5).split("-").map(Number).join("/") : "";  // 새 기기 기록이 아직 없으면 칸 숨김
-          const rows = codes.map((c) => [c, sp["cc:" + c] || 0, tot["cc:" + c] || 0, tot["ccnew:" + c] || 0, tot["ccapp:" + c] || 0]).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
-          const hasApp = Object.keys(tot).some((k) => k.startsWith("ccapp:"));
-          setStat("ccs", "", "🌏", `나라 ${codes.length}곳`, `누적 = 날마다 쓴 기기를 더한 수 (같은 기기도 날마다 셈)${from ? `\n새 기기 = 처음 온 기기만 (${from}부터)` : ""}`);
+          // 앱으로 = 홈 화면 앱으로 연 비율 (앱 기록 시작일부터 같은 기간끼리 나눔)
+          const appBase = s.devices.cc_since_app || {};
+          const rows = codes.map((c) => [c, sp["cc:" + c] || 0, tot["cc:" + c] || 0, tot["ccnew:" + c] || 0, tot["ccapp:" + c] || 0, appBase["cc:" + c] || 0]).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
+          const hasApp = !!s.devices.cc_since_app && Object.keys(tot).some((k) => k.startsWith("ccapp:"));
+          const appFrom = s.devices.ccapp_from ? s.devices.ccapp_from.slice(5).split("-").map(Number).join("/") : "";
+          setStat("ccs", "", "🌏", `나라 ${codes.length}곳`, `누적 = 날마다 쓴 기기를 더한 수 (같은 기기도 날마다 셈)${from ? `\n새 기기 = 처음 온 기기만 (${from}부터)` : ""}${hasApp && appFrom ? `\n앱으로 = 홈 화면 앱으로 연 비율 (${appFrom}부터)` : ""}`);
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
-          $("ccs").querySelector(".cc-t").replaceChildren(tr(["나라", "오늘", "누적", ...(from ? ["새 기기"] : []), ...(hasApp ? ["앱으로"] : [])], "th"),
-            ...rows.map((r, i) => { const x = tr([ccName(r[0]), n(r[1]), n(r[2]), ...(from ? [n(r[3])] : []), ...(hasApp ? [r[2] ? `${Math.round((r[4] / r[2]) * 100)}%` : "-"] : [])], "td"); if (i >= 8 && !ccOpen) x.hidden = true; return x; }));
-          // 9번째부터는 접어 두고 '나라 전체 보기'로 펼침
+          const head = () => tr(["나라", "오늘", "누적", ...(from ? ["새 기기"] : []), ...(hasApp ? ["앱으로"] : [])], "th");
+          const row = (r) => tr([ccName(r[0]), n(r[1]), n(r[2]), ...(from ? [n(r[3])] : []), ...(hasApp ? [r[5] ? `${Math.min(100, Math.round((r[4] / r[5]) * 100))}%` : "-"] : [])], "td");
+          $("ccs").querySelector(".cc-t").replaceChildren(head(), ...rows.slice(0, 8).map(row));
+          // 9번째부터는 '나라 전체 보기' → 모달
           $("ccs").querySelector(".cc-more")?.remove();
           if (rows.length > 8) {
-            const mb = el2("button", ccOpen ? "접기" : `나라 전체 보기 (${rows.length}곳)`); mb.type = "button"; mb.className = "cc-more";
-            mb.onclick = () => { ccOpen = !ccOpen; $("ccs").querySelectorAll(".cc-t tr").forEach((t, i) => { if (i > 8) t.hidden = !ccOpen; }); mb.textContent = ccOpen ? "접기" : `나라 전체 보기 (${rows.length}곳)`; };
+            const mb = el2("button", `나라 전체 보기 (${rows.length}곳)`); mb.type = "button"; mb.className = "cc-more";
+            mb.onclick = () => {
+              const dlg = $("ccDlg");
+              dlg.querySelector("h3").textContent = `🌏 나라 ${rows.length}곳`;
+              dlg.querySelector(".cc-t").replaceChildren(head(), ...rows.map(row));
+              dlg.showModal();
+            };
             $("ccs").querySelector(".cc-t").after(mb);
           }
           $("ccs").hidden = $("ccsSep").hidden = false;
