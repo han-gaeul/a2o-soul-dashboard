@@ -1101,6 +1101,8 @@ export default {
         "age:" + (b && b.new ? "new" : !(b && "age" in b) ? "unknown" : age < 1 ? "d0" : age < 7 ? "d1" : age < 30 ? "d7" : "d30"),
         "hour:" + String(new Date(Date.now() + 9 * 3600e3).getUTCHours()).padStart(2, "0"),
         ...(mode === "app" ? ["ccapp:" + cc] : [])];
+      // 나라별로 섞어 보기: 나라+언어, 나라+며칠째 (역시 날짜별 합계만)
+      extra.push("cl:" + cc + ":" + extra[0].slice(5), "ca:" + cc + ":" + extra[2].slice(4));
       const split = (k) => env.DB.prepare("INSERT INTO dev_split (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1").bind(day, k);
       const all = () => env.DB.batch([
         env.DB.prepare("INSERT INTO devices (day, active, fresh) VALUES (?, 1, ?) ON CONFLICT(day) DO UPDATE SET active = active + 1, fresh = fresh + excluded.fresh").bind(day, b && b.new ? 1 : 0),
