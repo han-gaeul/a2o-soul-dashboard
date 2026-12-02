@@ -997,6 +997,12 @@ async function tweets(req, env, url) {
       const cs = await env.DB.prepare("SELECT k, SUM(n) AS n, MIN(day) AS d FROM dev_split WHERE k LIKE 'cc%' GROUP BY k").all().catch(() => ({ results: [] }));
       devices.cc_total = Object.fromEntries((cs.results || []).map((x) => [x.k, x.n]));
       devices.ccnew_from = (cs.results || []).filter((x) => x.k.startsWith("ccnew:")).reduce((m, x) => (!m || x.d < m ? x.d : m), "");
+      // 앱으로 비율은 앱 기록 시작일부터 같은 기간의 나라 합으로 나눔
+      devices.ccapp_from = (cs.results || []).filter((x) => x.k.startsWith("ccapp:")).reduce((m, x) => (!m || x.d < m ? x.d : m), "");
+      if (devices.ccapp_from) {
+        const ca = await env.DB.prepare("SELECT k, SUM(n) AS n FROM dev_split WHERE k LIKE 'cc:%' AND day >= ? GROUP BY k").bind(devices.ccapp_from).all().catch(() => ({ results: [] }));
+        devices.cc_since_app = Object.fromEntries((ca.results || []).map((x) => [x.k, x.n]));
+      }
       // 최근 7일 합 (언어·들어온 곳·며칠째·시각·탭)
       const wk = new Date(Date.now() + 9 * 3600e3 - 6 * 864e5).toISOString().slice(0, 10);
       const ws = await env.DB.prepare("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? GROUP BY k").bind(wk).all().catch(() => ({ results: [] }));
