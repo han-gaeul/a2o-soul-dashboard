@@ -256,6 +256,15 @@
   // 화면 문구
   document.title = t("mn_title") + " · SOUL Tracker";
   document.querySelectorAll("[data-mn]").forEach((n) => { n.textContent = t(n.dataset.mn); });
+  // 폰 화면 탭: 뽑기 · 팬 픽 · 맛집 (넓은 화면에선 CSS로 탭 숨김, 전부 보임)
+  const setMt = (v, scroll) => {
+    document.body.dataset.mt = v;
+    document.querySelectorAll("#mnTabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mt === v));
+    if (scroll && matchMedia("(max-width: 959px)").matches) $("mnTabs").scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  window.__mnSetMt = setMt;
+  document.querySelectorAll("#mnTabs button").forEach((b) => { b.onclick = () => setMt(b.dataset.mt, true); });
+  setMt(/^#(fan|food)$/.test(location.hash) ? location.hash.slice(1) : "vend");
   $("mnBack").href = "./" + (LANG === "ko" ? "" : "?lang=" + LANG) + "#members";
   function renderCtx() {
     const chip = (icon, text, cls, title) => {
@@ -642,15 +651,23 @@
 
     // 오늘의 팬 픽 — 기기당 하루 5개, 로그인 없이
     let picks = { top: [], mine: [] };
+    let pkAll = false;
     const pkBtn = $("pkBtn");
     const renderPk = () => {
       const top = picks.top || [];
       const max = Math.max(1, ...top.map((x) => x.n));
-      $("pkList").replaceChildren(...top.map((x) => {
+      $("pkList").replaceChildren(...top.map((x, i) => {
         const li = mk("li"); const bar = mk("span", "bar"); const fill = mk("i"); fill.style.width = (100 * x.n / max) + "%"; bar.append(fill);
         li.append(mk("span", "", (EMO[x.menu] ? EMO[x.menu] + " " : "") + menuName(x.menu)), mk("span", "sub", t("pk_count", { n: x.n })), bar);
+        if (i >= 5 && !pkAll) li.hidden = true;  // 처음엔 5개만 (페이지가 너무 길어서)
         return li;
       }));
+      $("pkMore")?.remove();
+      if (top.length > 5 && !pkAll) {
+        const mb = mk("button", "pk-more", t("more_n", { n: top.length - 5 })); mb.type = "button"; mb.id = "pkMore";
+        mb.onclick = () => { pkAll = true; renderPk(); };
+        $("pkList").after(mb);
+      }
       $("pkMsg").textContent = top.length ? "" : t("pk_empty");
       const mine = picks.mine || [];
       pkBtn.disabled = !cur || mine.includes(cur.menu) || mine.length >= 5;
@@ -659,7 +676,7 @@
     const loadPk = async () => { try { picks = await api("/food/picks"); renderPk(); } catch (_) { $("pkMsg").textContent = t("fd_fail"); } };
     pkBtn.onclick = async () => {
       if (!cur) return; pkBtn.disabled = true;
-      try { await api("/food/pick", { menu: cur.menu }); await loadPk(); }
+      try { await api("/food/pick", { menu: cur.menu }); await loadPk(); if (matchMedia("(max-width: 959px)").matches) window.__mnSetMt("fan", true); }  // 폰: 추천하면 팬 픽 탭으로
       catch (e) { $("mnMsg").textContent = e.message === "limit" ? t("pk_limit") : t("fd_fail"); renderPk(); }
     };
     const prevShow = onShow;
