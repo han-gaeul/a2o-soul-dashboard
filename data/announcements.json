@@ -4330,7 +4330,7 @@
   }
  },
  "x_media": {
-  "at": "2026-12-01T21:40+09:00",
+  "at": "2026-12-02T09:00+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-01T17:10+09:00",
@@ -4751,18 +4751,23 @@
   "since_id": "2127320339491475738"
  },
  "x_official_votes": {
-  "at": "2026-12-01T18:51+09:00",
+  "at": "2026-12-02T09:00+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 0,
-   "verified": []
+   "read": 5,
+   "verified": [
+    "TOP100KPOP:blue",
+    "a2osoulvote:blue",
+    "dearlylu:blue",
+    "ishkpopvotes:blue"
+   ]
   },
-  "since_id": "2127674057411932324",
+  "since_id": "2127898963265372358",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-01T21:01+09:00",
+  "at": "2026-12-02T09:00+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -4868,7 +4873,7 @@
   "since_id": "2127697770731466924"
  },
  "x_stores": {
-  "at": "2026-12-01T21:20+09:00",
+  "at": "2026-12-02T09:00+09:00",
   "candidates": {},
   "seen": {
    "ksendy_official": {
@@ -4887,6 +4892,13 @@
   "A2OSOUL_STREAM": {
    "id": "2122910820325847040",
    "posts": [
+    {
+     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.30. 23:00-26:00\n(음원점수 반영-스밍40%/다운60%)\n\n솔직히 안 자고 있잖아요 애들 영상 보느라\n안 잔 김에 다른 기계로 스밍 돌려두고 보라고\n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
+     "images": [],
+     "permalink": "https://x.com/A2OSOUL_STREAM/status/2127764402854355001",
+     "timestamp": "2026-12-01T13:59:00.000Z",
+     "tweet_id": "2127764402854355001"
+    },
     {
      "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.12.01. 17:30-19:00\n(음원점수 반영-스밍40%/다운60%)\n\n퇴근 혹은 출근 와레버\n일단 돌려봐요\n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
      "images": [],
@@ -5163,16 +5175,9 @@
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2124865300801720614",
      "timestamp": "2026-11-23T13:59:00.000Z",
      "tweet_id": "2124865300801720614"
-    },
-    {
-     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.23. 17:30-19:00\n(음원점수 반영-스밍40%/다운60%)\n\nhttps://muzip.link/V4DxIT",
-     "images": [],
-     "permalink": "https://x.com/A2OSOUL_STREAM/status/2124782252521345153",
-     "timestamp": "2026-11-23T08:29:00.000Z",
-     "tweet_id": "2124782252521345153"
     }
    ],
-   "since_id": "2127681355429585071"
+   "since_id": "2127764402854355001"
   }
  },
  "x_vendors": {
