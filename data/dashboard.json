@@ -19596,6 +19596,15 @@
    "th": "บัญชี·บัตรเกาหลี",
    "zh": "韩国账户·银行卡"
   },
+  "굿즈·앨범": {
+   "en": "Merch & albums",
+   "es": "Merch y álbumes",
+   "id": "Merch & album",
+   "ja": "グッズ・アルバム",
+   "pt": "Produtos e álbuns",
+   "th": "สินค้า·อัลบั้ม",
+   "zh": "周边·专辑"
+  },
   "그냥 좋아서": {
    "en": "Just because I love it",
    "es": "Simplemente me encanta",
@@ -21659,6 +21668,15 @@
    "th": "พูดได้ 4 ภาษา: ญี่ปุ่น เกาหลี อังกฤษ จีน",
    "zh": "会日语、韩语、英语、中文四种语言"
   },
+  "일정·공지": {
+   "en": "Schedule & notices",
+   "es": "Agenda y avisos",
+   "id": "Jadwal & pengumuman",
+   "ja": "日程・告知",
+   "pt": "Agenda e avisos",
+   "th": "ตารางงาน·ประกาศ",
+   "zh": "日程·公告"
+  },
   "자세한 공지는 11/22(일) 주최 계정에 올라와요": {
    "en": "Full details will be posted by the hosts on Sun 11/22",
    "es": "Los detalles los publicarán los organizadores el dom 22/11",
@@ -21960,6 +21978,15 @@
    "pt": "Centro conceitual, dançarino principal",
    "th": "คอนเซ็ปต์เซ็นเตอร์, เมนแดนเซอร์",
    "zh": "概念C位、主舞"
+  },
+  "콘텐츠": {
+   "en": "Content",
+   "es": "Contenido",
+   "id": "Konten",
+   "ja": "コンテンツ",
+   "pt": "Conteúdo",
+   "th": "คอนเทนต์",
+   "zh": "内容"
   },
   "쿠거우뮤직: 좋아하는 동물: 강아지 · 불리고 싶은 별명: 늑대, 타이타이": {
    "en": "Kugou Music: Favorite animal: dogs · Wants to be called: Wolf or Tai Tai",
@@ -22595,6 +22622,15 @@
    "pt": "Adora frutos do mar",
    "th": "ชอบอาหารทะเล",
    "zh": "喜欢海鲜"
+  },
+  "해외 팬": {
+   "en": "Global fans",
+   "es": "Fans internacionales",
+   "id": "Fans luar negeri",
+   "ja": "海外ファン",
+   "pt": "Fãs internacionais",
+   "th": "แฟนต่างประเทศ",
+   "zh": "海外粉丝"
   },
   "해외 팬 투표 시작하기": {
    "en": "How to vote (global fans)",
