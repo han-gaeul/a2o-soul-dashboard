@@ -80,6 +80,13 @@
   .fd-list .kind { display: inline-block; font-size: 11px; font-weight: 700; color: var(--chip-fg); background: var(--chip); border-radius: 999px; padding: 1px 8px; margin-right: 6px; }
   .fd-list .acts button.like { color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
   .fd-list .acts button.like[aria-pressed="true"] { background: var(--chip); color: var(--chip-fg); border-color: var(--accent); font-weight: 700; }
+  .fd-view { margin-top: 8px; }
+  .fd-mapbox[hidden] { display: none; }
+  #fdMap { height: 340px; border-radius: 12px; margin-top: 10px; z-index: 0; }
+  .fd-pin span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #fff; border: 2px solid var(--accent, #6b4cf6); box-shadow: 0 2px 6px rgba(0,0,0,.3); font-size: 17px; }
+  .fd-pin i { transform: rotate(45deg); font-style: normal; }
+  .fd-pop { display: grid; gap: 2px; font-size: 13px; min-width: 140px; }
+  .fd-pop .sub { color: #666; font-size: 12px; }
   .fd-filter { display: grid; gap: 8px; margin: 10px 0 4px; }
   .fd-filter[hidden] { display: none; }
   .mn .fd-filter .chips button { padding: 5px 10px; font-size: 13px; }
@@ -266,6 +273,8 @@
       <div class="chips" id="fdKindF"></div>
       <select id="fdAreaF" aria-label="지역"></select>
     </div>
+    <div class="seg two fd-view" id="fdView"><button type="button" data-v="list" aria-pressed="true" data-mn="fd_view_list">📋 목록</button><button type="button" data-v="map" aria-pressed="false" data-mn="fd_view_map">🗺 지도</button></div>
+    <div class="fd-mapbox" id="fdMapBox" hidden><div id="fdMap"></div><p class="fd-msg" id="fdMapNote"></p></div>
     <ul class="fd-list" id="fdList"></ul>
     <button type="button" class="fd-more" id="fdMore" hidden data-mn="fd_more">더 보기</button>
     <p class="fd-msg" id="fdMsg" data-mn="fd_loading">불러오는 중…</p>

@@ -391,7 +391,7 @@ async function board(req, env, url) {
 // '멤버 방문' 표시는 공식 출처 링크가 있고 관리자가 확인(verify)한 것만. 멤버 목격·실시간 위치 제보는 받지 않음
 const FOOD_MAP = /^https:\/\/(naver\.me|(m\.)?map\.naver\.com|maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i;
 const FOOD_SRC = /^https:\/\/((www\.|m\.)?(x|twitter|instagram|youtube)\.com|youtu\.be|weverse\.io)\//i;
-const foodPub = (r, me) => ({ id: r.id, name: r.name, area: r.area, scope: r.scope, menu: r.menu, kind: r.kind || "", addr: r.addr || "", map: r.map, note: r.note,
+const foodPub = (r, me) => ({ id: r.id, name: r.name, area: r.area, scope: r.scope, menu: r.menu, kind: r.kind || "", addr: r.addr || "", lat: r.lat ?? null, lng: r.lng ?? null, map: r.map, note: r.note,
   visit: r.verified ? r.visit_src : "", visitPending: !!(r.visit_src && !r.verified && me.admin), at: r.at, hidden: !!r.hidden,
   mine: !!(me.uid && r.uid === me.uid), likes: r.likes || 0, liked: !!r.liked });
 const likeKey = (me) => (me.uid ? `u:${me.uid}` : `d:${me.dev}`);  // '가봤어요'는 로그인 없이 기기당 하나
@@ -410,6 +410,9 @@ const GKIND = { korean_restaurant: "kr", chinese_restaurant: "cn", japanese_rest
   italian_restaurant: "west", pizza_restaurant: "west", american_restaurant: "west", french_restaurant: "west", steak_house: "west", hamburger_restaurant: "west",
   mexican_restaurant: "west", spanish_restaurant: "west", fast_food_restaurant: "west", brunch_restaurant: "west",
   thai_restaurant: "sea", vietnamese_restaurant: "sea", indonesian_restaurant: "sea", indian_restaurant: "sea", asian_restaurant: "sea" };
+// 네이버 지역 검색 좌표: mapx·mapy = 경도·위도 × 10^7 (WGS84)
+const nvXY = (d) => { const x = Number(d.mapx), y = Number(d.mapy); return x && y ? { lat: y > 1e3 ? y / 1e7 : y, lng: x > 1e3 ? x / 1e7 : x } : { lat: null, lng: null }; };
+const okLL = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && (lat || lng) ? [lat, lng] : [null, null];
 async function foodSearch(env, q, scope, lang) {
   const strip = (t) => String(t || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
   const area2 = (a) => String(a || "").split(" ").slice(0, 2).join(" ");
@@ -422,22 +425,22 @@ async function foodSearch(env, q, scope, lang) {
     ]);
     for (const d of kk?.documents || []) {
       const addr = d.road_address_name || d.address_name;
-      out.push({ name: d.place_name, addr, area: area2(addr), cat: String(d.category_name || "").split(" > ").pop(), food: /^(음식점|카페)/.test(d.category_name || ""), kind: foodKind(d.category_name, /^(음식점|카페)/.test(d.category_name || "")), map: "https://map.naver.com/p/search/" + encodeURIComponent(d.place_name + " " + addr), src: "kakao" });  // 지도 링크는 네이버 지도로 통일
+      out.push({ name: d.place_name, addr, area: area2(addr), cat: String(d.category_name || "").split(" > ").pop(), food: /^(음식점|카페)/.test(d.category_name || ""), kind: foodKind(d.category_name, /^(음식점|카페)/.test(d.category_name || "")), map: "https://map.naver.com/p/search/" + encodeURIComponent(d.place_name + " " + addr), src: "kakao", lat: Number(d.y) || null, lng: Number(d.x) || null });  // 지도 링크는 네이버 지도로 통일
     }
     const key = (n, a) => strip(n).replace(/\s/g, "") + "|" + area2(a);
     const seen = new Set(out.map((x) => key(x.name, x.addr)));
     for (const d of nv?.items || []) {
       const name = strip(d.title), addr = d.roadAddress || d.address;
       if (seen.has(key(name, addr))) continue;
-      out.push({ name, addr, area: area2(addr), cat: String(d.category || "").split(">").pop(), food: /^(음식점|카페|술집|베이커리|한식|중식|일식|양식|분식)/.test(d.category || ""), kind: foodKind(d.category, /^(음식점|카페|술집|베이커리|한식|중식|일식|양식|분식|아시아)/.test(d.category || "")), map: "https://map.naver.com/p/search/" + encodeURIComponent(name + " " + addr), src: "naver" });
+      out.push({ name, addr, area: area2(addr), cat: String(d.category || "").split(">").pop(), food: /^(음식점|카페|술집|베이커리|한식|중식|일식|양식|분식)/.test(d.category || ""), kind: foodKind(d.category, /^(음식점|카페|술집|베이커리|한식|중식|일식|양식|분식|아시아)/.test(d.category || "")), map: "https://map.naver.com/p/search/" + encodeURIComponent(name + " " + addr), src: "naver", ...nvXY(d) });
     }
   } else if (env.GOOGLE_PLACES_KEY) {
     const r = await fetch("https://places.googleapis.com/v1/places:searchText", { method: "POST",
-      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": env.GOOGLE_PLACES_KEY, "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.googleMapsUri,places.primaryType" },
+      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": env.GOOGLE_PLACES_KEY, "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.googleMapsUri,places.primaryType,places.location" },
       body: JSON.stringify({ textQuery: q, pageSize: 8, languageCode: lang }) }).then((x) => x.json()).catch(() => null);
     for (const d of r?.places || []) {
       const parts = String(d.formattedAddress || "").split(",").map((x) => x.trim()).filter(Boolean);
-      out.push({ name: d.displayName?.text || "", addr: d.formattedAddress || "", area: parts.slice(-2).join(", "), cat: "", kind: GKIND[d.primaryType] || (/restaurant|cafe|bakery|bar|food/.test(d.primaryType || "") ? "etc" : ""), map: d.googleMapsUri, src: "google" });
+      out.push({ name: d.displayName?.text || "", addr: d.formattedAddress || "", area: parts.slice(-2).join(", "), cat: "", kind: GKIND[d.primaryType] || (/restaurant|cafe|bakery|bar|food/.test(d.primaryType || "") ? "etc" : ""), map: d.googleMapsUri, src: "google", lat: d.location?.latitude ?? null, lng: d.location?.longitude ?? null });
     }
   }
   return out.filter((x) => x.name && FOOD_MAP.test(x.map || "")).slice(0, 10);
@@ -488,7 +491,7 @@ async function foodResolve(env, link, lang, hint) {
   const h = hits.find((x) => sameName(x.name, name) && sameAddr(x.addr)) || hits.find((x) => sameName(x.name, name) && (!addr0 || gu(x.addr) === gu(addr0)));
   const addr = addr0 || (h ? h.addr : "");
   if (g && h && /대한민국|South Korea|Korea/i.test(h.addr || "")) scope = "kr";
-  return { map: link, name, area: addr ? addr.split(" ").slice(0, 2).join(" ") : "", addr, cat: h ? h.cat : "", kind: h ? h.kind || "" : "", scope };
+  return { map: link, name, area: addr ? addr.split(" ").slice(0, 2).join(" ") : "", addr, cat: h ? h.cat : "", kind: h ? h.kind || "" : "", lat: h ? h.lat : null, lng: h ? h.lng : null, scope };
 }
 async function food(req, env, url) {
   if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
@@ -497,6 +500,8 @@ async function food(req, env, url) {
     visit_src TEXT, verified INTEGER DEFAULT 0, uid TEXT, dev TEXT, hidden INTEGER DEFAULT 0, reports INTEGER DEFAULT 0, at INTEGER)`).run();
   await env.DB.prepare("ALTER TABLE food ADD COLUMN kind TEXT").run().catch(() => {});  // 음식 종류(한식·중식…) — 이미 있으면 무시
   await env.DB.prepare("ALTER TABLE food ADD COLUMN addr TEXT").run().catch(() => {});  // 전체 주소
+  await env.DB.prepare("ALTER TABLE food ADD COLUMN lat REAL").run().catch(() => {});  // 지도 핀 좌표
+  await env.DB.prepare("ALTER TABLE food ADD COLUMN lng REAL").run().catch(() => {});
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS food_likes (fid INTEGER, who TEXT, at INTEGER, PRIMARY KEY (fid, who))").run();  // 가봤어요 👍
   const me = await who(req, env);
   const p = url.pathname;
@@ -556,6 +561,7 @@ async function food(req, env, url) {
   if (p === "/food/add") {
     const name = clean(body.name, 40), area = clean(body.area, 30), menu = clean(body.menu, 30), note = clean(body.note, 120);
     const addr = clean(body.addr, 100) || null;
+    const [lat, lng] = okLL(Number(body.lat), Number(body.lng));
     const kind = ["kr", "cn", "jp", "west", "snack", "sea", "etc"].includes(body.kind) ? body.kind : null;
     const scope = body.scope === "global" ? "global" : "kr";
     const map = clean(body.map, 300), src = clean(body.visit_src, 300);
@@ -566,9 +572,23 @@ async function food(req, env, url) {
     if (LINK.test(name + area + note)) return json(req, { error: "링크는 지도 링크 칸에만 넣어 주세요" }, 400);
     const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM food WHERE at > ? AND (uid = ? OR dev = ?)").bind(Date.now() - 864e5, me.uid, me.dev).first("n");
     if (n >= 10 && !me.admin) return json(req, { error: "오늘은 더 등록할 수 없어요 (하루 10곳)" }, 429);
-    const r = await env.DB.prepare("INSERT INTO food (name, area, addr, scope, menu, kind, map, note, visit_src, uid, dev, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(name, area, addr, scope, menu, kind, map, note, src || null, me.uid, me.dev, Date.now()).run();
+    const r = await env.DB.prepare("INSERT INTO food (name, area, addr, lat, lng, scope, menu, kind, map, note, visit_src, uid, dev, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(name, area, addr, lat, lng, scope, menu, kind, map, note, src || null, me.uid, me.dev, Date.now()).run();
     return json(req, { ok: true, id: r.meta.last_row_id });
+  }
+  // 관리자: 위치(좌표)·주소·종류 없는 예전 맛집을 장소 검색으로 채움 (한 번에 20곳)
+  if (p === "/food/geo") {
+    if (!me.admin) return json(req, { error: "forbidden" }, 403);
+    const rows = (await env.DB.prepare("SELECT * FROM food WHERE lat IS NULL ORDER BY id DESC LIMIT 20").all()).results;
+    let filled = 0;
+    for (const r of rows) {
+      const hits = await foodSearch(env, `${r.name} ${r.addr || r.area || ""}`.trim(), r.scope, "ko").catch(() => []);
+      const h = hits.find((x) => sameName(x.name, r.name) && x.lat != null) || (await foodSearch(env, r.name, r.scope, "ko").catch(() => [])).find((x) => sameName(x.name, r.name) && x.lat != null && (!r.area || String(x.addr || "").startsWith(String(r.area).split(" ")[0])));
+      if (!h) continue;
+      await env.DB.prepare("UPDATE food SET lat = ?, lng = ?, addr = COALESCE(NULLIF(addr, ''), ?), kind = COALESCE(NULLIF(kind, ''), ?) WHERE id = ?").bind(h.lat, h.lng, h.addr || null, h.kind || null, r.id).run();
+      filled++;
+    }
+    return json(req, { ok: true, checked: rows.length, filled });
   }
   const row = await env.DB.prepare("SELECT * FROM food WHERE id = ?").bind(Number(body.id)).first();
   if (!row) return json(req, { error: "없는 맛집이에요" }, 404);
