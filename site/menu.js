@@ -416,13 +416,52 @@
       $("fdFilter").hidden = kinds.length < 2 && areas.length < 2;
     }
     $("fdAreaF").onchange = () => { fArea = $("fdAreaF").value; shown = 8; render(); };
+    // 지도 보기 (Leaflet + OpenStreetMap, 처음 열 때 불러옴) — 좌표 있는 맛집만 핀
+    let view = "list", lmap = null, layer = null;
+    const loadLeaflet = () => new Promise((ok, no) => {
+      if (window.L && window.L.map) return ok();
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.append(css);
+      const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"; sc.onload = ok; sc.onerror = no; document.head.append(sc);
+    });
+    async function drawMap(list) {
+      const pts = list.filter((x) => x.lat != null && x.lng != null);
+      const miss = list.length - pts.length;
+      $("fdMapNote").textContent = miss ? t("fd_map_missing", { n: miss }) : "";
+      if (miss && me.admin) {  // 운영자: 예전 맛집 위치 채우기
+        const b = mk("button", "fd-link", " · 📍 위치 채우기 (운영자)"); b.type = "button";
+        b.onclick = async () => { b.disabled = true; try { const j = await api("/food/geo", {}); alert(`${j.checked}곳 확인 · ${j.filled}곳 채움`); load(); } catch (e) { alert(e.message); } };
+        $("fdMapNote").append(b);
+      }
+      try { await loadLeaflet(); } catch (_) { $("fdMapNote").textContent = t("fd_fail"); return; }
+      if (!lmap) {
+        lmap = L.map("fdMap", { scrollWheelZoom: false }).setView([37.55, 126.98], 11);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(lmap);
+        layer = L.layerGroup().addTo(lmap);
+      }
+      layer.clearLayers();
+      for (const it of pts) {
+        const box = mk("div", "fd-pop");
+        box.append(mk("b", "", it.name), mk("div", "", [kindLabel(kindIt(it)), menuName(it.menu)].join(" · ")), mk("div", "sub", it.addr || it.area));
+        const a = mk("a", "", t("fd_map_link")); a.href = safe(it.map); a.target = "_blank"; a.rel = "noopener nofollow"; box.append(a);
+        const icon = L.divIcon({ className: "fd-pin", html: `<span><i>${KEMO[kindIt(it)] || "🍴"}</i></span>`, iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -30] });
+        L.marker([it.lat, it.lng], { icon, title: it.name }).bindPopup(box).addTo(layer);
+      }
+      setTimeout(() => {
+        lmap.invalidateSize();
+        if (pts.length) lmap.fitBounds(L.latLngBounds(pts.map((x) => [x.lat, x.lng])).pad(0.2), { maxZoom: 15 });
+      }, 50);
+    }
+    document.querySelectorAll("#fdView button").forEach((b) => { b.onclick = () => { view = b.dataset.v; render(); }; });
     function render() {
       const base = items.filter((x) => x.scope === scope);
       renderFilter(base);
       const list = base.filter((x) => (!fKind || kindIt(x) === fKind) && (!fArea || regionOf(x) === fArea))
         .sort((x, y) => (y.likes || 0) - (x.likes || 0) || y.id - x.id);  // 가봤어요 많은 순, 같으면 최신
-      $("fdList").replaceChildren(...list.slice(0, shown).map(row));
-      $("fdMore").hidden = list.length <= shown;
+      document.querySelectorAll("#fdView button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === view));
+      $("fdMapBox").hidden = view !== "map"; $("fdList").hidden = view === "map";
+      if (view === "map") { $("fdMore").hidden = true; drawMap(list); }
+      $("fdList").replaceChildren(...(view === "map" ? [] : list.slice(0, shown).map(row)));
+      if (view !== "map") $("fdMore").hidden = list.length <= shown;
       $("fdMsg").textContent = list.length ? "" : t("fd_empty");
       document.querySelectorAll("#fdScope button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === scope));
       renderHere();
@@ -450,7 +489,7 @@
     // 메뉴는 직접 입력. 사전에 있는 메뉴 이름과 같으면 그 메뉴로 묶임 (필터·이모지)
     sel.placeholder = t("fd_menu_ph");
     const menuKey = (v) => Object.keys(D).find((k) => k === v || dn(k) === v) || v;
-    let fkind = "";
+    let fkind = "", fLL = [null, null];  // fLL: 고른 가게 좌표 (지도 핀)
     const setKind = (k) => { fkind = k; document.querySelectorAll("#fdKinds button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k)); };
     $("fdKinds").replaceChildren(...KINDS.map((k) => { const b = mk("button", "", kindLabel(k)); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-pressed", "false"); b.onclick = () => setKind(k); return b; }));
     // 사전에 있는 메뉴를 쓰면 종류 자동 선택 (안 골랐을 때만)
@@ -498,13 +537,13 @@
     // 지도 링크를 못 읽었을 때 안내 (가게 이름 칸 바로 위)
     const setRes = (kind) => { const el = $("fdResolve"); el.hidden = !kind; el.textContent = kind === "fail" ? t("fd_resolve_fail") : ""; };
     const pickPlace = (x) => {
-      $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdAddr").value = (x.addr || "").slice(0, 100); $("fdMapUrl").value = x.map;
+      $("fdName").value = x.name.slice(0, 40); $("fdArea").value = x.area.slice(0, 30); $("fdAddr").value = (x.addr || "").slice(0, 100); $("fdMapUrl").value = x.map; fLL = [x.lat, x.lng];
       if (x.kind) setKind(x.kind);
       $("fdPickedName").textContent = x.name; $("fdPickedSub").textContent = [x.area || x.addr, x.cat].filter(Boolean).join(" · ");
       step("picked");
     };
     const goManual = (mapUrl, hint) => {
-      $("fdName").value = hint || ""; $("fdArea").value = ""; $("fdAddr").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); $("fdName").focus();
+      fLL = [null, null]; $("fdName").value = hint || ""; $("fdArea").value = ""; $("fdAddr").value = ""; $("fdMapUrl").value = mapUrl || ""; step("manual"); $("fdName").focus();
       if (!mapUrl || !gtok()) return;
       // 붙여 넣은 지도 링크에서 가게 이름·지역 읽어 오기 (못 읽으면 직접 입력)
       step("loading");  // 다 불러올 때까지 로딩 화면만
@@ -514,6 +553,7 @@
         if (j.name && (!$("fdName").value || $("fdName").value === hint)) $("fdName").value = j.name.slice(0, 40);
         if (j.area && !$("fdArea").value) $("fdArea").value = j.area.slice(0, 30);
         if (j.addr && !$("fdAddr").value) $("fdAddr").value = j.addr.slice(0, 100);
+        if (j.lat != null) fLL = [j.lat, j.lng];
         if (j.kind && !fkind) setKind(j.kind);
         if (j.scope && j.scope !== fscope) setScope(j.scope);
       }).catch(() => { if ($("fdMapUrl").value === mapUrl && !$("fdLoading").hidden) { step("manual"); setRes("fail"); } });
@@ -554,7 +594,7 @@
     document.querySelectorAll("#fdFormScope button").forEach((b) => b.addEventListener("click", () => { $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; }));
 
     $("fdAdd").onclick = () => {
-      $("fdForm").reset(); setKind(""); $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; step("search");
+      $("fdForm").reset(); setKind(""); fLL = [null, null]; $("fdQList").replaceChildren(); $("fdQMsg").textContent = ""; step("search");
       setScope(scope); loginBox();
       dlg.showModal(); setTimeout(() => $("fdQ").focus(), 50);
     };
@@ -563,7 +603,7 @@
       e.preventDefault();
       if (!gtok()) { $("fdErr").textContent = t("fd_need_login"); return; }
       const menu = menuKey(sel.value.trim());
-      const body = { name: $("fdName").value.trim(), area: $("fdArea").value.trim(), addr: $("fdAddr").value.trim(), scope: fscope, menu, kind: fkind, map: $("fdMapUrl").value.trim(), note: $("fdNote").value.trim(), visit_src: $("fdVisit").value.trim() };
+      const body = { name: $("fdName").value.trim(), area: $("fdArea").value.trim(), addr: $("fdAddr").value.trim(), lat: fLL[0], lng: fLL[1], scope: fscope, menu, kind: fkind, map: $("fdMapUrl").value.trim(), note: $("fdNote").value.trim(), visit_src: $("fdVisit").value.trim() };
       if (!body.name || !body.area || !body.menu || !body.map) { $("fdErr").textContent = t("fd_need"); return; }
       if (!body.kind) { $("fdErr").textContent = t("fd_need_kind"); return; }
       $("fdSubmit").disabled = true;
