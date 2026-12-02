@@ -64,14 +64,14 @@ def _admin_token(priv_b64):
     return f"{head}.{body}.{_b64u(r.to_bytes(32, 'big') + s.to_bytes(32, 'big'))}"
 
 
-def alert_admin(api, priv, title, body, tag="x-credit"):
+def alert_admin(api, priv, title, body, tag="x-credit", url="https://a2osoul-tracker.com/tweet.html"):
     """초안 알림(tweet)을 켠 관리자 기기에만 푸시."""
     from pywebpush import webpush
     subs = requests.get(api.rstrip("/") + "/subs", headers={"Authorization": f"Bearer {_admin_token(priv)}"}, timeout=20).json()
     for s in subs:
         if "tweet" in (s.get("topics") or []):
             try:
-                webpush(subscription_info=s["sub"], data=json.dumps({"title": title, "body": body, "url": "https://a2osoul-tracker.com/tweet.html",
+                webpush(subscription_info=s["sub"], data=json.dumps({"title": title, "body": body, "url": url,
                         "tag": tag}, ensure_ascii=False), vapid_private_key=priv, vapid_claims={"sub": "https://a2osoul-tracker.com"}, ttl=6 * 3600, timeout=15)
             except Exception as e:  # noqa: BLE001
                 print(f"[X] 관리자 알림 실패: {type(e).__name__}")
@@ -126,6 +126,25 @@ def _cam_posts_like(base, dash, now):
         if kind_ok and song and song in _norm(t) and (not need or re.search(need, _norm(t))):
             out.append({"url": x["url"], "handle": x.get("name") or "", "ids": []})
     return out
+
+
+def held_check(api, priv, state):
+    """건의함 '확인 대기' 글이 새로 생기면 관리자 기기로 알림 (같은 글은 한 번만)."""
+    try:
+        r = requests.get(api.rstrip("/") + "/board/held", headers={"Authorization": f"Bearer {_admin_token(priv)}"}, timeout=20)
+        if r.status_code != 200:
+            return state
+        items = r.json().get("items") or []
+    except Exception as e:  # noqa: BLE001
+        print(f"[건의함] 확인 실패: {type(e).__name__}")
+        return state
+    seen = set(state.get("held_seen") or [])
+    new = [x for x in items if x["id"] not in seen]
+    if new:
+        alert_admin(api, priv, f"🛡 건의함 확인 대기 {len(new)}개", "\n".join(f"· {x['title'][:40]}" for x in new[:3]), tag="wish-held", url="https://a2osoul-tracker.com/#community")
+        print(f"[건의함] 확인 대기 알림 {len(new)}개")
+    state["held_seen"] = [x["id"] for x in items][:100]
+    return state
 
 
 def _kst(s):
@@ -645,6 +664,7 @@ def _run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
     priv = os.environ.get("VAPID_PRIVATE_KEY")
     if priv and push.get("api"):
         state = spike_check(push["api"], priv, state)
+        state = held_check(push["api"], priv, state)
     now = datetime.now(KST)
     cands = candidates(dash, site, now)
     sent = set(state.get("sent") or [])

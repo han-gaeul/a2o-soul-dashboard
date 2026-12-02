@@ -132,7 +132,11 @@ async function youtubeHook(req, env) {
 // 익명 글·댓글·신고는 Cloudflare Turnstile(사람 확인)을 통과해야 함 → 매크로 도배 방지
 // 신고: 서로 다른 사람(계정·기기) 3명 → 글 숨김 + 쓴 사람(계정·기기) 30일 차단 (관리자가 풀 수 있음)
 // 설정: D1 바인딩 DB / 변수 GOOGLE_CLIENT_ID / 비밀 ADMIN_EMAILS(쉼표로) / 비밀 BOARD_SALT(아무 긴 문자열) / 비밀 TURNSTILE_SECRET
-const BOARDS = { qna: { cats: ["질문", "정보", "후기", "사담"], anon: true }, trade: { cats: ["구해요", "드려요", "교환해요"], anon: false } };
+const BOARDS = { qna: { cats: ["질문", "정보", "후기", "사담"], anon: true }, trade: { cats: ["구해요", "드려요", "교환해요"], anon: false },
+  // 팬 건의함: 바로 올라가고, 위험한 표현이 있으면 '확인 대기'(숨김) → 관리자 알림. 공감 버튼, 기기당 하루 3개
+  wish: { cats: ["콘텐츠", "굿즈·앨범", "일정·공지", "해외 팬", "기타"], anon: true, likes: true, hold: true, daily: 3 } };
+// 건의함 확인 대기로 빼는 표현: 욕설·비하·외모 비하·탈퇴 요구·루머·사생활·법적 위협
+const RISK = /(씨발|시발|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|개새|좆|존나|꺼져|죽어|뒤져|닥쳐|미친|탈퇴|퇴출|방출|빼라|나가라|못생|돼지|역겹|혐오|극혐|루머|열애|사생|숙소|주소|학교|폭로|찌라시|고소|소송|법적|불매|보이콧|fuck|shit|bitch|ugly|kick\s?out|boycott)/i;
 const LIMIT = { anon: 5, user: 20 };
 const BAN_DAYS = 30;
 const PRIVATE = /(01[016789][-\s.]?\d{3,4}[-\s.]?\d{4})|(\d{2,6}[-\s]\d{2,6}[-\s]\d{2,8})|(카톡|카카오톡|오픈채팅|텔레|telegram|라인\s?아이디|line\s?id)\s*[:：]?\s*\S+|(계좌|입금|송금)/i;
@@ -149,7 +153,9 @@ async function schema(env) {
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS reports (kind TEXT, target INTEGER, who TEXT, at INTEGER, PRIMARY KEY (kind, target, who))`),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS bans (key TEXT PRIMARY KEY, until INTEGER, why TEXT)`),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS posts_board ON posts (board, pinned, id)`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS post_likes (post INTEGER, who TEXT, at INTEGER, PRIMARY KEY (post, who))`),
   ]);
+  await env.DB.prepare("ALTER TABLE posts ADD COLUMN held INTEGER DEFAULT 0").run().catch(() => {});  // 건의함 확인 대기 (이미 있으면 무시)
 }
 const sha = async (s) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s))).slice(0, 24);
 
@@ -203,7 +209,7 @@ async function who(req, env) {
 const pwHash = (env, pw) => sha((env.BOARD_SALT || "a2o") + "pw:" + pw);
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u0008\u000b-\u001f]/g, "").trim().slice(0, n);
 const pub = (p) => ({ id: p.id, board: p.board, cat: p.cat, member: p.member, title: p.title, nick: p.nick, login: !!p.uid,
-  img: !!p.img, pinned: !!p.pinned, hidden: !!p.hidden, comments: p.comments, at: p.at, edited: p.edited });
+  img: !!p.img, pinned: !!p.pinned, hidden: !!p.hidden, held: !!p.held, comments: p.comments, at: p.at, edited: p.edited, likes: p.likes || 0, liked: !!p.liked });
 
 async function banAuthor(env, row, why) {
   const until = Date.now() + BAN_DAYS * 864e5;
@@ -244,18 +250,22 @@ async function board(req, env, url) {
     if (!canSee(b)) return json(req, { error: "login" }, 401);
     const before = Number(url.searchParams.get("before")) || 9e15;
     const cat = url.searchParams.get("cat"), mem = url.searchParams.get("m");
-    let q = "SELECT * FROM posts WHERE board = ? AND id < ?", args = [b, before];
+    const lk = BOARDS[b].likes ? ", (SELECT COUNT(*) FROM post_likes l WHERE l.post = posts.id) AS likes, EXISTS(SELECT 1 FROM post_likes l WHERE l.post = posts.id AND l.who = ?) AS liked" : "";
+    const la = BOARDS[b].likes ? [likeKey(me)] : [];
+    let q = `SELECT *${lk} FROM posts WHERE board = ? AND id < ?`, args = [...la, b, before];
     if (!me.admin) q += " AND hidden = 0";
     if (cat) { q += " AND cat = ?"; args.push(cat); }
     if (mem) { q += " AND member = ?"; args.push(mem); }
-    const pins = before === 9e15 ? (await env.DB.prepare("SELECT * FROM posts WHERE board = ? AND pinned = 1 AND hidden = 0 ORDER BY id DESC").bind(b).all()).results : [];
-    const rows = (await env.DB.prepare(q + " AND pinned = 0 ORDER BY id DESC LIMIT 20").bind(...args).all()).results;
+    const pins = before === 9e15 ? (await env.DB.prepare(`SELECT *${lk} FROM posts WHERE board = ? AND pinned = 1 AND hidden = 0 ORDER BY id DESC`).bind(...la, b).all()).results : [];
+    const byLikes = BOARDS[b].likes && url.searchParams.get("sort") === "likes";  // 공감순: 위에서 50개 (더 보기 없음)
+    const rows = (await env.DB.prepare(q + (byLikes ? " AND pinned = 0 ORDER BY likes DESC, id DESC LIMIT 50" : " AND pinned = 0 ORDER BY id DESC LIMIT 20")).bind(...args).all()).results;
     return json(req, { pins: pins.map(pub), posts: rows.map(pub) });
   }
 
   if (p === "/board/post" && req.method === "GET") {
-    const row = await env.DB.prepare("SELECT * FROM posts WHERE id = ?").bind(Number(url.searchParams.get("id"))).first();
-    if (!row || !canSee(row.board) || (row.hidden && !me.admin)) return json(req, { error: "없는 글이에요" }, 404);
+    const row = await env.DB.prepare("SELECT *, (SELECT COUNT(*) FROM post_likes l WHERE l.post = posts.id) AS likes, EXISTS(SELECT 1 FROM post_likes l WHERE l.post = posts.id AND l.who = ?) AS liked FROM posts WHERE id = ?")
+      .bind(likeKey(me), Number(url.searchParams.get("id"))).first();
+    if (!row || !canSee(row.board) || (row.hidden && !me.admin && !(row.held && ((me.uid && row.uid === me.uid) || row.dev === me.dev)))) return json(req, { error: "없는 글이에요" }, 404);
     const cs = (await env.DB.prepare("SELECT * FROM comments WHERE post = ? ORDER BY id").bind(row.id).all()).results;
     const mine = (x) => !!(me.uid && x.uid === me.uid);
     return json(req, { ...pub(row), body: row.body, mine: mine(row), anonPw: !row.uid,
@@ -293,6 +303,18 @@ async function board(req, env, url) {
     if (!v.success) return json(req, { error: "사람 확인을 다시 해 주세요" }, 400);
   }
 
+  // 공감 💜: 누르면 켜고 다시 누르면 끔 (기기·계정당 하나)
+  if (p === "/board/like") {
+    const row = await env.DB.prepare("SELECT id, board, hidden FROM posts WHERE id = ?").bind(Number(body.id)).first();
+    if (!row || !BOARDS[row.board]?.likes || row.hidden) return json(req, { error: "없는 글이에요" }, 404);
+    const k = likeKey(me);
+    const had = await env.DB.prepare("SELECT 1 FROM post_likes WHERE post = ? AND who = ?").bind(row.id, k).first();
+    if (had) await env.DB.prepare("DELETE FROM post_likes WHERE post = ? AND who = ?").bind(row.id, k).run();
+    else await env.DB.prepare("INSERT OR IGNORE INTO post_likes (post, who, at) VALUES (?, ?, ?)").bind(row.id, k, Date.now()).run();
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM post_likes WHERE post = ?").bind(row.id).first("n");
+    return json(req, { ok: true, liked: !had, likes: n });
+  }
+
   if (p === "/board/write") {
     const b = body.board;
     if (!BOARDS[b]) return json(req, { error: "게시판을 골라 주세요" }, 400);
@@ -304,6 +326,11 @@ async function board(req, env, url) {
     if (bad) return json(req, { error: bad }, 400);
     if (!me.uid && String(body.pw || "").length < 4) return json(req, { error: "비밀번호를 4자 이상 써 주세요" }, 400);
     if (!(await limitOk())) return json(req, { error: "오늘은 더 쓸 수 없어요 (하루 제한)" }, 429);
+    if (BOARDS[b].daily && !me.admin) {  // 게시판별 하루 글 수 (건의함 3개)
+      const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM posts WHERE board = ? AND at > ? AND (dev = ? OR uid = ?)").bind(b, day, me.dev, me.uid || "-").first("n");
+      if (n >= BOARDS[b].daily) return json(req, { error: `오늘은 더 쓸 수 없어요 (하루 ${BOARDS[b].daily}개)` }, 429);
+    }
+    const held = BOARDS[b].hold && !me.admin && RISK.test(title + "\n" + text) ? 1 : 0;
     let img = null;
     if (body.image && me.uid) {
       const m = String(body.image).match(/^data:(image\/(jpeg|png|webp));base64,(.+)$/);
@@ -311,11 +338,11 @@ async function board(req, env, url) {
       img = { type: m[1], data: Uint8Array.from(atob(m[3]), (c) => c.charCodeAt(0)) };
       if (img.data.length > 700000) return json(req, { error: "사진이 너무 커요" }, 400);
     }
-    const r = await env.DB.prepare(`INSERT INTO posts (board, cat, member, title, body, nick, pw, uid, ip, dev, img, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-      .bind(b, cat, clean(body.member, 12), title, text, nick, me.uid ? null : await pwHash(env, body.pw), me.uid, null, me.dev, img ? 1 : 0, Date.now()).run();
+    const r = await env.DB.prepare(`INSERT INTO posts (board, cat, member, title, body, nick, pw, uid, ip, dev, img, at, hidden, held) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(b, cat, clean(body.member, 12), title, text, nick, me.uid ? null : await pwHash(env, body.pw), me.uid, null, me.dev, img ? 1 : 0, Date.now(), held, held).run();
     const id = r.meta.last_row_id;
     if (img) await env.DB.prepare("INSERT INTO images (post, type, data) VALUES (?, ?, ?)").bind(id, img.type, img.data).run();
-    return json(req, { ok: true, id });
+    return json(req, { ok: true, id, held: !!held });
   }
 
   if (p === "/board/comment") {
@@ -376,7 +403,7 @@ async function board(req, env, url) {
     const id = Number(body.id), table = body.comment ? "comments" : "posts";
     const row = id ? await env.DB.prepare(`SELECT * FROM ${table} WHERE id = ?`).bind(id).first() : null;
     if (body.action === "pin" || body.action === "unpin") await env.DB.prepare("UPDATE posts SET pinned = ? WHERE id = ?").bind(body.action === "pin" ? 1 : 0, id).run();
-    else if (body.action === "hide" || body.action === "show") await env.DB.prepare(`UPDATE ${table} SET hidden = ? WHERE id = ?`).bind(body.action === "hide" ? 1 : 0, id).run();
+    else if (body.action === "hide" || body.action === "show") await env.DB.prepare(`UPDATE ${table} SET hidden = ?${table === "posts" ? ", held = 0" : ""} WHERE id = ?`).bind(body.action === "hide" ? 1 : 0, id).run();
     else if (body.action === "ban" && row) await banAuthor(env, row, "관리자");
     else if (body.action === "unban" && row) {
       const keys = [row.uid && `u:${row.uid}`, `d:${row.dev}`].filter(Boolean);
@@ -1081,6 +1108,13 @@ export default {
     if (url.pathname === "/yt-hook") return youtubeHook(req, env);
     if (url.pathname === "/auth/google" && req.method === "POST") return sessIssue(req, env);
     if (url.pathname === "/pc/mine") return myPhotocards(req, env);
+    // 건의함 확인 대기 목록 (수집기가 관리자 토큰으로 10분마다 확인 → 관리자 기기 알림)
+    if (url.pathname === "/board/held") {
+      if (!(await isAdmin(req, env))) return json(req, { error: "forbidden" }, 403);
+      await schema(env);
+      const rows = (await env.DB.prepare("SELECT id, title, at FROM posts WHERE held = 1 AND hidden = 1 ORDER BY id DESC LIMIT 50").all()).results;
+      return json(req, { items: rows });
+    }
     if (url.pathname.startsWith("/board/")) return board(req, env, url);
     if (url.pathname.startsWith("/food/")) return food(req, env, url);
     if (url.pathname.startsWith("/tweet/")) return tweets(req, env, url);
