@@ -62,6 +62,7 @@
   .tip::after { content: attr(data-tip); position: absolute; left: 0; top: 22px; z-index: 20; width: max-content; max-width: 300px; white-space: pre-line; padding: 10px 12px; border-radius: 10px;
     background: var(--text); color: var(--card); font-size: 12px; line-height: 1.5; box-shadow: 0 8px 24px rgba(0,0,0,.18); opacity: 0; pointer-events: none; transition: opacity .12s; }
   .tip:hover::after, .tip:focus::after, .tip.on::after { opacity: 1; }
+  .tip:not(:hover):not(:focus):not(.on)::after { display: none; }  /* 숨긴 설명이 폭을 차지해서 폰 화면이 옆으로 밀리지 않게 */
   .rng { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--muted); justify-self: end; }
   .tw .rng button { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
   .tw .rng button[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent-bg); color: #fff; }
@@ -126,6 +127,29 @@
   .bar:has(.s) { height: 100px; }
   .bar .s { font-size: 10px; white-space: pre; line-height: 1.25; text-align: center; opacity: .8; }
   .bar.now .v, .bar.now .d { color: var(--accent); font-weight: 700; }
+  /* 폰: 카드 안 아이콘·버튼은 위에 띄우고 글·표·막대는 카드 폭을 다 쓰게, 표는 칸 사이를 좁혀서 화면 안에 */
+  @media (max-width: 520px) {
+    .tw { padding: 16px 10px 48px; }
+    #status.panel { padding: 12px 10px; }
+    .st-c .stat { display: block; position: relative; padding: 12px; }
+    .st-c .stat > .dot { float: left; width: 26px; height: 26px; font-size: 14px; margin: 0 8px 2px 0; }
+    .st-c .stat > span:nth-child(2) { display: block; }
+    .st-c .stat b { line-height: 26px; }
+    .st-c .stat small { clear: left; padding-top: 4px; line-height: 1.5; }
+    .st-c .stat > span:last-child:not(:empty) { position: absolute; top: 10px; right: 8px; }
+    .st-c .stat:has(> span:last-child:not(:empty)) b { padding-right: 76px; }
+    .st-c .stat > span:last-child .ghost { padding: 4px 6px; font-size: 12px; }
+    .trend { grid-auto-columns: minmax(0, 1fr); gap: 3px; margin-top: 12px; }
+    .bar .v { font-size: 10px; letter-spacing: -.3px; }
+    .bar .s { font-size: 9px; letter-spacing: -.3px; }
+    .cc-t { font-size: 12px; }
+    .cc-t th, .cc-t td { padding-left: 8px; }
+    .cc-t td:first-child { white-space: normal; word-break: keep-all; }
+    .wk-t td { font-size: 13px; padding-left: 10px; }
+    .cc-dlg, .cc-dlg[open] { width: calc(100vw - 20px); max-width: none; }
+    .cc-dlg-b { padding: 4px 12px 14px; }
+    .tip::after { position: fixed; left: 12px; right: 12px; top: auto; bottom: 24px; width: auto; max-width: none; }
+  }
   .ok .dot { background: #e6f7ec; } .warn2 .dot { background: #fff4e5; } .no .dot { background: #fde8ec; }
   .sep { height: 1px; background: var(--line); margin: 0 -16px; }
   .msg { font-size: 14px; margin: 0; }
