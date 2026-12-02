@@ -51,6 +51,10 @@
   .trend { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 56px); gap: 4px; margin-top: 8px; }
   @media (max-width: 600px) { .bar { font-size: 10px; } .trend { gap: 2px; } }
   .trend.note { display: block; font-size: 12px; color: var(--muted); }
+  .cc-t { border-collapse: collapse; margin-top: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .cc-t th { font-weight: 600; color: var(--muted); text-align: right; padding: 2px 0 4px 14px; white-space: nowrap; }
+  .cc-t td { text-align: right; padding: 3px 0 3px 14px; border-top: 1px solid var(--line); }
+  .cc-t th:first-child, .cc-t td:first-child { text-align: left; padding-left: 0; }
   .bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 74px; font-size: 11px; color: var(--muted); }
   .bar i { display: block; width: 100%; max-width: 30px; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--accent) 30%, transparent); min-height: 2px; }
   .bar .v { font-variant-numeric: tabular-nums; margin-bottom: 2px; white-space: nowrap; }
@@ -181,6 +185,8 @@
     <div class="sep" id="visitsSep" hidden></div>
     <div class="stat" id="devs" hidden><span class="dot">📱</span><span><b></b><small></small><div class="trend"></div></span><span></span></div>
     <div class="sep" id="devsSep" hidden></div>
+    <div class="stat" id="ccs" hidden><span class="dot">🌏</span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="sep" id="ccsSep" hidden></div>
     <div class="stat" id="subs" hidden><span class="dot">📊</span><span><b></b><small></small><div class="trend"></div></span><span></span></div>
   </section>
 
@@ -319,6 +325,7 @@
     } else { const w = document.createElement("span"); w.className = "st"; w.textContent = when(d.at); li.append(w); }
     return li;
   };
+  const el2 = (tag, kids) => { const e = document.createElement(tag); if (Array.isArray(kids)) e.append(...kids); else e.textContent = kids; return e; };
   const setStat = (id, cls, icon, title, sub) => {
     const el = $(id); el.className = "stat " + cls;
     el.querySelector(".dot").textContent = icon; el.querySelector("b").textContent = title;
@@ -382,14 +389,24 @@
         const n = (x) => Number(x).toLocaleString();
         setStat("devs", "", "📱", `오늘 쓴 기기 ${n(today.active)}대`, `${y ? `어제 ${n(y.active)}대 · ` : ""}새 기기 오늘 ${n(today.fresh)} · 누적 ${n(s.devices.total)}대 (${v[0].day.slice(5).replace("-", "/")}부터)`);
         const sp = s.devices.today || {}, pct = (k) => today.active ? Math.round(((sp[k] || 0) / today.active) * 100) : 0;
-        const ccs = Object.entries(sp).filter(([k]) => k.startsWith("cc:")).sort((a, b) => b[1] - a[1]).slice(0, 6)
-          .map(([k, c]) => { try { return `${new Intl.DisplayNames(["ko"], { type: "region" }).of(k.slice(3))} ${c}`; } catch (_) { return `${k.slice(3)} ${c}`; } });
         const MODE = { app: "앱(홈 화면)", web: "브라우저", kakao: "카톡", instagram: "인스타", line: "라인", naver: "네이버", facebook: "페북", inapp: "기타 앱 안" };
         const modes = Object.entries(sp).filter(([k]) => k.startsWith("mode:")).sort((a, b) => b[1] - a[1]).map(([k, c]) => `${MODE[k.slice(5)] || k.slice(5)} ${pct(k)}%`);
         $("devs").querySelector("small").textContent += `\n오늘: 모바일 ${pct("type:mobile")}% · PC ${pct("type:pc")}% · 태블릿 ${pct("type:tablet")}%`
-          + (modes.length ? `\n여는 곳: ${modes.join(" · ")}` : "") + (ccs.length ? `\n나라: ${ccs.join(" · ")}` : "");
+          + (modes.length ? `\n여는 곳: ${modes.join(" · ")}` : "");
         bars($("devs").querySelector(".trend"), v.slice(-7).map((x) => ({ d: x.day, v: x.active, sub: `새 ${n(x.fresh || 0)}` })), n);
         $("devs").hidden = $("devsSep").hidden = false;
+        // 나라별: 오늘 · 누적(날마다 쓴 기기 합) · 새 기기(처음 온 기기, 기록 시작일부터) — 누적 많은 순 8개
+        const tot = s.devices.cc_total || {}, codes = [...new Set([...Object.keys(tot), ...Object.keys(sp)].filter((k) => /^cc:/.test(k)).map((k) => k.slice(3)))];
+        if (codes.length) {
+          const ccName = (k) => { try { return new Intl.DisplayNames(["ko"], { type: "region" }).of(k); } catch (_) { return k; } };
+          const from = (s.devices.ccnew_from || "").slice(5).split("-").map(Number).join("/");
+          const rows = codes.map((c) => [c, sp["cc:" + c] || 0, tot["cc:" + c] || 0, tot["ccnew:" + c] || 0]).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
+          setStat("ccs", "", "🌏", `나라 ${codes.length}곳`, `누적 = 날마다 쓴 기기를 더한 수 (같은 기기도 날마다 셈)${from ? `\n새 기기 = 처음 온 기기만 (${from}부터)` : ""}`);
+          const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
+          $("ccs").querySelector(".cc-t").replaceChildren(tr(["나라", "오늘", "누적", ...(from ? ["새 기기"] : [])], "th"),
+            ...rows.slice(0, 8).map((r) => tr([ccName(r[0]), n(r[1]), n(r[2]), ...(from ? [n(r[3])] : [])], "td")));
+          $("ccs").hidden = $("ccsSep").hidden = false;
+        }
       }
       if (s.visits && s.visits.days && s.visits.days.length) {  // 사이트 방문자 (Cloudflare Web Analytics, 10분마다 갱신)
         const v = s.visits.days, today = v[v.length - 1], y = v.length > 1 ? v[v.length - 2] : null;
