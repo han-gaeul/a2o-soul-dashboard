@@ -20,6 +20,9 @@
   .mn h1 { font-size: 30px; }
   .mn .sub { margin: 6px 0 0; color: var(--muted); }
   .mn .free { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+  .mn .lunch-bell { margin: 8px 0 0; font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card, transparent); color: var(--text); cursor: pointer; }
+  .mn .lunch-bell[aria-pressed="true"] { background: var(--chip); color: var(--chip-fg); border-color: var(--accent); }
+  .mn .lunch-msg { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
   .mn .ctx { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
   .mn .cx { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--text); font-variant-numeric: tabular-nums; }
   .mn .cx i { font-style: normal; font-size: 14px; line-height: 1; }
@@ -167,6 +170,8 @@
     <h1 data-mn="mn_title">오늘 뭐 먹지찬</h1>
     <p class="sub" data-mn="mn_sub">오늘도 점메추 지옥에 빠진 지찬이를 위한 메뉴 자판기</p>
     <p class="free">✓ <span data-mn="mn_free">누구나 자유롭게 써도 돼요</span></p>
+    <button type="button" class="lunch-bell" id="mnBell" hidden aria-pressed="false"></button>
+    <p class="lunch-msg" id="mnBellMsg" role="status" hidden></p>
     <div class="ctx" id="mnCtx"></div>
   </header>
 

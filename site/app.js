@@ -3046,7 +3046,7 @@ if ("serviceWorker" in navigator) {
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     if (cfg.api && cfg.vapid_public && (supported || ios)) {
-      const TOPICS = ["notice", "vote", "show", "video", "birthday"];
+      const TOPICS = ["notice", "vote", "show", "video", "birthday", "lunch"];  // lunch: 오늘 뭐 먹지찬 점심 알림 (기본은 꺼짐)
       const dlg = $("pushDlg"), btn = $("pushBtn");
       const keyBytes = (b64) => Uint8Array.from(atob(b64.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64.length + 3) % 4)), (c) => c.charCodeAt(0));
       const getSub = async () => (supported ? (await navigator.serviceWorker.ready).pushManager.getSubscription() : null);
@@ -3062,7 +3062,7 @@ if ("serviceWorker" in navigator) {
           b.onclick = () => { dlg.close(); $("installHelp").showModal(); };
           body.push(b);
         } else {
-          const chosen = new Set(pref.get("pushTopics", TOPICS));
+          const chosen = new Set(pref.get("pushTopics", TOPICS.filter((k) => k !== "lunch")));
           body.push(el("p", { class: "muted small" }, t("push_desc")));
           body.push(el("div", { class: "push-topics" }, ...TOPICS.map((k) => {
             const cb = el("input", { type: "checkbox", value: k, ...(chosen.has(k) ? { checked: "" } : {}) });

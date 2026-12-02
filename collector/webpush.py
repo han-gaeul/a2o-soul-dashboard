@@ -41,6 +41,12 @@ MSG = {
 }
 
 
+# 오늘 뭐 먹지찬 점심 알림 (lunch 주제를 고른 사람만)
+for _l, (_t, _b) in {"ko": ["🍱 오늘 뭐 먹지찬?", "점심 고민될 땐 식권 한 장 뽑아 봐요"], "en": ["🍱 What should we eat today?", "Can't decide on lunch? Pull a meal ticket"], "ja": ["🍱 今日なに食べよう？", "お昼に迷ったら食券を一枚引いてみて"], "zh": ["🍱 今天吃什么？", "午饭纠结时抽一张餐券吧"], "es": ["🍱 ¿Qué comemos hoy?", "¿No sabes qué almorzar? Saca un ticket"], "id": ["🍱 Makan apa hari ini?", "Bingung makan siang? Ambil satu tiket makan"], "th": ["🍱 วันนี้กินอะไรดี?", "คิดไม่ออกว่าจะกินอะไร ลองสุ่มคูปองอาหารสักใบ"], "pt": ["🍱 O que vamos comer hoje?", "Sem ideia para o almoço? Tire um ticket"], "fil": ["🍱 Ano kakainin natin ngayon?", "Hindi makapili ng lunch? Bumunot ng meal ticket"], "vi": ["🍱 Hôm nay ăn gì đây?", "Phân vân bữa trưa? Rút thử một phiếu ăn"]}.items():
+    if _l in MSG:
+        MSG[_l].update(lunch=_t, lunch_body=_b)
+
+
 def _b64u(b):
     return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
 
@@ -84,6 +90,8 @@ def candidates(dash, site, now):
     """지금 보낼 만한 알림 후보 [(key, topic, kind, data)]."""
     tr = dash.get("tr") or {}
     out = []
+    if now.replace(hour=11, minute=30, second=0, microsecond=0) <= now < now.replace(hour=12, minute=0, second=0, microsecond=0):  # 점심 알림 (하루 한 번)
+        out.append((f"lunch|{now:%Y-%m-%d}", "lunch", "lunch", {"url": site + "menu.html", "no_draft": True}))
     for x in dash.get("notice_posts") or []:  # 새 공지 (최근 6시간 안)
         if x.get("at") and now - _kst(x["at"]) < timedelta(hours=6):
             out.append((f"np|{x['url']}", "notice", "notice", {"body": _first_line(x["text"]), "url": site + "#notice", "tr": {}}))
@@ -352,6 +360,8 @@ def compose(kind, data, lang, group=None):
     if kind == "birthday":
         name = data["ko"] if lang == "ko" else data["name"]
         return m["birthday"].format(name=name), m["birthday_body"].format(name=name), data["url"]
+    if kind == "lunch":
+        return m["lunch"], m["lunch_body"], data["url"]
     if kind == "video":
         body = data["title"] if not group or len(group) < 2 else m["video_more"].format(title=data["title"], n=len(group) - 1)
         return m["video"], body, data["url"]
