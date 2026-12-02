@@ -75,6 +75,11 @@
   .fd-list .nm { font-weight: 700; font-size: 15px; }
   .fd-list .sub { font-size: 12px; color: var(--muted); }
   .fd-list .kind { display: inline-block; font-size: 11px; font-weight: 700; color: var(--chip-fg); background: var(--chip); border-radius: 999px; padding: 1px 8px; margin-right: 6px; }
+  .fd-filter { display: grid; gap: 8px; margin: 10px 0 4px; }
+  .fd-filter[hidden] { display: none; }
+  .mn .fd-filter .chips button { padding: 5px 10px; font-size: 13px; }
+  .fd-filter select { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); justify-self: start; max-width: 100%; }
+  .fd-filter select[hidden] { display: none; }
   .fd-kind { display: grid; gap: 6px; }
   .fd-kind > span { font-size: 13px; color: var(--muted); }
   .fd-list .note { font-size: 14px; }
@@ -250,6 +255,10 @@
   <section class="card fd" id="fdSec">
     <div class="hist-head"><div class="lbl" style="margin:0" data-mn="fd_title">🍽 팬 추천 맛집</div><button type="button" class="fd-add" id="fdAdd" data-mn="fd_add">+ 맛집 추천하기</button></div>
     <div class="seg two" id="fdScope"><button type="button" data-s="kr" aria-pressed="true" data-mn="fd_kr">국내</button><button type="button" data-s="global" aria-pressed="false" data-mn="fd_global">해외</button></div>
+    <div class="fd-filter" id="fdFilter" hidden>
+      <div class="chips" id="fdKindF"></div>
+      <select id="fdAreaF" aria-label="지역"></select>
+    </div>
     <ul class="fd-list" id="fdList"></ul>
     <button type="button" class="fd-more" id="fdMore" hidden data-mn="fd_more">더 보기</button>
     <p class="fd-msg" id="fdMsg" data-mn="fd_loading">불러오는 중…</p>

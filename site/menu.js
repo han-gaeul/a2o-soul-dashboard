@@ -313,7 +313,7 @@
       if (!r.ok) throw new Error(j.error === "login" ? t("fd_need_login") : j.error || String(r.status));
       return j;
     };
-    let items = [], me = { login: false, admin: false }, scope = "kr", shown = 8;
+    let items = [], me = { login: false, admin: false }, scope = "kr", shown = 8, fKind = "", fArea = "";
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const safe = (u) => (/^https:\/\//.test(u || "") ? u : "");
     const menuName = (m) => (D[m] ? dn(m) : m);
@@ -345,8 +345,27 @@
       li.append(acts);
       return li;
     }
+    // 목록 거르기: 종류(있는 것만) · 지역(국내는 시·도, 해외는 나라)
+    const regionOf = (it) => { const a = String(it.area || it.addr || "").trim(); return it.scope === "global" ? a.split(",").pop().trim() : a.split(/\s+/)[0]; };
+    const kindIt = (it) => { const k = it.kind || kindOf(it.menu); return KINDS.includes(k) ? k : "etc"; };
+    function renderFilter(base) {
+      const kinds = KINDS.filter((k) => base.some((x) => kindIt(x) === k));
+      const areas = [...new Set(base.map(regionOf).filter(Boolean))].sort((a, b) => a.localeCompare(b, LANG));
+      if (fKind && !kinds.includes(fKind)) fKind = "";
+      if (fArea && !areas.includes(fArea)) fArea = "";
+      const kb = (k, label) => { const b = mk("button", "", label); b.type = "button"; b.setAttribute("aria-pressed", fKind === k); b.onclick = () => { fKind = k; shown = 8; render(); }; return b; };
+      $("fdKindF").replaceChildren(kb("", t("fd_all")), ...kinds.map((k) => kb(k, kindLabel(k))));
+      $("fdKindF").hidden = kinds.length < 2;
+      const sel = $("fdAreaF");
+      sel.replaceChildren(Object.assign(mk("option", "", t("fd_all_area")), { value: "" }), ...areas.map((a) => Object.assign(mk("option", "", a), { value: a })));
+      sel.value = fArea; sel.hidden = areas.length < 2; sel.setAttribute("aria-label", t("fd_area"));
+      $("fdFilter").hidden = kinds.length < 2 && areas.length < 2;
+    }
+    $("fdAreaF").onchange = () => { fArea = $("fdAreaF").value; shown = 8; render(); };
     function render() {
-      const list = items.filter((x) => x.scope === scope);
+      const base = items.filter((x) => x.scope === scope);
+      renderFilter(base);
+      const list = base.filter((x) => (!fKind || kindIt(x) === fKind) && (!fArea || regionOf(x) === fArea));
       $("fdList").replaceChildren(...list.slice(0, shown).map(row));
       $("fdMore").hidden = list.length <= shown;
       $("fdMsg").textContent = list.length ? "" : t("fd_empty");
