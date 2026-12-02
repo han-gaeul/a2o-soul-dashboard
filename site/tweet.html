@@ -240,16 +240,15 @@
       <span class="row"><button type="button" id="notify" class="ghost">켜기</button><button type="button" id="notifyOff" class="ghost" hidden>끄기</button></span></div>
     </div>
     <div class="kpis" id="kpis"></div>
-    <div class="rng" id="rngBox" role="tablist"><span>표 기간</span><button type="button" data-r="7">7일</button><button type="button" data-r="30">30일</button><button type="button" data-r="all">전체</button></div>
-    <div class="st-g"><div class="st-c wide">
-    <div class="stat" id="dvWeek" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t wk-t"></table></span><span><button type="button" class="ghost" id="weekImg">이미지 저장</button></span></div>
-    </div></div>
+
     <div class="st-g"><h3 class="st-h">📈 최근 7일 흐름</h3><div class="st-c wide">
+    <div class="stat" id="dvWeek" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t wk-t"></table></span><span><button type="button" class="ghost" id="weekImg">이미지 저장</button></span></div>
     <div class="stat" id="devs" hidden><span class="dot">📱</span><span><b></b><small></small><div class="trend"></div></span><span></span></div>
     <div class="stat" id="visits" hidden><span class="dot">👀</span><span><b></b><small></small><div class="trend"></div></span><span><a class="ghost" href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">자세히 ↗</a></span></div>
     <div class="stat" id="subs" hidden><span class="dot">📊</span><span><b></b><small></small><div class="trend"></div></span><span></span></div>
     <div class="stat" id="xuse" hidden><span class="dot">🐦</span><span><b></b><small></small><div class="trend"></div></span><span><a class="ghost" href="https://console.x.com" target="_blank" rel="noopener">충전 ↗</a></span></div>
     </div></div>
+    <div class="rng" id="rngBox" role="tablist"><span>아래 표 기간</span><button type="button" data-r="7">7일</button><button type="button" data-r="30">30일</button><button type="button" data-r="all">전체</button></div>
     <div class="st-g"><h3 class="st-h">🌏 누가 오나</h3><div class="st-c">
     <div class="stat" id="ccs" hidden><span class="dot">🌏</span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="dvLang" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
@@ -488,12 +487,14 @@
   // 이번 주 요약: 최근 7일 vs 그전 7일 (기기·새 기기·유입·구독·늘어난 나라)
   const weekly = (s) => {
     const d = s.devices || {}, days = d.days || [], n = (x) => Number(Math.round(x)).toLocaleString();
-    if (days.length < 2) return;
-    const w1 = days.slice(-7), w0 = days.slice(-14, -7), avg = (a, k) => (a.length ? a.reduce((x, r) => x + (r[k] || 0), 0) / a.length : 0);
+    if (days.length < 3) return;
+    const full = days.slice(0, -1);  // 오늘은 아직 안 끝나서 빼고 다 끝난 날만
+    const w1 = full.slice(-7), w0raw = full.slice(-14, -7), w0 = w0raw.length === 7 ? w0raw : [], avg = (a, k) => (a.length ? a.reduce((x, r) => x + (r[k] || 0), 0) / a.length : 0);
     const pct = (a, b) => (b ? `${a >= b ? "▲" : "▼"} ${Math.abs(Math.round(((a - b) / b) * 100))}%` : "");
-    const vd = (s.visits && s.visits.days) || [], v1 = vd.slice(-7).reduce((x, r) => x + r.v, 0), v0 = vd.slice(-14, -7).reduce((x, r) => x + r.v, 0);
+    const vf = ((s.visits && s.visits.days) || []).slice(0, -1), v1 = vf.slice(-7).reduce((x, r) => x + r.v, 0), v0 = vf.length >= 14 ? vf.slice(-14, -7).reduce((x, r) => x + r.v, 0) : 0;
     const pw = d.prev_week || {}, cw = d.week || {}, cn = (k) => { try { return new Intl.DisplayNames(["ko"], { type: "region" }).of(k); } catch (_) { return k; } };
-    const grow = Object.keys(cw).filter((k) => k.startsWith("cc:")).map((k) => [k.slice(3), (cw[k] || 0) - (pw[k] || 0)]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const ccFull = d.all_from && (Date.now() - Date.parse(d.all_from)) / 864e5 >= 14;  // 그전 7일 나라 기록이 다 있어야 비교
+    const grow = !ccFull ? [] : Object.keys(cw).filter((k) => k.startsWith("cc:")).map((k) => [k.slice(3), (cw[k] || 0) - (pw[k] || 0)]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
     const topTab = Object.entries(cw).filter(([k]) => k.startsWith("tab:")).sort((a, b) => b[1] - a[1])[0];
     const TABN = { overview: "한눈에", notice: "공지", cheer: "응원", vote: "투표", collab: "콜라보", mv: "MV", members: "멤버", videos: "영상", guide: "가이드", community: "커뮤니티", menu: "먹지찬" };
     const lines = [
@@ -505,7 +506,7 @@
       ...(topTab ? [["가장 많이 본 탭", TABN[topTab[0].slice(4)] || topTab[0].slice(4), ""]] : []),
     ];
     const f = (x) => `${+x.slice(5, 7)}/${+x.slice(8)}`;
-    setStat("dvWeek", "", "🗓", `이번 주 요약 (${f(w1[0].day)}~${f(w1[w1.length - 1].day)})`, w0.length ? "▲▼는 그전 7일과 비교" : "");
+    setStat("dvWeek", "", "🗓", `지난 7일 요약 (${f(w1[0].day)}~${f(w1[w1.length - 1].day)})`, w0.length ? "오늘 빼고 다 끝난 7일 · ▲▼는 그전 7일과 비교" : "오늘 빼고 다 끝난 날 기준 · 비교는 14일 쌓이면 나와요");
     $("dvWeek").querySelector(".cc-t").replaceChildren(...lines.map(([a, b, c]) => { const r = el2("tr", [el2("td", a), el2("td", b), el2("td", c)]); if (/▲/.test(c)) r.lastChild.className = "up"; if (/▼/.test(c)) r.lastChild.className = "down"; return r; }));
     $("dvWeek").dataset.lines = JSON.stringify(lines); $("dvWeek").dataset.title = $("dvWeek").querySelector("b").textContent;
     $("dvWeek").hidden = $("dvWeekSep").hidden = false;
@@ -518,7 +519,7 @@
     g.fillStyle = "#f6f6f9"; g.fillRect(0, 0, 1080, 1080);
     g.fillStyle = "#6c4cf5"; g.fillRect(0, 0, 1080, 14);
     g.fillStyle = "#16161d"; g.font = `800 56px ${F}`; g.fillText("SOUL Tracker", 80, 150);
-    g.fillStyle = "#6b6b7b"; g.font = `600 36px ${F}`; g.fillText(title.replace("이번 주 요약 ", "주간 요약 "), 80, 210);
+    g.fillStyle = "#6b6b7b"; g.font = `600 36px ${F}`; g.fillText(title.replace("지난 7일 요약 ", "주간 요약 "), 80, 210);
     let y = 330;
     for (const [a, b, cc] of lines) {
       g.fillStyle = "#6b6b7b"; g.font = `600 32px ${F}`; g.fillText(a, 80, y);
