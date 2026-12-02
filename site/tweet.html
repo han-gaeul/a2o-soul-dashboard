@@ -63,7 +63,7 @@
   .tw .rng button[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent-bg); color: #fff; }
   body[data-v="draft"] .rng { display: none !important; }
   .bar .e { font-size: 11px; line-height: 1; margin-top: 2px; cursor: help; }
-  .bar:has(.e) { height: 88px; } .bar:has(.s):has(.e) { height: 102px; }  /* 막대 밑줄이 다 같은 높이에 오게 */
+  .bar:has(.e) { height: 88px; } .bar:has(.s):has(.e) { height: 114px; }  /* 막대 밑줄이 다 같은 높이에 오게 */
   .wk-t td { font-size: 14px; padding: 6px 0 6px 14px; } .wk-t td:nth-child(2) { font-weight: 800; }
   .wk-t td.up { color: var(--up); font-weight: 700; } .wk-t td.down { color: var(--hot); font-weight: 700; }
   /* 초안 / 데이터 탭 */
@@ -119,8 +119,8 @@
   .bar .v { font-variant-numeric: tabular-nums; margin-bottom: 2px; white-space: nowrap; }
   .bar .d { margin-top: 3px; white-space: nowrap; }
   .bar.now i { background: var(--accent); }
-  .bar:has(.s) { height: 88px; }
-  .bar .s { font-size: 10px; white-space: nowrap; opacity: .8; }
+  .bar:has(.s) { height: 100px; }
+  .bar .s { font-size: 10px; white-space: pre; line-height: 1.25; text-align: center; opacity: .8; }
   .bar.now .v, .bar.now .d { color: var(--accent); font-weight: 700; }
   .ok .dot { background: #e6f7ec; } .warn2 .dot { background: #fff4e5; } .no .dot { background: #fde8ec; }
   .sep { height: 1px; background: var(--line); margin: 0 -16px; }
@@ -418,7 +418,7 @@
     } catch (_) { /* 무시 */ }
   };
   // 맨 위 큰 숫자 (순서 고정)
-  const KPI_ORDER = ["dev", "fresh", "visit", "subs", "x"], kpiV = {};
+  const KPI_ORDER = ["dev", "fresh", "loyal", "visit", "subs", "x"], kpiV = {};
   const kpi = (k, label, value, sub, cls) => {
     kpiV[k] = [label, value, sub, cls];
     $("kpis").replaceChildren(...KPI_ORDER.filter((x) => kpiV[x]).map((x) => {
@@ -560,13 +560,15 @@
         const n = (x) => Number(x).toLocaleString();
         kpi("dev", "📱 오늘 쓴 기기", `${n(today.active)}대`, y ? `어제 ${n(y.active)}대` : "");
         kpi("fresh", "✨ 오늘 새 기기", `${n(today.fresh)}대`, `누적 ${n(s.devices.total)}대`);
+        { const tsp = s.devices.today || {}, loyal = (tsp["age:d7"] || 0) + (tsp["age:d30"] || 0);  // 처음 온 지 7일 넘었는데 오늘 또 온 기기
+          if (Object.keys(tsp).some((k) => k.startsWith("age:"))) kpi("loyal", "🔁 꾸준히 오는 기기", `${n(loyal)}대`, "오늘 · 처음 온 지 7일 넘은 기기"); }
         setStat("devs", "", "📱", `오늘 쓴 기기 ${n(today.active)}대`, `${y ? `어제 ${n(y.active)}대 · ` : ""}새 기기 오늘 ${n(today.fresh)} · 누적 ${n(s.devices.total)}대 (${v[0].day.slice(5).replace("-", "/")}부터)`);
         const sp = s.devices.today || {}, pct = (k) => today.active ? Math.round(((sp[k] || 0) / today.active) * 100) : 0;
         const MODE = { app: "앱(홈 화면)", web: "브라우저", kakao: "카톡", instagram: "인스타", line: "라인", naver: "네이버", facebook: "페북", inapp: "기타 앱 안" };
         const modes = Object.entries(sp).filter(([k]) => k.startsWith("mode:")).sort((a, b) => b[1] - a[1]).map(([k, c]) => `${MODE[k.slice(5)] || k.slice(5)} ${pct(k)}%`);
         $("devs").querySelector("small").textContent += `\n오늘: 모바일 ${pct("type:mobile")}% · PC ${pct("type:pc")}% · 태블릿 ${pct("type:tablet")}%`
           + (modes.length ? `\n여는 곳: ${modes.join(" · ")}` : "");
-        bars($("devs").querySelector(".trend"), v.slice(-7).map((x) => ({ d: x.day, v: x.active, sub: `새 ${n(x.fresh || 0)}`, ev: (EVD || {})[x.day] })), n);
+        bars($("devs").querySelector(".trend"), v.slice(-7).map((x) => ({ d: x.day, v: x.active, sub: `새 ${n(x.fresh || 0)}\n다시 ${n(Math.max(0, x.active - (x.fresh || 0)))}`, ev: (EVD || {})[x.day] })), n);
         $("devs").hidden = $("devsSep").hidden = false;
         // 나라별: 오늘 · 누적(날마다 쓴 기기 합) · 새 기기(처음 온 기기, 기록 시작일부터) — 누적 많은 순 8개
         const tot = s.devices.cc_total || {}, codes = [...new Set([...Object.keys(tot), ...Object.keys(sp)].filter((k) => /^cc:/.test(k)).map((k) => k.slice(3)))];
