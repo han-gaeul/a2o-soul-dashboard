@@ -75,6 +75,17 @@ def _report():
         print(f"[X] 사용량 기록 실패: {type(e).__name__} {e}")
 
 
+def _full_text(t):
+    """글 본문 + t.co → 실제 주소. 긴 글(note_tweet)은 링크 목록이 note_tweet.entities에 따로 있음 —
+    예전엔 짧은 본문 쪽 링크만 바꿔서, 직캠 6개 묶음 글의 뒤쪽 링크(유튜브 ID)를 못 읽었음."""
+    note = t.get("note_tweet") or {}
+    text = note.get("text") or t.get("text") or ""
+    for u in ((t.get("entities") or {}).get("urls") or []) + ((note.get("entities") or {}).get("urls") or []):
+        if u.get("url") and u.get("expanded_url"):
+            text = text.replace(u["url"], u["expanded_url"])
+    return text
+
+
 def user_id(username):
     return _get(f"/users/by/username/{username}")["data"]["id"]
 
@@ -91,10 +102,7 @@ def fetch_posts(uid, username, since_id=None, first_limit=20, exclude="replies,r
     res = _get(f"/users/{uid}/tweets", params, tag=f"@{username}")
     media = {m["media_key"]: m for m in (res.get("includes") or {}).get("media", [])}
     for t in res.get("data", []):
-        text = (t.get("note_tweet") or {}).get("text") or t.get("text") or ""
-        for u in (t.get("entities") or {}).get("urls", []):  # t.co → 실제 주소
-            if u.get("url") and u.get("expanded_url"):
-                text = text.replace(u["url"], u["expanded_url"])
+        text = _full_text(t)
         imgs = [media[k].get("url") or media[k].get("preview_image_url")
                 for k in (t.get("attachments") or {}).get("media_keys", []) if k in media and media[k].get("type") == "photo"]
         out.append({"id": f"x:{t['id']}", "tweet_id": t["id"], "caption": text, "timestamp": t.get("created_at"),
@@ -176,10 +184,7 @@ def _search_page(res):
     users = {k: u["username"] for k, u in people.items()}
     out = []
     for t in res.get("data", []):
-        text = (t.get("note_tweet") or {}).get("text") or t.get("text") or ""
-        for u in (t.get("entities") or {}).get("urls", []):
-            if u.get("url") and u.get("expanded_url"):
-                text = text.replace(u["url"], u["expanded_url"])
+        text = _full_text(t)
         name = users.get(t.get("author_id"), "i")
         out.append({"id": f"xv:{t['id']}", "tweet_id": t["id"], "caption": text, "timestamp": t.get("created_at"),
                     "permalink": f"https://x.com/{name}/status/{t['id']}", "author": name,
