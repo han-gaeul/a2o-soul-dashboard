@@ -337,10 +337,17 @@
     } catch (_) { /* 무시 */ }
   };
   window.__mnEv = ev;
+  // 바깥 링크 이름: 사이트 이름 + 어떤 버튼인지 (근처에서 찾기 = mnmap., 팬 맛집 지도 = food.)
+  const outKey = (a, u) => {
+    let h = u.hostname.replace(/^(www|m|mobile)\./, "").toLowerCase();
+    if (/^google\./.test(h) && u.pathname.startsWith("/maps")) h = "google.maps";
+    const pre = a.id === "mnMap" ? "mnmap." : a.dataset.ev === "food" ? "food." : "";
+    return (pre + h).slice(0, 40);
+  };
   { const sp = new URLSearchParams(location.search).get("src") || ""; if (/^push_[a-z]{2,12}$/.test(sp)) ev("push:" + sp.slice(5)); }
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]");
-    if (a) { try { const u = new URL(a.href, location.href); if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) ev("out:" + u.hostname.replace(/^(www|m|mobile)\./, "").toLowerCase().slice(0, 40)); } catch (_) { /* 무시 */ } }
+    if (a) { try { const u = new URL(a.href, location.href); if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) ev("out:" + outKey(a, u)); } catch (_) { /* 무시 */ } }
     const id = e.target.closest && e.target.closest("button")?.id;  // 먹지찬 기능 누른 기기 수
     const ACT = { mnGo: "vend", wcStart: "wc", rlSpin: "roulette", mnSave: "save", mnX: "share_x", pkBtn: "pick", moBtn: "month", fdAdd: "food_add", lgAdd: "tip" };
     if (id && ACT[id]) ev("act:" + ACT[id]);
@@ -433,7 +440,7 @@
       li.append(top, sub);
       if (it.note) li.append(mk("div", "note", it.note));
       const acts = mk("div", "acts");
-      const a = mk("a", "", t("fd_map_link")); a.href = safe(it.map); a.target = "_blank"; a.rel = "noopener nofollow"; acts.append(a);
+      const a = mk("a", "", t("fd_map_link")); a.href = safe(it.map); a.target = "_blank"; a.rel = "noopener nofollow"; a.dataset.ev = "food"; acts.append(a);
       // 가봤어요 👍 (로그인 없이 기기당 하나, 다시 누르면 취소)
       const lk = mk("button", "like"); lk.type = "button";
       const drawLk = () => { lk.textContent = `👍 ${t("fd_like")}${it.likes ? " " + it.likes : ""}`; lk.setAttribute("aria-pressed", !!it.liked); };
@@ -495,7 +502,7 @@
       for (const it of pts) {
         const box = mk("div", "fd-pop");
         box.append(mk("b", "", it.name), mk("div", "", [kindLabel(kindIt(it)), menuName(it.menu)].join(" · ")), mk("div", "sub", it.addr || it.area));
-        const a = mk("a", "", t("fd_map_link")); a.href = safe(it.map); a.target = "_blank"; a.rel = "noopener nofollow"; box.append(a);
+        const a = mk("a", "", t("fd_map_link")); a.href = safe(it.map); a.target = "_blank"; a.rel = "noopener nofollow"; a.dataset.ev = "food"; box.append(a);
         const icon = L.divIcon({ className: "fd-pin", html: `<span><i>${KEMO[kindIt(it)] || "🍴"}</i></span>`, iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -30] });
         L.marker([it.lat, it.lng], { icon, title: it.name }).bindPopup(box).addTo(layer);
       }

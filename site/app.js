@@ -150,7 +150,13 @@ if ("serviceWorker" in navigator) {
   document.addEventListener("click", (e) => {  // 바깥 링크: 사이트 이름(도메인)만
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
-    try { const u = new URL(a.href, location.href); if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) ev("out:" + u.hostname.replace(/^(www|m|mobile)\./, "").toLowerCase().slice(0, 40)); } catch (_) { /* 무시 */ }
+    try {
+      const u = new URL(a.href, location.href);
+      if (!/^https?:$/.test(u.protocol) || u.hostname === location.hostname) return;
+      let h = u.hostname.replace(/^(www|m|mobile)\./, "").toLowerCase();
+      if (/^google\./.test(h) && u.pathname.startsWith("/maps")) h = "google.maps";
+      ev("out:" + h.slice(0, 40));
+    } catch (_) { /* 무시 */ }
   }, true);
   // 많이 보는 탭: 탭마다 하루 한 번 '열었어요'만 보냄 (날짜별 합계만)
   function tabHit(tab) {
