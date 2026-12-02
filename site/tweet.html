@@ -399,7 +399,7 @@
         const tot = s.devices.cc_total || {}, codes = [...new Set([...Object.keys(tot), ...Object.keys(sp)].filter((k) => /^cc:/.test(k)).map((k) => k.slice(3)))];
         if (codes.length) {
           const ccName = (k) => { try { return new Intl.DisplayNames(["ko"], { type: "region" }).of(k); } catch (_) { return k; } };
-          const from = (s.devices.ccnew_from || "").slice(5).split("-").map(Number).join("/");
+          const from = s.devices.ccnew_from ? s.devices.ccnew_from.slice(5).split("-").map(Number).join("/") : "";  // 새 기기 기록이 아직 없으면 칸 숨김
           const rows = codes.map((c) => [c, sp["cc:" + c] || 0, tot["cc:" + c] || 0, tot["ccnew:" + c] || 0]).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
           setStat("ccs", "", "🌏", `나라 ${codes.length}곳`, `누적 = 날마다 쓴 기기를 더한 수 (같은 기기도 날마다 셈)${from ? `\n새 기기 = 처음 온 기기만 (${from}부터)` : ""}`);
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
