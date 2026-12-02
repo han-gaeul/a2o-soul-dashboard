@@ -304,7 +304,7 @@
   {
     const API = "https://push.a2osoul-tracker.com";
     const dev = (() => { try { let d = JSON.parse(localStorage.getItem("dev")); if (!d) { d = crypto.getRandomValues(new Uint32Array(4)).join("-"); localStorage.setItem("dev", JSON.stringify(d)); } return d; } catch (_) { return "x"; } })();
-    const gtok = () => { try { const x = JSON.parse(sessionStorage.getItem("gtoken") || "null"); return x && x.exp > Date.now() ? x.t : ""; } catch (_) { return ""; } };
+    const gtok = () => GAUTH.get();
     const api = async (path, body) => {
       const tok = gtok();
       const r = await fetch(API + path, { method: body ? "POST" : "GET", body: body ? JSON.stringify(body) : undefined,
@@ -392,11 +392,7 @@
         let GID = "";
         try { GID = ((await (await fetch("data/dashboard.json")).json()).push || {}).google_client_id || ""; } catch (_) { /* 무시 */ }
         if (!GID) { $("fdErr").textContent = t("fd_fail"); return; }
-        const go = () => { google.accounts.id.initialize({ client_id: GID, callback: (r) => {
-          const exp = JSON.parse(atob(r.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000;
-          try { sessionStorage.setItem("gtoken", JSON.stringify({ t: r.credential, exp })); } catch (_) { /* 무시 */ }
-          loginBox(); load();
-        } }); google.accounts.id.prompt(); };
+        const go = () => { google.accounts.id.initialize({ client_id: GID, callback: async (r) => { await GAUTH.save(r.credential); loginBox(); load(); } }); google.accounts.id.prompt(); };
         if (window.google && window.google.accounts) return go();
         const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.onload = go; document.head.append(sc);
       };
