@@ -393,7 +393,8 @@ const FOOD_MAP = /^https:\/\/(naver\.me|(m\.)?map\.naver\.com|maps\.app\.goo\.gl
 const FOOD_SRC = /^https:\/\/((www\.|m\.)?(x|twitter|instagram|youtube)\.com|youtu\.be|weverse\.io)\//i;
 const foodPub = (r, me) => ({ id: r.id, name: r.name, area: r.area, scope: r.scope, menu: r.menu, kind: r.kind || "", addr: r.addr || "", map: r.map, note: r.note,
   visit: r.verified ? r.visit_src : "", visitPending: !!(r.visit_src && !r.verified && me.admin), at: r.at, hidden: !!r.hidden,
-  mine: !!(me.uid && r.uid === me.uid) });
+  mine: !!(me.uid && r.uid === me.uid), likes: r.likes || 0, liked: !!r.liked });
+const likeKey = (me) => (me.uid ? `u:${me.uid}` : `d:${me.dev}`);  // '가봤어요'는 로그인 없이 기기당 하나
 // 맛집 등록 폼의 가게 검색 — 국내: 카카오 로컬·네이버(API HUB) 지역 검색, 해외: 구글 Places Text Search(Pro) (키는 워커 Secret, 없는 건 건너뜀)
 // 사용자가 고른 한 곳만 폼에 채워지고 등록됨 — 검색 결과를 따로 쌓아 두지 않음
 // 지도 업종 → 음식 종류 (한식·중식·일식…)
@@ -496,15 +497,29 @@ async function food(req, env, url) {
     visit_src TEXT, verified INTEGER DEFAULT 0, uid TEXT, dev TEXT, hidden INTEGER DEFAULT 0, reports INTEGER DEFAULT 0, at INTEGER)`).run();
   await env.DB.prepare("ALTER TABLE food ADD COLUMN kind TEXT").run().catch(() => {});  // 음식 종류(한식·중식…) — 이미 있으면 무시
   await env.DB.prepare("ALTER TABLE food ADD COLUMN addr TEXT").run().catch(() => {});  // 전체 주소
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS food_likes (fid INTEGER, who TEXT, at INTEGER, PRIMARY KEY (fid, who))").run();  // 가봤어요 👍
   const me = await who(req, env);
   const p = url.pathname;
   if (p === "/food/list") {
     const menu = clean(url.searchParams.get("menu"), 30);
-    let q = "SELECT * FROM food WHERE 1=1", args = [];
-    if (!me.admin) q += " AND hidden = 0";
-    if (menu) { q += " AND menu = ?"; args.push(menu); }
-    const rows = (await env.DB.prepare(q + " ORDER BY id DESC LIMIT 200").bind(...args).all()).results;
+    let q = "SELECT f.*, (SELECT COUNT(*) FROM food_likes l WHERE l.fid = f.id) AS likes, EXISTS(SELECT 1 FROM food_likes l WHERE l.fid = f.id AND l.who = ?) AS liked FROM food f WHERE 1=1", args = [likeKey(me)];
+    if (!me.admin) q += " AND f.hidden = 0";
+    if (menu) { q += " AND f.menu = ?"; args.push(menu); }
+    const rows = (await env.DB.prepare(q + " ORDER BY f.id DESC LIMIT 200").bind(...args).all()).results;
     return json(req, { login: !!me.uid, admin: me.admin, banned: me.banned, items: rows.map((r) => foodPub(r, me)) });
+  }
+  // 가봤어요 👍: 누르면 켜고 다시 누르면 끔
+  if (p === "/food/like" && req.method === "POST") {
+    if (me.banned) return json(req, { error: "banned" }, 403);
+    const b = await req.json().catch(() => ({}));
+    const id = Number(b.id) || 0;
+    if (!id || !(await env.DB.prepare("SELECT 1 FROM food WHERE id = ? AND hidden = 0").bind(id).first())) return json(req, { error: "없는 맛집이에요" }, 404);
+    const k = likeKey(me);
+    const had = await env.DB.prepare("SELECT 1 FROM food_likes WHERE fid = ? AND who = ?").bind(id, k).first();
+    if (had) await env.DB.prepare("DELETE FROM food_likes WHERE fid = ? AND who = ?").bind(id, k).run();
+    else await env.DB.prepare("INSERT OR IGNORE INTO food_likes (fid, who, at) VALUES (?, ?, ?)").bind(id, k, Date.now()).run();
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM food_likes WHERE fid = ?").bind(id).first("n");
+    return json(req, { likes: n, liked: !had });
   }
   // 오늘의 팬 픽: 로그인 없이, 기기당 하루 5개 (KST 날짜)
   const kday = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
