@@ -623,15 +623,23 @@
 
     // 오늘의 팬 픽 — 기기당 하루 5개, 로그인 없이
     let picks = { top: [], mine: [] };
+    let pkAll = false;
     const pkBtn = $("pkBtn");
     const renderPk = () => {
       const top = picks.top || [];
       const max = Math.max(1, ...top.map((x) => x.n));
-      $("pkList").replaceChildren(...top.map((x) => {
+      $("pkList").replaceChildren(...top.map((x, i) => {
         const li = mk("li"); const bar = mk("span", "bar"); const fill = mk("i"); fill.style.width = (100 * x.n / max) + "%"; bar.append(fill);
         li.append(mk("span", "", (EMO[x.menu] ? EMO[x.menu] + " " : "") + menuName(x.menu)), mk("span", "sub", t("pk_count", { n: x.n })), bar);
+        if (i >= 5 && !pkAll) li.hidden = true;  // 처음엔 5개만 (페이지가 너무 길어서)
         return li;
       }));
+      $("pkMore")?.remove();
+      if (top.length > 5 && !pkAll) {
+        const mb = mk("button", "pk-more", t("more_n", { n: top.length - 5 })); mb.type = "button"; mb.id = "pkMore";
+        mb.onclick = () => { pkAll = true; renderPk(); };
+        $("pkList").after(mb);
+      }
       $("pkMsg").textContent = top.length ? "" : t("pk_empty");
       const mine = picks.mine || [];
       pkBtn.disabled = !cur || mine.includes(cur.menu) || mine.length >= 5;

@@ -15,6 +15,12 @@
 <style>
   :root { --ticket: #fffdf6; --stamp: #d8352a; }
   @media (prefers-color-scheme: dark) { :root { --ticket: #22222c; --stamp: #ff6b5e; } }
+  .mn-cols, .mn-l, .mn-r { display: grid; gap: 16px; align-content: start; min-width: 0; }
+  @media (min-width: 960px) {
+    .mn { max-width: 1080px !important; }
+    .mn-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .mn > header, .mn > .mn-back { max-width: none; }
+  }
   .mn { max-width: 520px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left)); display: grid; gap: 16px; }
   .mn-back { font-size: 13px; color: var(--muted); }
   .mn h1 { font-size: 30px; }
@@ -145,6 +151,8 @@
   .pk-list li::before { counter-increment: pk; content: counter(pk); font-weight: 800; color: var(--chip-fg); }
   .pk-list .bar { display: block; grid-column: 2 / 4; height: 6px; border-radius: 3px; background: var(--chip); overflow: hidden; }
   .pk-list .bar i { display: block; height: 100%; background: var(--accent-bg); }
+  .pk-more { font: inherit; font-size: 13px; font-weight: 700; color: var(--chip-fg); background: none; border: 0; padding: 8px 0 0; cursor: pointer; }
+  .mn-r > :first-child { margin-top: 0; }
   .lg-list { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 0; }
   .lg-list li { display: grid; grid-template-columns: 3.4em 1fr auto; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
   .lg-list li:last-child { border-bottom: 0; }
@@ -191,6 +199,7 @@
     <div class="ctx" id="mnCtx"></div>
   </header>
 
+  <div class="mn-cols"><div class="mn-l">
   <div class="seg three modes" id="mnMode" role="tablist">
     <button type="button" data-mode="vend" aria-pressed="true" data-mn="md_vend">식권 뽑기</button>
     <button type="button" data-mode="wc" aria-pressed="false" data-mn="md_wc">메뉴 월드컵</button>
@@ -251,6 +260,11 @@
   <button type="button" class="pk-btn" id="pkBtn" data-mn="pk_btn">🙋 지찬이한테 이거 추천</button>
   <p class="msg" id="mnMsg" role="status"></p>
 
+  <section class="card">
+    <div class="hist-head"><div class="lbl" style="margin:0" data-mn="mn_hist">최근 뽑은 메뉴</div><button type="button" id="mnClear" data-mn="mn_clear">지우기</button></div>
+    <ol id="mnHist" style="margin-top:10px"></ol>
+  </section>
+  </div><div class="mn-r">
   <section class="card" id="pkSec">
     <div class="lbl" data-mn="pk_title">오늘 팬들이 추천한 메뉴</div>
     <ol class="pk-list" id="pkList"></ol>
@@ -347,11 +361,8 @@
     </form>
   </dialog>
 
-  <section class="card">
-    <div class="hist-head"><div class="lbl" style="margin:0" data-mn="mn_hist">최근 뽑은 메뉴</div><button type="button" id="mnClear" data-mn="mn_clear">지우기</button></div>
-    <ol id="mnHist" style="margin-top:10px"></ol>
-  </section>
 
+  </div></div>
   <footer data-mn="mn_footer">비공식 팬메이드 페이지 · 멤버 추천은 공식 콘텐츠·프로필과 팬 제보 기준</footer>
 </main>
 <script src="i18n.js"></script>
