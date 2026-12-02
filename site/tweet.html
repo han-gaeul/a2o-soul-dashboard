@@ -51,8 +51,8 @@
   .kpi .k-s.up { color: var(--up); } .kpi .k-s.down { color: var(--hot); }
   .st-g:not(:has(.stat:not([hidden]))) { display: none; }
   .st-h { font-size: 14px; margin: 4px 0 8px; }
-  .st-c { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; align-items: start; }
-  .st-c .stat { border: 1px solid var(--line); border-radius: 14px; padding: 14px; align-items: start; }
+  .st-c { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; align-items: stretch; }  /* 같은 줄 칸은 높이 같게 */
+  .st-c .stat { border: 1px solid var(--line); border-radius: 14px; padding: 14px; align-items: start; align-content: start; }
   .st-c .stat .dot { width: 30px; height: 30px; font-size: 15px; }
   .st-c .stat b { font-size: 15px; }
   .st-c .stat > span:last-child:empty { display: none; }
@@ -63,7 +63,7 @@
   .tw .rng button[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent-bg); color: #fff; }
   body[data-v="draft"] .rng { display: none !important; }
   .bar .e { font-size: 11px; line-height: 1; margin-top: 2px; cursor: help; }
-  .bar:has(.e) { height: auto; min-height: 88px; }
+  .bar:has(.e) { height: 88px; } .bar:has(.s):has(.e) { height: 102px; }  /* 막대 밑줄이 다 같은 높이에 오게 */
   .wk-t td { font-size: 14px; padding: 6px 0 6px 14px; } .wk-t td:nth-child(2) { font-weight: 800; }
   .wk-t td.up { color: var(--up); font-weight: 700; } .wk-t td.down { color: var(--hot); font-weight: 700; }
   /* 초안 / 데이터 탭 */
@@ -104,6 +104,7 @@
   .cc-t td { text-align: right; padding: 3px 0 3px 14px; border-top: 1px solid var(--line); }
   .cc-t th:first-child, .cc-t td:first-child { text-align: left; padding-left: 0; }
   .cc-t td, .cc-t th { white-space: nowrap; }
+  .cc-t tr.more-r td { font-size: 11px; color: var(--muted); white-space: normal; border-top: 0; }
   .cc-t:empty, .hrs:empty { display: none; }
   .cc-more { margin-top: 6px; font: inherit; font-size: 12px; color: var(--accent, #6c4cf5); background: none; border: 0; padding: 0; cursor: pointer; }
   .hrs { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; align-items: end; height: 84px; margin-top: 10px; border-bottom: 1px solid var(--line); }
@@ -469,6 +470,7 @@
   const bars = (box, rows, fmt) => {
     box.className = "trend";
     const max = Math.max(...rows.map((r) => r.v), 1), last = rows.length - 1;
+    const anyEv = rows.some((r) => r.ev && r.ev.length);
     box.replaceChildren(...rows.map((r, i) => {
       const b = document.createElement("div");
       b.className = `bar${i === last ? " now" : ""}`;
@@ -477,7 +479,7 @@
       const d = document.createElement("span"); d.className = "d"; d.textContent = i === last ? "오늘" : `${+r.d.slice(5, 7)}/${+r.d.slice(8)}`;
       b.append(v, bar, d);
       if (r.sub != null) { const x = document.createElement("span"); x.className = "s"; x.textContent = r.sub; b.append(x); }  // 막대 아래 한 줄 더 (예: 새 기기 수)
-      if (r.ev && r.ev.length) { const x = document.createElement("span"); x.className = "e"; x.textContent = [...new Set(r.ev.map((e) => e[0]))].join(""); x.title = r.ev.map((e) => `${e[0]} ${e[1]}`).join("\n"); b.append(x); }  // 그날 일정
+      if (anyEv) { const x = document.createElement("span"); x.className = "e"; if (r.ev && r.ev.length) { x.textContent = [...new Set(r.ev.map((e) => e[0]))].join(""); x.title = r.ev.map((e) => `${e[0]} ${e[1]}`).join("\n"); } else x.textContent = "\u00a0"; b.append(x); }  // 그날 일정 (일정 없는 날도 같은 높이로 빈 줄)
       return b;
     }));
   };
@@ -628,7 +630,8 @@
           const sumT = perDev ? today.active : rows.reduce((x, r) => x + r[1], 0), pc = (v) => (sumT ? ` (${Math.round((v / sumT) * 100)}%)` : "");
           setStat(id, "", icon, title, note);
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
-          $(id).querySelector(".cc-t").replaceChildren(tr(["", "오늘", RL], "th"), ...rows.slice(0, 10).map((r) => tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), n(r[2])], "td")));
+          $(id).querySelector(".cc-t").replaceChildren(tr(["", "오늘", RL], "th"), ...rows.slice(0, 6).map((r) => tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), n(r[2])], "td")),  // 칸 높이 맞추려고 6줄까지
+            ...(rows.length > 6 ? [Object.assign(tr([`외 ${rows.length - 6}개: ${rows.slice(6).map((r) => names[r[0]] || r[0]).join(" · ")}`, "", ""], "td"), { className: "more-r" })] : []));
           $(id).hidden = $(id + "Sep").hidden = false;
         };
         tbl("dvRef", "🔗", "들어온 곳", "하루 처음 들어올 때 기준 · 링크에 ?src=ig 처럼 붙이면 그 이름으로 셈", "ref:",
