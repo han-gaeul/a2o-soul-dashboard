@@ -684,6 +684,8 @@ def spotify_daily():
         if (date.fromisoformat(b) - date.fromisoformat(a)).days != 1:
             continue
         for song, n in days[b].items():
+            if days[b] == days[a]:  # 하루 전체가 그대로면 갱신 전 기록 → 0이 아니라 빈칸
+                break
             if song in days[a] and n >= days[a][song]:
                 out.setdefault(song, {})[b] = n - days[a][song]
     return out
@@ -694,7 +696,10 @@ def spotify_summary():
     days = load_json("spotify.json", {}).get("days") or {}
     if not days:
         return None
-    last = max(days)
+    ds = sorted(days)
+    while len(ds) > 1 and days[ds[-1]] == days[ds[-2]]:  # 숫자가 안 바뀐 날(갱신 전에 기록됨)은 건너뜀
+        ds.pop()
+    last = ds[-1]
     daily = spotify_daily()
     songs = [{"song": k, "total": v, "daily": (daily.get(k) or {}).get(last)} for k, v in days[last].items()]
     return {"date": last, "artist": load_json("spotify.json", {}).get("artist") or "", "songs": sorted(songs, key=lambda x: -x["total"])}
