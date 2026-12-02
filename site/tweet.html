@@ -55,6 +55,11 @@
   .cc-t th { font-weight: 600; color: var(--muted); text-align: right; padding: 2px 0 4px 14px; white-space: nowrap; }
   .cc-t td { text-align: right; padding: 3px 0 3px 14px; border-top: 1px solid var(--line); }
   .cc-t th:first-child, .cc-t td:first-child { text-align: left; padding-left: 0; }
+  .cc-t:empty, .hrs:empty { display: none; }
+  .hrs { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 70px; margin-top: 8px; }
+  .hrs i { display: block; background: var(--chip, #e6e0ff); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .hrs i.top { background: var(--accent, #6c4cf5); }
+  .hrs-l { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 2px; }
   .bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 74px; font-size: 11px; color: var(--muted); }
   .bar i { display: block; width: 100%; max-width: 30px; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--accent) 30%, transparent); min-height: 2px; }
   .bar .v { font-variant-numeric: tabular-nums; margin-bottom: 2px; white-space: nowrap; }
@@ -187,6 +192,16 @@
     <div class="sep" id="devsSep" hidden></div>
     <div class="stat" id="ccs" hidden><span class="dot">🌏</span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="sep" id="ccsSep" hidden></div>
+    <div class="stat" id="dvRef" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
+    <div class="sep" id="dvRefSep" hidden></div>
+    <div class="stat" id="dvAge" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
+    <div class="sep" id="dvAgeSep" hidden></div>
+    <div class="stat" id="dvLang" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
+    <div class="sep" id="dvLangSep" hidden></div>
+    <div class="stat" id="dvTab" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
+    <div class="sep" id="dvTabSep" hidden></div>
+    <div class="stat" id="dvHour" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
+    <div class="sep" id="dvHourSep" hidden></div>
     <div class="stat" id="subs" hidden><span class="dot">📊</span><span><b></b><small></small><div class="trend"></div></span><span></span></div>
   </section>
 
@@ -400,12 +415,43 @@
         if (codes.length) {
           const ccName = (k) => { try { return new Intl.DisplayNames(["ko"], { type: "region" }).of(k); } catch (_) { return k; } };
           const from = s.devices.ccnew_from ? s.devices.ccnew_from.slice(5).split("-").map(Number).join("/") : "";  // 새 기기 기록이 아직 없으면 칸 숨김
-          const rows = codes.map((c) => [c, sp["cc:" + c] || 0, tot["cc:" + c] || 0, tot["ccnew:" + c] || 0]).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
+          const rows = codes.map((c) => [c, sp["cc:" + c] || 0, tot["cc:" + c] || 0, tot["ccnew:" + c] || 0, tot["ccapp:" + c] || 0]).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
+          const hasApp = Object.keys(tot).some((k) => k.startsWith("ccapp:"));
           setStat("ccs", "", "🌏", `나라 ${codes.length}곳`, `누적 = 날마다 쓴 기기를 더한 수 (같은 기기도 날마다 셈)${from ? `\n새 기기 = 처음 온 기기만 (${from}부터)` : ""}`);
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
-          $("ccs").querySelector(".cc-t").replaceChildren(tr(["나라", "오늘", "누적", ...(from ? ["새 기기"] : [])], "th"),
-            ...rows.slice(0, 8).map((r) => tr([ccName(r[0]), n(r[1]), n(r[2]), ...(from ? [n(r[3])] : [])], "td")));
+          $("ccs").querySelector(".cc-t").replaceChildren(tr(["나라", "오늘", "누적", ...(from ? ["새 기기"] : []), ...(hasApp ? ["앱으로"] : [])], "th"),
+            ...rows.slice(0, 8).map((r) => tr([ccName(r[0]), n(r[1]), n(r[2]), ...(from ? [n(r[3])] : []), ...(hasApp ? [r[2] ? `${Math.round((r[4] / r[2]) * 100)}%` : "-"] : [])], "td")));
           $("ccs").hidden = $("ccsSep").hidden = false;
+        }
+        // 더 나눠 보기: 오늘 · 최근 7일 (기기 수, 많은 순)
+        const wk = s.devices.week || {};
+        const tbl = (id, icon, title, note, pre, names, order, perDev) => {
+          const ks = [...new Set([...Object.keys(wk), ...Object.keys(sp)].filter((k) => k.startsWith(pre)).map((k) => k.slice(pre.length)))];
+          if (!ks.length) return;
+          const rows = ks.map((k) => [k, sp[pre + k] || 0, wk[pre + k] || 0]).sort(order ? (a, b) => order.indexOf(a[0]) - order.indexOf(b[0]) : (a, b) => b[2] - a[2] || b[1] - a[1]);
+          const sumT = perDev ? today.active : rows.reduce((x, r) => x + r[1], 0), pc = (v) => (sumT ? ` (${Math.round((v / sumT) * 100)}%)` : "");
+          setStat(id, "", icon, title, note);
+          const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
+          $(id).querySelector(".cc-t").replaceChildren(tr(["", "오늘", "7일"], "th"), ...rows.slice(0, 10).map((r) => tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), n(r[2])], "td")));
+          $(id).hidden = $(id + "Sep").hidden = false;
+        };
+        tbl("dvRef", "🔗", "들어온 곳", "하루 처음 들어올 때 기준 · 링크에 ?src=ig 처럼 붙이면 그 이름으로 셈", "ref:",
+          { direct: "직접·북마크", x: "X", instagram: "인스타", kakao: "카톡", google: "구글", naver: "네이버", daum: "다음", youtube: "유튜브", threads: "스레드", weibo: "웨이보", bing: "빙", other: "그 밖의 사이트", ig: "인스타(링크)" });
+        tbl("dvAge", "🔁", "다시 오는 기기", "오늘 온 기기가 처음 온 지 며칠째인지", "age:",
+          { new: "오늘 처음", d0: "오늘 다시", d1: "1~6일 전 처음", d7: "7~29일 전 처음", d30: "30일 넘음" }, ["new", "d0", "d1", "d7", "d30"]);
+        tbl("dvLang", "🗣", "사이트 언어", "기기가 보고 있는 언어", "lang:", LANGN);
+        tbl("dvTab", "🗂", "많이 보는 탭", "탭마다 하루 한 번 연 기기 수 · %는 오늘 쓴 기기 중 비율", "tab:",
+          { overview: "한눈에", notice: "공지", cheer: "응원", vote: "투표", collab: "콜라보", mv: "MV", members: "멤버", videos: "영상", guide: "가이드", community: "커뮤니티", menu: "먹지찬" }, null, true);
+        // 들어온 시각 (KST, 최근 7일 합)
+        const hv = Array.from({ length: 24 }, (_, h) => wk["hour:" + String(h).padStart(2, "0")] || 0);
+        if (hv.some(Boolean)) {
+          const mx = Math.max(...hv), top = hv.indexOf(mx);
+          setStat("dvHour", "", "🕐", `가장 많이 오는 시간 ${top}시`, "하루 처음 들어온 시각 (KST, 최근 7일 합)");
+          const box = $("dvHour").querySelector(".hrs");
+          box.replaceChildren(...hv.map((v, h) => { const i = el2("i", ""); i.style.height = `${Math.max(2, Math.round((v / mx) * 66))}px`; i.title = `${h}시 ${n(v)}`; if (h === top) i.className = "top"; return i; }));
+          const lab = el2("div", ["0시", "6시", "12시", "18시", "23시"].map((x) => el2("span", x))); lab.className = "hrs-l";
+          box.after(lab);
+          $("dvHour").hidden = $("dvHourSep").hidden = false;
         }
       }
       if (s.visits && s.visits.days && s.visits.days.length) {  // 사이트 방문자 (Cloudflare Web Analytics, 10분마다 갱신)

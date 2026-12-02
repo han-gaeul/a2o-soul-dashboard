@@ -119,7 +119,15 @@ if ("serviceWorker" in navigator) {
   try {
     if (localStorage.getItem("dv_day") !== todayKst && /a2osoul-tracker\.com$/.test(location.hostname)) {
       const isNew = !localStorage.getItem("dv_first");
-      fetch("https://push.a2osoul-tracker.com/hit", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ new: isNew ? 1 : 0,
+      // 처음 온 지 며칠째인지 (다시 오는 기기 보기) · 들어온 곳(?src= 우선, 없으면 이전 페이지 주소의 사이트 이름만)
+      const age = isNew ? 0 : Math.max(0, Math.round((Date.parse(todayKst) - Date.parse(localStorage.getItem("dv_first"))) / 864e5)) || 0;
+      const src = (new URLSearchParams(location.search).get("src") || "").toLowerCase();
+      let rh = ""; try { rh = document.referrer ? new URL(document.referrer).hostname : ""; } catch (_) { /* 무시 */ }
+      const ref = /^[a-z0-9_-]{1,16}$/.test(src) ? src : !rh || rh === location.hostname ? "direct"
+        : /(^|\.)(t\.co|twitter\.com|x\.com)$/.test(rh) ? "x" : /instagram\./.test(rh) ? "instagram" : /kakao/.test(rh) ? "kakao"
+        : /google\./.test(rh) ? "google" : /naver\./.test(rh) ? "naver" : /daum\./.test(rh) ? "daum" : /youtube\.|youtu\.be/.test(rh) ? "youtube"
+        : /threads\./.test(rh) ? "threads" : /weibo\./.test(rh) ? "weibo" : /bing\./.test(rh) ? "bing" : "other";
+      fetch("https://push.a2osoul-tracker.com/hit", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ new: isNew ? 1 : 0, age, ref, lang: LANG,
         mode: window.matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "app"
           : /KAKAOTALK/i.test(navigator.userAgent) ? "kakao" : /Instagram/i.test(navigator.userAgent) ? "instagram" : /\bLine\//i.test(navigator.userAgent) ? "line"
           : /NAVER\(inapp/i.test(navigator.userAgent) ? "naver" : /FBAN|FBAV/i.test(navigator.userAgent) ? "facebook" : /; wv\)|Twitter/i.test(navigator.userAgent) ? "inapp" : "web",
@@ -127,6 +135,17 @@ if ("serviceWorker" in navigator) {
         .then((r) => { if (r.ok) { localStorage.setItem("dv_day", todayKst); if (isNew) localStorage.setItem("dv_first", todayKst); } }).catch(() => {});
     }
   } catch (_) { /* 저장 공간 막힘 등 */ }
+  // 많이 보는 탭: 탭마다 하루 한 번 '열었어요'만 보냄 (날짜별 합계만)
+  function tabHit(tab) {
+    try {
+      if (!/a2osoul-tracker\.com$/.test(location.hostname)) return;
+      const k = "tv_" + todayKst, seen = (localStorage.getItem(k) || "").split(",");
+      if (seen.includes(tab)) return;
+      Object.keys(localStorage).filter((x) => x.startsWith("tv_") && x !== k).forEach((x) => localStorage.removeItem(x));
+      localStorage.setItem(k, [...seen.filter(Boolean), tab].join(","));
+      fetch("https://push.a2osoul-tracker.com/tab", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ tab }), keepalive: true }).catch(() => {});
+    } catch (_) { /* 무시 */ }
+  }
   const nat = (s) => (s || "").split("·").map((x) => (t("nat")[x] || x)).join("·");
   // 내용 번역 (translations.yml): 한국어 원문 그대로 키, 없으면 원문
   let TR = {};
@@ -166,6 +185,7 @@ if ("serviceWorker" in navigator) {
       if (on) a.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
     if (!drawn.has(cur) && drawers[cur] && window.Chart) { drawn.add(cur); drawers[cur](); }
+    tabHit(cur);
     if (head === "shops") setTimeout(() => $("shopHome")?.scrollIntoView({ behavior: "smooth" }), 80);  // 한눈에 '음반 구매처' 링크 → 응원 탭
     if (head === "fancams") setTimeout(() => $("fancamSec")?.scrollIntoView({ behavior: "smooth" }), 80);  // 예전 #fancams 링크 → 영상 탭 직캠 칸
   }
