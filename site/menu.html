@@ -17,6 +17,16 @@
   @media (prefers-color-scheme: dark) { :root { --ticket: #22222c; --stamp: #ff6b5e; } }
   .mn-hero, .mn-ctl, .mn-res, .mn-row3, .mn-row4, .mn-fd, .mn-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
   .mn-row3 > section { margin: 0; }
+  /* 폰: 탭 3개 (뽑기 · 팬 픽 · 맛집) — 넓은 화면에선 탭 없이 전부 */
+  .mn-tabs { display: none; }
+  @media (max-width: 959px) {
+    .mn-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--chip); border-radius: 14px; position: sticky; top: 8px; z-index: 5; box-shadow: 0 4px 14px rgba(40, 20, 90, .08); }
+    .mn-tabs button { font: inherit; font-size: 14px; font-weight: 700; padding: 10px 4px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+    .mn-tabs button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    body[data-mt="vend"] [data-mt="fan"]:not(button), body[data-mt="vend"] [data-mt="food"]:not(button),
+    body[data-mt="fan"] [data-mt="vend"]:not(button), body[data-mt="fan"] [data-mt="food"]:not(button),
+    body[data-mt="food"] [data-mt="vend"]:not(button), body[data-mt="food"] [data-mt="fan"]:not(button) { display: none !important; }
+  }
   @media (min-width: 960px) { .mn-row3 > section:not(.card) { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: 0 6px 20px rgba(40, 20, 90, .04); } }
   @media (min-width: 960px) {
     .mn { max-width: 1120px !important; }
@@ -208,7 +218,9 @@
     <div class="ctx" id="mnCtx"></div>
   </header>
 
-  <div class="mn-hero"><div class="mn-ctl">
+  <nav class="mn-tabs" id="mnTabs" role="tablist"><button type="button" data-mt="vend" aria-pressed="true" data-mn="mt_vend">🍱 뽑기</button><button type="button" data-mt="fan" aria-pressed="false" data-mn="mt_fan">🙋 팬 픽</button><button type="button" data-mt="food" aria-pressed="false" data-mn="mt_food">📍 맛집</button></nav>
+
+  <div class="mn-hero" data-mt="vend"><div class="mn-ctl">
   <div class="seg three modes" id="mnMode" role="tablist">
     <button type="button" data-mode="vend" aria-pressed="true" data-mn="md_vend">식권 뽑기</button>
     <button type="button" data-mode="wc" aria-pressed="false" data-mn="md_wc">메뉴 월드컵</button>
@@ -269,7 +281,7 @@
   <p class="msg" id="mnMsg" role="status"></p>
   </div></div>
 
-  <div class="mn-row3">
+  <div class="mn-row3" data-mt="fan">
   <section class="card" id="pkSec">
     <div class="lbl" data-mn="pk_title">오늘 팬들이 추천한 메뉴</div>
     <ol class="pk-list" id="pkList"></ol>
@@ -295,7 +307,7 @@
   </section>
   </div>
 
-  <div class="mn-row4"><div class="mn-fd">
+  <div class="mn-row4"><div class="mn-fd" data-mt="food">
   <section class="card fd" id="fdSec">
     <div class="hist-head"><div class="lbl" style="margin:0" data-mn="fd_title">🍽 팬 추천 맛집</div><button type="button" class="fd-add" id="fdAdd" data-mn="fd_add">+ 맛집 추천하기</button></div>
     <div class="seg two" id="fdScope"><button type="button" data-s="kr" aria-pressed="true" data-mn="fd_kr">국내</button><button type="button" data-s="global" aria-pressed="false" data-mn="fd_global">해외</button></div>
@@ -310,11 +322,11 @@
     <p class="fd-msg" id="fdMsg" data-mn="fd_loading">불러오는 중…</p>
   </section>
   </div><div class="mn-side">
-  <section class="card fd-here" id="fdHere" hidden>
+  <section class="card fd-here" id="fdHere" data-mt="food" hidden>
     <div class="lbl" id="fdHereT"></div>
     <ul class="fd-list" id="fdHereList"></ul>
   </section>
-  <section class="card">
+  <section class="card" data-mt="vend">
     <div class="hist-head"><div class="lbl" style="margin:0" data-mn="mn_hist">최근 뽑은 메뉴</div><button type="button" id="mnClear" data-mn="mn_clear">지우기</button></div>
     <ol id="mnHist" style="margin-top:10px"></ol>
   </section>
