@@ -3755,15 +3755,6 @@
    "url": "https://x.com/A2OSOUL_STREAM/status/2127681355429585071"
   },
   {
-   "auto": true,
-   "date": "2026-12-02",
-   "short": "영통",
-   "time": "12:00",
-   "title": "Mnet Plus Merch 영상통화 팬사인회",
-   "type": "행사",
-   "url": "https://x.com/mnetplusmerch/status/2127960969351733699"
-  },
-  {
    "date": "2026-12-03",
    "short": "신청",
    "time": "16:00",
@@ -3836,6 +3827,22 @@
    "title": "Apple Music 영상통화 팬사인회",
    "type": "행사",
    "url": "https://abit.ly/20njs2j"
+  },
+  {
+   "date": "2026-12-13",
+   "short": "영통",
+   "time": "16:00",
+   "title": "Mnet Plus 단체 영상통화",
+   "type": "행사",
+   "url": "https://x.com/mnetplusmerch/status/2127960969351733699"
+  },
+  {
+   "date": "2026-12-13",
+   "short": "팬싸",
+   "time": "18:00",
+   "title": "Mnet Plus 대면 사인회",
+   "type": "행사",
+   "url": "https://x.com/mnetplusmerch/status/2127960969351733699"
   },
   {
    "date": "2026-12-15",
@@ -11361,24 +11368,6 @@
  ],
  "notices": [
   {
-   "announce": "2026-12-05",
-   "apply_end": "2026-12-04 23:59",
-   "apply_start": "2026-12-02 12:00",
-   "confidence": 0.85,
-   "date": "2026-12-02",
-   "end_date": null,
-   "key": "xv:2127960969351733699|2026-12-02|Mnet Plus Merch 영상통화 팬사인회",
-   "kind": "event",
-   "label": "행사",
-   "place": null,
-   "post": "https://x.com/mnetplusmerch/status/2127960969351733699",
-   "posted": "2026-12-02",
-   "short": "영통",
-   "time": "12:00",
-   "title": "Mnet Plus Merch 영상통화 팬사인회",
-   "url": null
-  },
-  {
    "apply_end": "2026-11-27 23:59",
    "apply_start": "2026-11-25 15:00",
    "confidence": 0.85,
@@ -11482,6 +11471,32 @@
    "time": "20:00",
    "title": "Apple Music 영상통화 팬사인회",
    "url": "https://abit.ly/20njs2j"
+  },
+  {
+   "announce": "2026-12-05 14:00",
+   "apply_end": "2026-12-04 23:59",
+   "apply_start": "2026-12-02 12:00",
+   "date": "2026-12-13",
+   "key": "manual|2026-12-13|Mnet Plus 단체 영상통화",
+   "kind": "event",
+   "label": "행사",
+   "post": "https://x.com/mnetplusmerch/status/2127960969351733699",
+   "short": "영통",
+   "time": "16:00",
+   "title": "Mnet Plus 단체 영상통화"
+  },
+  {
+   "announce": "2026-12-05 14:00",
+   "apply_end": "2026-12-04 23:59",
+   "apply_start": "2026-12-02 12:00",
+   "date": "2026-12-13",
+   "key": "manual|2026-12-13|Mnet Plus 대면 사인회",
+   "kind": "event",
+   "label": "행사",
+   "post": "https://x.com/mnetplusmerch/status/2127960969351733699",
+   "short": "팬싸",
+   "time": "18:00",
+   "title": "Mnet Plus 대면 사인회"
   }
  ],
  "official_x": [
