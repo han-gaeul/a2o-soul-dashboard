@@ -20170,6 +20170,15 @@
    "th": "ลิงก์ทั้งหมดอยู่ที่ 'ช่องทางทางการ' ด้านบนแท็บเมมเบอร์",
    "zh": "链接都在成员页顶部的“官方频道”"
   },
+  "마이원픽(MY1PICK)": {
+   "en": "MY1PICK",
+   "es": "MY1PICK",
+   "id": "MY1PICK",
+   "ja": "MY1PICK",
+   "pt": "MY1PICK",
+   "th": "MY1PICK",
+   "zh": "MY1PICK"
+  },
   "매력 포인트는 '동굴 보이스' 저음": {
    "en": "His charm point is his deep 'cave voice'",
    "es": "Su encanto: su voz grave tipo 'cueva'",
@@ -20355,6 +20364,15 @@
    "pt": "MUNIVERSE · MUBEAT (global)",
    "th": "MUNIVERSE · MUBEAT (โกลบอล)",
    "zh": "MUNIVERSE · MUBEAT（全球）"
+  },
+  "뮤빗(MUBEAT)": {
+   "en": "MUBEAT",
+   "es": "MUBEAT",
+   "id": "MUBEAT",
+   "ja": "MUBEAT",
+   "pt": "MUBEAT",
+   "th": "MUBEAT",
+   "zh": "MUBEAT"
   },
   "뮤빗(MUBEAT) · 뮤니버스(MUNIVERSE)": {
    "en": "MUBEAT · MUNIVERSE",
@@ -20935,6 +20953,15 @@
    "th": "แนะนำตัวว่าเป็น 'ออลราวด์เดอร์สีทอง'",
    "zh": "自称“黄金全能型”"
   },
+  "스타플래닛(STARPLANET)": {
+   "en": "STARPLANET",
+   "es": "STARPLANET",
+   "id": "STARPLANET",
+   "ja": "STARPLANET",
+   "pt": "STARPLANET",
+   "th": "STARPLANET",
+   "zh": "STARPLANET"
+  },
   "스테이션헤드 콜라보 (~23:00)": {
    "en": "Stationhead collab (until 23:00)",
    "es": "Collab en Stationhead (hasta las 23:00)",
@@ -21102,6 +21129,15 @@
    "pt": "IDOLCHAMP",
    "th": "IDOLCHAMP",
    "zh": "IDOLCHAMP"
+  },
+  "아이돌플러스(IDOLPLUS)": {
+   "en": "IDOLPLUS",
+   "es": "IDOLPLUS",
+   "id": "IDOLPLUS",
+   "ja": "IDOLPLUS",
+   "pt": "IDOLPLUS",
+   "th": "IDOLPLUS",
+   "zh": "IDOLPLUS"
   },
   "아이튠즈로 구매해서 내려받은 곡은 지우고 스트리밍으로 듣기": {
    "en": "Delete purchased iTunes downloads and stream instead",
@@ -22062,6 +22098,15 @@
    "th": "โอนผ่าน KakaoPay · ไม่มีค่าธรรมเนียม",
    "zh": "KakaoPay 转账 · 无手续费"
   },
+  "케이탑스타(KTOPSTAR)": {
+   "en": "KTOPSTAR",
+   "es": "KTOPSTAR",
+   "id": "KTOPSTAR",
+   "ja": "KTOPSTAR",
+   "pt": "KTOPSTAR",
+   "th": "KTOPSTAR",
+   "zh": "KTOPSTAR"
+  },
   "케이팝업 차트쇼": {
    "en": "K-POP UP CHART SHOW",
    "es": "K-POP UP CHART SHOW",
@@ -22517,6 +22562,15 @@
    "pt": "Fansign / videochamada — eventos que você concorre comprando álbuns",
    "th": "แฟนไซน์ / วิดีโอคอล — อีเวนต์ที่สมัครด้วยการซื้ออัลบั้ม",
    "zh": "签售·视频通话 — 购买专辑报名的活动"
+  },
+  "팬앤스타(FAN N STAR)": {
+   "en": "FAN N STAR",
+   "es": "FAN N STAR",
+   "id": "FAN N STAR",
+   "ja": "FAN N STAR",
+   "pt": "FAN N STAR",
+   "th": "FAN N STAR",
+   "zh": "FAN N STAR"
   },
   "팬캐스트(FANCAST)": {
    "en": "FANCAST",
