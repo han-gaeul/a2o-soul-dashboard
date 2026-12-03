@@ -222,6 +222,8 @@
   .fd-more-opt label { margin-top: 8px; }
   .mn .fd-dlg .share .fd-submit:disabled { opacity: .45; cursor: default; }
   .mn footer { font-size: 12px; color: var(--muted); text-align: center; }
+  .pk-dlg .dlg-head { padding: 16px 20px 8px; background: var(--card); }
+  .pk-dlg .pk-list { margin: 0; padding: 4px 20px 20px; }
   .mn-inst .mn-inapp { margin: 0 16px; padding: 10px 12px; border-radius: 10px; background: var(--chip); font-size: 13px; }
 </style>
 </head>
@@ -407,6 +409,11 @@
       <p class="fd-err" id="lgErr" role="alert"></p>
       <div class="share"><button type="button" id="lgCancel" data-mn="fd_cancel">취소</button><button type="submit" class="fd-submit" id="lgSubmit" data-mn="lg_send">보내기</button></div>
     </form>
+  </dialog>
+
+  <dialog id="pkDlg" class="fd-dlg pk-dlg">
+    <div class="dlg-head"><h2 data-mn="pk_title">오늘 팬들이 추천한 메뉴</h2><button type="button" class="dlg-close" aria-label="닫기" onclick="this.closest('dialog').close()">✕</button></div>
+    <ol class="pk-list" id="pkAllList"></ol>
   </dialog>
 
   <dialog id="mnInstallHelp" class="mn-inst">
