@@ -1109,6 +1109,10 @@ async function tweets(req, env, url) {
       devices.sel = selDay;
       const sp = await env.DB.prepare("SELECT k, n FROM dev_split WHERE day = ?").bind(selDay).all().catch(() => ({ results: [] }));
       devices.today = Object.fromEntries((sp.results || []).map((x) => [x.k, x.n]));
+      // 전날(고른 날의 하루 전) 나눠 보기 — 표에서 전날과 비교
+      const prevDay = new Date(Date.parse(selDay) - 864e5).toISOString().slice(0, 10);
+      const pp = await env.DB.prepare("SELECT k, n FROM dev_split WHERE day = ?").bind(prevDay).all().catch(() => ({ results: [] }));
+      devices.prev = Object.fromEntries((pp.results || []).map((x) => [x.k, x.n]));
       // 나라별 누적: cc = 날짜별 합(기기·일, 같은 기기도 날마다 셈) · ccnew = 처음 온 기기 수(12/2부터 셈)
       const cs = await env.DB.prepare("SELECT k, SUM(n) AS n, MIN(day) AS d FROM dev_split WHERE k LIKE 'cc%' GROUP BY k").all().catch(() => ({ results: [] }));
       devices.cc_total = Object.fromEntries((cs.results || []).map((x) => [x.k, x.n]));
