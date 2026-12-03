@@ -1,6 +1,15 @@
 {
  "plays": [
   {
+   "date": "2026-12-03",
+   "time": "",
+   "station": "MBC FM4U",
+   "program": "정오의 희망곡",
+   "song": "SUPERSTAR",
+   "artist": "A2O, A2O SOUL",
+   "url": "https://miniweb.imbc.com/Music/View?seqID=6386&progCode=FM4U000001226"
+  },
+  {
    "date": "2026-11-14",
    "time": "07:44",
    "station": "SBS 러브FM",
@@ -10,5 +19,5 @@
    "url": "https://programs.sbs.co.kr/radio/drivemusic"
   }
  ],
- "checked": "2026-12-03T12:22+09:00"
+ "checked": "2026-12-03T15:32+09:00"
 }
