@@ -440,6 +440,86 @@ const GKIND = { korean_restaurant: "kr", chinese_restaurant: "cn", japanese_rest
 // 네이버 지역 검색 좌표: mapx·mapy = 경도·위도 × 10^7 (WGS84)
 const nvXY = (d) => { const x = Number(d.mapx), y = Number(d.mapy); return x && y ? { lat: y > 1e3 ? y / 1e7 : y, lng: x > 1e3 ? x / 1e7 : x } : { lat: null, lng: null }; };
 const okLL = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && (lat || lng) ? [lat, lng] : [null, null];
+// ── Google Search Console 검색어 (서비스 계정 키는 시크릿 GSC_KEY, 결과는 KV _gsc에만 — 운영자 화면에서만 보임)
+const GSC_SITE = "https://a2osoul-tracker.com/";
+const b64uStr = (str) => b64url(new TextEncoder().encode(str));
+// 방법 ①(기본): 운영자 구글 계정으로 한 번 연결(OAuth) → refresh token을 KV _gsc_rt에 — 변수 GSC_CLIENT_ID · 비밀 GSC_CLIENT_SECRET
+//   콜백 https://push.a2osoul-tracker.com/tweet/gsc_callback (조직 정책으로 서비스 계정 키를 못 만들 때)
+// 방법 ②: 서비스 계정 키 JSON을 비밀 GSC_KEY로
+const gscOn = (env) => !!(env.GSC_KEY || env.GSC_CLIENT_ID);
+async function gscConnectUrl(env, origin) {
+  const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
+  await env.SUBS.put(`_gscst:${state}`, "1", { expirationTtl: 900 });
+  return "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({ client_id: env.GSC_CLIENT_ID, redirect_uri: `${origin}/tweet/gsc_callback`, response_type: "code",
+    scope: "https://www.googleapis.com/auth/webmasters.readonly", access_type: "offline", prompt: "consent", state });
+}
+async function gscCallback(env, url) {
+  const back = (m) => Response.redirect(`https://a2osoul-tracker.com/tweet.html?x=${encodeURIComponent(m)}`, 302);
+  if (url.searchParams.get("error")) return back("구글 검색 연결을 취소했어요");
+  const state = url.searchParams.get("state") || "", code = url.searchParams.get("code") || "";
+  if (!code || !(await env.SUBS.get(`_gscst:${state}`))) return back("연결 시간이 지났어요. 다시 눌러 주세요");
+  await env.SUBS.delete(`_gscst:${state}`);
+  const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ code, client_id: env.GSC_CLIENT_ID, client_secret: env.GSC_CLIENT_SECRET || "", redirect_uri: `${url.origin}/tweet/gsc_callback`, grant_type: "authorization_code" }) });
+  const j = await r.json().catch(() => ({}));
+  if (!j.refresh_token) return back(`구글 검색 연결 실패 (${(j.error_description || j.error || r.status + "").toString().slice(0, 100)})`);
+  await env.SUBS.put("_gsc_rt", j.refresh_token);
+  if (j.access_token) await env.SUBS.put("_gsc_tok", j.access_token, { expirationTtl: 3000 });
+  await env.SUBS.delete("_gsc");
+  return back("구글 검색 연결됐어요");
+}
+async function gscToken(env) {
+  const cached = await env.SUBS.get("_gsc_tok");
+  if (cached) return cached;
+  if (!env.GSC_KEY) {
+    const rt = await env.SUBS.get("_gsc_rt");
+    if (!rt) throw new Error("need_connect");
+    const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ client_id: env.GSC_CLIENT_ID, client_secret: env.GSC_CLIENT_SECRET || "", refresh_token: rt, grant_type: "refresh_token" }) });
+    const j = await r.json().catch(() => ({}));
+    if (!j.access_token) { if (j.error === "invalid_grant") await env.SUBS.delete("_gsc_rt"); throw new Error(j.error === "invalid_grant" ? "need_connect" : "GSC 토큰: " + (j.error_description || j.error || r.status)); }
+    await env.SUBS.put("_gsc_tok", j.access_token, { expirationTtl: 3000 });
+    return j.access_token;
+  }
+  const key = JSON.parse(env.GSC_KEY);
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64uStr(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const claim = b64uStr(JSON.stringify({ iss: key.client_email, scope: "https://www.googleapis.com/auth/webmasters.readonly", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }));
+  const pem = key.private_key.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
+  const ck = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", ck, new TextEncoder().encode(head + "." + claim));
+  const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: "grant_type=" + encodeURIComponent("urn:ietf:params:oauth:grant-type:jwt-bearer") + "&assertion=" + head + "." + claim + "." + b64url(sig) });
+  const j = await r.json();
+  if (!j.access_token) throw new Error("GSC 토큰: " + (j.error_description || j.error || r.status));
+  await env.SUBS.put("_gsc_tok", j.access_token, { expirationTtl: 3000 });
+  return j.access_token;
+}
+async function gscRefresh(env) {
+  if (!gscOn(env)) return null;
+  try {
+    const tok = await gscToken(env);
+    const ymd = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
+    const q = (body) => fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE)}/searchAnalytics/query`, {
+      method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json());
+    const [qs, ds, q7] = await Promise.all([
+      q({ startDate: ymd(28), endDate: ymd(0), dimensions: ["query"], rowLimit: 100, dataState: "all" }),
+      q({ startDate: ymd(28), endDate: ymd(0), dimensions: ["date"], rowLimit: 40, dataState: "all" }),
+      q({ startDate: ymd(7), endDate: ymd(0), dimensions: ["query"], rowLimit: 100, dataState: "all" })]);
+    if (qs.error) throw new Error(qs.error.message);
+    const row = (r) => ({ q: r.keys[0], c: r.clicks, i: r.impressions, p: Math.round(r.position * 10) / 10 });
+    const out = { at: Date.now(), from: ymd(28), to: ymd(0), queries: (qs.rows || []).map(row), week: (q7.rows || []).map(row),
+      days: (ds.rows || []).map((r) => ({ d: r.keys[0], c: r.clicks, i: r.impressions })) };
+    await env.SUBS.put("_gsc", JSON.stringify(out));
+    return out;
+  } catch (e) {
+    const m = String(e.message || e);
+    const out = m === "need_connect" ? { at: 0, need: "connect" } : { at: Date.now(), error: m.slice(0, 200) };
+    await env.SUBS.put("_gsc", JSON.stringify(out));
+    return out;
+  }
+}
 async function foodSearch(env, q, scope, lang) {
   const strip = (t) => String(t || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
   const area2 = (a) => String(a || "").split(" ").slice(0, 2).join(" ");
@@ -982,6 +1062,7 @@ async function tweets(req, env, url) {
   }
   if (req.method === "GET" && p === "/tweet/callback") return xCallback(env, url);
   if (req.method === "GET" && p === "/tweet/callback2") return x2Callback(env, url);
+  if (req.method === "GET" && p === "/tweet/gsc_callback") return gscCallback(env, url);
   const b = req.method === "POST" ? await req.json().catch(() => ({})) : {};
   if (!(await sameKey(b.key, env.TWEET_KEY))) return json(req, { error: "비밀번호가 달라요" }, 403);
   const appOk = !!(env.X_API_KEY && env.X_API_SECRET);
@@ -989,6 +1070,10 @@ async function tweets(req, env, url) {
     if (!appOk && !env.X_CLIENT_ID) return json(req, { error: "X_API_KEY·X_API_SECRET이 아직 없어요" }, 503);
     if (env.X_CLIENT_ID) return json(req, { url: await x2Connect(env, url.origin) });  // OAuth 2.0 우선
     try { return json(req, { url: await xConnect(env, url.origin) }); } catch (e) { return json(req, { error: e.message }, 502); }
+  }
+  if (p === "/tweet/gsc_connect") {
+    if (!env.GSC_CLIENT_ID) return json(req, { error: "GSC_CLIENT_ID가 아직 없어요" }, 503);
+    return json(req, { url: await gscConnectUrl(env, url.origin) });
   }
   if (p === "/tweet/disconnect") { await env.SUBS.delete("_twacct"); return json(req, { ok: true }); }
   if (p === "/tweet/stats") {  // 알림 구독자 수 (관리 비밀번호로만) — 사람 정보 없이 숫자만
@@ -1052,7 +1137,10 @@ async function tweets(req, env, url) {
         return [d, { kind: !Object.keys(t.vh).length ? "first" : Object.keys(t.first).every((k) => k in t.vh) ? "vh" : "mix", h }];
       }));
     } catch (_) { /* 아직 기록 없음 */ }
-    return json(req, { total, topics, langs, history: hist.slice(-30), x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices });
+    // 구글 검색어: 6시간 넘게 지났으면 새로 가져옴 (키 없으면 null)
+    let gsc = await env.SUBS.get("_gsc", "json");
+    if (gscOn(env) && (!gsc || gsc.need || Date.now() - gsc.at > 6 * 3600e3)) gsc = await gscRefresh(env);
+    return json(req, { total, topics, langs, history: hist.slice(-30), x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices, gsc: gscOn(env) ? gsc : null });
   }
   if (p === "/tweet/list") {
     const out = [];
