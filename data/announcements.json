@@ -11,7 +11,7 @@
   "xo:2128036697468440792||🎧K-POP K탑 CHART"
  ],
  "ig_media": {
-  "at": "2026-12-03T15:31+09:00",
+  "at": "2026-12-03T16:01+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -4449,7 +4449,7 @@
   }
  },
  "x_media": {
-  "at": "2026-12-03T15:50+09:00",
+  "at": "2026-12-03T16:01+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-02T17:10+09:00",
@@ -4885,14 +4885,21 @@
   "since_id": "2128353854001644018"
  },
  "x_official_votes": {
-  "at": "2026-12-03T13:00+09:00",
+  "at": "2026-12-03T16:01+09:00",
   "deep": 1,
   "last": {
-   "official": [],
-   "read": 0,
-   "verified": []
+   "official": [
+    "HIGHER_twt"
+   ],
+   "read": 4,
+   "verified": [
+    "Etusoskysora:blue",
+    "HIGHER_twt:business",
+    "mondleincamine:blue",
+    "picnic_kr:blue"
+   ]
   },
-  "since_id": "2128260735822356645",
+  "since_id": "2128368660540453336",
   "v": 2
  },
  "x_show_photos": {
@@ -5344,9 +5351,9 @@
   },
   "UPICK_twt": {
    "id": "1556541258696622080",
-   "since_id": "2128353541869990396"
+   "since_id": "2128383989031501837"
   },
-  "at": "2026-12-03T15:31+09:00",
+  "at": "2026-12-03T16:01+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128305302403752418"
@@ -5373,7 +5380,7 @@
   },
   "twt_my1pick": {
    "id": "1139074639374704641",
-   "since_id": "2128368638222533029"
+   "since_id": "2128380797690192196"
   }
  }
 }
