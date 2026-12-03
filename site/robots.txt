@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /tweet.html
+
+Sitemap: https://a2osoul-tracker.com/sitemap.xml
