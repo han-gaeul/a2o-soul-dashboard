@@ -806,9 +806,9 @@
           const keep = sel.value;
           sel.replaceChildren(Object.assign(document.createElement("option"), { value: "", textContent: "기간 합" }),
             ...hdays.map((d) => Object.assign(document.createElement("option"), { value: d, textContent: `${+d.slice(5, 7)}/${+d.slice(8)}` })));
-          sel.value = hdays.includes(keep) ? keep : "";
+          sel.value = sel.dataset.touched ? (hdays.includes(keep) ? keep : "") : hdays[0] || "";  // 처음엔 오늘(가장 최근 날)
           sel.hidden = !hdays.length;
-          sel.onchange = () => drawHour(sel.value);
+          sel.onchange = () => { sel.dataset.touched = "1"; drawHour(sel.value); };
           if (drawHour(sel.value)) $("dvHour").hidden = $("dvHourSep").hidden = false;
         }
       }

@@ -565,6 +565,22 @@
       }, 50);
     }
     // 지도 검색: ① 등록된 맛집(이름·메뉴·지역·주소) → ② 네이버 주소 검색(국내) → ③ OpenStreetMap 장소 검색(역·동네 이름, 해외)
+    // 검색 결과로 고른 곳: 임시 핀(📍)으로 보여 줌 (등록된 맛집 핀과 구분)
+    let tmpN = null, tmpL = null;
+    const showTemp = (x) => {
+      document.querySelectorAll("#fdMsList li").forEach((li) => li.classList.toggle("on", li.querySelector("b")?.textContent === x.name));
+      const html = `<div class="fd-pin tmp"><span><i>📍</i></span></div>`;
+      if (!$("fdNMap").hidden && nmap) {
+        const N = window.naver.maps, pos = new N.LatLng(x.lat, x.lng);
+        if (tmpN) tmpN.setMap(null);
+        tmpN = new N.Marker({ position: pos, map: nmap, title: x.name, icon: { content: html, anchor: new N.Point(17, 34) }, zIndex: 1000 });
+        nmap.setCenter(pos); nmap.setZoom(17);
+      } else if (lmap) {
+        if (tmpL) tmpL.remove();
+        tmpL = L.marker([x.lat, x.lng], { icon: L.divIcon({ className: "", html, iconSize: [34, 34], iconAnchor: [17, 34] }), title: x.name, zIndexOffset: 1000 }).addTo(lmap);
+        lmap.setView([x.lat, x.lng], 17);
+      }
+    };
     const norm = (x) => String(x || "").toLowerCase().replace(/\s+/g, "");
     const goTo = (lat, lng, z) => {
       if (!$("fdNMap").hidden && nmap) { const N = window.naver.maps; nmap.setCenter(new N.LatLng(lat, lng)); nmap.setZoom(z); }
@@ -573,7 +589,8 @@
     $("fdMsQ").placeholder = t("ms_ph");
     $("fdMs").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const q = $("fdMsQ").value.trim(), msg = $("fdMsMsg"); msg.textContent = "";
+      const q = $("fdMsQ").value.trim(), msg = $("fdMsMsg"); msg.textContent = ""; $("fdMsList").hidden = true; $("fdMsList").replaceChildren();
+      const q2 = q.replace(/\s*(맛집|근처|주변|부근|추천|가볼\s*만한\s*곳|밥집|식당)\s*/g, " ").trim() || q;  // 주소·지명 검색엔 '맛집' 같은 말 빼고
       if (!q) return;
       $("fdMsQ").blur();
       const nq = norm(q), hit = (it) => [it.name, it.menu, menuName(it.menu), it.area, it.addr].some((v) => norm(v).includes(nq));
@@ -587,16 +604,33 @@
         msg.textContent = t("ms_found", { n: pts.length });
         return;
       }
+      // ② 가게·장소 검색 (카카오·네이버 지역 검색, 해외는 구글) — 검색 한도 때문에 로그인한 사람만
+      if (gtok()) {
+        try {
+          const j = await api(`/food/search?scope=${scope}&lang=${LANG}&q=${encodeURIComponent(q)}`), xs = (j.items || []).filter((x) => x.lat != null && x.lng != null);
+          if (xs.length) {
+            $("fdMsList").replaceChildren(...xs.slice(0, 6).map((x, i) => {
+              const li = mk("li"), go = mk("button", "ms-go"); go.type = "button";
+              go.append(mk("b", "", x.name), mk("small", "", [x.cat, x.addr].filter(Boolean).join(" · ")));
+              go.onclick = () => showTemp(x);
+              const rec = mk("button", "ms-rec", t("ms_rec")); rec.type = "button"; rec.onclick = () => window.__fdRec && window.__fdRec(x);
+              li.append(go, rec); if (!i) li.classList.add("on"); return li;
+            }));
+            $("fdMsList").hidden = false; showTemp(xs[0]);
+            return;
+          }
+        } catch (_) { /* 아래 주소·지명 검색으로 */ }
+      }
       if (useN && window.naver.maps.Service) {  // 네이버 주소 검색 (콘솔에서 Geocoding 켜야 됨)
-        const r = await new Promise((ok) => { try { window.naver.maps.Service.geocode({ query: q }, (st, res) => ok(st === window.naver.maps.Service.Status.OK ? (res.v2 && res.v2.addresses) || [] : [])); } catch (_) { ok([]); } });
+        const r = await new Promise((ok) => { try { window.naver.maps.Service.geocode({ query: q2 }, (st, res) => ok(st === window.naver.maps.Service.Status.OK ? (res.v2 && res.v2.addresses) || [] : [])); } catch (_) { ok([]); } });
         if (r.length) { goTo(+r[0].y, +r[0].x, 16); return; }
       }
       try {  // 역·동네·랜드마크 이름
-        const u = `https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=${encodeURIComponent(LANG)}${scope === "kr" ? "&countrycodes=kr" : ""}&q=${encodeURIComponent(q)}`;
+        const u = `https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=${encodeURIComponent(LANG)}${scope === "kr" ? "&countrycodes=kr" : ""}&q=${encodeURIComponent(q2)}`;
         const j = await (await fetch(u)).json();
         if (j[0]) { goTo(+j[0].lat, +j[0].lon, 15); return; }
       } catch (_) { /* 무시 */ }
-      msg.textContent = t("ms_none");
+      msg.textContent = t(gtok() ? "ms_none" : "ms_none_login");
     });
     async function drawMap(list) {
       const pts = list.filter((x) => x.lat != null && x.lng != null);
@@ -777,6 +811,8 @@
       setScope(scope); loginBox();
       dlg.showModal(); setTimeout(() => $("fdQ").focus(), 50);
     };
+    // 지도 검색 결과에서 '추천하기' → 추천 창을 그 가게로 채워서 열기
+    window.__fdRec = (x) => { $("fdAdd").onclick(); if (gtok()) pickPlace(x); };
     $("fdCancel").onclick = () => dlg.close();
     $("fdForm").addEventListener("submit", async (e) => {
       e.preventDefault();
