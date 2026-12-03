@@ -11,7 +11,7 @@ import requests
 
 API = "https://api.x.com/2"
 # 이번 실행의 X 사용량 (추정용): 읽은 글 수(글당 $0.005)·사용자 조회(건당 $0.01)·402(크레딧 부족) 여부
-USAGE = {"reads": 0, "users": 0, "err402": 0}
+USAGE = {"reads": 0, "users": 0, "err402": 0, "ok": 0}  # ok: 성공한 호출 수 (글 0개여도 크레딧이 살아 있다는 표시)
 # 응답에 딸려 온 것(이미지·영상 media, 사용자 users, 인용·원글 tweets) 수 — X가 이것도 '읽기'로 세는지 확인용 (워커엔 안 보냄)
 INC = Counter()
 # 어디서 읽었는지 (부른 파일:줄 · 계정/검색어 앞부분) → 읽은 글 수. 로그에만 찍음 (비용 줄일 곳 찾기용)
@@ -36,6 +36,7 @@ def _get(path, params=None, tag=None):
     if r.status_code == 402:
         USAGE["err402"] += 1
     r.raise_for_status()
+    USAGE["ok"] += 1
     j = r.json()
     if path.startswith("/users/by/"):
         USAGE["users"] += 1
@@ -53,7 +54,7 @@ def _get(path, params=None, tag=None):
 @atexit.register
 def _report():
     """실행이 끝나면 사용량을 워커에 보냄 (초안 페이지에서만 보임). 크레딧이 처음 바닥나면 관리자 기기에 푸시."""
-    if not (USAGE["reads"] or USAGE["users"] or USAGE["err402"]):
+    if not (USAGE["reads"] or USAGE["users"] or USAGE["err402"] or USAGE["ok"]):
         return
     priv = os.environ.get("VAPID_PRIVATE_KEY")
     if not priv:
