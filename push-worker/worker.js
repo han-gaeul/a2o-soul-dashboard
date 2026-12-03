@@ -1144,6 +1144,21 @@ async function tweets(req, env, url) {
     // 구글 검색어: 6시간 넘게 지났으면 새로 가져옴 (키 없으면 null)
     let gsc = await env.SUBS.get("_gsc", "json");
     if (gscOn(env) && (!gsc || gsc.need || Date.now() - gsc.at > 6 * 3600e3)) gsc = await gscRefresh(env);
+    // 날짜를 골랐으면 그날 검색어도 (KV에 6시간 캐시)
+    if (gsc && !gsc.need && !gsc.error && typeof b.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.day)) {
+      const ck = "_gsc_d:" + b.day;
+      let dq = await env.SUBS.get(ck, "json");
+      if (!dq) {
+        try {
+          const tok = await gscToken(env);
+          const j = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE)}/searchAnalytics/query`, { method: "POST",
+            headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" }, body: JSON.stringify({ startDate: b.day, endDate: b.day, dimensions: ["query"], rowLimit: 100, dataState: "all" }) }).then((r) => r.json());
+          dq = { d: b.day, queries: (j.rows || []).map((r) => ({ q: r.keys[0], c: r.clicks, i: r.impressions, p: Math.round(r.position * 10) / 10 })) };
+          await env.SUBS.put(ck, JSON.stringify(dq), { expirationTtl: 6 * 3600 });
+        } catch (_) { dq = null; }
+      }
+      if (dq) gsc = { ...gsc, day: dq };
+    }
     return json(req, { total, topics, langs, history: hist.slice(-30), x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices, gsc: gscOn(env) ? gsc : null });
   }
   if (p === "/tweet/list") {

@@ -530,11 +530,11 @@
   // 최근 7일 막대 (rows: [{d:'2026-11-23', v:123}], fmt: 숫자 표시)
   const bars = (box, rows, fmt) => {
     box.className = "trend";
-    const max = Math.max(...rows.map((r) => r.v), 1), last = rows.length - 1;
+    const max = Math.max(...rows.map((r) => r.v), 1), last = rows.length - 1, hi = DAY && rows.some((r) => r.d === DAY) ? rows.findIndex((r) => r.d === DAY) : last;
     const anyEv = rows.some((r) => r.ev && r.ev.length);
     box.replaceChildren(...rows.map((r, i) => {
       const b = document.createElement("div");
-      b.className = `bar${i === last ? " now" : ""}`;
+      b.className = `bar${i === hi ? " now" : ""}`;
       const v = document.createElement("span"); v.className = "v"; v.textContent = fmt(r.v);
       const bar = document.createElement("i"); bar.style.height = `${Math.round((r.v / max) * 44)}px`;
       const d = document.createElement("span"); d.className = "d"; d.textContent = i === last ? "오늘" : `${+r.d.slice(5, 7)}/${+r.d.slice(8)}`;
@@ -619,21 +619,23 @@
     try {
       const tp = Object.entries(TOPIC).filter(([k]) => s.topics[k]).map(([k, n]) => `${n} ${s.topics[k]}`).join(" · ");
       const lg = Object.entries(s.langs).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${LANGN[k] || k} ${n}`).join(" · ");
-      const h = s.history || [], prev = h.length > 1 ? h[h.length - 2] : null;
-      kpi("subs", "🔔 알림 구독", `${s.total}명`, prev ? diff(s.total, prev.n, "명") : "", prev ? (s.total >= prev.n ? "up" : "down") : "");
-      setStat("subs", "", "📊", `알림 구독 ${s.total}명${prev ? ` (어제보다 ${s.total - prev.n >= 0 ? "+" : ""}${s.total - prev.n})` : ""}`, `${tp}\n${lg}`);
+      // 날짜를 골랐으면 그날 구독자 수 (주제·언어 나눔은 날짜별 기록이 없어서 지금 기준)
+      const h = s.history || [], hi = DAY && h.some((x) => x.d === DAY) ? h.findIndex((x) => x.d === DAY) : h.length - 1;
+      const cur = DAY && hi >= 0 && h[hi] ? h[hi].n : s.total, prev = hi > 0 ? h[hi - 1] : null;
+      kpi("subs", "🔔 알림 구독", `${cur}명`, prev ? diff(cur, prev.n, "명") : "", prev ? (cur >= prev.n ? "up" : "down") : "");
+      setStat("subs", "", "📊", `알림 구독 ${cur}명${DAY ? ` (${TL})` : ""}${prev ? ` (전날보다 ${cur - prev.n >= 0 ? "+" : ""}${cur - prev.n})` : ""}`, `${tp}\n${lg}${DAY ? "\n주제·언어는 지금 기준" : ""}`);
       const st = $("subs").querySelector(".trend");
       if (h.length > 1) bars(st, h.slice(-7).map((x) => ({ d: x.d, v: x.n })), String);
       else { st.className = "trend note"; st.textContent = "오늘부터 날짜별로 기록해요"; }
       $("subs").hidden = $("subsSep").hidden = false;
       if (s.x && s.x.days) {  // X 사용량 추정: 글 읽기 $0.005 · 사용자 조회 $0.01 (하루 같은 글 중복 읽기는 실제론 안 셈 → 실제보다 조금 많게 나옴)
         const usd = (d) => d ? d.reads * 0.005 + d.users * 0.01 : 0;
-        const days = Object.keys(s.x.days).sort(), today = days[days.length - 1];
+        const days = Object.keys(s.x.days).sort(), today = DAY && s.x.days[DAY] ? DAY : days[days.length - 1];
         const week = days.slice(-7).reduce((a, k) => a + usd(s.x.days[k]), 0);
         const t = s.x.days[today] || { reads: 0, users: 0 };
-        kpi("x", "🐦 X 오늘 비용", s.x.err_at ? "충전 필요" : `$${usd(t).toFixed(2)}`, s.x.err_at ? "크레딧 부족" : `7일 약 $${week.toFixed(2)}`, s.x.err_at ? "down" : "");
+        kpi("x", `🐦 X ${TL} 비용`, s.x.err_at ? "충전 필요" : `$${usd(t).toFixed(2)}`, s.x.err_at ? "크레딧 부족" : `7일 약 $${week.toFixed(2)}`, s.x.err_at ? "down" : "");
         if (s.x.err_at) setStat("xuse", "no", "⚠️", "X 크레딧 부족 — 수집·자동 글 멈춤", `${when(s.x.err_at)}부터 · console.x.com에서 충전해 주세요`);
-        else setStat("xuse", "ok", "🐦", `X 오늘 약 $${usd(t).toFixed(2)}`, `글 ${t.reads}개 읽음 · 최근 7일 약 $${week.toFixed(2)} (추정, 실제 청구는 콘솔에서)`);
+        else setStat("xuse", "ok", "🐦", `X ${TL} 약 $${usd(t).toFixed(2)}`, `글 ${t.reads}개 읽음 · 최근 7일 약 $${week.toFixed(2)} (추정, 실제 청구는 콘솔에서)`);
         if (!s.x.err_at) bars($("xuse").querySelector(".trend"), days.slice(-7).map((k) => ({ d: k, v: usd(s.x.days[k]) })), (x) => `$${x.toFixed(1)}`);
         $("xuse").hidden = $("xuseSep").hidden = false;
       }
@@ -784,9 +786,11 @@
             card.querySelector(".cc-t").after(cb);
           } else if (g.error) { setStat("gscQ", "", "🔎", "구글 검색어", `가져오지 못했어요: ${g.error}`); card.querySelector(".cc-t").replaceChildren(); }
           else {
-            const per = card.dataset.per || "7", rows = (per === "7" ? g.week : g.queries) || [];
-            const sum = (k) => (g.days || []).filter((d) => per === "28" || Date.parse(d.d) > Date.parse(g.to) - 7 * 864e5).reduce((a, d) => a + d[k], 0);
-            setStat("gscQ", "", "🔎", `구글 검색어 (${per}일)`, `클릭 ${n(sum("c"))} · 노출 ${n(sum("i"))} · 검색어 ${rows.length}개 · 구글 쪽 집계라 2~3일 늦게 들어와요`);
+            // 날짜를 골랐으면 그날 검색어 (워커가 그날 것을 따로 받아 g.day로 줌)
+            const per = DAY && g.day && g.day.d === DAY ? "day" : card.dataset.per || "7", rows = (per === "day" ? g.day.queries : per === "7" ? g.week : g.queries) || [];
+            const sum = (k) => (g.days || []).filter((d) => per === "day" ? d.d === DAY : per === "28" || Date.parse(d.d) > Date.parse(g.to) - 7 * 864e5).reduce((a, d) => a + d[k], 0);
+            const perL = per === "day" ? TL : `${per}일`;
+            setStat("gscQ", "", "🔎", `구글 검색어 (${perL})`, `클릭 ${n(sum("c"))} · 노출 ${n(sum("i"))} · 검색어 ${rows.length}개 · 구글 쪽 집계라 2~3일 늦게 들어와요`);
             const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
             const head = () => tr(["검색어", "클릭", "노출", "순위"], "th"), row = (r) => tr([r.q, n(r.c), n(r.i), String(r.p)], "td");
             const sorted = rows.slice().sort((a, b) => b.c - a.c || b.i - a.i);
@@ -794,13 +798,13 @@
             card.querySelector(".cc-more")?.remove();
             if (sorted.length > 8) {
               const mb = el2("button", `전체 보기 (${sorted.length}개)`); mb.type = "button"; mb.className = "cc-more";
-              mb.onclick = () => { const dlg = $("ccDlg"); dlg.dataset.t = "gscQ"; dlg.querySelector("h3").textContent = `🔎 구글 검색어 (${per}일)`; dlg.querySelector(".cc-t").replaceChildren(head(), ...sorted.map(row)); dlg.showModal(); };
+              mb.onclick = () => { const dlg = $("ccDlg"); dlg.dataset.t = "gscQ"; dlg.querySelector("h3").textContent = `🔎 구글 검색어 (${perL})`; dlg.querySelector(".cc-t").replaceChildren(head(), ...sorted.map(row)); dlg.showModal(); };
               card.querySelector(".cc-t").after(mb);
             }
             const slot = card.lastElementChild;
             let sw = slot.querySelector("select");
             if (!sw) { sw = document.createElement("select"); sw.className = "hsel"; sw.append(new Option("7일", "7"), new Option("28일", "28")); slot.append(sw); sw.onchange = () => { card.dataset.per = sw.value; showStats(lastStats); }; }
-            sw.value = per;
+            sw.value = per === "day" ? (card.dataset.per || "7") : per; sw.hidden = per === "day";
             if (!rows.length) card.querySelector("small").textContent += " · 아직 데이터가 없어요";
           }
           card.hidden = $("gscQSep").hidden = false;
