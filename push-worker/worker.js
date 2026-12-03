@@ -975,7 +975,7 @@ async function tweets(req, env, url) {
     for (const k of Object.keys(x.days).sort().slice(0, -14)) delete x.days[k];
     let alert = false;
     if (Number(b.err402) > 0) { alert = x.err_day !== day; if (!x.err_at) x.err_at = Date.now(); x.err_day = day; }
-    else if ((Number(b.reads) || 0) + (Number(b.users) || 0) > 0) { x.err_at = 0; }  // 다시 읽히면 회복
+    else if ((Number(b.reads) || 0) + (Number(b.users) || 0) + (Number(b.ok) || 0) > 0) { x.err_at = 0; }  // 호출이 하나라도 성공하면 회복 (새 글 0개여도)
     x.at = Date.now();
     await env.SUBS.put("_xstat", JSON.stringify(x));
     return json(req, { ok: true, alert });
