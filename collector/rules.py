@@ -173,7 +173,11 @@ VOTE_APPS = [
     ("뮤니버스(MUNIVERSE)", r"뮤니버스|MUNIVERSE"), ("뮤빗(MUBEAT)", r"뮤빗|MUBEAT"), ("링크(LiNC)", r"\bLiNC\b|링크\s?앱"),
     ("하이어(HIGHER)", r"하이어|HIGHER"), ("유픽(U+PICK)", r"유픽|U\+?\s?PICK"), ("스타플래닛(STARPLANET)", r"스타플래닛|STAR\s?PLANET"),
     ("팬앤스타(FAN N STAR)", r"팬앤스타|FAN\s?N\s?STAR"), ("아이돌플러스(IDOLPLUS)", r"아이돌\s?플러스|IDOL\s?PLUS"),
+    ("마이원픽(MY1PICK)", r"마이원픽|MY\s?1\s?PICK"), ("케이탑스타(KTOPSTAR)", r"케이탑스타|KTOP\s?STAR"),
 ]
+# 투표 앱 공식 계정이 올린 글이면 글에 앱 이름이 없어도 그 앱 (X 계정 → 앱 이름)
+VOTE_APP_ACCOUNTS = {"twt_my1pick": "마이원픽(MY1PICK)", "higher_twt": "하이어(HIGHER)", "ktopstar_offcl": "케이탑스타(KTOPSTAR)",
+                     "bigcchoice": "빅크(BIGC)", "muniverse_io": "뮤니버스(MUNIVERSE)", "idolchamp_twt": "아이돌챔프(IDOLCHAMP)"}
 VOTE_APPS_RE = [(n, re.compile(p, re.I)) for n, p in VOTE_APPS]
 URL = re.compile(r"https?://[^\s)\]]+")
 SKIP_URL = re.compile(r"//(x\.com|twitter\.com|t\.co|www\.instagram\.com|instagram\.com|youtu\.be|www\.youtube\.com|youtube\.com|vm\.tiktok\.com|www\.tiktok\.com)/", re.I)
@@ -194,7 +198,11 @@ def _when(text, pday, base=None):
 
 VOTE_KINDS = [("엔딩요정 투표", re.compile(r"엔딩\s?요정|ENDING\s?FAIRY", re.I)),
               ("HOT STAGE 투표", re.compile(r"HOT\s?STAGE|핫\s?스테이지", re.I)),
-              ("팬픽캠 투표", re.compile(r"팬\s?픽\s?캠|FAN\s?PICK\s?CAM", re.I))]
+              ("팬픽캠 투표", re.compile(r"팬\s?픽\s?캠|FAN\s?PICK\s?CAM", re.I)),
+              ("베스트 스테이지 투표", re.compile(r"BEST\s?STAGE|베스트\s?스테이지", re.I))]
+# 위 종류가 아니면 'OOO VOTE' 같은 제목 줄을 투표 이름으로 (기간·이벤트·링크 줄은 빼고)
+VOTE_HEAD = re.compile(r"^[^\w<\[]*([A-Za-z가-힣0-9][^\n]{1,38}?(?:VOTE|투표))\W*$", re.I)
+VOTE_HEAD_SKIP = re.compile(r"기간|인증|이벤트|방법|링크|하러|하고|하세요|참여|마감|EVENT|PERIOD|LINK|HOW", re.I)
 
 
 def vote_items(caption, pday):
@@ -209,6 +217,12 @@ def vote_items(caption, pday):
     special = next((name for name, rx in VOTE_KINDS if rx.search(caption)), None)
     kind = special or ("사전투표" if re.search(r"사전\s?투표|PRE-?VOT", caption, re.I) else
                        "생방송 투표" if re.search(r"실시간\s?투표|생방송\s?투표|LIVE\s?VOT", caption, re.I) else "투표")
+    if kind == "투표":  # 'ENA BEST STAGE VOTE🎤' 같은 제목 줄
+        for ln in lines[:4]:
+            m = VOTE_HEAD.match(ln)
+            if m and not VOTE_HEAD_SKIP.search(ln) and not URL.search(ln):
+                kind = re.sub(r"\s+", " ", m.group(1)).strip()
+                break
     start = end = None
     for ln in lines:
         if "~" in ln and (_dates(ln, pday) or _time(ln)):

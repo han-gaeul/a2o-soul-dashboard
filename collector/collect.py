@@ -1111,10 +1111,20 @@ def auto_items(today):
                                     "url": i.get("url"), "source": post.get("permalink")})
                 continue
             if i["kind"] == "vote":  # 투표: 응원 탭 투표 카드·캘린더로 (기간·링크)
-                if i.get("end") and i["end"] >= now_kst_str() and (i["end"], i["title"]) not in seen_vote:
-                    seen_vote.add((i["end"], i["title"]))
+                if i["title"].endswith(" 투표") or i["title"] == "투표" or not i.get("app"):  # 예전에 뽑아 둔 글도 지금 규칙(투표 이름·앱)으로 다시
+                    try:
+                        pd_ = datetime.fromisoformat((post.get("timestamp") or "").replace("Z", "+00:00")).astimezone(KST).date()
+                        re_ = rules.vote_items(post.get("caption") or "", pd_)
+                        if re_ and re_[0].get("end") == i.get("end"):
+                            i = {**i, "title": re_[0]["title"], "app": i.get("app") or re_[0]["app"]}
+                    except (ValueError, TypeError):
+                        pass
+                vk = (i.get("end"), i.get("show") or i["title"], i.get("app") or "")  # 같은 방송·같은 마감이면 같은 투표 (공지가 여러 번 올라와도 하나)
+                if i.get("end") and i["end"] >= now_kst_str() and vk not in seen_vote:
+                    seen_vote.add(vk)
                     votes.append({"show": i.get("show") or "", "title": i["title"] if not i.get("show") else i["title"].replace(i["show"], "").strip(),
-                                  "app": i.get("app") or "", "start": i.get("start") or i["end"], "end": i["end"],
+                                  "app": i.get("app") or rules.VOTE_APP_ACCOUNTS.get((re.search(r"x\.com/([^/]+)/status", post.get("permalink") or "") or [None, ""])[1].lower(), ""),
+                                  "start": i.get("start") or i["end"], "end": i["end"],
                                   "url": i.get("url") or post.get("permalink"), "source": post.get("permalink"), "auto": True})
                 continue
             if i["kind"] == "nominee":  # 1위 후보는 이번 주 음방 표시·알림으로만 (nominees())
