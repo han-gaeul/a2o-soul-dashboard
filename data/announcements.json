@@ -11,7 +11,7 @@
   "xo:2128036697468440792||🎧K-POP K탑 CHART"
  ],
  "ig_media": {
-  "at": "2026-12-03T17:40+09:00",
+  "at": "2026-12-03T18:10+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -4104,6 +4104,28 @@
    "permalink": "https://x.com/HIGHER_twt/status/2128413936126918962",
    "timestamp": "2026-12-03T09:00:01.000Z"
   },
+  "xo:2128414902549364861": {
+   "caption": "<ENA 케이팝업 차트쇼 26회>\nENA BEST STAGE VOTE🎤\n\n🚨이벤트&투표 마감 D-DAY\n아티스트 친필 굿즈 이벤트의 기회도 놓치지 마세요👀\n\n✅ 현재 순위 \n🥇 #앰퍼샌드원 🥈 #키빗업🥉 #바이비 ④ #엔탑 ⑤ #에이투오소울\n\n지금 내 원픽에게 투표하기🎁\n🔗 https://fsn-app.my1pick.com/app/link/theme/?idx=3105\n------\n\n<ENA K-POP UP Chart Show Ep.26>\nENA BEST STAGE VOTE🎤\n\n🚨Event & voting deadline D-DAY\nDon't miss the opportunity to have an artist's autographed goods event👀\n\n✅ Current Ranking \n🥇 #AMPERSANDONE 🥈 #KEYVITUP🥉 #VIBY ④ #NTOP ⑤ #A2OSOUL\n\nVote for my one pick now 🎁\n\n#싸이커스 #임영민 #오브코어 #Kei #피원하모니 #피크 #드래곤포니 #노이 #이츠\n\n— 마이원픽",
+   "excerpt": "<ENA 케이팝업 차트쇼 26회>\nENA BEST STAGE VOTE🎤\n\n🚨이벤트&투표 마감 D-DAY\n아티스트 친필 굿즈 이벤트의 기회도 놓치지 마세요👀\n\n✅ 현재 순위 \n🥇 #앰퍼샌드원 🥈 #키빗업🥉 #바이비 ④ #엔탑 ⑤ #에이투오소울\n\n지금 내",
+   "items": [
+    {
+     "app": "",
+     "confidence": 0.6,
+     "date": null,
+     "end": null,
+     "end_date": null,
+     "kind": "vote",
+     "place": null,
+     "show": "케이팝업 차트쇼",
+     "start": null,
+     "time": null,
+     "title": "케이팝업 차트쇼 투표",
+     "url": "https://fsn-app.my1pick.com/app/link/theme/?idx=3105"
+    }
+   ],
+   "permalink": "https://x.com/twt_my1pick/status/2128414902549364861",
+   "timestamp": "2026-12-03T09:03:51.000Z"
+  },
   "xv:2119672177347981651": {
    "caption": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아트리움\n\n[ONLINE] 뮤직아트 온라인몰\n🛒온라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 23:59 (KST)\n\n[OFFLINE] 영풍문고 스타필드수원점 내 음반매장\n🛒오프라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 21:00 (KST)\n\n🌠응모자 전원 미공개 셀카 포토카드 15종 중 1종 랜덤 증정\n\n🔗https://t.co/I1sj0S6DOk",
    "excerpt": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아",
@@ -4456,7 +4478,7 @@
   }
  },
  "x_media": {
-  "at": "2026-12-03T18:00+09:00",
+  "at": "2026-12-03T18:10+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-03T17:10+09:00",
@@ -4892,14 +4914,18 @@
   "since_id": "2128353854001644018"
  },
  "x_official_votes": {
-  "at": "2026-12-03T18:00+09:00",
+  "at": "2026-12-03T18:10+09:00",
   "deep": 1,
   "last": {
-   "official": [],
-   "read": 0,
-   "verified": []
+   "official": [
+    "twt_my1pick"
+   ],
+   "read": 1,
+   "verified": [
+    "twt_my1pick:business"
+   ]
   },
-  "since_id": "2128368660540453336",
+  "since_id": "2128414902549364861",
   "v": 2
  },
  "x_show_photos": {
@@ -5353,7 +5379,7 @@
    "id": "1556541258696622080",
    "since_id": "2128413948227485831"
   },
-  "at": "2026-12-03T18:00+09:00",
+  "at": "2026-12-03T18:10+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128405204685169024"
@@ -5380,7 +5406,7 @@
   },
   "twt_my1pick": {
    "id": "1139074639374704641",
-   "since_id": "2128402890322846073"
+   "since_id": "2128414902549364861"
   }
  }
 }
