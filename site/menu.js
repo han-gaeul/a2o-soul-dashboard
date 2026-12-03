@@ -348,7 +348,7 @@
   { const todayKst = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
   // 기기 수 세기 (메인 사이트와 같은 방식·같은 저장값이라 하루에 한 번만 셈): 먹지찬으로 바로 들어온 기기도 셈 — '왔어요'만 보냄 (처음 온 기기면 new) — 아이디·개인 정보 없음 (개인정보처리방침)
   try {
-    if (localStorage.getItem("dv_day") !== todayKst && /a2osoul-tracker\.com$/.test(location.hostname)) {
+    if (localStorage.getItem("dv_day") !== todayKst && /a2osoul-tracker\.com$/.test(location.hostname) && localStorage.getItem("no_stat") !== "1") {
       const isNew = !localStorage.getItem("dv_first");
       // 처음 온 지 며칠째인지 (다시 오는 기기 보기) · 들어온 곳(?src= 우선, 없으면 이전 페이지 주소의 사이트 이름만)
       const age = isNew ? 0 : Math.max(0, Math.round((Date.parse(todayKst) - Date.parse(localStorage.getItem("dv_first"))) / 864e5)) || 0;
@@ -369,7 +369,7 @@
   // 시간대 세기: 들어올 때마다 (기기마다 한 시간에 한 번 — 같은 시간대 새로고침은 한 번만) · 시각은 서버가 KST로 셈
   const vhPing = () => {
     try {
-      if (!/a2osoul-tracker\.com$/.test(location.hostname)) return;
+      if (!/a2osoul-tracker\.com$/.test(location.hostname) || localStorage.getItem("no_stat") === "1") return;  // 운영자 기기는 안 셈
       const h = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).format(new Date());
       if (localStorage.getItem("vh_last") === h) return;
       localStorage.setItem("vh_last", h);
@@ -382,7 +382,7 @@
   // 이벤트 세기 (기기마다 하루 한 번, 날짜별 합계만): 먹지찬 기능 · 알림 눌러 들어옴 · 바깥 링크
   const ev = (k) => {
     try {
-      if (!/a2osoul-tracker\.com$/.test(location.hostname)) return;
+      if (!/a2osoul-tracker\.com$/.test(location.hostname) || localStorage.getItem("no_stat") === "1") return;  // 운영자 기기는 안 셈
       const d = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date()), key = "ev_" + d, seen = (localStorage.getItem(key) || "").split("|");
       if (seen.includes(k)) return;
       localStorage.setItem(key, [...seen.filter(Boolean), k].join("|"));
@@ -621,7 +621,7 @@
     }
     onShow = () => setTimeout(renderHere);
     async function load() {
-      try { const j = await api("/food/list"); items = j.items || []; me = j; render(); }
+      try { const j = await api("/food/list"); items = j.items || []; me = j; if (me.admin) { try { localStorage.setItem("no_stat", "1"); } catch (_) { /* 무시 */ } } render(); }
       catch (_) { $("fdMsg").textContent = t("fd_fail"); }
     }
     document.querySelectorAll("#fdScope button").forEach((b) => { b.onclick = () => { scope = b.dataset.s; shown = 8; render(); }; });
