@@ -295,6 +295,7 @@
     </div></div>
     <div class="st-g"><h3 class="st-h">🔗 어디서 와서 뭘 보나</h3><div class="st-c">
     <div class="stat" id="dvRef" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
+    <div class="stat" id="gscQ" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
     <div class="stat" id="dvRh" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
     <div class="stat" id="dvTab" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
     <div class="stat" id="dvHour" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
@@ -302,7 +303,7 @@
     <div class="stat" id="dvOut" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="dvAct" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     </div></div>
-    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvRhSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i></div>
+    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvRhSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i></div>
   </section>
 
   <dialog class="cc-dlg" id="ccDlg"><div class="cc-dlg-h"><h3></h3><button type="button" class="ghost" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="cc-dlg-b"><table class="cc-t"></table></div></dialog>
@@ -760,6 +761,39 @@
         tbl("dvAct", "🍱", "먹지찬 기능", "그 기능을 쓴 기기 수", "act:",
           { vend: "식권 뽑기", wc: "월드컵 시작", wc_done: "월드컵 끝까지", roulette: "룰렛", save: "이미지 저장", share_x: "X 공유", pick: "지찬이한테 추천", month: "월간 결산", food_add: "맛집 추천 열기", tip: "메뉴 제보 열기" });
         weekly(s);
+        // 🔎 구글 검색어 (Search Console, 2~3일 늦게 들어옴) — 7일/28일 바꾸기, 8줄 넘으면 전체 보기
+        if (s.gsc) {
+          const g = s.gsc, card = $("gscQ");
+          card.querySelector(".gsc-con")?.remove();
+          if (g.need === "connect") {
+            setStat("gscQ", "", "🔎", "구글 검색어", "운영자 구글 계정(Search Console 소유자)으로 한 번 연결하면 검색어가 보여요");
+            card.querySelector(".cc-t").replaceChildren();
+            const cb = el2("button", "구글 검색 연결"); cb.type = "button"; cb.className = "cc-more gsc-con";
+            cb.onclick = async () => { try { const j = await call("/tweet/gsc_connect", {}); location.href = j.url; } catch (e) { msg(e.message, true); } };
+            card.querySelector(".cc-t").after(cb);
+          } else if (g.error) { setStat("gscQ", "", "🔎", "구글 검색어", `가져오지 못했어요: ${g.error}`); card.querySelector(".cc-t").replaceChildren(); }
+          else {
+            const per = card.dataset.per || "7", rows = (per === "7" ? g.week : g.queries) || [];
+            const sum = (k) => (g.days || []).filter((d) => per === "28" || Date.parse(d.d) > Date.parse(g.to) - 7 * 864e5).reduce((a, d) => a + d[k], 0);
+            setStat("gscQ", "", "🔎", `구글 검색어 (${per}일)`, `클릭 ${n(sum("c"))} · 노출 ${n(sum("i"))} · 검색어 ${rows.length}개 · 구글 쪽 집계라 2~3일 늦게 들어와요`);
+            const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
+            const head = () => tr(["검색어", "클릭", "노출", "순위"], "th"), row = (r) => tr([r.q, n(r.c), n(r.i), String(r.p)], "td");
+            const sorted = rows.slice().sort((a, b) => b.c - a.c || b.i - a.i);
+            card.querySelector(".cc-t").replaceChildren(head(), ...sorted.slice(0, 8).map(row));
+            card.querySelector(".cc-more")?.remove();
+            if (sorted.length > 8) {
+              const mb = el2("button", `전체 보기 (${sorted.length}개)`); mb.type = "button"; mb.className = "cc-more";
+              mb.onclick = () => { const dlg = $("ccDlg"); dlg.dataset.t = "gscQ"; dlg.querySelector("h3").textContent = `🔎 구글 검색어 (${per}일)`; dlg.querySelector(".cc-t").replaceChildren(head(), ...sorted.map(row)); dlg.showModal(); };
+              card.querySelector(".cc-t").after(mb);
+            }
+            const slot = card.lastElementChild;
+            let sw = slot.querySelector("select");
+            if (!sw) { sw = document.createElement("select"); sw.className = "hsel"; sw.append(new Option("7일", "7"), new Option("28일", "28")); slot.append(sw); sw.onchange = () => { card.dataset.per = sw.value; showStats(lastStats); }; }
+            sw.value = per;
+            if (!rows.length) card.querySelector("small").textContent += " · 아직 데이터가 없어요";
+          }
+          card.hidden = $("gscQSep").hidden = false;
+        }
         // 들어온 시각 (KST) — 날짜를 고르면 그날, '기간 합'이면 위 기간(7일·30일·전체) 합
         // 들어올 때마다(vh:) 기록이 있는 날은 그걸, 그전 날은 하루 처음 들어온 시각(hour:)
         const HB = s.devices.hours || {}, hdays = Object.keys(HB).sort().reverse();
