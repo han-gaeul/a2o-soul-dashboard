@@ -55,6 +55,8 @@
   .kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 8px 0 2px; font-size: 12px; }
   .kv dt { color: var(--muted); white-space: nowrap; }
   .kv dd { margin: 0; }
+  .tw .kv .kv-more { font: inherit; font-size: 12px; padding: 0 2px; border: 0; background: none; color: var(--accent); cursor: pointer; text-decoration: underline dotted; }
+  .kv .kv-rest { color: var(--muted); }
   .hsel { font: inherit; font-size: 12px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
   .st-c { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; align-items: stretch; }  /* 같은 줄 칸은 높이 같게 */
   .st-c .stat { border: 1px solid var(--line); border-radius: 14px; padding: 14px; align-items: start; align-content: start; }
@@ -531,7 +533,7 @@
   const OUTN = { "youtube.com": "유튜브", "youtu.be": "유튜브", "x.com": "X", "twitter.com": "X", "instagram.com": "인스타", "melon.com": "멜론", "genie.co.kr": "지니", "music.bugs.co.kr": "벅스", "music-flo.com": "FLO",
     "open.spotify.com": "Spotify", "music.apple.com": "Apple Music", "ktown4u.com": "케이타운포유", "aladin.co.kr": "알라딘", "yes24.com": "예스24", "music.youtube.com": "유튜브 뮤직", "weverse.io": "위버스",
     "mnetplus.world": "엠넷플러스", "idolchamp.com": "아이돌챔프", "mubeat.tv": "뮤빗", "weibo.com": "웨이보", "bilibili.com": "빌리빌리", "tiktok.com": "틱톡", "naver.me": "네이버 지도", "map.naver.com": "네이버 지도", "naver.com": "네이버", "maps.app.goo.gl": "구글 지도", "google.maps": "구글 지도", "google.com": "구글", "sports.khan.co.kr": "스포츠경향", "news.naver.com": "네이버 뉴스", "n.news.naver.com": "네이버 뉴스", "sports.news.naver.com": "네이버 스포츠", "entertain.naver.com": "네이버 연예", "map.kakao.com": "카카오맵",
-    "play.google.com": "구글 플레이(앱)", "apps.apple.com": "앱스토어", "docs.google.com": "구글 폼·문서", "forms.gle": "구글 폼", "ko-fi.com": "Ko-fi 후원", "buymeacoffee.com": "BMC 후원", "open.kakao.com": "카톡 오픈채팅", "posty.pe": "포스티",
+    "a2osoul.world": "A2O SOUL 공식 홈페이지", "presave.a2osoul.world": "공식 프리세이브", "allmd8838.cafe24.com": "올엠디(앨범 공구)", "play.google.com": "구글 플레이(앱)", "apps.apple.com": "앱스토어", "docs.google.com": "구글 폼·문서", "forms.gle": "구글 폼", "ko-fi.com": "Ko-fi 후원", "buymeacoffee.com": "BMC 후원", "open.kakao.com": "카톡 오픈채팅", "posty.pe": "포스티",
     "makestar.com": "메이크스타", "withmuu.com": "위드뮤", "jumpupent.com": "점프업", "musicart.kr": "뮤직아트", "musicplant.co.kr": "뮤직플랜트", "applemusic.co.kr": "애플뮤직(음반 매장)", "mnetplusmerch.com": "엠넷플러스 굿즈",
     "onair.kbs.co.kr": "KBS 온에어", "pbs.twimg.com": "X 이미지", "search.bilibili.com": "빌리빌리" };
   // 이번 주 요약: 최근 7일 vs 그전 7일 (기기·새 기기·유입·구독·늘어난 나라)
@@ -633,12 +635,22 @@
         const modes = Object.entries(sp).filter(([k]) => k.startsWith("mode:")).sort((a, b) => b[1] - a[1]).map(([k, c]) => `${MODE[k.slice(5)] || k.slice(5)} ${pct(k)}%`);
         { // 오늘 나눠 보기: 한 줄에 하나씩 (2% 미만은 '그 외'로 묶음)
           const OSN = { ios: "아이폰·아이패드", android: "안드로이드", windows: "윈도우", mac: "맥", chromeos: "크롬북", linux: "리눅스", etc: "기타" };
+          // 2% 미만은 '그 외'로 묶고, 누르면(마우스를 올리면) 안에 뭐가 있는지 펼쳐 보임
           const line = (pre, names) => { const xs = Object.entries(sp).filter(([k]) => k.startsWith(pre)).sort((a, b) => b[1] - a[1]);
-            const big = xs.filter(([k]) => pct(k) >= 2), rest = xs.filter(([k]) => pct(k) < 2).reduce((a, [, c]) => a + c, 0);
-            return [...big.map(([k]) => `${names[k.slice(pre.length)] || k.slice(pre.length)} ${pct(k)}%`), ...(rest ? [`그 외 ${Math.round((rest / today.active) * 100)}%`] : [])].join(" · "); };
+            const nm = (k) => names[k.slice(pre.length)] || k.slice(pre.length);
+            const big = xs.filter(([k]) => pct(k) >= 2), small = xs.filter(([k]) => pct(k) < 2), rest = small.reduce((a, [, c]) => a + c, 0);
+            const dd = el2("dd", big.map(([k]) => `${nm(k)} ${pct(k)}%`).join(" · "));
+            if (rest) {
+              const detail = small.map(([k, c]) => `${nm(k)} ${n(c)}대`).join(" · ");
+              const b = Object.assign(document.createElement("button"), { type: "button", className: "kv-more", textContent: `그 외 ${Math.round((rest / today.active) * 100)}% ▾`, title: detail });
+              b.onclick = () => { b.replaceWith(Object.assign(document.createElement("span"), { className: "kv-rest", textContent: `그 외: ${detail}` })); };
+              if (big.length) dd.append(" · ");
+              dd.append(b);
+            }
+            return xs.length ? dd : null; };
           const rows = [["기기", line("type:", { mobile: "모바일", pc: "PC", tablet: "태블릿" })], ["여는 곳", line("mode:", MODE)], ["운영체제", line("os:", OSN)]].filter((r) => r[1]);
           const box = $("devs").querySelector(".kv") || $("devs").querySelector(".trend").insertAdjacentElement("beforebegin", Object.assign(document.createElement("dl"), { className: "kv" }));
-          box.replaceChildren(...rows.flatMap(([a, b]) => [el2("dt", a), el2("dd", b)]));
+          box.replaceChildren(...rows.flatMap(([a, b]) => [el2("dt", a), b]));
         }
         bars($("devs").querySelector(".trend"), v.slice(-7).map((x) => ({ d: x.day, v: x.active, sub: `새 ${n(x.fresh || 0)}\n다시 ${n(Math.max(0, x.active - (x.fresh || 0)))}`, ev: (EVD || {})[x.day] })), n);
         $("devs").hidden = $("devsSep").hidden = false;
