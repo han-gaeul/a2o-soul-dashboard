@@ -40,7 +40,13 @@
     .mn > header > .hd-acts, .mn > header > #mnBellMsg, .mn > header > .ctx { grid-column: 2; justify-self: end; }
     .mn > header > .hd-acts { grid-row: 1; }
     .mn > header > .ctx { grid-row: 2 / span 2; align-self: start; }
-    .mn-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .mn-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+    /* 왼쪽(모드+고르는 칸)과 오른쪽(식권+버튼) 위·아래 끝 맞추기 */
+    .mn-ctl { grid-template-rows: auto 1fr; }
+    .mn-res { grid-template-rows: 1fr auto auto auto; }
+    .mn-res > .msg:empty { display: none; }
+    .mn-res > .ticket { margin: 0; display: flex; flex-direction: column; }
+    .mn-res > .ticket .mnrow { margin-top: auto; } .mn-res > .ticket .note { margin-bottom: auto; }
     /* 식권 나오는 구멍(검은 줄)은 식권이 바로 아래 있을 때(폰)만 — 넓은 화면은 식권이 옆에 있어서 숨김 */
     .mn .machine .slot { display: none; }
     /* 세 모드(식권·월드컵·룰렛) 칸 높이 맞추기: 내용은 위, 버튼은 맨 아래 (사이 공백 안 벌어지게) */
