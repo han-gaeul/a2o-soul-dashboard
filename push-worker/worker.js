@@ -1045,7 +1045,12 @@ async function tweets(req, env, url) {
       const hr = await env.DB.prepare("SELECT day, k, n FROM dev_split WHERE day >= ? AND (k LIKE 'vh:%' OR k LIKE 'hour:%')").bind(kd(29)).all().catch(() => ({ results: [] }));
       const hb = {};
       for (const x of hr.results || []) { const t = (hb[x.day] ||= { vh: {}, first: {} }); t[x.k.startsWith("vh:") ? "vh" : "first"][x.k.split(":")[1]] = x.n; }
-      devices.hours = Object.fromEntries(Object.entries(hb).map(([d, t]) => [d, Object.keys(t.vh).length ? { kind: "vh", h: t.vh } : { kind: "first", h: t.first }]));
+      // 시간마다 더 큰 값 (들어올 때마다 세기 시작한 날은 그 전 시간이 하루 처음 들어온 시각으로 채워짐)
+      devices.hours = Object.fromEntries(Object.entries(hb).map(([d, t]) => {
+        const h = { ...t.first };
+        for (const [k, n] of Object.entries(t.vh)) h[k] = Math.max(h[k] || 0, n);
+        return [d, { kind: !Object.keys(t.vh).length ? "first" : Object.keys(t.first).every((k) => k in t.vh) ? "vh" : "mix", h }];
+      }));
     } catch (_) { /* 아직 기록 없음 */ }
     return json(req, { total, topics, langs, history: hist.slice(-30), x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices });
   }

@@ -741,11 +741,11 @@
         const pickH = (d) => Array.from({ length: 24 }, (_, h) => ((HB[d] || {}).h || {})[String(h).padStart(2, "0")] || 0);
         const drawHour = (sel) => {
           let hv, what;
-          if (sel && HB[sel]) { hv = pickH(sel); what = `${+sel.slice(5, 7)}/${+sel.slice(8)} · ${HB[sel].kind === "vh" ? "들어올 때마다 셈" : "하루 처음 들어온 시각"}`; }
+          if (sel && HB[sel]) { hv = pickH(sel); what = `${+sel.slice(5, 7)}/${+sel.slice(8)} · ${HB[sel].kind === "vh" ? "들어올 때마다 셈" : HB[sel].kind === "mix" ? "들어올 때마다 셈 (세기 시작 전 시간은 하루 처음 들어온 시각)" : "하루 처음 들어온 시각"}`; }
           else if (hdays.length) {
             const lim = RNG === "7" ? 7 : RNG === "30" ? 30 : 999, ds = hdays.slice(0, lim);
             hv = Array(24).fill(0); ds.forEach((d) => pickH(d).forEach((v, h) => (hv[h] += v)));
-            what = `${RL} 합 · ${ds.some((d) => HB[d].kind === "vh") ? "들어올 때마다 셈 (그전 날은 하루 처음 들어온 시각)" : "하루 처음 들어온 시각"}`;
+            what = `${RL} 합 · ${ds.some((d) => HB[d].kind !== "first") ? "들어올 때마다 셈 (그전 날은 하루 처음 들어온 시각)" : "하루 처음 들어온 시각"}`;
           } else { hv = Array.from({ length: 24 }, (_, h) => wk["hour:" + String(h).padStart(2, "0")] || 0); what = `${RL} 합 · 하루 처음 들어온 시각`; }
           if (!hv.some(Boolean)) return false;
           const mx = Math.max(...hv), tot = hv.reduce((a, b) => a + b, 0);
