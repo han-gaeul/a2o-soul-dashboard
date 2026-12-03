@@ -68,6 +68,7 @@ if ("serviceWorker" in navigator) {
   btn.addEventListener("click", async () => {
     if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; return; }
     const help = document.getElementById("installHelp");
+    window.shareIcons && window.shareIcons(help);
     help.showModal();
     document.getElementById("installHelpClose").onclick = () => help.close();
   });
@@ -3133,7 +3134,7 @@ if ("serviceWorker" in navigator) {
         if (!supported || (ios && !standalone)) {
           body.push(el("p", {}, t("push_ios")));
           const b = el("button", { type: "button", class: "more" }, t("ios_title"));
-          b.onclick = () => { dlg.close(); $("installHelp").showModal(); };
+          b.onclick = () => { dlg.close(); window.shareIcons && window.shareIcons($("installHelp")); $("installHelp").showModal(); };
           body.push(b);
         } else {
           const chosen = new Set(pref.get("pushTopics", TOPICS.filter((k) => k !== "lunch")));
