@@ -9,7 +9,12 @@
 <meta property="og:title" content="오늘 뭐 먹지찬 · SOUL Tracker">
 <meta property="og:description" content="지찬(MOON)을 위한 점메추·저메추 자판기">
 <meta property="og:image" content="https://a2osoul-tracker.com/og.png">
-<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="icons/mn-favicon-32.png" sizes="32x32">
+<link rel="manifest" href="menu.webmanifest">
+<link rel="apple-touch-icon" href="icons/mn-apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="먹지찬">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -216,6 +221,7 @@
   .fd-more-opt label { margin-top: 8px; }
   .mn .fd-dlg .share .fd-submit:disabled { opacity: .45; cursor: default; }
   .mn footer { font-size: 12px; color: var(--muted); text-align: center; }
+  .mn-inst .mn-inapp { margin: 0 16px; padding: 10px 12px; border-radius: 10px; background: var(--chip); font-size: 13px; }
 </style>
 </head>
 <body>
@@ -226,6 +232,7 @@
     <p class="sub" data-mn="mn_sub">오늘도 점메추 지옥에 빠진 지찬이를 위한 메뉴 자판기</p>
     <p class="free">✓ <span data-mn="mn_free">누구나 자유롭게 써도 돼요</span></p>
     <button type="button" class="lunch-bell" id="mnBell" hidden aria-pressed="false"></button>
+    <button type="button" class="lunch-bell" id="mnInstall" hidden data-mn="mn_install">📲 앱으로 추가</button>
     <p class="lunch-msg" id="mnBellMsg" role="status" hidden></p>
     <div class="ctx" id="mnCtx"></div>
   </header>
@@ -399,6 +406,11 @@
     </form>
   </dialog>
 
+  <dialog id="mnInstallHelp" class="mn-inst">
+    <div class="dlg-head"><h2 data-mn="ios_title">홈 화면에 추가</h2><button type="button" class="dlg-close" aria-label="닫기" onclick="this.closest('dialog').close()">✕</button></div>
+    <p class="mn-inapp" id="mnInApp" hidden data-mn="mn_inapp"></p>
+    <ol class="install-steps"><li data-mn="ios1"></li><li data-mn="ios2"></li><li data-mn="mn_ios3"></li></ol>
+  </dialog>
   <footer data-mn="mn_footer">비공식 팬메이드 페이지 · 멤버 추천은 공식 콘텐츠·프로필과 팬 제보 기준</footer>
 </main>
 <script src="i18n.js"></script>
