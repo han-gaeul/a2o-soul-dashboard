@@ -536,6 +536,34 @@
       const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.append(css);
       const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"; sc.onload = ok; sc.onerror = no; document.head.append(sc);
     });
+    // 네이버 지도 (NCP Maps Dynamic Map · Client ID는 공개 값, 도메인 제한 걸려 있음)
+    const NCP_KEY = "lmi9uz673e";
+    let nmap = null, nMarks = [], nWin = null, nFail = false;
+    window.navermap_authFailure = () => { nFail = true; if (view === "map" && scope === "kr") render(); };  // 인증 실패 → OSM으로
+    const loadNaver = () => new Promise((ok, no) => {
+      if (window.naver && window.naver.maps) return ok();
+      const sc = document.createElement("script"); sc.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${NCP_KEY}`;
+      sc.onload = () => (window.naver && window.naver.maps ? ok() : no()); sc.onerror = () => { nFail = true; no(); }; document.head.append(sc);
+    });
+    function drawNaver(pts) {
+      const N = window.naver.maps;
+      if (!nmap) { nmap = new N.Map("fdNMap", { center: new N.LatLng(37.55, 126.98), zoom: 11, scrollWheel: false, zoomControl: true, zoomControlOptions: { position: N.Position.TOP_LEFT } }); nWin = new N.InfoWindow({ borderWidth: 0, backgroundColor: "transparent", disableAnchor: true, pixelOffset: new N.Point(0, -6) }); }
+      nMarks.forEach((m) => m.setMap(null)); nMarks = []; nWin.close();
+      for (const it of pts) {
+        const box = mk("div", "fd-pop fd-npop");
+        box.append(mk("b", "", it.name), mk("div", "", [kindLabel(kindIt(it)), menuName(it.menu)].join(" · ")), mk("div", "sub", it.addr || it.area));
+        const a = mk("a", "", t("fd_map_link")); a.href = safe(it.map); a.target = "_blank"; a.rel = "noopener nofollow"; a.dataset.ev = "food"; box.append(a);
+        const m = new N.Marker({ position: new N.LatLng(it.lat, it.lng), map: nmap, title: it.name,
+          icon: { content: `<div class="fd-pin"><span><i>${KEMO[kindIt(it)] || "🍴"}</i></span></div>`, anchor: new N.Point(17, 34) } });
+        N.Event.addListener(m, "click", () => { if (nWin.getMap() && nWin._it === it) return nWin.close(); nWin._it = it; nWin.setContent(box); nWin.open(nmap, m); });
+        nMarks.push(m);
+      }
+      setTimeout(() => {
+        N.Event.trigger(nmap, "resize");
+        if (pts.length === 1) nmap.setCenter(new N.LatLng(pts[0].lat, pts[0].lng)), nmap.setZoom(15);
+        else if (pts.length) { const la = pts.map((x) => x.lat), ln = pts.map((x) => x.lng), b = new N.LatLngBounds(new N.LatLng(Math.min(...la), Math.min(...ln)), new N.LatLng(Math.max(...la), Math.max(...ln))); nmap.fitBounds(b, { top: 40, right: 30, bottom: 30, left: 30 }); if (nmap.getZoom() > 15) nmap.setZoom(15); }
+      }, 50);
+    }
     async function drawMap(list) {
       const pts = list.filter((x) => x.lat != null && x.lng != null);
       const miss = list.length - pts.length;
@@ -545,6 +573,10 @@
         b.onclick = async () => { b.disabled = true; try { const j = await api("/food/geo", {}); alert(`${j.checked}곳 확인 · ${j.filled}곳 채움`); load(); } catch (e) { alert(e.message); } };
         $("fdMapNote").append(b);
       }
+      // 국내는 네이버 지도 (안 되면 아래 OpenStreetMap으로)
+      const useN = scope === "kr" && !nFail && await loadNaver().then(() => true, () => false);
+      $("fdNMap").hidden = !useN; $("fdMap").hidden = useN;
+      if (useN) return drawNaver(pts);
       try { await loadLeaflet(); } catch (_) { $("fdMapNote").textContent = t("fd_fail"); return; }
       if (!lmap) {
         lmap = L.map("fdMap", { scrollWheelZoom: false }).setView([37.55, 126.98], 11);
