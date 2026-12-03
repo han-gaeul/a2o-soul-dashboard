@@ -37,8 +37,8 @@
     .mn { max-width: 1120px !important; }
     .mn > header { display: grid !important; grid-template-columns: 1fr auto; column-gap: 24px; align-items: end; }
     .mn > header > h1, .mn > header > .sub, .mn > header > .free { grid-column: 1; }
-    .mn > header > #mnBell, .mn > header > #mnBellMsg, .mn > header > .ctx { grid-column: 2; justify-self: end; }
-    .mn > header > #mnBell { grid-row: 1; }
+    .mn > header > .hd-acts, .mn > header > #mnBellMsg, .mn > header > .ctx { grid-column: 2; justify-self: end; }
+    .mn > header > .hd-acts { grid-row: 1; }
     .mn > header > .ctx { grid-row: 2 / span 2; align-self: start; }
     .mn-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
     /* 식권 나오는 구멍(검은 줄)은 식권이 바로 아래 있을 때(폰)만 — 넓은 화면은 식권이 옆에 있어서 숨김 */
@@ -61,6 +61,7 @@
   .mn-back { font-size: 13px; color: var(--muted); }
   .mn h1 { font-size: 30px; }
   .mn .sub { margin: 6px 0 0; color: var(--muted); }
+  .mn .hd-acts { display: flex; flex-wrap: wrap; gap: 0 8px; }
   .mn .free { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
   .mn .lunch-bell { margin: 8px 0 0; font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card, transparent); color: var(--text); cursor: pointer; }
   .mn .lunch-bell[aria-pressed="true"] { background: var(--chip); color: var(--chip-fg); border-color: var(--accent); }
@@ -231,8 +232,10 @@
     <h1 data-mn="mn_title">오늘 뭐 먹지찬</h1>
     <p class="sub" data-mn="mn_sub">오늘도 점메추 지옥에 빠진 지찬이를 위한 메뉴 자판기</p>
     <p class="free">✓ <span data-mn="mn_free">누구나 자유롭게 써도 돼요</span></p>
-    <button type="button" class="lunch-bell" id="mnBell" hidden aria-pressed="false"></button>
-    <button type="button" class="lunch-bell" id="mnInstall" hidden data-mn="mn_install">📲 앱으로 추가</button>
+    <div class="hd-acts">
+      <button type="button" class="lunch-bell" id="mnBell" hidden aria-pressed="false"></button>
+      <button type="button" class="lunch-bell" id="mnInstall" hidden data-mn="mn_install">📲 앱으로 추가</button>
+    </div>
     <p class="lunch-msg" id="mnBellMsg" role="status" hidden></p>
     <div class="ctx" id="mnCtx"></div>
   </header>
