@@ -24,6 +24,13 @@
    "out": true,
    "cut": 788,
    "v": 3
+  },
+  "2026-48": {
+   "rank": null,
+   "sales": 0,
+   "out": true,
+   "cut": 663,
+   "v": 3
   }
  },
  "hanteo": {
@@ -39,7 +46,7 @@
   "total": 216202,
   "post": "https://x.com/koreansales_twt"
  },
- "checked": "2026-12-03T07:31+09:00",
+ "checked": "2026-12-03T13:31+09:00",
  "hanteo_chart": {
   "ranks": {
    "daily": {
@@ -117,6 +124,11 @@
      "at": "2026-12-02T13:01+09:00",
      "rank": 8,
      "sales": 2345
+    },
+    {
+     "at": "2026-12-03T13:31+09:00",
+     "rank": 67,
+     "sales": 51
     }
    ],
    "weekly": [
