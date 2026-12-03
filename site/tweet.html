@@ -181,9 +181,10 @@
   details.past summary::-webkit-details-marker { display: none; }
   details.past summary::after { content: "▾"; margin-left: auto; color: var(--muted); }
   details.past[open] summary::after { content: "▴"; }
-  .li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 13px; }
+  .li { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 13px; }
   .li .txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .li .st { font-size: 12px; color: var(--muted); }
+  .li .tm { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .li a { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; }
   .two { display: grid; gap: 16px; align-items: start; }
   .two .col { display: grid; gap: 10px; align-content: start; min-width: 0; }
@@ -423,11 +424,14 @@
     const li = document.createElement("div"); li.className = "li";
     const st = document.createElement("span"); st.className = "st"; st.textContent = d.status === "posted" ? (d.retweet ? "🔁" : d.auto ? "⚡" : "✅") : d.canceled ? "↩️" : "🗑";  // ↩️ 공식 글이 나와서 자동 취소
     const tx = document.createElement("span"); tx.className = "txt"; tx.textContent = d.text.split("\n").filter((x) => x.trim()).slice(0, 2).join(" · ");
-    li.append(st, tx);
+    // 올린·리트윗한 시각 (없으면 초안 만든 시각) — 12/3 13:31
+    const t = new Date((d.status === "posted" && d.posted) || d.at), kp = (o) => t.toLocaleString("en-US", { timeZone: "Asia/Seoul", hour12: false, ...o });
+    const tm = document.createElement("span"); tm.className = "tm"; tm.textContent = `${kp({ month: "numeric" })}/${kp({ day: "numeric" })} ${kp({ hour: "2-digit" }).replace(/^24/, "00")}:${kp({ minute: "2-digit" }).padStart(2, "0")}`;
+    li.append(st, tx, tm);
     if (d.status === "posted" && d.tweet) {
       const a = document.createElement("a"); a.href = `https://x.com/i/status/${d.tweet}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = "보기 ↗";
       li.append(a);
-    } else { const w = document.createElement("span"); w.className = "st"; w.textContent = when(d.at); li.append(w); }
+    } else li.append(document.createElement("span"));
     return li;
   };
   // 기간 바꿔 보기: 7일 · 30일 · 전체 (표·시간대·나라 주 언어에 적용)
