@@ -338,6 +338,8 @@
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
+  // 이 페이지를 여는 기기 = 운영자 → 사이트 기기 수·시간대 통계에서 뺌
+  try { localStorage.setItem("no_stat", "1"); } catch (_) { /* 무시 */ }
   const store = { get: (k) => { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} } };
   let api = "", vapid = "";

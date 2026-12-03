@@ -118,7 +118,7 @@ if ("serviceWorker" in navigator) {
   const todayKst = kstFmt.format(new Date()); // YYYY-MM-DD
   // 기기 수 세기: 이 기기에서 하루 한 번 '왔어요'만 보냄 (처음 온 기기면 new) — 아이디·개인 정보 없음 (개인정보처리방침)
   try {
-    if (localStorage.getItem("dv_day") !== todayKst && /a2osoul-tracker\.com$/.test(location.hostname)) {
+    if (localStorage.getItem("dv_day") !== todayKst && /a2osoul-tracker\.com$/.test(location.hostname) && localStorage.getItem("no_stat") !== "1") {
       const isNew = !localStorage.getItem("dv_first");
       // 처음 온 지 며칠째인지 (다시 오는 기기 보기) · 들어온 곳(?src= 우선, 없으면 이전 페이지 주소의 사이트 이름만)
       const age = isNew ? 0 : Math.max(0, Math.round((Date.parse(todayKst) - Date.parse(localStorage.getItem("dv_first"))) / 864e5)) || 0;
@@ -139,7 +139,7 @@ if ("serviceWorker" in navigator) {
   // 시간대 세기: 들어올 때마다 (기기마다 한 시간에 한 번 — 같은 시간대 새로고침은 한 번만) · 시각은 서버가 KST로 셈
   const vhPing = () => {
     try {
-      if (!/a2osoul-tracker\.com$/.test(location.hostname)) return;
+      if (!/a2osoul-tracker\.com$/.test(location.hostname) || localStorage.getItem("no_stat") === "1") return;  // 운영자 기기는 안 셈
       const h = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).format(new Date());
       if (localStorage.getItem("vh_last") === h) return;
       localStorage.setItem("vh_last", h);
@@ -151,7 +151,7 @@ if ("serviceWorker" in navigator) {
   // 이벤트 세기 (기기마다 하루 한 번, 날짜별 합계만): 알림 눌러 들어옴 · 바깥 링크
   function ev(k) {
     try {
-      if (!/a2osoul-tracker\.com$/.test(location.hostname)) return;
+      if (!/a2osoul-tracker\.com$/.test(location.hostname) || localStorage.getItem("no_stat") === "1") return;  // 운영자 기기는 안 셈
       const key = "ev_" + todayKst, seen = (localStorage.getItem(key) || "").split("|");
       if (seen.includes(k)) return;
       Object.keys(localStorage).filter((x) => x.startsWith("ev_") && x !== key).forEach((x) => localStorage.removeItem(x));
@@ -174,7 +174,7 @@ if ("serviceWorker" in navigator) {
   // 많이 보는 탭: 탭마다 하루 한 번 '열었어요'만 보냄 (날짜별 합계만)
   function tabHit(tab) {
     try {
-      if (!/a2osoul-tracker\.com$/.test(location.hostname)) return;
+      if (!/a2osoul-tracker\.com$/.test(location.hostname) || localStorage.getItem("no_stat") === "1") return;  // 운영자 기기는 안 셈
       const k = "tv_" + todayKst, seen = (localStorage.getItem(k) || "").split(",");
       if (seen.includes(tab)) return;
       Object.keys(localStorage).filter((x) => x.startsWith("tv_") && x !== k).forEach((x) => localStorage.removeItem(x));
@@ -2909,6 +2909,7 @@ if ("serviceWorker" in navigator) {
     async function refresh() {
       if (!API) return;
       try { me = await api("/board/me"); } catch (e) { me = { login: false, admin: false, banned: 0, boards: ["qna"] }; if (token) { token = ""; } }
+      if (me.admin) { try { localStorage.setItem("no_stat", "1"); } catch (_) { /* 무시 */ } }  // 운영자 기기는 기기 수·시간대 통계에서 뺌
       me.boards = me.boards.filter((b) => b !== "wish" || me.admin);  // 팬 건의함: 전달 경로 정할 때까지 운영자만 보임
       if (!me.boards.includes(board)) board = "qna";
       drawHead(); load(true);
