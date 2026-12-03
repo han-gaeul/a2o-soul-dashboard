@@ -641,6 +641,7 @@
       }
       if (s.devices && s.devices.days && s.devices.days.length) {  // 기기 수 (사이트가 기기마다 하루 한 번 보냄)
         // 날짜를 골랐으면 그날 기준 (TL = '오늘' 또는 '12/2')
+        { const kT = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); if (s.devices.days[s.devices.days.length - 1].day < kT) s.devices.days.push({ day: kT, active: 0, fresh: 0 }); }  // 자정 직후 빈 오늘
         const v = s.devices.days, si = Math.max(0, v.findIndex((x) => x.day === (s.devices.sel || DAY))), ix = DAY && v.some((x) => x.day === DAY) ? si : v.length - 1;
         const today = v[ix], y = ix > 0 ? v[ix - 1] : null;
         const n = (x) => Number(x).toLocaleString();
@@ -870,6 +871,9 @@
         }
       }
       if (s.visits && s.visits.days && s.visits.days.length) {  // 사이트 방문자 (Cloudflare Web Analytics, 10분마다 갱신)
+        // 자정 직후엔 오늘 기록이 아직 없어서 마지막 날(어제)이 '오늘'로 보이던 것 → 오늘 0으로 채움
+        const kToday = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+        if (s.visits.days[s.visits.days.length - 1].d < kToday) s.visits.days.push({ d: kToday, v: 0, pv: 0 });
         const v = s.visits.days, vi = DAY && v.some((x) => x.d === DAY) ? v.findIndex((x) => x.d === DAY) : v.length - 1, today = v[vi], y = vi > 0 ? v[vi - 1] : null;
         const n = (x) => Number(x).toLocaleString();
         kpi("visit", `👀 ${TL} 유입`, `${n(today.v)}회`, y ? `전날 ${n(y.v)}회` : "");
