@@ -441,7 +441,7 @@
     EVD = {};
     try {
       const d = await (await fetch("data/dashboard.json", { cache: "no-store" })).json();
-      for (const e of d.events || []) { const ic = EVI[e.type]; if (!ic || !e.date) continue; (EVD[e.date] ||= []).push([ic, e.title || ""]); }
+      for (const e of d.events || []) { const ic = EVI[e.type]; if (!ic || !e.date || e.credit || /마감|발표/.test(e.title || "")) continue;  // 팬 주최(단체 스밍 등)·신청 마감·당첨 발표는 빼기 (EVD[e.date] ||= []).push([ic, e.title || ""]); }
       if (lastStats) showStats(lastStats);
     } catch (_) { /* 무시 */ }
   };
