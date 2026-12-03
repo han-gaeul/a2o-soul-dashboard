@@ -542,12 +542,12 @@
     window.navermap_authFailure = () => { nFail = true; if (view === "map" && scope === "kr") render(); };  // 인증 실패 → OSM으로
     const loadNaver = () => new Promise((ok, no) => {
       if (window.naver && window.naver.maps) return ok();
-      const sc = document.createElement("script"); sc.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${NCP_KEY}`;
+      const sc = document.createElement("script"); sc.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${NCP_KEY}&submodules=geocoder`;
       sc.onload = () => (window.naver && window.naver.maps ? ok() : no()); sc.onerror = () => { nFail = true; no(); }; document.head.append(sc);
     });
     function drawNaver(pts) {
       const N = window.naver.maps;
-      if (!nmap) { nmap = new N.Map("fdNMap", { center: new N.LatLng(37.55, 126.98), zoom: 11, scrollWheel: false, zoomControl: true, zoomControlOptions: { position: N.Position.TOP_LEFT } }); nWin = new N.InfoWindow({ borderWidth: 0, backgroundColor: "transparent", disableAnchor: true, pixelOffset: new N.Point(0, -6) }); }
+      if (!nmap) { nmap = new N.Map("fdNMap", { center: new N.LatLng(37.55, 126.98), zoom: 11, scrollWheel: true, zoomControl: true, zoomControlOptions: { position: N.Position.TOP_LEFT } }); nWin = new N.InfoWindow({ borderWidth: 0, backgroundColor: "transparent", disableAnchor: true, pixelOffset: new N.Point(0, -6) }); }
       nMarks.forEach((m) => m.setMap(null)); nMarks = []; nWin.close();
       for (const it of pts) {
         const box = mk("div", "fd-pop fd-npop");
@@ -556,7 +556,7 @@
         const m = new N.Marker({ position: new N.LatLng(it.lat, it.lng), map: nmap, title: it.name,
           icon: { content: `<div class="fd-pin"><span><i>${KEMO[kindIt(it)] || "🍴"}</i></span></div>`, anchor: new N.Point(17, 34) } });
         N.Event.addListener(m, "click", () => { if (nWin.getMap() && nWin._it === it) return nWin.close(); nWin._it = it; nWin.setContent(box); nWin.open(nmap, m); });
-        nMarks.push(m);
+        m._it = it; m._box = box; nMarks.push(m);
       }
       setTimeout(() => {
         N.Event.trigger(nmap, "resize");
@@ -564,6 +564,40 @@
         else if (pts.length) { const la = pts.map((x) => x.lat), ln = pts.map((x) => x.lng), b = new N.LatLngBounds(new N.LatLng(Math.min(...la), Math.min(...ln)), new N.LatLng(Math.max(...la), Math.max(...ln))); nmap.fitBounds(b, { top: 40, right: 30, bottom: 30, left: 30 }); if (nmap.getZoom() > 15) nmap.setZoom(15); }
       }, 50);
     }
+    // 지도 검색: ① 등록된 맛집(이름·메뉴·지역·주소) → ② 네이버 주소 검색(국내) → ③ OpenStreetMap 장소 검색(역·동네 이름, 해외)
+    const norm = (x) => String(x || "").toLowerCase().replace(/\s+/g, "");
+    const goTo = (lat, lng, z) => {
+      if (!$("fdNMap").hidden && nmap) { const N = window.naver.maps; nmap.setCenter(new N.LatLng(lat, lng)); nmap.setZoom(z); }
+      else if (lmap) lmap.setView([lat, lng], z);
+    };
+    $("fdMsQ").placeholder = t("ms_ph");
+    $("fdMs").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = $("fdMsQ").value.trim(), msg = $("fdMsMsg"); msg.textContent = "";
+      if (!q) return;
+      $("fdMsQ").blur();
+      const nq = norm(q), hit = (it) => [it.name, it.menu, menuName(it.menu), it.area, it.addr].some((v) => norm(v).includes(nq));
+      const useN = !$("fdNMap").hidden && nmap;
+      const marks = useN ? nMarks.filter((m) => hit(m._it)) : lmap ? (() => { const r = []; layer.eachLayer((m) => { if (m._it && hit(m._it)) r.push(m); }); return r; })() : [];
+      if (marks.length) {
+        const pts = marks.map((m) => m._it);
+        if (pts.length === 1) { goTo(pts[0].lat, pts[0].lng, 16); if (useN) { nWin._it = pts[0]; nWin.setContent(marks[0]._box); nWin.open(nmap, marks[0]); } else marks[0].openPopup(); }
+        else if (useN) { const N = window.naver.maps, la = pts.map((x) => x.lat), ln = pts.map((x) => x.lng); nmap.fitBounds(new N.LatLngBounds(new N.LatLng(Math.min(...la), Math.min(...ln)), new N.LatLng(Math.max(...la), Math.max(...ln))), { top: 40, right: 30, bottom: 30, left: 30 }); }
+        else lmap.fitBounds(L.latLngBounds(pts.map((x) => [x.lat, x.lng])).pad(0.2), { maxZoom: 15 });
+        msg.textContent = t("ms_found", { n: pts.length });
+        return;
+      }
+      if (useN && window.naver.maps.Service) {  // 네이버 주소 검색 (콘솔에서 Geocoding 켜야 됨)
+        const r = await new Promise((ok) => { try { window.naver.maps.Service.geocode({ query: q }, (st, res) => ok(st === window.naver.maps.Service.Status.OK ? (res.v2 && res.v2.addresses) || [] : [])); } catch (_) { ok([]); } });
+        if (r.length) { goTo(+r[0].y, +r[0].x, 16); return; }
+      }
+      try {  // 역·동네·랜드마크 이름
+        const u = `https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=${encodeURIComponent(LANG)}${scope === "kr" ? "&countrycodes=kr" : ""}&q=${encodeURIComponent(q)}`;
+        const j = await (await fetch(u)).json();
+        if (j[0]) { goTo(+j[0].lat, +j[0].lon, 15); return; }
+      } catch (_) { /* 무시 */ }
+      msg.textContent = t("ms_none");
+    });
     async function drawMap(list) {
       const pts = list.filter((x) => x.lat != null && x.lng != null);
       const miss = list.length - pts.length;
@@ -579,7 +613,7 @@
       if (useN) return drawNaver(pts);
       try { await loadLeaflet(); } catch (_) { $("fdMapNote").textContent = t("fd_fail"); return; }
       if (!lmap) {
-        lmap = L.map("fdMap", { scrollWheelZoom: false }).setView([37.55, 126.98], 11);
+        lmap = L.map("fdMap", { scrollWheelZoom: true }).setView([37.55, 126.98], 11);
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(lmap);
         layer = L.layerGroup().addTo(lmap);
       }
@@ -589,7 +623,7 @@
         box.append(mk("b", "", it.name), mk("div", "", [kindLabel(kindIt(it)), menuName(it.menu)].join(" · ")), mk("div", "sub", it.addr || it.area));
         const a = mk("a", "", t("fd_map_link")); a.href = safe(it.map); a.target = "_blank"; a.rel = "noopener nofollow"; a.dataset.ev = "food"; box.append(a);
         const icon = L.divIcon({ className: "fd-pin", html: `<span><i>${KEMO[kindIt(it)] || "🍴"}</i></span>`, iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -30] });
-        L.marker([it.lat, it.lng], { icon, title: it.name }).bindPopup(box).addTo(layer);
+        const lm = L.marker([it.lat, it.lng], { icon, title: it.name }).bindPopup(box).addTo(layer); lm._it = it;
       }
       setTimeout(() => {
         lmap.invalidateSize();
