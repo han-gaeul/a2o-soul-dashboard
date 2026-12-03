@@ -1141,6 +1141,10 @@ export default {
         "ref:" + (typeof (b && b.ref) === "string" && /^[a-z0-9_-]{1,16}$/.test(b.ref) ? b.ref : "unknown"),  // 예전 화면(캐시)은 ref를 안 보냄
         "age:" + (b && b.new ? "new" : !(b && "age" in b) ? "unknown" : age < 1 ? "d0" : age < 7 ? "d1" : age < 30 ? "d7" : "d30"),
         "hour:" + String(new Date(Date.now() + 9 * 3600e3).getUTCHours()).padStart(2, "0"),
+        // 운영체제 (요청 헤더의 User-Agent에서 이름만 골라 셈 — UA 자체는 저장 안 함). 아이패드는 맥처럼 보여서 태블릿이면 iOS로
+        "os:" + (() => { const ua = req.headers.get("User-Agent") || "";
+          return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && b && b.type === "tablet") ? "ios" : /Android/.test(ua) ? "android" : /Windows/.test(ua) ? "windows"
+            : /Macintosh|Mac OS X/.test(ua) ? "mac" : /CrOS/.test(ua) ? "chromeos" : /Linux/.test(ua) ? "linux" : "etc"; })(),
         ...(mode === "app" ? ["ccapp:" + cc] : [])];
       // 나라별로 섞어 보기: 나라+언어, 나라+며칠째 (역시 날짜별 합계만)
       extra.push("cl:" + cc + ":" + extra[0].slice(5), "ca:" + cc + ":" + extra[2].slice(4));
