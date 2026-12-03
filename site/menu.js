@@ -288,6 +288,7 @@
       if (typeof ev === "function") ev("act:install");
       if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; return; }
       document.getElementById("mnInApp").hidden = !inApp;
+      window.shareIcons && window.shareIcons(document.getElementById("mnInstallHelp"));
       document.getElementById("mnInstallHelp").showModal();
     });
   })();

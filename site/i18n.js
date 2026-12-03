@@ -971,3 +971,18 @@ window.I18N = {
   const V = {"ko": {"mn_install": "📲 앱으로 추가", "mn_ios3": "홈 화면의 먹지찬 아이콘으로 바로 열려요", "mn_inapp": "카톡·인스타 같은 앱 안에서는 추가할 수 없어요. 오른쪽 위 메뉴에서 Safari(또는 크롬)로 열어 주세요."}, "en": {"mn_install": "📲 Add as app", "mn_ios3": "Then open it straight from the 먹지찬 icon on your home screen", "mn_inapp": "You can't add it inside apps like KakaoTalk or Instagram. Open this page in Safari (or Chrome) from the menu at the top right first."}, "ja": {"mn_install": "📲 アプリとして追加", "mn_ios3": "ホーム画面の「먹지찬」アイコンからすぐ開けます", "mn_inapp": "カカオトークやインスタなどのアプリ内では追加できません。右上のメニューからSafari（またはChrome）で開いてください。"}, "zh": {"mn_install": "📲 添加为应用", "mn_ios3": "之后从主屏幕的「먹지찬」图标直接打开", "mn_inapp": "在 KakaoTalk、Instagram 等应用内无法添加。请先通过右上角菜单用 Safari（或 Chrome）打开。"}, "es": {"mn_install": "📲 Añadir como app", "mn_ios3": "Luego ábrelo directamente desde el icono de 먹지찬 en tu pantalla de inicio", "mn_inapp": "No se puede añadir dentro de apps como KakaoTalk o Instagram. Abre esta página en Safari (o Chrome) desde el menú de arriba a la derecha."}, "id": {"mn_install": "📲 Tambah sebagai aplikasi", "mn_ios3": "Lalu buka langsung dari ikon 먹지찬 di layar utama", "mn_inapp": "Tidak bisa ditambahkan di dalam aplikasi seperti KakaoTalk atau Instagram. Buka halaman ini di Safari (atau Chrome) lewat menu kanan atas."}, "th": {"mn_install": "📲 เพิ่มเป็นแอป", "mn_ios3": "จากนั้นเปิดได้ทันทีจากไอคอน 먹지찬 บนหน้าจอโฮม", "mn_inapp": "เพิ่มในแอปอย่าง KakaoTalk หรือ Instagram ไม่ได้ กรุณาเปิดหน้านี้ใน Safari (หรือ Chrome) จากเมนูมุมขวาบนก่อน"}, "pt": {"mn_install": "📲 Adicionar como app", "mn_ios3": "Depois abra direto pelo ícone 먹지찬 na tela inicial", "mn_inapp": "Não dá para adicionar dentro de apps como KakaoTalk ou Instagram. Abra esta página no Safari (ou Chrome) pelo menu no canto superior direito."}, "fil": {"mn_install": "📲 Idagdag bilang app", "mn_ios3": "Pagkatapos, buksan agad mula sa 먹지찬 icon sa home screen", "mn_inapp": "Hindi ito maidadagdag sa loob ng mga app tulad ng KakaoTalk o Instagram. Buksan muna ang page na ito sa Safari (o Chrome) mula sa menu sa kanang itaas."}, "vi": {"mn_install": "📲 Thêm như ứng dụng", "mn_ios3": "Sau đó mở thẳng từ biểu tượng 먹지찬 trên màn hình chính", "mn_inapp": "Không thể thêm khi đang ở trong ứng dụng như KakaoTalk hay Instagram. Hãy mở trang này bằng Safari (hoặc Chrome) từ menu góc trên bên phải."}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+
+// 아이폰 안내의 '(□↑)' 글자를 실제 공유 버튼 모양 아이콘으로 (글자는 깨진 것처럼 보여서)
+window.shareIcons = (root) => {
+  if (!root) return;
+  const rx = /[（(]?\s*□↑\s*[)）]?/;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), hits = [];
+  while (w.nextNode()) if (rx.test(w.currentNode.nodeValue)) hits.push(w.currentNode);
+  for (const n of hits) {
+    const [a, ...b] = n.nodeValue.split(rx), sp = document.createElement("span");
+    sp.innerHTML = '<svg viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.2em;margin:0 .15em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="공유"><path d="M8 9H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2"/><path d="M12 3v12M8 7l4-4 4 4"/></svg>';
+    const box = document.createElement("span");  // 한 덩어리로 (목록이 flex여도 글자 사이가 벌어지지 않게)
+    box.append(a, sp.firstChild, b.join(""));
+    n.replaceWith(box);
+  }
+};
