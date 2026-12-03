@@ -638,15 +638,18 @@
           // 2% 미만은 '그 외'로 묶고, 누르면(마우스를 올리면) 안에 뭐가 있는지 펼쳐 보임
           const line = (pre, names) => { const xs = Object.entries(sp).filter(([k]) => k.startsWith(pre)).sort((a, b) => b[1] - a[1]);
             const nm = (k) => names[k.slice(pre.length)] || k.slice(pre.length);
-            const big = xs.filter(([k]) => pct(k) >= 2), small = xs.filter(([k]) => pct(k) < 2), rest = small.reduce((a, [, c]) => a + c, 0);
-            const dd = el2("dd", big.map(([k]) => `${nm(k)} ${pct(k)}%`).join(" · "));
+            // 비율은 그 항목이 확인된 기기끼리 (운영체제는 새로 모으기 시작해서 오늘 전체보다 적음)
+            const tot = xs.reduce((a, [, c]) => a + c, 0) || 1, pc = (c) => Math.round((c / tot) * 100);
+            const big = xs.filter(([, c]) => pc(c) >= 2), small = xs.filter(([, c]) => pc(c) < 2), rest = small.reduce((a, [, c]) => a + c, 0);
+            const dd = el2("dd", big.map(([k, c]) => `${nm(k)} ${pc(c)}%`).join(" · "));
             if (rest) {
               const detail = small.map(([k, c]) => `${nm(k)} ${n(c)}대`).join(" · ");
-              const b = Object.assign(document.createElement("button"), { type: "button", className: "kv-more", textContent: `그 외 ${Math.round((rest / today.active) * 100)}% ▾`, title: detail });
+              const b = Object.assign(document.createElement("button"), { type: "button", className: "kv-more", textContent: `그 외 ${pc(rest)}% ▾`, title: detail });
               b.onclick = () => { b.replaceWith(Object.assign(document.createElement("span"), { className: "kv-rest", textContent: `그 외: ${detail}` })); };
               if (big.length) dd.append(" · ");
               dd.append(b);
             }
+            if (tot < today.active * 0.9) dd.append(Object.assign(document.createElement("span"), { className: "kv-rest", textContent: ` (확인된 ${n(tot)}대 기준)` }));
             return xs.length ? dd : null; };
           const rows = [["기기", line("type:", { mobile: "모바일", pc: "PC", tablet: "태블릿" })], ["여는 곳", line("mode:", MODE)], ["운영체제", line("os:", OSN)]].filter((r) => r[1]);
           const box = $("devs").querySelector(".kv") || $("devs").querySelector(".trend").insertAdjacentElement("beforebegin", Object.assign(document.createElement("dl"), { className: "kv" }));
