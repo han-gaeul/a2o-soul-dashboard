@@ -1155,7 +1155,9 @@ export default {
         "os:" + (() => { const ua = req.headers.get("User-Agent") || "";
           return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && b && b.type === "tablet") ? "ios" : /Android/.test(ua) ? "android" : /Windows/.test(ua) ? "windows"
             : /Macintosh|Mac OS X/.test(ua) ? "mac" : /CrOS/.test(ua) ? "chromeos" : /Linux/.test(ua) ? "linux" : "etc"; })(),
-        ...(mode === "app" ? ["ccapp:" + cc] : [])];
+        ...(mode === "app" ? ["ccapp:" + cc] : []),
+        // '그 밖의 사이트'로 온 경우 그 사이트 이름(호스트)만 — 주소 경로·검색어는 안 받음
+        ...(b && b.ref === "other" && typeof b.rh === "string" && /^[a-z0-9.-]{3,60}$/.test(b.rh) ? ["rh:" + b.rh] : [])];
       // 나라별로 섞어 보기: 나라+언어, 나라+며칠째 (역시 날짜별 합계만)
       extra.push("cl:" + cc + ":" + extra[0].slice(5), "ca:" + cc + ":" + extra[2].slice(4));
       const split = (k) => env.DB.prepare("INSERT INTO dev_split (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1").bind(day, k);

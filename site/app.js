@@ -128,7 +128,7 @@ if ("serviceWorker" in navigator) {
         : /(^|\.)(t\.co|twitter\.com|x\.com)$/.test(rh) ? "x" : /instagram\./.test(rh) ? "instagram" : /kakao/.test(rh) ? "kakao"
         : /google\./.test(rh) ? "google" : /naver\./.test(rh) ? "naver" : /daum\./.test(rh) ? "daum" : /youtube\.|youtu\.be/.test(rh) ? "youtube"
         : /threads\./.test(rh) ? "threads" : /weibo\./.test(rh) ? "weibo" : /bing\./.test(rh) ? "bing" : "other";
-      fetch("https://push.a2osoul-tracker.com/hit", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ new: isNew ? 1 : 0, age, ref, lang: LANG,
+      fetch("https://push.a2osoul-tracker.com/hit", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ new: isNew ? 1 : 0, age, ref, lang: LANG, rh: ref === "other" ? rh.replace(/^www\./, "").slice(0, 60) : undefined,
         mode: window.matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "app"
           : /KAKAOTALK/i.test(navigator.userAgent) ? "kakao" : /Instagram/i.test(navigator.userAgent) ? "instagram" : /\bLine\//i.test(navigator.userAgent) ? "line"
           : /NAVER\(inapp/i.test(navigator.userAgent) ? "naver" : /FBAN|FBAV/i.test(navigator.userAgent) ? "facebook" : /; wv\)|Twitter/i.test(navigator.userAgent) ? "inapp" : "web",
