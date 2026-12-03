@@ -347,6 +347,18 @@
         .then((r) => { if (r.ok) { localStorage.setItem("dv_day", todayKst); if (isNew) localStorage.setItem("dv_first", todayKst); } }).catch(() => {});
     }
   } catch (_) { /* 저장 공간 막힘 등 */ }
+  // 시간대 세기: 들어올 때마다 (기기마다 한 시간에 한 번 — 같은 시간대 새로고침은 한 번만) · 시각은 서버가 KST로 셈
+  const vhPing = () => {
+    try {
+      if (!/a2osoul-tracker\.com$/.test(location.hostname)) return;
+      const h = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).format(new Date());
+      if (localStorage.getItem("vh_last") === h) return;
+      localStorage.setItem("vh_last", h);
+      fetch("https://push.a2osoul-tracker.com/ev", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ k: "vh" }), keepalive: true }).catch(() => {});
+    } catch (_) { /* 무시 */ }
+  };
+  vhPing();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") vhPing(); });
   }
   // 이벤트 세기 (기기마다 하루 한 번, 날짜별 합계만): 먹지찬 기능 · 알림 눌러 들어옴 · 바깥 링크
   const ev = (k) => {

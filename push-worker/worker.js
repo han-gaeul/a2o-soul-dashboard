@@ -1041,6 +1041,11 @@ async function tweets(req, env, url) {
       devices.all = await sums("SELECT k, SUM(n) AS n FROM dev_split GROUP BY k");
       devices.prev_week = await sums("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? AND day < ? GROUP BY k", kd(13), kd(6));
       devices.all_from = ((await env.DB.prepare("SELECT MIN(day) AS d FROM dev_split").first().catch(() => null)) || {}).d || "";
+      // 날짜별 시간대 (최근 30일): 들어올 때마다(vh:) 기록이 있는 날은 그걸, 없으면 하루 처음 들어온 시각(hour:)
+      const hr = await env.DB.prepare("SELECT day, k, n FROM dev_split WHERE day >= ? AND (k LIKE 'vh:%' OR k LIKE 'hour:%')").bind(kd(29)).all().catch(() => ({ results: [] }));
+      const hb = {};
+      for (const x of hr.results || []) { const t = (hb[x.day] ||= { vh: {}, first: {} }); t[x.k.startsWith("vh:") ? "vh" : "first"][x.k.split(":")[1]] = x.n; }
+      devices.hours = Object.fromEntries(Object.entries(hb).map(([d, t]) => [d, Object.keys(t.vh).length ? { kind: "vh", h: t.vh } : { kind: "first", h: t.first }]));
     } catch (_) { /* 아직 기록 없음 */ }
     return json(req, { total, topics, langs, history: hist.slice(-30), x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices });
   }
@@ -1166,7 +1171,9 @@ export default {
     if (req.method === "POST" && url.pathname === "/ev") {
       if (!/^https:\/\/(www\.)?a2osoul-tracker\.com$/.test(req.headers.get("Origin") || "")) return json(req, { ok: false }, 403);
       const b = await req.json().catch(() => ({}));
-      const k = typeof (b && b.k) === "string" && /^(push|out|act):[a-z0-9._-]{1,40}$/.test(b.k) ? b.k : "";
+      // vh: 들어올 때마다(기기마다 한 시간에 한 번) 시간대 세기 — 시각은 서버 기준 KST
+      const k = b && b.k === "vh" ? "vh:" + String(new Date(Date.now() + 9 * 3600e3).getUTCHours()).padStart(2, "0")
+        : typeof (b && b.k) === "string" && /^(push|out|act):[a-z0-9._-]{1,40}$/.test(b.k) ? b.k : "";
       if (!k) return json(req, { ok: false }, 400);
       const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
       await env.DB.prepare("INSERT INTO dev_split (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1").bind(day, k).run().catch(() => {});
