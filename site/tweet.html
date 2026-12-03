@@ -684,6 +684,7 @@
           const from = s.devices.ccnew_from ? s.devices.ccnew_from.slice(5).split("-").map(Number).join("/") : "";  // 새 기기 기록이 아직 없으면 칸 숨김
           // 앱으로 = 홈 화면 앱으로 연 비율 (앱 기록 시작일부터 같은 기간끼리 나눔)
           const appBase = s.devices.cc_since_app || {};
+          const pv = s.devices.prev || null;
           const rows = codes.map((c) => [c, sp["cc:" + c] || 0, tot["cc:" + c] || 0, tot["ccnew:" + c] || 0, tot["ccapp:" + c] || 0, appBase["cc:" + c] || 0]).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
           const hasApp = !!s.devices.cc_since_app && Object.keys(tot).some((k) => k.startsWith("ccapp:"));
           const appFrom = s.devices.ccapp_from ? s.devices.ccapp_from.slice(5).split("-").map(Number).join("/") : "";
@@ -699,8 +700,8 @@
           const topLang = (c) => { const p = part("cl:", c), t = p.reduce((a, x) => a + x[1], 0); return p.length ? `${LN[p[0][0]] || p[0][0]} ${Math.round((p[0][1] / t) * 100)}%` : "-"; };
           const backPct = (c) => { const p = part("ca:", c).filter((x) => x[0] !== "unknown"), t = p.reduce((a, x) => a + x[1], 0); return t ? `${Math.round((p.filter((x) => x[0] !== "new").reduce((a, x) => a + x[1], 0) / t) * 100)}%` : "-"; };
           // full = 모달(칸 전부), 아니면 카드(좁아서 새 기기·앱으로는 모달에서만)
-          const head = (full) => tr(["나라", "오늘", "누적", ...(full && from ? ["새 기기"] : []), ...(full && hasApp ? ["앱으로"] : []), ...(hasX ? ["주 언어", "다시 온"] : [])], "th");
-          const row = (r, full) => tr([ccName(r[0]), n(r[1]), n(r[2]), ...(full && from ? [n(r[3])] : []), ...(full && hasApp ? [r[5] ? `${Math.min(100, Math.round((r[4] / r[5]) * 100))}%` : "-"] : []), ...(hasX ? [topLang(r[0]), backPct(r[0])] : [])], "td");
+          const head = (full) => tr(["나라", TL, ...(pv ? ["전날"] : []), "누적", ...(full && from ? ["새 기기"] : []), ...(full && hasApp ? ["앱으로"] : []), ...(hasX ? ["주 언어", "다시 온"] : [])], "th");
+          const row = (r, full) => tr([ccName(r[0]), n(r[1]), ...(pv ? [n(pv["cc:" + r[0]] || 0)] : []), n(r[2]), ...(full && from ? [n(r[3])] : []), ...(full && hasApp ? [r[5] ? `${Math.min(100, Math.round((r[4] / r[5]) * 100))}%` : "-"] : []), ...(hasX ? [topLang(r[0]), backPct(r[0])] : [])], "td");
           // 모달에서 나라를 누르면 그 나라의 언어별·며칠째별 숫자를 펼침
           const detail = (c, cols) => {
             const box = el2("div", ""); box.className = "cc-det";
@@ -735,16 +736,18 @@
         const tbl = (id, icon, title, note, pre, names, order, perDev) => {
           // 예전 화면(캐시)에서 온 값은 하나로 합침: undefined·etc → unknown
           const al = (k) => (k === "undefined" || k === "etc" ? "unknown" : k), acc = {};
-          for (const [src, j] of [[sp, 1], [wk, 2]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(pre)) { const r = acc[al(k.slice(pre.length))] ||= [al(k.slice(pre.length)), 0, 0]; r[j] += v; }
+          for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(pre)) { const r = acc[al(k.slice(pre.length))] ||= [al(k.slice(pre.length)), 0, 0, 0]; r[j] += v; }
+          const hasPrev = !!s.devices.prev;
           if (!Object.keys(acc).length) return;
           // 정렬: 기본은 오늘 많은 순(같으면 기간 합), 머리줄 '오늘'·기간 이름을 누르면 그 칸 기준으로 바꿈
           const sk = tblSort[id] || 1, rows = Object.values(acc).sort(order ? (a, b) => order.indexOf(a[0]) - order.indexOf(b[0]) : (a, b) => b[sk] - a[sk] || b[3 - sk] - a[3 - sk]);
           const sumT = perDev ? today.active : rows.reduce((x, r) => x + r[1], 0), pc = (v) => (sumT ? ` (${Math.round((v / sumT) * 100)}%)` : "");
           setStat(id, "", icon, title, note);
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
-          const head = () => { const h = tr(["", TL, RL], "th");
-            if (!order) [1, 2].forEach((j) => { const th = h.children[j]; th.textContent += sk === j ? " ▼" : ""; th.classList.add("sortable"); th.onclick = () => { tblSort[id] = j; const open = $("ccDlg").open && $("ccDlg").dataset.t === id; tbl(id, icon, title, note, pre, names, order, perDev); if (open) $(id).querySelector(".cc-more")?.click(); }; });
-            return h; }, row = (r) => tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), n(r[2])], "td");
+          // 칸: 이름 · 오늘(고른 날) · 전날 · 기간 합 — 오늘·기간 머리줄을 눌러 정렬
+          const head = () => { const h = tr(["", TL, ...(hasPrev ? ["전날"] : []), RL], "th");
+            if (!order) [1, 2].forEach((j) => { const th = h.children[j === 2 && hasPrev ? 3 : j]; th.textContent += sk === j ? " ▼" : ""; th.classList.add("sortable"); th.onclick = () => { tblSort[id] = j; const open = $("ccDlg").open && $("ccDlg").dataset.t === id; tbl(id, icon, title, note, pre, names, order, perDev); if (open) $(id).querySelector(".cc-more")?.click(); }; });
+            return h; }, row = (r) => tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), ...(hasPrev ? [n(r[3])] : []), n(r[2])], "td");
           $(id).querySelector(".cc-t").replaceChildren(head(), ...rows.slice(0, 8).map(row));  // 나라 표처럼 8줄까지, 넘치면 전체 보기
           // 6줄 넘으면 '전체 보기' → 모달
           $(id).querySelector(".cc-more")?.remove();
