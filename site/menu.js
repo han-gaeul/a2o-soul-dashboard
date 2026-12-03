@@ -273,6 +273,24 @@
   // 화면 문구
   document.title = t("mn_title") + " · SOUL Tracker";
   document.querySelectorAll("[data-mn]").forEach((n) => { n.textContent = t(n.dataset.mn); });
+  // 먹지찬만 따로 앱으로 (홈 화면에 추가) — 안드로이드·크롬은 설치 창, 아이폰은 Safari 안내
+  (() => {
+    const btn = document.getElementById("mnInstall");
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    if (!btn || standalone) return;
+    let deferred = null;
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; btn.hidden = false; });
+    window.addEventListener("appinstalled", () => { btn.hidden = true; });
+    const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|\bLine\/|NAVER\(inapp|; wv\)|Twitter/i.test(ua);
+    if (ios || inApp) btn.hidden = false;
+    btn.addEventListener("click", async () => {
+      if (typeof ev === "function") ev("act:install");
+      if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; return; }
+      document.getElementById("mnInApp").hidden = !inApp;
+      document.getElementById("mnInstallHelp").showModal();
+    });
+  })();
   // 폰 화면 탭: 뽑기 · 팬 픽 · 맛집 (넓은 화면에선 CSS로 탭 숨김, 전부 보임)
   const setMt = (v, scroll) => {
     document.body.dataset.mt = v;

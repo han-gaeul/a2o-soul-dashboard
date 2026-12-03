@@ -1,0 +1,18 @@
+{
+  "id": "./menu.html",
+  "name": "오늘 뭐 먹지찬",
+  "short_name": "먹지찬",
+  "description": "지찬(MOON)을 위한 점메추·저메추 자판기 — 비공식 팬메이드",
+  "lang": "ko",
+  "start_url": "./menu.html?src=app_mn",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0e14",
+  "theme_color": "#6c4cf5",
+  "icons": [
+    { "src": "icons/mn-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/mn-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/mn-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
