@@ -134,6 +134,13 @@
   .fd-msearch { display: flex; gap: 6px; margin-top: 10px; }
   .fd-msearch input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
   .fd-msearch button { font: inherit; font-weight: 700; padding: 0 16px; border-radius: 10px; border: 0; background: var(--accent-bg); color: #fff; cursor: pointer; }
+  .fd-mslist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; max-height: 200px; overflow: auto; }
+  .fd-mslist li { display: flex; gap: 6px; align-items: stretch; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .fd-mslist li.on { border-color: var(--accent); background: var(--chip); }
+  .fd-mslist .ms-go { flex: 1; min-width: 0; text-align: left; font: inherit; border: 0; background: none; color: var(--text); padding: 7px 10px; cursor: pointer; display: grid; gap: 1px; }
+  .fd-mslist .ms-go small { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fd-mslist .ms-rec { flex: none; font: inherit; font-size: 12px; font-weight: 700; border: 0; border-left: 1px dashed var(--line); background: none; color: var(--chip-fg); padding: 0 10px; cursor: pointer; }
+  .fd-pin.tmp span { border-color: #e5484d; }
   #fdMsMsg:empty { display: none; } #fdMsMsg { margin: 6px 0 0; }
   @media (min-width: 960px) { #fdMap, #fdNMap { height: 440px !important; } }
   #fdMap, #fdNMap { height: 340px; border-radius: 12px; margin-top: 10px; z-index: 0; overflow: hidden; }
@@ -357,7 +364,7 @@
       <select id="fdAreaF" aria-label="지역"></select>
     </div>
     <div class="seg two fd-view" id="fdView"><button type="button" data-v="list" aria-pressed="true" data-mn="fd_view_list">📋 목록</button><button type="button" data-v="map" aria-pressed="false" data-mn="fd_view_map">🗺 지도</button></div>
-    <div class="fd-mapbox" id="fdMapBox" hidden><form class="fd-msearch" id="fdMs"><input id="fdMsQ" type="search" maxlength="60" autocomplete="off" enterkeyhint="search"><button type="submit" data-mn="ms_go">검색</button></form><p class="fd-msg" id="fdMsMsg" role="status"></p><div id="fdNMap" hidden></div><div id="fdMap"></div><p class="fd-msg" id="fdMapNote"></p></div>
+    <div class="fd-mapbox" id="fdMapBox" hidden><form class="fd-msearch" id="fdMs"><input id="fdMsQ" type="search" maxlength="60" autocomplete="off" enterkeyhint="search"><button type="submit" data-mn="ms_go">검색</button></form><p class="fd-msg" id="fdMsMsg" role="status"></p><ul class="fd-mslist" id="fdMsList" hidden></ul><div id="fdNMap" hidden></div><div id="fdMap"></div><p class="fd-msg" id="fdMapNote"></p></div>
     <ul class="fd-list" id="fdList"></ul>
     <button type="button" class="fd-more" id="fdMore" hidden data-mn="fd_more">더 보기</button>
     <p class="fd-msg" id="fdMsg" data-mn="fd_loading">불러오는 중…</p>
