@@ -20459,6 +20459,15 @@
    "th": "Bugs Realtime",
    "zh": "Bugs Realtime"
   },
+  "베스트 스테이지 투표": {
+   "en": "Best Stage vote",
+   "es": "Votación Best Stage",
+   "id": "Vote Best Stage",
+   "ja": "ベストステージ投票",
+   "pt": "Votação Best Stage",
+   "th": "โหวตเบสต์สเตจ",
+   "zh": "最佳舞台投票"
+  },
   "보컬": {
    "en": "Vocal",
    "es": "Voz",
@@ -29435,13 +29444,13 @@
    "url": "https://higher.fan/app/monthly_fairy/6b0fb8495b92b3fc44399069"
   },
   {
-   "app": "",
+   "app": "마이원픽(MY1PICK)",
    "auto": true,
    "end": "2026-12-03 23:59",
    "show": "케이팝업 차트쇼",
    "source": "https://x.com/twt_my1pick/status/2126149026752204943",
    "start": "2026-11-27 12:00",
-   "title": "투표",
+   "title": "베스트 스테이지 투표",
    "url": "https://x.com/twt_my1pick/status/2126149026752204943"
   },
   {
