@@ -84,7 +84,12 @@
   .tw .vtabs button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   body[data-v="draft"] #kpis, body[data-v="draft"] .st-g { display: none !important; }
   body[data-v="data"] #msg, body[data-v="data"] #warn, body[data-v="data"] #list { display: none !important; }
-  .hkv { margin-top: 10px; }
+  .hkv { margin-top: 8px; }
+  .hpart { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+  .hpart > div { display: grid; justify-items: center; padding: 6px 4px; border-radius: 10px; background: var(--chip, #f1edff); font-size: 12px; line-height: 1.3; }
+  .hpart > div b { font-size: 15px; } .hpart > div small { color: var(--muted); font-size: 11px; }
+  .hpart > div.on { outline: 2px solid var(--accent); }
+  .day-pick { margin-left: 6px; } .day-pick select { font: inherit; font-size: 13px; padding: 2px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); }
   .cc-t th.sortable { cursor: pointer; text-decoration: underline dotted; }
   .cc-dlg { border: 0; border-radius: 16px; padding: 0; width: min(560px, calc(100vw - 32px)); max-height: min(80vh, 760px); background: var(--card); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
   .cc-dlg::backdrop { background: rgba(0,0,0,.4); }
@@ -287,7 +292,7 @@
     <div class="stat" id="subs" hidden><span class="dot">📊</span><span><b></b><small></small><div class="trend"></div></span><span></span></div>
     <div class="stat" id="xuse" hidden><span class="dot">🐦</span><span><b></b><small></small><div class="trend"></div></span><span><a class="ghost" href="https://console.x.com" target="_blank" rel="noopener">충전 ↗</a></span></div>
     </div></div>
-    <div class="rng" id="rngBox" role="tablist"><span>아래 표 기간</span><button type="button" data-r="7">7일</button><button type="button" data-r="30">30일</button><button type="button" data-r="all">전체</button></div>
+    <div class="rng" id="rngBox" role="tablist"><span>아래 표 기간</span><button type="button" data-r="7">7일</button><button type="button" data-r="30">30일</button><button type="button" data-r="all">전체</button><span class="day-pick">· 날짜 <select id="daySel" aria-label="볼 날짜"><option value="">오늘</option></select></span></div>
     <div class="st-g"><h3 class="st-h">🌏 누가 오나</h3><div class="st-c">
     <div class="stat" id="ccs" hidden><span class="dot">🌏</span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="dvLang" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
@@ -448,7 +453,8 @@
     return li;
   };
   // 기간 바꿔 보기: 7일 · 30일 · 전체 (표·시간대·나라 주 언어에 적용)
-  const tblSort = {};  // 표마다 정렬 칸 (1 = 오늘, 2 = 기간)
+  const tblSort = {};
+  let DAY = "";  // 데이터 탭에서 고른 날짜 ("" = 오늘)  // 표마다 정렬 칸 (1 = 오늘, 2 = 기간)
   let RNG = (() => { try { return ["7", "30", "all"].includes(localStorage.getItem("tw_rng")) ? localStorage.getItem("tw_rng") : "7"; } catch (_) { return "7"; } })(), lastStats = null;
   const RNG_L = { 7: "7일", 30: "30일", all: "전체" };
   // 그래프 밑 그날 일정 (데이터 탭을 열 때 한 번만 받음)
@@ -485,6 +491,7 @@
   document.querySelectorAll("#vtabs button").forEach((b) => { b.onclick = () => { setView(b.dataset.v); window.scrollTo({ top: 0 }); }; });
   const setRng = (r) => { RNG = r; try { localStorage.setItem("tw_rng", r); } catch (_) { /* 무시 */ } document.querySelectorAll("#rngBox button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === r)); if (lastStats) showStats(lastStats); };
   document.querySelectorAll("#rngBox button").forEach((b) => { b.onclick = () => setRng(b.dataset.r); });
+  $("daySel").onchange = () => { DAY = $("daySel").value; const hs = $("dvHour").querySelector("select"); if (hs) delete hs.dataset.touched; subStats(); };
   setRng(RNG);
   $("weekImg").onclick = () => weekImg();
   setView((() => { try { return localStorage.getItem("tw_view") === "data" ? "data" : "draft"; } catch (_) { return "draft"; } })());  // 모달 바깥 누르면 닫기
@@ -513,10 +520,10 @@
   const LANGN = { ko: "한국어", en: "영어", ja: "일본어", zh: "중국어", es: "스페인어", id: "인니어", th: "태국어", pt: "포르투갈어", fil: "필리핀어", vi: "베트남어" };
   // 지난번 숫자를 먼저 바로 보여 주고(저장해 둔 것), 새 숫자가 오면 바꿈
   const subStats = async () => {
-    try { const c = JSON.parse(store.get("tw_stats") || "null"); if (c) showStats(c); } catch (_) {}
+    if (!DAY) try { const c = JSON.parse(store.get("tw_stats") || "null"); if (c) showStats(c); } catch (_) {}
     try {
-      const s = await call("/tweet/stats", {});
-      store.set("tw_stats", JSON.stringify(s));
+      const s = await call("/tweet/stats", DAY ? { day: DAY } : {});
+      if (!DAY) store.set("tw_stats", JSON.stringify(s));
       showStats(s);
     } catch (_) { /* 워커가 예전 버전이면 안 보임 */ }
   };
@@ -607,6 +614,7 @@
   };
   const showStats = (s) => {
     lastStats = s;
+    const TL = DAY ? `${+DAY.slice(5, 7)}/${+DAY.slice(8)}` : "오늘";
     $("dayBtn").hidden = false; $("dayBtn").onclick = () => dayTable(lastStats);
     try {
       const tp = Object.entries(TOPIC).filter(([k]) => s.topics[k]).map(([k, n]) => `${n} ${s.topics[k]}`).join(" · ");
@@ -630,13 +638,16 @@
         $("xuse").hidden = $("xuseSep").hidden = false;
       }
       if (s.devices && s.devices.days && s.devices.days.length) {  // 기기 수 (사이트가 기기마다 하루 한 번 보냄)
-        const v = s.devices.days, today = v[v.length - 1], y = v.length > 1 ? v[v.length - 2] : null;
+        // 날짜를 골랐으면 그날 기준 (TL = '오늘' 또는 '12/2')
+        const v = s.devices.days, si = Math.max(0, v.findIndex((x) => x.day === (s.devices.sel || DAY))), ix = DAY && v.some((x) => x.day === DAY) ? si : v.length - 1;
+        const today = v[ix], y = ix > 0 ? v[ix - 1] : null;
         const n = (x) => Number(x).toLocaleString();
-        kpi("dev", "📱 오늘 쓴 기기", `${n(today.active)}대`, y ? `어제 ${n(y.active)}대` : "");
-        kpi("fresh", "✨ 오늘 새 기기", `${n(today.fresh)}대`, `누적 ${n(s.devices.total)}대`);
+        { const ds = $("daySel"), keep = DAY; ds.replaceChildren(new Option("오늘", ""), ...v.slice(0, -1).reverse().map((x) => new Option(`${+x.day.slice(5, 7)}/${+x.day.slice(8)}`, x.day))); ds.value = keep; }
+        kpi("dev", `📱 ${TL} 쓴 기기`, `${n(today.active)}대`, y ? `전날 ${n(y.active)}대` : "");
+        kpi("fresh", `✨ ${TL} 새 기기`, `${n(today.fresh)}대`, `누적 ${n(s.devices.total)}대`);
         { const tsp = s.devices.today || {}, loyal = (tsp["age:d7"] || 0) + (tsp["age:d30"] || 0);  // 처음 온 지 7일 넘었는데 오늘 또 온 기기
-          if (Object.keys(tsp).some((k) => k.startsWith("age:"))) kpi("loyal", "🔁 꾸준히 오는 기기", `${n(loyal)}대`, "오늘 · 처음 온 지 7일 넘은 기기"); }
-        setStat("devs", "", "📱", `오늘 쓴 기기 ${n(today.active)}대`, `${y ? `어제 ${n(y.active)}대 · ` : ""}새 기기 오늘 ${n(today.fresh)} · 누적 ${n(s.devices.total)}대 (${v[0].day.slice(5).replace("-", "/")}부터)`);
+          if (Object.keys(tsp).some((k) => k.startsWith("age:"))) kpi("loyal", "🔁 꾸준히 오는 기기", `${n(loyal)}대`, `${TL} · 처음 온 지 7일 넘은 기기`); }
+        setStat("devs", "", "📱", `${TL} 쓴 기기 ${n(today.active)}대`, `${y ? `전날 ${n(y.active)}대 · ` : ""}새 기기 ${n(today.fresh)} · 누적 ${n(s.devices.total)}대 (${v[0].day.slice(5).replace("-", "/")}부터)`);
         const sp = s.devices.today || {}, pct = (k) => today.active ? Math.round(((sp[k] || 0) / today.active) * 100) : 0;
         const MODE = { app: "앱(홈 화면)", web: "브라우저", kakao: "카톡", instagram: "인스타", line: "라인", naver: "네이버", facebook: "페북", inapp: "기타 앱 안" };
         const modes = Object.entries(sp).filter(([k]) => k.startsWith("mode:")).sort((a, b) => b[1] - a[1]).map(([k, c]) => `${MODE[k.slice(5)] || k.slice(5)} ${pct(k)}%`);
@@ -729,7 +740,7 @@
           const sumT = perDev ? today.active : rows.reduce((x, r) => x + r[1], 0), pc = (v) => (sumT ? ` (${Math.round((v / sumT) * 100)}%)` : "");
           setStat(id, "", icon, title, note);
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
-          const head = () => { const h = tr(["", "오늘", RL], "th");
+          const head = () => { const h = tr(["", TL, RL], "th");
             if (!order) [1, 2].forEach((j) => { const th = h.children[j]; th.textContent += sk === j ? " ▼" : ""; th.classList.add("sortable"); th.onclick = () => { tblSort[id] = j; const open = $("ccDlg").open && $("ccDlg").dataset.t === id; tbl(id, icon, title, note, pre, names, order, perDev); if (open) $(id).querySelector(".cc-more")?.click(); }; });
             return h; }, row = (r) => tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), n(r[2])], "td");
           $(id).querySelector(".cc-t").replaceChildren(head(), ...rows.slice(0, 8).map(row));  // 나라 표처럼 8줄까지, 넘치면 전체 보기
@@ -817,9 +828,14 @@
           const lab = el2("div", Array.from({ length: 8 }, (_, k) => el2("span", `${k * 3}시`))); lab.className = "hrs-l";
           box.after(lab);
           // 더 보기: 시간대 묶음 비율 · 가장 조용한 시간 · (날짜를 골랐으면) 기간 평균보다 많았던 시간
-          const part = [["새벽 0~5시", 0, 6], ["아침 6~11시", 6, 12], ["오후 12~17시", 12, 18], ["밤 18~23시", 18, 24]].map(([nm, a, b]) => { const v = hv.slice(a, b).reduce((x, y) => x + y, 0); return `${nm} ${Math.round((v / tot) * 100)}%`; });
-          const low = hv.map((v, h) => [h, v]).sort((x, y) => x[1] - y[1])[0];
-          const kv = [["시간대", part.join(" · ")], ["가장 조용함", `${low[0]}시대 ${n(low[1])}`]];
+          const parts = [["새벽", "0~5시", 0, 6], ["아침", "6~11시", 6, 12], ["오후", "12~17시", 12, 18], ["밤", "18~23시", 18, 24]].map(([nm, rg, a, b]) => [nm, rg, hv.slice(a, b).reduce((x, y) => x + y, 0)]);
+          const pmax = Math.max(...parts.map((x) => x[2]));
+          const grid = el2("div", parts.map(([nm, rg, v]) => { const c = el2("div", [el2("b", `${Math.round((v / tot) * 100)}%`), el2("span", nm), el2("small", rg)]); if (v && v === pmax) c.className = "on"; return c; })); grid.className = "hpart";
+          // 오늘이면 아직 안 온 시간은 빼고 '가장 조용함'
+          const nowH = +new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", hourCycle: "h23" }).format(new Date());
+          const lowPool = hv.map((v, h) => [h, v]).filter(([h]) => !(sel && sel === new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)) || h <= nowH);
+          const low = lowPool.sort((x, y) => x[1] - y[1])[0];
+          const kv = [["가장 조용함", `${low[0]}시대 ${n(low[1])}`]];
           if (sel && HB[sel]) {
             const ds = hdays.filter((d) => d !== sel).slice(0, RNG === "7" ? 7 : RNG === "30" ? 30 : 999);
             if (ds.length) {
@@ -828,9 +844,9 @@
               kv.push(["평소보다 많음", (up.length ? up.map(([h, d, a]) => `${h}시대 +${Math.round((d / a) * 100)}%`).join(" · ") : "없음") + ` (${ds.length}일 평균 대비)`]);
             }
           }
-          box.parentElement.querySelector(".kv")?.remove();
+          box.parentElement.querySelector(".kv")?.remove(); box.parentElement.querySelector(".hpart")?.remove();
           const dl = document.createElement("dl"); dl.className = "kv hkv"; dl.replaceChildren(...kv.flatMap(([k, v]) => [el2("dt", k), el2("dd", v)]));
-          box.parentElement.querySelector(".hrs-l").after(dl);
+          box.parentElement.querySelector(".hrs-l").after(grid, dl);
           return true;
         };
         { // 날짜 고르기 (카드 오른쪽 위)
@@ -840,17 +856,17 @@
           const keep = sel.value;
           sel.replaceChildren(Object.assign(document.createElement("option"), { value: "", textContent: "기간 합" }),
             ...hdays.map((d) => Object.assign(document.createElement("option"), { value: d, textContent: `${+d.slice(5, 7)}/${+d.slice(8)}` })));
-          sel.value = sel.dataset.touched ? (hdays.includes(keep) ? keep : "") : hdays[0] || "";  // 처음엔 오늘(가장 최근 날)
+          sel.value = DAY && hdays.includes(DAY) && !sel.dataset.touched ? DAY : sel.dataset.touched ? (hdays.includes(keep) ? keep : "") : hdays[0] || "";  // 처음엔 오늘(가장 최근 날)
           sel.hidden = !hdays.length;
           sel.onchange = () => { sel.dataset.touched = "1"; drawHour(sel.value); };
           if (drawHour(sel.value)) $("dvHour").hidden = $("dvHourSep").hidden = false;
         }
       }
       if (s.visits && s.visits.days && s.visits.days.length) {  // 사이트 방문자 (Cloudflare Web Analytics, 10분마다 갱신)
-        const v = s.visits.days, today = v[v.length - 1], y = v.length > 1 ? v[v.length - 2] : null;
+        const v = s.visits.days, vi = DAY && v.some((x) => x.d === DAY) ? v.findIndex((x) => x.d === DAY) : v.length - 1, today = v[vi], y = vi > 0 ? v[vi - 1] : null;
         const n = (x) => Number(x).toLocaleString();
-        kpi("visit", "👀 오늘 유입", `${n(today.v)}회`, y ? `어제 ${n(y.v)}회` : "");
-        setStat("visits", "", "👀", `오늘 유입 ${n(today.v)}회`, `${y ? `어제 ${n(y.v)}회 · ` : ""}페이지뷰 오늘 ${n(today.pv)} · 최근 7일 ${n(v.slice(-7).reduce((a, x) => a + x.v, 0))}회 (외부에서 들어온 횟수)`);
+        kpi("visit", `👀 ${TL} 유입`, `${n(today.v)}회`, y ? `전날 ${n(y.v)}회` : "");
+        setStat("visits", "", "👀", `${TL} 유입 ${n(today.v)}회`, `${y ? `전날 ${n(y.v)}회 · ` : ""}페이지뷰 ${n(today.pv)} · 최근 7일 ${n(v.slice(-7).reduce((a, x) => a + x.v, 0))}회 (외부에서 들어온 횟수)`);
         if (s.visits.at) $("visits").querySelector("b").append(Object.assign(document.createElement("span"), { style: "font-weight:400;font-size:12px;margin-left:6px;color:var(--muted)", textContent: `${new Date(s.visits.at).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Seoul" })} 기준` }));
         bars($("visits").querySelector(".trend"), v.slice(-7).map((x) => ({ d: x.d, v: x.v, ev: (EVD || {})[x.d] })), n);
         $("visits").hidden = $("visitsSep").hidden = false;

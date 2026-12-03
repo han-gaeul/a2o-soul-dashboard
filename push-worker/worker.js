@@ -1103,7 +1103,11 @@ async function tweets(req, env, url) {
       const r = await env.DB.prepare("SELECT day, active, fresh FROM devices ORDER BY day DESC LIMIT 30").all();
       const t = await env.DB.prepare("SELECT SUM(fresh) AS n FROM devices").first();
       devices = { days: (r.results || []).reverse(), total: (t && t.n) || 0 };
-      const sp = await env.DB.prepare("SELECT k, n FROM dev_split WHERE day = ?").bind(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)).all().catch(() => ({ results: [] }));
+      // 날짜 골라 보기: body.day(지난 날)면 그날 나눠 보기, 아니면 오늘
+      const todayK = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const selDay = typeof b.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.day) && b.day < todayK ? b.day : todayK;
+      devices.sel = selDay;
+      const sp = await env.DB.prepare("SELECT k, n FROM dev_split WHERE day = ?").bind(selDay).all().catch(() => ({ results: [] }));
       devices.today = Object.fromEntries((sp.results || []).map((x) => [x.k, x.n]));
       // 나라별 누적: cc = 날짜별 합(기기·일, 같은 기기도 날마다 셈) · ccnew = 처음 온 기기 수(12/2부터 셈)
       const cs = await env.DB.prepare("SELECT k, SUM(n) AS n, MIN(day) AS d FROM dev_split WHERE k LIKE 'cc%' GROUP BY k").all().catch(() => ({ results: [] }));
