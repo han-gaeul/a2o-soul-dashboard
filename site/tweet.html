@@ -610,7 +610,10 @@
         const MODE = { app: "앱(홈 화면)", web: "브라우저", kakao: "카톡", instagram: "인스타", line: "라인", naver: "네이버", facebook: "페북", inapp: "기타 앱 안" };
         const modes = Object.entries(sp).filter(([k]) => k.startsWith("mode:")).sort((a, b) => b[1] - a[1]).map(([k, c]) => `${MODE[k.slice(5)] || k.slice(5)} ${pct(k)}%`);
         $("devs").querySelector("small").textContent += `\n오늘: 모바일 ${pct("type:mobile")}% · PC ${pct("type:pc")}% · 태블릿 ${pct("type:tablet")}%`
-          + (modes.length ? `\n여는 곳: ${modes.join(" · ")}` : "");
+          + (modes.length ? `\n여는 곳: ${modes.join(" · ")}` : "")
+          + (() => { const OSN = { ios: "아이폰·아이패드", android: "안드로이드", windows: "윈도우", mac: "맥", chromeos: "크롬북", linux: "리눅스", etc: "기타" };
+            const os = Object.entries(sp).filter(([k]) => k.startsWith("os:")).sort((a, b) => b[1] - a[1]).map(([k]) => `${OSN[k.slice(3)] || k.slice(3)} ${pct(k)}%`);
+            return os.length ? `\n운영체제: ${os.join(" · ")}` : ""; })();
         bars($("devs").querySelector(".trend"), v.slice(-7).map((x) => ({ d: x.day, v: x.active, sub: `새 ${n(x.fresh || 0)}\n다시 ${n(Math.max(0, x.active - (x.fresh || 0)))}`, ev: (EVD || {})[x.day] })), n);
         $("devs").hidden = $("devsSep").hidden = false;
         // 나라별: 오늘 · 누적(날마다 쓴 기기 합) · 새 기기(처음 온 기기, 기록 시작일부터) — 누적 많은 순 8개
