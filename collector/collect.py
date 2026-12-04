@@ -316,6 +316,15 @@ def detect_members(cfg, title):
     return [name for name, pat in cfg["member_patterns"].items() if re.search(pat, title, re.I)]
 
 
+def tag_mems(cfg, items):
+    """글 본문에서 멤버를 찾아 mems로 (1~5명일 때만 — 단체 글은 멤버 창에 안 넣음)."""
+    for x in items:
+        ms = detect_members(cfg, x.get("text") or "")
+        if 0 < len(ms) <= 5:
+            x["mems"] = ms
+    return items
+
+
 def is_short(title, duration_s):
     """쇼츠 추정: 60초 이하, 또는 3분 이하면서 제목에 #shorts."""
     if duration_s is None:
@@ -2384,7 +2393,7 @@ def build(cfg):
         "photos": photo_feed(cfg, registry, load_json("announcements.json", {})),
         "notice_posts": notice_feed(cfg, registry, load_json("announcements.json", {})),
         "media_posts": (mfeed := media_feed(cfg, media_state)),
-        "reels": ig_reels(registry, media_feed(cfg, media_state, limit=200, keep_video=True)),  # 릴스 링크 글은 매체 칸에선 빠지니 따로
+        "reels": tag_mems(cfg, ig_reels(registry, media_feed(cfg, media_state, limit=200, keep_video=True))),  # 릴스 링크 글은 매체 칸에선 빠지니 따로
         "spotify": spotify_summary(),
         "sales": __import__("sales").summary(),
         "radio_plays": __import__("radio").summary(),
@@ -2392,7 +2401,7 @@ def build(cfg):
         "spotify_country": __import__("spotify_country").summary(),
         "media_cams": media_cams(media_state),
         # 리트윗용: 매체·방송사 계정의 A2O SOUL 글 전부 (릴스·영상·유튜브 링크 글 포함)
-        "media_posts_tw": media_feed(cfg, media_state, keep_video=True),
+        "media_posts_tw": tag_mems(cfg, media_feed(cfg, media_state, keep_video=True)),
         "official_x": [{"url": m["permalink"], "at": kst_datetime(m["timestamp"])}
                        for k, m in sorted((load_json("announcements.json", {}).get("posts") or {}).items(), key=lambda kv: kv[1].get("timestamp") or "", reverse=True)
                        if k.startswith("x:") and "/a2o_soul/status/" in (m.get("permalink") or "").lower() and m.get("timestamp")][:20],

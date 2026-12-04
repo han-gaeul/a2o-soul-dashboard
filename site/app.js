@@ -1569,6 +1569,43 @@ if ("serviceWorker" in navigator) {
     };
   }
 
+  // 릴스 카드 · 매체 글 카드 (영상·공지 탭과 멤버 창이 같이 씀)
+  function reelCard(x) {
+    const iso = kstDate(x.at).toISOString();
+    let thumb = null;
+    if (x.thumb) {
+      const img = el("img", { src: x.thumb, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+      img.addEventListener("error", () => thumb.remove());
+      thumb = el("div", { class: "media-thumb reel-thumb" }, img, el("span", { class: "media-play", "aria-label": t("media_video") }, "▶"));
+    }
+    const stat = x.likes != null ? `♥ ${Number(x.likes).toLocaleString(locale)}` : "";
+    return el("a", { class: "media-card", href: x.url, target: "_blank", rel: "noopener" },
+      thumb,
+      el("div", { class: "media-body" },
+        el("div", { class: "ig-meta" }, el("b", {}, x.by),
+          ageHours(iso) <= NEW_HOURS ? el("span", { class: "chip chip-on" }, "NEW") : null,
+          el("span", { class: "muted" }, when(iso))),
+        el("div", { class: "media-text" }, x.text),
+        stat ? el("div", { class: "muted small" }, stat) : null));
+  }
+  function mpCard(x) {
+    const iso = kstDate(x.at).toISOString();
+    const src = (x.images || [])[0];
+    let thumb = null;
+    if (src) {
+      const img = el("img", { src, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+      img.addEventListener("error", () => thumb.remove());
+      thumb = el("div", { class: "media-thumb" }, img, x.video ? el("span", { class: "media-play", "aria-label": t("media_video") }, "▶") : null);
+    }
+    return el("a", { class: "media-card", href: x.url, target: "_blank", rel: "noopener" },
+      thumb,
+      el("div", { class: "media-body" },
+        el("div", { class: "ig-meta" }, el("b", {}, x.name),
+          ageHours(iso) <= NEW_HOURS ? el("span", { class: "chip chip-on" }, "NEW") : null,
+          el("span", { class: "muted" }, when(iso))),
+        el("div", { class: "media-text" }, x.text)));
+  }
+
   // ---------- 영상 탭: 인스타 릴스 (공식 + 매체가 X에 건 릴스 링크) ----------
   const reels = data.reels || [];
   if (reels.length) {
@@ -1587,24 +1624,7 @@ if ("serviceWorker" in navigator) {
         mb.addEventListener("click", () => { reelLimit += 12; drawReels(); });
         $("reels").after(mb);
       }
-      $("reels").replaceChildren(...shown.slice(0, reelLimit).map((x) => {
-        const iso = kstDate(x.at).toISOString();
-        let thumb = null;
-        if (x.thumb) {
-          const img = el("img", { src: x.thumb, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
-          img.addEventListener("error", () => thumb.remove());
-          thumb = el("div", { class: "media-thumb reel-thumb" }, img, el("span", { class: "media-play", "aria-label": t("media_video") }, "▶"));
-        }
-        const stat = x.likes != null ? `♥ ${Number(x.likes).toLocaleString(locale)}` : "";
-        return el("a", { class: "media-card", href: x.url, target: "_blank", rel: "noopener" },
-          thumb,
-          el("div", { class: "media-body" },
-            el("div", { class: "ig-meta" }, el("b", {}, x.by),
-              ageHours(iso) <= NEW_HOURS ? el("span", { class: "chip chip-on" }, "NEW") : null,
-              el("span", { class: "muted" }, when(iso))),
-            el("div", { class: "media-text" }, x.text),
-            stat ? el("div", { class: "muted small" }, stat) : null));
-      }));
+      $("reels").replaceChildren(...shown.slice(0, reelLimit).map(reelCard));
     };
     drawReels();
     $("reelsSec").hidden = false;
@@ -1621,23 +1641,7 @@ if ("serviceWorker" in navigator) {
         b.addEventListener("click", () => { acct = h; draw(); });
         return b;
       }));
-      $("mediaPosts").replaceChildren(...mposts.filter((x) => !acct || x.handle === acct).map((x) => {
-        const iso = kstDate(x.at).toISOString();
-        const src = (x.images || [])[0];
-        let thumb = null;
-        if (src) {
-          const img = el("img", { src, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
-          img.addEventListener("error", () => thumb.remove());
-          thumb = el("div", { class: "media-thumb" }, img, x.video ? el("span", { class: "media-play", "aria-label": t("media_video") }, "▶") : null);
-        }
-        return el("a", { class: "media-card", href: x.url, target: "_blank", rel: "noopener" },
-          thumb,
-          el("div", { class: "media-body" },
-            el("div", { class: "ig-meta" }, el("b", {}, x.name),
-              ageHours(iso) <= NEW_HOURS ? el("span", { class: "chip chip-on" }, "NEW") : null,
-              el("span", { class: "muted" }, when(iso))),
-            el("div", { class: "media-text" }, x.text)));
-      }));
+      $("mediaPosts").replaceChildren(...mposts.filter((x) => !acct || x.handle === acct).map(mpCard));
     };
     draw();
   } else {
@@ -1991,6 +1995,15 @@ if ("serviceWorker" in navigator) {
       });
       sections.push(el("section", { class: "dlg-sec", id: "dlg-photos" }, el("h3", {}, t("mem_photos_n", { n: myPh.length })), el("div", { class: "photo-grid mem-ph" }, ...cells)));
     }
+    // 릴스 · 매체 글 (본문에 이 멤버가 있는 것, 단체 글 제외)
+    const myReel = (data.reels || []).filter((x) => (x.mems || []).includes(m.name));
+    const head = (x) => String(x.text || "").replace(/\s+/g, " ").slice(0, 30);  // 같은 릴스를 X에 건 글은 매체 칸에서 빼기
+    const reelKeys = new Set(myReel.flatMap((x) => [x.url, head(x)]));
+    const myPress = (data.media_posts_tw || []).filter((x) => (x.mems || []).includes(m.name) && !reelKeys.has(x.url) && !reelKeys.has(head(x)));
+    for (const [key, label, list, card] of [["reels", "mem_reels_n", myReel, reelCard], ["press", "mem_press_n", myPress, mpCard]]) {
+      if (list.length) sections.push(el("section", { class: "dlg-sec", id: `dlg-${key}` }, el("h3", {}, t(label, { n: list.length })),
+        el("div", { class: `media-grid mem-media${key === "reels" ? " reels-grid" : ""}` }, ...list.slice(0, 12).map(card))));
+    }
     // 더 찾아보기: 데뷔 전 이름(별칭)까지 넣어 유튜브·빌리빌리 검색 (연습실·커버 영상 등 사이트에 없는 것)
     {
       const names = [m.name, (m.aliases || [])[0]].filter(Boolean);
@@ -2020,13 +2033,32 @@ if ("serviceWorker" in navigator) {
       ext(`https://namu.wiki/w/${encodeURIComponent(`${m.ko}(A2O SOUL)`)}`, "namu.wiki")));
     // 맨 위 바로가기: 직캠 · 콘텐츠 · 사진 · 포카 · 인스타 (있는 것만, 누르면 그 칸으로)
     const jumps = [["fancams", `🎥 ${t("fancams_n", { n: m.fancams.length })}`, m.fancams.length], ["content", `📺 ${t("mem_content_n", { n: myVid.length })}`, myVid.length],
-      ["photos", `📸 ${t("mem_photos_n", { n: myPh.length })}`, myPh.length], ["pc", `🃏 ${t("photocards")} ${myPc.length}`, myPc.length],
+      ["photos", `📸 ${t("mem_photos_n", { n: myPh.length })}`, myPh.length], ["reels", `🎬 ${t("mem_reels_n", { n: myReel.length })}`, myReel.length],
+      ["press", `📰 ${t("mem_press_n", { n: myPress.length })}`, myPress.length], ["pc", `🃏 ${t("photocards")} ${myPc.length}`, myPc.length],
       ["ig", `📷 ${t("ig_mentions", { n: (m.ig_mentions || []).length })}`, (m.ig_mentions || []).length]].filter((x) => x[2]);
     if (jumps.length >= 2) sections.unshift(el("nav", { class: "mem-jump" }, ...jumps.map(([k, lab]) => {
       const b = el("button", { type: "button" }, lab);
       b.addEventListener("click", () => $(`dlg-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
       return b;
     })));
+    // 최근 활동 3개 (직캠·콘텐츠·사진·릴스·매체 글 중 최신) + 생일 D-day — 맨 위
+    const yt = (v) => `https://www.youtube.com/watch?v=${v.id}`;
+    const recent = [
+      ...m.fancams.map((v) => ["🎥", v.title, v.published_at, yt(v)]), ...myVid.map((v) => ["📺", v.title, v.published_at, yt(v)]),
+      ...myPh.map((x) => ["📸", x.text && x.text !== "[📸]" ? x.text : t("mem_photo"), x.at && kstDate(x.at).toISOString(), x.url]),
+      ...myReel.map((x) => ["🎬", x.text, kstDate(x.at).toISOString(), x.url]), ...myPress.map((x) => ["📰", x.text, kstDate(x.at).toISOString(), x.url]),
+    ].filter((r) => r[2] && r[3]).sort((a, b) => (a[2] < b[2] ? 1 : -1)).filter((r, i, a) => a.findIndex((q) => q[3] === r[3]) === i).slice(0, 3);
+    const top = [];
+    if (/^\d{2}-\d{2}$/.test(m.birthday || "")) {
+      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      let y = +today.slice(0, 4), dd = Math.round((Date.parse(`${y}-${m.birthday}`) - Date.parse(today)) / 864e5);
+      if (dd < 0) dd = Math.round((Date.parse(`${y + 1}-${m.birthday}`) - Date.parse(today)) / 864e5);
+      top.push(el("div", { class: "mem-bday" }, dd === 0 ? t("mem_bday_today") : t("mem_bday_dd", { n: dd })));
+    }
+    if (recent.length) top.push(el("div", { class: "mem-recent" }, el("h3", {}, t("mem_recent")),
+      ...recent.map(([ic, title, iso, url]) => el("a", { href: url, target: "_blank", rel: "noopener" },
+        el("span", { class: "mr-ic" }, ic), el("span", { class: "mr-t" }, String(title || "").split("\n")[0]), el("span", { class: "muted mr-w" }, when(iso))))));
+    sections.splice(sections[0]?.classList?.contains("mem-jump") ? 1 : 0, 0, ...top);
     $("dlgBody").replaceChildren(...sections);
     if (route()[0] !== "member" || route()[1] !== m.name) history.replaceState(null, "", `#member/${encodeURIComponent(m.name)}`);
     dlg.showModal();
