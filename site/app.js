@@ -2521,7 +2521,24 @@ if ("serviceWorker" in navigator) {
       return b;
     }));
   } else {
-    $("bdayCard").remove();
+    // 다음 생일 카운트다운 (같은 날 생일이면 같이)
+    const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10), y = +today.slice(0, 4);
+    const ddOf = (md) => { let d = Math.round((Date.parse(`${y}-${md}`) - Date.parse(today)) / 864e5); if (d < 0) d = Math.round((Date.parse(`${y + 1}-${md}`) - Date.parse(today)) / 864e5); return d; };
+    const withBd = data.members.filter((m) => /^\d{2}-\d{2}$/.test(m.birthday || ""));
+    const minD = Math.min(...withBd.map((m) => ddOf(m.birthday)));
+    const next = withBd.filter((m) => ddOf(m.birthday) === minD);
+    if (next.length && isFinite(minD)) {
+      $("bdayCard").classList.add("bday-next");
+      $("bdayCard").append(...next.map((m) => {
+        const b = el("button", { class: "bday-card", type: "button" },
+          m.photo ? el("img", { src: m.photo, alt: "" }) : null,
+          el("div", { class: "bday-main" }, el("div", { class: "bday-t" }, t("bday_next", { name: m.name })),
+            el("div", { class: "muted small" }, `${bdayText(m)} · ${t("bday_sub")}`)),
+          el("div", { class: "bday-dd" }, minD === 1 ? t("bday_tmr") : `D-${minD}`));
+        b.addEventListener("click", () => openMember(m));
+        return b;
+      }));
+    } else $("bdayCard").remove();
   }
 
   // ---------- 기록 (입덕 탭) ----------
