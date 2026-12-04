@@ -1969,115 +1969,114 @@ if ("serviceWorker" in navigator) {
     $("dlgTitle").replaceChildren(avatar(m, "avatar dlg-avatar"), el("span", {}, m.name),
       m.ko ? el("span", { class: "dlg-ko" }, m.ko) : null, star,
       shareBtn(() => share(`member/${m.name}`, `A2O SOUL ${m.name}`)));
-    const sections = [profile(m)];
-    for (const [key, label, list] of [["fancams", "fancams_n", m.fancams], ["predebut", "predebut_n", m.predebut]]) {
-      if (!list.length) continue;
-      sections.push(el("section", { class: "dlg-sec", id: `dlg-${key}` },
-        el("h3", {}, t(label, { n: list.length })),
-        el("div", { class: "videos" }, ...list.map((v) => videoCard(v, null)))));
+    // 생일 D-day는 이름 옆 작은 표시로
+    if (/^\d{2}-\d{2}$/.test(m.birthday || "")) {
+      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const y = +today.slice(0, 4);
+      let dd = Math.round((Date.parse(`${y}-${m.birthday}`) - Date.parse(today)) / 864e5);
+      if (dd < 0) dd = Math.round((Date.parse(`${y + 1}-${m.birthday}`) - Date.parse(today)) / 864e5);
+      $("dlgTitle").querySelector(".dlg-ko")?.after(el("span", { class: "dlg-bd", title: bdayText(m) }, dd === 0 ? "🎂 D-DAY" : `🎂 D-${dd}`));
     }
-    // 나온 콘텐츠 (MV·예능·라디오·쇼츠 중 제목에 이 멤버가 있는 것) · 공식 사진 (얼굴 인식·본문으로 이 멤버가 있는 것)
-    const myVid = (data.videos || []).filter((v) => (v.mems || []).includes(m.name));
-    // 직캠이 아닌 영상: 공식(A2O SOUL·A2O WORLD 채널) / 방송·매체 — 각 칸 안에서 전체·롱폼·쇼츠
-    const OFFICIAL_CH = new Set(["A2O SOUL", "A2O WORLD"]);
-    const myOff = myVid.filter((v) => OFFICIAL_CH.has(v.channel)), myExt = myVid.filter((v) => !OFFICIAL_CH.has(v.channel));
-    for (const [key, label, list] of [["official", "mem_official_n", myOff], ["media", "mem_media_n", myExt]]) {
-      if (!list.length) continue;
-      let fmt = "all", shownV = 6;
+    const PAGE_M = 8;  // 칸마다 처음엔 8개, '더 보기'로 8개씩
+    const head = (ico, text) => el("h3", { class: "mem-h" }, `${ico} ${text}`);
+    // 영상 칸 (직캠·데뷔 전·공식·방송매체 공통): 롱폼·쇼츠가 둘 다 있으면 길이 탭
+    const vidSec = (key, ico, title, list) => {
+      let fmt = "all", shown = PAGE_M;
       const grid = el("div", { class: "videos" });
-      const moreV = el("button", { type: "button", class: "more" }, t("more"));
+      const more = el("button", { type: "button", class: "more" }, t("more"));
       const nL = list.filter((v) => !v.short).length, nS = list.length - nL;
       const tabs = nL && nS ? el("div", { class: "filters filter-row mem-fmt" }) : null;
-      const cur_ = () => list.filter((v) => fmt === "all" || (fmt === "short") === !!v.short);
-      const drawV = () => {
-        const l = cur_();
-        grid.replaceChildren(...l.slice(0, shownV).map((v) => videoCard(v, null)));
-        moreV.hidden = l.length <= shownV;
+      const draw = () => {
+        const l = list.filter((v) => fmt === "all" || (fmt === "short") === !!v.short);
+        grid.replaceChildren(...l.slice(0, shown).map((v) => videoCard(v, null)));
+        more.hidden = l.length <= shown;
         if (tabs) tabs.replaceChildren(...[["all", list.length], ["long", nL], ["short", nS]].map(([k, c]) => {
           const bt = el("button", { type: "button", class: k === fmt ? "on" : "", "aria-pressed": String(k === fmt) }, `${t(`fmt.${k}`)} ${c}`);
-          bt.addEventListener("click", () => { fmt = k; shownV = 6; drawV(); });
+          bt.addEventListener("click", () => { fmt = k; shown = PAGE_M; draw(); });
           return bt;
         }));
       };
-      moreV.addEventListener("click", () => { shownV += 6; drawV(); });
-      drawV();
-      sections.push(el("section", { class: "dlg-sec", id: `dlg-${key}` }, el("h3", {}, t(label, { n: list.length })), tabs, grid, moreV));
-    }
-    const myPh = (data.photos || []).filter((x) => (x.members || []).includes(m.name));
+      more.addEventListener("click", () => { shown += PAGE_M; draw(); });
+      draw();
+      return el("section", { class: "dlg-sec", id: `dlg-${key}` }, head(ico, title), tabs, grid, more);
+    };
+    const sections = [profile(m)];
+    if (m.fancams.length) sections.push(vidSec("fancams", "🎥", t("fancams_n", { n: m.fancams.length }), m.fancams));
+    // 직캠이 아닌 영상 (제목에 이 멤버, 5명 이하): 공식(A2O SOUL·A2O WORLD 채널) / 방송·매체
+    const myVid = (data.videos || []).filter((v) => (v.mems || []).includes(m.name));
+    const OFFICIAL_CH = new Set(["A2O SOUL", "A2O WORLD"]);
+    const myOff = myVid.filter((v) => OFFICIAL_CH.has(v.channel)), myExt = myVid.filter((v) => !OFFICIAL_CH.has(v.channel));
+    if (myOff.length) sections.push(vidSec("official", "💜", t("mem_official_n", { n: myOff.length }), myOff));
+    if (myExt.length) sections.push(vidSec("media", "📺", t("mem_media_n", { n: myExt.length }), myExt));
+    if (m.predebut.length) sections.push(vidSec("predebut", "🌱", t("predebut_n", { n: m.predebut.length }), m.predebut));
+    // 공식 사진: 같은 글을 X·인스타에 같이 올린 건 하나만 (X 쪽 — 인스타 이미지 주소는 기한이 있어서)
+    const phKey = (x) => `${String(x.text || "").split("\n")[0].trim()}|${x.n || 0}`;
+    const phAll = (data.photos || []).filter((x) => (x.members || []).includes(m.name));
+    const myPh = phAll.filter((x) => !(x.account === "ig" && phAll.some((y) => y.account === "x" && phKey(y) === phKey(x)
+      && Math.abs(kstDate(y.at) - kstDate(x.at)) <= 3600e3)));
     if (myPh.length) {
-      const cells = myPh.slice(0, 24).map((x) => {
-        const img = el("img", { src: x.src, alt: x.text || m.name, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
-        const a = el("a", { href: x.url, target: "_blank", rel: "noopener", title: `${x.at} · ${x.text || ""}` }, img);
-        img.addEventListener("error", () => a.remove());
-        return a;
-      });
-      sections.push(el("section", { class: "dlg-sec", id: "dlg-photos" }, el("h3", {}, t("mem_photos_n", { n: myPh.length })), el("div", { class: "photo-grid mem-ph" }, ...cells)));
+      let shown = 12;
+      const grid = el("div", { class: "photo-grid mem-ph" });
+      const more = el("button", { type: "button", class: "more" }, t("more"));
+      const draw = () => {
+        grid.replaceChildren(...myPh.slice(0, shown).map((x) => {
+          const img = el("img", { src: x.src, alt: x.text || m.name, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+          const a = el("a", { href: x.url, target: "_blank", rel: "noopener", title: `${x.at} · ${x.text || ""}` }, img);
+          img.addEventListener("error", () => a.remove());
+          return a;
+        }));
+        more.hidden = myPh.length <= shown;
+      };
+      more.addEventListener("click", () => { shown += 12; draw(); });
+      draw();
+      sections.push(el("section", { class: "dlg-sec", id: "dlg-photos" }, head("📸", t("mem_photos_n", { n: myPh.length })), grid, more));
     }
     // 릴스 · 매체 글 (본문에 이 멤버가 있는 것, 단체 글 제외)
     const myReel = (data.reels || []).filter((x) => (x.mems || []).includes(m.name));
-    const head = (x) => String(x.text || "").replace(/\s+/g, " ").slice(0, 30);  // 같은 릴스를 X에 건 글은 매체 칸에서 빼기
-    const reelKeys = new Set(myReel.flatMap((x) => [x.url, head(x)]));
-    const myPress = (data.media_posts_tw || []).filter((x) => (x.mems || []).includes(m.name) && !reelKeys.has(x.url) && !reelKeys.has(head(x)));
-    for (const [key, label, list, card] of [["reels", "mem_reels_n", myReel, reelCard], ["press", "mem_press_n", myPress, mpCard]]) {
-      if (list.length) sections.push(el("section", { class: "dlg-sec", id: `dlg-${key}` }, el("h3", {}, t(label, { n: list.length })),
+    const headTxt = (x) => String(x.text || "").replace(/\s+/g, " ").slice(0, 30);  // 같은 릴스를 X에 건 글은 매체 칸에서 빼기
+    const reelKeys = new Set(myReel.flatMap((x) => [x.url, headTxt(x)]));
+    const myPress = (data.media_posts_tw || []).filter((x) => (x.mems || []).includes(m.name) && !reelKeys.has(x.url) && !reelKeys.has(headTxt(x)));
+    for (const [key, ico, label, list, card] of [["reels", "🎬", "mem_reels_n", myReel, reelCard], ["press", "📰", "mem_press_n", myPress, mpCard]]) {
+      if (list.length) sections.push(el("section", { class: "dlg-sec", id: `dlg-${key}` }, head(ico, t(label, { n: list.length })),
         el("div", { class: `media-grid mem-media${key === "reels" ? " reels-grid" : ""}` }, ...list.slice(0, 12).map(card))));
-    }
-    // 더 찾아보기: 데뷔 전 이름(별칭)까지 넣어 유튜브·빌리빌리 검색 (연습실·커버 영상 등 사이트에 없는 것)
-    {
-      const names = [m.name, (m.aliases || [])[0]].filter(Boolean);
-      const q = encodeURIComponent(`A2O ${names.join(" ")}`);
-      sections.push(el("section", { class: "dlg-sec", id: "dlg-more" },
-        el("h3", {}, t("more_search")),
-        el("div", { class: "links small" },
-          ext(`https://www.youtube.com/results?search_query=${q}`, "YouTube ↗"),
-          ext(`https://search.bilibili.com/all?keyword=${q}`, "bilibili ↗"))));
     }
     const myPc = (data.photocards || []).filter((x) => x.member === m.name);
     if (myPc.length) {
       const cr = (data.info || {}).photocard_credit || {};
       sections.push(el("section", { class: "dlg-sec", id: "dlg-pc" },
-        el("h3", {}, `${t("photocards")} ${myPc.length}`),
+        head("🃏", `${t("photocards")} ${myPc.length}`),
         el("div", { class: "pc-grid" }, ...myPc.map((x, i) => pcBtn(x, myPc, i,
           el("span", { class: "pc-cap" }, el("b", { class: "pc-who" }, tc(x.version)), pcLbl(x.label))))),
         cr.url ? el("p", { class: "pf-src" }, t("pc_credit"), " ", ext(cr.url, cr.label || cr.url)) : null));
     }
     if ((m.ig_mentions || []).length) {
       sections.push(el("section", { class: "dlg-sec", id: "dlg-ig" },
-        el("h3", {}, t("ig_mentions", { n: m.ig_mentions.length })),
+        head("📷", t("ig_mentions", { n: m.ig_mentions.length })),
         el("div", { class: "ig-feed" }, ...m.ig_mentions.map((x) => igPost(x, false)))));
     }
-    // 출처는 맨 아래 작게
+    // 맨 아래: 더 찾아보기(데뷔 전 이름까지 넣어 유튜브·빌리빌리 검색) + 출처
+    {
+      const names = [m.name, (m.aliases || [])[0]].filter(Boolean);
+      const q = encodeURIComponent(`A2O ${names.join(" ")}`);
+      sections.push(el("section", { class: "dlg-sec", id: "dlg-more" },
+        head("🔎", t("more_search")),
+        el("div", { class: "links small" },
+          ext(`https://www.youtube.com/results?search_query=${q}`, "YouTube ↗"),
+          ext(`https://search.bilibili.com/all?keyword=${q}`, "bilibili ↗"))));
+    }
     sections.push(el("div", { class: "pf-src" }, t("source"),
       ext(`https://namu.wiki/w/${encodeURIComponent(`${m.ko}(A2O SOUL)`)}`, "namu.wiki")));
-    // 맨 위 바로가기: 직캠 · 콘텐츠 · 사진 · 포카 · 인스타 (있는 것만, 누르면 그 칸으로)
-    const jumps = [["fancams", `🎥 ${t("fancams_n", { n: m.fancams.length })}`, m.fancams.length], ["official", `💜 ${t("mem_official_n", { n: myOff.length })}`, myOff.length],
-      ["media", `📺 ${t("mem_media_n", { n: myExt.length })}`, myExt.length],
-      ["photos", `📸 ${t("mem_photos_n", { n: myPh.length })}`, myPh.length], ["reels", `🎬 ${t("mem_reels_n", { n: myReel.length })}`, myReel.length],
-      ["press", `📰 ${t("mem_press_n", { n: myPress.length })}`, myPress.length], ["pc", `🃏 ${t("photocards")} ${myPc.length}`, myPc.length],
-      ["ig", `📷 ${t("ig_mentions", { n: (m.ig_mentions || []).length })}`, (m.ig_mentions || []).length]].filter((x) => x[2]);
-    if (jumps.length >= 2) sections.unshift(el("nav", { class: "mem-jump" }, ...jumps.map(([k, lab]) => {
-      const b = el("button", { type: "button" }, lab);
+    // 맨 위 바로가기 (있는 것만, 누르면 그 칸으로)
+    const jumps = [["fancams", "🎥", t("fancams_n", { n: m.fancams.length }), m.fancams.length], ["official", "💜", t("mem_official_n", { n: myOff.length }), myOff.length],
+      ["media", "📺", t("mem_media_n", { n: myExt.length }), myExt.length], ["predebut", "🌱", t("predebut_n", { n: m.predebut.length }), m.predebut.length],
+      ["photos", "📸", t("mem_photos_n", { n: myPh.length }), myPh.length], ["reels", "🎬", t("mem_reels_n", { n: myReel.length }), myReel.length],
+      ["press", "📰", t("mem_press_n", { n: myPress.length }), myPress.length], ["pc", "🃏", `${t("photocards")} ${myPc.length}`, myPc.length],
+      ["ig", "📷", t("ig_mentions", { n: (m.ig_mentions || []).length }), (m.ig_mentions || []).length]].filter((x) => x[3]);
+    if (jumps.length >= 2) sections.unshift(el("nav", { class: "mem-jump" }, ...jumps.map(([k, ico, lab]) => {
+      const b = el("button", { type: "button" }, `${ico} ${lab}`);
       b.addEventListener("click", () => $(`dlg-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
       return b;
     })));
-    // 최근 활동 3개 (직캠·콘텐츠·사진·릴스·매체 글 중 최신) + 생일 D-day — 맨 위
-    const yt = (v) => `https://www.youtube.com/watch?v=${v.id}`;
-    const recent = [
-      ...m.fancams.map((v) => ["🎥", v.title, v.published_at, yt(v)]), ...myVid.map((v) => ["📺", v.title, v.published_at, yt(v)]),
-      ...myPh.map((x) => ["📸", x.text && x.text !== "[📸]" ? x.text : t("mem_photo"), x.at && kstDate(x.at).toISOString(), x.url]),
-      ...myReel.map((x) => ["🎬", x.text, kstDate(x.at).toISOString(), x.url]), ...myPress.map((x) => ["📰", x.text, kstDate(x.at).toISOString(), x.url]),
-    ].filter((r) => r[2] && r[3]).sort((a, b) => (a[2] < b[2] ? 1 : -1)).filter((r, i, a) => a.findIndex((q) => q[3] === r[3]) === i).slice(0, 3);
-    const top = [];
-    if (/^\d{2}-\d{2}$/.test(m.birthday || "")) {
-      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-      let y = +today.slice(0, 4), dd = Math.round((Date.parse(`${y}-${m.birthday}`) - Date.parse(today)) / 864e5);
-      if (dd < 0) dd = Math.round((Date.parse(`${y + 1}-${m.birthday}`) - Date.parse(today)) / 864e5);
-      top.push(el("div", { class: "mem-bday" }, dd === 0 ? t("mem_bday_today") : t("mem_bday_dd", { n: dd })));
-    }
-    if (recent.length) top.push(el("div", { class: "mem-recent" }, el("h3", {}, t("mem_recent")),
-      ...recent.map(([ic, title, iso, url]) => el("a", { href: url, target: "_blank", rel: "noopener" },
-        el("span", { class: "mr-ic" }, ic), el("span", { class: "mr-t" }, String(title || "").split("\n")[0]), el("span", { class: "muted mr-w" }, when(iso))))));
-    sections.splice(sections[0]?.classList?.contains("mem-jump") ? 1 : 0, 0, ...top);
     $("dlgBody").replaceChildren(...sections);
     if (route()[0] !== "member" || route()[1] !== m.name) history.replaceState(null, "", `#member/${encodeURIComponent(m.name)}`);
     dlg.showModal();
