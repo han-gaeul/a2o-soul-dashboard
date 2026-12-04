@@ -1980,28 +1980,42 @@ if ("serviceWorker" in navigator) {
     const PAGE_M = 8;  // 칸마다 처음엔 8개, '더 보기'로 8개씩
     const head = (ico, text) => el("h3", { class: "mem-h" }, `${ico} ${text}`);
     // 영상 칸 (직캠·데뷔 전·공식·방송매체 공통): 롱폼·쇼츠가 둘 다 있으면 길이 탭
-    const vidSec = (key, ico, title, list) => {
-      let fmt = "all", shown = PAGE_M;
-      const grid = el("div", { class: "videos" });
+    // 거르기 칸: rows = [[[키, 이름, 조건], …], …] — 줄마다 하나 고름(맨 앞 '전체'), 고를 게 2개 이상인 줄만 보임
+    const filtSec = (key, ico, title, list, rows, render, page, gridCls) => {
+      const sel = rows.map(() => "all");
+      let shown = page;
+      const grid = el("div", { class: gridCls });
       const more = el("button", { type: "button", class: "more" }, t("more"));
-      const nL = list.filter((v) => !v.short).length, nS = list.length - nL;
-      const tabs = nL && nS ? el("div", { class: "filters filter-row mem-fmt" }) : null;
+      const bars = rows.map(() => el("div", { class: "filters filter-row mem-fmt" }));
+      const pass = (v, skip) => rows.every((r, i) => i === skip || sel[i] === "all" || r.find((o) => o[0] === sel[i])[2](v));
       const draw = () => {
-        const l = list.filter((v) => fmt === "all" || (fmt === "short") === !!v.short);
-        grid.replaceChildren(...l.slice(0, shown).map((v) => videoCard(v, null)));
+        const l = list.filter((v) => pass(v, -1));
+        grid.replaceChildren(...l.slice(0, shown).map((v, i) => render(v, l, i)));
         more.hidden = l.length <= shown;
-        if (tabs) tabs.replaceChildren(...[["all", list.length], ["long", nL], ["short", nS]].map(([k, c]) => {
-          const bt = el("button", { type: "button", class: k === fmt ? "on" : "", "aria-pressed": String(k === fmt) }, `${t(`fmt.${k}`)} ${c}`);
-          bt.addEventListener("click", () => { fmt = k; shown = PAGE_M; draw(); });
-          return bt;
-        }));
+        rows.forEach((r, i) => {
+          const opts = r.map(([k, lab, fn]) => [k, lab, list.filter((v) => pass(v, i) && fn(v)).length]).filter((o) => o[2]);
+          bars[i].hidden = opts.length < 2;
+          bars[i].replaceChildren(...[["all", t("ev_all"), list.filter((v) => pass(v, i)).length], ...opts].map(([k, lab, c]) => {
+            const bt = el("button", { type: "button", class: k === sel[i] ? "on" : "", "aria-pressed": String(k === sel[i]) }, `${lab} ${c}`);
+            bt.addEventListener("click", () => { sel[i] = k; shown = page; draw(); });
+            return bt;
+          }));
+        });
       };
-      more.addEventListener("click", () => { shown += PAGE_M; draw(); });
+      more.addEventListener("click", () => { shown += page; draw(); });
       draw();
-      return el("section", { class: "dlg-sec", id: `dlg-${key}` }, head(ico, title), tabs, grid, more);
+      return el("section", { class: "dlg-sec", id: `dlg-${key}` }, head(ico, title), ...bars, grid, more);
     };
+    const LEN_ROW = [["long", t("fmt.long"), (v) => !v.short], ["short", t("fmt.short"), (v) => !!v.short]];
+    const vidSec = (key, ico, title, list, rows = [LEN_ROW]) => filtSec(key, ico, title, list, rows, (v) => videoCard(v, null), PAGE_M, "videos");
+    // 직캠: 종류(직캠·페이스캠·쇼츠/세로) × 방송별
+    const camKind = (v) => (v.short ? "short" : /페이스캠|얼빡|face ?cam/i.test(v.title) ? "face" : "cam");
+    const showOf = (v) => (v.show === "M2" && /MCOUNTDOWN|엠카/i.test(v.title) ? "엠카운트다운" : v.show || v.channel || "");
+    const camShows = [...new Set(m.fancams.map(showOf))].filter(Boolean);
+    const CAM_ROWS = [[["cam", t("mem_cam_cam"), (v) => camKind(v) === "cam"], ["face", t("mem_cam_face"), (v) => camKind(v) === "face"], ["short", t("mem_cam_short"), (v) => camKind(v) === "short"]],
+      camShows.map((sh) => [sh, tc(sh), (v) => showOf(v) === sh])];
     const sections = [profile(m)];
-    if (m.fancams.length) sections.push(vidSec("fancams", "🎥", t("fancams_n", { n: m.fancams.length }), m.fancams));
+    if (m.fancams.length) sections.push(vidSec("fancams", "🎥", t("fancams_n", { n: m.fancams.length }), m.fancams, CAM_ROWS));
     // 직캠이 아닌 영상 (제목에 이 멤버, 5명 이하): 공식(A2O SOUL·A2O WORLD 채널) / 방송·매체
     const myVid = (data.videos || []).filter((v) => (v.mems || []).includes(m.name));
     const OFFICIAL_CH = new Set(["A2O SOUL", "A2O WORLD"]);
@@ -2014,22 +2028,17 @@ if ("serviceWorker" in navigator) {
     const phAll = (data.photos || []).filter((x) => (x.members || []).includes(m.name));
     const myPh = phAll.filter((x) => !(x.account === "ig" && phAll.some((y) => y.account === "x" && phKey(y) === phKey(x)
       && Math.abs(kstDate(y.at) - kstDate(x.at)) <= 3600e3)));
-    if (myPh.length) {
-      let shown = 12;
-      const grid = el("div", { class: "photo-grid mem-ph" });
-      const more = el("button", { type: "button", class: "more" }, t("more"));
-      const draw = () => {
-        grid.replaceChildren(...myPh.slice(0, shown).map((x) => {
+    if (myPh.length) {  // 어디 올라온 사진인지 표시 + X·인스타·방송사로 거르기
+      const PH_SRC = { x: "X", ig: "Instagram", show: t("mem_ph_show") };
+      sections.push(filtSec("photos", "📸", t("mem_photos_n", { n: myPh.length }), myPh,
+        [Object.entries(PH_SRC).map(([k, lab]) => [k, lab, (x) => x.account === k])],
+        (x) => {
           const img = el("img", { src: x.src, alt: x.text || m.name, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
-          const a = el("a", { href: x.url, target: "_blank", rel: "noopener", title: `${x.at} · ${x.text || ""}` }, img);
+          const a = el("a", { href: x.url, target: "_blank", rel: "noopener", title: `${x.at} · ${x.text || ""}` }, img,
+            el("span", { class: `ph-acct ph-${x.account}` }, PH_SRC[x.account] || x.account));
           img.addEventListener("error", () => a.remove());
           return a;
-        }));
-        more.hidden = myPh.length <= shown;
-      };
-      more.addEventListener("click", () => { shown += 12; draw(); });
-      draw();
-      sections.push(el("section", { class: "dlg-sec", id: "dlg-photos" }, head("📸", t("mem_photos_n", { n: myPh.length })), grid, more));
+        }, 12, "photo-grid mem-ph"));
     }
     // 릴스 · 매체 글 (본문에 이 멤버가 있는 것, 단체 글 제외)
     const myReel = (data.reels || []).filter((x) => (x.mems || []).includes(m.name));
@@ -2041,13 +2050,13 @@ if ("serviceWorker" in navigator) {
         el("div", { class: `media-grid mem-media${key === "reels" ? " reels-grid" : ""}` }, ...list.slice(0, 12).map(card))));
     }
     const myPc = (data.photocards || []).filter((x) => x.member === m.name);
-    if (myPc.length) {
+    if (myPc.length) {  // 앨범·예판 특전·팬싸·럭드·방송별로 거르기
       const cr = (data.info || {}).photocard_credit || {};
-      sections.push(el("section", { class: "dlg-sec", id: "dlg-pc" },
-        head("🃏", `${t("photocards")} ${myPc.length}`),
-        el("div", { class: "pc-grid" }, ...myPc.map((x, i) => pcBtn(x, myPc, i,
-          el("span", { class: "pc-cap" }, el("b", { class: "pc-who" }, tc(x.version)), pcLbl(x.label))))),
-        cr.url ? el("p", { class: "pf-src" }, t("pc_credit"), " ", ext(cr.url, cr.label || cr.url)) : null));
+      const vers = [...new Set(myPc.map((x) => x.version))];
+      const sec = filtSec("pc", "🃏", `${t("photocards")} ${myPc.length}`, myPc, [vers.map((vv) => [vv, tc(vv), (x) => x.version === vv])],
+        (x, l, i) => pcBtn(x, l, i, el("span", { class: "pc-cap" }, el("b", { class: "pc-who" }, tc(x.version)), pcLbl(x.label))), 999, "pc-grid");
+      if (cr.url) sec.append(el("p", { class: "pf-src" }, t("pc_credit"), " ", ext(cr.url, cr.label || cr.url)));
+      sections.push(sec);
     }
     if ((m.ig_mentions || []).length) {
       sections.push(el("section", { class: "dlg-sec", id: "dlg-ig" },

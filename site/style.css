@@ -1367,7 +1367,12 @@ button.pc { min-width: 0; }
 
 /* 멤버 창: 바로가기 칩 · 공식 사진 격자 */
 #dlgBody .dlg-sec { scroll-margin-top: 84px; }
-.mem-fmt { margin: 0 0 10px; }
+.mem-fmt { margin: 0 0 8px; }
+.mem-fmt + .videos, .mem-fmt + .photo-grid, .mem-fmt + .pc-grid { margin-top: 10px; }
+.mem-ph a { position: relative; }
+.ph-acct { position: absolute; left: 6px; bottom: 6px; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; color: #fff; background: rgba(0,0,0,.66); }
+.ph-acct.ph-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+.ph-acct.ph-show { background: #2f6fde; }
 .mem-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
 .mem-jump button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip, var(--card)); color: var(--text); cursor: pointer; }
 .mem-ph { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }

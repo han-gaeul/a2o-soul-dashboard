@@ -325,11 +325,36 @@ def tag_mems(cfg, items):
     return items
 
 
-def is_short(title, duration_s):
-    """쇼츠 추정: 60초 이하, 또는 3분 이하면서 제목에 #shorts."""
-    if duration_s is None:
+VERTICAL = re.compile(r"세로|vertical|9\s*:\s*16", re.I)
+
+
+def is_short(title, duration_s, yt_short=None):
+    """쇼츠·세로 영상: 유튜브가 쇼츠로 올린 것(yt_short — /shorts/ 주소 확인), 제목에 세로·vertical,
+    확인 전이면 60초 이하 또는 3분 이하 + #shorts."""
+    if yt_short or VERTICAL.search(title or ""):
+        return True
+    if yt_short is False or duration_s is None:
         return False
     return duration_s <= 60 or (duration_s <= 180 and bool(re.search(r"#shorts?\b", title, re.I)))
+
+
+def check_yt_shorts(registry, limit=150):
+    """3분 이하 영상이 유튜브 쇼츠인지: youtube.com/shorts/ID 가 200이면 쇼츠, 일반 영상은 303으로 watch로 보냄 — 영상마다 한 번만"""
+    n = 0
+    for vid, reg in registry.get("videos", {}).items():
+        if n >= limit:
+            break
+        if "yt_short" in reg or not reg.get("duration_s") or reg["duration_s"] > 180:
+            continue
+        try:
+            r = requests.get(f"https://www.youtube.com/shorts/{vid}", allow_redirects=False, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+        except Exception:  # noqa: BLE001
+            break
+        if r.status_code in (200, 303, 302):
+            reg["yt_short"] = r.status_code == 200
+        n += 1
+    if n:
+        print(f"[쇼츠 확인] {n}개")
 
 
 def local_img(path):
@@ -1939,6 +1964,10 @@ def collect(cfg, rescan=False):
         print("[공지] X_BEARER_TOKEN 없음 — X 건너뜀")
     save_json("announcements.json", store)
 
+    try:
+        check_yt_shorts(registry)
+    except Exception as e:  # noqa: BLE001
+        print(f"[쇼츠 확인] 실패: {type(e).__name__}")
     registry["collected_at"] = now.isoformat(timespec="minutes")
     save_json("registry.json", registry)
     save_json("history.json", history)
@@ -2258,7 +2287,7 @@ def build(cfg):
             "views": value,
             "delta": delta,
             "points": pts,
-            "short": is_short(reg["title"], reg.get("duration_s")),
+            "short": is_short(reg["title"], reg.get("duration_s"), reg.get("yt_short")),
             "predebut": bool(cfg["debut_date"] and kst_date(reg.get("published_at")) < cfg["debut_date"]),
             "members": detect_members(cfg, reg["title"]),
             "series": next((name for name, pat in cfg["series"] if pat.search(reg["title"])), ""),
