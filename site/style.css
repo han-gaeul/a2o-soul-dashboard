@@ -1373,8 +1373,7 @@ button.pc { min-width: 0; }
 .mem-recent a { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; color: inherit; text-decoration: none; }
 .mem-recent .mr-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mem-recent .mr-w { font-size: 12px; white-space: nowrap; }
-.mem-sub + .mem-sub { margin-top: 14px; }
-.mem-sub h4 { font-size: 14px; margin: 4px 0 8px; color: var(--muted); }
+.mem-fmt { margin: 0 0 10px; }
 .mem-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
 .mem-jump button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip, var(--card)); color: var(--text); cursor: pointer; }
 .mem-ph { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
