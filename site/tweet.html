@@ -900,7 +900,12 @@
     try {
       const j = await call("/tweet/list", {});
       applyList(j, false);
-    } catch (e) { msg(e.message, true); if (!all.length) $("login").hidden = false; }
+    } catch (e) {
+      msg(e.message, true);
+      // 한 번 불러온 뒤엔 (1분마다 다시 불러오다) 잠깐 실패해도 비밀번호 칸을 다시 띄우지 않음 — 비밀번호가 틀렸을 때만
+      if (!$("status").hidden && !/비밀번호|401|403|unauthor/i.test(e.message)) return;
+      $("login").hidden = false;
+    }
   };
   const applyList = (j, cached) => {
     {
