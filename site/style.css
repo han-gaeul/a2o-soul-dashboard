@@ -344,11 +344,14 @@ header .head-right { margin-left: auto; }
 .era-row { margin-bottom: 10px; }
 
 /* 생일 카드 */
-.bday { background: linear-gradient(135deg, #ffe3ec, #efe7ff); }
+.bday { background: linear-gradient(135deg, #ffe3ec, #efe7ff); margin-bottom: 14px; }
+@media (prefers-color-scheme: dark) { .bday { background: linear-gradient(135deg, #3a2233, #2a2346); } }
 .bday-card { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left; cursor: pointer; color: inherit; padding: 0; }
 .bday-card + .bday-card { margin-top: 10px; }
 .bday-card img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
 .bday-t { font-size: 18px; font-weight: 800; }
+.bday-main { flex: 1; min-width: 0; }
+.bday-dd { font-size: 26px; font-weight: 900; color: var(--accent, #6c4cf5); white-space: nowrap; letter-spacing: -0.5px; }
 .arc-body .videos, .ep .videos { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 #cmpEp.sel { width: 100%; max-width: none; }
 
