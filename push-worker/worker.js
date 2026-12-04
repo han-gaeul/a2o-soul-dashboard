@@ -1100,45 +1100,44 @@ async function tweets(req, env, url) {
     else if (hist[hist.length - 1].n !== total) { hist[hist.length - 1].n = total; await env.SUBS.put("_substats", JSON.stringify(hist.slice(-120))); }
     let devices = null;  // 날짜별 기기 수 (사이트 /hit) — 표가 아직 없으면 null
     try {
-      const r = await env.DB.prepare("SELECT day, active, fresh FROM devices ORDER BY day DESC LIMIT 30").all();
-      const t = await env.DB.prepare("SELECT SUM(fresh) AS n FROM devices").first();
-      devices = { days: (r.results || []).reverse(), total: (t && t.n) || 0 };
-      // 날짜 골라 보기: body.day(지난 날)면 그날 나눠 보기, 아니면 오늘
+      // 쿼리를 한 번에(D1 batch) 보내서 왕복을 줄임 (하나씩 기다리면 새로고침이 느렸음)
       const todayK = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
       const selDay = typeof b.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.day) && b.day < todayK ? b.day : todayK;
-      devices.sel = selDay;
-      const sp = await env.DB.prepare("SELECT k, n FROM dev_split WHERE day = ?").bind(selDay).all().catch(() => ({ results: [] }));
-      devices.today = Object.fromEntries((sp.results || []).map((x) => [x.k, x.n]));
-      // 전날(고른 날의 하루 전) 나눠 보기 — 표에서 전날과 비교
       const prevDay = new Date(Date.parse(selDay) - 864e5).toISOString().slice(0, 10);
-      const pp = await env.DB.prepare("SELECT k, n FROM dev_split WHERE day = ?").bind(prevDay).all().catch(() => ({ results: [] }));
-      devices.prev = Object.fromEntries((pp.results || []).map((x) => [x.k, x.n]));
-      // 나라별 누적: cc = 날짜별 합(기기·일, 같은 기기도 날마다 셈) · ccnew = 처음 온 기기 수(12/2부터 셈)
-      const cs = await env.DB.prepare("SELECT k, SUM(n) AS n, MIN(day) AS d FROM dev_split WHERE k LIKE 'cc%' GROUP BY k").all().catch(() => ({ results: [] }));
-      devices.cc_total = Object.fromEntries((cs.results || []).map((x) => [x.k, x.n]));
-      devices.ccnew_from = (cs.results || []).filter((x) => x.k.startsWith("ccnew:")).reduce((m, x) => (!m || x.d < m ? x.d : m), "");
-      // 앱으로 비율은 앱 기록 시작일부터 같은 기간의 나라 합으로 나눔
-      devices.ccapp_from = (cs.results || []).filter((x) => x.k.startsWith("ccapp:")).reduce((m, x) => (!m || x.d < m ? x.d : m), "");
-      if (devices.ccapp_from) {
-        const ca = await env.DB.prepare("SELECT k, SUM(n) AS n FROM dev_split WHERE k LIKE 'cc:%' AND day >= ? GROUP BY k").bind(devices.ccapp_from).all().catch(() => ({ results: [] }));
+      const kd = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
+      const D = (q, ...a) => env.DB.prepare(q).bind(...a);
+      const res = await env.DB.batch([
+        D("SELECT day, active, fresh FROM devices ORDER BY day DESC LIMIT 30"),          // 0
+        D("SELECT SUM(fresh) AS n FROM devices"),                                         // 1
+        D("SELECT k, n FROM dev_split WHERE day = ?", selDay),                            // 2 고른 날 나눠 보기
+        D("SELECT k, n FROM dev_split WHERE day = ?", prevDay),                           // 3 전날
+        D("SELECT k, SUM(n) AS n, MIN(day) AS d FROM dev_split WHERE k LIKE 'cc%' GROUP BY k"), // 4 나라 누적
+        D("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? GROUP BY k", kd(6)),       // 5 7일
+        D("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? GROUP BY k", kd(29)),      // 6 30일
+        D("SELECT k, SUM(n) AS n FROM dev_split GROUP BY k"),                             // 7 전체
+        D("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? AND day < ? GROUP BY k", kd(13), kd(6)), // 8 그전 7일
+        D("SELECT MIN(day) AS d FROM dev_split"),                                         // 9
+        D("SELECT day, k, n FROM dev_split WHERE day >= ? AND (k LIKE 'vh:%' OR k LIKE 'hour:%')", kd(29)), // 10 시간대
+      ]);
+      const rows = (i) => (res[i] && res[i].results) || [];
+      const kv = (i) => Object.fromEntries(rows(i).map((x) => [x.k, x.n]));
+      devices = { days: rows(0).reverse(), total: (rows(1)[0] || {}).n || 0, sel: selDay };
+      devices.today = kv(2);
+      devices.prev = kv(3);
+      // 나라별 누적: cc = 날짜별 합(기기·일) · ccnew = 처음 온 기기 수
+      const cs = rows(4);
+      devices.cc_total = Object.fromEntries(cs.map((x) => [x.k, x.n]));
+      devices.ccnew_from = cs.filter((x) => x.k.startsWith("ccnew:")).reduce((m, x) => (!m || x.d < m ? x.d : m), "");
+      devices.ccapp_from = cs.filter((x) => x.k.startsWith("ccapp:")).reduce((m, x) => (!m || x.d < m ? x.d : m), "");
+      if (devices.ccapp_from) {  // 앱으로 비율은 앱 기록 시작일부터 같은 기간의 나라 합으로 나눔
+        const ca = await D("SELECT k, SUM(n) AS n FROM dev_split WHERE k LIKE 'cc:%' AND day >= ? GROUP BY k", devices.ccapp_from).all().catch(() => ({ results: [] }));
         devices.cc_since_app = Object.fromEntries((ca.results || []).map((x) => [x.k, x.n]));
       }
-      // 최근 7일 합 (언어·들어온 곳·며칠째·시각·탭)
-      const wk = new Date(Date.now() + 9 * 3600e3 - 6 * 864e5).toISOString().slice(0, 10);
-      const ws = await env.DB.prepare("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? GROUP BY k").bind(wk).all().catch(() => ({ results: [] }));
-      devices.week = Object.fromEntries((ws.results || []).map((x) => [x.k, x.n]));
-      // 기간 바꿔 보기(30일·전체) + 주간 요약(그전 7일)
-      const kd = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
-      const sums = async (q, ...a) => Object.fromEntries((((await env.DB.prepare(q).bind(...a).all().catch(() => ({ results: [] }))).results) || []).map((x) => [x.k, x.n]));
-      devices.month = await sums("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? GROUP BY k", kd(29));
-      devices.all = await sums("SELECT k, SUM(n) AS n FROM dev_split GROUP BY k");
-      devices.prev_week = await sums("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? AND day < ? GROUP BY k", kd(13), kd(6));
-      devices.all_from = ((await env.DB.prepare("SELECT MIN(day) AS d FROM dev_split").first().catch(() => null)) || {}).d || "";
-      // 날짜별 시간대 (최근 30일): 들어올 때마다(vh:) 기록이 있는 날은 그걸, 없으면 하루 처음 들어온 시각(hour:)
-      const hr = await env.DB.prepare("SELECT day, k, n FROM dev_split WHERE day >= ? AND (k LIKE 'vh:%' OR k LIKE 'hour:%')").bind(kd(29)).all().catch(() => ({ results: [] }));
+      devices.week = kv(5); devices.month = kv(6); devices.all = kv(7); devices.prev_week = kv(8);
+      devices.all_from = (rows(9)[0] || {}).d || "";
+      // 날짜별 시간대: 시간마다 vh(들어올 때마다)와 hour(하루 처음) 중 큰 값
       const hb = {};
-      for (const x of hr.results || []) { const t = (hb[x.day] ||= { vh: {}, first: {} }); t[x.k.startsWith("vh:") ? "vh" : "first"][x.k.split(":")[1]] = x.n; }
-      // 시간마다 더 큰 값 (들어올 때마다 세기 시작한 날은 그 전 시간이 하루 처음 들어온 시각으로 채워짐)
+      for (const x of rows(10)) { const t = (hb[x.day] ||= { vh: {}, first: {} }); t[x.k.startsWith("vh:") ? "vh" : "first"][x.k.split(":")[1]] = x.n; }
       devices.hours = Object.fromEntries(Object.entries(hb).map(([d, t]) => {
         const h = { ...t.first };
         for (const [k, n] of Object.entries(t.vh)) h[k] = Math.max(h[k] || 0, n);
@@ -1147,7 +1146,8 @@ async function tweets(req, env, url) {
     } catch (_) { /* 아직 기록 없음 */ }
     // 구글 검색어: 6시간 넘게 지났으면 새로 가져옴 (키 없으면 null)
     let gsc = await env.SUBS.get("_gsc", "json");
-    if (gscOn(env) && (!gsc || gsc.need || Date.now() - gsc.at > 6 * 3600e3)) gsc = await gscRefresh(env);
+    // 오래됐으면: 캐시가 있으면 먼저 보여 주고 뒤에서 새로 받음 (없거나 연결 필요면 기다림)
+    if (gscOn(env) && (!gsc || gsc.need || Date.now() - gsc.at > 6 * 3600e3)) { if (gsc && !gsc.need && REQ_CTX) REQ_CTX.waitUntil(gscRefresh(env)); else gsc = await gscRefresh(env); }
     // 날짜를 골랐으면 그날 검색어도 (KV에 6시간 캐시)
     if (gsc && !gsc.need && !gsc.error && typeof b.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.day)) {
       const ck = "_gsc_d:" + b.day;
@@ -1219,8 +1219,10 @@ async function tweets(req, env, url) {
   return json(req, { error: "not found" }, 404);
 }
 
+let REQ_CTX = null;
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
+    REQ_CTX = ctx;  // 응답 뒤에 할 일(waitUntil)용
     const arrived = Date.now();  // 모의 제출 연습(/ft): 요청이 도착한 시각 — 다른 일 하기 전에 먼저 잼
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });

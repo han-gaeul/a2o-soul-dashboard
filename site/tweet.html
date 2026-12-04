@@ -893,9 +893,17 @@
     if (!api || !$("key").value) return;
     const statsOn = store.get("tw_key") === $("key").value;
     if (statsOn) subStats();  // 비밀번호 맞는 걸 아는 경우 목록이랑 같이 불러오기
+    // 새로고침하면 지난번 목록을 먼저 바로 보여 주고(캐시), 새 목록이 오면 바꿈
+    if (!load.done) { load.done = true; try { const c = JSON.parse(store.get("tw_list") || "null"); if (c && statsOn) applyList(c, true); } catch (_) {} }
     try {
       const j = await call("/tweet/list", {});
-      store.set("tw_key", $("key").value);
+      try { store.set("tw_list", JSON.stringify(j)); } catch (_) {}
+      applyList(j, false);
+    } catch (e) { msg(e.message, true); if (!all.length) $("login").hidden = false; }
+  };
+  const applyList = (j, cached) => {
+    {
+      if (!cached) store.set("tw_key", $("key").value);
       $("login").hidden = true; $("status").hidden = false; $("vtabs").hidden = false;
       $("warn").replaceChildren();
       // 연결 상태: ✅ 새 계정 연결됨 / ⚠️ Cloudflare 시크릿 토큰 계정으로 올라감 / ❌ 없음
@@ -906,11 +914,11 @@
       $("disconnect").hidden = !j.connected;
       notiState();
       if (!j.ready) { const w = document.createElement("div"); w.className = "warn"; w.textContent = "X 계정이 아직 연결되지 않아서 올리기는 안 돼요 — '연결'을 눌러 올릴 계정으로 로그인해 주세요"; $("warn").append(w); }
-      if (!statsOn) subStats();
+      if (!cached && !statsOn) subStats();
       all = (j.drafts || []).sort((a, b) => b.at - a.at);
-      msg(back || "");
+      msg(cached ? "불러오는 중…" : back || "");
       draw();
-    } catch (e) { msg(e.message, true); $("login").hidden = false; }
+    }
   };
 
   // 종류별 탭 (전체 · 음방 · 영상 · 매체 …) — 고른 탭은 기억
