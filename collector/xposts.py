@@ -28,6 +28,24 @@ def _where(tag):
     return f"{at} {tag or ''}".strip()
 
 
+# X가 직접 센 날짜별 글 읽기 수 (콘솔 'Read'와 같은 값) — 비용 카드는 이걸 기준으로
+DAILY = {}
+
+
+def fetch_daily_usage(days=14):
+    """GET /2/usage/tweets → {'YYYY-MM-DD': 읽은 글 수}. 글을 돌려주는 요청이 아니라 과금 대상 아님."""
+    r = requests.get(f"{API}/usage/tweets", params={"days": days, "usage.fields": "daily_project_usage"}, timeout=30,
+                     headers={"Authorization": f"Bearer {os.environ['X_BEARER_TOKEN']}"})
+    r.raise_for_status()
+    out = {}
+    for u in ((r.json().get("data") or {}).get("daily_project_usage") or {}).get("usage") or []:
+        d = str(u.get("date") or "")[:10]
+        if d:
+            out[d] = int(u.get("usage") or 0)
+    DAILY.update(out)
+    return out
+
+
 def enabled():
     return bool(os.environ.get("X_BEARER_TOKEN"))
 
@@ -57,7 +75,7 @@ def _get(path, params=None, tag=None):
 @atexit.register
 def _report():
     """실행이 끝나면 사용량을 워커에 보냄 (초안 페이지에서만 보임). 크레딧이 처음 바닥나면 관리자 기기에 푸시."""
-    if not (USAGE["reads"] or USAGE["users"] or USAGE["err402"] or USAGE["ok"]):
+    if not (USAGE["reads"] or USAGE["users"] or USAGE["err402"] or USAGE["ok"] or DAILY):
         return
     priv = os.environ.get("VAPID_PRIVATE_KEY")
     if not priv:
@@ -65,7 +83,7 @@ def _report():
     try:
         import webpush
         api = "https://push.a2osoul-tracker.com"
-        r = requests.post(api + "/tweet/xstat", json={**USAGE, "inc": sum(INC.values())}, timeout=15,
+        r = requests.post(api + "/tweet/xstat", json={**USAGE, "inc": sum(INC.values()), "daily": DAILY}, timeout=15,
                           headers={"Authorization": f"Bearer {webpush._admin_token(priv)}"})
         r.raise_for_status()
         if r.json().get("alert"):  # 오늘 처음 402 → 관리자에게 알림

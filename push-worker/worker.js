@@ -1054,6 +1054,12 @@ async function tweets(req, env, url) {
     // 요청 수(ok)·딸려 온 것(inc: 사진·사용자 정보) — X 콘솔 'Read'가 글 수보다 훨씬 많아서 같이 기록
     t.req = (t.req || 0) + Math.max(0, Number(b.ok) || 0); t.inc = (t.inc || 0) + Math.max(0, Number(b.inc) || 0);
     x.days[day] = t;
+    // X가 직접 센 날짜별 읽기 수 (GET /2/usage/tweets, UTC 날짜) — 콘솔 'Read'와 같은 값
+    if (b.daily && typeof b.daily === "object") {
+      x.daily = x.daily || {};
+      for (const [d, n] of Object.entries(b.daily)) if (/^\d{4}-\d{2}-\d{2}$/.test(d)) x.daily[d] = Math.max(0, Number(n) || 0);
+      for (const k of Object.keys(x.daily).sort().slice(0, -30)) delete x.daily[k];
+    }
     for (const k of Object.keys(x.days).sort().slice(0, -14)) delete x.days[k];
     let alert = false;
     if (Number(b.err402) > 0) { alert = x.err_day !== day; if (!x.err_at) x.err_at = Date.now(); x.err_day = day; }
