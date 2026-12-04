@@ -305,7 +305,10 @@ if ("serviceWorker" in navigator) {
   function shortThumb(id) {
     const hq = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
     const sv = el("img", { class: "sv", src: `https://i.ytimg.com/vi/${encodeURIComponent(id)}/oardefault.jpg`, alt: "", loading: "lazy" });
-    sv.addEventListener("error", () => { if (sv.src !== hq) sv.src = hq; }, { once: true });
+    // 세로 썸네일이 없으면 유튜브가 오류 대신 120×90 회색 '…' 그림을 줌 → 그때도 hqdefault 가운데로
+    const fb = () => { if (sv.src !== hq) sv.src = hq; };
+    sv.addEventListener("error", fb);
+    sv.addEventListener("load", () => { if (sv.naturalWidth <= 120) fb(); });
     return [el("img", { class: "sv-bg", src: thumbUrl(id), alt: "", loading: "lazy", "aria-hidden": "true" }), sv];
   }
   function videoCard(v, chipText, ...extra) {
