@@ -1107,7 +1107,11 @@ async function tweets(req, env, url) {
     if (!hist.length || hist[hist.length - 1].d !== day) { hist.push({ d: day, n: total }); await env.SUBS.put("_substats", JSON.stringify(hist.slice(-120))); }
     else if (hist[hist.length - 1].n !== total) { hist[hist.length - 1].n = total; await env.SUBS.put("_substats", JSON.stringify(hist.slice(-120))); }
     let devices = null;  // 날짜별 기기 수 (사이트 /hit) — 표가 아직 없으면 null
-    try {
+    // D1 읽기 줄이기: 전체 기록을 여러 번 훑는 무거운 쿼리라 같은 날짜 요청은 3분 동안 재사용 (데이터 탭이 1분마다 다시 불러옴)
+    const dvKey = new Request(`https://push.a2osoul-tracker.com/_cache/devstats-${typeof b.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.day) ? b.day : "today"}`);
+    const dvHit = await caches.default.match(dvKey);
+    if (dvHit) devices = await dvHit.json().catch(() => null);
+    if (!devices) try {
       // 쿼리를 한 번에(D1 batch) 보내서 왕복을 줄임 (하나씩 기다리면 새로고침이 느렸음)
       const todayK = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
       const selDay = typeof b.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.day) && b.day < todayK ? b.day : todayK;
@@ -1151,6 +1155,7 @@ async function tweets(req, env, url) {
         for (const [k, n] of Object.entries(t.vh)) h[k] = Math.max(h[k] || 0, n);
         return [d, { kind: !Object.keys(t.vh).length ? "first" : Object.keys(t.first).every((k) => k in t.vh) ? "vh" : "mix", h }];
       }));
+      await caches.default.put(dvKey, new Response(JSON.stringify(devices), { headers: { "Cache-Control": "max-age=180" } }));
     } catch (_) { /* 아직 기록 없음 */ }
     // 구글 검색어: 6시간 넘게 지났으면 새로 가져옴 (키 없으면 null)
     let gsc = await env.SUBS.get("_gsc", "json");
