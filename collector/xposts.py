@@ -16,6 +16,8 @@ USAGE = {"reads": 0, "users": 0, "err402": 0, "ok": 0}  # ok: 성공한 호출 �
 INC = Counter()
 # 어디서 읽었는지 (부른 파일:줄 · 계정/검색어 앞부분) → 읽은 글 수. 로그에만 찍음 (비용 줄일 곳 찾기용)
 BY = Counter()
+# 요청 수 (부른 곳별) — X 콘솔 'Read'가 우리가 센 글 수보다 훨씬 많아서, 요청 단위로 세는지 확인용
+REQ = Counter()
 
 
 def _where(tag):
@@ -37,6 +39,7 @@ def _get(path, params=None, tag=None):
         USAGE["err402"] += 1
     r.raise_for_status()
     USAGE["ok"] += 1
+    REQ[_where(tag or (params or {}).get("query", "")[:30]).split(" ")[0]] += 1
     j = r.json()
     if path.startswith("/users/by/"):
         USAGE["users"] += 1
@@ -69,6 +72,7 @@ def _report():
             webpush.alert_admin(api, priv, "⚠️ X 크레딧 부족", "수집·자동 글이 멈췄어요 — console.x.com에서 충전해 주세요")
         print(f"[X] 사용량 기록: 글 {USAGE['reads']} · 사용자 조회 {USAGE['users']}" + (f" · 402 {USAGE['err402']}" if USAGE["err402"] else ""))
         print("[X] 딸려 온 것: " + " · ".join(f"{k} {v}" for k, v in sorted(INC.items())) if INC else "[X] 딸려 온 것: 없음")
+        print("[X] 요청 수: " + " · ".join(f"{k} {v}" for k, v in REQ.most_common()) + f" (합 {sum(REQ.values())})")
         for k, n in BY.most_common():
             if n:
                 print(f"[X] 읽음 {n:>4} · {k}")

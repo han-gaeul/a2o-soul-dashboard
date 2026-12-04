@@ -1516,7 +1516,14 @@ def collect(cfg, rescan=False):
             sales.run(xposts)
     except Exception as e:  # noqa: BLE001
         print(f"[판매량] 실패: {str(e)[:120]}")
-    if xposts.enabled():
+    # X 읽기 줄이기: 새벽(1~7시 KST)엔 X 수집을 30분에 한 번만 (X는 요청마다 읽기로 과금돼 10분마다 다 돌면 하루 1,500건 넘음)
+    xgate = store.setdefault("x_gate", {})
+    x_night = 1 <= now.hour < 7
+    x_turn = not x_night or not xgate.get("at") or now - datetime.fromisoformat(xgate["at"]) >= timedelta(minutes=30)
+    if xposts.enabled() and not x_turn:
+        print(f"[X] 새벽이라 건너뜀 (마지막 {xgate.get('at')})")
+    if xposts.enabled() and x_turn:
+        xgate["at"] = now.isoformat(timespec="minutes")
         xstate = store.setdefault("x", {})
         for username in cfg["x"]:
             st = xstate.setdefault(username, {})
