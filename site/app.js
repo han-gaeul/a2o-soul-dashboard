@@ -1987,7 +1987,7 @@ if ("serviceWorker" in navigator) {
         const drawV = () => { grid.replaceChildren(...list.slice(0, shownV).map((v) => videoCard(v, null))); moreV.hidden = list.length <= shownV; };
         moreV.addEventListener("click", () => { shownV += 6; drawV(); });
         drawV();
-        return el("div", { class: "mem-sub" }, el("h4", {}, `${label} ${list.length}`), grid, moreV);
+        return el("div", { class: "mem-sub", id: `dlg-content-${list[0].short ? "short" : "long"}` }, el("h4", {}, `${label} ${list.length}`), grid, moreV);
       };
       sections.push(el("section", { class: "dlg-sec", id: "dlg-content" }, el("h3", {}, t("mem_content_n", { n: myVid.length })),
         part(myVid.filter((v) => !v.short), t("fmt.long")), part(myVid.filter((v) => v.short), t("fmt.short"))));
@@ -2039,7 +2039,8 @@ if ("serviceWorker" in navigator) {
     sections.push(el("div", { class: "pf-src" }, t("source"),
       ext(`https://namu.wiki/w/${encodeURIComponent(`${m.ko}(A2O SOUL)`)}`, "namu.wiki")));
     // 맨 위 바로가기: 직캠 · 콘텐츠 · 사진 · 포카 · 인스타 (있는 것만, 누르면 그 칸으로)
-    const jumps = [["fancams", `🎥 ${t("fancams_n", { n: m.fancams.length })}`, m.fancams.length], ["content", `📺 ${t("mem_content_n", { n: myVid.length })}`, myVid.length],
+    const jumps = [["fancams", `🎥 ${t("fancams_n", { n: m.fancams.length })}`, m.fancams.length], ["content-long", `📺 ${t("fmt.long")} ${myVid.filter((v) => !v.short).length}`, myVid.filter((v) => !v.short).length],
+      ["content-short", `📱 ${t("fmt.short")} ${myVid.filter((v) => v.short).length}`, myVid.filter((v) => v.short).length],
       ["photos", `📸 ${t("mem_photos_n", { n: myPh.length })}`, myPh.length], ["reels", `🎬 ${t("mem_reels_n", { n: myReel.length })}`, myReel.length],
       ["press", `📰 ${t("mem_press_n", { n: myPress.length })}`, myPress.length], ["pc", `🃏 ${t("photocards")} ${myPc.length}`, myPc.length],
       ["ig", `📷 ${t("ig_mentions", { n: (m.ig_mentions || []).length })}`, (m.ig_mentions || []).length]].filter((x) => x[2]);
