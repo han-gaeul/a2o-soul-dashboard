@@ -1978,14 +1978,19 @@ if ("serviceWorker" in navigator) {
     }
     // 나온 콘텐츠 (MV·예능·라디오·쇼츠 중 제목에 이 멤버가 있는 것) · 공식 사진 (얼굴 인식·본문으로 이 멤버가 있는 것)
     const myVid = (data.videos || []).filter((v) => (v.mems || []).includes(m.name));
-    if (myVid.length) {
-      let shownV = 6;
-      const grid = el("div", { class: "videos" });
-      const moreV = el("button", { type: "button", class: "more" }, t("more"));
-      const drawV = () => { grid.replaceChildren(...myVid.slice(0, shownV).map((v) => videoCard(v, null))); moreV.hidden = myVid.length <= shownV; };
-      moreV.addEventListener("click", () => { shownV += 6; drawV(); });
-      drawV();
-      sections.push(el("section", { class: "dlg-sec", id: "dlg-content" }, el("h3", {}, t("mem_content_n", { n: myVid.length })), grid, moreV));
+    if (myVid.length) {  // 롱폼 · 쇼츠 나눠서 (각각 6개씩 더 보기)
+      const part = (list, label) => {
+        if (!list.length) return null;
+        let shownV = 6;
+        const grid = el("div", { class: "videos" });
+        const moreV = el("button", { type: "button", class: "more" }, t("more"));
+        const drawV = () => { grid.replaceChildren(...list.slice(0, shownV).map((v) => videoCard(v, null))); moreV.hidden = list.length <= shownV; };
+        moreV.addEventListener("click", () => { shownV += 6; drawV(); });
+        drawV();
+        return el("div", { class: "mem-sub" }, el("h4", {}, `${label} ${list.length}`), grid, moreV);
+      };
+      sections.push(el("section", { class: "dlg-sec", id: "dlg-content" }, el("h3", {}, t("mem_content_n", { n: myVid.length })),
+        part(myVid.filter((v) => !v.short), t("fmt.long")), part(myVid.filter((v) => v.short), t("fmt.short"))));
     }
     const myPh = (data.photos || []).filter((x) => (x.members || []).includes(m.name));
     if (myPh.length) {
