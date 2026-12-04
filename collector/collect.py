@@ -1852,17 +1852,17 @@ def collect(cfg, rescan=False):
         if not vst.get("at") or now - datetime.fromisoformat(vst["at"]) >= (timedelta(minutes=10) if on_air else timedelta(minutes=30)):
             vst["at"] = now.isoformat(timespec="minutes")
             hits = []
-            for u in cfg["x_vote_accounts"]:
-                st = vst.setdefault(u, {})
-                try:
-                    if not st.get("id"):  # setdefault는 인자를 매번 계산해서 사용자 조회($0.01)가 매번 나갔음
-                        st["id"] = xposts.user_id(u)
-                    posts = xposts.fetch_posts(st["id"], u, since_id=st.get("since_id"), first_limit=10)
-                except Exception as e:  # noqa: BLE001
-                    print(f"[투표 이미지] @{u} 조회 실패: {str(e)[:100]}")
-                    continue
-                if posts:
-                    st["since_id"] = max(posts, key=lambda p_: int(p_["tweet_id"]))["tweet_id"]
+            # 계정마다 타임라인을 부르면 요청이 계정 수(12)만큼 나감 — X는 요청마다 과금 → from: 검색 한 번으로 묶음
+            try:
+                q_ = "(" + " OR ".join("from:" + u for u in cfg["x_vote_accounts"]) + ") -is:retweet -is:reply"
+                allp = xposts.search_posts(q_, since_id=vst.get("since"), max_results=50 if vst.get("since") else 100, media=True)
+                if allp:
+                    vst["since"] = max(allp, key=lambda p_: int(p_["tweet_id"]))["tweet_id"]
+            except Exception as e:  # noqa: BLE001
+                print(f"[투표 이미지] 검색 실패: {str(e)[:100]}")
+                allp = []
+            low = {u.lower(): u for u in cfg["x_vote_accounts"]}
+            for u, posts in ((low.get((p_.get("author") or "").lower(), p_.get("author") or ""), [p_]) for p_ in allp):
                 for p_ in posts:
                     c_ = p_["caption"]
                     mt = MEMBER_TAG.search(c_)
