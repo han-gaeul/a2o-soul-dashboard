@@ -629,7 +629,15 @@
       const h = s.history || [], hi = DAY && h.some((x) => x.d === DAY) ? h.findIndex((x) => x.d === DAY) : h.length - 1;
       const cur = DAY && hi >= 0 && h[hi] ? h[hi].n : s.total, prev = hi > 0 ? h[hi - 1] : null;
       kpi("subs", "🔔 알림 구독", `${cur}명`, prev ? diff(cur, prev.n, "명") : "", prev ? (cur >= prev.n ? "up" : "down") : "");
-      setStat("subs", "", "📊", `알림 구독 ${cur}명${DAY ? ` (${TL})` : ""}${prev ? ` (전날보다 ${cur - prev.n >= 0 ? "+" : ""}${cur - prev.n})` : ""}`, `${tp}\n${lg}${DAY ? "\n주제·언어는 지금 기준" : ""}`);
+      // 어디서 늘고 줄었나: 새 구독·해지·만료(그날 기록) + 주제·언어별 전날 대비 (12/4부터 기록)
+      const dK = DAY || (h[hi] && h[hi].d) || "", ev = (s.subev || {})[dK] || {};
+      const evL = [ev.add ? `새 구독 +${ev.add}` : "", ev.del ? `해지 -${ev.del}` : "", ev.gone ? `만료 정리 -${ev.gone}` : "", ev.chg ? `주제 바꿈 ${ev.chg}` : ""].filter(Boolean).join(" · ");
+      const curT = DAY && h[hi] && h[hi].t ? h[hi].t : s.topics, curL = DAY && h[hi] && h[hi].l ? h[hi].l : s.langs;
+      const dd = (a, b, nm) => Object.keys({ ...a, ...b }).map((k) => [k, (a[k] || 0) - (b[k] || 0)]).filter(([, d]) => d).sort((x, y) => y[1] - x[1]).map(([k, d]) => `${nm(k)} ${d > 0 ? "+" : ""}${d}`).join(" · ");
+      const lN = (k) => LANGN[k] || k;
+      const chgT = prev && prev.t ? dd(curT, prev.t, (k) => TOPIC[k] || k) : "", chgL = prev && prev.l ? dd(curL, prev.l, lN) : "";
+      const delta = [evL && `${TL}: ${evL}`, chgT && `주제 전날 대비: ${chgT}`, chgL && `언어 전날 대비: ${chgL}`].filter(Boolean).join("\n");
+      setStat("subs", "", "📊", `알림 구독 ${cur}명${DAY ? ` (${TL})` : ""}${prev ? ` (전날보다 ${cur - prev.n >= 0 ? "+" : ""}${cur - prev.n})` : ""}`, `${tp}\n${lg}${delta ? "\n" + delta : ""}${DAY && !(h[hi] && h[hi].t) ? "\n주제·언어는 지금 기준" : ""}`);
       const st = $("subs").querySelector(".trend");
       if (h.length > 1) bars(st, h.slice(-7).map((x) => ({ d: x.d, v: x.n })), String);
       else { st.className = "trend note"; st.textContent = "오늘부터 날짜별로 기록해요"; }

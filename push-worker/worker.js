@@ -447,6 +447,15 @@ const b64uStr = (str) => b64url(new TextEncoder().encode(str));
 //   콜백 https://push.a2osoul-tracker.com/tweet/gsc_callback (조직 정책으로 서비스 계정 키를 못 만들 때)
 // 방법 ②: 서비스 계정 키 JSON을 비밀 GSC_KEY로
 const gscOn = (env) => !!(env.GSC_KEY || env.GSC_CLIENT_ID);
+// 알림 구독 변화 기록 (KST 날짜별): add 새 구독 · del 직접 해지 · gone 만료돼 정리 · chg 주제 바꿈
+async function subEvent(env, kind, n = 1) {
+  const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const ev = (await env.SUBS.get("_subev", "json")) || {};
+  const t = (ev[day] ||= {});
+  t[kind] = (t[kind] || 0) + n;
+  for (const k of Object.keys(ev).sort().slice(0, -60)) delete ev[k];
+  await env.SUBS.put("_subev", JSON.stringify(ev));
+}
 async function gscConnectUrl(env, origin) {
   const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
   await env.SUBS.put(`_gscst:${state}`, "1", { expirationTtl: 900 });
@@ -1104,8 +1113,11 @@ async function tweets(req, env, url) {
     // 날짜별 기록: 하루 한 번만 씀 (KST)
     const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
     const hist = (await env.SUBS.get("_substats", "json")) || [];
-    if (!hist.length || hist[hist.length - 1].d !== day) { hist.push({ d: day, n: total }); await env.SUBS.put("_substats", JSON.stringify(hist.slice(-120))); }
-    else if (hist[hist.length - 1].n !== total) { hist[hist.length - 1].n = total; await env.SUBS.put("_substats", JSON.stringify(hist.slice(-120))); }
+    // 날마다 주제·언어별 수도 같이 남김 → 전날과 비교해 어디서 늘고 줄었는지
+    const snap = { d: day, n: total, t: topics, l: langs };
+    const last = hist[hist.length - 1];
+    if (!last || last.d !== day) { hist.push(snap); await env.SUBS.put("_substats", JSON.stringify(hist.slice(-120))); }
+    else if (last.n !== total || JSON.stringify(last.t) !== JSON.stringify(topics) || JSON.stringify(last.l) !== JSON.stringify(langs)) { hist[hist.length - 1] = snap; await env.SUBS.put("_substats", JSON.stringify(hist.slice(-120))); }
     let devices = null;  // 날짜별 기기 수 (사이트 /hit) — 표가 아직 없으면 null
     // D1 읽기 줄이기: 전체 기록을 여러 번 훑는 무거운 쿼리라 같은 날짜 요청은 3분 동안 재사용 (데이터 탭이 1분마다 다시 불러옴)
     const dvKey = new Request(`https://push.a2osoul-tracker.com/_cache/devstats-${typeof b.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.day) ? b.day : "today"}`);
@@ -1176,7 +1188,7 @@ async function tweets(req, env, url) {
       }
       if (dq) gsc = { ...gsc, day: dq };
     }
-    return json(req, { total, topics, langs, history: hist.slice(-30), x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices, gsc: gscOn(env) ? gsc : null });
+    return json(req, { total, topics, langs, history: hist.slice(-30), subev: (await env.SUBS.get("_subev", "json")) || {}, x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices, gsc: gscOn(env) ? gsc : null });
   }
   if (p === "/tweet/list") {
     const out = [];
@@ -1359,12 +1371,17 @@ export default {
       } else if (prev && (prev.topics || []).includes("tweet")) topics.push("tweet");
       const val = { sub: { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } }, topics, lang, at: Date.now() };
       await env.SUBS.put(id, JSON.stringify(val), { metadata: subMeta(val) });
+      if (!prev) await subEvent(env, "add");
+      else if (JSON.stringify([...(prev.topics || [])].sort()) !== JSON.stringify([...topics].sort()) || prev.lang !== lang) await subEvent(env, "chg");
       return json(req, { ok: true, id });
     }
 
     if (req.method === "POST" && url.pathname === "/unsubscribe") {
       const body = await req.json().catch(() => null);
-      if (body && typeof body.endpoint === "string") await env.SUBS.delete(await idOf(body.endpoint));
+      if (body && typeof body.endpoint === "string") {
+        const id = await idOf(body.endpoint);
+        if (await env.SUBS.get(id)) { await env.SUBS.delete(id); await subEvent(env, "del"); }
+      }
       return json(req, { ok: true });
     }
 
@@ -1432,7 +1449,9 @@ export default {
     if (req.method === "POST" && url.pathname === "/prune") {
       if (!(await isAdmin(req, env))) return json(req, { error: "forbidden" }, 403);
       const body = await req.json().catch(() => ({}));
-      for (const id of (body.ids || []).slice(0, 500)) if (/^[0-9a-f]{32}$/.test(id)) await env.SUBS.delete(id);
+      let gone = 0;
+      for (const id of (body.ids || []).slice(0, 500)) if (/^[0-9a-f]{32}$/.test(id)) { await env.SUBS.delete(id); gone++; }
+      if (gone) await subEvent(env, "gone", gone);
       return json(req, { ok: true });
     }
 
