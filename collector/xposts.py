@@ -65,7 +65,7 @@ def _report():
     try:
         import webpush
         api = "https://push.a2osoul-tracker.com"
-        r = requests.post(api + "/tweet/xstat", json=USAGE, timeout=15,
+        r = requests.post(api + "/tweet/xstat", json={**USAGE, "inc": sum(INC.values())}, timeout=15,
                           headers={"Authorization": f"Bearer {webpush._admin_token(priv)}"})
         r.raise_for_status()
         if r.json().get("alert"):  # 오늘 처음 402 → 관리자에게 알림

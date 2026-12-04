@@ -1051,6 +1051,8 @@ async function tweets(req, env, url) {
     const x = (await env.SUBS.get("_xstat", "json")) || { days: {} };
     const t = x.days[day] || { reads: 0, users: 0 };
     t.reads += Math.max(0, Number(b.reads) || 0); t.users += Math.max(0, Number(b.users) || 0);
+    // 요청 수(ok)·딸려 온 것(inc: 사진·사용자 정보) — X 콘솔 'Read'가 글 수보다 훨씬 많아서 같이 기록
+    t.req = (t.req || 0) + Math.max(0, Number(b.ok) || 0); t.inc = (t.inc || 0) + Math.max(0, Number(b.inc) || 0);
     x.days[day] = t;
     for (const k of Object.keys(x.days).sort().slice(0, -14)) delete x.days[k];
     let alert = false;
