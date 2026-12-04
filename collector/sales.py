@@ -135,11 +135,13 @@ def resolve_hanteo(hc):
     daily, weekly = {}, {}
     for o in obs.get("daily") or []:
         t = datetime.fromisoformat(o["at"])
-        for back in (1, 2):
-            k = (t.date() - timedelta(days=back)).isoformat()
-            if rd.get(k) == o["rank"]:
-                daily[k] = {"rank": o["rank"], "sales": o["sales"]}
-                break
+        cands = [(t.date() - timedelta(days=back)).isoformat() for back in (1, 2)]
+        k = next((k for k in cands if rd.get(k) == o["rank"]), None)
+        # 지난 발행본 순위 페이지를 아직 못 받은 날(한터 페이지 오류 등)은 낮 12시 이후 관측 = 어제 집계로 봄
+        if k is None and t.hour >= 12 and cands[0] not in rd and cands[0] not in daily:
+            k = cands[0]
+        if k:
+            daily[k] = {"rank": o["rank"], "sales": o["sales"]}
     for o in obs.get("weekly") or []:
         t = datetime.fromisoformat(o["at"])
         last = _monday(t.date()) - timedelta(days=7)

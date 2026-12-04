@@ -1199,6 +1199,8 @@ if ("serviceWorker" in navigator) {
         weeks[k] = { ...(weeks[k] || { label: mon(x.start) }), ...(x.out ? { rtOut: true, rtCut: x.cut } : { rt: x.sales, rtRank: x.rank, rtVers: x.versions || [] }) };
       }
       const curWk = wkOf(new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10));
+      const wkSum = {};  // 주간 집계 전 주차: 한터 일간 합계 (100위 안인 날만)
+      for (const x of after) wkSum[wkOf(x.date)] = (wkSum[wkOf(x.date)] || 0) + x.sales;
       // 주차 날짜는 한터 기준(발매 주 월요일부터 7일씩) — 리테일(일요일 시작) 날짜가 섞이지 않게
       for (let k = 1; k <= curWk; k++) weeks[k] = { ...(weeks[k] || {}), label: mon(new Date(rel.getTime() + (k - 1) * 7 * 86400000).toISOString().slice(0, 10)) };
       const cell = (lab, v, rank, vers, out, cut, kCut, kOut, empty) => el("td", { "data-l": lab }, el("div", { class: "cv" }, ...(v != null
@@ -1216,7 +1218,7 @@ if ("serviceWorker" in navigator) {
           el("thead", {}, el("tr", {}, el("th", {}, t("sales_week")), el("th", {}, "Hanteo"), el("th", {}, "Circle"), el("th", {}, t("sales_retail")))),
           el("tbody", {}, ...weeks.map((w, k) => w ? el("tr", {},
             el("td", {}, el("b", {}, t("sales_wk_n", { n: k })), " ", el("span", { class: "muted small" }, w.label)),
-            el("td", { "data-l": "Hanteo" }, el("div", { class: "cv" }, ...(w.ht != null ? [n(w.ht), w.htRank ? el("small", { class: "muted" }, ` #${w.htRank}`) : null] : [el("span", { class: "muted small" }, k === curWk ? t("sales_counting") : "–")]))),
+            el("td", { "data-l": "Hanteo" }, el("div", { class: "cv" }, ...(w.ht != null ? [n(w.ht), w.htRank ? el("small", { class: "muted" }, ` #${w.htRank}`) : null] : (k === curWk && (wkSum[k] || 0) > 0 ? [n(wkSum[k]), el("small", { class: "muted" }, ` · ${t("sales_counting")}`)] : [el("span", { class: "muted small" }, k === curWk ? t("sales_counting") : "–")])))),
             cell("Circle", w.ci, w.ciRank, w.ciVers, w.ciOut, w.ciCut, "sales_out_cut", "sales_out", k >= curWk - 1 ? t("sales_soon") : "–"),
             cell(t("sales_retail"), w.rt, w.rtRank, w.rtVers, w.rtOut, w.rtCut, "sales_out50_cut", "sales_out50", k >= curWk - 1 ? t("sales_soon") : "–")) : null).filter(Boolean))),
         hd.length ? el("details", { class: "sales-firstweek" }, el("summary", { class: "small" }, t("sales_first_days")),
