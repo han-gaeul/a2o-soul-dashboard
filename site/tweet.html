@@ -85,6 +85,8 @@
   body[data-v="draft"] #kpis, body[data-v="draft"] .st-g { display: none !important; }
   body[data-v="data"] #msg, body[data-v="data"] #warn, body[data-v="data"] #list { display: none !important; }
   .hkv { margin-top: 8px; }
+  body.st-wait .kpis, body.st-wait .stat { opacity: .35; transition: opacity .15s; }
+  .st-loading { color: var(--muted); font-size: 14px; margin: 8px 0; }
   .hpart { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
   .hpart > div { display: grid; justify-items: center; padding: 6px 4px; border-radius: 10px; background: var(--chip, #f1edff); font-size: 12px; line-height: 1.3; }
   .hpart > div b { font-size: 15px; } .hpart > div small { color: var(--muted); font-size: 11px; }
@@ -285,6 +287,7 @@
     <div class="stat" id="noti"><span class="dot">🔔</span><span><b></b><small>새 초안이 생기면 이 기기로 알림</small></span>
       <span class="row"><button type="button" id="notify" class="ghost">켜기</button><button type="button" id="notifyOff" class="ghost" hidden>끄기</button></span></div>
     </div>
+    <p class="st-loading" id="stLoading">📊 숫자 불러오는 중…</p>
     <div class="kpis" id="kpis"></div>
 
     <div class="st-g"><h3 class="st-h">📈 최근 7일 흐름<button type="button" class="ghost" id="dayBtn" hidden>📅 날짜별 전체</button></h3><div class="st-c wide">
@@ -493,7 +496,7 @@
   document.querySelectorAll("#vtabs button").forEach((b) => { b.onclick = () => { setView(b.dataset.v); window.scrollTo({ top: 0 }); }; });
   const setRng = (r) => { RNG = r; try { localStorage.setItem("tw_rng", r); } catch (_) { /* 무시 */ } document.querySelectorAll("#rngBox button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === r)); if (lastStats) showStats(lastStats); };
   document.querySelectorAll("#rngBox button").forEach((b) => { b.onclick = () => setRng(b.dataset.r); });
-  $("daySel").onchange = () => { DAY = $("daySel").value; const hs = $("dvHour").querySelector("select"); if (hs) delete hs.dataset.touched; subStats(); };
+  $("daySel").onchange = () => { $("stLoading").hidden = false; $("stLoading").textContent = "📊 숫자 불러오는 중…"; document.body.classList.add("st-wait"); DAY = $("daySel").value; const hs = $("dvHour").querySelector("select"); if (hs) delete hs.dataset.touched; subStats(); };
   setRng(RNG);
   $("weekImg").onclick = () => weekImg();
   setView((() => { try { return localStorage.getItem("tw_view") === "data" ? "data" : "draft"; } catch (_) { return "draft"; } })());  // 모달 바깥 누르면 닫기
@@ -522,12 +525,13 @@
   const LANGN = { ko: "한국어", en: "영어", ja: "일본어", zh: "중국어", es: "스페인어", id: "인니어", th: "태국어", pt: "포르투갈어", fil: "필리핀어", vi: "베트남어" };
   // 지난번 숫자를 먼저 바로 보여 주고(저장해 둔 것), 새 숫자가 오면 바꿈
   const subStats = async () => {
-    if (!DAY) try { const c = JSON.parse(store.get("tw_stats") || "null"); if (c) showStats(c); } catch (_) {}
+    // 지난 숫자를 먼저 보여 주면 중간에 바뀌어서 헷갈림 → 새 숫자가 올 때까지 '불러오는 중'만
     try {
       const s = await call("/tweet/stats", DAY ? { day: DAY } : {});
       if (!DAY) store.set("tw_stats", JSON.stringify(s));
       showStats(s);
-    } catch (_) { /* 워커가 예전 버전이면 안 보임 */ }
+      $("stLoading").hidden = true; document.body.classList.remove("st-wait");
+    } catch (_) { $("stLoading").textContent = "📊 숫자를 못 불러왔어요 — 새로고침해 주세요"; }
   };
   // 최근 7일 막대 (rows: [{d:'2026-11-23', v:123}], fmt: 숫자 표시)
   const bars = (box, rows, fmt) => {
@@ -893,11 +897,8 @@
     if (!api || !$("key").value) return;
     const statsOn = store.get("tw_key") === $("key").value;
     if (statsOn) subStats();  // 비밀번호 맞는 걸 아는 경우 목록이랑 같이 불러오기
-    // 새로고침하면 지난번 목록을 먼저 바로 보여 주고(캐시), 새 목록이 오면 바꿈
-    if (!load.done) { load.done = true; try { const c = JSON.parse(store.get("tw_list") || "null"); if (c && statsOn) applyList(c, true); } catch (_) {} }
     try {
       const j = await call("/tweet/list", {});
-      try { store.set("tw_list", JSON.stringify(j)); } catch (_) {}
       applyList(j, false);
     } catch (e) { msg(e.message, true); if (!all.length) $("login").hidden = false; }
   };
