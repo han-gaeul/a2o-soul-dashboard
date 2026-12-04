@@ -39,7 +39,7 @@ CATEGORIES = {"mv": "MV", "fancam": "직캠", "content": "콘텐츠"}
 GROUP_PATTERN = r"A2O ?SOUL|A20 ?SOUL|에이투오 ?소울"
 # 데뷔 전 연습생 유닛(LTB·HTB)과 세계관(SOULITE) — 소속사 채널(filter: soul)에서만 사용
 PREDEBUT_PATTERN = r"\bLTB\b|\bHTB\b|SOULITE"
-FANCAM_PATTERN = re.compile(r"직캠|fan ?cam|focus|세로캠|vertical", re.I)
+FANCAM_PATTERN = re.compile(r"직캠|fan ?cam|fan ?pick ?cam|페이스캠|face ?cam|focus|세로캠|vertical", re.I)  # 페이스캠·FAN PICK CAM도 멤버 개인 영상
 NEW_VIDEO_ALERT_HOURS = 72
 
 
