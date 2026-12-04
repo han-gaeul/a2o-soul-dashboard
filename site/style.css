@@ -1361,3 +1361,11 @@ button.pc { min-width: 0; }
   .menu-hero .mh-x { top: 10px; transform: none; }
   .menu-hero .mh-x { right: 6px; }
 }
+
+/* 멤버 창: 바로가기 칩 · 공식 사진 격자 */
+#dlgBody .dlg-sec { scroll-margin-top: 84px; }
+.mem-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.mem-jump button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip, var(--card)); color: var(--text); cursor: pointer; }
+.mem-ph { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.mem-ph a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: var(--line); }
+.mem-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }

@@ -2409,7 +2409,9 @@ def build(cfg):
         "members": members,
         "group_links": cfg["group_links"],
         "group_posts": [str(u) for u in cfg.get("group_posts") or []],
-        "videos": [{k: v[k] for k in slim} for v in sorted(videos, key=lambda v: v["published_at"] or "", reverse=True)],
+        # 콘텐츠·MV 중 제목에 멤버가 나오면 mems (멤버 창 '나온 콘텐츠') — 1~5명일 때만 (전원 나열 영상은 빼고)
+        "videos": [{**{k: v[k] for k in slim}, **({"mems": ms} if v["category"] != "fancam" and 0 < len(ms := detect_members(cfg, v["title"])) <= 5 else {})}
+                   for v in sorted(videos, key=lambda v: v["published_at"] or "", reverse=True)],
         "recent": [{k: v[k] for k in slim} for v in recent],
         "fanchants": [{**{k: v[k] for k in slim}, "song": song_of(v["title"])}
                       for v in sorted(videos, key=lambda v: v["published_at"] or "", reverse=True) if v["fanchant"]],

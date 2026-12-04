@@ -1970,6 +1970,27 @@ if ("serviceWorker" in navigator) {
         el("h3", {}, t(label, { n: list.length })),
         el("div", { class: "videos" }, ...list.map((v) => videoCard(v, null)))));
     }
+    // 나온 콘텐츠 (MV·예능·라디오·쇼츠 중 제목에 이 멤버가 있는 것) · 공식 사진 (얼굴 인식·본문으로 이 멤버가 있는 것)
+    const myVid = (data.videos || []).filter((v) => (v.mems || []).includes(m.name));
+    if (myVid.length) {
+      let shownV = 6;
+      const grid = el("div", { class: "videos" });
+      const moreV = el("button", { type: "button", class: "more" }, t("more"));
+      const drawV = () => { grid.replaceChildren(...myVid.slice(0, shownV).map((v) => videoCard(v, null))); moreV.hidden = myVid.length <= shownV; };
+      moreV.addEventListener("click", () => { shownV += 6; drawV(); });
+      drawV();
+      sections.push(el("section", { class: "dlg-sec", id: "dlg-content" }, el("h3", {}, t("mem_content_n", { n: myVid.length })), grid, moreV));
+    }
+    const myPh = (data.photos || []).filter((x) => (x.members || []).includes(m.name));
+    if (myPh.length) {
+      const cells = myPh.slice(0, 24).map((x) => {
+        const img = el("img", { src: x.src, alt: x.text || m.name, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+        const a = el("a", { href: x.url, target: "_blank", rel: "noopener", title: `${x.at} · ${x.text || ""}` }, img);
+        img.addEventListener("error", () => a.remove());
+        return a;
+      });
+      sections.push(el("section", { class: "dlg-sec", id: "dlg-photos" }, el("h3", {}, t("mem_photos_n", { n: myPh.length })), el("div", { class: "photo-grid mem-ph" }, ...cells)));
+    }
     // 더 찾아보기: 데뷔 전 이름(별칭)까지 넣어 유튜브·빌리빌리 검색 (연습실·커버 영상 등 사이트에 없는 것)
     {
       const names = [m.name, (m.aliases || [])[0]].filter(Boolean);
@@ -1997,6 +2018,15 @@ if ("serviceWorker" in navigator) {
     // 출처는 맨 아래 작게
     sections.push(el("div", { class: "pf-src" }, t("source"),
       ext(`https://namu.wiki/w/${encodeURIComponent(`${m.ko}(A2O SOUL)`)}`, "namu.wiki")));
+    // 맨 위 바로가기: 직캠 · 콘텐츠 · 사진 · 포카 · 인스타 (있는 것만, 누르면 그 칸으로)
+    const jumps = [["fancams", `🎥 ${t("fancams_n", { n: m.fancams.length })}`, m.fancams.length], ["content", `📺 ${t("mem_content_n", { n: myVid.length })}`, myVid.length],
+      ["photos", `📸 ${t("mem_photos_n", { n: myPh.length })}`, myPh.length], ["pc", `🃏 ${t("photocards")} ${myPc.length}`, myPc.length],
+      ["ig", `📷 ${t("ig_mentions", { n: (m.ig_mentions || []).length })}`, (m.ig_mentions || []).length]].filter((x) => x[2]);
+    if (jumps.length >= 2) sections.unshift(el("nav", { class: "mem-jump" }, ...jumps.map(([k, lab]) => {
+      const b = el("button", { type: "button" }, lab);
+      b.addEventListener("click", () => $(`dlg-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      return b;
+    })));
     $("dlgBody").replaceChildren(...sections);
     if (route()[0] !== "member" || route()[1] !== m.name) history.replaceState(null, "", `#member/${encodeURIComponent(m.name)}`);
     dlg.showModal();
