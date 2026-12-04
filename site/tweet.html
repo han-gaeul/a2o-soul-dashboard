@@ -912,7 +912,7 @@
     if (statsOn) subStats();  // 비밀번호 맞는 걸 아는 경우 목록이랑 같이 불러오기
     try {
       const j = await call("/tweet/list", {});
-      applyList(j, false);
+      applyList(j, false, statsOn);
     } catch (e) {
       msg(e.message, true);
       // 한 번 불러온 뒤엔 (1분마다 다시 불러오다) 잠깐 실패해도 비밀번호 칸을 다시 띄우지 않음 — 비밀번호가 틀렸을 때만
@@ -920,7 +920,7 @@
       $("login").hidden = false;
     }
   };
-  const applyList = (j, cached) => {
+  const applyList = (j, cached, statsOn = false) => {
     {
       if (!cached) store.set("tw_key", $("key").value);
       $("login").hidden = true; $("status").hidden = false; $("vtabs").hidden = false;
