@@ -1533,6 +1533,14 @@ def collect(cfg, rescan=False):
     x_turn = not x_night or not xgate.get("at") or now - datetime.fromisoformat(xgate["at"]) >= timedelta(hours=3)
     if xposts.enabled() and not x_turn:
         print(f"[X] 새벽·사녹 없는 날이라 건너뜀 (마지막 {xgate.get('at')})")
+    # X가 센 날짜별 읽기 수(콘솔과 같은 값)를 3시간마다 받아 비용 카드에 씀
+    if xposts.enabled() and (not xgate.get("usage_at") or now - datetime.fromisoformat(xgate["usage_at"]) >= timedelta(hours=3)):
+        try:
+            got = xposts.fetch_daily_usage()
+            xgate["usage_at"] = now.isoformat(timespec="minutes")
+            print("[X] 날짜별 읽기 수(X 기준): " + " · ".join(f"{d[5:]} {n}" for d, n in sorted(got.items())[-4:]))
+        except Exception as e:  # noqa: BLE001
+            print(f"[X] 사용량 조회 실패: {str(e)[:120]}")
     if xposts.enabled() and x_turn:
         xgate["at"] = now.isoformat(timespec="minutes")
         xstate = store.setdefault("x", {})

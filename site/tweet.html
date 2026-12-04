@@ -635,16 +635,18 @@
       else { st.className = "trend note"; st.textContent = "오늘부터 날짜별로 기록해요"; }
       $("subs").hidden = $("subsSep").hidden = false;
       if (s.x && s.x.days) {  // X 사용량 추정: 글 읽기 $0.005 · 사용자 조회 $0.01 (하루 같은 글 중복 읽기는 실제론 안 셈 → 실제보다 조금 많게 나옴)
-        // X 콘솔 'Read'는 우리가 센 글 수보다 많음(딸려 온 사진·사용자 정보, 요청 수까지 세는 듯) → 셋 중 큰 쪽으로 추정
-        const rd = (d) => Math.max(d.reads + (d.inc || 0), d.req || 0);
-        const usd = (d) => d ? rd(d) * 0.005 + d.users * 0.01 : 0;
-        const days = Object.keys(s.x.days).sort(), today = DAY && s.x.days[DAY] ? DAY : days[days.length - 1];
-        const week = days.slice(-7).reduce((a, k) => a + usd(s.x.days[k]), 0);
+        // 읽기 수는 X가 직접 센 값(daily, 콘솔 'Read'와 같음)을 쓰고, 그게 없는 날만 우리가 센 값으로 추정
+        const XD = s.x.daily || {};
+        const days = [...new Set([...Object.keys(s.x.days), ...Object.keys(XD)])].sort(), today = DAY && (s.x.days[DAY] || XD[DAY] != null) ? DAY : days[days.length - 1];
+        for (const k of days) s.x.days[k] ||= { reads: 0, users: 0 };
+        const rdOf = (k) => { if (XD[k] != null) return XD[k]; const d = s.x.days[k]; return Math.max(d.reads + (d.inc || 0), d.req || 0); };
+        const usdK = (k) => rdOf(k) * 0.005 + (s.x.days[k].users || 0) * 0.01;
+        const week = days.slice(-7).reduce((a, k) => a + usdK(k), 0);
         const t = s.x.days[today] || { reads: 0, users: 0 };
-        kpi("x", `🐦 X ${TL} 비용`, s.x.err_at ? "충전 필요" : `$${usd(t).toFixed(2)}`, s.x.err_at ? "크레딧 부족" : `7일 약 $${week.toFixed(2)}`, s.x.err_at ? "down" : "");
+        kpi("x", `🐦 X ${TL} 비용`, s.x.err_at ? "충전 필요" : `$${usdK(today).toFixed(2)}`, s.x.err_at ? "크레딧 부족" : `7일 약 $${week.toFixed(2)}`, s.x.err_at ? "down" : "");
         if (s.x.err_at) setStat("xuse", "no", "⚠️", "X 크레딧 부족 — 수집·자동 글 멈춤", `${when(s.x.err_at)}부터 · console.x.com에서 충전해 주세요`);
-        else setStat("xuse", "ok", "🐦", `X ${TL} 약 $${usd(t).toFixed(2)}`, `${t.req != null ? `요청 ${t.req}회 · ` : ""}글 ${t.reads}개${t.inc ? ` + 사진·계정 ${t.inc}` : ""} · 최근 7일 약 $${week.toFixed(2)} (추정 · 12/4부터 요청 수 반영, 실제 청구는 콘솔에서)`);
-        if (!s.x.err_at) bars($("xuse").querySelector(".trend"), days.slice(-7).map((k) => ({ d: k, v: usd(s.x.days[k]) })), (x) => `$${x.toFixed(1)}`);
+        else setStat("xuse", "ok", "🐦", `X ${TL} 읽기 약 $${usdK(today).toFixed(2)}`, `읽기 ${rdOf(today).toLocaleString()}건${XD[today] != null ? " (X 집계, UTC 날짜)" : " (추정)"} · 최근 7일 약 $${week.toFixed(2)} · 글 올리기·링크 글 비용은 빠짐`);
+        if (!s.x.err_at) bars($("xuse").querySelector(".trend"), days.slice(-7).map((k) => ({ d: k, v: usdK(k) })), (x) => `$${x.toFixed(1)}`);
         $("xuse").hidden = $("xuseSep").hidden = false;
       }
       if (s.devices && s.devices.days && s.devices.days.length) {  // 기기 수 (사이트가 기기마다 하루 한 번 보냄)
