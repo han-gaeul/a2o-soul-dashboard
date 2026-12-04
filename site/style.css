@@ -1344,6 +1344,7 @@ button.pc { min-width: 0; }
 /* 오늘 뭐 먹지찬 바로가기 — 한눈에 맨 위 배너 (✕로 숨기면 이 기기에서 안 보임, 멤버 탭 링크는 그대로) */
 .menu-hero { position: relative; background: linear-gradient(135deg, #efeafe, #dfe8ff); border: 1px solid var(--accent); padding: 0; margin-bottom: 14px; }
 .menu-hero[hidden] { display: none; }
+.survey-hero { background: linear-gradient(135deg, #fff6dc, #efeafe); }
 .menu-hero .mh-link { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; text-decoration: none; color: var(--text); padding: 14px 52px 14px 18px; }
 .menu-hero .mh-emo { font-size: 34px; line-height: 1; }
 .menu-hero .mh-t { display: grid; gap: 2px; min-width: 0; }
