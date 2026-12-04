@@ -259,6 +259,10 @@
     [
      "2026-12-03",
      92
+    ],
+    [
+     "2026-12-04",
+     93
     ]
    ],
    "service": "멜론",
@@ -990,36 +994,6 @@
      "views": 31086
     },
     {
-     "category": "content",
-     "channel": "SBSKPOP ZOOM",
-     "delta": 3251,
-     "era": "Dancing in the Dark",
-     "id": "7tE97SS2Yi0",
-     "member": "",
-     "predebut": false,
-     "published_at": "2026-12-02T08:01:11Z",
-     "series": "",
-     "short": false,
-     "show": "인기가요",
-     "title": "[페이스캠4K] 에이투오 소울 타이 'Dancing in the Dark' (A2O SOUL TAI FaceCam) @SBS Inkigayo 261129",
-     "views": 25852
-    },
-    {
-     "category": "content",
-     "channel": "SBSKPOP ZOOM",
-     "delta": 9247,
-     "era": "Dancing in the Dark",
-     "id": "k75DDPwXzJk",
-     "member": "",
-     "predebut": false,
-     "published_at": "2026-12-02T08:01:20Z",
-     "series": "",
-     "short": false,
-     "show": "인기가요",
-     "title": "[페이스캠4K] 에이투오 소울 제트 'Dancing in the Dark' (A2O SOUL ZET FaceCam) @SBS Inkigayo 261129",
-     "views": 52520
-    },
-    {
      "category": "fancam",
      "channel": "SBSKPOP ZOOM",
      "delta": 2537,
@@ -1108,6 +1082,36 @@
      "show": "인기가요",
      "title": "[안방1열 직캠4K] 에이투오 소울 소라 'Dancing in the Dark' (A2O SOUL SORA FanCam) @SBS Inkigayo 261129",
      "views": 21333
+    },
+    {
+     "category": "fancam",
+     "channel": "SBSKPOP ZOOM",
+     "delta": 3251,
+     "era": "Dancing in the Dark",
+     "id": "7tE97SS2Yi0",
+     "member": "TAI",
+     "predebut": false,
+     "published_at": "2026-12-02T08:01:11Z",
+     "series": "",
+     "short": false,
+     "show": "인기가요",
+     "title": "[페이스캠4K] 에이투오 소울 타이 'Dancing in the Dark' (A2O SOUL TAI FaceCam) @SBS Inkigayo 261129",
+     "views": 25852
+    },
+    {
+     "category": "fancam",
+     "channel": "SBSKPOP ZOOM",
+     "delta": 9247,
+     "era": "Dancing in the Dark",
+     "id": "k75DDPwXzJk",
+     "member": "ZET",
+     "predebut": false,
+     "published_at": "2026-12-02T08:01:20Z",
+     "series": "",
+     "short": false,
+     "show": "인기가요",
+     "title": "[페이스캠4K] 에이투오 소울 제트 'Dancing in the Dark' (A2O SOUL ZET FaceCam) @SBS Inkigayo 261129",
+     "views": 52520
     }
    ]
   },
@@ -2162,12 +2166,12 @@
      "views": 176720
     },
     {
-     "category": "content",
+     "category": "fancam",
      "channel": "SBSKPOP ZOOM",
      "delta": 9,
      "era": "Superstar",
      "id": "HCDJe65FnRg",
-     "member": "",
+     "member": "MOON",
      "predebut": false,
      "published_at": "2026-11-04T08:00:27Z",
      "series": "",
@@ -2266,21 +2270,6 @@
      "views": 85240
     },
     {
-     "category": "content",
-     "channel": "SBSKPOP ZOOM",
-     "delta": 74,
-     "era": "Superstar",
-     "id": "4uTeZJah98s",
-     "member": "",
-     "predebut": false,
-     "published_at": "2026-10-27T09:31:12Z",
-     "series": "",
-     "short": false,
-     "show": "인기가요",
-     "title": "[페이스캠4K] 에이투오 소울 문 'SUPERSTAR' (A2O SOUL MOON FaceCam) @SBS Inkigayo 261025",
-     "views": 26313
-    },
-    {
      "category": "fancam",
      "channel": "SBSKPOP ZOOM",
      "delta": 180,
@@ -2294,6 +2283,21 @@
      "show": "인기가요",
      "title": "[안방1열 직캠4K] 에이투오 소울 에이든 'SUPERSTAR' (A2O SOUL AYDEN FanCam) @SBS Inkigayo 261025",
      "views": 30796
+    },
+    {
+     "category": "fancam",
+     "channel": "SBSKPOP ZOOM",
+     "delta": 74,
+     "era": "Superstar",
+     "id": "4uTeZJah98s",
+     "member": "MOON",
+     "predebut": false,
+     "published_at": "2026-10-27T09:31:12Z",
+     "series": "",
+     "short": false,
+     "show": "인기가요",
+     "title": "[페이스캠4K] 에이투오 소울 문 'SUPERSTAR' (A2O SOUL MOON FaceCam) @SBS Inkigayo 261025",
+     "views": 26313
     },
     {
      "category": "fancam",
@@ -5628,12 +5632,12 @@
    "value": 10578106
   },
   {
-   "count": 124,
-   "delta": 46297,
+   "count": 128,
+   "delta": 58878,
    "key": "fancam_total",
    "label": "직캠 총 조회수",
-   "sub": "124개",
-   "value": 6321245
+   "sub": "128개",
+   "value": 6446885
   }
  ],
  "media_cams": [
@@ -6096,9 +6100,9 @@
      "url": "https://x.com/tweentween13/status/2119757336546005468"
     }
    ],
-   "fancam_count": 13,
-   "fancam_delta": 1175,
-   "fancam_views": 241549,
+   "fancam_count": 15,
+   "fancam_delta": 1258,
+   "fancam_views": 288817,
    "fancams": [
     {
      "category": "fancam",
@@ -6207,6 +6211,21 @@
     },
     {
      "category": "fancam",
+     "channel": "SBSKPOP ZOOM",
+     "delta": 9,
+     "era": "Superstar",
+     "id": "HCDJe65FnRg",
+     "member": "MOON",
+     "predebut": false,
+     "published_at": "2026-11-04T08:00:27Z",
+     "series": "",
+     "short": false,
+     "show": "인기가요",
+     "title": "[페이스캠4K] 에이투오 소울 문 'SUPERSTAR' (A2O SOUL MOON FaceCam) @SBS Inkigayo 261101",
+     "views": 20955
+    },
+    {
+     "category": "fancam",
      "channel": "ALL THE K-POP",
      "delta": 13,
      "era": "Superstar",
@@ -6219,6 +6238,21 @@
      "show": "쇼챔피언",
      "title": "[쇼챔1분직캠] A2O SOUL MOON의 ＜SUPERSTAR＞♬ #A2OSOUL #MOON #SUPERSTAR",
      "views": 8057
+    },
+    {
+     "category": "fancam",
+     "channel": "SBSKPOP ZOOM",
+     "delta": 74,
+     "era": "Superstar",
+     "id": "4uTeZJah98s",
+     "member": "MOON",
+     "predebut": false,
+     "published_at": "2026-10-27T09:31:12Z",
+     "series": "",
+     "short": false,
+     "show": "인기가요",
+     "title": "[페이스캠4K] 에이투오 소울 문 'SUPERSTAR' (A2O SOUL MOON FaceCam) @SBS Inkigayo 261025",
+     "views": 26313
     },
     {
      "category": "fancam",
@@ -8040,10 +8074,25 @@
      "url": "https://x.com/tweentween13/status/2119759845880668274"
     }
    ],
-   "fancam_count": 12,
-   "fancam_delta": 1881,
-   "fancam_views": 438525,
+   "fancam_count": 13,
+   "fancam_delta": 5132,
+   "fancam_views": 464377,
    "fancams": [
+    {
+     "category": "fancam",
+     "channel": "SBSKPOP ZOOM",
+     "delta": 3251,
+     "era": "Dancing in the Dark",
+     "id": "7tE97SS2Yi0",
+     "member": "TAI",
+     "predebut": false,
+     "published_at": "2026-12-02T08:01:11Z",
+     "series": "",
+     "short": false,
+     "show": "인기가요",
+     "title": "[페이스캠4K] 에이투오 소울 타이 'Dancing in the Dark' (A2O SOUL TAI FaceCam) @SBS Inkigayo 261129",
+     "views": 25852
+    },
     {
      "category": "fancam",
      "channel": "SBSKPOP ZOOM",
@@ -9822,10 +9871,25 @@
      "url": "https://x.com/tweentween13/status/2119760076781019584"
     }
    ],
-   "fancam_count": 12,
-   "fancam_delta": 5825,
-   "fancam_views": 871722,
+   "fancam_count": 13,
+   "fancam_delta": 15072,
+   "fancam_views": 924242,
    "fancams": [
+    {
+     "category": "fancam",
+     "channel": "SBSKPOP ZOOM",
+     "delta": 9247,
+     "era": "Dancing in the Dark",
+     "id": "k75DDPwXzJk",
+     "member": "ZET",
+     "predebut": false,
+     "published_at": "2026-12-02T08:01:20Z",
+     "series": "",
+     "short": false,
+     "show": "인기가요",
+     "title": "[페이스캠4K] 에이투오 소울 제트 'Dancing in the Dark' (A2O SOUL ZET FaceCam) @SBS Inkigayo 261129",
+     "views": 52520
+    },
     {
      "category": "fancam",
      "channel": "THE IDOL × Nikon",
@@ -17203,12 +17267,12 @@
    "views": 3316
   },
   {
-   "category": "content",
+   "category": "fancam",
    "channel": "SBSKPOP ZOOM",
    "delta": 9247,
    "era": "Dancing in the Dark",
    "id": "k75DDPwXzJk",
-   "member": "",
+   "member": "ZET",
    "predebut": false,
    "published_at": "2026-12-02T08:01:20Z",
    "series": "",
@@ -17218,12 +17282,12 @@
    "views": 52520
   },
   {
-   "category": "content",
+   "category": "fancam",
    "channel": "SBSKPOP ZOOM",
    "delta": 3251,
    "era": "Dancing in the Dark",
    "id": "7tE97SS2Yi0",
-   "member": "",
+   "member": "TAI",
    "predebut": false,
    "published_at": "2026-12-02T08:01:11Z",
    "series": "",
@@ -17353,6 +17417,36 @@
    "views": 4494
   },
   {
+   "category": "content",
+   "channel": "Hellena",
+   "delta": 197,
+   "era": "Superstar",
+   "id": "mjORGSCGMhs",
+   "member": "",
+   "predebut": false,
+   "published_at": "2026-12-01T21:49:36Z",
+   "series": "",
+   "short": true,
+   "show": "",
+   "title": "O LUCIEN EH TAO FOFO MDS  |  #kpop #fy #a2osoul #lucien #fyp",
+   "views": 1856
+  },
+  {
+   "category": "content",
+   "channel": "Mhz 므흐즈: MBC RADIO",
+   "delta": 17,
+   "era": "Superstar",
+   "id": "BgtwbpmYyqk",
+   "member": "",
+   "predebut": false,
+   "published_at": "2026-12-01T10:09:23Z",
+   "series": "예능·라디오",
+   "short": true,
+   "show": "",
+   "title": "A2O SOUL 대표 트민남은? #MBCRADIO #Mhz #므흐즈 #정오의희망곡김신영입니다 #A2OSOUL #A2OLITE",
+   "views": 616
+  },
+  {
    "category": "fancam",
    "channel": "KBS Kpop",
    "delta": 776,
@@ -17411,36 +17505,6 @@
    "show": "",
    "title": "[4K 60P] A2O SOUL 자이(ZAI) 「Dancing in the Dark」 세로 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼), 261124",
    "views": 12900
-  },
-  {
-   "category": "fancam",
-   "channel": "THE IDOL × Nikon",
-   "delta": 357,
-   "era": "Dancing in the Dark",
-   "id": "YVF4Gf1_Ccw",
-   "member": "ZET",
-   "predebut": false,
-   "published_at": "2026-11-24T10:41:53Z",
-   "series": "",
-   "short": false,
-   "show": "",
-   "title": "[4K 60P] A2O SOUL 제트(ZET) 「Dancing in the Dark」 세로 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼), 261124",
-   "views": 29959
-  },
-  {
-   "category": "fancam",
-   "channel": "THE IDOL × Nikon",
-   "delta": 538,
-   "era": "Dancing in the Dark",
-   "id": "uPXhXJWK0ZA",
-   "member": "",
-   "predebut": false,
-   "published_at": "2026-11-24T10:36:11Z",
-   "series": "",
-   "short": false,
-   "show": "",
-   "title": "[4K 60P] A2O SOUL 「Dancing in the Dark」 센터 직캠 | ENA K POP UP CHART SHOW(케이팝업 차트쇼), 261124",
-   "views": 19743
   }
  ],
  "reels": [
@@ -23063,12 +23127,12 @@
    "views": 3316
   },
   {
-   "category": "content",
+   "category": "fancam",
    "channel": "SBSKPOP ZOOM",
    "delta": 9247,
    "era": "Dancing in the Dark",
    "id": "k75DDPwXzJk",
-   "member": "",
+   "member": "ZET",
    "predebut": false,
    "published_at": "2026-12-02T08:01:20Z",
    "series": "",
@@ -23078,12 +23142,12 @@
    "views": 52520
   },
   {
-   "category": "content",
+   "category": "fancam",
    "channel": "SBSKPOP ZOOM",
    "delta": 3251,
    "era": "Dancing in the Dark",
    "id": "7tE97SS2Yi0",
-   "member": "",
+   "member": "TAI",
    "predebut": false,
    "published_at": "2026-12-02T08:01:11Z",
    "series": "",
@@ -26108,12 +26172,12 @@
    "views": 295539
   },
   {
-   "category": "content",
+   "category": "fancam",
    "channel": "SBSKPOP ZOOM",
    "delta": 9,
    "era": "Superstar",
    "id": "HCDJe65FnRg",
-   "member": "",
+   "member": "MOON",
    "predebut": false,
    "published_at": "2026-11-04T08:00:27Z",
    "series": "",
@@ -26558,12 +26622,12 @@
    "views": 23129
   },
   {
-   "category": "content",
+   "category": "fancam",
    "channel": "SBSKPOP ZOOM",
    "delta": 74,
    "era": "Superstar",
    "id": "4uTeZJah98s",
-   "member": "",
+   "member": "MOON",
    "predebut": false,
    "published_at": "2026-10-27T09:31:12Z",
    "series": "",
