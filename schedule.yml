@@ -25,6 +25,7 @@ events:
   - { date: 2026-11-20, time: "19:00", type: 행사, title: "Dancing in the Dark MV 단체 스밍 (~23:00) · 목표 450만 뷰 #DancingInTheDark4M5", short: 스밍, url: "https://youtu.be/JPJokqIoIJI", credit: "@a2osoulstation" }
   - { date: 2026-11-23, time: "19:30", type: 행사, title: 스테이션헤드 합동 스밍 2부 (A2O SOUL 스테이션), short: 스밍, url: "https://www.stationhead.com/a2osoulstation", credit: "@a2osoulstation" }
   - { date: 2026-11-29, time: "19:00", type: 행사, title: "Dancing in the Dark MV 단체 스밍 (~23:00) · 목표 550만 뷰", short: 스밍, url: "https://youtu.be/JPJokqIoIJI", credit: "@a2osoulstation" }
+  - { date: 2026-12-04, time: "19:00", type: 행사, title: "Dancing in the Dark MV 단체 스밍 (~23:00) · 목표 600만 뷰", short: 스밍, url: "https://youtu.be/JPJokqIoIJI", credit: "@a2osoulstation" }
   # 공식 영상
   - { date: 2026-11-16, time: "18:00", type: 기타, title: Dancing in the Dark 퍼포먼스 비디오 공개, url: "https://youtu.be/RRfoJjvqr7k" }
   # 연말 무대
