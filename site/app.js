@@ -1981,7 +1981,7 @@ if ("serviceWorker" in navigator) {
     const head = (ico, text) => el("h3", { class: "mem-h" }, `${ico} ${text}`);
     // 영상 칸 (직캠·데뷔 전·공식·방송매체 공통): 롱폼·쇼츠가 둘 다 있으면 길이 탭
     // 거르기 칸: rows = [[[키, 이름, 조건], …], …] — 줄마다 하나 고름(맨 앞 '전체'), 고를 게 2개 이상인 줄만 보임
-    const filtSec = (key, ico, title, list, rows, render, page, gridCls) => {
+    const filtSec = (key, ico, title, list, rows, render, page, gridCls, rowLabels = []) => {
       const sel = rows.map(() => "all");
       let shown = page;
       const grid = el("div", { class: gridCls });
@@ -1995,7 +1995,7 @@ if ("serviceWorker" in navigator) {
         rows.forEach((r, i) => {
           const opts = r.map(([k, lab, fn]) => [k, lab, list.filter((v) => pass(v, i) && fn(v)).length]).filter((o) => o[2]);
           bars[i].hidden = opts.length < 2;
-          bars[i].replaceChildren(...[["all", t("ev_all"), list.filter((v) => pass(v, i)).length], ...opts].map(([k, lab, c]) => {
+          bars[i].replaceChildren(...(rowLabels[i] ? [el("span", { class: "mem-rl" }, rowLabels[i])] : []), ...[["all", t("ev_all"), list.filter((v) => pass(v, i)).length], ...opts].map(([k, lab, c]) => {
             const bt = el("button", { type: "button", class: k === sel[i] ? "on" : "", "aria-pressed": String(k === sel[i]) }, `${lab} ${c}`);
             bt.addEventListener("click", () => { sel[i] = k; shown = page; draw(); });
             return bt;
@@ -2007,7 +2007,7 @@ if ("serviceWorker" in navigator) {
       return el("section", { class: "dlg-sec", id: `dlg-${key}` }, head(ico, title), ...bars, grid, more);
     };
     const LEN_ROW = [["long", t("fmt.long"), (v) => !v.short], ["short", t("fmt.short"), (v) => !!v.short]];
-    const vidSec = (key, ico, title, list, rows = [LEN_ROW]) => filtSec(key, ico, title, list, rows, (v) => videoCard(v, null), PAGE_M, "videos");
+    const vidSec = (key, ico, title, list, rows = [LEN_ROW], labels = []) => filtSec(key, ico, title, list, rows, (v) => videoCard(v, null), PAGE_M, "videos", labels);
     // 직캠: 종류(직캠·페이스캠·쇼츠/세로) × 방송별
     const camKind = (v) => (v.short ? "short" : /페이스캠|얼빡|face ?cam/i.test(v.title) ? "face" : "cam");
     const showOf = (v) => (v.show === "M2" && /MCOUNTDOWN|엠카/i.test(v.title) ? "엠카운트다운" : v.show || v.channel || "");
@@ -2015,7 +2015,7 @@ if ("serviceWorker" in navigator) {
     const CAM_ROWS = [[["cam", t("mem_cam_cam"), (v) => camKind(v) === "cam"], ["face", t("mem_cam_face"), (v) => camKind(v) === "face"], ["short", t("mem_cam_short"), (v) => camKind(v) === "short"]],
       camShows.map((sh) => [sh, tc(sh), (v) => showOf(v) === sh])];
     const sections = [profile(m)];
-    if (m.fancams.length) sections.push(vidSec("fancams", "🎥", t("fancams_n", { n: m.fancams.length }), m.fancams, CAM_ROWS));
+    if (m.fancams.length) sections.push(vidSec("fancams", "🎥", t("fancams_n", { n: m.fancams.length }), m.fancams, CAM_ROWS, [t("mem_row_kind"), t("mem_row_show")]));
     // 직캠이 아닌 영상 (제목에 이 멤버, 5명 이하): 공식(A2O SOUL·A2O WORLD 채널) / 방송·매체
     const myVid = (data.videos || []).filter((v) => (v.mems || []).includes(m.name));
     const OFFICIAL_CH = new Set(["A2O SOUL", "A2O WORLD"]);

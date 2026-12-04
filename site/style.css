@@ -1367,7 +1367,8 @@ button.pc { min-width: 0; }
 
 /* 멤버 창: 바로가기 칩 · 공식 사진 격자 */
 #dlgBody .dlg-sec { scroll-margin-top: 84px; }
-.mem-fmt { margin: 0 0 8px; }
+.mem-fmt { margin: 0 0 8px; align-items: center; }
+.mem-rl { font-size: 12px; color: var(--muted); min-width: 30px; }
 .mem-fmt + .videos, .mem-fmt + .photo-grid, .mem-fmt + .pc-grid { margin-top: 10px; }
 .mem-ph a { position: relative; }
 .ph-acct { position: absolute; left: 6px; bottom: 6px; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; color: #fff; background: rgba(0,0,0,.66); }
