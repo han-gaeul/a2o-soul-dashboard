@@ -495,6 +495,12 @@ def _src_x(text):
 def tweet_text(kind, data):
     """알림 내용 → X 글 초안: 한국어 + 영어 한 줄 + 링크 + 해시태그(그룹·곡·활동·멤버). 280자 넘으면 활동 태그 → 영어 줄 순서로 뺌."""
     en, links, quote = "", [], ""  # quote: 맨 끝에 붙이는 글 주소 → X가 인용으로 보여줌
+    if kind == "radio":  # 라디오 선곡 — 운영자가 정한 문구 그대로 (영어 줄·링크 없음)
+        when = "오늘" if data.get("today") else f"{int(data['date'][5:7])}/{int(data['date'][8:10])}"
+        song = data["song"]
+        return (f"📻 {when} {data.get('station', '')} '{data.get('program', '')}'에서 A2O SOUL '{song}'{_josa(song, '이', '가')} 선곡되었어요!\n"
+                f"라디오에서 더 자주 들을 수 있게 신청곡 많이 보내 주세요 💜\n\n"
+                f"#A2OSOUL #A2O_SOUL #에이투오소울 #에투소 #{re.sub(r'[^0-9A-Za-z가-힣]', '', song)}")
     site_url = "https://a2osoul-tracker.com/"
     if kind == "media":  # 매체 글은 초안 페이지에서 리트윗 (본문은 미리보기용)
         title, body, url = f"📸 {data['name']} 새 콘텐츠", data["title"], data["url"]
@@ -549,12 +555,6 @@ def tweet_text(kind, data):
             en = f"📢 {what}{en_w} — {when} KST, join us!"
         url = data["post"] or site_url
         links = [f"🎧 참여 {url}"]
-    elif kind == "radio":  # 라디오 선곡 — 신청곡 독려 (링크 없이)
-        when = "오늘" if data.get("today") else f"{int(data['date'][5:7])}/{int(data['date'][8:10])}"
-        prog = data.get("program") or ""
-        title = f"📻 {when} {data.get('station', '')} '{prog}' 선곡 — A2O SOUL '{data['song']}' 🎶"
-        body, url = "라디오에서 더 자주 들을 수 있게 신청곡 많이 보내 주세요 💜", None
-        en = f"📻 A2O SOUL '{data['song']}' was played on {data.get('station', '')} radio! Keep the requests coming 💜"
     elif kind == "video" and data.get("cams"):  # 멤버별 직캠 묶음
         short = re.sub(r"\s*\([^)]*\)|에이투오 소울|A2O SOUL", "", data["title"])  # 글자 수 아끼기 (그룹명은 해시태그에 있음)
         title, body, url = "🎬 " + re.sub(r"\s{2,}", " ", short).strip(), "", data["url"]
