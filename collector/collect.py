@@ -2070,6 +2070,33 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
     if checked and (date.fromisoformat(today) - date.fromisoformat(checked[:10])).days > 60:
         secs.append(("투표 가이드 점검", "`howto.yml` 음방 투표 앱이 맞는지 확인하고 `checked` 날짜 바꾸기", [f"- 마지막 확인 {checked}"]))
 
+    # 6) 데이터가 멈춘 곳 — 수집은 도는데 날짜가 안 넘어감 (페이지 오류·형식 변경 등)
+    stuck = []
+    td = date.fromisoformat(today)
+    try:
+        import sales as _sales
+        sd = _sales.load()
+        hd = _sales.summary().get("hanteo_daily") or []
+        obs = ((sd.get("hanteo_chart") or {}).get("obs") or {}).get("daily") or []
+        if obs and hd and (td - date.fromisoformat(obs[-1]["at"][:10])).days <= 1 and (td - date.fromisoformat(hd[-1]["date"])).days > 2:
+            stuck.append(f"- 한터 일간: 마지막 날짜 {hd[-1]['date']} (관측은 {obs[-1]['at'][:16]}) — `collector/sales.py` resolve_hanteo")
+        rkd = ((sd.get("hanteo_chart") or {}).get("ranks") or {}).get("daily") or {}
+        if rkd and (td - date.fromisoformat(max(rkd))).days > 3:
+            stuck.append(f"- 한터 지난 순위 페이지: {max(rkd)} 뒤로 못 받음 — `_ht_rank` 주소·형식 확인")
+    except Exception as e:  # noqa: BLE001
+        stuck.append(f"- 판매량 점검 실패: {type(e).__name__}")
+    for f, key, days, label in (("spotify.json", "days", 2, "Spotify 하루 재생 수"), ("kcharts.json", "counts_at", 1, "국내 음원 차트"),
+                                 ("radio.json", "checked", 1, "라디오 선곡표"), ("spotify_country.json", "checked", 1, "Spotify 나라별")):
+        try:
+            v = json.loads((DATA / f).read_text("utf-8")).get(key)
+            last = max(v) if isinstance(v, dict) else str(v or "")[:10]
+            if last and (td - date.fromisoformat(last[:10])).days > days:
+                stuck.append(f"- {label}: 마지막 {last[:10]} (`data/{f}`)")
+        except Exception:  # noqa: BLE001
+            pass
+    if stuck:
+        secs.append(("데이터가 멈춘 곳", "수집은 도는데 날짜가 안 넘어감 — 원본 페이지 오류·형식 변경 확인", stuck))
+
     path = DATA / "health.md"
     if not secs:
         path.unlink(missing_ok=True)

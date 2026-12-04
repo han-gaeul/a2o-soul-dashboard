@@ -279,6 +279,14 @@ def candidates(dash, site, now):
             out.append((key, "show", kind, {**base, "fallback_at": int((st - timedelta(minutes=10)).timestamp() * 1000)}))
         elif st + timedelta(minutes=30) <= now <= end - timedelta(minutes=30):  # 진행 중 (시작 30분 뒤 ~ 끝나기 30분 전) → 20분 뒤 자동
             out.append((key + "|live", "show", kind, {**base, "now": True, "fallback_at": int((now + timedelta(minutes=20)).timestamp() * 1000)}))
+    for x in dash.get("radio_plays") or []:  # 라디오 선곡 (오늘·어제) → 초안, 1시간 안에 안 보면 자동 (새벽이면 9시에)
+        if not x.get("date") or (now.date() - _kst(x["date"] + " 00:00").date()).days > 1:
+            continue
+        fb = now + timedelta(hours=1)
+        if fb.hour < 9:
+            fb = fb.replace(hour=9, minute=0, second=0, microsecond=0)
+        out.append((f"rd|{x['date']}|{x.get('station')}|{x.get('program')}|{x.get('song')}", "notice", "radio",
+                    {**x, "today": x["date"] == now.strftime("%Y-%m-%d"), "draft_only": True, "fallback_at": int(fb.timestamp() * 1000)}))
     for n in dash.get("nominees") or []:  # 음방 1위 후보 — 방송 당일, 방송 끝나기 전까지
         tm = air.get(n["show"]) or ""
         end = _kst(f"{n['date']} {tm or '23:00'}") + timedelta(hours=1)
@@ -451,7 +459,7 @@ SONG_TAGS = {"Dancing in the Dark": "#Dancing_in_the_Dark", "SUPERSTAR": "#SUPER
 ACTIVE_TAG = "#Dancing_in_the_Dark"  # 지금 활동곡 — 모든 초안에 항상 (활동이 바뀌면 고치기)
 LIVE_POST = re.compile(r"생방송|본방|ON\s?AIR|LIVE|잠시 후|곧 (?:시작|만나)|지금 (?:바로|방송)", re.I)
 VIDEO_WAIT = 30  # 새 영상 트윗 대기(분) — 그사이 공식·매체 글이 나오면 그 글 리트윗으로 대신 (X: 링크 글 $0.20 > 리트윗)
-NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views"}  # 생일·차트 요약·차트 진입
+NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views", "radio"}  # 생일·차트 요약·차트 진입
 MS_ABBR = {"Dancing in the Dark": "DITD"}  # 조회수 돌파 해시태그 (팬덤에서 쓰는 형식: #DITD_5M)
 ERA_TAGS = "#SUPERSTAR #ZalphaPop"  # 지금 활동(앨범·레이블) — 280자 넘으면 빠짐
 # 확실한 정보라 확인 없이 바로 올리는 종류 (일정·생일·조회수처럼 데이터에서 그대로 나오는 것)
@@ -541,6 +549,12 @@ def tweet_text(kind, data):
             en = f"📢 {what}{en_w} — {when} KST, join us!"
         url = data["post"] or site_url
         links = [f"🎧 참여 {url}"]
+    elif kind == "radio":  # 라디오 선곡 — 신청곡 독려 (링크 없이)
+        when = "오늘" if data.get("today") else f"{int(data['date'][5:7])}/{int(data['date'][8:10])}"
+        prog = data.get("program") or ""
+        title = f"📻 {when} {data.get('station', '')} '{prog}' 선곡 — A2O SOUL '{data['song']}' 🎶"
+        body, url = "라디오에서 더 자주 들을 수 있게 신청곡 많이 보내 주세요 💜", None
+        en = f"📻 A2O SOUL '{data['song']}' was played on {data.get('station', '')} radio! Keep the requests coming 💜"
     elif kind == "video" and data.get("cams"):  # 멤버별 직캠 묶음
         short = re.sub(r"\s*\([^)]*\)|에이투오 소울|A2O SOUL", "", data["title"])  # 글자 수 아끼기 (그룹명은 해시태그에 있음)
         title, body, url = "🎬 " + re.sub(r"\s{2,}", " ", short).strip(), "", data["url"]
