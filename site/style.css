@@ -1368,7 +1368,13 @@ button.pc { min-width: 0; }
 /* 멤버 창: 바로가기 칩 · 공식 사진 격자 */
 #dlgBody .dlg-sec { scroll-margin-top: 84px; }
 .mem-fmt { margin: 0 0 8px; align-items: center; }
-.mem-rl { font-size: 12px; color: var(--muted); min-width: 30px; }
+.mem-sel { font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+.mem-sel.on { color: #fff; background: var(--accent-bg); border-color: var(--accent-bg); }
+.mem-shorts { margin-top: 16px; }
+.mem-shorts h4 { font-size: 14px; margin: 0 0 8px; color: var(--muted); }
+.short-row { display: grid; grid-auto-flow: column; grid-auto-columns: 132px; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+.short-row .video { scroll-snap-align: start; }
+@media (min-width: 720px) { .short-row { grid-auto-columns: 150px; } }
 .mem-fmt + .videos, .mem-fmt + .photo-grid, .mem-fmt + .pc-grid { margin-top: 10px; }
 .mem-ph a { position: relative; }
 .ph-acct { position: absolute; left: 6px; bottom: 6px; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; color: #fff; background: rgba(0,0,0,.66); }
@@ -1381,3 +1387,11 @@ button.pc { min-width: 0; }
 .dlg-bd { font-size: 13px; font-weight: 700; color: var(--accent); background: var(--chip); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
 .mem-ph a { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 10px; background: var(--line); }
 .mem-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 쇼츠·세로 영상 썸네일: 격자(16:9)에선 가운데 세로 이미지 + 흐린 배경, 쇼츠 줄에선 9:16 전체 */
+.thumb-v { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #111; }
+.video .thumb-v img.sv-bg { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; filter: blur(14px) brightness(.55); transform: scale(1.25); border-radius: 0; }
+.video .thumb-v img.sv { position: relative; height: 100%; width: auto; aspect-ratio: 9 / 16; margin: 0 auto; object-fit: cover; border-radius: 0; background: transparent; }
+.short-row .thumb-v { aspect-ratio: 9 / 16; }
+.short-row .thumb-v img.sv { width: 100%; }
+.short-row .thumb-v img.sv-bg { display: none; }
