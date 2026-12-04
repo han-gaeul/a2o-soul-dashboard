@@ -4522,11 +4522,11 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-04T13:00+09:00",
+  "at": "2026-12-04T13:10+09:00",
   "usage_at": "2026-12-04T11:20+09:00"
  },
  "x_media": {
-  "at": "2026-12-04T13:00+09:00",
+  "at": "2026-12-04T13:10+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-03T17:10+09:00",
@@ -4940,17 +4940,19 @@
   "since_id": "2128353854001644018"
  },
  "x_official_votes": {
-  "at": "2026-12-04T10:01+09:00",
+  "at": "2026-12-04T13:10+09:00",
   "deep": 1,
   "last": {
-   "official": [],
-   "read": 3,
+   "official": [
+    "BIGCChoice"
+   ],
+   "read": 2,
    "verified": [
-    "TOP100KPOP:blue",
-    "ishkpopvotes:blue"
+    "BIGCChoice:blue",
+    "a2osoulvote:blue"
    ]
   },
-  "since_id": "2128655533586673897",
+  "since_id": "2128703525144433071",
   "v": 2
  },
  "x_show_photos": {
