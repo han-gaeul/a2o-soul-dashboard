@@ -1978,19 +1978,30 @@ if ("serviceWorker" in navigator) {
     }
     // 나온 콘텐츠 (MV·예능·라디오·쇼츠 중 제목에 이 멤버가 있는 것) · 공식 사진 (얼굴 인식·본문으로 이 멤버가 있는 것)
     const myVid = (data.videos || []).filter((v) => (v.mems || []).includes(m.name));
-    if (myVid.length) {  // 롱폼 · 쇼츠 나눠서 (각각 6개씩 더 보기)
-      const part = (list, label) => {
-        if (!list.length) return null;
-        let shownV = 6;
-        const grid = el("div", { class: "videos" });
-        const moreV = el("button", { type: "button", class: "more" }, t("more"));
-        const drawV = () => { grid.replaceChildren(...list.slice(0, shownV).map((v) => videoCard(v, null))); moreV.hidden = list.length <= shownV; };
-        moreV.addEventListener("click", () => { shownV += 6; drawV(); });
-        drawV();
-        return el("div", { class: "mem-sub", id: `dlg-content-${list[0].short ? "short" : "long"}` }, el("h4", {}, `${label} ${list.length}`), grid, moreV);
+    // 직캠이 아닌 영상: 공식(A2O SOUL·A2O WORLD 채널) / 방송·매체 — 각 칸 안에서 전체·롱폼·쇼츠
+    const OFFICIAL_CH = new Set(["A2O SOUL", "A2O WORLD"]);
+    const myOff = myVid.filter((v) => OFFICIAL_CH.has(v.channel)), myExt = myVid.filter((v) => !OFFICIAL_CH.has(v.channel));
+    for (const [key, label, list] of [["official", "mem_official_n", myOff], ["media", "mem_media_n", myExt]]) {
+      if (!list.length) continue;
+      let fmt = "all", shownV = 6;
+      const grid = el("div", { class: "videos" });
+      const moreV = el("button", { type: "button", class: "more" }, t("more"));
+      const nL = list.filter((v) => !v.short).length, nS = list.length - nL;
+      const tabs = nL && nS ? el("div", { class: "filters filter-row mem-fmt" }) : null;
+      const cur_ = () => list.filter((v) => fmt === "all" || (fmt === "short") === !!v.short);
+      const drawV = () => {
+        const l = cur_();
+        grid.replaceChildren(...l.slice(0, shownV).map((v) => videoCard(v, null)));
+        moreV.hidden = l.length <= shownV;
+        if (tabs) tabs.replaceChildren(...[["all", list.length], ["long", nL], ["short", nS]].map(([k, c]) => {
+          const bt = el("button", { type: "button", class: k === fmt ? "on" : "", "aria-pressed": String(k === fmt) }, `${t(`fmt.${k}`)} ${c}`);
+          bt.addEventListener("click", () => { fmt = k; shownV = 6; drawV(); });
+          return bt;
+        }));
       };
-      sections.push(el("section", { class: "dlg-sec", id: "dlg-content" }, el("h3", {}, t("mem_content_n", { n: myVid.length })),
-        part(myVid.filter((v) => !v.short), t("fmt.long")), part(myVid.filter((v) => v.short), t("fmt.short"))));
+      moreV.addEventListener("click", () => { shownV += 6; drawV(); });
+      drawV();
+      sections.push(el("section", { class: "dlg-sec", id: `dlg-${key}` }, el("h3", {}, t(label, { n: list.length })), tabs, grid, moreV));
     }
     const myPh = (data.photos || []).filter((x) => (x.members || []).includes(m.name));
     if (myPh.length) {
@@ -2039,8 +2050,8 @@ if ("serviceWorker" in navigator) {
     sections.push(el("div", { class: "pf-src" }, t("source"),
       ext(`https://namu.wiki/w/${encodeURIComponent(`${m.ko}(A2O SOUL)`)}`, "namu.wiki")));
     // 맨 위 바로가기: 직캠 · 콘텐츠 · 사진 · 포카 · 인스타 (있는 것만, 누르면 그 칸으로)
-    const jumps = [["fancams", `🎥 ${t("fancams_n", { n: m.fancams.length })}`, m.fancams.length], ["content-long", `📺 ${t("fmt.long")} ${myVid.filter((v) => !v.short).length}`, myVid.filter((v) => !v.short).length],
-      ["content-short", `📱 ${t("fmt.short")} ${myVid.filter((v) => v.short).length}`, myVid.filter((v) => v.short).length],
+    const jumps = [["fancams", `🎥 ${t("fancams_n", { n: m.fancams.length })}`, m.fancams.length], ["official", `💜 ${t("mem_official_n", { n: myOff.length })}`, myOff.length],
+      ["media", `📺 ${t("mem_media_n", { n: myExt.length })}`, myExt.length],
       ["photos", `📸 ${t("mem_photos_n", { n: myPh.length })}`, myPh.length], ["reels", `🎬 ${t("mem_reels_n", { n: myReel.length })}`, myReel.length],
       ["press", `📰 ${t("mem_press_n", { n: myPress.length })}`, myPress.length], ["pc", `🃏 ${t("photocards")} ${myPc.length}`, myPc.length],
       ["ig", `📷 ${t("ig_mentions", { n: (m.ig_mentions || []).length })}`, (m.ig_mentions || []).length]].filter((x) => x[2]);
