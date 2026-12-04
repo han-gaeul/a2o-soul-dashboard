@@ -7,6 +7,7 @@ targets.yml push.api / push.vapid_public — 구독 저장 Worker 주소, 공개
 처음 실행할 땐 지금 있는 것들을 '보낸 것'으로만 기록하고 보내지 않음 (구독 첫날 알림 폭탄 방지)
 """
 import base64
+import hashlib
 import json
 import os
 import re
@@ -154,6 +155,11 @@ def _kst(s):
 def _first_line(text):
     lines = [re.sub(r"^\[[^\]]*\]\s*", "", ln).strip() for ln in (text or "").splitlines()]
     return next((ln for ln in lines if ln), "")[:120]
+
+
+def _vkey(v):
+    """새 영상 트윗 키 — 제목까지 넣음: 예약 뒤 채널이 제목을 고치면 새 키로 다시 예약하고 옛 예약은 취소 (_run)"""
+    return f"vd|{v['id']}|{hashlib.sha1(v['title'].encode()).hexdigest()[:6]}"
 
 
 def candidates(dash, site, now):
@@ -315,7 +321,7 @@ def candidates(dash, site, now):
             continue
         grouped.update(v["id"] for v, _ in lst)
         for v, _ in lst:  # 한 개짜리로 먼저 예약됐던 영상은 묶음으로 가니 취소
-            out.append(_cancel(f"vd|{v['id']}"))
+            out.extend([_cancel(f"vd|{v['id']}"), _cancel(_vkey(v))])
         ids = {v["id"] for v, _ in lst}
         hits = [p for p in dash.get("media_cams") or [] if ids & set(p["ids"])]
         if not hits:  # 안전장치: 링크를 못 읽었어도 방송사·매체가 같은 곡 직캠(또는 페이스캠) 글을 6시간 안에 올렸으면 그 글로 봄
@@ -346,10 +352,10 @@ def candidates(dash, site, now):
         if v["id"] in grouped:  # 직캠 1개짜리도 다른 영상처럼 (10분 예약, 그사이 묶음이 되거나 공식 글 나오면 취소)
             continue
         if same_post(v):  # 공식·매체 X 글이 있으면 그 글이 리트윗되니 우리 예약 글은 취소
-            out.append(_cancel(f"vd|{v['id']}"))
+            out.extend([_cancel(f"vd|{v['id']}"), _cancel(_vkey(v))])
             continue
         at = max(pub(v) + timedelta(minutes=VIDEO_WAIT), now + timedelta(minutes=3))  # 올라오고 30분 뒤로 예약 — 그사이 공식 글 나오면 취소
-        out.append((f"vd|{v['id']}", "video", "video", {"title": v["title"][:90], "url": f"https://youtu.be/{v['id']}",
+        out.append((_vkey(v), "video", "video", {"title": v["title"][:90], "url": f"https://youtu.be/{v['id']}", "due": int((pub(v) + timedelta(minutes=VIDEO_WAIT)).timestamp() * 1000),
                                                          "members": _members_in(v, mems), "auto": True, "post_at": int(at.timestamp() * 1000)}))
     for x in dash.get("media_posts_tw") or dash.get("media_posts") or []:  # 매체·방송사 계정의 A2O SOUL 글 (3시간 안) — 바로 리트윗, 푸시는 안 보냄
         if x.get("at") and timedelta(0) <= now - _kst(x["at"]) < timedelta(hours=3) and f"rt|{x['url']}" not in {o[0] for o in out}:
@@ -689,6 +695,17 @@ def _run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
     sent = set(state.get("sent") or [])
     first = "sent" not in state
     new = [c for c in cands if c[0] not in sent]
+    # 새 영상 제목이 바뀜(같은 영상, 다른 키): 옛 예약이 아직 안 올라갔으면 취소하고 새 제목으로 다시 예약, 이미 올라갔으면 새 것은 버림
+    for c in [c for c in new if c[0].startswith("vd|") and c[0].count("|") == 2]:
+        vid = c[0].split("|")[1]
+        olds = [k for k in sent if k == f"vd|{vid}" or (k.startswith(f"vd|{vid}|") and k != c[0])]
+        if not olds:
+            continue
+        if c[3].get("due", 0) > now.timestamp() * 1000 + 60e3:
+            new += [_cancel(k) for k in olds]
+            print(f"[트윗] 영상 제목 바뀜 → 예약 다시: {c[3]['title'][:40]}")
+        else:
+            new.remove(c)
     state["sent"] = (list(sent) + [c[0] for c in new])[-800:]
     if first:
         print(f"[푸시] 처음 실행 — 지금 있는 {len(new)}개는 보낸 것으로만 기록")
