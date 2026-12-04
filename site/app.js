@@ -37,6 +37,15 @@ document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.da
     x.onclick = () => { pref.set("menuHeroHidden", true); h.hidden = true; };
   }
 }
+// 이용자 설문 배너 (12/12 23:59 KST까지): ✕로 숨기면 이 기기에서 계속 숨김
+{
+  const h = document.getElementById("surveyHero"), x = document.getElementById("surveyHeroX");
+  if (h && x && Date.now() < Date.parse("2026-12-12T23:59:59+09:00") && !pref.get("surveyHidden", false)) {
+    h.hidden = false;
+    x.onclick = () => { pref.set("surveyHidden", true); h.hidden = true; };
+    h.querySelector("a").addEventListener("click", () => { pref.set("surveyHidden", true); setTimeout(() => { h.hidden = true; }, 300); });
+  }
+}
 (function langSelect() {
   const sel = document.getElementById("lang");
   for (const l of LANGS) {
