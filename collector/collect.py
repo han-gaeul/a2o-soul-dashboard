@@ -1516,12 +1516,23 @@ def collect(cfg, rescan=False):
             sales.run(xposts)
     except Exception as e:  # noqa: BLE001
         print(f"[판매량] 실패: {str(e)[:120]}")
-    # X 읽기 줄이기: 새벽(1~7시 KST)엔 X 수집을 1시간에 한 번만 (X는 요청마다 읽기로 과금돼 10분마다 다 돌면 하루 1,500건 넘음)
+    # X 읽기 줄이기: 새벽(1~7시 KST)엔 X 수집을 3시간에 한 번만 (X는 요청마다 읽기로 과금돼 10분마다 다 돌면 하루 1,500건 넘음)
+    #   단, 음방 출연·사전녹화가 있는 날은 새벽에 사녹 공지가 올라오니 평소처럼 10분마다
     xgate = store.setdefault("x_gate", {})
     x_night = 1 <= now.hour < 7
-    x_turn = not x_night or not xgate.get("at") or now - datetime.fromisoformat(xgate["at"]) >= timedelta(minutes=60)
+    if x_night:
+        try:
+            last = json.loads((ROOT / "data" / "dashboard.json").read_text(encoding="utf-8"))
+            today_s = f"{now:%Y-%m-%d}"
+            sanok = any(e.get("date") == today_s and e.get("type") == "음방" for e in last.get("events") or []) \
+                or any(str(x.get("record") or "")[:10] == today_s for x in last.get("prerecs") or [])
+        except Exception:  # noqa: BLE001
+            sanok = True  # 모르면 안전하게 평소대로
+        if sanok:
+            x_night = False
+    x_turn = not x_night or not xgate.get("at") or now - datetime.fromisoformat(xgate["at"]) >= timedelta(hours=3)
     if xposts.enabled() and not x_turn:
-        print(f"[X] 새벽이라 건너뜀 (마지막 {xgate.get('at')})")
+        print(f"[X] 새벽·사녹 없는 날이라 건너뜀 (마지막 {xgate.get('at')})")
     if xposts.enabled() and x_turn:
         xgate["at"] = now.isoformat(timespec="minutes")
         xstate = store.setdefault("x", {})
