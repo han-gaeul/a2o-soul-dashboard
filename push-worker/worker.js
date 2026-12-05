@@ -156,6 +156,7 @@ async function schema(env) {
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS post_likes (post INTEGER, who TEXT, at INTEGER, PRIMARY KEY (post, who))`),
   ]);
   await env.DB.prepare("ALTER TABLE posts ADD COLUMN held INTEGER DEFAULT 0").run().catch(() => {});  // 건의함 확인 대기 (이미 있으면 무시)
+  await env.DB.prepare("ALTER TABLE posts ADD COLUMN cards TEXT").run().catch(() => {});  // 포카 교환 글에 붙인 카드 id 목록 (JSON)
 }
 const sha = async (s) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s))).slice(0, 24);
 
@@ -208,7 +209,10 @@ async function who(req, env) {
 }
 const pwHash = (env, pw) => sha((env.BOARD_SALT || "a2o") + "pw:" + pw);
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u0008\u000b-\u001f]/g, "").trim().slice(0, n);
-const pub = (p) => ({ id: p.id, board: p.board, cat: p.cat, member: p.member, title: p.title, nick: p.nick, login: !!p.uid,
+const cardsOf = (p) => { try { const a = JSON.parse(p.cards || "[]"); return Array.isArray(a) ? a : []; } catch (_) { return []; } };
+// 로그인 안 한 사람에게 보여 주는 포카 교환 미리보기 — 닉네임·본문 없이 종류·멤버·카드·제목만
+const preview = (p) => ({ id: p.id, cat: p.cat, member: p.member, title: p.title, cards: cardsOf(p), comments: p.comments, at: p.at, pinned: !!p.pinned, preview: true });
+const pub = (p) => ({ id: p.id, board: p.board, cat: p.cat, member: p.member, title: p.title, nick: p.nick, login: !!p.uid, cards: cardsOf(p),
   img: !!p.img, pinned: !!p.pinned, hidden: !!p.hidden, held: !!p.held, comments: p.comments, at: p.at, edited: p.edited, likes: p.likes || 0, liked: !!p.liked });
 
 async function banAuthor(env, row, why) {
@@ -247,7 +251,8 @@ async function board(req, env, url) {
 
   if (p === "/board/list") {
     const b = url.searchParams.get("b");
-    if (!canSee(b)) return json(req, { error: "login" }, 401);
+    const pv = b === "trade" && !me.uid;  // 포카 교환: 로그인 안 했으면 미리보기만
+    if (!canSee(b) && !pv) return json(req, { error: "login" }, 401);
     const before = Number(url.searchParams.get("before")) || 9e15;
     const cat = url.searchParams.get("cat"), mem = url.searchParams.get("m");
     const lk = BOARDS[b].likes ? ", (SELECT COUNT(*) FROM post_likes l WHERE l.post = posts.id) AS likes, EXISTS(SELECT 1 FROM post_likes l WHERE l.post = posts.id AND l.who = ?) AS liked" : "";
@@ -259,7 +264,8 @@ async function board(req, env, url) {
     const pins = before === 9e15 ? (await env.DB.prepare(`SELECT *${lk} FROM posts WHERE board = ? AND pinned = 1 AND hidden = 0 ORDER BY id DESC`).bind(...la, b).all()).results : [];
     const byLikes = BOARDS[b].likes && url.searchParams.get("sort") === "likes";  // 공감순: 위에서 50개 (더 보기 없음)
     const rows = (await env.DB.prepare(q + (byLikes ? " AND pinned = 0 ORDER BY likes DESC, id DESC LIMIT 50" : " AND pinned = 0 ORDER BY id DESC LIMIT 20")).bind(...args).all()).results;
-    return json(req, { pins: pins.map(pub), posts: rows.map(pub) });
+    const out = pv ? preview : pub;
+    return json(req, { pins: pins.map(out), posts: rows.map(out), preview: pv });
   }
 
   if (p === "/board/post" && req.method === "GET") {
@@ -338,8 +344,10 @@ async function board(req, env, url) {
       img = { type: m[1], data: Uint8Array.from(atob(m[3]), (c) => c.charCodeAt(0)) };
       if (img.data.length > 700000) return json(req, { error: "사진이 너무 커요" }, 400);
     }
-    const r = await env.DB.prepare(`INSERT INTO posts (board, cat, member, title, body, nick, pw, uid, ip, dev, img, at, hidden, held) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-      .bind(b, cat, clean(body.member, 12), title, text, nick, me.uid ? null : await pwHash(env, body.pw), me.uid, null, me.dev, img ? 1 : 0, Date.now(), held, held).run();
+    // 포카 교환: 사이트 포카 id("버전|라벨|멤버") 최대 12장
+    const cards = b === "trade" ? [...new Set((Array.isArray(body.cards) ? body.cards : []).filter((x) => typeof x === "string" && x.length <= 160 && x.split("|").length === 3))].slice(0, 12) : [];
+    const r = await env.DB.prepare(`INSERT INTO posts (board, cat, member, title, body, nick, pw, uid, ip, dev, img, at, hidden, held, cards) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(b, cat, clean(body.member, 12), title, text, nick, me.uid ? null : await pwHash(env, body.pw), me.uid, null, me.dev, img ? 1 : 0, Date.now(), held, held, cards.length ? JSON.stringify(cards) : null).run();
     const id = r.meta.last_row_id;
     if (img) await env.DB.prepare("INSERT INTO images (post, type, data) VALUES (?, ?, ?)").bind(id, img.type, img.data).run();
     return json(req, { ok: true, id, held: !!held });
