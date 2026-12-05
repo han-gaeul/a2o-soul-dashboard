@@ -1463,3 +1463,16 @@ button.pc { min-width: 0; }
 @media (min-width: 721px) { .hero-row:has(> .menu-hero:not([hidden]) ~ .menu-hero:not([hidden])) .tour-tip { grid-column: 1 / -1; } }
 .rec-shorts { margin: 4px 0 16px; }
 .rec-h { font-size: 14px; margin: 0 0 8px; color: var(--muted); }
+
+/* 홈: 오늘 일정 한 줄 · 기념일 · 멤버 안내 */
+.today-sum { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 14px; padding: 12px 14px; font: inherit; color: var(--text); text-align: left; cursor: pointer; border: 1px solid var(--line); }
+.today-sum[hidden] { display: none; }
+.ts-h { flex: none; font-weight: 800; font-size: 14px; }
+.ts-list { flex: 1; min-width: 0; display: flex; gap: 6px; overflow: hidden; white-space: nowrap; }
+.ts-i { flex: none; font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--chip); color: var(--accent); }
+.ts-more, .ts-next { font-size: 12.5px; color: var(--muted); align-self: center; overflow: hidden; text-overflow: ellipsis; }
+.ts-go { flex: none; color: var(--muted); font-size: 18px; }
+.anniv-row { cursor: default; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,.06); }
+.anniv-ico { width: 48px; flex: none; text-align: center; font-size: 28px; }
+.strip-hint { text-align: center; font-size: 12px; color: var(--muted); margin: -2px 0 8px; }
+.ts-past { opacity: .45; text-decoration: line-through; }
