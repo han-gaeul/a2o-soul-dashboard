@@ -622,8 +622,14 @@ if ("serviceWorker" in navigator) {
     const drawRecent = () => {
       rtabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.k === rt));
       const box = $("recent"); box.replaceChildren();
-      box.parentElement.querySelectorAll(".fold-more").forEach((b) => b.remove());
-      for (const v of data.recent.filter((v) => rt === "all" || recCat(v) === rt)) box.append(videoCard(v, v.member || catLabel(recCat(v))));
+      box.parentElement.querySelectorAll(".fold-more, .rec-shorts, .rec-h").forEach((b) => b.remove());
+      // 쇼츠·세로 영상은 세로 썸네일 한 줄(옆으로 넘김), 롱폼은 가로 썸네일 격자
+      const list = data.recent.filter((v) => rt === "all" || recCat(v) === rt);
+      const sh = list.filter((v) => v.short), lg = list.filter((v) => !v.short);
+      if (sh.length) box.before(el("div", { class: "rec-shorts mem-shorts" }, el("h4", {}, `📱 ${t("fmt.short")} ${sh.length}`),
+        el("div", { class: "short-row" }, ...sh.map((v) => videoCard(v, v.member || catLabel(recCat(v)))))));
+      if (sh.length && lg.length) box.before(el("h4", { class: "rec-h" }, `🎬 ${t("fmt.long")} ${lg.length}`));
+      for (const v of lg) box.append(videoCard(v, v.member || catLabel(recCat(v))));
       fold(box, MOBILE ? 6 : 10);  // 다 넣고, 많으면 '더 보기'로
     };
     for (const k of RT) {

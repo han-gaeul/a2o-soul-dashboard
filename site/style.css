@@ -1461,3 +1461,5 @@ button.pc { min-width: 0; }
 .hero-row .tour-tip { margin: 0; background: var(--chip); color: var(--accent); border: 1px solid var(--line); }
 .hero-row .tour-tip[hidden] { display: none; }
 @media (min-width: 721px) { .hero-row:has(> .menu-hero:not([hidden]) ~ .menu-hero:not([hidden])) .tour-tip { grid-column: 1 / -1; } }
+.rec-shorts { margin: 4px 0 16px; }
+.rec-h { font-size: 14px; margin: 0 0 8px; color: var(--muted); }
