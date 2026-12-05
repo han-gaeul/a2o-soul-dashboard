@@ -1737,8 +1737,9 @@ if ("serviceWorker" in navigator) {
   // 🎤 콘서트·티켓 (info.yml concerts) — 끝나지 않은 공연만, 없으면 칸 숨김
   {
     const cs = ((data.info || {}).concerts || []).filter((c) => (c.end || c.date) >= todayKst).sort((a, b) => (a.date < b.date ? -1 : 1));
+    $("concertSec").hidden = false;
+    if (!cs.length) $("concerts").replaceChildren(empty(t("concert_none")));  // 발표된 공연 없을 때도 칸은 보이게
     if (cs.length) {
-      $("concertSec").hidden = false;
       const d = (v) => v.slice(5, 10).replace("-", ".");
       $("concerts").replaceChildren(...cs.map((c) => el("div", { class: "support" },
         el("div", {}, el("b", {}, tc(c.title))),
