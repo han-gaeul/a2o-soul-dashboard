@@ -448,11 +448,12 @@ const b64uStr = (str) => b64url(new TextEncoder().encode(str));
 // 방법 ②: 서비스 계정 키 JSON을 비밀 GSC_KEY로
 const gscOn = (env) => !!(env.GSC_KEY || env.GSC_CLIENT_ID);
 // 알림 구독 변화 기록 (KST 날짜별): add 새 구독 · del 직접 해지 · gone 만료돼 정리 · chg 주제 바꿈
-async function subEvent(env, kind, n = 1) {
+async function subEvent(env, kind, n = 1, detail = null) {
   const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const ev = (await env.SUBS.get("_subev", "json")) || {};
   const t = (ev[day] ||= {});
   t[kind] = (t[kind] || 0) + n;
+  if (detail && detail.length) t[`${kind}_d`] = [...(t[`${kind}_d`] || []), ...detail].slice(-50);
   for (const k of Object.keys(ev).sort().slice(0, -60)) delete ev[k];
   await env.SUBS.put("_subev", JSON.stringify(ev));
 }
@@ -1450,8 +1451,17 @@ export default {
       if (!(await isAdmin(req, env))) return json(req, { error: "forbidden" }, 403);
       const body = await req.json().catch(() => ({}));
       let gone = 0;
-      for (const id of (body.ids || []).slice(0, 500)) if (/^[0-9a-f]{32}$/.test(id)) { await env.SUBS.delete(id); gone++; }
-      if (gone) await subEvent(env, "gone", gone);
+      const det = [];  // 만료된 구독이 어떤 거였는지: 브라우저 종류(푸시 서버)·언어·주제 수·구독한 지 며칠 — 주소·키는 안 남김
+      for (const id of (body.ids || []).slice(0, 500)) if (/^[0-9a-f]{32}$/.test(id)) {
+        const v = await env.SUBS.get(id, "json").catch(() => null);
+        if (v && v.sub) {
+          const host = (() => { try { return new URL(v.sub.endpoint).host; } catch (_) { return ""; } })();
+          const b = /apple\.com$/.test(host) ? "apple" : /googleapis\.com$/.test(host) ? "fcm" : /mozilla/.test(host) ? "firefox" : /windows\.com$/.test(host) ? "edge" : host.slice(0, 30);
+          det.push({ b, l: v.lang || "", n: (v.topics || []).length, d: v.at ? Math.floor((Date.now() - v.at) / 864e5) : null });
+        }
+        await env.SUBS.delete(id); gone++;
+      }
+      if (gone) await subEvent(env, "gone", gone, det);
       return json(req, { ok: true });
     }
 

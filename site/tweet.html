@@ -618,6 +618,9 @@
       ...days.map((r) => tr([lab(r.d), n(r.a), n(r.a == null ? null : r.f), n(r.a == null ? null : r.a - r.f), n(r.v), n(r.pv), n(r.sub), r.x == null ? "–" : `$${r.x.toFixed(2)}`])));
     dlg.showModal();
   };
+  // 만료 정리된 구독이 어떤 거였나 (워커가 12/5부터 기록): 브라우저 · 언어 · 구독한 지 며칠
+  const BRN = { apple: "아이폰·맥(Safari)", fcm: "크롬·안드로이드", firefox: "파이어폭스", edge: "엣지(윈도우)" };
+  const goneD = (d) => !Array.isArray(d) || !d.length ? "" : ` (${d.map((x) => [BRN[x.b] || x.b, LANGN[x.l] || x.l, x.d != null ? `구독 ${x.d}일째` : "", x.n === 0 ? "주제 0개" : ""].filter(Boolean).join(" · ")).join(" / ")})`;
   const showStats = (s) => {
     lastStats = s;
     const TL = DAY ? `${+DAY.slice(5, 7)}/${+DAY.slice(8)}` : "오늘";
@@ -631,7 +634,7 @@
       kpi("subs", "🔔 알림 구독", `${cur}명`, prev ? diff(cur, prev.n, "명") : "", prev ? (cur >= prev.n ? "up" : "down") : "");
       // 어디서 늘고 줄었나: 새 구독·해지·만료(그날 기록) + 주제·언어별 전날 대비 (12/4부터 기록)
       const dK = DAY || (h[hi] && h[hi].d) || "", ev = (s.subev || {})[dK] || {};
-      const evL = [ev.add ? `새 구독 +${ev.add}` : "", ev.del ? `해지 -${ev.del}` : "", ev.gone ? `만료 정리 -${ev.gone}` : "", ev.chg ? `주제 바꿈 ${ev.chg}` : ""].filter(Boolean).join(" · ");
+      const evL = [ev.add ? `새 구독 +${ev.add}` : "", ev.del ? `해지 -${ev.del}` : "", ev.gone ? `만료 정리 -${ev.gone}${goneD(ev.gone_d)}` : "", ev.chg ? `주제 바꿈 ${ev.chg}` : ""].filter(Boolean).join(" · ");
       const curT = DAY && h[hi] && h[hi].t ? h[hi].t : s.topics, curL = DAY && h[hi] && h[hi].l ? h[hi].l : s.langs;
       const dd = (a, b, nm) => Object.keys({ ...a, ...b }).map((k) => [k, (a[k] || 0) - (b[k] || 0)]).filter(([, d]) => d).sort((x, y) => y[1] - x[1]).map(([k, d]) => `${nm(k)} ${d > 0 ? "+" : ""}${d}`).join(" · ");
       const lN = (k) => LANGN[k] || k;
