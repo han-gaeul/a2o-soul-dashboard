@@ -4262,15 +4262,93 @@
  },
  "howto": {
   "checked": "2026-11-19",
+  "music_shows": {
+   "checked": "2026-12-05",
+   "shows": [
+    {
+     "ch": "SBS M",
+     "day": "2",
+     "note": "점수 비율은 공개되지 않았어요 · 투표 BIGC",
+     "parts": {},
+     "show": "더쇼"
+    },
+    {
+     "ch": "MBC M",
+     "day": "3",
+     "music": "Melon · Genie · Bugs · FLO",
+     "parts": {
+      "album": 15,
+      "broadcast": 20,
+      "digital": 35,
+      "video": 10,
+      "vote": 20
+     },
+     "show": "쇼챔피언",
+     "vote_app": "IDOL CHAMP"
+    },
+    {
+     "ch": "Mnet",
+     "day": "4",
+     "parts": {
+      "album": 15,
+      "broadcast": 10,
+      "digital": 50,
+      "vote_live": 10,
+      "vote_pre": 15
+     },
+     "show": "엠카운트다운",
+     "vote_app": "Mnet Plus"
+    },
+    {
+     "ch": "KBS2",
+     "day": "5",
+     "music": "Melon · Genie · Bugs · FLO · VIBE",
+     "parts": {
+      "album": 5,
+      "broadcast": 20,
+      "digital": 60,
+      "sns": 5,
+      "vote": 10
+     },
+     "show": "뮤직뱅크",
+     "vote_app": "FANCAST"
+    },
+    {
+     "ch": "MBC",
+     "day": "6",
+     "music": "Circle Digital Chart",
+     "parts": {
+      "album": 10,
+      "broadcast": 5,
+      "committee": 5,
+      "digital": 50,
+      "video": 10,
+      "vote_live": 10,
+      "vote_pre": 10
+     },
+     "show": "음악중심",
+     "vote_app": "Mubeat · Muniverse"
+    },
+    {
+     "ch": "SBS",
+     "day": "0",
+     "music": "Melon · Genie · FLO · Circle Global",
+     "parts": {
+      "album": 10,
+      "broadcast": 10,
+      "digital": 50,
+      "video": 20,
+      "vote_live": 5,
+      "vote_pre": 5
+     },
+     "show": "인기가요",
+     "vote_app": "LiNC · HIGHER"
+    }
+   ]
+  },
   "radio": {
    "credit": "@star_light_4u",
    "programs": [
-    {
-     "end": "09:00",
-     "name": "굿모닝FM",
-     "start": "07:00",
-     "station": "MBC FM4U"
-    },
     {
      "dj": "이영은",
      "end": "07:00",
@@ -4280,11 +4358,108 @@
      "url": "https://program.imbc.com/radio/worldmorning/corners/338"
     },
     {
+     "dj": "강지영",
+     "end": "09:00",
+     "name": "굿모닝FM",
+     "start": "07:00",
+     "station": "MBC FM4U"
+    },
+    {
+     "dj": "조정식",
+     "end": "09:00",
+     "name": "조정식의 FM대행진",
+     "start": "07:00",
+     "station": "KBS 쿨FM"
+    },
+    {
+     "dj": "김영철",
+     "end": "09:00",
+     "name": "김영철의 파워FM",
+     "start": "07:00",
+     "station": "SBS 파워FM"
+    },
+    {
      "end": "14:00",
      "name": "정오의 희망곡",
      "start": "12:00",
      "station": "MBC FM4U",
      "url": "https://program.imbc.com/radio/musicparty/corners/212"
+    },
+    {
+     "dj": "폴킴",
+     "end": "14:00",
+     "name": "폴킴의 가요광장",
+     "start": "12:00",
+     "station": "KBS 쿨FM"
+    },
+    {
+     "dj": "주현영",
+     "end": "14:00",
+     "name": "12시엔 주현영",
+     "start": "12:00",
+     "station": "SBS 파워FM"
+    },
+    {
+     "dj": "안영미",
+     "end": "16:00",
+     "name": "두시의 데이트",
+     "start": "14:00",
+     "station": "MBC FM4U"
+    },
+    {
+     "dj": "가비",
+     "end": "16:00",
+     "name": "가비의 슈퍼라디오",
+     "start": "14:00",
+     "station": "KBS 쿨FM"
+    },
+    {
+     "end": "16:00",
+     "name": "두시탈출 컬투쇼",
+     "start": "14:00",
+     "station": "SBS 파워FM"
+    },
+    {
+     "dj": "이상순",
+     "end": "18:00",
+     "name": "완벽한 하루",
+     "start": "16:00",
+     "station": "MBC FM4U"
+    },
+    {
+     "dj": "윤정수·남창희",
+     "end": "18:00",
+     "name": "미스터 라디오",
+     "start": "16:00",
+     "station": "KBS 쿨FM"
+    },
+    {
+     "dj": "황제성",
+     "end": "18:00",
+     "name": "황제성의 황제파워",
+     "start": "16:00",
+     "station": "SBS 파워FM"
+    },
+    {
+     "dj": "배철수",
+     "end": "20:00",
+     "name": "배철수의 음악캠프",
+     "start": "18:00",
+     "station": "MBC FM4U"
+    },
+    {
+     "dj": "이금희",
+     "end": "20:00",
+     "name": "사랑하기 좋은 날",
+     "start": "18:00",
+     "station": "KBS 쿨FM"
+    },
+    {
+     "dj": "박소현",
+     "end": "20:00",
+     "name": "박소현의 러브게임",
+     "start": "18:00",
+     "station": "SBS 파워FM"
     },
     {
      "dj": "김이나",
@@ -4295,20 +4470,18 @@
      "url": "https://program.imbc.com/radio/starnight/corners/431"
     },
     {
-     "dj": "제로베이스원 (월~수)",
-     "end": "24:00",
-     "name": "친한친구",
-     "start": "22:00",
-     "station": "MBC FM4U",
-     "url": "https://program.imbc.com/radio/bfever/corners/258"
+     "dj": "효정",
+     "end": "22:00",
+     "name": "볼륨을 높여요",
+     "start": "20:00",
+     "station": "KBS 쿨FM"
     },
     {
-     "dj": "유지원",
-     "end": "24:00",
-     "name": "밤을 잊은 그대에게",
-     "start": "22:00",
-     "station": "KBS 해피FM",
-     "url": "https://program.kbs.co.kr/2radio/radio/nightyou/pc/board.html?smenu=e5c2d2&bbs_loc=R2018-0187-03-763323,list,none,1,0"
+     "dj": "웬디",
+     "end": "22:00",
+     "name": "웬디의 영스트리트",
+     "start": "20:00",
+     "station": "SBS 파워FM"
     },
     {
      "dj": "김현주",
@@ -4317,6 +4490,36 @@
      "start": "20:00",
      "station": "CBS 음악FM",
      "url": "https://www.cbs.co.kr/board/list/cbs_P000011_request"
+    },
+    {
+     "dj": "제로베이스원 (월~수)",
+     "end": "24:00",
+     "name": "친한친구",
+     "start": "22:00",
+     "station": "MBC FM4U",
+     "url": "https://program.imbc.com/radio/bfever/corners/258"
+    },
+    {
+     "dj": "한해",
+     "end": "24:00",
+     "name": "키스 더 라디오",
+     "start": "22:00",
+     "station": "KBS 쿨FM"
+    },
+    {
+     "dj": "배성재",
+     "end": "23:00",
+     "name": "배성재의 텐",
+     "start": "22:00",
+     "station": "SBS 파워FM"
+    },
+    {
+     "dj": "유지원",
+     "end": "24:00",
+     "name": "밤을 잊은 그대에게",
+     "start": "22:00",
+     "station": "KBS 해피FM",
+     "url": "https://program.kbs.co.kr/2radio/radio/nightyou/pc/board.html?smenu=e5c2d2&bbs_loc=R2018-0187-03-763323,list,none,1,0"
     },
     {
      "dj": "허윤희",
@@ -4455,6 +4658,18 @@
      "여러 기기에서 같은 계정으로 동시에 돌리지 않기"
     ],
     "title": "음원 사이트 (멜론·지니·벅스·FLO·바이브)"
+   },
+   {
+    "steps": [
+     "음방 음원 점수는 타이틀곡 기준이에요 — 스밍·다운은 Dancing in the Dark에 모으기",
+     "갤럭시: 삼성 갤럭시 스토어(구글 플레이 아님)에서 '사운드 어시스턴트' 설치 → 멀티 사운드를 '모든 앱'으로, 개별 앱 음량에 음원 앱 추가 → 여러 음원 앱을 동시에 재생할 수 있어요",
+     "갤럭시에서 멜론이 자꾸 멈추면: 설정 → 애플리케이션 → 멜론 → 배터리에서 '제한 없음'(앱 사용 최적화 끄기)",
+     "아이폰은 음원 앱 여러 개를 동시에 못 틀어요 — 휴대폰 한 곳 + PC·웹에서 나눠 돌리기",
+     "아이폰에서 벅스 곡 다운로드는 앱 말고 웹(music.bugs.co.kr)에서",
+     "지니 '음악 나누기'로 받은 이용권도 받은 계정으로 로그인해서 재생해야 집계돼요",
+     "같은 계정은 한 기기에서만 — 앱이 달라도 같은 사이트 계정을 여러 기기에 동시에 쓰지 않기"
+    ],
+    "title": "스밍·다운 꿀팁 (기기·사이트별)"
    },
    {
     "steps": [
@@ -19598,6 +19813,33 @@
    "vi": "Không phát cùng một tài khoản trên nhiều thiết bị cùng lúc",
    "zh": "不要用同一账号在多台设备上同时播放"
   },
+  "같은 계정은 한 기기에서만 — 앱이 달라도 같은 사이트 계정을 여러 기기에 동시에 쓰지 않기": {
+   "en": "One account, one device — don't use the same site account on several devices at once, even in different apps",
+   "es": "Una cuenta, un dispositivo: no uses la misma cuenta del sitio en varios dispositivos a la vez",
+   "id": "Satu akun, satu perangkat — jangan pakai akun situs yang sama di beberapa perangkat sekaligus",
+   "ja": "同じアカウントは1台だけで — 同じサイトのアカウントを複数の端末で同時に使わない",
+   "pt": "Uma conta, um aparelho — não use a mesma conta do site em vários aparelhos ao mesmo tempo",
+   "th": "หนึ่งบัญชีต่อหนึ่งเครื่อง — อย่าใช้บัญชีเว็บเดียวกันบนหลายเครื่องพร้อมกัน",
+   "zh": "同一账号只在一台设备上 — 同一网站账号不要在多台设备同时使用"
+  },
+  "갤럭시: 삼성 갤럭시 스토어(구글 플레이 아님)에서 '사운드 어시스턴트' 설치 → 멀티 사운드를 '모든 앱'으로, 개별 앱 음량에 음원 앱 추가 → 여러 음원 앱을 동시에 재생할 수 있어요": {
+   "en": "Galaxy: install 'Sound Assistant' from the Samsung Galaxy Store (not Google Play) → set Multi sound to 'All apps' and add your music apps under per-app volume → you can play several music apps at once",
+   "es": "Galaxy: instala 'Sound Assistant' desde Galaxy Store (no Google Play) → pon Multi sonido en 'Todas las apps' y añade tus apps de música en volumen por app → podrás reproducir varias apps a la vez",
+   "id": "Galaxy: pasang 'Sound Assistant' dari Galaxy Store (bukan Google Play) → atur Multi suara ke 'Semua aplikasi' dan tambahkan aplikasi musik di volume per aplikasi → bisa memutar beberapa aplikasi musik sekaligus",
+   "ja": "Galaxy：Galaxy Store（Google Playではない）で「Sound Assistant」をインストール → マルチサウンドを「すべてのアプリ」に、アプリ別音量に音源アプリを追加 → 複数の音源アプリを同時再生できます",
+   "pt": "Galaxy: instale 'Sound Assistant' pela Galaxy Store (não Google Play) → coloque Multissom em 'Todos os apps' e adicione os apps de música no volume por app → dá para tocar vários apps ao mesmo tempo",
+   "th": "Galaxy: ติดตั้ง 'Sound Assistant' จาก Galaxy Store (ไม่ใช่ Google Play) → ตั้งมัลติซาวด์เป็น 'ทุกแอป' และเพิ่มแอปเพลงในระดับเสียงแยกแอป → เล่นหลายแอปเพลงพร้อมกันได้",
+   "zh": "Galaxy：在三星Galaxy Store（不是Google Play）安装「Sound Assistant」→ 多重声音设为「所有应用」，在单独应用音量中添加音乐应用 → 可同时播放多个音乐应用"
+  },
+  "갤럭시에서 멜론이 자꾸 멈추면: 설정 → 애플리케이션 → 멜론 → 배터리에서 '제한 없음'(앱 사용 최적화 끄기)": {
+   "en": "If Melon keeps stopping on Galaxy: Settings → Apps → Melon → Battery → 'Unrestricted' (turn off app optimization)",
+   "es": "Si Melon se detiene en Galaxy: Ajustes → Aplicaciones → Melon → Batería → 'Sin restricciones' (desactiva la optimización)",
+   "id": "Jika Melon sering berhenti di Galaxy: Pengaturan → Aplikasi → Melon → Baterai → 'Tidak dibatasi' (matikan optimasi aplikasi)",
+   "ja": "GalaxyでMelonがよく止まるなら：設定 → アプリ → Melon → バッテリーで「制限なし」（アプリ最適化をオフ）",
+   "pt": "Se o Melon para no Galaxy: Configurações → Aplicativos → Melon → Bateria → 'Irrestrito' (desligue a otimização)",
+   "th": "ถ้า Melon หยุดบ่อยบน Galaxy: การตั้งค่า → แอปพลิเคชัน → Melon → แบตเตอรี่ → 'ไม่จำกัด' (ปิดการปรับแอปให้เหมาะสม)",
+   "zh": "Galaxy上Melon经常停止时：设置 → 应用程序 → Melon → 电池 → 「不受限制」（关闭应用优化）"
+  },
   "검색에서 a2osoulstation을 찾아 들어가기 → 방송 중(ON AIR)일 때 'Start listening'": {
    "en": "Search for a2osoulstation → when it's ON AIR, tap 'Start listening'",
    "es": "Busca a2osoulstation → cuando esté ON AIR, toca 'Start listening'",
@@ -21003,6 +21245,15 @@
    "th": "สตรีม — เปิดฟังเพลงในเว็บเพลง (นับเข้าชาร์ต)",
    "zh": "打榜（刷流） — 在音源网站播放歌曲（计入榜单）"
   },
+  "스밍·다운 꿀팁 (기기·사이트별)": {
+   "en": "Streaming & download tips (by device/site)",
+   "es": "Consejos de streaming y descarga (por dispositivo/sitio)",
+   "id": "Tips streaming & unduh (per perangkat/situs)",
+   "ja": "スミン・ダウンロードのコツ（端末・サイト別）",
+   "pt": "Dicas de streaming e download (por aparelho/site)",
+   "th": "เคล็ดลับสตรีม·ดาวน์โหลด (แยกตามอุปกรณ์/เว็บ)",
+   "zh": "打榜·下载小贴士（按设备/网站）"
+  },
   "스스로를 '황금 올라운더'로 소개": {
    "en": "Introduces himself as the 'golden all-rounder'",
    "es": "Se presenta como el 'todoterreno dorado'",
@@ -21208,6 +21459,24 @@
    "th": "ลบเพลงที่ซื้อและดาวน์โหลดจาก iTunes แล้วฟังแบบสตรีมแทน",
    "vi": "Xóa bài đã mua và tải về từ iTunes rồi nghe bằng streaming",
    "zh": "删除在 iTunes 购买下载的歌曲，用流媒体播放"
+  },
+  "아이폰에서 벅스 곡 다운로드는 앱 말고 웹(music.bugs.co.kr)에서": {
+   "en": "On iPhone, buy Bugs downloads on the web (music.bugs.co.kr), not in the app",
+   "es": "En iPhone, compra las descargas de Bugs en la web (music.bugs.co.kr), no en la app",
+   "id": "Di iPhone, beli unduhan Bugs lewat web (music.bugs.co.kr), bukan aplikasi",
+   "ja": "iPhoneでのBugsのダウンロードはアプリではなくWeb（music.bugs.co.kr）で",
+   "pt": "No iPhone, compre downloads do Bugs pela web (music.bugs.co.kr), não pelo app",
+   "th": "บน iPhone ซื้อดาวน์โหลด Bugs ผ่านเว็บ (music.bugs.co.kr) ไม่ใช่ในแอป",
+   "zh": "iPhone上的Bugs下载请用网页（music.bugs.co.kr），不要用应用"
+  },
+  "아이폰은 음원 앱 여러 개를 동시에 못 틀어요 — 휴대폰 한 곳 + PC·웹에서 나눠 돌리기": {
+   "en": "iPhones can't play several music apps at once — use one on the phone and others on a PC or the web",
+   "es": "El iPhone no reproduce varias apps de música a la vez: usa una en el móvil y otras en PC o web",
+   "id": "iPhone tidak bisa memutar beberapa aplikasi musik sekaligus — satu di ponsel, lainnya di PC atau web",
+   "ja": "iPhoneは音源アプリを同時に複数再生できません — スマホ1つ＋PC・Webで分けて",
+   "pt": "O iPhone não toca vários apps de música ao mesmo tempo — use um no celular e os outros no PC ou na web",
+   "th": "iPhone เล่นหลายแอปเพลงพร้อมกันไม่ได้ — ใช้หนึ่งแอปบนมือถือ ที่เหลือบน PC หรือเว็บ",
+   "zh": "iPhone无法同时播放多个音乐应用 — 手机放一个，其余用电脑或网页"
   },
   "알림을 허용하고 a2osoulstation을 팔로우하면 방송 시작 때 알림이 와요": {
    "en": "Allow notifications and follow a2osoulstation to get notified when they go on air",
@@ -21675,6 +21944,15 @@
    "th": "รายการเพลง — THE SHOW, Show Champion, M COUNTDOWN, Music Bank, Show! Music Core, Inkigayo",
    "zh": "打歌节目 — THE SHOW·Show Champion·M COUNTDOWN·音乐银行·音乐中心·人气歌谣"
   },
+  "음방 음원 점수는 타이틀곡 기준이에요 — 스밍·다운은 Dancing in the Dark에 모으기": {
+   "en": "Music-show digital points count the title track — focus streams and downloads on Dancing in the Dark",
+   "es": "Los puntos digitales de los programas musicales cuentan la canción principal: concentra streams y descargas en Dancing in the Dark",
+   "id": "Poin digital acara musik dihitung dari lagu utama — fokuskan streaming & unduhan ke Dancing in the Dark",
+   "ja": "音楽番組の音源点数はタイトル曲基準 — スミン・ダウンロードはDancing in the Darkに集中",
+   "pt": "Os pontos digitais dos programas musicais contam a faixa-título — concentre streams e downloads em Dancing in the Dark",
+   "th": "คะแนนเพลงในรายการเพลงนับจากเพลงไตเติล — รวมสตรีมและดาวน์โหลดไว้ที่ Dancing in the Dark",
+   "zh": "音乐节目的音源分以主打曲计算 — 打榜和下载集中在Dancing in the Dark"
+  },
   "음방 투표 공통": {
    "en": "Music show voting basics",
    "es": "Votaciones de programas musicales: lo básico",
@@ -21936,6 +22214,15 @@
    "th": "เปิดเล่นวนทั้งหมด ปิดสุ่ม",
    "zh": "开全部循环，关随机播放"
   },
+  "점수 비율은 공개되지 않았어요 · 투표 BIGC": {
+   "en": "Score weights aren't public · voting on BIGC",
+   "es": "Los porcentajes no son públicos · votación en BIGC",
+   "id": "Bobot skor tidak dipublikasikan · voting di BIGC",
+   "ja": "点数の比率は非公開 · 投票はBIGC",
+   "pt": "Os pesos não são públicos · votação no BIGC",
+   "th": "ไม่เปิดเผยสัดส่วนคะแนน · โหวตที่ BIGC",
+   "zh": "分数比例未公开 · 投票用BIGC"
+  },
   "점프업": {
    "en": "Jumpup",
    "es": "Jumpup",
@@ -21998,6 +22285,15 @@
    "pt": "Coloque a música de promoção atual, Dancing in the Dark, em primeiro — assim ela toca a cada volta",
    "th": "ใส่เพลงโปรโมต Dancing in the Dark ไว้เป็นเพลงแรก จะได้ถูกเล่นทุกรอบ",
    "zh": "把当前主打 Dancing in the Dark 放在第一首 — 每循环一次都一定会播到"
+  },
+  "지니 '음악 나누기'로 받은 이용권도 받은 계정으로 로그인해서 재생해야 집계돼요": {
+   "en": "Passes received via Genie 'Music Sharing' only count when you log in to the receiving account and play",
+   "es": "Los pases recibidos con 'Compartir música' de Genie solo cuentan si inicias sesión en esa cuenta y reproduces",
+   "id": "Voucher dari 'Berbagi Musik' Genie baru dihitung jika login ke akun penerima lalu diputar",
+   "ja": "Genie「音楽シェア」でもらった利用券も、受け取ったアカウントでログインして再生しないと集計されません",
+   "pt": "Passes recebidos pelo 'Compartilhar música' do Genie só contam se você entrar na conta que recebeu e tocar",
+   "th": "บัตรที่ได้จาก 'แบ่งปันเพลง' ของ Genie ต้องล็อกอินบัญชีที่รับแล้วเล่นจึงจะนับ",
+   "zh": "通过Genie「音乐分享」收到的会员券，也要登录收到的账号播放才会计入"
   },
   "지니 TOP200": {
    "en": "Genie TOP200",
