@@ -5,6 +5,7 @@
 import atexit
 import os
 import sys
+import time
 from collections import Counter
 
 import requests
@@ -188,7 +189,8 @@ def search_posts(query, since_id=None, max_results=50, pages=1, media=False):
     if media:
         params.update({"tweet.fields": params["tweet.fields"] + ",attachments",
                        "expansions": "author_id,attachments.media_keys", "media.fields": "type,url,preview_image_url"})
-    if since_id:
+    # 최근 검색은 7일 안 글 ID만 since_id로 받음 — 더 오래된 ID면 400 (새 글이 한동안 없으면 생김) → 빼고 7일 전체 검색
+    if since_id and time.time() - ((int(since_id) >> 22) + 1288834974657) / 1000 < 6.9 * 86400:
         params["since_id"] = since_id
     out = []
     for _ in range(max(1, pages)):
