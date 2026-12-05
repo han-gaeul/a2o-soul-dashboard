@@ -1770,13 +1770,73 @@ if ("serviceWorker" in navigator) {
       };
       const stsN = sts.filter((s) => !progs.some((p) => p.station === s.name));
       box.append(el("h3", {}, t("radio_where")), tabs, list,
-        stsN.length ? el("p", { class: "rd-other small" }, el("b", {}, `${t("radio_other")} `),
-          ...stsN.flatMap((s, i) => [i ? " · " : "", el("span", {}, `${s.name} (`), ext(appLink(s), `📱 ${s.app}`), s.sms ? ` ✉️ ${s.sms}` : "", ")"])) : null,
+        ...(stsN.length ? [el("p", { class: "rd-other small" }, el("b", {}, `${t("radio_other")} `),
+          ...stsN.flatMap((s, i) => [i ? " · " : "", el("span", {}, `${s.name} (`), ext(appLink(s), `📱 ${s.app}`), s.sms ? ` ✉️ ${s.sms}` : "", ")"]))] : []),
         el("p", { class: "muted small" }, t("radio_send_tip")),
         el("p", { class: "muted small" }, t("radio_wkday")),
         el("p", { class: "muted small" }, t("radio_sms_note")),
-        rd.credit ? el("p", { class: "pf-src" }, t("radio_credit", { who: rd.credit })) : null);
+        ...(rd.credit ? [el("p", { class: "pf-src" }, t("radio_credit", { who: rd.credit }))] : []));
       gen();
+    }
+  }
+
+  // ---------- 응원 탭: 🏆 음방 1위 기준 — 방송별 점수 구성 막대 (howto.yml music_shows) ----------
+  {
+    const ms = data.howto?.music_shows || {}, shows = ms.shows || [];
+    if (!shows.length) $("rulesSec")?.remove();
+    else {
+      const COL = { digital: "#6c4cf5", album: "#e5484d", broadcast: "#f59e0b", video: "#10b981", sns: "#06b6d4", vote: "#ec4899", vote_pre: "#ec4899", vote_live: "#be185d", committee: "#94a3b8" };
+      const wdNow = new Date(Date.now() + 9 * 3600e3).getUTCDay(), WD = t("weekdays") || [];
+      $("rules").replaceChildren(...shows.map((x) => {
+        const parts = Object.entries(x.parts || {}).sort((a, b) => b[1] - a[1]);
+        const isToday = +x.day === wdNow;
+        return el("div", { class: `rule${isToday ? " rule-today" : ""}` },
+          el("div", { class: "rule-h" }, el("b", {}, tc(x.show)),
+            el("span", { class: "muted small" }, [x.ch, WD[+x.day]].filter(Boolean).join(" · ")),
+            isToday ? el("span", { class: "chip chip-on" }, t("today")) : null),
+          parts.length ? el("div", { class: "rule-bar", role: "img", "aria-label": parts.map(([k, v]) => `${t(`part_${k}`)} ${v}%`).join(", ") },
+            ...parts.map(([k, v]) => el("span", { style: `width:${v}%;background:${COL[k] || "#888"}`, title: `${t(`part_${k}`)} ${v}%` },
+              v >= 15 ? `${t(`part_${k}`)} ${v}` : ""))) : null,
+          parts.length ? el("div", { class: "rule-parts small" }, ...parts.map(([k, v]) =>
+            el("span", {}, el("i", { style: `background:${COL[k] || "#888"}` }), `${t(`part_${k}`)} ${v}%`))) : null,
+          x.note ? el("div", { class: "muted small" }, tc(x.note)) : null,
+          (x.music || x.vote_app) ? el("div", { class: "muted small" },
+            [x.music ? `${t("part_digital")}: ${x.music}` : "", x.vote_app ? `${t("part_vote")}: ${x.vote_app}` : ""].filter(Boolean).join(" · ")) : null);
+      }));
+      $("rulesSrc").textContent = t("rules_src", { d: ms.checked || "" });
+    }
+  }
+
+  // ---------- 응원 탭: ✅ 오늘 할 일 — 체크는 이 기기에만, 날짜(KST)가 바뀌면 새로 ----------
+  {
+    const box = $("todo");
+    if (box) {
+      const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), wd = new Date(Date.now() + 9 * 3600e3).getUTCDay();
+      const saved = pref.get("todo", {}), done = saved.day === day ? saved.done || {} : {};
+      const jump = (id) => () => $(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const mv = (data.mvs || []).find((v) => v.category === "mv") || (data.mvs || [])[0];
+      const nowStr = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
+      const openVotes = (data.votes || []).filter((v) => (v.start || "") <= nowStr && nowStr <= v.end).sort((a, b) => (a.end < b.end ? -1 : 1)).slice(0, 2);
+      const items = [
+        mv ? ["mv", `🎬 ${t("todo_mv")}`, `https://www.youtube.com/watch?v=${mv.id}`] : null,
+        ["stream", `🎧 ${t("todo_stream")}`, jump("streamSec")],
+        ...openVotes.map((v) => [`vote:${v.title}`, `🗳 ${t("todo_vote", { x: tc(v.show) || v.app || "" })}`, () => { location.hash = "#vote"; window.scrollTo({ top: 0 }); }, tc(v.title)]),
+        wd >= 1 && wd <= 5 && $("radioSec") ? ["radio", `📻 ${t("todo_radio")}`, jump("radioSec")] : null,
+        $("fanchantSec") ? ["chant", `📣 ${t("todo_chant")}`, jump("fanchantSec")] : null,
+      ].filter(Boolean);
+      const draw = () => {
+        const n = items.filter(([k]) => done[k]).length;
+        $("todoCount").textContent = `${n} / ${items.length}`;
+        box.replaceChildren(...items.map(([k, label, go_, sub]) => {
+          const cb = el("input", { type: "checkbox", "aria-label": label });
+          cb.checked = !!done[k];
+          cb.addEventListener("change", () => { if (cb.checked) done[k] = 1; else delete done[k]; pref.set("todo", { day, done }); draw(); });
+          const act = typeof go_ === "string" ? ext(go_, "→") : (() => { const b = el("button", { type: "button", class: "todo-go" }, "→"); b.onclick = go_; return b; })();
+          return el("label", { class: `todo-row${done[k] ? " done" : ""}` }, cb,
+            el("span", { class: "todo-t" }, label, sub ? el("span", { class: "muted small" }, ` · ${sub}`) : null), act);
+        }), n === items.length && items.length ? el("p", { class: "todo-fin" }, t("todo_done")) : "");
+      };
+      draw();
     }
   }
 
@@ -1788,6 +1848,7 @@ if ("serviceWorker" in navigator) {
     const tiles = [
       ["🎙", "prerec", "prerecSec", cnt("prerecs", ".vote"), true],
       ["📊", "cheer_now", "chartsSec"],
+      ...($("rulesSec") ? [["🏆", "rules_title", "rulesSec"]] : []),
       ["🎧", "cheer_stream", "streamSec"],
       ["📻", "cheer_radio", $("radioSec") || radio],
       ["📣", "cheer_chant", "fanchantSec"],

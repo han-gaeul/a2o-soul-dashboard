@@ -155,6 +155,10 @@
 
   <div data-tab="cheer" hidden>
     <nav class="cheer-menu" id="cheerMenu" aria-label="menu"></nav>
+    <section class="card" id="todoSec">
+      <h2><span data-i18n="todo_title">✅ 오늘 할 일</span> <span class="muted small" id="todoCount"></span></h2>
+      <div class="todo" id="todo"></div>
+    </section>
     <section class="card" id="prerecSec">
       <h2 data-i18n="prerec">사녹 신청</h2>
       <p class="note small" data-i18n="prerec_desc"></p>
@@ -163,6 +167,12 @@
     <section class="card" id="chartsSec">
       <h2 data-i18n="cheer_now">📊 지금 현황</h2>
       <div id="charts"></div>
+    </section>
+    <section class="card" id="rulesSec">
+      <h2 data-i18n="rules_title">🏆 음방 1위 기준</h2>
+      <p class="note small" data-i18n="rules_desc"></p>
+      <div class="rules" id="rules"></div>
+      <p class="note small" id="rulesSrc"></p>
     </section>
     <section class="card" id="streamSec">
       <h2 data-i18n="cheer_stream">🎧 스밍</h2>
