@@ -159,8 +159,11 @@ HT_RANK = re.compile(r'"rank":(\d+),"rankDiff":-?\d+,"targetIdx":"' + HT_TARGET 
 
 
 def _ht_rank(path):
-    """한터 공식 차트 지난 발행본 페이지 → SUPERSTAR 순위 (판매량은 최신 발행본만 공개라 순위만). 100위 밖 = 0"""
-    r = requests.get(f"https://www.hanteochart.com/ko/charts/album/{path}", headers=HT_UA, timeout=20)
+    """한터 공식 차트 지난 발행본 페이지 → SUPERSTAR 순위 (판매량은 최신 발행본만 공개라 순위만). 100위 밖 = 0
+    가장 최근 발행본(또는 아직 안 나온 날)은 날짜 주소가 날짜 없는 최신 페이지로 넘겨짐 → None (다음 발행 뒤에 다시)"""
+    r = requests.get(f"https://www.hanteochart.com/ko/charts/album/{path}", headers=HT_UA, timeout=20, allow_redirects=False)
+    if 300 <= r.status_code < 400:
+        return None
     r.raise_for_status()
     m = HT_RANK.search(r.text.replace('\\"', '"'))
     return int(m.group(1)) if m else 0
@@ -175,7 +178,11 @@ def update_hanteo_ranks(d):
         k = day.isoformat()
         if k not in rk["daily"]:
             try:
-                rk["daily"][k] = _ht_rank(f"daily/{k}")
+                v = _ht_rank(f"daily/{k}")
+                if v is None:  # 최신 발행본이라 날짜 페이지가 아직 없음 — 다음 수집 때
+                    print(f"[판매량] 한터 일간 {k}: 아직 지난 발행본 아님")
+                    break
+                rk["daily"][k] = v
                 print(f"[판매량] 한터 일간 {k}: {rk['daily'][k] or '100위 밖'}")
             except Exception as e:  # noqa: BLE001
                 print(f"[판매량] 한터 일간 {k} 실패: {type(e).__name__}")
@@ -187,7 +194,11 @@ def update_hanteo_ranks(d):
         k = f"{y}-W{w:02d}"
         if k not in rk["weekly"]:
             try:
-                rk["weekly"][k] = _ht_rank(f"weekly/{k}")
+                v = _ht_rank(f"weekly/{k}")
+                if v is None:
+                    print(f"[판매량] 한터 주간 {k}: 아직 지난 발행본 아님")
+                    break
+                rk["weekly"][k] = v
                 print(f"[판매량] 한터 주간 {k}: {rk['weekly'][k] or '100위 밖'}")
             except Exception as e:  # noqa: BLE001
                 print(f"[판매량] 한터 주간 {k} 실패: {type(e).__name__}")
