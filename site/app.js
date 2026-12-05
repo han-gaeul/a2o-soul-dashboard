@@ -109,7 +109,7 @@ if ("serviceWorker" in navigator) {
   // 전날 대비 증가 — PC는 마우스를 올리면, 폰은 누르면 설명이 뜸(카드 링크로 넘어가지 않게)
   const deltaSpan = (d) => {
     if (!d) return null;
-    const n = el("span", { class: "delta", title: t("delta_note") }, `+${fmt(d)}`);
+    const n = el("span", { class: "delta", title: t("delta_note") }, el("small", { class: "delta-l" }, t("delta_short")), `+${fmt(d)}`);
     n.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); toast(t("delta_note")); });
     return n;
   };
