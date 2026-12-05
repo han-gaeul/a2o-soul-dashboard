@@ -1298,6 +1298,12 @@ export default {
     }
 
     // 기기 수 세기: 사이트가 기기마다 하루 한 번 보냄 {new: 처음 온 기기면 1} — 아이디·IP 없이 날짜별 숫자만 (D1 devices)
+    if (req.method === "GET" && url.pathname === "/visits") { // 공개: 오늘(KST) 방문 수만 — 사이트 머리에 '오늘 n명' (10분 캐시)
+      const v = await siteVisits(env);
+      const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const d = ((v && v.days) || []).find((x) => x.d === day);
+      return json(req, { day, today: d ? d.v : 0 });
+    }
     if (req.method === "POST" && url.pathname === "/hit") {
       if (!/^https:\/\/(www\.)?a2osoul-tracker\.com$/.test(req.headers.get("Origin") || "")) return json(req, { ok: false }, 403);
       const b = await req.json().catch(() => ({}));

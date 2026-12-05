@@ -25,6 +25,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import announce  # noqa: E402
+import translate  # noqa: E402
 import instagram  # noqa: E402
 import notify  # noqa: E402
 import rules  # noqa: E402
@@ -228,6 +229,9 @@ def load_fan_files(cfg):
                                for x in dn.get("links") or [] if str(x.get("url", "")).startswith("https://")]}
     cfg["info"] = {
         "lore": [str(x) for x in info.get("lore") or []],
+        # 콘서트·티켓 (공식 공지 나오면 info.yml concerts에 추가 — 없으면 사이트에 칸 자체가 안 나옴)
+        "concerts": [{k: str(c[k]) for k in ("title", "date", "end", "city", "venue", "ticket", "open", "note", "url") if c.get(k)}
+                     for c in info.get("concerts") or [] if isinstance(c, dict) and c.get("title") and c.get("date")],
         "albums": [{"title": str(a["title"]), "type": str(a.get("type") or ""), "date": str(a.get("date") or ""),
                     "time": str(a.get("time") or ""), "tracks": [str(x) for x in a.get("tracks") or []],
                     "focus": [str(x) for x in a.get("focus") or []],
@@ -534,7 +538,7 @@ def notice_feed(cfg, registry, store, limit=60):
         text = "\n".join(ln for ln in text.split("\n") if not re.fullmatch(r"(\s*#\S+)+\s*", ln)).strip()  # 해시태그만 있는 줄
         kind = next((k for k, rx in NOTICE_KIND if rx.search(text)), "notice")
         out.append({"url": url, "at": kst_datetime(m.get("timestamp")), "account": m["account"], "kind": kind,
-                    "text": text[:600], "images": (m.get("images") or [])[:4], **notice_summary(kind, text)})
+                    "text": text[:600], "tk": translate.reg(text), "images": (m.get("images") or [])[:4], **notice_summary(kind, text)})
     out.sort(key=lambda x: x["at"], reverse=True)
     return out[:limit]
 
@@ -689,7 +693,7 @@ def ig_reels(registry, mfeed):
             key = m["permalink"].rstrip("/").rsplit("/", 1)[-1]
             seen.add(key)
             out.append({"url": m["permalink"], "at": kst_datetime(m.get("timestamp")), "by": name, "official": True,
-                        "text": (m.get("caption") or "").split("\n")[0][:120], "thumb": m.get("thumb") or "",
+                        "text": (m.get("caption") or "").split("\n")[0][:120], "tk": translate.reg(m.get("caption") or ""), "thumb": m.get("thumb") or "",
                         "likes": m.get("likes"), "comments": m.get("comments")})
     for u, items in (registry.get("ig_media_reels") or {}).items():
         for m in items:
@@ -2235,14 +2239,14 @@ def build(cfg):
             continue
         for m in posts:
             text = (m.get("caption") or "").strip()
-            ig_feed.append({"account": u, "at": kst_datetime(m.get("timestamp")), "text": text[:300],
+            ig_feed.append({"account": u, "at": kst_datetime(m.get("timestamp")), "text": text[:300], "tk": translate.reg(text),
                             "more": len(text) > 300, "url": m.get("permalink"), "likes": m.get("likes"),
                             "comments": m.get("comments"), "members": detect_members(cfg, text)})
     for pid, post in (load_json("announcements.json", {}).get("posts") or {}).items():
         if not pid.startswith("x:") or not post.get("caption"):
             continue
         text = re.sub(r"\s*https://t\.co/\S+", "", post["caption"]).strip()
-        ig_feed.append({"account": "x", "at": kst_datetime(post.get("timestamp")), "text": text[:300], "more": len(text) > 300,
+        ig_feed.append({"account": "x", "at": kst_datetime(post.get("timestamp")), "text": text[:300], "more": len(text) > 300, "tk": translate.reg(text),
                         "url": post.get("permalink"), "likes": None, "comments": None, "members": detect_members(cfg, text)})
     ig_feed.sort(key=lambda x: x["at"], reverse=True)
     # 같은 글을 인스타·X에 같이 올린 경우 하나만 (첫 문장이 같고 3시간 안)
@@ -2540,6 +2544,16 @@ def main():
             except Exception as e:  # noqa: BLE001
                 print(f"[차트] 입력 순위 못 받음: {e}")
     build(cfg)
+    # 번역 원문은 화면에 실제로 나오는 글만 (공식 피드·공지·공식 릴스)
+    _d = load_json("dashboard.json", {})
+    _used = {x.get("tk") for k in ("ig_feed", "notice_posts", "reels") for x in _d.get(k) or [] if x.get("tk")}
+    translate.SRC = {k: v for k, v in translate.SRC.items() if k in _used}
+    translate.save_src(DATA)
+    if not args.build:  # 공식 글 번역 (새 글만, ANTHROPIC_API_KEY 있을 때)
+        try:
+            translate.run(DATA)
+        except Exception as e:  # noqa: BLE001
+            print(f"[번역] 건너뜀: {type(e).__name__} {e}")
     if not args.build:  # 매시간 수집 때만 (배포용 --build에선 안 보냄)
         try:
             import webpush
