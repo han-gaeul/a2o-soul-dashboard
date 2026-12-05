@@ -2131,10 +2131,40 @@ if ("serviceWorker" in navigator) {
     window.addEventListener("gtoken", () => S.pull());
     return S;
   })();
+  // 🔁 포카 교환: 포카 칸에서 카드 골라 교환 글 쓰기 + 최근 교환 글 (커뮤니티 '포카 교환' 게시판)
+  const PC_BY_ID = new Map((data.photocards || []).map((x) => [PCM.id(x), x]));
+  const TRD = { on: false, sel: new Set(), fns: [] };
+  const TRADE_API = ((data.push || {}).api || "").replace(/\/$/, "");
+  const tradeThumbs = (ids, max = 4) => {
+    const cs = (ids || []).map((k) => PC_BY_ID.get(k)).filter(Boolean);
+    return cs.length ? el("span", { class: "tr-thumbs" }, ...cs.slice(0, max).map((c) => el("img", { src: c.src, alt: "", loading: "lazy" })),
+      cs.length > max ? el("span", { class: "tr-more" }, `+${cs.length - max}`) : null) : null;
+  };
+  // 최근 교환 글 3개 (멤버 지정 가능) — 로그인 안 했으면 미리보기(제목·카드만)
+  const tradeRecent = (member) => {
+    const box = el("div", { class: "tr-recent", hidden: "" });
+    if (!TRADE_API) return box;
+    const q = new URLSearchParams({ b: "trade", ...(member ? { m: member } : {}) });
+    fetch(`${TRADE_API}/board/list?${q}`, { headers: gtok() ? { Authorization: `Bearer ${gtok()}` } : {} }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      const rows = [...((j && j.pins) || []), ...((j && j.posts) || [])].slice(0, 3);
+      const go = el("a", { href: "#community", class: "see-all" }, t("pc_trade_board"));
+      go.onclick = () => { window.__cmOpen && window.__cmOpen("trade"); };
+      box.replaceChildren(el("div", { class: "sec-head" }, el("h4", {}, `🔁 ${t("pc_trade_recent")}`), go),
+        ...(rows.length ? rows.map((x) => {
+          const a = el("a", { href: `#post/${x.id}`, class: "tr-row" }, el("span", { class: "chip" }, tc(x.cat)), tradeThumbs(x.cards, 3),
+            el("span", { class: "tr-title" }, x.title), el("span", { class: "muted small" }, x.member || ""));
+          a.onclick = (e) => { e.preventDefault(); window.__cmOpen && window.__cmOpen("trade", x.id); };
+          return a;
+        }) : [el("p", { class: "muted small" }, t("pc_trade_none"))]));
+      box.hidden = false;
+    }).catch(() => {});
+    return box;
+  };
   const pcBtn = (x, list, i, caption) => {
-    const b = el("button", { type: "button", class: `pc${PCM.has(x) ? " have" : ""}`, "aria-label": `${x.member} ${tc(x.version)} ${x.label}` },
+    const b = el("button", { type: "button", class: `pc${PCM.has(x) ? " have" : ""}${TRD.sel.has(PCM.id(x)) ? " pick" : ""}`, "aria-label": `${x.member} ${tc(x.version)} ${x.label}` },
       el("img", { src: x.src, alt: "", loading: "lazy", decoding: "async" }), caption);
     b.addEventListener("click", () => {
+      if (TRD.on && b.closest("#pcSec")) { const k = PCM.id(x); if (TRD.sel.has(k)) TRD.sel.delete(k); else if (TRD.sel.size < 12) TRD.sel.add(k); b.classList.toggle("pick", TRD.sel.has(k)); TRD.fns.forEach((f) => f()); return; }
       if (PCM.on && b.closest("#pcSec")) { PCM.toggle(x); b.classList.toggle("have", PCM.has(x)); return; }
       openPcViewer(list, i);
     });
@@ -2273,6 +2303,7 @@ if ("serviceWorker" in navigator) {
       const sec = filtSec("pc", "🃏", `${t("photocards")} ${myPc.length}`, myPc, [vers.map((vv) => [vv, tc(vv), (x) => x.version === vv])],
         gridBody("pc-grid", (x, l, i) => pcBtn(x, l, i, el("span", { class: "pc-cap" }, el("b", { class: "pc-who" }, tc(x.version)), pcLbl(x.label)))), 999);
       if (cr.url) sec.append(el("p", { class: "pf-src" }, t("pc_credit"), " ", ext(cr.url, cr.label || cr.url)));
+      sec.append(tradeRecent(m.name));
       sections.push(sec);
     }
     if ((m.ig_mentions || []).length) {
@@ -3108,7 +3139,7 @@ if ("serviceWorker" in navigator) {
     const dev = (() => { let d = pref.get("dev", ""); if (!d) { d = crypto.getRandomValues(new Uint32Array(4)).join("-"); pref.set("dev", d); } return d; })();
     let token = GAUTH.get();
     let me = { login: false, admin: false, banned: 0, boards: ["qna"] };
-    let board = "qna", cat = "", before = 0;
+    let board = "qna", cat = "", before = 0, mem = "", pv = false;
     const CATS = { qna: ["질문", "정보", "후기", "사담"], trade: ["구해요", "드려요", "교환해요"], wish: ["콘텐츠", "굿즈·앨범", "일정·공지", "해외 팬", "기타"] };
     let sort = "new";  // 건의함: 최신순 / 공감순
     const api = async (path, opts = {}) => {
@@ -3159,8 +3190,10 @@ if ("serviceWorker" in navigator) {
         ...(me.login ? [] : [el("span", { class: "muted small" }, t("cm_more_login"))]));
       $("cmWarn").hidden = board !== "trade" && board !== "wish";
       $("cmWarn").textContent = t(board === "wish" ? "cm_wish_rules" : "cm_trade_warn");
+      const memSel = board === "trade" ? el("select", { class: "sel" }, el("option", { value: "" }, t("cm_all_members")), ...data.members.map((m) => el("option", { value: m.name, ...(m.name === mem ? { selected: "" } : {}) }, m.name))) : "";
+      if (memSel) memSel.onchange = () => { mem = memSel.value; load(true); };
       $("cmCats").replaceChildren(...["", ...CATS[board]].map((c) => Object.assign(el("button", { type: "button", class: c === cat ? "on" : "" }, c ? tc(c) : t("ev_all")),
-        { onclick: () => { cat = c; load(true); drawHead(); } })),
+        { onclick: () => { cat = c; load(true); drawHead(); } })), memSel,
         ...(board === "wish" ? [el("span", { class: "cm-sep" }, "·"), ...["new", "likes"].map((k) => Object.assign(el("button", { type: "button", class: k === sort ? "on" : "" }, t(k === "new" ? "cm_sort_new" : "cm_sort_like")),
           { onclick: () => { sort = k; load(true); drawHead(); } }))] : []));
     };
@@ -3168,14 +3201,16 @@ if ("serviceWorker" in navigator) {
       const li = el("li", { class: `cm-row${x.pinned ? " pin" : ""}${x.hidden ? " hid" : ""}` },
         el("span", { class: "chip" }, x.pinned ? "📌" : tc(x.cat)),
         el("div", { class: "cm-main" }, el("b", {}, x.held ? "⏳ " : "", x.title, x.img ? " 🖼" : "", x.comments ? el("span", { class: "cm-cn" }, ` [${x.comments}]`) : ""),
-          el("span", { class: "muted small" }, `${x.nick}${x.login ? " ✓" : ""} · ${ago(x.at)}${x.member ? ` · ${x.member}` : ""}`, board === "wish" ? el("span", { class: "cm-like-n" }, ` · 💜 ${x.likes || 0}`) : "")));
-      li.onclick = () => view(x.id);
+          el("span", { class: "muted small" }, x.preview ? `${ago(x.at)}${x.member ? ` · ${x.member}` : ""}` : `${x.nick}${x.login ? " ✓" : ""} · ${ago(x.at)}${x.member ? ` · ${x.member}` : ""}`, board === "wish" ? el("span", { class: "cm-like-n" }, ` · 💜 ${x.likes || 0}`) : "")),
+        tradeThumbs(x.cards));
+      if ((x.cards || []).length) li.classList.add("cm-row-pc");
+      li.onclick = () => (x.preview ? needLogin(x) : view(x.id));
       return li;
     };
     async function load(reset) {
       if (reset) { before = 0; $("cmList").replaceChildren(); }
       try {
-        const q = new URLSearchParams({ b: board, ...(cat ? { cat } : {}), ...(before ? { before } : {}), ...(board === "wish" && sort === "likes" ? { sort: "likes" } : {}) });
+        const q = new URLSearchParams({ b: board, ...(cat ? { cat } : {}), ...(board === "trade" && mem ? { m: mem } : {}), ...(before ? { before } : {}), ...(board === "wish" && sort === "likes" ? { sort: "likes" } : {}) });
         const j = await api(`/board/list?${q}`);
         $("cmList").append(...(reset ? j.pins : []).map(row), ...j.posts.map(row));
         if (reset && !j.pins.length && !j.posts.length) $("cmList").append(empty(t("cm_empty")));
@@ -3215,6 +3250,8 @@ if ("serviceWorker" in navigator) {
         };
         open(p.title,
           el("div", { class: "muted small" }, `${tc(p.cat)}${p.member ? ` · ${p.member}` : ""} · ${p.nick}${p.login ? " ✓" : ""} · ${ago(p.at)}${p.edited ? ` · ${t("cm_edited")}` : ""}`),
+          (p.cards || []).length ? el("div", { class: "pc-grid cm-cards" }, ...p.cards.map((k) => PC_BY_ID.get(k)).filter(Boolean).map((c, i, l) =>
+            pcBtn(c, l, i, el("span", { class: "pc-cap" }, el("b", { class: "pc-who" }, c.member), pcLbl(c.label || tc(c.version)))))) : "",
           p.img ? el("img", { class: "cm-img", src: `${API}/board/img?id=${id}`, alt: "" }) : "",
           el("div", { class: "cm-text cm-body" }, p.body),
           p.held ? el("p", { class: "cm-warn small" }, t("cm_held")) : "",
@@ -3231,12 +3268,30 @@ if ("serviceWorker" in navigator) {
     }
 
     // 글쓰기·수정
-    function form(edit) {
+    // 로그인 안 한 사람이 포카 교환 글을 누르거나 쓰려 할 때
+    const needLogin = (x) => open(t("cm_b_trade"), x ? el("b", {}, x.title) : "", x ? tradeThumbs(x.cards, 12) || "" : "",
+      el("p", {}, t("cm_trade_login")), Object.assign(el("button", { type: "button", class: "install" }, "G ", t("cm_login")), { onclick: () => { dlg.close(); login(); } }));
+    function form(edit, preset = {}) {
       if (me.banned) return alertBox(t("cm_banned"));
+      if (board === "trade" && !me.login) return needLogin(null);
+      let cards = [...(preset.cards || [])];
       const title = el("input", { class: "cm-in", placeholder: t("cm_t_ph"), maxlength: 80, value: edit?.title || "" });
       const text = el("textarea", { class: "cm-in", rows: 8, placeholder: t(board === "trade" ? "cm_b_ph_trade" : board === "wish" ? "cm_b_ph_wish" : "cm_b_ph"), maxlength: 3000 }, edit?.body || "");
-      const catSel = el("select", { class: "sel" }, ...CATS[board].map((c) => el("option", { value: c }, tc(c))));
-      const memSel = el("select", { class: "sel" }, el("option", { value: "" }, t("cm_member")), ...data.members.map((m) => el("option", { value: m.name }, m.name)));
+      const catSel = el("select", { class: "sel" }, ...CATS[board].map((c) => el("option", { value: c, ...(c === preset.cat ? { selected: "" } : {}) }, tc(c))));
+      const pMems = [...new Set(cards.map((k) => PC_BY_ID.get(k)?.member).filter(Boolean))];
+      const memSel = el("select", { class: "sel" }, el("option", { value: "" }, t("cm_member")), ...data.members.map((m) => el("option", { value: m.name, ...(pMems.length === 1 && m.name === pMems[0] ? { selected: "" } : {}) }, m.name)));
+      // 고른 카드 → 제목 자동 (예: [구해요] MOON 앨범 CARABINER Ver. 외 2장) — 고쳐 써도 됨
+      if (!edit && cards.length && !title.value) {
+        const c0 = PC_BY_ID.get(cards[0]);
+        if (c0) title.value = `[${tc(preset.cat || CATS.trade[0])}] ${c0.member} ${tc(c0.version)} ${c0.label}${cards.length > 1 ? ` ${t("pc_trade_etc", { n: cards.length - 1 })}` : ""}`.slice(0, 80);
+      }
+      const cardBox = el("div", { class: "pc-grid cm-cards" });
+      const drawCards = () => cardBox.replaceChildren(...cards.map((k) => PC_BY_ID.get(k)).filter(Boolean).map((c) => {
+        const x = el("button", { type: "button", class: "cm-card-x", "aria-label": "✕" }, "✕");
+        x.onclick = () => { cards = cards.filter((k) => k !== PCM.id(c)); drawCards(); };
+        return el("div", { class: "pc cm-card" }, el("img", { src: c.src, alt: "" }), el("span", { class: "pc-cap" }, el("b", { class: "pc-who" }, c.member)), x);
+      }));
+      drawCards();
       const nick = el("input", { class: "cm-in", placeholder: t("cm_nick"), maxlength: 16, value: pref.get("cmNick", "") });
       const pw = el("input", { class: "cm-in", type: "password", placeholder: t("cm_pw"), maxlength: 32 });
       let image = "";
@@ -3255,13 +3310,14 @@ if ("serviceWorker" in navigator) {
         try {
           pref.set("cmNick", nick.value);
           if (edit) { await post("/board/edit", { id: edit.id, title: title.value, body: text.value }); view(edit.id); }
-          else { const r = await post("/board/write", { board, cat: catSel.value, member: memSel.value, title: title.value, body: text.value, nick: nick.value, pw: pw.value, image }); view(r.id); }
+          else { const r = await post("/board/write", { board, cat: catSel.value, member: memSel.value, title: title.value, body: text.value, nick: nick.value, pw: pw.value, image, cards }); TRD.sel.clear(); TRD.on = false; $("pcSec")?.classList.remove("pc-trading"); TRD.fns.forEach((f) => f()); view(r.id); }
           load(true);
         } catch (e) { msg.textContent = e.message; }
         send.disabled = false;
       };
       open(edit ? t("cm_edit") : `${t(`cm_b_${board}`)} · ${t("cm_write")}`,
-        edit ? "" : el("div", { class: "cm-pair" }, catSel, memSel), title, text,
+        edit ? "" : el("div", { class: "cm-pair" }, catSel, memSel), !edit && board === "trade" ? cardBox : "",
+        !edit && board === "trade" ? el("p", { class: "muted small" }, t("cm_cards_tip")) : "", title, text,
         !edit && me.login ? el("label", { class: "small cm-file" }, "🖼 ", t("cm_photo"), " ", file) : "",
         !edit && !me.login ? el("div", { class: "cm-pair" }, nick, pw) : "",
         !me.login ? el("p", { class: "muted small" }, t("cm_anon_note")) : "",
@@ -3269,12 +3325,21 @@ if ("serviceWorker" in navigator) {
         msg, send);
     }
     $("cmWrite").onclick = () => form(null);
+    // 다른 칸(포카·멤버 창)에서 포카 교환 게시판 열기: 글 보기(id) 또는 고른 카드로 글쓰기(preset)
+    window.__cmOpen = async (b, id, preset) => {
+      if (location.hash !== "#community") location.hash = "community";
+      if (!started) { started = true; await refresh(); }
+      if (board !== b && me.boards.includes(b)) { board = b; cat = ""; mem = ""; drawHead(); load(true); }
+      if (id) return me.login || b !== "trade" ? view(id) : needLogin(null);
+      if (preset) return form(null, preset);
+    };
 
     async function refresh() {
       if (!API) return;
       try { me = await api("/board/me"); } catch (e) { me = { login: false, admin: false, banned: 0, boards: ["qna"] }; if (token) { token = ""; } }
       if (me.admin) { try { localStorage.setItem("no_stat", "1"); } catch (_) { /* 무시 */ } }  // 운영자 기기는 기기 수·시간대 통계에서 뺌
       me.boards = me.boards.filter((b) => b !== "wish" || me.admin);  // 팬 건의함: 전달 경로 정할 때까지 운영자만 보임
+      if (!me.login && !me.boards.includes("trade")) me.boards.splice(1, 0, "trade");  // 포카 교환은 로그인 안 해도 미리보기(제목·카드)
       if (!me.boards.includes(board)) board = "qna";
       drawHead(); load(true);
     }
@@ -3573,10 +3638,18 @@ if ("serviceWorker" in navigator) {
     const drawMine = () => {
       const n = pcs.filter((x) => PCM.has(x)).length;
       const left = el("div", { class: "pcm-left" }, el("b", { class: "pcm-n" }, `${t("pcm_title")} `, el("span", {}, `${n}`), `/${pcs.length}`),
-        btn(PCM.on ? t("pcm_done") : t("pcm_check"), PCM.on, () => { PCM.on = !PCM.on; $("pcSec").classList.toggle("pc-checking", PCM.on); drawMine(); }),
+        btn(PCM.on ? t("pcm_done") : t("pcm_check"), PCM.on, () => { PCM.on = !PCM.on; TRD.on = false; $("pcSec").classList.toggle("pc-checking", PCM.on); drawMine(); }),
+        btn(`🔁 ${t("pc_trade_btn")}`, TRD.on, () => { TRD.on = !TRD.on; PCM.on = false; $("pcSec").classList.remove("pc-checking"); $("pcSec").classList.toggle("pc-trading", TRD.on); if (!TRD.on) { TRD.sel.clear(); drawPc(); } drawMine(); }),
         n || PCM.filter ? el("div", { class: "pcm-seg" }, ...[["", "pcm_all"], ["have", "pcm_have"], ["need", "pcm_need"]].map(([f, k]) =>
           btn(t(k), PCM.filter === f, () => { PCM.filter = f; drawPc(); drawMine(); }))) : null);
       // 오른쪽 한 줄: 체크 중이면 안내, 아니면 로그인·동기화 상태
+      if (TRD.on) {  // 교환 글 쓰기: 카드 고르는 중 — 몇 장 골랐는지 + 구해요·드려요·교환해요
+        const go = (c) => Object.assign(el("button", { type: "button", class: "install", ...(TRD.sel.size ? {} : { disabled: "" }) }, t(`pc_trade_${c}`)),
+          { onclick: () => window.__cmOpen && window.__cmOpen("trade", 0, { cat: { want: "구해요", give: "드려요", swap: "교환해요" }[c], cards: [...TRD.sel] }) });
+        $("pcMine").replaceChildren(left, el("div", { class: "pc-trade-bar" }, el("span", { class: "small" }, TRD.sel.size ? t("pc_trade_n", { n: TRD.sel.size }) : t("pc_trade_hint")),
+          go("want"), go("give"), go("swap")));
+        return;
+      }
       const right = el("div", { class: "pcm-right muted small" }, PCM.on ? t("pcm_hint")
         : gtok() ? (PCM.synced ? t("pcm_synced") : "")
           : (data.push || {}).google_client_id ? [t("pcm_login"), " ",
@@ -3584,6 +3657,7 @@ if ("serviceWorker" in navigator) {
       $("pcMine").replaceChildren(left, right);
     };
     PCM.fns.push(() => { drawMine(); drawPc(); });
+    TRD.fns.push(() => drawMine());
     // 멤버를 고르면 '전체'(모든 버전을 버전별 묶음으로)가 기본 — 멤버 전체에서 '전체'는 너무 많아서 버전 하나씩
     const drawPc = () => {
       const inWho = pcs.filter((x) => (!pcWho || x.member === pcWho)
@@ -3628,6 +3702,7 @@ if ("serviceWorker" in navigator) {
     drawMine();
     PCM.pull();
     $("pcCredit").replaceWith(Object.assign(pcCreditLine() || el("p"), { id: "pcCredit" }));
+    $("pcGrid").after(tradeRecent(""));
   } else {
     $("pcSec").remove();
   }
