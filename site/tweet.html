@@ -609,7 +609,9 @@
     for (const r of (s.visits && s.visits.days) || []) Object.assign(row(r.d), { v: r.v, pv: r.pv });
     for (const r of s.history || []) row(r.d).sub = r.n;
     const xd = (s.x && s.x.days) || {};
-    for (const [d, t] of Object.entries(xd)) row(d).x = (t.reads || 0) * 0.005 + (t.users || 0) * 0.01;
+    const WPd = { post: 0.015, link: 0.2, rt: 0.015, me: 0.01, media: 0 };
+    for (const [d, t] of Object.entries(xd)) row(d).x = (t.req != null ? t.req : (t.reads || 0) + (t.inc || 0)) * 0.005 + (t.users || 0) * 0.01
+      + Object.entries(t.w || {}).reduce((a, [m, n]) => a + (WPd[m] || 0) * n, 0);
     const days = Object.values(by).sort((a, b) => (a.d < b.d ? 1 : -1)), n = (x) => (x == null ? "–" : Number(x).toLocaleString());
     const WD = "일월화수목금토", lab = (d) => `${+d.slice(5, 7)}/${+d.slice(8)} (${WD[new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8))).getUTCDay()]})`;
     const tr = (cells, th) => { const r = document.createElement("tr"); r.append(...cells.map((c, i) => { const e = document.createElement(th ? "th" : "td"); e.textContent = c; if (i === 0) e.style.textAlign = "left"; return e; })); return r; };
@@ -652,12 +654,20 @@
         const days = [...new Set([...Object.keys(s.x.days), ...Object.keys(XD)])].sort(), today = DAY && (s.x.days[DAY] || XD[DAY] != null) ? DAY : days[days.length - 1];
         for (const k of days) s.x.days[k] ||= { reads: 0, users: 0 };
         const rdOf = (k) => { const d = s.x.days[k]; return d.req != null ? d.req : d.reads + (d.inc || 0); };
-        const usdK = (k) => rdOf(k) * 0.005 + (s.x.days[k].users || 0) * 0.01;
+        // 쓰기(워커가 12/5부터 기록): 글 $0.015 · 링크 글 $0.20 · 리트윗 $0.015(User Interaction: Create) · 내 계정 조회 $0.01 · 사진은 요금표에 없음
+        const WP = { post: 0.015, link: 0.2, rt: 0.015, me: 0.01, media: 0 }, WN = { post: "글", link: "링크 글", rt: "리트윗", me: "계정 조회", media: "사진" };
+        const rdUsd = (k) => rdOf(k) * 0.005 + (s.x.days[k].users || 0) * 0.01;
+        const wUsd = (k) => Object.entries(s.x.days[k].w || {}).reduce((a, [m, n]) => a + (WP[m] || 0) * n, 0);
+        const usdK = (k) => rdUsd(k) + wUsd(k);
         const week = days.slice(-7).reduce((a, k) => a + usdK(k), 0);
         const t = s.x.days[today] || { reads: 0, users: 0 };
         kpi("x", `🐦 X ${TL} 비용`, s.x.err_at ? "충전 필요" : `$${usdK(today).toFixed(2)}`, s.x.err_at ? "크레딧 부족" : `7일 약 $${week.toFixed(2)}`, s.x.err_at ? "down" : "");
         if (s.x.err_at) setStat("xuse", "no", "⚠️", "X 크레딧 부족 — 수집·자동 글 멈춤", `${when(s.x.err_at)}부터 · console.x.com에서 충전해 주세요`);
-        else setStat("xuse", "ok", "🐦", `X ${TL} 읽기 약 $${usdK(today).toFixed(2)}`, `읽기 요청 ${rdOf(today).toLocaleString()}회${t.req != null ? "" : " (요청 수 기록 전이라 실제보다 적음)"} · 최근 7일 약 $${week.toFixed(2)} · 글 올리기·링크 글 비용은 빠짐`);
+        else {
+          const wl = Object.entries(t.w || {}).filter(([, n]) => n).map(([m, n]) => `${WN[m] || m} ${n}개 $${((WP[m] || 0) * n).toFixed(2)}`).join(" · ");
+          setStat("xuse", "ok", "🐦", `X ${TL} 비용 약 $${usdK(today).toFixed(2)}`,
+            `읽기 요청 ${rdOf(today).toLocaleString()}회 $${rdUsd(today).toFixed(2)}${t.req != null ? "" : " (요청 수 기록 전이라 실제보다 적음)"}${wl ? ` · ${wl}` : " · 올린 글 없음"}\n최근 7일 약 $${week.toFixed(2)}${days.slice(-7).some((k) => !s.x.days[k].w) ? " · 글·리트윗 비용은 12/5 워커 배포 후부터 포함" : ""}`);
+        }
         if (!s.x.err_at) bars($("xuse").querySelector(".trend"), days.slice(-7).map((k) => ({ d: k, v: usdK(k) })), (x) => `$${x.toFixed(1)}`);
         $("xuse").hidden = $("xuseSep").hidden = false;
       }
