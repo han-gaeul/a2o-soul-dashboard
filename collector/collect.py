@@ -213,7 +213,10 @@ def load_fan_files(cfg):
                     "streaming": [{"title": str(s["title"]), "steps": [str(x) for x in s.get("steps") or []],
                                    **({"global": True} if s.get("global") else {})}
                                   for s in howto.get("streaming") or [] if s.get("title")],
-                    "radio": howto.get("radio") or {}}
+                    "radio": howto.get("radio") or {},
+                    "music_shows": {"checked": str((howto.get("music_shows") or {}).get("checked") or ""),
+                                    "shows": [{k: ({kk: int(vv) for kk, vv in v.items()} if k == "parts" else str(v)) for k, v in x.items()}
+                                              for x in (howto.get("music_shows") or {}).get("shows") or [] if x.get("show")]}}
     info = read_yml("info.yml")
     cfg["pc_events"] = [{**{k: str(v) for k, v in e.items() if k != "tags"}, "count": int(e.get("count") or 0),
                          "tags": [str(x) for x in e.get("tags") or []]}

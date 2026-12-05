@@ -97,6 +97,15 @@ streaming:
       - 음소거·볼륨 0 말고 작게라도 소리 켜기
       - 한 곡 반복보다 다른 곡을 섞은 재생목록으로 (응원 탭 스밍 리스트 참고)
       - 여러 기기에서 같은 계정으로 동시에 돌리지 않기
+  - title: 스밍·다운 꿀팁 (기기·사이트별)
+    steps:
+      - 음방 음원 점수는 타이틀곡 기준이에요 — 스밍·다운은 Dancing in the Dark에 모으기
+      - "갤럭시: 삼성 갤럭시 스토어(구글 플레이 아님)에서 '사운드 어시스턴트' 설치 → 멀티 사운드를 '모든 앱'으로, 개별 앱 음량에 음원 앱 추가 → 여러 음원 앱을 동시에 재생할 수 있어요"
+      - "갤럭시에서 멜론이 자꾸 멈추면: 설정 → 애플리케이션 → 멜론 → 배터리에서 '제한 없음'(앱 사용 최적화 끄기)"
+      - 아이폰은 음원 앱 여러 개를 동시에 못 틀어요 — 휴대폰 한 곳 + PC·웹에서 나눠 돌리기
+      - "아이폰에서 벅스 곡 다운로드는 앱 말고 웹(music.bugs.co.kr)에서"
+      - 지니 '음악 나누기'로 받은 이용권도 받은 계정으로 로그인해서 재생해야 집계돼요
+      - 같은 계정은 한 기기에서만 — 앱이 달라도 같은 사이트 계정을 여러 기기에 동시에 쓰지 않기
   - title: 유튜브 뮤직비디오 조회수
     steps:
       - 로그인한 상태에서 MV를 끝까지 보기
@@ -136,15 +145,32 @@ radio:
     - { name: MBC FM4U, app: MBC 미니, sms: "#8000" }
     - { name: KBS 해피FM, app: KBS 콩 }
     - { name: CBS 음악FM, app: CBS 레인보우, sms: "#9390", ios: "https://apps.apple.com/app/id432866707" }
-  # 평일 기준 시간(KST) — 2026-11-20 확인 (KBS 쿨FM 5월 개편, MBC 굿모닝FM은 11월 DJ 교체 중). 주말은 다를 수 있음
+  # 평일 기준 시간(KST) — 2026-12-05 각 방송사 공식 편성표(SBS·iMBC·KBS)로 확인. 주말·특집은 다를 수 있음
   programs:
-    - { name: 굿모닝FM, station: MBC FM4U, start: "07:00", end: "09:00" }
     - { name: 세상을 여는 아침, station: MBC FM4U, start: "06:00", end: "07:00", dj: 이영은, url: "https://program.imbc.com/radio/worldmorning/corners/338" }
+    - { name: 굿모닝FM, station: MBC FM4U, start: "07:00", end: "09:00", dj: 강지영 }
+    - { name: 조정식의 FM대행진, station: KBS 쿨FM, start: "07:00", end: "09:00", dj: 조정식 }
+    - { name: 김영철의 파워FM, station: SBS 파워FM, start: "07:00", end: "09:00", dj: 김영철 }
     - { name: 정오의 희망곡, station: MBC FM4U, start: "12:00", end: "14:00", url: "https://program.imbc.com/radio/musicparty/corners/212" }
+    - { name: 폴킴의 가요광장, station: KBS 쿨FM, start: "12:00", end: "14:00", dj: 폴킴 }
+    - { name: 12시엔 주현영, station: SBS 파워FM, start: "12:00", end: "14:00", dj: 주현영 }
+    - { name: 두시의 데이트, station: MBC FM4U, start: "14:00", end: "16:00", dj: 안영미 }
+    - { name: 가비의 슈퍼라디오, station: KBS 쿨FM, start: "14:00", end: "16:00", dj: 가비 }
+    - { name: 두시탈출 컬투쇼, station: SBS 파워FM, start: "14:00", end: "16:00" }
+    - { name: 완벽한 하루, station: MBC FM4U, start: "16:00", end: "18:00", dj: 이상순 }
+    - { name: 미스터 라디오, station: KBS 쿨FM, start: "16:00", end: "18:00", dj: 윤정수·남창희 }
+    - { name: 황제성의 황제파워, station: SBS 파워FM, start: "16:00", end: "18:00", dj: 황제성 }
+    - { name: 배철수의 음악캠프, station: MBC FM4U, start: "18:00", end: "20:00", dj: 배철수 }
+    - { name: 사랑하기 좋은 날, station: KBS 쿨FM, start: "18:00", end: "20:00", dj: 이금희 }
+    - { name: 박소현의 러브게임, station: SBS 파워FM, start: "18:00", end: "20:00", dj: 박소현 }
     - { name: 별이 빛나는 밤에, station: MBC FM4U, start: "20:00", end: "22:00", dj: 김이나, url: "https://program.imbc.com/radio/starnight/corners/431" }
-    - { name: 친한친구, station: MBC FM4U, start: "22:00", end: "24:00", dj: "제로베이스원 (월~수)", url: "https://program.imbc.com/radio/bfever/corners/258" }
-    - { name: 밤을 잊은 그대에게, station: KBS 해피FM, start: "22:00", end: "24:00", dj: 유지원, url: "https://program.kbs.co.kr/2radio/radio/nightyou/pc/board.html?smenu=e5c2d2&bbs_loc=R2018-0187-03-763323,list,none,1,0" }
+    - { name: 볼륨을 높여요, station: KBS 쿨FM, start: "20:00", end: "22:00", dj: 효정 }
+    - { name: 웬디의 영스트리트, station: SBS 파워FM, start: "20:00", end: "22:00", dj: 웬디 }
     - { name: 행복한 동행, station: CBS 음악FM, start: "20:00", end: "22:00", dj: 김현주, url: "https://www.cbs.co.kr/board/list/cbs_P000011_request" }
+    - { name: 친한친구, station: MBC FM4U, start: "22:00", end: "24:00", dj: "제로베이스원 (월~수)", url: "https://program.imbc.com/radio/bfever/corners/258" }
+    - { name: 키스 더 라디오, station: KBS 쿨FM, start: "22:00", end: "24:00", dj: 한해 }
+    - { name: 배성재의 텐, station: SBS 파워FM, start: "22:00", end: "23:00", dj: 배성재 }
+    - { name: 밤을 잊은 그대에게, station: KBS 해피FM, start: "22:00", end: "24:00", dj: 유지원, url: "https://program.kbs.co.kr/2radio/radio/nightyou/pc/board.html?smenu=e5c2d2&bbs_loc=R2018-0187-03-763323,list,none,1,0" }
     - { name: 꿈과 음악사이에, station: CBS 음악FM, start: "22:00", end: "24:00", dj: 허윤희, url: "https://www.cbs.co.kr/board/list/cbs_P000221_request" }
   songs: [Dancing in the Dark, Superstar, "While We're Young", Very First Love, Moonlight Shadow]
   situations:
@@ -154,3 +180,16 @@ radio:
     - { label: 운동·산책, line: "요즘 산책(운동)할 때 꼭 듣는 노래예요. 신나서 발걸음이 빨라져요!" }
     - { label: 잠들기 전, line: "잠들기 전에 이 노래 들으면 마음이 편해져요. 오늘 밤 다 같이 들어요." }
     - { label: 그냥 좋아서, line: "우연히 듣고 계속 반복 중인 노래예요. 아직 모르는 분들도 꼭 한번 들어 보셨으면 해요!" }
+
+# 응원 탭 '🏆 음방 1위 기준' — 방송별 점수 구성(%), 음원 반영 사이트, 투표 앱
+#   2026-12-05 확인: 방송사 공지(음악중심 iMBC 2026-05-16, 인기가요 SBS 2024-09-16)와 위키백과·weknews(2026-07) 정리 — 바뀌면 고치기
+#   parts 키: digital 음원 · album 음반 · broadcast 방송 · video 영상(MV) · sns SNS · vote 투표 · vote_pre 사전투표 · vote_live 생방 투표 · committee 시청자위원회
+music_shows:
+  checked: 2026-12-05
+  shows:
+    - { show: 더쇼, ch: SBS M, day: 2, parts: {}, note: 점수 비율은 공개되지 않았어요 · 투표 BIGC }
+    - { show: 쇼챔피언, ch: MBC M, day: 3, parts: { digital: 35, broadcast: 20, vote: 20, album: 15, video: 10 }, music: Melon · Genie · Bugs · FLO, vote_app: IDOL CHAMP }
+    - { show: 엠카운트다운, ch: Mnet, day: 4, parts: { digital: 50, album: 15, vote_pre: 15, broadcast: 10, vote_live: 10 }, vote_app: Mnet Plus }
+    - { show: 뮤직뱅크, ch: KBS2, day: 5, parts: { digital: 60, broadcast: 20, vote: 10, album: 5, sns: 5 }, music: Melon · Genie · Bugs · FLO · VIBE, vote_app: FANCAST }
+    - { show: 음악중심, ch: MBC, day: 6, parts: { digital: 50, album: 10, video: 10, vote_pre: 10, vote_live: 10, broadcast: 5, committee: 5 }, music: Circle Digital Chart, vote_app: Mubeat · Muniverse }
+    - { show: 인기가요, ch: SBS, day: 0, parts: { digital: 50, video: 20, album: 10, broadcast: 10, vote_pre: 5, vote_live: 5 }, music: Melon · Genie · FLO · Circle Global, vote_app: LiNC · HIGHER }
