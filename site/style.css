@@ -1476,3 +1476,35 @@ button.pc { min-width: 0; }
 .anniv-ico { width: 48px; flex: none; text-align: center; font-size: 28px; }
 .strip-hint { text-align: center; font-size: 12px; color: var(--muted); margin: -2px 0 8px; }
 .ts-past { opacity: .45; text-decoration: line-through; }
+
+/* 음방 1위 기준: 숫자 표 */
+.rule-wrap { overflow-x: auto; }
+.rule-tbl { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rule-tbl th, .rule-tbl td { padding: 9px 6px; text-align: center; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.rule-tbl thead th { font-size: 12px; font-weight: 600; color: var(--muted); }
+.rule-tbl tbody th { text-align: left; white-space: nowrap; font-weight: 400; }
+.rule-tbl tbody th small, .rule-tbl td small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+.rule-tbl td small { white-space: nowrap; }
+.rule-tbl .rt-dig { font-weight: 800; }
+.rule-tbl .rt-zero { color: var(--muted); opacity: .5; }
+.rule-tbl .rt-na { color: var(--muted); font-size: 13px; }
+.rule-tbl tr.rt-today { background: var(--chip); }
+.rule-tbl tr.rt-today th b { color: var(--accent); }
+@media (max-width: 720px) { .rule-tbl { font-size: 13px; } .rule-tbl th, .rule-tbl td { padding: 8px 3px; } .rule-tbl td small { display: none; } }
+.rule-tbl { table-layout: fixed; max-width: 760px; }
+.rule-tbl thead th:first-child { width: 30%; }
+.rule-tbl td small { white-space: normal; }
+#rules > p { margin: 8px 0 0; }
+
+/* 쇼츠 썸네일: 세로 썸네일이 없을 때 hqdefault 가운데만 (검은 띠 잘라냄) */
+.video .thumb-v img.sv.sv-hq { position: absolute; left: 50%; top: 50%; width: auto; height: 133.4%; aspect-ratio: auto; transform: translate(-50%, -50%); }
+.short-row .thumb-v img.sv.sv-hq, .videos-v .thumb-v img.sv.sv-hq { width: auto; }
+/* 영상 탭 '쇼츠'만 볼 때: 세로 카드 격자 */
+.videos.videos-v { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.videos-v .thumb-v { aspect-ratio: 9 / 16; }
+.videos-v .thumb-v img.sv { width: 100%; }
+.videos-v .thumb-v img.sv-bg { display: none; }
+@media (max-width: 720px) { .videos.videos-v { grid-template-columns: repeat(3, 1fr); gap: 10px; } .videos-v .video-title, .videos-v .title { font-size: 13px; } }
+#vidShorts { margin-bottom: 16px; }
+#vidShorts .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+#vidShorts .sec-head h4 { margin: 0; }
