@@ -41,7 +41,7 @@
         <button class="install push-btn" id="pushBtn" type="button" hidden>🔔 <span class="hb-l" data-i18n="push_btn">알림</span></button>
         <button class="install" id="installBtn" type="button" hidden data-i18n="install">앱 설치</button>
       </div>
-      <div class="meta" id="updated" data-i18n="loading">불러오는 중…</div>
+      <div class="meta"><span id="updated" data-i18n="loading">불러오는 중…</span><span id="visitN" hidden></span></div>
     </div>
   </header>
   <div class="strip" id="strip" hidden><div class="strip-track" id="stripTrack"></div></div>
@@ -209,8 +209,13 @@
       <div id="howto"></div>
       <p class="note small" id="howtoChecked"></p>
     </section>
-    <section class="card" id="supportsSec" hidden>
-      <h2 data-i18n="supports">생일 카페 · 서포트</h2>
+    <section class="card" id="concertSec" hidden>
+      <h2 data-i18n="concert_title">🎤 콘서트 · 티켓</h2>
+      <div id="concerts"></div>
+    </section>
+    <section class="card" id="supportsSec">
+      <h2 data-i18n="fan_events">🌏 팬 이벤트 · 서포트</h2>
+      <p class="note small" data-i18n="fan_events_desc"></p>
       <div class="supports" id="supports"></div>
     </section>
   </div>
@@ -394,6 +399,7 @@
     <button type="button" class="feedback tour-foot" id="hsFoot">🎨 화면 스타일</button>
     <button type="button" class="feedback tour-foot" id="donateFoot">☕ 운영 후원</button>
     <a id="feedback" class="feedback" target="_blank" rel="noopener" hidden data-i18n="feedback">의견 보내기</a> · <a href="privacy.html" class="small">개인정보처리방침 · Privacy</a>
+    <div class="small muted" id="visitFoot" hidden></div>
     <div data-i18n="footer1"></div>
     <div data-i18n="footer2"></div>
     <div data-i18n="footer3"></div>

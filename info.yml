@@ -167,3 +167,14 @@ donate:
     - { site: 카카오톡 오픈채팅, site_en: KakaoTalk Open Chat, url: "https://open.kakao.com/o/sijJvVYi", region: kr, note: "채팅방에서 카카오페이 송금 · 수수료 없음" }
     - { site: 포스타입, site_en: Postype, url: "https://posty.pe/36li5o", region: kr, note: "카드·네이버페이 등" }
     - { site: Ko-fi, site_en: Ko-fi, url: "https://ko-fi.com/a2osoul_tracker", region: global }
+
+# 콘서트·팬미팅·티켓 — 공식 공지가 나오면 추가 (끝난 공연은 자동으로 숨김, 비어 있으면 사이트에 안 나옴)
+#   - title: 공연 이름
+#     date: 2027-02-14        # 첫날 (end: 마지막 날, 하루면 생략)
+#     city: 서울
+#     venue: 공연장
+#     open: "2027-01-20 20:00"  # 티켓 오픈 (KST)
+#     ticket: https://...     # 예매처
+#     url: https://...        # 공식 공지
+#     note: 선예매 팬클럽 회원 대상
+concerts: []

@@ -68,15 +68,22 @@ if ("serviceWorker" in navigator) {
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   if (standalone || !btn) return;
   let deferred = null;
-  // 안드로이드·크롬: 설치 프롬프트
-  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; btn.hidden = false; });
+  // 안드로이드·크롬: 설치 프롬프트가 오면 바로 설치, 아니면 브라우저별 안내
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; });
   window.addEventListener("appinstalled", () => { btn.hidden = true; });
-  // iOS Safari: 설치 프롬프트가 없어서 안내 팝업
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
-  if (ios) btn.hidden = false;
+  const ua = navigator.userAgent;
+  const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER|Twitter|WeChat|MicroMessenger|Weibo|DaumApps|everytimeApp|; wv\)/i.test(ua);
+  const ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const iosSafari = ios && !/crios|fxios|edgios/i.test(ua);
+  const android = /android/i.test(ua);
+  btn.hidden = false;
   btn.addEventListener("click", async () => {
-    if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; return; }
+    if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; return; }
+    const steps = inApp ? ["a2hs_inapp"] : iosSafari ? ["ios1", "ios2", "ios3"] : ios ? ["a2hs_ios_other", "ios2", "ios3"]
+      : android ? ["a2hs_and1", "a2hs_and2", "ios3"] : ["a2hs_desk"];
     const help = document.getElementById("installHelp");
+    const ol = help.querySelector(".install-steps");
+    ol.replaceChildren(...steps.map((k) => { const li = document.createElement("li"); li.textContent = t(k); return li; }));
     window.shareIcons && window.shareIcons(help);
     help.showModal();
     document.getElementById("installHelpClose").onclick = () => help.close();
@@ -105,6 +112,27 @@ if ("serviceWorker" in navigator) {
   // 외부 링크는 http(s)만 (yml에 잘못된 주소가 들어가도 javascript: 등은 막기)
   const ext = (href, ...children) => el("a", { href: /^https?:\/\//i.test(href || "") ? href : "#", target: "_blank", rel: "noopener" }, ...children);
   const empty = (msg) => el("div", { class: "empty" }, msg);
+  // 공식 글 번역 — data/tr.json(수집 때 Claude가 미리 번역)에서, 아직 없으면 구글 번역으로
+  let trP = null;
+  const trLoad = () => (trP ||= fetch("data/tr.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+  const GTL = { zh: "zh-CN", fil: "tl" };
+  const trBtn = (x) => {
+    // 한국어 화면: 한글이 들어 있거나 영어가 짧은 글(제목 한 줄 등)은 번역 필요 없음
+    if (LANG === "ko" && (/[가-힣]/.test(x.text || "") || ((x.text || "").match(/[a-z]/gi) || []).length < 40)) return null;
+    if (!x.tk || !(x.text || "").trim()) return null;
+    const box = el("div", { class: "tr-box", hidden: "" });
+    const b = el("button", { type: "button", class: "tr-btn" }, `🌐 ${t("tr_show")}`);
+    b.addEventListener("click", async (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (!box.hidden) { box.hidden = true; b.textContent = `🌐 ${t("tr_show")}`; return; }
+      const tr = ((await trLoad())[x.tk] || {})[LANG];
+      if (!tr) { window.open(`https://translate.google.com/?sl=auto&tl=${GTL[LANG] || LANG}&text=${encodeURIComponent(x.text)}&op=translate`, "_blank", "noopener"); return; }
+      box.replaceChildren(el("div", { class: "tr-text" }, tr), el("div", { class: "muted small" }, t("tr_note")));
+      box.hidden = false; b.textContent = `🌐 ${t("tr_hide")}`;
+    });
+    box.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); });
+    return el("div", { class: "tr-wrap" }, b, box);
+  };
   // 긴 목록 접기: 앞의 n개만 보이고 '더 보기 (+k)' — 폰에서 세로로 너무 길어지지 않게
   const MOBILE = window.matchMedia("(max-width: 720px)").matches;
   // 음방 생방송 보는 곳 (info.yml show_live) — 제목에 방송 이름이 들어 있으면
@@ -277,6 +305,13 @@ if ("serviceWorker" in navigator) {
     $("debut").textContent = t("debut", { d: data.debut_date.replaceAll("-", ".") });
   }
   $("updated").textContent = data.updated_at ? t("last", { t: data.updated_at.slice(0, 16).replace("T", " ") }) : t("not_yet");
+  // 오늘 방문 수 (워커 /visits) — 머리 줄에 작게
+  if (data.push && data.push.api) fetch(`${data.push.api.replace(/\/$/, "")}/visits`).then((r) => r.json()).then((v) => {
+    if (!(v && v.today > 0)) return;
+    const txt = `👀 ${t("visit_today", { n: Number(v.today).toLocaleString(locale) })}`;
+    $("visitN").textContent = ` · ${txt}`; $("visitN").hidden = false;   // PC 머리 줄
+    $("visitFoot").textContent = txt; $("visitFoot").hidden = false;       // 폰은 머리 줄이 숨겨져서 맨 아래에도
+  }).catch(() => {});
   if (data.feedback_url) { $("feedback").href = data.feedback_url; $("feedback").hidden = false; }
 
   // ---------- 영상 카드 ----------
@@ -1454,6 +1489,7 @@ if ("serviceWorker" in navigator) {
         x.likes != null ? el("span", { class: "muted" }, `♥ ${fmt(x.likes)}`) : null,
         x.comments != null ? el("span", { class: "muted" }, `💬 ${fmt(x.comments)}`) : null),
       el("div", { class: "ig-text" }, (x.text || "") + (x.more ? "…" : "")),
+      trBtn(x),
       withMembers && (x.members || []).length ? el("div", { class: "ig-members" }, ...x.members.map((n) => el("span", { class: "chip" }, n))) : null);
   };
   const feed = data.ig_feed || [];
@@ -1506,7 +1542,8 @@ if ("serviceWorker" in navigator) {
           el("div", { class: "np-body" },
             el("div", { class: "np-main" }, el("div", { class: "np-title" }, x.title || x.text.split("\n")[0]),
               x.desc ? el("div", { class: "np-desc" }, x.desc) : null,
-              facts.length ? el("div", { class: "np-facts" }, ...facts.map((f) => el("span", {}, f))) : null),
+              facts.length ? el("div", { class: "np-facts" }, ...facts.map((f) => el("span", {}, f))) : null,
+              trBtn(x)),
             th));
       }));
     };
@@ -1598,6 +1635,7 @@ if ("serviceWorker" in navigator) {
           ageHours(iso) <= NEW_HOURS ? el("span", { class: "chip chip-on" }, "NEW") : null,
           el("span", { class: "muted" }, when(iso))),
         el("div", { class: "media-text" }, x.text),
+        trBtn(x),
         stat ? el("div", { class: "muted small" }, stat) : null));
   }
   function mpCard(x) {
@@ -1680,20 +1718,49 @@ if ("serviceWorker" in navigator) {
     $("albumsSec").remove();
   }
 
-  const supports = data.supports || [];
-  if (supports.length) {
-    for (const x of supports) {
-      const running = x.start <= todayKst;
-      $("supportsSec").hidden = false;
-      $("supports").append(el("div", { class: "support" },
-        el("div", {}, el("span", { class: `chip ${running ? "chip-on" : ""}` }, x.kind || "-"),
-          el("b", {}, [x.member, x.title].filter(Boolean).join(" "))),
-        el("div", { class: "muted" }, `${x.start.slice(5).replace("-", ".")} ~ ${x.end.slice(5).replace("-", ".")}`,
-          x.place ? ` · ${x.place}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
-        x.url ? ext(x.url, "↗") : null));
+  // 🎤 콘서트·티켓 (info.yml concerts) — 끝나지 않은 공연만, 없으면 칸 숨김
+  {
+    const cs = ((data.info || {}).concerts || []).filter((c) => (c.end || c.date) >= todayKst).sort((a, b) => (a.date < b.date ? -1 : 1));
+    if (cs.length) {
+      $("concertSec").hidden = false;
+      const d = (v) => v.slice(5, 10).replace("-", ".");
+      $("concerts").replaceChildren(...cs.map((c) => el("div", { class: "support" },
+        el("div", {}, el("b", {}, tc(c.title))),
+        el("div", { class: "muted" }, c.end && c.end !== c.date ? `${d(c.date)} ~ ${d(c.end)}` : d(c.date),
+          c.city ? ` · ${tc(c.city)}` : "", c.venue ? ` · ${c.venue}` : ""),
+        c.open ? el("div", {}, `🎫 ${t("concert_open", { t: `${d(c.open)} ${c.open.slice(11, 16)}`.trim() })}`) : null,
+        c.note ? el("div", { class: "muted small" }, tc(c.note)) : null,
+        el("div", { class: "np-facts" }, c.ticket ? ext(c.ticket, `🎟 ${t("concert_ticket")}`) : null, c.url ? ext(c.url, `📢 ${t("concert_notice")}`) : null))));
     }
-  } else {
-    $("supports").append(empty(t("no_supports")));  // 서포트 없으면 칸 자체를 숨김 (supportsSec hidden 그대로)
+  }
+  // 🌏 팬 이벤트·서포트 (support.yml) — 국내·해외(country: 나라 코드) 같이, 나라별로 거르기 + 제보하기
+  const supports = data.supports || [];
+  {
+    const flag = (cc) => (/^[A-Z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "");
+    const ccs = [...new Set(supports.map((x) => x.country || "KR"))];
+    let cc = "";
+    const row = el("div", { class: "filters filter-row" }), list = el("div", { class: "supports-list" });
+    const draw = () => {
+      row.hidden = ccs.length < 2;
+      row.replaceChildren(...["", ...ccs].map((k) => {
+        const b = el("button", { type: "button", class: k === cc ? "on" : "" }, k ? `${flag(k)} ${k}` : t("ev_all"));
+        b.onclick = () => { cc = k; draw(); };
+        return b;
+      }));
+      const shown = supports.filter((x) => !cc || (x.country || "KR") === cc);
+      list.replaceChildren(...(shown.length ? shown.map((x) => {
+        const running = x.start <= todayKst;
+        return el("div", { class: "support" },
+          el("div", {}, el("span", { class: `chip ${running ? "chip-on" : ""}` }, tc(x.kind) || "-"), x.country ? ` ${flag(x.country)} ` : " ",
+            el("b", {}, [x.member, tc(x.title)].filter(Boolean).join(" "))),
+          el("div", { class: "muted" }, x.end && x.end !== x.start ? `${x.start.slice(5).replace("-", ".")} ~ ${x.end.slice(5).replace("-", ".")}` : x.start.slice(5).replace("-", "."),
+            x.place ? ` · ${x.place}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
+          x.url ? ext(x.url, "↗") : null);
+      }) : [empty(t("no_supports"))]));
+    };
+    draw();
+    $("supports").replaceChildren(row, list,
+      data.feedback_url ? el("p", { class: "small" }, ext(data.feedback_url, `📮 ${t("fan_events_tip")}`)) : "");
   }
 
   const icsUrl = new URL("data/calendar.ics", location.href).href;
@@ -1940,8 +2007,6 @@ if ("serviceWorker" in navigator) {
       m.nicknames.length ? el("div", { class: "pf-row" }, el("div", { class: "pf-label" }, t("nickname")), el("div", {}, m.nicknames.map(tc).join(", "))) : null,
       tip ? el("div", { class: "pf-row" }, el("div", { class: "pf-label" }, "Tip"), el("div", {}, tip)) : null,
       list(t("career"), m.career.map(tc)),
-      list(t("notes"), m.notes.filter((n) => !PRESS.test(n)).map(tc)),
-      pressRow(m),
       (m.signatures || []).length || m.signature ? el("div", { class: "pf-row" }, el("div", { class: "pf-label" }, t("signature")),
         el("div", { class: "pf-signs" }, ...((m.signatures || []).length ? m.signatures : [{ src: m.signature }]).map((x) => el("figure", {},
           el("img", { class: "pf-sign", src: x.src, alt: "", loading: "lazy" }),
@@ -2123,6 +2188,13 @@ if ("serviceWorker" in navigator) {
     const CAM_ROWS = [[["cam", t("mem_cam_cam"), (v) => camKind(v) === "cam"], ["face", t("mem_cam_face"), (v) => camKind(v) === "face"]],
       camShows.map((sh) => [sh, tc(sh), (v) => showOf(v) === sh])];
     const sections = [profile(m)];
+    // TMI·여담 (members.yml notes + 매체 프로필 카드) — 프로필에서 따로 떼어 한 칸으로
+    const tmiN = m.notes.length;
+    if (tmiN) {
+      const own = m.notes.filter((n) => !PRESS.test(n)).map(tc);
+      sections.push(el("section", { class: "dlg-sec", id: "dlg-tmi" }, el("h3", { class: "mem-h" }, `💬 ${t("tmi_title")}`),
+        own.length ? el("ul", { class: "tmi-list" }, ...own.map((x) => el("li", {}, x))) : null, pressRow(m)));
+    }
     if (m.fancams.length) sections.push(vidSec("fancams", "🎥", t("fancams_n", { n: m.fancams.length }), m.fancams, CAM_ROWS));
     // 직캠이 아닌 영상 (제목에 이 멤버, 5명 이하): 공식(A2O SOUL·A2O WORLD 채널) / 방송·매체
     const myVid = (data.videos || []).filter((v) => (v.mems || []).includes(m.name));
@@ -2183,7 +2255,7 @@ if ("serviceWorker" in navigator) {
     sections.push(el("div", { class: "pf-src" }, t("source"),
       ext(`https://namu.wiki/w/${encodeURIComponent(`${m.ko}(A2O SOUL)`)}`, "namu.wiki")));
     // 맨 위 바로가기 (있는 것만, 누르면 그 칸으로)
-    const jumps = [["fancams", "🎥", t("fancams_n", { n: m.fancams.length }), m.fancams.length], ["official", "💜", t("mem_official_n", { n: myOff.length }), myOff.length],
+    const jumps = [["tmi", "💬", t("tmi_title"), tmiN], ["fancams", "🎥", t("fancams_n", { n: m.fancams.length }), m.fancams.length], ["official", "💜", t("mem_official_n", { n: myOff.length }), myOff.length],
       ["media", "📺", t("mem_media_n", { n: myExt.length }), myExt.length], ["predebut", "🌱", t("predebut_n", { n: m.predebut.length }), m.predebut.length],
       ["photos", "📸", t("mem_photos_n", { n: myPh.length }), myPh.length], ["reels", "🎬", t("mem_reels_n", { n: myReel.length }), myReel.length],
       ["press", "📰", t("mem_press_n", { n: myPress.length }), myPress.length], ["pc", "🃏", `${t("photocards")} ${myPc.length}`, myPc.length],
