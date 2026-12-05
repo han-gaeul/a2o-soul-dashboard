@@ -610,6 +610,23 @@ if ("serviceWorker" in navigator) {
   $("events").after(calBox);
   renderEvents();
 
+  // 📅 오늘 일정 한 줄 (홈 맨 위, 설문: 다들 제일 많이 쓰는 기능) — 누르면 일정 칸으로
+  {
+    const todays = allEvents.filter((e) => e.date === todayKst && !(hideStream && e.type === "총공"))
+      .sort((a, b) => (a.time || "99") < (b.time || "99") ? -1 : 1);
+    const nxt = upcomingEvents.find((e) => e.date > todayKst);
+    const lab = (e) => `${e.time ? `${e.time} ` : ""}${shortOf(e)}`;
+    const nowHM = new Date(Date.now() + 9 * 3600e3).toISOString().slice(11, 16);  // 지난 일정은 흐리게
+    const box = $("todaySum");
+    box.replaceChildren(el("span", { class: "ts-h" }, `📅 ${todays.length ? t("today_ev", { n: todays.length }) : t("today_none")}`),
+      el("span", { class: "ts-list" }, ...(todays.length
+        ? [...todays.slice(0, 4).map((e) => el("span", { class: `ts-i${e.time && e.time < nowHM ? " ts-past" : ""}` }, lab(e))), todays.length > 4 ? el("span", { class: "ts-more" }, `+${todays.length - 4}`) : null]
+        : nxt ? [el("span", { class: "ts-next" }, t("next_ev", { d: nxt.date.slice(5).replace("-", "."), v: lab(nxt) }))] : [])),
+      el("span", { class: "ts-go" }, "›"));
+    box.onclick = () => $("eventsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    box.hidden = !todays.length && !nxt;
+  }
+
   const newCount = data.videos.filter(isNew).length;
   if (newCount) $("recentHead").append(el("span", { class: "new-count" }, `NEW ${newCount}`));
   if (data.recent.length) {
@@ -2122,6 +2139,7 @@ if ("serviceWorker" in navigator) {
   };
 
   function openMember(m, focus) {
+    if (!pref.get("memHintSeen", false)) { pref.set("memHintSeen", true); $("memHint")?.remove(); }
     const star = el("button", { class: "bias-btn", type: "button" });
     const paintStar = () => {
       const on = bias === m.name;
@@ -2763,6 +2781,20 @@ if ("serviceWorker" in navigator) {
       }));
     } else $("bdayCard").remove();
   }
+  // 🎉 다음 데뷔 기념일 (100일 단위 · 주년 중 가까운 것) — 생일 카드 아래 한 줄
+  if (data.debut_date && $("bdayCard")) {
+    const deb = Date.parse(data.debut_date), now = Date.parse(todayKst), dn = Math.round((now - deb) / 864e5) + 1;  // 데뷔일 = D+1
+    const c100 = Math.ceil(dn / 100) * 100, at100 = deb + (c100 - 1) * 864e5;
+    let yr = 1; while (Date.parse(`${+data.debut_date.slice(0, 4) + yr}${data.debut_date.slice(4)}`) < now) yr++;
+    const atYr = Date.parse(`${+data.debut_date.slice(0, 4) + yr}${data.debut_date.slice(4)}`);
+    const [at, label] = at100 <= atYr ? [at100, t("anniv_days_l", { n: c100 })] : [atYr, t("anniv_years_l", { n: yr })];
+    const dd = Math.round((at - now) / 864e5);
+    $("bdayCard").append(el("div", { class: "bday-card anniv-row" },
+      el("span", { class: "anniv-ico" }, "🎉"),
+      el("div", { class: "bday-main" }, el("div", { class: "bday-t" }, dd === 0 ? t("anniv_today", { v: label }) : label),
+        el("div", { class: "muted small" }, new Date(at).toLocaleDateString(locale, { month: "long", day: "numeric", timeZone: "UTC" }))),
+      el("div", { class: "bday-dd" }, dd === 0 ? "D-DAY" : `D-${dd}`)));
+  }
 
   // ---------- 기록 (입덕 탭) ----------
   const tl = (data.timeline || []).filter((x) => !(x.kind === "anniv" && !x.n));  // '🎉 데뷔'(0주년)는 '데뷔'와 겹쳐서 뺌
@@ -3002,6 +3034,8 @@ if ("serviceWorker" in navigator) {
     // 끝없이 흐르게 같은 줄을 두 번 (두 번째는 화면 읽기에서 제외)
     $("stripTrack").append(...withPhoto.map((m) => chip(m, false)), ...withPhoto.map((m) => chip(m, true)));
     $("strip").hidden = false;
+    // 멤버 창(직캠·사진·TMI)을 모르는 분이 많아서 — 한 번 열어 보면 사라지는 안내
+    if (!pref.get("memHintSeen", false)) $("strip").after(el("div", { class: "strip-hint", id: "memHint" }, `👆 ${t("mem_hint")}`));
   }
 
   // ---------- 공식 사진 모음 (멤버 탭): 인스타·X 사진 게시물, 멤버 이름이 본문에 있으면 멤버별로 ----------
