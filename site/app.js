@@ -1717,14 +1717,9 @@ if ("serviceWorker" in navigator) {
     if (!sts.length) $("radioSec")?.remove();
     else {
       const box = $("radio");
-      // 오늘 추천: 날짜마다 돌아가며 2개 (한 프로그램에 몰리지 않게)
-      const day = Math.floor(Date.now() / 864e5);
-      const today = progs.length ? [progs[day % progs.length], progs[(day + 3) % progs.length]].filter((x, i, a) => a.indexOf(x) === i) : [];
       // 지금 방송 중 (평일 편성 기준, KST)
       const kst = new Date(Date.now() + 9 * 3600e3), hm = kst.toISOString().slice(11, 16), wd = kst.getUTCDay();
       const onAir = wd >= 1 && wd <= 5 ? progs.filter((x) => x.start && x.end && x.start <= hm && hm < x.end) : [];
-      if (onAir.length) box.append(el("div", { class: "rd-today rd-live" }, el("b", {}, t("radio_live")),
-        ...onAir.map((x) => el("span", { class: "chip" }, `${x.name} · ${x.station}`))));
       // 선곡표에서 찾은 최근 방송 (collector/radio.py, 최근 30일)
       const plays = data.radio_plays || [];
       if (plays.length) box.append(el("div", { class: "rd-played" }, el("b", {}, t("radio_played")),
@@ -1732,13 +1727,11 @@ if ("serviceWorker" in navigator) {
           el("span", { class: "rd-time" }, `${+p.date.slice(5, 7)}/${+p.date.slice(8)}${p.time ? ` ${p.time}` : ""}`), " ",
           p.url ? ext(p.url, `${p.station} ${p.program}`) : `${p.station} ${p.program}`,
           el("span", { class: "muted" }, ` · ${p.song}`))))));
-      const todayRest = today.filter((x) => !onAir.includes(x));  // 지금 방송 중인 건 위에 이미 보여서 빼기
-      if (todayRest.length) box.append(el("div", { class: "rd-today" }, el("b", {}, t("radio_today")),
-        ...todayRest.map((x) => el("span", { class: "chip" }, `${x.name} · ${x.station}${x.start ? ` ${x.start}` : ""}`))));
       // 문구 만들기
       let song = songs[0], sit = sits[0];
       const out = el("textarea", { class: "rd-out", rows: "4", "aria-label": t("radio_make") });
-      const gen = () => { out.value = `${sit ? sit.line : ""}\n\n신청곡: A2O SOUL - ${song}`; };
+      let drawSlot = () => {};
+      const gen = () => { out.value = `${sit ? sit.line : ""}\n\n신청곡: A2O SOUL - ${song}`; drawSlot(); };
       const pick = (list, cur, label, fn) => el("div", { class: "rd-pick" }, el("span", { class: "rd-lbl" }, label),
         ...list.map((x) => { const b = el("button", { type: "button", class: x === cur ? "on" : "" }, typeof x === "string" ? x : tc(x.label));
           b.onclick = () => { fn(x); b.parentNode.querySelectorAll("button").forEach((y) => y.classList.toggle("on", y === b)); gen(); }; return b; }));
@@ -1748,23 +1741,42 @@ if ("serviceWorker" in navigator) {
         pick(songs, song, t("radio_song"), (x) => { song = x; }),
         pick(sits, sit, t("radio_mood"), (x) => { sit = x; }),
         out, el("div", { class: "rd-row" }, el("p", { class: "muted small" }, t("radio_tip")), copy)));
-      gen();
-      // 보내는 곳: 방송사별 앱·문자 번호·추천 프로그램
+      // 보내는 곳: 시간대 탭 → 그 시간 프로그램, '문자 보내기'를 누르면 문자 앱에 번호·사연(DJ 이름 인사 포함)이 들어감
       const appLink = (s) => s.ios && IOS ? s.ios : IOS ? `https://www.google.com/search?q=${encodeURIComponent(s.app + " 앱")}`
         : `https://play.google.com/store/search?q=${encodeURIComponent(s.app)}&c=apps`;
-      // 추천 프로그램이 없는 방송국은 앱·문자 번호만 한 줄로
-      const stsP = sts.filter((s) => progs.some((p) => p.station === s.name)), stsN = sts.filter((s) => !stsP.includes(s));
-      box.append(el("h3", {}, t("radio_where")), el("div", { class: "rd-sts" }, ...stsP.map((s) => el("div", { class: "rd-st" },
-        el("b", {}, s.name),
-        el("div", { class: "rd-meta" }, ext(appLink(s), `📱 ${s.app}`), s.sms ? el("span", {}, `✉️ ${s.sms}`) : null),
-        el("div", { class: "rd-progs" }, ...progs.filter((p) => p.station === s.name).sort((a, b) => (a.start || "") < (b.start || "") ? -1 : 1)
-          .map((p) => el("div", {}, p.start ? el("span", { class: "rd-time" }, `${p.start}–${p.end || ""}`) : null, " ", p.url ? ext(p.url, p.name) : p.name,
-            p.dj ? el("span", { class: "muted" }, ` · ${p.dj}`) : null)))))),
+      const smsHref = (num, body) => `sms:${encodeURIComponent(num)}${IOS ? "&" : "?"}body=${encodeURIComponent(body)}`;
+      const stOf = (name) => sts.find((x) => x.name === name) || {};
+      const slots = [...new Set(progs.filter((p) => p.start).map((p) => p.start))].sort();
+      const live = (p) => wd >= 1 && wd <= 5 && p.start <= hm && hm < (p.end === "24:00" ? "24:00" : p.end);
+      let slot = (progs.find(live) || {}).start || slots.find((x) => x > hm) || slots[0];
+      const tabs = el("div", { class: "filters filter-row rd-slots" }), list = el("div", { class: "rd-sts" });
+      drawSlot = () => {
+        tabs.replaceChildren(...slots.map((x) => {
+          const on = progs.some((p) => p.start === x && live(p));
+          const b = el("button", { type: "button", class: `${x === slot ? "on" : ""}${on ? " rd-on" : ""}`, "aria-pressed": String(x === slot) }, `${+x.slice(0, 2)}${t("radio_h")}`);
+          b.onclick = () => { slot = x; drawSlot(); };
+          return b;
+        }));
+        list.replaceChildren(...progs.filter((p) => p.start === slot).map((p) => {
+          const st = stOf(p.station), dj = (p.dj || "").replace(/\s*\(.*\)\s*/, "").trim();
+          const body = `${dj ? `${dj}님! ` : ""}${out.value}`;
+          return el("div", { class: `rd-st${live(p) ? " rd-live" : ""}` },
+            el("div", { class: "rd-ph" }, el("b", {}, p.url ? ext(p.url, p.name) : p.name), live(p) ? el("span", { class: "chip chip-on" }, t("radio_live_short")) : null),
+            el("div", { class: "muted small" }, [p.station, st.sms, p.dj, `${p.start}–${p.end || ""}`].filter(Boolean).join(" · ")),
+            el("div", { class: "rd-btns" },
+              st.sms ? el("a", { class: "rd-send", href: smsHref(st.sms, body) }, `✉️ ${t("radio_send")}`) : null,
+              st.app ? ext(appLink(st), `📱 ${st.app}`) : null));
+        }));
+      };
+      const stsN = sts.filter((s) => !progs.some((p) => p.station === s.name));
+      box.append(el("h3", {}, t("radio_where")), tabs, list,
         stsN.length ? el("p", { class: "rd-other small" }, el("b", {}, `${t("radio_other")} `),
           ...stsN.flatMap((s, i) => [i ? " · " : "", el("span", {}, `${s.name} (`), ext(appLink(s), `📱 ${s.app}`), s.sms ? ` ✉️ ${s.sms}` : "", ")"])) : null,
+        el("p", { class: "muted small" }, t("radio_send_tip")),
         el("p", { class: "muted small" }, t("radio_wkday")),
         el("p", { class: "muted small" }, t("radio_sms_note")),
         rd.credit ? el("p", { class: "pf-src" }, t("radio_credit", { who: rd.credit })) : null);
+      gen();
     }
   }
 
