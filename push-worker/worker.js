@@ -817,7 +817,7 @@ async function x2Connect(env, origin) {
 }
 async function x2Save(env, j, screen_name) {
   const acct = { v: 2, access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (Number(j.expires_in) || 7200) * 1000 - 60000, screen_name, at: Date.now() };
-  await env.SUBS.put("_twacct", JSON.stringify(acct));
+  await env.SUBS.put("_twacct", JSON.stringify(acct)); await env.SUBS.delete("_twuid");
   return acct;
 }
 async function x2Callback(env, url) {
@@ -877,6 +877,18 @@ async function uploadImage(env, acct, imageUrl) {
   } catch (_) { return null; }
 }
 
+// X 쓰기 비용 기록 (KST 날짜별 _xstat.days[day].w): post 글 · link 링크 글 · rt 리트윗 · me 내 계정 조회 · media 사진 올리기
+//   요금(docs.x.com 12/2026): 글 $0.015 · 링크 글 $0.20 · 리트윗 = User Interaction: Create $0.015 · 사용자 조회 $0.01
+async function xWrite(env, kind, n = 1) {
+  try {
+    const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const x = (await env.SUBS.get("_xstat", "json")) || { days: {} };
+    const t = (x.days[day] ||= { reads: 0, users: 0 });
+    t.w = t.w || {}; t.w[kind] = (t.w[kind] || 0) + n;
+    await env.SUBS.put("_xstat", JSON.stringify(x));
+  } catch (_) { /* 기록 실패는 무시 */ }
+}
+
 async function postTweet(env, text, imageUrl) {
   const acct = await xAccount(env);
   if (!acct) throw new Error("연결된 X 계정이 없어요");
@@ -887,6 +899,9 @@ async function postTweet(env, text, imageUrl) {
     body: JSON.stringify(mediaId ? { text, media: { media_ids: [String(mediaId)] } } : { text }) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((j.detail || j.title || JSON.stringify(j)).slice(0, 200) || String(r.status));
+  // X는 https 없이 쓴 주소(youtu.be/… 등)도 링크로 봄
+  await xWrite(env, /https?:\/\/|\b[a-z0-9-]+\.(com|net|org|be|kr|co|world|ly|io|me|tv|gl|app)(\/|\b)/i.test(text || "") ? "link" : "post");
+  if (mediaId) await xWrite(env, "media");
   return j.data && j.data.id;
 }
 
@@ -949,14 +964,22 @@ async function postScheduled(env) {
 async function retweet(env, tweetId) {
   const acct = await xAccount(env);
   if (!acct) throw new Error("연결된 X 계정이 없어요");
-  const meUrl = "https://api.x.com/2/users/me";
-  const me = await (await fetch(meUrl, { headers: { Authorization: await xAuth(env, acct, "GET", meUrl) } })).json().catch(() => ({}));
-  if (!me.data || !me.data.id) throw new Error("내 계정 정보를 못 읽었어요");
-  const url = `https://api.x.com/2/users/${me.data.id}/retweets`;
+  // 내 계정 id는 한 번만 조회해서 저장 (users/me 조회도 $0.01씩 나감)
+  let uid = (await env.SUBS.get("_twuid")) || "";
+  if (!uid) {
+    const meUrl = "https://api.x.com/2/users/me";
+    const me = await (await fetch(meUrl, { headers: { Authorization: await xAuth(env, acct, "GET", meUrl) } })).json().catch(() => ({}));
+    await xWrite(env, "me");
+    if (!me.data || !me.data.id) throw new Error("내 계정 정보를 못 읽었어요");
+    uid = me.data.id;
+    await env.SUBS.put("_twuid", uid);
+  }
+  const url = `https://api.x.com/2/users/${uid}/retweets`;
   const r = await fetch(url, { method: "POST", headers: { Authorization: await xAuth(env, acct, "POST", url), "Content-Type": "application/json" },
     body: JSON.stringify({ tweet_id: tweetId }) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((j.detail || j.title || JSON.stringify(j)).slice(0, 200) || String(r.status));
+  await xWrite(env, "rt");
   return tweetId;
 }
 
@@ -1003,6 +1026,7 @@ async function xCallback(env, url) {
     if (q) break;
   }
   if (!q) return back(`연결 실패 — ${last.slice(0, 400)}`);
+  await env.SUBS.delete("_twuid");
   await env.SUBS.put("_twacct", JSON.stringify({ token: q.get("oauth_token"), secret: q.get("oauth_token_secret"), screen_name: q.get("screen_name") || "", at: Date.now() }));
   return back(`@${q.get("screen_name") || ""} 연결됐어요`);
 }
@@ -1093,7 +1117,7 @@ async function tweets(req, env, url) {
     if (!env.GSC_CLIENT_ID) return json(req, { error: "GSC_CLIENT_ID가 아직 없어요" }, 503);
     return json(req, { url: await gscConnectUrl(env, url.origin) });
   }
-  if (p === "/tweet/disconnect") { await env.SUBS.delete("_twacct"); return json(req, { ok: true }); }
+  if (p === "/tweet/disconnect") { await env.SUBS.delete("_twacct"); await env.SUBS.delete("_twuid"); return json(req, { ok: true }); }
   if (p === "/tweet/stats") {  // 알림 구독자 수 (관리 비밀번호로만) — 사람 정보 없이 숫자만
     const topics = {}, langs = {};
     let total = 0, cursor;
