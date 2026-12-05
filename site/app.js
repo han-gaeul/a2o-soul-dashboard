@@ -342,7 +342,8 @@ if ("serviceWorker" in navigator) {
     const hq = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
     const sv = el("img", { class: "sv", src: `https://i.ytimg.com/vi/${encodeURIComponent(id)}/oardefault.jpg`, alt: "", loading: "lazy" });
     // 세로 썸네일이 없으면 유튜브가 오류 대신 120×90 회색 '…' 그림을 줌 → 그때도 hqdefault 가운데로
-    const fb = () => { if (sv.src !== hq) sv.src = hq; };
+    // 세로 썸네일 없으면 hqdefault(4:3, 위아래·양옆 검은 띠) 가운데만 크게 잘라서 — 검은 띠 안 보이게
+    const fb = () => { if (sv.src !== hq) { sv.src = hq; sv.classList.add("sv-hq"); } };
     sv.addEventListener("error", fb);
     sv.addEventListener("load", () => { if (sv.naturalWidth <= 120) fb(); });
     return [el("img", { class: "sv-bg", src: thumbUrl(id), alt: "", loading: "lazy", "aria-hidden": "true" }), sv];
@@ -1886,24 +1887,26 @@ if ("serviceWorker" in navigator) {
     const ms = data.howto?.music_shows || {}, shows = ms.shows || [];
     if (!shows.length) $("rulesSec")?.remove();
     else {
-      const COL = { digital: "#6c4cf5", album: "#e5484d", broadcast: "#f59e0b", video: "#10b981", sns: "#06b6d4", vote: "#ec4899", vote_pre: "#ec4899", vote_live: "#be185d", committee: "#94a3b8" };
+      // 색 막대 대신 숫자 표 (가독성) — 투표는 사전·생방 합쳐서, SNS·시청자위원회는 기타
       const wdNow = new Date(Date.now() + 9 * 3600e3).getUTCDay(), WD = t("weekdays") || [];
-      $("rules").replaceChildren(...shows.map((x) => {
-        const parts = Object.entries(x.parts || {}).sort((a, b) => b[1] - a[1]);
-        const isToday = +x.day === wdNow;
-        return el("div", { class: `rule${isToday ? " rule-today" : ""}` },
-          el("div", { class: "rule-h" }, el("b", {}, tc(x.show)),
-            el("span", { class: "muted small" }, [x.ch, WD[+x.day]].filter(Boolean).join(" · ")),
-            isToday ? el("span", { class: "chip chip-on" }, t("today")) : null),
-          parts.length ? el("div", { class: "rule-bar", role: "img", "aria-label": parts.map(([k, v]) => `${t(`part_${k}`)} ${v}%`).join(", ") },
-            ...parts.map(([k, v]) => el("span", { style: `width:${v}%;background:${COL[k] || "#888"}`, title: `${t(`part_${k}`)} ${v}%` },
-              v >= 15 ? `${t(`part_${k}`)} ${v}` : ""))) : null,
-          parts.length ? el("div", { class: "rule-parts small" }, ...parts.map(([k, v]) =>
-            el("span", {}, el("i", { style: `background:${COL[k] || "#888"}` }), `${t(`part_${k}`)} ${v}%`))) : null,
-          x.note ? el("div", { class: "muted small" }, tc(x.note)) : null,
-          (x.music || x.vote_app) ? el("div", { class: "muted small" },
-            [x.music ? `${t("part_digital")}: ${x.music}` : "", x.vote_app ? `${t("part_vote")}: ${x.vote_app}` : ""].filter(Boolean).join(" · ")) : null);
-      }));
+      const COLS = [["digital", ["digital"]], ["album", ["album"]], ["vote", ["vote", "vote_pre", "vote_live"]], ["video", ["video"]], ["broadcast", ["broadcast"]], ["etc", ["sns", "committee"]]];
+      const sum = (p, ks) => ks.reduce((a, k) => a + (+p[k] || 0), 0);
+      const tbl = el("table", { class: "rule-tbl" },
+        el("thead", {}, el("tr", {}, el("th", {}, ""), ...COLS.map(([k]) => el("th", {}, t(k === "etc" ? "part_etc" : `part_${k}`))))),
+        el("tbody", {}, ...shows.map((x) => {
+          const p = x.parts || {}, has = Object.keys(p).length, isToday = +x.day === wdNow;
+          const cells = has ? COLS.map(([k, ks]) => {
+            const v = sum(p, ks);
+            const sub = k === "vote" && p.vote_pre && p.vote_live ? el("small", { title: `${t("part_vote_pre")} ${p.vote_pre} · ${t("part_vote_live")} ${p.vote_live}` }, `(${p.vote_pre}+${p.vote_live})`) : null;
+            return el("td", { class: v ? (k === "digital" ? "rt-dig" : "") : "rt-zero" }, v ? `${v}` : "–", sub);
+          }) : [el("td", { colspan: String(COLS.length), class: "rt-na" }, t("rules_na"))];
+          return el("tr", { class: isToday ? "rt-today" : "" },
+            el("th", { scope: "row" }, el("b", {}, tc(x.show)), el("small", {}, [WD[+x.day], isToday ? t("today") : ""].filter(Boolean).join(" · "))), ...cells);
+        })));
+      const apps = shows.filter((x) => x.vote_app).map((x) => `${tc(x.show)} ${x.vote_app}`);
+      $("rules").replaceChildren(el("div", { class: "rule-wrap" }, tbl),
+        el("p", { class: "muted small" }, t("rules_unit")),
+        apps.length ? el("p", { class: "muted small" }, `🗳 ${t("part_vote")}: ${apps.join(" · ")}`) : "");
       $("rulesSrc").textContent = t("rules_src", { d: ms.checked || "" });
     }
   }
@@ -2449,7 +2452,23 @@ if ("serviceWorker" in navigator) {
     && (!cur.series || v.series === cur.series) && (!cur.show || v.show === cur.show) && (!cur.era || v.era === cur.era) && (!cur.unseen || !seen.has(v.id));
   const current = () => data.videos.filter((v) => base(v) && pick(CATS, cur.cat)(v) && pick(FORMATS, cur.fmt)(v));
   function renderVideos(reset) {
-    const list = current();
+    let list = current();
+    // 쇼츠만: 세로 썸네일 격자 / 전체: 쇼츠는 위에 세로 한 줄(옆으로 넘김), 아래는 롱폼 격자
+    $("allVideos").classList.toggle("videos-v", cur.fmt === "short");
+    if (reset) {
+      $("vidShorts")?.remove();
+      if (cur.fmt === "all") {
+        const sh = list.filter((v) => v.short);
+        if (sh.length && sh.length < list.length) {
+          const all = el("button", { type: "button", class: "more" }, `${t("fmt.short")} ${sh.length} ›`);
+          all.onclick = () => { cur.fmt = "short"; refresh(); };
+          $("allVideos").before(el("div", { class: "mem-shorts rec-shorts", id: "vidShorts" },
+            el("div", { class: "sec-head" }, el("h4", {}, `📱 ${t("fmt.short")} ${sh.length}`), all),
+            el("div", { class: "short-row" }, ...sh.slice(0, 30).map((v) => videoCard(v, chipOf(v))))));
+          list = list.filter((v) => !v.short);
+        }
+      }
+    } else if (cur.fmt === "all" && $("vidShorts")) list = list.filter((v) => !v.short);
     if (reset) { $("allVideos").replaceChildren(); shown = 0; }
     $("allVideos").append(...list.slice(shown, shown + PAGE).map((v) => videoCard(v, chipOf(v))));
     shown = Math.min(shown + PAGE, list.length);
