@@ -70,6 +70,19 @@ channels:
   - handle: _the_idol              # THE IDOL (직캠·사녹 멘트 영상)
     filter: group
     kpi: false
+  # 방송사 해외·라디오 채널 — 검색(6시간마다)으로만 찾을 땐 4~24시간 늦게 잡혀서 채널로 직접 (10분마다 + 새 영상 알림)
+  - id: UCKNZsAeQXpvI-Mpoc0ZKhsA   # Mhz 므흐즈: MBC RADIO (정오의 희망곡 등)
+    filter: group
+    kpi: false
+  - id: UCSG0f3bvUvbSle58ETp9z2w   # IDOL RADIO UNIVERSE
+    filter: group
+    kpi: false
+  - id: UC5BMQOsAB8hKUyHu9KI6yig   # KBS WORLD TV (뮤직뱅크)
+    filter: group
+    kpi: false
+  - id: UC_vrqgb3YLoe2MYSJm2aO-A   # KBS WORLD Latino
+    filter: group
+    kpi: false
   # 음원 유통사
   - id: UC_pwIXKXNm5KGhdEVzmY60A   # STONE MUSIC
     filter: group
