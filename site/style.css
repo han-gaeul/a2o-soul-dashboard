@@ -1429,3 +1429,35 @@ button.pc { min-width: 0; }
 .tr-text { white-space: pre-wrap; line-height: 1.55; color: var(--fg, inherit); }
 .tmi-list { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 4px; }
 #dlg-tmi .pf-row { border: 0; padding-top: 4px; }
+
+/* 홈 맨 위 숫자 한 줄 */
+.kpi-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 0 12px; }
+.kpi-strip::-webkit-scrollbar { display: none; }
+.ks-i { flex: none; display: flex; flex-direction: column; gap: 1px; padding: 8px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; }
+.ks-l { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.ks-i b { font-size: 15px; }
+
+/* ---------- 한눈에 맨 위 정리 (가독성): 배너는 한 줄씩 얇게, 생일 카드 작게, 화면 스타일 고르기 작게 ---------- */
+.hero-row { display: grid; gap: 8px; margin-bottom: 14px; }
+.hero-row .menu-hero { margin: 0; border-color: var(--line); }
+.hero-row .menu-hero .mh-link { grid-template-columns: auto 1fr auto; gap: 10px; padding: 10px 44px 10px 14px; }
+.hero-row .menu-hero .mh-emo { font-size: 22px; align-self: center; }
+.hero-row .menu-hero .mh-t b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-row .menu-hero .mh-d { display: none; }
+.hero-row .menu-hero .mh-go { grid-column: auto; justify-self: end; padding: 5px 10px; font-size: 12px; }
+.hero-row .menu-hero .mh-x { top: 50%; transform: translateY(-50%); right: 6px; }
+@media (min-width: 721px) { .hero-row:has(> .menu-hero:not([hidden]) ~ .menu-hero:not([hidden])) { grid-template-columns: 1fr 1fr; } }
+.bday { padding: 12px 14px; }
+.bday-card img { width: 48px; height: 48px; }
+.bday-t { font-size: 16px; }
+.bday-dd { font-size: 22px; }
+.hs-pick { padding: 12px 14px; }
+.hs-pick h2 { font-size: 15px; }
+.hs-pick p, .hs-opt small { display: none; }
+.hs-opt { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px; }
+.hs-opt .hs-ico { font-size: 16px; }
+.hs-opt b { font-size: 13px; }
+.kpi-strip { margin: 0 0 14px; }
+.hero-row .tour-tip { margin: 0; background: var(--chip); color: var(--accent); border: 1px solid var(--line); }
+.hero-row .tour-tip[hidden] { display: none; }
+@media (min-width: 721px) { .hero-row:has(> .menu-hero:not([hidden]) ~ .menu-hero:not([hidden])) .tour-tip { grid-column: 1 / -1; } }
