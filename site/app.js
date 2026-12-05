@@ -106,7 +106,13 @@ if ("serviceWorker" in navigator) {
     for (const c of children) if (c != null && c !== false) n.append(c);
     return n;
   };
-  const deltaSpan = (d) => (d ? el("span", { class: "delta" }, `+${fmt(d)}`) : null);
+  // 전날 대비 증가 — PC는 마우스를 올리면, 폰은 누르면 설명이 뜸(카드 링크로 넘어가지 않게)
+  const deltaSpan = (d) => {
+    if (!d) return null;
+    const n = el("span", { class: "delta", title: t("delta_note") }, `+${fmt(d)}`);
+    n.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); toast(t("delta_note")); });
+    return n;
+  };
   const ytUrl = (id) => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
   const thumbUrl = (id) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
   // 외부 링크는 http(s)만 (yml에 잘못된 주소가 들어가도 javascript: 등은 막기)
