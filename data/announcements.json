@@ -4550,11 +4550,11 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-06T18:10+09:00",
+  "at": "2026-12-06T18:20+09:00",
   "usage_at": "2026-12-06T17:40+09:00"
  },
  "x_media": {
-  "at": "2026-12-06T18:10+09:00",
+  "at": "2026-12-06T18:20+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-06T17:30+09:00",
@@ -5060,6 +5060,13 @@
    "id": "2122910820325847040",
    "posts": [
     {
+     "caption": "A2O SOUL 권익 보호와\n팬들의 소통 창구 재개를 위한\n해시태그 총공을 제안합니다. \n시작 시간은 오후 7시부터입니다.\n\n“아티스트의 권익 보호는 소속사의 책임입니다.\n일방적인 소통 제한은 근본적인 해결책이 될 수 없습니다.\n소속사의 관리 책임을 아티스트와 팬에게 전가하지 마십시오.\n실질적인 아티스트 보호 대책과 합리적인 팬 소통 환경을 요구합니다.”\n\n#A2O_책임을_회피하지_마라\n#일괄금지는_보호가_아니다\n#팬에게_책임을_전가하지_마라\n#PROTECTION_NOT_RESTRICTION\n#A2O_TAKE_RESPONSIBILITY",
+     "images": [],
+     "permalink": "https://x.com/A2OSOUL_STREAM/status/2129506212400226599",
+     "timestamp": "2026-12-06T09:20:20.000Z",
+     "tweet_id": "2129506212400226599"
+    },
+    {
      "caption": "#A2OSOUL_운영개선_촉구\n#팬덤불매_선언\n#팬덤존중_촉구 https://x.com/A2OSOUL_STREAM/status/2129462731862372507/photo/1",
      "images": [
       "https://pbs.twimg.com/media/HY1fETTbIAEXYKT.jpg"
@@ -5351,16 +5358,9 @@
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2125778819168530936",
      "timestamp": "2026-11-26T02:29:00.000Z",
      "tweet_id": "2125778819168530936"
-    },
-    {
-     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.25. 23:00-26:00\n(음원점수 반영-스밍40%/다운60%)\n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
-     "images": [],
-     "permalink": "https://x.com/A2OSOUL_STREAM/status/2125590075685675043",
-     "timestamp": "2026-11-25T13:59:00.000Z",
-     "tweet_id": "2125590075685675043"
     }
    ],
-   "since_id": "2129462731862372507"
+   "since_id": "2129506212400226599"
   }
  },
  "x_vendors": {
