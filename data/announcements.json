@@ -12,7 +12,7 @@
   "xo:2128414902549364861||케이팝업 차트쇼 투표"
  ],
  "ig_media": {
-  "at": "2026-12-07T03:20+09:00",
+  "at": "2026-12-07T03:50+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -4550,31 +4550,16 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-07T00:50+09:00",
+  "at": "2026-12-07T03:50+09:00",
   "usage_at": "2026-12-07T02:40+09:00"
  },
  "x_media": {
-  "at": "2026-12-07T00:50+09:00",
+  "at": "2026-12-07T03:50+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-06T17:30+09:00",
   "missing": [],
   "posts": {
-   "2124691721984643108": {
-    "author": "yes24_official",
-    "author_name": "예스24",
-    "auto": true,
-    "caption": "데이즈드 앤 컨퓨즈드 코리아 : 무비에디션 [2026]\n\n* 예약판매 : https://t.co/c2KipCXRmA\n* 표지 : 변우석 (A~F형 커버, 총6종)\n* 부록 : 김윤식 커버\n* 주요기사 : A2O SOUL, 최예나\n\n#변우석 #ByeonWooSeok",
-    "images": [
-     "https://pbs.twimg.com/media/HXxrd_zaYAAGt-S.jpg",
-     "https://pbs.twimg.com/media/HXxreWWbsAA2Oyx.jpg",
-     "https://pbs.twimg.com/media/HXxrewpa8AAZXts.jpg",
-     "https://pbs.twimg.com/media/HXxrfMIbEAAS_LW.jpg"
-    ],
-    "permalink": "https://x.com/yes24_official/status/2124691721984643108",
-    "timestamp": "2026-11-23T02:29:16.000Z",
-    "video": false
-   },
    "2124744877045125283": {
     "author": "myidolmiim",
     "author_name": "miim miim",
@@ -4911,20 +4896,18 @@
   "since_id": "2128353854001644018"
  },
  "x_official_votes": {
-  "at": "2026-12-06T22:10+09:00",
+  "at": "2026-12-07T03:50+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 1,
-   "verified": [
-    "a2oanalysis:blue"
-   ]
+   "read": 0,
+   "verified": []
   },
   "since_id": "2129543903963685331",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-07T00:00+09:00",
+  "at": "2026-12-07T03:50+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -5390,7 +5373,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-07T00:50+09:00",
+  "at": "2026-12-07T03:50+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
