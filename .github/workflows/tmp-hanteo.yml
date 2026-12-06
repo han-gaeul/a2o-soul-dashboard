@@ -1,0 +1,18 @@
+name: tmp hanteo check
+on:
+  push:
+    branches: [tmp-hanteo-check]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+          for p in daily/2026-12-01 daily/2026-12-02 daily/2026-12-03 daily/2026-12-04 daily/2026-12-05 weekly/2026-W47 weekly/2026-W48 daily weekly; do
+            curl -s -o /tmp/p.html -w "$p %{http_code} -> %{redirect_url}\n" -A "$UA" "https://www.hanteochart.com/ko/charts/album/$p"
+            echo "  size $(wc -c < /tmp/p.html) targetIdx912566026=$(grep -o '912566026' /tmp/p.html | wc -l)"
+            grep -oE '\\?"(date|baseDate|chartDate|startDate|endDate|publishDate|searchDate)\\?":\\?"[^"\\]{4,30}' /tmp/p.html | sort -u | head -8
+          done
+          curl -s -A "$UA" "https://www.hanteochart.com/ko/charts/album/daily" | grep -oE 'charts/album/daily/[0-9A-Za-z-]+' | sort -u | head
+          curl -s -A "$UA" "https://www.hanteochart.com/ko/charts/album/weekly" | grep -oE 'charts/album/weekly/[0-9A-Za-z-]+' | sort -u | head
