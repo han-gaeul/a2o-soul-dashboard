@@ -4550,11 +4550,11 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-06T15:20+09:00",
+  "at": "2026-12-06T15:30+09:00",
   "usage_at": "2026-12-06T14:40+09:00"
  },
  "x_media": {
-  "at": "2026-12-06T15:20+09:00",
+  "at": "2026-12-06T15:30+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-05T17:21+09:00",
@@ -4911,7 +4911,7 @@
   "since_id": "2128353854001644018"
  },
  "x_official_votes": {
-  "at": "2026-12-06T15:20+09:00",
+  "at": "2026-12-06T15:30+09:00",
   "deep": 1,
   "last": {
    "official": [],
@@ -5059,6 +5059,15 @@
   "A2OSOUL_STREAM": {
    "id": "2122910820325847040",
    "posts": [
+    {
+     "caption": "#A2OSOUL_운영개선_촉구\n#팬덤불매_선언\n#팬덤존중_촉구 https://x.com/A2OSOUL_STREAM/status/2129462731862372507/photo/1",
+     "images": [
+      "https://pbs.twimg.com/media/HY1fETTbIAEXYKT.jpg"
+     ],
+     "permalink": "https://x.com/A2OSOUL_STREAM/status/2129462731862372507",
+     "timestamp": "2026-12-06T06:27:33.000Z",
+     "tweet_id": "2129462731862372507"
+    },
     {
      "caption": "#A2OSOUL_운영개선_촉구\n#팬덤불매_선언\n#팬덤존중_촉구 https://x.com/A2OSOUL_STREAM/status/2129457933562048555/photo/1",
      "images": [
@@ -5349,16 +5358,9 @@
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2125590075685675043",
      "timestamp": "2026-11-25T13:59:00.000Z",
      "tweet_id": "2125590075685675043"
-    },
-    {
-     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.25. 17:30-19:00\n(음원점수 반영-스밍40%/다운60%)\n\nhttps://muzip.link/V4DxIT\n(원클릭 플레이리스트로 쉬운 스밍 가능)",
-     "images": [],
-     "permalink": "https://x.com/A2OSOUL_STREAM/status/2125507028198228252",
-     "timestamp": "2026-11-25T08:29:00.000Z",
-     "tweet_id": "2125507028198228252"
     }
    ],
-   "since_id": "2129457933562048555"
+   "since_id": "2129462731862372507"
   }
  },
  "x_vendors": {
@@ -5386,7 +5388,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-06T15:20+09:00",
+  "at": "2026-12-06T15:30+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
