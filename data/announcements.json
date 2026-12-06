@@ -12,7 +12,7 @@
   "xo:2128414902549364861||케이팝업 차트쇼 투표"
  ],
  "ig_media": {
-  "at": "2026-12-07T06:20+09:00",
+  "at": "2026-12-07T06:50+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -4550,27 +4550,16 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-07T03:50+09:00",
+  "at": "2026-12-07T06:50+09:00",
   "usage_at": "2026-12-07T05:40+09:00"
  },
  "x_media": {
-  "at": "2026-12-07T03:50+09:00",
+  "at": "2026-12-07T06:50+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-06T17:30+09:00",
   "missing": [],
   "posts": {
-   "2124744877045125283": {
-    "author": "myidolmiim",
-    "author_name": "miim miim",
-    "caption": "[EXCLUSIVE] A2O SOUL 타이의 아기돼지 삼형제 🐺\n\n아기 늑대 타이의 등장 💗\n타이라면 언제든 환영입니다 💘\n\n🔗 https://www.instagram.com/reel/DgEr7X7B_mp\n\n✔️ 밈 팔로우 하고 A2O SOUL 독점 콘텐츠 미리 보기 😁\n\n#A2OSOUL #에이투오소울 #A2O\n#타이 #TAI\n#MIIM #마이밈 #KPOP https://x.com/myidolmiim/status/2124744877045125283/photo/1",
-    "images": [
-     "https://pbs.twimg.com/media/HXycNCUb0AAqjjG.jpg"
-    ],
-    "permalink": "https://x.com/myidolmiim/status/2124744877045125283",
-    "timestamp": "2026-11-23T06:00:29.000Z",
-    "video": false
-   },
    "2125137675359559744": {
     "author": "myidolmiim",
     "author_name": "miim miim",
@@ -4896,18 +4885,20 @@
   "since_id": "2128353854001644018"
  },
  "x_official_votes": {
-  "at": "2026-12-07T03:50+09:00",
+  "at": "2026-12-07T06:50+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 0,
-   "verified": []
+   "read": 1,
+   "verified": [
+    "a2osoulvote:blue"
+   ]
   },
-  "since_id": "2129543903963685331",
+  "since_id": "2129591779469185322",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-07T03:50+09:00",
+  "at": "2026-12-07T06:50+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -5025,7 +5016,7 @@
   "since_id": "2129108517243990409"
  },
  "x_stores": {
-  "at": "2026-12-06T22:00+09:00",
+  "at": "2026-12-07T06:50+09:00",
   "candidates": {},
   "seen": {
    "ksendy_official": {
@@ -5373,7 +5364,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-07T03:50+09:00",
+  "at": "2026-12-07T06:50+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
