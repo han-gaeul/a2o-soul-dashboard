@@ -38,6 +38,7 @@
     <div class="head-right">
       <div class="head-actions">
         <select class="lang" id="lang" aria-label="Language"></select>
+        <button class="install search-btn" id="searchBtn" type="button" aria-label="search">🔍 <span class="hb-l" data-i18n="search_btn">검색</span></button>
         <button class="install push-btn" id="pushBtn" type="button" hidden>🔔 <span class="hb-l" data-i18n="push_btn">알림</span></button>
         <button class="install" id="installBtn" type="button" hidden data-i18n="install">앱 설치</button>
       </div>
@@ -409,6 +410,10 @@
   </footer>
 </div>
 
+<dialog id="searchDlg" class="search-dlg" aria-label="search">
+  <div class="sd-head"><input type="search" id="searchIn" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="dlg-close" id="searchClose" aria-label="close">✕</button></div>
+  <div id="searchOut" class="sd-out"></div>
+</dialog>
 <dialog id="tipsDlg" class="tips-dlg">
   <div class="dlg-head"><h2 data-i18n="tips_title">📣 안내</h2><button type="button" class="dlg-close" id="tipsClose" aria-label="close">✕</button></div>
   <div id="tipsBox"></div>
