@@ -1673,6 +1673,32 @@ def collect(cfg, rescan=False):
                                  lambda c, p_, t_, v=vendor: rules.fansign_items(c, p_, v), limit)
                     if post["id"] in store["posts"]:
                         store["posts"][post["id"]]["vendor"] = vendor
+        # 모르는 판매처 찾기 — 목록에 없는 계정이 올린 'A2O SOUL 영통·팬싸 응모' 공지 (예티몰·카운팅스타처럼 놓친 곳)
+        # 2시간마다, since_id로 새 글만 (팬싸컷·양도 글은 빼서 읽는 글 수 줄임). 자동으로 일정에 넣진 않고 점검 이슈에 후보로
+        dst = store.setdefault("x_vendor_discover", {})
+        if vendors and (not dst.get("at") or now - datetime.fromisoformat(dst["at"]) >= timedelta(hours=2)):
+            known_v = {v["handle"].lower() for v in vendors}
+            q = ("(\"A2O SOUL\" OR A2OSOUL OR 에이투오소울 OR \"에이투오 소울\") (영상통화 OR \"video call\" OR 팬사인회 OR fansign) "
+                 "(응모 OR 이벤트 OR EVENT OR 일시) -팬싸컷 -양도 -대리 -분철 -공구 -is:retweet -is:reply "
+                 + " ".join("-from:" + h for h in list(known_v)[:12]))
+            try:
+                found = xposts.search_posts(q[:500], since_id=dst.get("since_id"), max_results=20)
+                if found:
+                    dst["since_id"] = max(found, key=lambda p: int(p["tweet_id"]))["tweet_id"]
+                cands = dst.setdefault("candidates", {})
+                for post in found:
+                    if post["author"].lower() in known_v or not re.search(r"응모|EVENT|이벤트", post["caption"], re.I):
+                        continue
+                    cands[post["id"]] = {"author": post["author"], "permalink": post["permalink"],
+                                         "timestamp": post.get("timestamp"), "caption": post["caption"][:300]}
+                # 2주 지난 후보는 지움
+                cut_ = (now - timedelta(days=14)).isoformat()
+                for k_ in [k_ for k_, v_ in cands.items() if (v_.get("timestamp") or "") < cut_]:
+                    cands.pop(k_)
+                dst["at"] = now.isoformat(timespec="minutes")
+                print(f"[판매처 찾기] 새 글 {len(found)}개 · 후보 {len(cands)}개")
+            except Exception as e:  # noqa: BLE001
+                print(f"[판매처 찾기] 실패: {e}")
         # 매체·콘텐츠 계정 — 목록 계정이 A2O SOUL을 언급한 글 (10분마다, from: 검색이라 읽는 글 수가 적음)
         mst = store.setdefault("x_media", {})
         mposts = mst.setdefault("posts", {})
@@ -2133,6 +2159,14 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
     if stuck:
         secs.append(("데이터가 멈춘 곳", "수집은 도는데 날짜가 안 넘어감 — 원본 페이지 오류·형식 변경 확인", stuck))
 
+    try:  # 목록에 없는 계정의 영통·팬싸 공지 후보 (2시간마다 검색)
+        dc = (json.loads((DATA / "announcements.json").read_text("utf-8")).get("x_vendor_discover") or {}).get("candidates") or {}
+        rows = [f"- @{v['author']} {str(v.get('timestamp') or '')[:10]} [{re.sub(r'\s+', ' ', v['caption'])[:80]}]({v['permalink']})"
+                for v in sorted(dc.values(), key=lambda v: v.get("timestamp") or "", reverse=True)]
+        if rows:
+            secs.append(("새 판매처 영통·팬싸 공지 후보", "목록에 없는 계정 — 진짜 판매처면 `targets.yml` x_vendors에 추가, 일정은 `schedule.yml` fansign add", rows))
+    except Exception:  # noqa: BLE001
+        pass
     if cfg.get("_fs_unpaired"):
         secs.append(("팬싸 짝이 안 맞는 날", "대면·영통은 항상 같이 열려요 — 빠진 쪽 공지를 찾아 `schedule.yml` fansign add에 넣기", cfg["_fs_unpaired"]))
     path = DATA / "health.md"
