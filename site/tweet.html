@@ -721,7 +721,7 @@
           const rows = codes.map((c) => [c, sp["cc:" + c] || 0, tot["cc:" + c] || 0, tot["ccnew:" + c] || 0, tot["ccapp:" + c] || 0, appBase["cc:" + c] || 0]).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
           const hasApp = !!s.devices.cc_since_app && Object.keys(tot).some((k) => k.startsWith("ccapp:"));
           const appFrom = s.devices.ccapp_from ? s.devices.ccapp_from.slice(5).split("-").map(Number).join("/") : "";
-          const ccTip = `누적 = 날마다 쓴 기기를 더한 수 (같은 기기도 날마다 셈)${from ? `\n새 기기 = 처음 온 기기만 (${from}부터)` : ""}${hasApp && appFrom ? `\n앱으로 = 홈 화면 앱으로 연 비율 (${appFrom}부터)` : ""}${Object.keys(s.devices.week || {}).some((k) => k.startsWith("cl:")) ? `\n주 언어 · 다시 온(오늘 처음이 아닌 기기 비율)은 ${RNG_L[RNG]} 기준` : ""}`;
+          const ccTip = `누적 = 날마다 쓴 기기를 더한 수 (같은 기기도 날마다 셈)${from ? `\n새 기기 = 처음 온 기기만 (${from}부터)` : ""}${hasApp && appFrom ? `\n앱으로 = 홈 화면 앱으로 연 비율 (${appFrom}부터)` : ""}${Object.keys(s.devices.week || {}).some((k) => k.startsWith("cl:")) ? `\n주 언어 · 다시 온(오늘 처음이 아닌 기기 비율)은 ${RNG_L[RNG]} 기준${(s.devices.key_from || {})["cl:"] ? ` (${s.devices.key_from["cl:"].slice(5).replace("-", "/")}부터 기록)` : ""}` : ""}`;
           setStat("ccs", "", "🌏", `나라 ${codes.length}곳`, "");
           tip("ccs", ccTip);  // 설명은 ⓘ에 (마우스 올리거나 누르면)
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
@@ -776,9 +776,13 @@
           const sk = tblSort[id] || 1, rows = Object.values(acc).sort(order ? (a, b) => order.indexOf(a[0]) - order.indexOf(b[0]) : (a, b) => b[sk] - a[sk] || b[3 - sk] - a[3 - sk]);
           const sumT = perDev ? today.active : rows.reduce((x, r) => x + r[1], 0), pc = (v) => (sumT ? ` (${Math.round((v / sumT) * 100)}%)` : "");
           setStat(id, "", icon, title, note);
+          // 이 항목 기록이 기간 시작보다 늦게 시작했으면 머리줄에 실제 시작일 (예: 30일(12/2~)) — 7일·30일·전체가 같아 보이는 이유
+          const kf = (s.devices.key_from || {})[pre] || "", kd2 = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
+          const rs = RNG === "7" ? kd2(6) : RNG === "30" ? kd2(29) : s.devices.all_from || "";
+          const RLx = kf && kf > rs ? `${RNG_L[RNG]}(${+kf.slice(5, 7)}/${+kf.slice(8)}~)` : RL;
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
           // 칸: 이름 · 오늘(고른 날) · 전날 · 기간 합 — 오늘·기간 머리줄을 눌러 정렬
-          const head = () => { const h = tr(["", TL, ...(hasPrev ? ["전날"] : []), RL], "th");
+          const head = () => { const h = tr(["", TL, ...(hasPrev ? ["전날"] : []), RLx], "th");
             if (!order) [1, 2].forEach((j) => { const th = h.children[j === 2 && hasPrev ? 3 : j]; th.textContent += sk === j ? " ▼" : ""; th.classList.add("sortable"); th.onclick = () => { tblSort[id] = j; const open = $("ccDlg").open && $("ccDlg").dataset.t === id; tbl(id, icon, title, note, pre, names, order, perDev); if (open) $(id).querySelector(".cc-more")?.click(); }; });
             return h; }, row = (r) => tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), ...(hasPrev ? [n(r[3])] : []), n(r[2])], "td");
           $(id).querySelector(".cc-t").replaceChildren(head(), ...rows.slice(0, 8).map(row));  // 나라 표처럼 8줄까지, 넘치면 전체 보기

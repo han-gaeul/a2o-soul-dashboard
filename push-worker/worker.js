@@ -1175,6 +1175,7 @@ async function tweets(req, env, url) {
         D("SELECT k, SUM(n) AS n FROM dev_split WHERE day >= ? AND day < ? GROUP BY k", kd(13), kd(6)), // 8 그전 7일
         D("SELECT MIN(day) AS d FROM dev_split"),                                         // 9
         D("SELECT day, k, n FROM dev_split WHERE day >= ? AND (k LIKE 'vh:%' OR k LIKE 'hour:%')", kd(29)), // 10 시간대
+        D("SELECT substr(k, 1, instr(k, ':')) AS p, MIN(day) AS d FROM dev_split GROUP BY p"),  // 11 항목별 기록 시작일 (언어·들어온 곳 등은 12/2부터)
       ]);
       const rows = (i) => (res[i] && res[i].results) || [];
       const kv = (i) => Object.fromEntries(rows(i).map((x) => [x.k, x.n]));
@@ -1192,6 +1193,7 @@ async function tweets(req, env, url) {
       }
       devices.week = kv(5); devices.month = kv(6); devices.all = kv(7); devices.prev_week = kv(8);
       devices.all_from = (rows(9)[0] || {}).d || "";
+      devices.key_from = Object.fromEntries(rows(11).filter((x) => x.p).map((x) => [x.p, x.d]));
       // 날짜별 시간대: 시간마다 vh(들어올 때마다)와 hour(하루 처음) 중 큰 값
       const hb = {};
       for (const x of rows(10)) { const t = (hb[x.day] ||= { vh: {}, first: {} }); t[x.k.startsWith("vh:") ? "vh" : "first"][x.k.split(":")[1]] = x.n; }
