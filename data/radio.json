@@ -1,6 +1,15 @@
 {
  "plays": [
   {
+   "date": "2026-12-07",
+   "time": "",
+   "station": "MBC FM4U",
+   "program": "제로베이스원의 친한친구",
+   "song": "SUPERSTAR",
+   "artist": "A2O, A2O SOUL",
+   "url": "https://miniweb.imbc.com/Music/View?seqID=1299&progCode=FM4U000001335"
+  },
+  {
    "date": "2026-12-03",
    "time": "",
    "station": "MBC FM4U",
@@ -19,5 +28,5 @@
    "url": "https://programs.sbs.co.kr/radio/drivemusic"
   }
  ],
- "checked": "2026-12-07T20:22+09:00"
+ "checked": "2026-12-07T23:32+09:00"
 }
