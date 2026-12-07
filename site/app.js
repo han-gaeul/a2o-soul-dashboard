@@ -317,7 +317,6 @@ if ("serviceWorker" in navigator) {
     const txt = `👀 ${t("visit_today", { n: Number(v.today).toLocaleString(locale) })}`;
     $("visitN").textContent = ` · ${txt}`; $("visitN").hidden = false;   // PC 머리 줄
     $("visitFoot").textContent = txt; $("visitFoot").hidden = false;       // 폰은 머리 줄이 숨겨져서 맨 아래에도
-    if (!$("kpiStrip").hidden) $("kpiStrip").append(el("span", { class: "ks-i" }, el("span", { class: "ks-l" }, `👀 ${t("visit_today_l")}`), el("b", {}, kr(v.today))));
   }).catch(() => {});
   if (data.feedback_url) { $("feedback").href = data.feedback_url; $("feedback").hidden = false; }
 
@@ -387,14 +386,6 @@ if ("serviceWorker" in navigator) {
     ));
   }
 
-  // 홈 맨 위 숫자 한 줄 (설문 요청: 그룹 주요 지표) — 큰 카드 대신 작은 칩, 누르면 해당 탭
-  {
-    const ICO = { yt_subs: "📺", ig_followers: "📷", mv_total: "▶️", fancam_total: "🎥" };
-    const GO = { yt_subs: "#videos", ig_followers: "#overview", mv_total: "#mv", fancam_total: "#videos" };
-    const items = (data.kpis || []).filter((k) => ICO[k.key] && k.value).map((k) =>
-      el("a", { class: "ks-i", href: GO[k.key] }, el("span", { class: "ks-l" }, `${ICO[k.key]} ${t(`kpi.${k.key}`)}`), el("b", {}, kr(k.value))));
-    if (items.length) { $("kpiStrip").replaceChildren(...items); $("kpiStrip").hidden = false; }
-  }
 
   function upcomingBirthdays(days = 30) {
     const out = [];
