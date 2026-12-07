@@ -12,7 +12,7 @@
   "xo:2128414902549364861||케이팝업 차트쇼 투표"
  ],
  "ig_media": {
-  "at": "2026-12-07T16:50+09:00",
+  "at": "2026-12-07T17:20+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -1812,6 +1812,24 @@
    "items": [],
    "permalink": "https://x.com/A2O_SOUL/status/2128821626787561759",
    "timestamp": "2026-12-04T12:00:02.000Z"
+  },
+  "x:2129851910807232737": {
+   "caption": "[🔔]\n261211 아리랑TV K-POPCON 사전녹화 참여\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/surveys/6b166ab260654925148b3c36\n\n#A2O #A2OSOUL",
+   "excerpt": "[🔔]\n261211 아리랑TV K-POPCON 사전녹화 참여\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/surveys/6b166ab260654925148b3c36\n\n#A2O #A2OSOUL",
+   "items": [
+    {
+     "confidence": 0.85,
+     "date": "2026-12-11",
+     "end_date": null,
+     "kind": "prerec",
+     "place": "아리랑TV",
+     "time": null,
+     "title": "아리랑TV K-POPCON 사전녹화 참여",
+     "url": "https://artist.mnetplus.world/main/stg/a2osoul/surveys/6b166ab260654925148b3c36"
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2129851910807232737",
+   "timestamp": "2026-12-07T08:14:00.000Z"
   },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
@@ -4587,7 +4605,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2128821626787561759"
+   "since_id": "2129851910807232737"
   }
  },
  "x_fans": {
@@ -4601,11 +4619,11 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-07T17:11+09:00",
+  "at": "2026-12-07T17:20+09:00",
   "usage_at": "2026-12-07T14:41+09:00"
  },
  "x_media": {
-  "at": "2026-12-07T17:11+09:00",
+  "at": "2026-12-07T17:20+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-06T17:30+09:00",
@@ -5469,7 +5487,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-07T16:50+09:00",
+  "at": "2026-12-07T17:20+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
@@ -5494,7 +5512,7 @@
    "id": "2999130457",
    "since_id": "2128657226495865243"
   },
-  "since": "2129842093589959043",
+  "since": "2129849114544468105",
   "twt_my1pick": {
    "id": "1139074639374704641",
    "since_id": "2128414902549364861"
