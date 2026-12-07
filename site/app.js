@@ -3604,6 +3604,39 @@ if ("serviceWorker" in navigator) {
   $("tourFoot").onclick = openTour;
   if (!pref.get("tourSeen", false)) $("tourTip").hidden = false;
 
+  // 탭 안 작은 메뉴 (응원·영상) — 누른 묶음의 칸만 보여 줌 (세로로 너무 길어서). 마지막으로 본 묶음은 기기에 기억
+  const SUBNAV = {
+    cheer: [["sg_todo", ["todoSec", "votesSec", "voteHowtoSec", "prerecSec"]], ["sg_now", ["chartsSec", "rulesSec"]], ["sg_stream", ["streamSec", "shopHome"]],
+            ["sg_guide", ["radioSec", "fanchantSec", "howtoSec"]], ["sg_event", ["concertSec", "supportsSec", "collabSec"]]],
+    videos: [["sg_mv", ["mvSec", "mvChartSec"]], ["sg_stage", ["episodesSec"]], ["sg_cam", ["fancamSec", "cmpSec"]],
+             ["sg_social", ["reelsSec", "mediaPostsSec"]], ["sg_all", ["allVideosSec", "archiveSec"]]],
+  };
+  const SG_ICO = { sg_todo: "✅", sg_now: "📊", sg_stream: "🎧", sg_guide: "📣", sg_event: "🎉", sg_mv: "🎬", sg_stage: "📺", sg_cam: "🎥", sg_social: "📱", sg_all: "🗂" };
+  const subOf = {};  // 칸 id → [탭, 묶음 번호]
+  const subPick = {};
+  for (const [tab, groups] of Object.entries(SUBNAV)) {
+    const first = document.querySelector(`[data-tab="${tab}"]`);
+    if (!first) continue;
+    const nav = el("nav", { class: "subnav", "aria-label": "menu" });
+    const btns = groups.map(([k, ids], i) => {
+      ids.forEach((id) => { subOf[id] = [tab, i]; });
+      const b = el("button", { type: "button" }, el("span", { class: "sg-ico", "aria-hidden": "true" }, SG_ICO[k] || ""), el("span", {}, t(k)));
+      b.addEventListener("click", () => { subPick[tab](i); pref.set(`sg:${tab}`, i); });
+      return b;
+    });
+    nav.append(...btns);
+    first.prepend(nav);
+    subPick[tab] = (i) => {
+      groups.forEach(([, ids], j) => ids.forEach((id) => $(id)?.classList.toggle("sg-off", j !== i)));
+      btns.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", String(j === i)); });
+    };
+    // 내용이 하나도 없는 묶음은 버튼 숨김
+    groups.forEach(([, ids], j) => { btns[j].hidden = !ids.some((id) => $(id) && !$(id).hidden); });
+    let start = pref.get(`sg:${tab}`, 0);
+    if (!(start < groups.length) || btns[start].hidden) start = btns.findIndex((b) => !b.hidden);
+    subPick[tab](Math.max(0, start));
+  }
+
   // 섹션 접기·펴기 — 제목(h2)을 누르면 접힘, 기기에 기억 (fold:섹션id)
   {
     const initFold = () => document.querySelectorAll("[data-tab] section.card").forEach((sec) => {
@@ -3625,6 +3658,8 @@ if ("serviceWorker" in navigator) {
     // 메뉴·바로가기로 접힌 섹션(또는 그 안)으로 이동하면 자동으로 펼침
     const siv = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function (...a) {
+      const off = this.closest?.(".sg-off");  // 다른 묶음에 있는 칸이면 그 묶음으로 바꿔서
+      if (off && subOf[off.id]) { const [tab, i] = subOf[off.id]; subPick[tab](i); pref.set(`sg:${tab}`, i); }
       const sec = this.closest?.("section.card.folded");
       if (sec) { sec.classList.remove("folded"); sec.querySelector(".fold-h")?.setAttribute("aria-expanded", "true"); pref.set(`fold:${sec.dataset.fold}`, false); }
       return siv.apply(this, a);
