@@ -237,7 +237,8 @@ def update_retail(d):
     rt = d.setdefault("retail", {})
     while sun + timedelta(days=6) < today:
         key = sun.isoformat()
-        if key not in rt:
+        # 써클 리테일은 발표 뒤 몇 주 동안 숫자가 고쳐질 때가 있어(11/22 주 50위 컷 852 → 840) 끝난 지 4주 안 된 주는 다시 확인
+        if key not in rt or (today - sun).days < 35:
             try:
                 got = circle_retail_week(sun)
             except Exception as e:  # noqa: BLE001
@@ -245,8 +246,9 @@ def update_retail(d):
                 break
             if got is None:
                 break  # 아직 발표 전
+            if rt.get(key) != got:
+                print(f"[판매량] 써클 리테일 {key}: {got}")
             rt[key] = got
-            print(f"[판매량] 써클 리테일 {key}: {got}")
         sun += timedelta(days=7)
 
 
