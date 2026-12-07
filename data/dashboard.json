@@ -3992,6 +3992,14 @@
    "type": "음방"
   },
   {
+   "date": "2026-12-19",
+   "short": "영통",
+   "time": "14:00",
+   "title": "예티몰 영상통화 팬사인회",
+   "type": "행사",
+   "url": "https://m.weibo.cn/status/5373489524772359"
+  },
+  {
    "auto": true,
    "date": "2026-12-19",
    "short": "팬싸",
@@ -12068,6 +12076,18 @@
    "short": "팬싸",
    "time": "18:00",
    "title": "Mnet Plus 대면 사인회"
+  },
+  {
+   "apply_end": "2026-12-09 23:59",
+   "apply_start": "2026-12-07 15:00",
+   "date": "2026-12-19",
+   "key": "manual|2026-12-19|예티몰 영상통화 팬사인회",
+   "kind": "event",
+   "label": "행사",
+   "post": "https://m.weibo.cn/status/5373489524772359",
+   "short": "영통",
+   "time": "14:00",
+   "title": "예티몰 영상통화 팬사인회"
   },
   {
    "apply_end": "2026-12-09 23:59",
@@ -21795,6 +21815,15 @@
    "th": "อีเวนต์โฟโต้การ์ดพรีออเดอร์",
    "zh": "预购特典小卡活动"
   },
+  "예티몰 영상통화 팬사인회": {
+   "en": "Yetimall video call fansign",
+   "es": "Videollamada Yetimall",
+   "id": "Video call fansign Yetimall",
+   "ja": "Yetimall ヨントン",
+   "pt": "Fansign por videochamada Yetimall",
+   "th": "วิดีโอคอลแฟนไซน์ Yetimall",
+   "zh": "Yetimall 视频签售"
+  },
   "예판 특전": {
    "en": "Pre-order benefits",
    "es": "Beneficios de preventa",
@@ -21830,6 +21859,15 @@
    "pt": "All-rounder (vocal e dança)",
    "th": "ออลราวด์เดอร์ (ร้อง·เต้น)",
    "zh": "全能型（声乐·舞蹈）"
+  },
+  "올리브영 팬사인회": {
+   "en": "Olive Young fansign",
+   "es": "Firma de fans Olive Young",
+   "id": "Fansign Olive Young",
+   "ja": "Olive Young サイン会",
+   "pt": "Fansign Olive Young",
+   "th": "แฟนไซน์ Olive Young",
+   "zh": "Olive Young 签售会"
   },
   "올리브영 홍대놀이터점 팝업 (~11/30 23:00) · 럭키드로우·친필 사인 추첨": {
    "en": "OLIVE YOUNG Hongdae Playground pop-up (until 11/30 23:00) · lucky draw & signed-item raffle",
@@ -22524,6 +22562,15 @@
    "pt": "Cartão, Naver Pay etc.",
    "th": "บัตร·Naver Pay ฯลฯ",
    "zh": "银行卡·Naver Pay 等"
+  },
+  "카운팅스타 영상통화 팬사인회": {
+   "en": "Counting Star video call fansign",
+   "es": "Videollamada Counting Star",
+   "id": "Video call fansign Counting Star",
+   "ja": "Counting Star ヨントン",
+   "pt": "Fansign por videochamada Counting Star",
+   "th": "วิดีโอคอลแฟนไซน์ Counting Star",
+   "zh": "Counting Star 视频签售"
   },
   "카카오페이 송금 · 수수료 없음": {
    "en": "KakaoPay transfer · no fees",
