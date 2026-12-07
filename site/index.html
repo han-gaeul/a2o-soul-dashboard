@@ -50,9 +50,6 @@
     <a href="#overview" class="on" data-i18n="tab.overview">한눈에</a>
     <a href="#notice" id="noticeTab" data-i18n="tab.notice">공지</a>
     <a href="#cheer" data-i18n="tab.cheer">응원</a>
-    <a href="#vote" data-i18n="tab.vote">투표</a>
-    <a href="#collab" data-i18n="tab.collab">콜라보</a>
-    <a href="#mv" data-i18n="tab.mv">MV</a>
     <a href="#members" data-i18n="tab.members">멤버</a>
     <a href="#videos" data-i18n="tab.videos">영상</a>
     <a href="#guide" data-i18n="tab.guide">가이드</a>
@@ -225,7 +222,7 @@
     </section>
   </div>
 
-  <div data-tab="vote" hidden>
+  <div data-tab="cheer" hidden>  <!-- 투표 (응원 탭 안, 예전 #vote) -->
     <section class="card" id="votesSec">
       <h2 data-i18n="votes">투표</h2>
       <div class="vt-grid" id="votes"></div>
@@ -237,16 +234,16 @@
   </div>
 
   <!-- MV -->
-  <div data-tab="collab" hidden>
-    <section class="card">
+  <div data-tab="cheer" hidden>  <!-- 콜라보 (응원 탭 안, 예전 #collab) -->
+    <section class="card" id="collabSec">
       <h2 data-i18n="collab_title">🤝 팬 콜라보</h2>
       <p class="note small" data-i18n="collab_desc"></p>
       <div class="collabs" id="collabs"></div>
     </section>
   </div>
 
-  <div data-tab="mv" hidden>
-    <section class="card">
+  <div data-tab="videos" hidden>  <!-- MV (영상 탭 맨 위, 예전 #mv) -->
+    <section class="card" id="mvSec">
       <h2 data-i18n="mv">뮤직비디오</h2>
       <div class="videos" id="mvList"></div>
     </section>
