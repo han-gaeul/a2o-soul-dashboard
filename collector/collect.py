@@ -2534,8 +2534,10 @@ def build(cfg):
         d_, k_ = str(x.get("date") or ""), kind_of(x)
         if k_ and today <= d_ <= lim:
             by_day.setdefault(d_, {}).setdefault(k_, set()).add(x.get("title", ""))
-    cfg["_fs_unpaired"] = [f"- {d_}: {'·'.join(sorted(next(iter(v.values()))))} — {'영통' if '대면' in v else '대면'} 일정이 없음 (주최가 다를 수 있음)"
-                           for d_, v in sorted(by_day.items()) if len(v) == 1]
+    # 같은 판매처라도 영통·대면 날짜가 며칠 다를 수 있어서 (위드뮤 11/25·11/27) 앞뒤 3일 안에 반대쪽이 있으면 짝으로 봄
+    near = lambda d_, k_: any(k_ in by_day.get((date.fromisoformat(d_) + timedelta(days=o_)).isoformat(), {}) for o_ in range(-3, 4))  # noqa: E731
+    cfg["_fs_unpaired"] = [f"- {d_}: {'·'.join(sorted(t_ for t_ in ts))} — 앞뒤 3일 안에 {'영통' if k_ == '대면' else '대면'} 일정이 없음 (주최가 다를 수 있음)"
+                           for d_, v in sorted(by_day.items()) for k_, ts in v.items() if not near(d_, "영통" if k_ == "대면" else "대면")]
     write_health(cfg, videos, members, today, official, stores_state.get("candidates") or {}, media_state)
     print(f"dashboard.json 생성: 영상 {len(videos)}개 (MV {len(mvs)}, 직캠 {len(fancams)}), 일정 {len(dashboard['events'])}개")
 
