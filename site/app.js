@@ -246,12 +246,12 @@ if ("serviceWorker" in navigator) {
   const kstDate = (s) => new Date(`${s.replace(" ", "T")}${s.length > 10 ? ":00" : "T00:00:00"}+09:00`); // "YYYY-MM-DD[ HH:MM]" KST
 
   // ---------- 탭 ----------
-  const tabs = ["overview", "notice", "cheer", "vote", "collab", "mv", "members", "videos", "guide", "community"];
+  const tabs = ["overview", "notice", "cheer", "members", "videos", "guide", "community"];  // 투표·콜라보는 응원 탭, MV는 영상 탭 안으로 합침
   const drawn = new Set();
   let firstShow = true;  // 처음 열 때 자동으로 뜨는 한눈에 탭은 '본 탭'으로 안 셈 (주소에 #탭이 있으면 셈)
   const drawers = {};
   // 공유 링크: #member/MOON → 멤버 탭, #ep/날짜/방송 → 영상 탭, #cmp/날짜/방송/A/B → 직캠 탭
-  const ROUTE_TAB = { member: "members", ep: "videos", cmp: "videos", fancams: "videos", shops: "cheer", post: "community" };  // 직캠 탭은 영상 탭으로 합침
+  const ROUTE_TAB = { member: "members", ep: "videos", cmp: "videos", fancams: "videos", shops: "cheer", post: "community", vote: "cheer", collab: "cheer", mv: "videos" };  // 직캠 탭은 영상 탭으로 합침
   const route = () => decodeURIComponent(location.hash.slice(1)).split("/");
   function showTab() {
     const [head] = route();
@@ -268,6 +268,8 @@ if ("serviceWorker" in navigator) {
     if (!(firstShow && !location.hash)) tabHit(cur);
     firstShow = false;
     if (head === "shops") setTimeout(() => $("shopHome")?.scrollIntoView({ behavior: "smooth" }), 80);  // 한눈에 '음반 구매처' 링크 → 응원 탭
+    const SEC = { vote: "votesSec", collab: "collabSec", mv: "mvSec" };  // 예전 탭 주소 → 합친 탭의 그 칸으로
+    if (SEC[head]) setTimeout(() => $(SEC[head])?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     if (head === "fancams") setTimeout(() => $("fancamSec")?.scrollIntoView({ behavior: "smooth" }), 80);  // 예전 #fancams 링크 → 영상 탭 직캠 칸
   }
   window.addEventListener("hashchange", () => { showTab(); openRoute(); });
@@ -723,7 +725,7 @@ if ("serviceWorker" in navigator) {
   const voteTile = (v, full) => {
     const start = kstDate(v.start), end = kstDate(v.end), now = Date.now();
     const open = now >= start;
-    const urgent = open && end - now < 72 * 3600000;
+    const urgent = open && end - now < 24 * 3600000;  // 마감 임박 = 24시간 안 (홈 할 일과 같은 기준)
     const href = voteHref(v);
     const pct = open ? Math.min(100, Math.max(3, ((now - start) / Math.max(1, end - start)) * 100)) : 0;
     const title = [v.show && !String(v.title).includes(v.show) ? tc(v.show) : "", tc(v.title)].filter(Boolean).join(" · ");
@@ -1939,7 +1941,7 @@ if ("serviceWorker" in navigator) {
       const items = [
         mv ? ["mv", `🎬 ${t("todo_mv")}`, `https://www.youtube.com/watch?v=${mv.id}`] : null,
         ["stream", `🎧 ${t("todo_stream")}`, jump("streamSec")],
-        ...openVotes.map((v) => [`vote:${v.title}`, `🗳 ${t("todo_vote", { x: tc(v.show) || v.app || "" })}`, () => { location.hash = "#vote"; window.scrollTo({ top: 0 }); }, tc(v.title)]),
+        ...openVotes.map((v) => [`vote:${v.title}`, `🗳 ${t("todo_vote", { x: tc(v.show) || v.app || "" })}`, jump("votesSec"), tc(v.title)]),
         wd >= 1 && wd <= 5 && $("radioSec") ? ["radio", `📻 ${t("todo_radio")}`, jump("radioSec")] : null,
         $("fanchantSec") ? ["chant", `📣 ${t("todo_chant")}`, jump("fanchantSec")] : null,
       ].filter(Boolean);
@@ -1967,12 +1969,14 @@ if ("serviceWorker" in navigator) {
     const tiles = [
       ["🎙", "prerec", "prerecSec", cnt("prerecs", ".vote"), true],
       ["📊", "cheer_now", "chartsSec"],
+      ...($("votes")?.children.length ? [["🗳", "tab.vote", "votesSec", cnt("votes", ".vt"), true]] : []),
       ...($("rulesSec") ? [["🏆", "rules_title", "rulesSec"]] : []),
       ["🎧", "cheer_stream", "streamSec"],
       ["📻", "cheer_radio", $("radioSec") || radio],
       ["📣", "cheer_chant", "fanchantSec"],
       ["📚", "cheer_guide", "howtoSec"],
       ...(($("supports") && $("supports").querySelector(".support")) ? [["🎂", "supports", "supportsSec", cnt("supports", ".support"), true]] : []),
+      ...($("collabs")?.children.length ? [["🤝", "tab.collab", "collabSec", cnt("collabs", ".collab:not(.past)"), true]] : []),
     ];
     const items = tiles.map(([icon, key, target, n, counted]) => {
       const node = typeof target === "string" ? (target.startsWith("#") ? { hash: target } : $(target)) : target;
@@ -3914,7 +3918,7 @@ if ("serviceWorker" in navigator) {
 
   drawers.overview = () => {};  // 구독자 추이는 응원 탭 '지금 현황'으로 옮김
   drawers.cheer = rankCharts;
-  drawers.mv = () => { lineChart("mvChart", data.mvs); dailyChart("mvDailyChart", data.mvs); };
+  drawers.videos = () => { lineChart("mvChart", data.mvs); dailyChart("mvDailyChart", data.mvs); };
 
   openRoute = () => {
     const [head, a, b, c, d] = route();
