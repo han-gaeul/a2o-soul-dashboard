@@ -291,8 +291,12 @@ def candidates(dash, site, now):
         fb = now + timedelta(hours=1)
         if fb.hour < 9:
             fb = fb.replace(hour=9, minute=0, second=0, microsecond=0)
+        # 방송 시간대: 선곡표 시각이 없으면(MBC) 사이트 편성표(howto.yml radio.programs)에서
+        pg = next((p for p in ((dash.get("howto") or {}).get("radio") or {}).get("programs") or []
+                   if p.get("station") == x.get("station") and re.sub(r"\s", "", p.get("name", "")) in re.sub(r"\s", "", x.get("program") or "")), None)
+        slot = (pg["start"], pg.get("end", "")) if pg and pg.get("start") else None
         out.append((f"rd|{x['date']}|{x.get('station')}|{x.get('program')}|{x.get('song')}", "notice", "radio",
-                    {**x, "today": x["date"] == now.strftime("%Y-%m-%d"), "draft_only": True, "fallback_at": int(fb.timestamp() * 1000)}))
+                    {**x, "slot": slot, "today": x["date"] == now.strftime("%Y-%m-%d"), "draft_only": True, "fallback_at": int(fb.timestamp() * 1000)}))
     for n in dash.get("nominees") or []:  # 음방 1위 후보 — 방송 당일, 방송 끝나기 전까지
         tm = air.get(n["show"]) or ""
         end = _kst(f"{n['date']} {tm or '23:00'}") + timedelta(hours=1)
@@ -504,8 +508,20 @@ def tweet_text(kind, data):
     if kind == "radio":  # 라디오 선곡 — 운영자가 정한 문구 그대로 (영어 줄·링크 없음)
         when = "오늘" if data.get("today") else f"{int(data['date'][5:7])}/{int(data['date'][8:10])}"
         song = data["song"]
-        return (f"📻 {when} {data.get('station', '')} '{data.get('program', '')}'에서 A2O SOUL '{song}'{_josa(song, '이', '가')} 선곡되었어요!\n"
-                f"라디오에서 더 자주 들을 수 있게 신청곡 많이 보내 주세요 💜\n\n"
+        def hk(hm):  # "22:00" → "밤 10시", "07:44" → "아침 7시 44분"
+            h, m = int(hm[:2]) % 24, int(hm[3:5])
+            part = "새벽" if h < 6 else "아침" if h < 11 else "낮" if h < 17 else "저녁" if h < 20 else "밤"
+            return f"{part} {h % 12 or 12}시" + (f" {m}분" if m else "")
+        if data.get("time"):
+            at = f"({hk(data['time'])})"
+        elif data.get("slot"):
+            a, b = data["slot"]
+            at = f"({hk(a)}~{(int(b[:2]) % 12 or 12) if b else ''}시)" if b else f"({hk(a)})"
+        else:
+            at = ""
+        return (f"📻 {when} {data.get('station', '')} '{data.get('program', '')}'{at}에서 A2O SOUL '{song}'{_josa(song, '이', '가')} 선곡되었어요!\n"
+                f"라디오에서 더 자주 들을 수 있게 신청곡 많이 보내 주세요 💜\n"
+                f"✉️ 신청: SOUL Tracker 응원 탭 → 응원 가이드\n\n"
                 f"#A2OSOUL #A2O_SOUL #에이투오소울 #에투소 #{re.sub(r'[^0-9A-Za-z가-힣]', '', song)}")
     site_url = "https://a2osoul-tracker.com/"
     if kind == "media":  # 매체 글은 초안 페이지에서 리트윗 (본문은 미리보기용)
