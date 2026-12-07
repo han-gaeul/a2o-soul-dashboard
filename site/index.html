@@ -72,6 +72,8 @@
   <div data-tab="overview">
     <section class="card bday" id="bdayCard"></section>
     <button type="button" class="card today-sum" id="todaySum" hidden></button>
+    <a class="card guide-link" id="guideLink" href="#cheer" hidden></a>
+    <button type="button" class="card tips-btn" id="tipsBtn" hidden></button>
     <div class="hero-row">
     <div class="card menu-hero survey-hero" id="surveyHero" hidden>
       <a class="mh-link" href="https://forms.gle/EaxAGZjthBKDiBky7" target="_blank" rel="noopener" data-ev="survey">
@@ -411,6 +413,10 @@
   </footer>
 </div>
 
+<dialog id="tipsDlg" class="tips-dlg">
+  <div class="dlg-head"><h2 data-i18n="tips_title">📣 안내</h2><button type="button" class="dlg-close" id="tipsClose" aria-label="close">✕</button></div>
+  <div id="tipsBox"></div>
+</dialog>
 <dialog id="installHelp">
   <div class="dlg-head"><h2 data-i18n="ios_title">홈 화면에 추가</h2><button class="dlg-close" id="installHelpClose" aria-label="닫기">✕</button></div>
   <ol class="install-steps">

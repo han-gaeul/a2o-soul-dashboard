@@ -633,6 +633,13 @@ if ("serviceWorker" in navigator) {
     box.onclick = () => $("eventsSection").scrollIntoView({ behavior: "smooth", block: "start" });
     box.hidden = !todays.length && !nxt;
   }
+  // 📖 스밍·투표 가이드 바로가기 (설문: 가이드 요청 많은데 응원 탭 안쪽이라 못 찾음) — 한 번 열어 보면 숨김
+  if ($("guideLink") && $("howtoSec") && !pref.get("guideSeen", false)) {
+    const g = $("guideLink");
+    g.replaceChildren(el("span", { class: "gl-t" }, `📖 ${t("guide_link")}`), el("span", { class: "muted small" }, t("guide_link_sub")), el("span", { class: "ts-go" }, "›"));
+    g.hidden = false;
+    g.onclick = (e) => { e.preventDefault(); pref.set("guideSeen", true); g.hidden = true; location.hash = "#cheer"; setTimeout(() => $("howtoSec")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150); };
+  }
 
   const newCount = data.videos.filter(isNew).length;
   if (newCount) $("recentHead").append(el("span", { class: "new-count" }, `NEW ${newCount}`));
@@ -1160,6 +1167,17 @@ if ("serviceWorker" in navigator) {
         tiles.append(b);
       }
       $("howto").append(el("div", { class: "gd" }, tiles, panel));
+      // 🌏 해외 팬: 한국 음방 1위에 직접 보탤 수 있는 것부터 (영상 조회수·투표) — 음원 사이트 스밍은 국내 기준이라
+      if (LANG !== "ko") {
+        const tile = (rx) => [...tiles.children].find((b) => rx.test(b.dataset.title || ""));
+        const go = (fn) => (e) => { e.preventDefault(); fn(); };
+        const line = (icon, title, sub, fn) => { const a = el("a", { href: "#cheer", class: "gl-row" }, el("span", { class: "gl-i" }, icon), el("span", {}, el("b", {}, title), el("span", { class: "muted small" }, sub)), el("span", { class: "ts-go" }, "›")); a.onclick = go(fn); return a; };
+        const openTile = (rx) => () => { const b = tile(rx); if (b && !b.classList.contains("on")) b.click(); (b || tiles).scrollIntoView({ behavior: "smooth", block: "center" }); };
+        $("howto").prepend(el("div", { class: "gl-card" }, el("h3", { class: "gd-h" }, `🌏 ${t("gl_title")}`),
+          line("▶️", t("gl_mv"), t("gl_mv_sub"), openTile(/유튜브 MV|유튜브 뮤직비디오/)),
+          line("🗳", t("gl_vote"), t("gl_vote_sub"), () => ($("voteHowto") || $("howto")).scrollIntoView({ behavior: "smooth", block: "start" })),
+          line("🎧", t("gl_stream"), t("gl_stream_sub"), openTile(/Spotify/))));
+      }
       const first = groups.findIndex((g) => g.global && LANG !== "ko");
       if (first >= 0) tiles.children[first].click();
     }
@@ -3549,6 +3567,32 @@ if ("serviceWorker" in navigator) {
   $("tourX").onclick = hideTip;
   $("tourFoot").onclick = openTour;
   if (!pref.get("tourSeen", false)) $("tourTip").hidden = false;
+
+  // 한눈에 맨 위 안내(설문·사용법·가이드·화면 스타일·먹지찬)는 홈에 펼치지 않고 '📣 안내 n개' 한 줄 → 눌러서 창으로
+  {
+    const dlg = $("tipsDlg"), box = $("tipsBox"), btn = $("tipsBtn");
+    const items = [$("surveyHero"), $("tourTip"), $("guideLink"), $("menuHero")].filter(Boolean);
+    box.append(...items);  // 원래 요소를 그대로 옮김 (✕·링크 동작 유지)
+    const grabStyle = () => { if (pref.get("hsPicked", false)) box.querySelector(".hs-pick")?.remove(); const hs = document.querySelector("#homeStyle .hs-pick"); if (hs) { box.querySelector(".hs-pick")?.remove(); box.insertBefore(hs, $("menuHero") || null); } };
+    const TITLE = (n) => (n.id === "surveyHero" ? t("tips_survey") : n.id === "tourTip" ? t("tips_tour") : n.id === "guideLink" ? t("guide_link") : n.id === "menuHero" ? t("tips_menu") : t("hs_title"));
+    const update = () => {
+      grabStyle();
+      const vis = [...box.children].filter((n) => !n.hidden);
+      btn.hidden = !vis.length;
+      if (!vis.length) { if (dlg.open) dlg.close(); return; }
+      btn.replaceChildren(el("span", { class: "tb-h" }, `📣 ${t("tips_n", { n: vis.length })}`),
+        el("span", { class: "muted small tb-sub" }, vis.map(TITLE).join(" · ")), el("span", { class: "ts-go" }, "›"));
+    };
+    btn.onclick = () => dlg.showModal();
+    $("tipsClose").onclick = () => dlg.close();
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    // 창 안 링크를 누르면 창 닫기 (가이드·먹지찬 등 다른 화면으로 가니까)
+    box.addEventListener("click", (e) => { if (e.target.closest("a[href^='#'], .mh-link, .gl-t, #guideLink, #tourOpen")) setTimeout(() => dlg.open && dlg.close(), 0); });
+    update();
+    const mo = new MutationObserver(update);
+    mo.observe(box, { attributes: true, attributeFilter: ["hidden"], subtree: true, childList: true });
+    if ($("homeStyle")) new MutationObserver(update).observe($("homeStyle"), { childList: true });
+  }
 
   // ---------- 웹 푸시 알림 (🔔 알림 받기) ----------
   {
