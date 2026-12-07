@@ -1674,9 +1674,9 @@ def collect(cfg, rescan=False):
                     if post["id"] in store["posts"]:
                         store["posts"][post["id"]]["vendor"] = vendor
         # 모르는 판매처 찾기 — 목록에 없는 계정이 올린 'A2O SOUL 영통·팬싸 응모' 공지 (예티몰·카운팅스타처럼 놓친 곳)
-        # 2시간마다, since_id로 새 글만 (팬싸컷·양도 글은 빼서 읽는 글 수 줄임). 자동으로 일정에 넣진 않고 점검 이슈에 후보로
+        # 하루 한 번 (응모 기간이 보통 2~3일이라 이 이상 늘리면 놓침), since_id로 새 글만 (팬싸컷·양도 글은 빼서 읽는 글 수 줄임). 자동으로 일정에 넣진 않고 점검 이슈에 후보로
         dst = store.setdefault("x_vendor_discover", {})
-        if vendors and (not dst.get("at") or now - datetime.fromisoformat(dst["at"]) >= timedelta(hours=2)):
+        if vendors and (not dst.get("at") or now - datetime.fromisoformat(dst["at"]) >= timedelta(hours=24)):
             known_v = {v["handle"].lower() for v in vendors}
             q = ("(\"A2O SOUL\" OR A2OSOUL OR 에이투오소울 OR \"에이투오 소울\") (영상통화 OR \"video call\" OR 팬사인회 OR fansign) "
                  "(응모 OR 이벤트 OR EVENT OR 일시) -팬싸컷 -양도 -대리 -분철 -공구 -is:retweet -is:reply "
@@ -2159,7 +2159,7 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
     if stuck:
         secs.append(("데이터가 멈춘 곳", "수집은 도는데 날짜가 안 넘어감 — 원본 페이지 오류·형식 변경 확인", stuck))
 
-    try:  # 목록에 없는 계정의 영통·팬싸 공지 후보 (2시간마다 검색)
+    try:  # 목록에 없는 계정의 영통·팬싸 공지 후보 (하루 한 번 검색)
         dc = (json.loads((DATA / "announcements.json").read_text("utf-8")).get("x_vendor_discover") or {}).get("candidates") or {}
         rows = [f"- @{v['author']} {str(v.get('timestamp') or '')[:10]} [{re.sub(r'\s+', ' ', v['caption'])[:80]}]({v['permalink']})"
                 for v in sorted(dc.values(), key=lambda v: v.get("timestamp") or "", reverse=True)]
