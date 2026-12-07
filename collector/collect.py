@@ -1679,7 +1679,7 @@ def collect(cfg, rescan=False):
         if vendors and (not dst.get("at") or now - datetime.fromisoformat(dst["at"]) >= timedelta(hours=24)):
             known_v = {v["handle"].lower() for v in vendors}
             q = ("(\"A2O SOUL\" OR A2OSOUL OR 에이투오소울 OR \"에이투오 소울\") (영상통화 OR \"video call\" OR 팬사인회 OR fansign) "
-                 "(응모 OR 이벤트 OR EVENT OR 일시) -팬싸컷 -양도 -대리 -분철 -공구 -is:retweet -is:reply "
+                 "(응모 OR 이벤트 OR EVENT OR 일시) -팬싸컷 -양도 -대리 -분철 -공구 -proxy -jastip -jasa -代行 -買取 -กดลุ้น -is:retweet -is:reply "
                  + " ".join("-from:" + h for h in list(known_v)[:12]))
             try:
                 found = xposts.search_posts(q[:500], since_id=dst.get("since_id"), max_results=20)
@@ -1688,6 +1688,10 @@ def collect(cfg, rescan=False):
                 cands = dst.setdefault("candidates", {})
                 for post in found:
                     if post["author"].lower() in known_v or not re.search(r"응모|EVENT|이벤트", post["caption"], re.I):
+                        continue
+                    # 대리 응모·구매대행 글, 이미 아는 판매처 행사를 옮긴 글은 빼기
+                    if re.search(r"help (you )?(buy|apply)|apply (for you|service)|대행|代购|代行|買取|รับกด|jasa|jastip|proxy|팬싸컷|cut|front view|직캠|fancam", post["caption"], re.I) \
+                            or any(v["name"].replace(" ", "").lower() in post["caption"].replace(" ", "").lower() for v in vendors if len(v["name"]) > 3):
                         continue
                     cands[post["id"]] = {"author": post["author"], "permalink": post["permalink"],
                                          "timestamp": post.get("timestamp"), "caption": post["caption"][:300]}
@@ -2161,6 +2165,9 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
 
     try:  # 목록에 없는 계정의 영통·팬싸 공지 후보 (하루 한 번 검색)
         dc = (json.loads((DATA / "announcements.json").read_text("utf-8")).get("x_vendor_discover") or {}).get("candidates") or {}
+        noise = re.compile(r"help (you )?(buy|apply)|apply (for you|service)|대행|代购|代行|買取|รับกด|jasa|jastip|proxy|팬싸컷|cut|front view|직캠|fancam", re.I)
+        vnames = [x["name"] for x in cfg.get("x_vendors") or [] if len(x["name"]) > 3]
+        dc = {k: v for k, v in dc.items() if not noise.search(v["caption"]) and not any(n_.replace(" ", "").lower() in v["caption"].replace(" ", "").lower() for n_ in vnames)}
         rows = [f"- @{v['author']} {str(v.get('timestamp') or '')[:10]} [{re.sub(r'\s+', ' ', v['caption'])[:80]}]({v['permalink']})"
                 for v in sorted(dc.values(), key=lambda v: v.get("timestamp") or "", reverse=True)]
         if rows:
