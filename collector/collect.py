@@ -2211,6 +2211,9 @@ def build(cfg):
         if not pts:
             return None, None
         last = pts[-1][1]
+        # 비공개·삭제돼 기록이 멈춘 영상은 예전 하루 증가분이 지금 것처럼 보이지 않게 (어제 이전에 멈추면 증가분 없음)
+        if pts[-1][0] < (datetime.now(KST).date() - timedelta(days=1)).isoformat():
+            return last, None
         return last, (last - pts[-2][1] if len(pts) >= 2 else None)
 
     def channel_id(c):
