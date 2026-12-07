@@ -146,12 +146,16 @@ def resolve_hanteo(hc):
         t = datetime.fromisoformat(o["at"])
         last = _monday(t.date()) - timedelta(days=7)
         cands = [last, last - timedelta(days=7)] if t.weekday() == 0 and t.hour < 12 else [last]
-        for c in cands:
-            y, w, _ = c.isocalendar()
-            r = rw.get(f"{y}-W{w:02d}")
-            if r == o["rank"] or (r is None and len(cands) == 1):
-                weekly[c.isoformat()] = {"rank": o["rank"], "sales": o["sales"], "end": (c + timedelta(days=6)).isoformat()}
-                break
+        put = lambda c: weekly.__setitem__(c.isoformat(), {"rank": o["rank"], "sales": o["sales"], "end": (c + timedelta(days=6)).isoformat()})
+        rs = [rw.get("{}-W{:02d}".format(*c.isocalendar()[:2])) for c in cands]
+        hit = next((c for c, r in zip(cands, rs) if r == o["rank"]), None)
+        if hit:
+            put(hit)
+        elif all(r is None for r in rs):
+            # 순위 페이지로 확인이 안 되면: 앞선 관측이 아직 안 차지한 주 (월요일 오전 관측이 지지난주로 밀리던 문제)
+            free = next((c for c in cands if c.isoformat() not in weekly), None)
+            if free:
+                put(free)
     return {k: daily[k] for k in sorted(daily)}, {k: weekly[k] for k in sorted(weekly) if k >= _monday(RELEASE).isoformat()}
 
 
@@ -179,9 +183,10 @@ def update_hanteo_ranks(d):
         if k not in rk["daily"]:
             try:
                 v = _ht_rank(f"daily/{k}")
-                if v is None:  # 최신 발행본이라 날짜 페이지가 아직 없음 — 다음 수집 때
-                    print(f"[판매량] 한터 일간 {k}: 아직 지난 발행본 아님")
-                    break
+                if v is None:  # 날짜 페이지가 없음(최신 발행본이거나 한터가 안 만든 날) — 건너뛰고 다음 수집 때 다시
+                    print(f"[판매량] 한터 일간 {k}: 날짜 페이지 없음 (다음에 다시)")
+                    day += timedelta(days=1)
+                    continue
                 rk["daily"][k] = v
                 print(f"[판매량] 한터 일간 {k}: {rk['daily'][k] or '100위 밖'}")
             except Exception as e:  # noqa: BLE001
@@ -195,9 +200,10 @@ def update_hanteo_ranks(d):
         if k not in rk["weekly"]:
             try:
                 v = _ht_rank(f"weekly/{k}")
-                if v is None:
-                    print(f"[판매량] 한터 주간 {k}: 아직 지난 발행본 아님")
-                    break
+                if v is None:  # 한터가 지난 주 페이지도 한동안 안 만들 때가 있음 (12/7: W48·W49 둘 다 없음)
+                    print(f"[판매량] 한터 주간 {k}: 날짜 페이지 없음 (다음에 다시)")
+                    wk += timedelta(days=7)
+                    continue
                 rk["weekly"][k] = v
                 print(f"[판매량] 한터 주간 {k}: {rk['weekly'][k] or '100위 밖'}")
             except Exception as e:  # noqa: BLE001
