@@ -521,7 +521,7 @@ def tweet_text(kind, data):
             at = ""
         return (f"📻 {when} {data.get('station', '')} '{data.get('program', '')}'{at}에서 A2O SOUL '{song}'{_josa(song, '이', '가')} 선곡되었어요!\n"
                 f"라디오에서 더 자주 들을 수 있게 신청곡 많이 보내 주세요 💜\n"
-                f"✉️ 신청: SOUL Tracker 응원 탭 → 응원 가이드\n\n"
+                f"✉️ 신청 방법: SOUL Tracker 응원 탭 → 응원 가이드\n\n"
                 f"#A2OSOUL #A2O_SOUL #에이투오소울 #에투소 #{re.sub(r'[^0-9A-Za-z가-힣]', '', song)}")
     site_url = "https://a2osoul-tracker.com/"
     if kind == "media":  # 매체 글은 초안 페이지에서 리트윗 (본문은 미리보기용)
