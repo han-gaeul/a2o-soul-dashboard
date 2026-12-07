@@ -1543,3 +1543,22 @@ button.pc { min-width: 0; }
 .gl-row > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .gl-i { font-size: 20px; width: 26px; text-align: center; flex: none; }
 .q-wait { display: none !important; }
+
+/* 홈 안내 모음 버튼 · 창 */
+.tips-btn { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 14px; padding: 12px 14px; font: inherit; color: var(--text); text-align: left; cursor: pointer; border: 1px solid var(--line); }
+.tips-btn[hidden] { display: none; }
+.tips-btn .tb-h { flex: none; font-weight: 800; font-size: 14px; }
+.tips-btn .tb-sub { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tips-dlg { width: min(520px, calc(100vw - 32px)); }
+#tipsBox { display: grid; gap: 10px; }
+#tipsBox > * { margin: 0 !important; }
+#tipsBox .menu-hero .mh-link { grid-template-columns: auto 1fr auto; gap: 10px; padding: 12px 44px 12px 14px; }
+#tipsBox .menu-hero .mh-x { top: 50%; transform: translateY(-50%); right: 6px; }
+#tipsBox .hs-pick p, #tipsBox .hs-opt small { display: none; }
+#tipsBox .tour-tip { background: var(--chip); color: var(--accent); border: 1px solid var(--line); }
+#tipsBox .tour-tip[hidden], #tipsBox [hidden] { display: none; }
+#tipsBox .menu-hero .mh-d { display: none; }
+#tipsBox .menu-hero .mh-go { padding: 5px 10px; font-size: 12px; }
+#tipsBox .menu-hero .mh-go { grid-column: auto; justify-self: end; }
+#tipsBox .menu-hero .mh-emo { font-size: 22px; align-self: center; }
+#tipsBox .menu-hero .mh-t b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

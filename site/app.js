@@ -3568,14 +3568,30 @@ if ("serviceWorker" in navigator) {
   $("tourFoot").onclick = openTour;
   if (!pref.get("tourSeen", false)) $("tourTip").hidden = false;
 
-  // 한눈에 맨 위 안내는 한 번에 하나만 (설문 → 30초 사용법 → 가이드 → 화면 스타일 → 먹지찬) — ✕로 닫거나 눌러 보면 다음 것
+  // 한눈에 맨 위 안내(설문·사용법·가이드·화면 스타일·먹지찬)는 홈에 펼치지 않고 '📣 안내 n개' 한 줄 → 눌러서 창으로
   {
-    const Q = () => [$("surveyHero"), $("tourTip"), $("guideLink"), document.querySelector("#homeStyle .hs-pick"), $("menuHero")].filter(Boolean);
-    const pick = () => { let shown = false; for (const n of Q()) { const vis = !n.hidden; n.classList.toggle("q-wait", vis && shown); if (vis) shown = true; } };
-    pick();
-    const mo = new MutationObserver(pick);
-    for (const n of [$("surveyHero"), $("tourTip"), $("guideLink"), $("menuHero")].filter(Boolean)) mo.observe(n, { attributes: true, attributeFilter: ["hidden"] });
-    if ($("homeStyle")) mo.observe($("homeStyle"), { childList: true });
+    const dlg = $("tipsDlg"), box = $("tipsBox"), btn = $("tipsBtn");
+    const items = [$("surveyHero"), $("tourTip"), $("guideLink"), $("menuHero")].filter(Boolean);
+    box.append(...items);  // 원래 요소를 그대로 옮김 (✕·링크 동작 유지)
+    const grabStyle = () => { if (pref.get("hsPicked", false)) box.querySelector(".hs-pick")?.remove(); const hs = document.querySelector("#homeStyle .hs-pick"); if (hs) { box.querySelector(".hs-pick")?.remove(); box.insertBefore(hs, $("menuHero") || null); } };
+    const TITLE = (n) => (n.id === "surveyHero" ? t("tips_survey") : n.id === "tourTip" ? t("tips_tour") : n.id === "guideLink" ? t("guide_link") : n.id === "menuHero" ? t("tips_menu") : t("hs_title"));
+    const update = () => {
+      grabStyle();
+      const vis = [...box.children].filter((n) => !n.hidden);
+      btn.hidden = !vis.length;
+      if (!vis.length) { if (dlg.open) dlg.close(); return; }
+      btn.replaceChildren(el("span", { class: "tb-h" }, `📣 ${t("tips_n", { n: vis.length })}`),
+        el("span", { class: "muted small tb-sub" }, vis.map(TITLE).join(" · ")), el("span", { class: "ts-go" }, "›"));
+    };
+    btn.onclick = () => dlg.showModal();
+    $("tipsClose").onclick = () => dlg.close();
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    // 창 안 링크를 누르면 창 닫기 (가이드·먹지찬 등 다른 화면으로 가니까)
+    box.addEventListener("click", (e) => { if (e.target.closest("a[href^='#'], .mh-link, .gl-t, #guideLink, #tourOpen")) setTimeout(() => dlg.open && dlg.close(), 0); });
+    update();
+    const mo = new MutationObserver(update);
+    mo.observe(box, { attributes: true, attributeFilter: ["hidden"], subtree: true, childList: true });
+    if ($("homeStyle")) new MutationObserver(update).observe($("homeStyle"), { childList: true });
   }
 
   // ---------- 웹 푸시 알림 (🔔 알림 받기) ----------
