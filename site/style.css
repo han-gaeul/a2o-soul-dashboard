@@ -1626,3 +1626,4 @@ details.wk[open] > summary.wk-head { margin-bottom: 4px; }
 .sd-vid b { font-size: 13px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .sd-vid small { display: block; font-size: 11.5px; margin-top: 2px; }
 @media (max-width: 720px) { .search-btn .hb-l { display: none; } .search-dlg { margin-top: 12px; } }
+.sub-h { font-size: 15px; margin: 18px 0 10px; }

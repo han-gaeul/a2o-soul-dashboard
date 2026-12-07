@@ -157,10 +157,17 @@
   </div>
 
   <div data-tab="cheer" hidden>
-    <nav class="cheer-menu" id="cheerMenu" aria-label="menu"></nav>
     <section class="card" id="todoSec">
       <h2><span data-i18n="todo_title">✅ 오늘 할 일</span> <span class="muted small" id="todoCount"></span></h2>
       <div class="todo" id="todo"></div>
+    </section>
+    <section class="card" id="votesSec">
+      <h2>🗳 <span data-i18n="votes">투표</span> <span class="muted small" id="votesCount"></span></h2>
+      <div class="vt-grid" id="votes"></div>
+    </section>
+    <section class="card" id="voteHowtoSec" hidden>
+      <h2 data-i18n="howto_voting">음방별 투표 앱</h2>
+      <div id="voteHowto"></div>
     </section>
     <section class="card" id="prerecSec">
       <h2 data-i18n="prerec">사녹 신청</h2>
@@ -170,12 +177,6 @@
     <section class="card" id="chartsSec">
       <h2 data-i18n="cheer_now">📊 지금 현황</h2>
       <div id="charts"></div>
-    </section>
-    <section class="card" id="rulesSec">
-      <h2 data-i18n="rules_title">🏆 음방 1위 기준</h2>
-      <p class="note small" data-i18n="rules_desc"></p>
-      <div class="rules" id="rules"></div>
-      <p class="note small" id="rulesSrc"></p>
     </section>
     <section class="card" id="streamSec">
       <h2 data-i18n="cheer_stream">🎧 스밍</h2>
@@ -207,6 +208,12 @@
       <div class="chant-guides" id="chantGuides"></div>
       <div class="videos" id="fanchants"></div>
     </section>
+    <section class="card" id="rulesSec">
+      <h2 data-i18n="rules_title">🏆 음방 1위 기준</h2>
+      <p class="note small" data-i18n="rules_desc"></p>
+      <div class="rules" id="rules"></div>
+      <p class="note small" id="rulesSrc"></p>
+    </section>
     <section class="card" id="howtoSec">
       <h2 data-i18n="cheer_guide">📚 가이드</h2>
       <div id="howto"></div>
@@ -221,21 +228,6 @@
       <p class="note small" data-i18n="fan_events_desc"></p>
       <div class="supports" id="supports"></div>
     </section>
-  </div>
-
-  <div data-tab="cheer" hidden>  <!-- 투표 (응원 탭 안, 예전 #vote) -->
-    <section class="card" id="votesSec">
-      <h2 data-i18n="votes">투표</h2>
-      <div class="vt-grid" id="votes"></div>
-    </section>
-    <section class="card" id="voteHowtoSec" hidden>
-      <h2 data-i18n="howto_voting">음방별 투표 앱</h2>
-      <div id="voteHowto"></div>
-    </section>
-  </div>
-
-  <!-- MV -->
-  <div data-tab="cheer" hidden>  <!-- 콜라보 (응원 탭 안, 예전 #collab) -->
     <section class="card" id="collabSec">
       <h2 data-i18n="collab_title">🤝 팬 콜라보</h2>
       <p class="note small" data-i18n="collab_desc"></p>
@@ -243,22 +235,16 @@
     </section>
   </div>
 
+
+
   <div data-tab="videos" hidden>  <!-- MV (영상 탭 맨 위, 예전 #mv) -->
     <section class="card" id="mvSec">
-      <h2 data-i18n="mv">뮤직비디오</h2>
+      <h2>🎬 <span data-i18n="mv">뮤직비디오</span></h2>
       <div class="videos" id="mvList"></div>
-    </section>
-    <section class="card" id="perfCard">
-      <h2 data-i18n="perf_video">퍼포먼스 비디오</h2>
-      <div class="videos" id="perfList"></div>
-    </section>
-    <section class="card">
-      <h2 data-i18n="mv_cum">MV 누적 조회수</h2>
-      <div class="chart-box"><canvas id="mvChart"></canvas></div>
-    </section>
-    <section class="card">
-      <h2 data-i18n="mv_daily">MV 일일 증가량</h2>
-      <div class="chart-box"><canvas id="mvDailyChart"></canvas></div>
+      <div id="perfCard">
+        <h3 class="sub-h" data-i18n="perf_video">퍼포먼스 비디오</h3>
+        <div class="videos" id="perfList"></div>
+      </div>
     </section>
   </div>
 
@@ -341,6 +327,15 @@
       <div class="filters" id="filters"></div>
       <div class="videos" id="allVideos"></div>
       <button class="more" id="more" hidden data-i18n="more">더 보기</button>
+    </section>
+    <section class="card" id="mvChartSec" data-fold-default="1">  <!-- MV 그래프: 영상 탭 맨 아래, 처음엔 접어 둠 -->
+      <h2>📈 <span data-i18n="mv_chart_t">MV 조회수 그래프</span></h2>
+      <div class="filter-row era-row" id="mvChartSeg">
+        <button type="button" class="on" data-c="cum" data-i18n="mv_cum">MV 누적 조회수</button>
+        <button type="button" data-c="daily" data-i18n="mv_daily">MV 일일 증가량</button>
+      </div>
+      <div class="chart-box" data-c="cum"><canvas id="mvChart"></canvas></div>
+      <div class="chart-box" data-c="daily" hidden><canvas id="mvDailyChart"></canvas></div>
     </section>
   </div>
 
