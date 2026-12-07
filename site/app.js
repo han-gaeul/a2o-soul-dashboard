@@ -982,6 +982,8 @@ if ("serviceWorker" in navigator) {
     // 한눈에 탭 맨 위: 마감 가까운 순 타일 (폰은 가로로 넘기기)
     $("voteHomeList").replaceChildren(...sorted.filter((v) => Date.now() >= kstDate(v.start)).slice(0, 3).map((v) => voteRow(v, true)));  // 한눈에는 진행 중·마감 가까운 3개만, 한 줄씩
     $("voteHomeCount").textContent = t("vote_count", { n: sorted.length });
+    const nOpen = sorted.filter((v) => Date.now() >= kstDate(v.start)).length;
+    if ($("votesCount") && nOpen) $("votesCount").textContent = t("cheer_open", { n: nOpen });
     $("voteHome").hidden = !$("voteHomeList").children.length;
   } else {
     $("votes").append(empty(t("no_votes")));
@@ -1992,8 +1994,8 @@ if ("serviceWorker" in navigator) {
     }
   }
 
-  // ---------- 응원 탭 맨 위 메뉴: 할 일을 타일로 한눈에, 누르면 해당 칸으로 ----------
-  {
+  // ---------- 응원 탭 맨 위 메뉴 (지금은 안 씀 — 칸마다 접고 펼치기가 생겨서 겹침) ----------
+  if ($("cheerMenu")) {
     const cnt = (id, sel) => ($(id) ? $(id).querySelectorAll(sel).length : 0);
     const rg = (data.howto?.streaming || []).find((g) => /라디오/.test(g.title));
     const radio = rg && document.querySelector(`#howto .gd-tile[data-title="${CSS.escape(rg.title)}"]`);
@@ -3614,7 +3616,7 @@ if ("serviceWorker" in navigator) {
       (h.closest(".sec-head") || h).classList.add("fold-head");
       h.classList.add("fold-h"); h.tabIndex = 0; h.setAttribute("role", "button");
       const set = (c) => { sec.classList.toggle("folded", c); h.setAttribute("aria-expanded", String(!c)); };
-      set(pref.get(`fold:${key}`, false));
+      set(pref.get(`fold:${key}`, sec.dataset.foldDefault === "1"));  // data-fold-default="1" = 처음엔 접힘
       const toggle = (e) => { if (e.target.closest("a, button, select, input")) return; const c = !sec.classList.contains("folded"); set(c); pref.set(`fold:${key}`, c); };
       h.addEventListener("click", toggle);
       h.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(e); } });
@@ -4015,6 +4017,12 @@ if ("serviceWorker" in navigator) {
   drawers.overview = () => {};  // 구독자 추이는 응원 탭 '지금 현황'으로 옮김
   drawers.cheer = rankCharts;
   drawers.videos = () => { lineChart("mvChart", data.mvs); dailyChart("mvDailyChart", data.mvs); };
+  // MV 그래프: 누적 / 일일 증가량 중 하나만
+  $("mvChartSeg")?.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-c]"); if (!b) return;
+    $("mvChartSeg").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    $("mvChartSec").querySelectorAll(".chart-box[data-c]").forEach((x) => { x.hidden = x.dataset.c !== b.dataset.c; });
+  });
 
   openRoute = () => {
     const [head, a, b, c, d] = route();
