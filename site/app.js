@@ -6,6 +6,10 @@ const pref = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { /* 무시 */ } },
 };
+// 오늘 할 일 체크 (이 기기에만, KST 날짜 바뀌면 새로) — 응원 탭·한눈에 탭이 같이 씀
+const kstDay = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const todoDone = () => { const s = pref.get("todo", {}); return s.day === kstDay() ? s.done || {} : {}; };
+const todoMark = (k, on) => { const d = todoDone(); if (on) d[k] = 1; else delete d[k]; pref.set("todo", { day: kstDay(), done: d }); };
 const LANG = (() => {
   try {
     const q = new URLSearchParams(location.search).get("lang");  // 공유 링크 ?lang=en 등
@@ -1959,7 +1963,6 @@ if ("serviceWorker" in navigator) {
     const box = $("todo");
     if (box) {
       const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), wd = new Date(Date.now() + 9 * 3600e3).getUTCDay();
-      const saved = pref.get("todo", {}), done = saved.day === day ? saved.done || {} : {};
       const jump = (id) => () => $(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
       const mv = (data.mvs || []).find((v) => v.category === "mv") || (data.mvs || [])[0];
       const nowStr = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
@@ -1972,18 +1975,20 @@ if ("serviceWorker" in navigator) {
         $("fanchantSec") ? ["chant", `📣 ${t("todo_chant")}`, jump("fanchantSec")] : null,
       ].filter(Boolean);
       const draw = () => {
+        const done = todoDone();  // 한눈에 탭에서 체크한 것도 같이
         const n = items.filter(([k]) => done[k]).length;
         $("todoCount").textContent = `${n} / ${items.length}`;
         box.replaceChildren(...items.map(([k, label, go_, sub]) => {
           const cb = el("input", { type: "checkbox", "aria-label": label });
           cb.checked = !!done[k];
-          cb.addEventListener("change", () => { if (cb.checked) done[k] = 1; else delete done[k]; pref.set("todo", { day, done }); draw(); });
+          cb.addEventListener("change", () => { todoMark(k, cb.checked); draw(); });
           const act = typeof go_ === "string" ? ext(go_, "→") : (() => { const b = el("button", { type: "button", class: "todo-go" }, "→"); b.onclick = go_; return b; })();
           return el("label", { class: `todo-row${done[k] ? " done" : ""}` }, cb,
             el("span", { class: "todo-t" }, label, sub ? el("span", { class: "muted small" }, ` · ${sub}`) : null), act);
         }), n === items.length && items.length ? el("p", { class: "todo-fin" }, t("todo_done")) : "");
       };
       draw();
+      window.addEventListener("hashchange", () => { if (location.hash === "#cheer") draw(); });
     }
   }
 
@@ -3423,14 +3428,22 @@ if ("serviceWorker" in navigator) {
     // A 정리형: 오늘 할 일 목록
     const todo = () => {
       const now = Date.now(), rows = [];
-      const row = (ico, title, sub, href, hot, fn) => {
-        const a = el("a", { class: `td-row${hot ? " hot" : ""}`, href, ...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener" } : {}) },
+      // 왼쪽 체크박스 = 오늘 했어요 (응원 탭 '오늘 할 일'과 같은 체크) — 한 건 흐리게
+      const row = (ico, title, sub, href, hot, fn, k) => {
+        const a = el("a", { class: "td-a", href, ...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener" } : {}) },
           el("span", { class: "td-ico" }, ico), el("span", { class: "td-tx" }, el("b", {}, title), sub ? el("small", {}, sub) : null), el("span", { class: "td-go" }, "›"));
         if (fn) a.onclick = (e) => { e.preventDefault(); fn(); };
-        rows.push(a);
+        const key = k || `home:${title}`;
+        const cb = el("input", { type: "checkbox", class: "td-cb", "aria-label": title, "data-todo-k": key });
+        const box = el("div", { class: `td-row${hot ? " hot" : ""}` }, cb, a);
+        const sync = () => { cb.checked = !!todoDone()[key]; box.classList.toggle("done", cb.checked); };
+        cb.addEventListener("change", () => { todoMark(key, cb.checked); sync(); });
+        sync();
+        box._sync = sync;
+        rows.push(box);
       };
       votes.filter((v) => now >= kstDate(v.start)).sort((a, b) => kstDate(a.end) - kstDate(b.end)).slice(0, 3)
-        .forEach((v) => row("🗳", [tc(v.show), tc(v.title)].filter(Boolean).join(" · "), t("vote_left", { t: duration(kstDate(v.end) - now) }), voteHref(v) || "#vote", kstDate(v.end) - now < 24 * 3600000));
+        .forEach((v) => row("🗳", [tc(v.show), tc(v.title)].filter(Boolean).join(" · "), t("vote_left", { t: duration(kstDate(v.end) - now) }), voteHref(v) || "#vote", kstDate(v.end) - now < 24 * 3600000, null, `vote:${v.title}`));
       (data.events || []).filter((e) => e.type === "음방" && e.date === todayKst)
         .forEach((e) => { const l = liveFor(e.title); row("📺", tc(e.title), [e.time, l ? l.label : ""].filter(Boolean).join(" · "), l?.url || "#cheer"); });
       const bm = data.members.find((x) => x.name === bias);
@@ -3438,7 +3451,7 @@ if ("serviceWorker" in navigator) {
       if (bd) row("🎂", bd.title, "", `#member/${encodeURIComponent(bm.name)}`);
       const nf = allFancams.filter((v) => isNew(v) && !seen.has(v.id)).length;
       if (nf) row("🎥", t("hs_todo_cams", { n: nf }), "", "#fancams");
-      if ((data.stream_playlist?.tracks || []).length) row("🎧", t("streaming"), t("hs_todo_stream"), "#cheer", false, goStream);
+      if ((data.stream_playlist?.tracks || []).length) row("🎧", t("streaming"), t("hs_todo_stream"), "#cheer", false, goStream, "stream");
       return el("section", { class: "card hs-todo" },
         el("div", { class: "sec-head" }, el("h2", {}, t("hs_todo")), el("a", { class: "more", href: "#cheer" }, t("vote_more"))),
         rows.length ? el("div", { class: "td-list" }, ...rows) : empty(t("hs_todo_none")));
