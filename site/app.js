@@ -3656,6 +3656,63 @@ if ("serviceWorker" in navigator) {
     if ($("homeStyle")) new MutationObserver(update).observe($("homeStyle"), { childList: true });
   }
 
+  // ---------- 🔍 사이트 안 검색 (멤버·영상·일정·투표·팬싸) — 띄어쓰기로 나눈 말이 다 들어간 것만 ----------
+  {
+    const dlg = $("searchDlg"), inp = $("searchIn"), out = $("searchOut");
+    const norm = (x) => String(x || "").toLowerCase().normalize("NFC").replace(/\s+/g, " ");
+    const KO = Object.fromEntries(data.members.map((m) => [m.name, [m.name, m.ko, ...(m.aliases || [])].filter(Boolean).join(" ")]));
+    const memText = (v) => [v.member, ...(v.mems || [])].filter(Boolean).map((n) => KO[n] || n).join(" ");
+    // 영상: 전체 영상 + MV + 멤버 직캠 (같은 영상은 한 번)
+    const vids = new Map();
+    for (const v of [...(data.mvs || []), ...(data.videos || []), ...data.members.flatMap((m) => m.fancams || [])]) if (v?.id && !vids.has(v.id)) vids.set(v.id, v);
+    const VID = [...vids.values()].map((v) => ({ v, h: norm([v.title, memText(v), v.show, tc(v.show), v.channel, v.series, catLabel(v.category), v.category === "fancam" ? "직캠 fancam" : "", v.short ? "shorts 쇼츠" : ""].join(" ")) }))
+      .sort((a, b) => (b.v.published_at || "").localeCompare(a.v.published_at || ""));
+    const MEM = data.members.map((m) => ({ m, h: norm(KO[m.name]) }));
+    const EV = (data.events || []).filter((e) => e.title || e.key).map((e) => ({ e, h: norm([tx(e), e.title, e.type, tc(e.type), e.date].join(" ")) }))
+      .sort((a, b) => Math.abs(Date.parse(a.e.date) - Date.parse(todayKst)) - Math.abs(Date.parse(b.e.date) - Date.parse(todayKst)));
+    const VT = (data.votes || []).map((v) => ({ v, h: norm([v.title, tc(v.title), v.show, tc(v.show), v.app, "투표 vote"].join(" ")) }));
+    const NT = (data.notices || []).map((n) => ({ n, h: norm([n.title, n.label, n.short, n.kind, n.date].join(" ")) }));
+    const hit = (h, ws) => ws.every((w) => h.includes(w));
+    const head = (txt, n) => el("h3", { class: "sd-h" }, txt, " ", el("span", { class: "muted small" }, String(n)));
+    const closeSoon = () => setTimeout(() => dlg.open && dlg.close(), 0);
+    let tmr;
+    const run = () => {
+      const q = norm(inp.value).trim();
+      if (!q) { out.replaceChildren(el("p", { class: "muted small sd-tip" }, t("search_tip"))); return; }
+      const ws = q.split(" ");
+      const ms = MEM.filter((x) => hit(x.h, ws)).map((x) => x.m);
+      const vs = VID.filter((x) => hit(x.h, ws)).map((x) => x.v);
+      const es = EV.filter((x) => hit(x.h, ws)).map((x) => x.e);
+      const ts = VT.filter((x) => hit(x.h, ws)).map((x) => x.v);
+      const ns = NT.filter((x) => hit(x.h, ws)).map((x) => x.n);
+      const parts = [];
+      if (ms.length) parts.push(head(`👥 ${t("tab.members")}`, ms.length), el("div", { class: "sd-mems" }, ...ms.map((m) => {
+        const a = el("a", { class: "sd-mem", href: `#member/${encodeURIComponent(m.name)}` }, el("b", {}, m.name), m.ko ? el("span", { class: "muted small" }, m.ko) : null);
+        a.onclick = closeSoon; return a; })));
+      if (ts.length) parts.push(head(`🗳 ${t("tab.vote")}`, ts.length), ...ts.map((v) => el("a", { class: "sd-row", href: voteHref(v) || "#vote", ...(voteHref(v) ? { target: "_blank", rel: "noopener" } : {}) },
+        el("b", {}, tc(v.title)), el("span", { class: "muted small" }, [tc(v.app || ""), t("vote_end_at", { t: v.end.slice(5).replace("-", ".") })].filter(Boolean).join(" · ")))));
+      if (ns.length) parts.push(head(`✍️ ${t("tab.notice")}`, ns.length), ...ns.slice(0, 8).map((n) => el("a", { class: "sd-row", href: n.post || "#notice", ...(n.post ? { target: "_blank", rel: "noopener" } : {}) },
+        el("b", {}, tc(n.title)), el("span", { class: "muted small" }, [n.date?.slice(5).replace("-", "."), n.time, tc(n.label)].filter(Boolean).join(" · ")))));
+      if (es.length) parts.push(head(`📅 ${t("search_sched")}`, es.length), ...es.slice(0, 8).map((e) => {
+        const a = el("a", { class: "sd-row", href: "#overview" }, el("b", {}, tx(e)), el("span", { class: "muted small" }, [e.date.replaceAll("-", "."), e.time, tc(e.type)].filter(Boolean).join(" · ")));
+        a.onclick = () => { closeSoon(); setTimeout(() => $("eventsSection")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120); };
+        return a; }));
+      if (vs.length) parts.push(head(`🎬 ${t("tab.videos")}`, vs.length), el("div", { class: "sd-vids" }, ...vs.slice(0, 30).map((v) => el("a", { class: "sd-vid", href: ytUrl(v.id), target: "_blank", rel: "noopener" },
+        el("img", { src: thumbUrl(v.id), alt: "", loading: "lazy" }),
+        el("span", {}, el("b", {}, v.title), el("small", { class: "muted" }, [(v.published_at || "").slice(0, 10).replaceAll("-", "."), v.views ? t("views", { v: fmt(v.views) }) : ""].filter(Boolean).join(" · ")))))),
+        vs.length > 30 ? el("p", { class: "muted small" }, t("search_more", { n: vs.length - 30 })) : "");
+      out.replaceChildren(...(parts.length ? parts : [el("p", { class: "muted sd-tip" }, t("search_none"))]));
+    };
+    inp.placeholder = t("search_ph");
+    inp.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(run, 150); });
+    $("searchBtn").onclick = () => { dlg.showModal(); inp.focus(); inp.select(); run(); };
+    $("searchClose").onclick = () => dlg.close();
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    document.addEventListener("keydown", (e) => {  // PC: '/' 누르면 검색
+      if (e.key === "/" && !dlg.open && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "") && !document.querySelector("dialog[open]")) { e.preventDefault(); $("searchBtn").click(); }
+    });
+  }
+
   // ---------- 웹 푸시 알림 (🔔 알림 받기) ----------
   {
     const cfg = data.push || {};
