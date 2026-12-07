@@ -3828,7 +3828,9 @@ if ("serviceWorker" in navigator) {
       for (let i = 1; i < s.points.length; i++) out[s.points[i][0]] = s.points[i][1] - s.points[i - 1][1];
       return { name: s.title, out };
     });
-    const labels = [...new Set(diffs.flatMap((d) => Object.keys(d.out)))].sort();
+    // 최근 14일만 (너무 쌓이면 안 읽혀서) · 오늘은 아직 하루가 안 끝나 막대가 낮게 나오니 뺌
+    const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const labels = [...new Set(diffs.flatMap((d) => Object.keys(d.out)))].filter((l) => l.slice(0, 10) < today).sort().slice(-14);
     if (!labels.length) { canvas.parentElement.replaceWith(empty(t("empty_daily"))); return; }
     new Chart(canvas, {
       type: "bar",
