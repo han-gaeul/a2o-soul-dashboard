@@ -4530,6 +4530,28 @@
    "permalink": "https://x.com/mnetplusmerch/status/2127960969351733699",
    "timestamp": "2026-12-02T03:00:05.000Z",
    "vendor": "Mnet Plus Merch"
+  },
+  "xv:2129818186728227276": {
+   "caption": "[FAN SIGN EVENT]\n#A2O #A2OSOUL\n#SUPERSTAR\n#Dancing_in_the_Dark\n\n🗓️이벤트 : 2026년 12월 19일 (토)\n[대면/30명] 16:00 (KST) ~\n\n🩵 응모 기간\n2026.12.07 (월) 15:00 KST ~ 2026.12.09 (금) 23:59 KST\n\n🛒뮤직플랜트 온라인몰\nhttps://bit.ly/4AxdqZv\n\n#뮤직플랜트 #MUSICPLANT https://x.com/musicplant_kr/status/2129818186728227276/photo/1\n\n[이미지]\nMUSIC\nPLANT\nOFFLINE FAN SIGN\nDATE | 2026.12.19\nTIME | 16:00 «ST\nPAX | 308\n6   이벤 E 트저\nLL “= L.\n(=)          Ee\n응모자 특전\n포토카드\n미공개 셀카 포토카드\n15종 중 1종 랜덤 증정\n*구매 수량 기준 11\n*본 이벤트 특전 포토카드는 금일 타 플랫폼에서 판매를 시작한\n영상통화 사인회 특전 포토카드와 앞면 이미지가 동일하며, 뒷면 디자인은 상이합니다.\n|\n+\nMUSICPLANT",
+   "excerpt": "[FAN SIGN EVENT]\n#A2O #A2OSOUL\n#SUPERSTAR\n#Dancing_in_the_Dark\n\n🗓️이벤트 : 2026년 12월 19일 (토)\n[대면/30명] 16:00 (KST) ~\n\n🩵 응모 기간\n2026.12.07 (월) 15:",
+   "items": [
+    {
+     "apply_end": "2026-12-09 23:59",
+     "apply_start": "2026-12-07 15:00",
+     "confidence": 0.85,
+     "date": "2026-12-19",
+     "end_date": null,
+     "kind": "event",
+     "place": null,
+     "short": "팬싸",
+     "time": "16:00",
+     "title": "Music Plant 팬사인회",
+     "url": "https://bit.ly/4AxdqZv"
+    }
+   ],
+   "permalink": "https://x.com/musicplant_kr/status/2129818186728227276",
+   "timestamp": "2026-12-07T06:00:00.000Z",
+   "vendor": "Music Plant"
   }
  },
  "rules_version": 14,
@@ -4550,11 +4572,11 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-07T14:50+09:00",
+  "at": "2026-12-07T15:00+09:00",
   "usage_at": "2026-12-07T14:41+09:00"
  },
  "x_media": {
-  "at": "2026-12-07T14:50+09:00",
+  "at": "2026-12-07T15:00+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-06T17:30+09:00",
@@ -5338,7 +5360,7 @@
   }
  },
  "x_vendors": {
-  "since_id": "2127960969351733699",
+  "since_id": "2129818186728227276",
   "since_id_pc": "2123657597698072762"
  },
  "x_vote_tl": {
