@@ -2133,6 +2133,8 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
     if stuck:
         secs.append(("데이터가 멈춘 곳", "수집은 도는데 날짜가 안 넘어감 — 원본 페이지 오류·형식 변경 확인", stuck))
 
+    if cfg.get("_fs_unpaired"):
+        secs.append(("팬싸 짝이 안 맞는 날", "대면·영통은 항상 같이 열려요 — 빠진 쪽 공지를 찾아 `schedule.yml` fansign add에 넣기", cfg["_fs_unpaired"]))
     path = DATA / "health.md"
     if not secs:
         path.unlink(missing_ok=True)
@@ -2523,6 +2525,17 @@ def build(cfg):
     write_calendar(cfg, [e for e in all_events if e.get("auto") and not e.get("anniv") and not e.get("past")] + annivs)
     official = [(registry["channels"].get(channel_id(c), {}).get("title") or channel_id(c), channel_id(c), int(c.get("stale_days") or 14))
                 for c in cfg["channels"] if (c.get("kpi") or c.get("mv")) and channel_id(c)]
+    # 팬싸는 항상 대면·영통이 짝으로 열림 (주최는 다를 수 있음) — 앞으로 30일 안에 한쪽만 있는 날짜는 점검에 띄움
+    kind_of = lambda x: "대면" if re.search(r"팬싸|대면|(?<!영상통화 )팬사인회", f"{x.get('short', '')} {x.get('title', '')}") and not re.search(r"영통|영상통화", f"{x.get('short', '')} {x.get('title', '')}") \
+        else "영통" if re.search(r"영통|영상통화", f"{x.get('short', '')} {x.get('title', '')}") else None  # noqa: E731
+    lim = (datetime.fromisoformat(today) + timedelta(days=30)).date().isoformat()
+    by_day = {}
+    for x in [*cfg["events"], *auto_events, *notices]:
+        d_, k_ = str(x.get("date") or ""), kind_of(x)
+        if k_ and today <= d_ <= lim:
+            by_day.setdefault(d_, {}).setdefault(k_, set()).add(x.get("title", ""))
+    cfg["_fs_unpaired"] = [f"- {d_}: {'·'.join(sorted(next(iter(v.values()))))} — {'영통' if '대면' in v else '대면'} 일정이 없음 (주최가 다를 수 있음)"
+                           for d_, v in sorted(by_day.items()) if len(v) == 1]
     write_health(cfg, videos, members, today, official, stores_state.get("candidates") or {}, media_state)
     print(f"dashboard.json 생성: 영상 {len(videos)}개 (MV {len(mvs)}, 직캠 {len(fancams)}), 일정 {len(dashboard['events'])}개")
 
