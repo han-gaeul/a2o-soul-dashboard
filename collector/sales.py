@@ -6,6 +6,7 @@
 """
 import json
 import re
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -165,7 +166,8 @@ HT_RANK = re.compile(r'"rank":(\d+),"rankDiff":-?\d+,"targetIdx":"' + HT_TARGET 
 def _ht_rank(path):
     """한터 공식 차트 지난 발행본 페이지 → SUPERSTAR 순위 (판매량은 최신 발행본만 공개라 순위만). 100위 밖 = 0
     가장 최근 발행본(또는 아직 안 나온 날)은 날짜 주소가 날짜 없는 최신 페이지로 넘겨짐 → None (다음 발행 뒤에 다시)"""
-    r = requests.get(f"https://www.hanteochart.com/ko/charts/album/{path}", headers=HT_UA, timeout=20, allow_redirects=False)
+    # /ko/ 날짜 페이지는 한터 쪽 캐시가 꼬여 최신 페이지로 넘겨질 때가 많음(12/7: 일간 12/04·주간 W48) — 주소 끝에 값을 붙이면 캐시를 건너뛰고 제대로 열림
+    r = requests.get(f"https://www.hanteochart.com/ko/charts/album/{path}?v={int(time.time() // 3600)}", headers=HT_UA, timeout=20, allow_redirects=False)
     if 300 <= r.status_code < 400:
         return None
     r.raise_for_status()
