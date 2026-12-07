@@ -3801,9 +3801,12 @@ if ("serviceWorker" in navigator) {
     return /^\d{4}-\d{2}-\d{2}$/.test(l) ? `${+l.slice(5, 7)}/${+l.slice(8, 10)}` : l;
   } } };
 
+  // 그래프는 최근 14일만 보여 줌 (기록은 그대로 — 너무 쌓이면 안 읽혀서)
+  const RECENT = 14;
+  const recent = (labels) => labels.slice(-RECENT);
   function lineChart(id, seriesList) {
     const canvas = $(id);
-    const labels = [...new Set(seriesList.flatMap((s) => s.points.map((p) => p[0])))].sort();
+    const labels = recent([...new Set(seriesList.flatMap((s) => s.points.map((p) => p[0])))].sort());
     if (!labels.length) { canvas.parentElement.replaceWith(empty(t("empty_chart"))); return; }
     new Chart(canvas, {
       type: "line",
@@ -3830,7 +3833,7 @@ if ("serviceWorker" in navigator) {
     });
     // 최근 14일만 (너무 쌓이면 안 읽혀서) · 오늘은 아직 하루가 안 끝나 막대가 낮게 나오니 뺌
     const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-    const labels = [...new Set(diffs.flatMap((d) => Object.keys(d.out)))].filter((l) => l.slice(0, 10) < today).sort().slice(-14);
+    const labels = recent([...new Set(diffs.flatMap((d) => Object.keys(d.out)))].filter((l) => l.slice(0, 10) < today).sort());
     if (!labels.length) { canvas.parentElement.replaceWith(empty(t("empty_daily"))); return; }
     new Chart(canvas, {
       type: "bar",
@@ -3881,6 +3884,7 @@ if ("serviceWorker" in navigator) {
           const ds = series.flatMap((c) => c.ranks.map((r) => r[0])).sort();
           keys = [];
           for (let d = new Date(`${ds[0]}T00:00:00Z`); d <= new Date(`${ds.at(-1)}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 1)) keys.push(d.toISOString().slice(0, 10));
+          if (!/주간/.test(pick)) keys = recent(keys);  // 일간은 최근 14일 (주간은 그대로)
           labels = keys.map((d) => d.slice(5).replace("-", "/"));
           rowsOf = (c) => c.ranks;
         }
@@ -3904,7 +3908,7 @@ if ("serviceWorker" in navigator) {
     if (pc && !pc.dataset.done && pc.offsetParent) {
       pc.dataset.done = "1";
       const series = (data.charts || []).filter((c) => (c.streams || []).length && /Spotify/.test(c.service));
-      const labels = [...new Set(series.flatMap((c) => c.streams.map((r) => r[0])))].sort();
+      const labels = recent([...new Set(series.flatMap((c) => c.streams.map((r) => r[0])))].sort());
       new Chart(pc, {
         type: "bar",
         data: { labels: labels.map((d) => d.slice(5).replace("-", "/")),
