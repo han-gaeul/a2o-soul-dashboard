@@ -152,9 +152,10 @@ def resolve_hanteo(hc):
         hit = next((c for c, r in zip(cands, rs) if r == o["rank"]), None)
         if hit:
             put(hit)
-        elif all(r is None for r in rs):
-            # 순위 페이지로 확인이 안 되면: 앞선 관측이 아직 안 차지한 주 (월요일 오전 관측이 지지난주로 밀리던 문제)
-            free = next((c for c in cands if c.isoformat() not in weekly), None)
+        else:
+            # 순위가 안 맞으면: 순위 페이지를 아직 못 받은 주 중 앞선 관측이 안 차지한 주
+            # (월요일 오전 관측: 지지난주는 순위가 달라 아니고 지난주는 아직 페이지가 없을 때 — 12/7 W49 2,529장 28위가 빠지던 문제)
+            free = next((c for c, r in zip(cands, rs) if r is None and c.isoformat() not in weekly), None)
             if free:
                 put(free)
     return {k: daily[k] for k in sorted(daily)}, {k: weekly[k] for k in sorted(weekly) if k >= _monday(RELEASE).isoformat()}
