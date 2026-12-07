@@ -3568,6 +3568,34 @@ if ("serviceWorker" in navigator) {
   $("tourFoot").onclick = openTour;
   if (!pref.get("tourSeen", false)) $("tourTip").hidden = false;
 
+  // 섹션 접기·펴기 — 제목(h2)을 누르면 접힘, 기기에 기억 (fold:섹션id)
+  {
+    const initFold = () => document.querySelectorAll("[data-tab] section.card").forEach((sec) => {
+      if (sec.dataset.fold) return;
+      const h = sec.querySelector(":scope > h2, :scope > .sec-head > h2");
+      if (!h) return;
+      const key = sec.id || h.dataset.i18n || h.querySelector("[data-i18n]")?.dataset.i18n || h.id;
+      if (!key) return;
+      sec.dataset.fold = key;
+      (h.closest(".sec-head") || h).classList.add("fold-head");
+      h.classList.add("fold-h"); h.tabIndex = 0; h.setAttribute("role", "button");
+      const set = (c) => { sec.classList.toggle("folded", c); h.setAttribute("aria-expanded", String(!c)); };
+      set(pref.get(`fold:${key}`, false));
+      const toggle = (e) => { if (e.target.closest("a, button, select, input")) return; const c = !sec.classList.contains("folded"); set(c); pref.set(`fold:${key}`, c); };
+      h.addEventListener("click", toggle);
+      h.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(e); } });
+    });
+    initFold();
+    // 메뉴·바로가기로 접힌 섹션(또는 그 안)으로 이동하면 자동으로 펼침
+    const siv = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (...a) {
+      const sec = this.closest?.("section.card.folded");
+      if (sec) { sec.classList.remove("folded"); sec.querySelector(".fold-h")?.setAttribute("aria-expanded", "true"); pref.set(`fold:${sec.dataset.fold}`, false); }
+      return siv.apply(this, a);
+    };
+    if ($("homeStyle")) new MutationObserver(initFold).observe($("homeStyle"), { childList: true, subtree: true });
+  }
+
   // 한눈에 맨 위 안내(설문·사용법·가이드·화면 스타일·먹지찬)는 홈에 펼치지 않고 '📣 안내 n개' 한 줄 → 눌러서 창으로
   {
     const dlg = $("tipsDlg"), box = $("tipsBox"), btn = $("tipsBtn");

@@ -1562,3 +1562,11 @@ button.pc { min-width: 0; }
 #tipsBox .menu-hero .mh-go { grid-column: auto; justify-self: end; }
 #tipsBox .menu-hero .mh-emo { font-size: 22px; align-self: center; }
 #tipsBox .menu-hero .mh-t b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 섹션 접기·펴기 */
+.fold-h { cursor: pointer; user-select: none; }
+.fold-h::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-3px) rotate(45deg); transition: transform .15s; }
+.card.folded .fold-h::after { transform: translateY(1px) rotate(-45deg); }
+.card.folded > :not(.fold-head):not(.fold-h) { display: none !important; }
+.card.folded > .fold-head, .card.folded > .fold-h { margin-bottom: 0; }
+.card.folded { padding-bottom: 14px; }
