@@ -748,6 +748,29 @@ if ("serviceWorker" in navigator) {
     if (full && v.url && href !== v.url && !v.parts) return el("div", { class: "vt-wrap" }, tile, ext(v.url, `↗ ${t("from_notice")}`));
     return tile;
   };
+  // 응원 탭 투표 목록: 카드 대신 한 줄씩 (가독성 — 투표 칸이 너무 커서). 설명은 '설명' 눌러야 펼침
+  const voteRow = (v, lite) => {  // lite: 한눈에 탭 (설명 없이)
+    const start = kstDate(v.start), end = kstDate(v.end), now = Date.now();
+    const open = now >= start, urgent = open && end - now < 24 * 3600000;
+    const href = voteHref(v);
+    const title = [v.show && !String(v.title).includes(v.show) ? tc(v.show) : "", tc(v.title)].filter(Boolean).join(" · ");
+    const when = open ? t("vote_end_at", { t: v.end.slice(5).replace("-", ".") }) : `${v.start.slice(5).replace("-", ".")} ~ ${v.end.slice(5).replace("-", ".")}`;
+    const lt = localOf(v.end.slice(0, 10), v.end.slice(11));
+    const info = [tc(v.app || ""), when].filter(Boolean).join(" · ");
+    const more = !lite && (v.note || v.credit || (v.url && href !== v.url)) ? el("details", { class: "vr-more" }, el("summary", {}, t("vr_more")),
+      v.note ? el("div", { class: "vt-note" }, tc(v.note)) : null, tipBy(v),
+      v.url && href !== v.url ? ext(v.url, `↗ ${t("from_notice")}`) : null) : null;
+    return el("div", { class: `vr${urgent ? " urgent" : ""}${open ? "" : " upcoming"}` },
+      el("span", { class: "vt-lg", style: `background:${appColor(v.app || v.show)}` }, appLetter(v.app || v.show)),
+      el("div", { class: "vr-body" },
+        el("div", { class: "vr-t" }, title, v.fan ? el("span", { class: "chip chip-fan", title: t("vote_fan_tip") }, t("vote_fan")) : null),
+        el("div", { class: "vr-i muted" }, info, lt ? el("span", { class: "local-t" }, lt) : null),
+        v.parts ? el("div", { class: "vt-parts" }, ...v.parts.map((p) => p.url ? el("a", { href: p.url, target: "_blank", rel: "noopener", class: "chip" }, p.label) : el("span", { class: "chip" }, p.label))) : null,
+        more),
+      el("div", { class: "vr-side" },
+        el("b", { class: "vr-cd" }, open ? t("vote_left", { t: duration(end - now) }) : t("vote_to_start", { t: duration(start - now) })),
+        href ? el("a", { class: "vr-go", href, target: "_blank", rel: "noopener" }, `${t("vr_go")} ↗`) : null));
+  };
   const voteKey = (v) => (Date.now() >= kstDate(v.start) ? kstDate(v.end) : kstDate(v.start));
   // 상단 띠: 진행 중이고 48시간 안에 마감하는 투표 (닫으면 그 투표는 이 기기에서 다시 안 보임)
   {
@@ -890,8 +913,11 @@ if ("serviceWorker" in navigator) {
       return { d, date, time, show, v, live, on, nom, open, state };
     }).filter(Boolean).sort((a, b) => a.d - b.d);
     if (rows.length) {
-      const box = el("div", { class: "wk" },
-        el("div", { class: "wk-head" }, el("b", {}, t("wk_title")), el("span", { class: "muted small" }, `${ymd(0).slice(5).replace("-", ".")} ~ ${ymd(6).slice(5).replace("-", ".")}`)),
+      // 접어 두기 (투표 칸이 너무 길어서) — 제목 줄에 오늘 음방만 보여 줌
+      const td = rows.find((r) => r.state === "today");
+      const box = el("details", { class: "wk" },
+        el("summary", { class: "wk-head" }, el("b", {}, t("wk_title")), el("span", { class: "muted small" }, `${ymd(0).slice(5).replace("-", ".")} ~ ${ymd(6).slice(5).replace("-", ".")}`),
+          td ? el("span", { class: "chip chip-on" }, `${t("wk_today")} ${tc(td.show)}${td.time ? ` ${td.time}` : ""}`) : null),
         ...rows.map((r) => el("div", { class: `wk-row ${r.state}` },
           el("div", { class: "wk-day" }, el("b", {}, fmtDay.format(new Date(`${r.date}T00:00:00Z`))), el("span", {}, r.date.slice(5).replace("-", "."))),
           el("div", { class: "wk-body" },
@@ -945,14 +971,14 @@ if ("serviceWorker" in navigator) {
       const parts = gk ? [["", list]] : [[`📺 ${t("vote_f_show")}`, list.filter(isShow)], [`🏆 ${t("vote_f_app")}`, list.filter((v) => !isShow(v))]];
       $("votes").replaceChildren(...parts.filter(([, l]) => l.length).flatMap(([h, l]) => [
         ...(h ? [el("h3", { class: "vt-group" }, `${h} `, el("span", { class: "muted small" }, String(l.length)))] : []),
-        ...l.map((v) => voteTile(v, true))]));
+        ...l.map(voteRow)]));
     };
     if (groups.length > 2) $("votes").before(seg);
     drawVotes();
     // 한눈에 탭 맨 위: 마감 가까운 순 타일 (폰은 가로로 넘기기)
-    $("voteHomeList").replaceChildren(...sorted.slice(0, 4).map((v) => voteTile(v, false)));  // 한눈에는 마감 가까운 4개만
+    $("voteHomeList").replaceChildren(...sorted.filter((v) => Date.now() >= kstDate(v.start)).slice(0, 3).map((v) => voteRow(v, true)));  // 한눈에는 진행 중·마감 가까운 3개만, 한 줄씩
     $("voteHomeCount").textContent = t("vote_count", { n: sorted.length });
-    $("voteHome").hidden = false;
+    $("voteHome").hidden = !$("voteHomeList").children.length;
   } else {
     $("votes").append(empty(t("no_votes")));
     $("voteHome").remove();
@@ -1969,7 +1995,7 @@ if ("serviceWorker" in navigator) {
     const tiles = [
       ["🎙", "prerec", "prerecSec", cnt("prerecs", ".vote"), true],
       ["📊", "cheer_now", "chartsSec"],
-      ...($("votes")?.children.length ? [["🗳", "tab.vote", "votesSec", cnt("votes", ".vt"), true]] : []),
+      ...($("votes")?.children.length ? [["🗳", "tab.vote", "votesSec", cnt("votes", ".vr"), true]] : []),
       ...($("rulesSec") ? [["🏆", "rules_title", "rulesSec"]] : []),
       ["🎧", "cheer_stream", "streamSec"],
       ["📻", "cheer_radio", $("radioSec") || radio],
