@@ -628,7 +628,7 @@ if ("serviceWorker" in navigator) {
     box.replaceChildren(el("span", { class: "ts-h" }, `📅 ${todays.length ? t("today_ev", { n: todays.length }) : t("today_none")}`),
       el("span", { class: "ts-list" }, ...(todays.length
         ? [...todays.slice(0, 4).map((e) => el("span", { class: `ts-i${e.time && e.time < nowHM ? " ts-past" : ""}` }, lab(e))), todays.length > 4 ? el("span", { class: "ts-more" }, `+${todays.length - 4}`) : null]
-        : nxt ? [el("span", { class: "ts-next" }, t("next_ev", { d: nxt.date.slice(5).replace("-", "."), v: lab(nxt) }))] : [])),
+        : nxt ? [el("span", { class: "ts-next", title: tx(nxt) }, t("next_ev", { d: nxt.date.slice(5).replace("-", "."), v: `${nxt.time ? `${nxt.time} ` : ""}${tx(nxt)}` }))] : [])),
       el("span", { class: "ts-go" }, "›"));
     box.onclick = () => $("eventsSection").scrollIntoView({ behavior: "smooth", block: "start" });
     box.hidden = !todays.length && !nxt;
