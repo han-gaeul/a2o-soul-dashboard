@@ -3568,6 +3568,16 @@ if ("serviceWorker" in navigator) {
   $("tourFoot").onclick = openTour;
   if (!pref.get("tourSeen", false)) $("tourTip").hidden = false;
 
+  // 한눈에 맨 위 안내는 한 번에 하나만 (설문 → 30초 사용법 → 가이드 → 화면 스타일 → 먹지찬) — ✕로 닫거나 눌러 보면 다음 것
+  {
+    const Q = () => [$("surveyHero"), $("tourTip"), $("guideLink"), document.querySelector("#homeStyle .hs-pick"), $("menuHero")].filter(Boolean);
+    const pick = () => { let shown = false; for (const n of Q()) { const vis = !n.hidden; n.classList.toggle("q-wait", vis && shown); if (vis) shown = true; } };
+    pick();
+    const mo = new MutationObserver(pick);
+    for (const n of [$("surveyHero"), $("tourTip"), $("guideLink"), $("menuHero")].filter(Boolean)) mo.observe(n, { attributes: true, attributeFilter: ["hidden"] });
+    if ($("homeStyle")) mo.observe($("homeStyle"), { childList: true });
+  }
+
   // ---------- 웹 푸시 알림 (🔔 알림 받기) ----------
   {
     const cfg = data.push || {};

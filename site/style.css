@@ -1542,3 +1542,4 @@ button.pc { min-width: 0; }
 .gl-row:first-of-type { border-top: 0; }
 .gl-row > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .gl-i { font-size: 20px; width: 26px; text-align: center; flex: none; }
+.q-wait { display: none !important; }
