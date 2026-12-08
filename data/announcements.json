@@ -1849,6 +1849,24 @@
    "permalink": "https://x.com/A2O_SOUL/status/2129916333852950657",
    "timestamp": "2026-12-07T12:30:00.000Z"
   },
+  "x:2130158113319960868": {
+   "caption": "[🔔]\n261211 아리랑TV K-POPCON 사전녹화 참여자 안내\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/contents/6b1787df747b5028ef00bf06\n\n#A2O #A2OSOUL",
+   "excerpt": "[🔔]\n261211 아리랑TV K-POPCON 사전녹화 참여자 안내\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/contents/6b1787df747b5028ef00bf06\n\n#A2O #A2OSOUL",
+   "items": [
+    {
+     "confidence": 0.8,
+     "date": "2026-12-11",
+     "end_date": null,
+     "kind": "prerec",
+     "place": "아리랑TV",
+     "time": null,
+     "title": "아리랑TV K-POPCON 사전녹화 참여 안내",
+     "url": "https://artist.mnetplus.world/main/stg/a2osoul/contents/6b1787df747b5028ef00bf06"
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2130158113319960868",
+   "timestamp": "2026-12-08T04:30:45.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -4623,7 +4641,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2129916333852950657"
+   "since_id": "2130158113319960868"
   }
  },
  "x_fans": {
@@ -4637,11 +4655,11 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-08T13:20+09:00",
+  "at": "2026-12-08T13:30+09:00",
   "usage_at": "2026-12-08T11:50+09:00"
  },
  "x_media": {
-  "at": "2026-12-08T13:20+09:00",
+  "at": "2026-12-08T13:30+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-07T17:30+09:00",
