@@ -1895,6 +1895,24 @@
    "permalink": "https://x.com/A2O_SOUL/status/2130226210701729979",
    "timestamp": "2026-12-08T09:01:20.000Z"
   },
+  "x:2130278726068047948": {
+   "caption": "[#MEMBERSHIP] \nCONCEPT PHOTO SPECIAL BEHIND : Year Book 2\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/contents/6b17ddab747b5028ef00bf29\n\n#A2O #A2OSOUL\n#SUPERSTAR",
+   "excerpt": "[#MEMBERSHIP] \nCONCEPT PHOTO SPECIAL BEHIND : Year Book 2\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/contents/6b17ddab747b5028ef00bf2",
+   "items": [
+    {
+     "confidence": 0.4,
+     "date": null,
+     "end_date": null,
+     "kind": "other",
+     "place": "Mnet Plus 아티스트 페이지 (멤버십)",
+     "time": null,
+     "title": "CONCEPT PHOTO SPECIAL BEHIND: Year Book 2 멤버십 콘텐츠 공개",
+     "url": "https://artist.mnetplus.world/main/stg/a2osoul/contents/6b17ddab747b5028ef00bf29"
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2130278726068047948",
+   "timestamp": "2026-12-08T12:30:01.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -4683,7 +4701,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2130226210701729979"
+   "since_id": "2130278726068047948"
   }
  },
  "x_fans": {
@@ -4697,11 +4715,11 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-08T21:20+09:00",
+  "at": "2026-12-08T21:30+09:00",
   "usage_at": "2026-12-08T20:50+09:00"
  },
  "x_media": {
-  "at": "2026-12-08T21:20+09:00",
+  "at": "2026-12-08T21:30+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-08T17:30+09:00",
