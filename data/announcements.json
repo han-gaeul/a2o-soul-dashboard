@@ -4637,27 +4637,16 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-08T10:50+09:00",
+  "at": "2026-12-08T11:00+09:00",
   "usage_at": "2026-12-08T08:50+09:00"
  },
  "x_media": {
-  "at": "2026-12-08T10:50+09:00",
+  "at": "2026-12-08T11:00+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-07T17:30+09:00",
   "missing": [],
   "posts": {
-   "2125180779227701685": {
-    "author": "_THE_IDOL",
-    "author_name": "THE IDOL",
-    "caption": "에이투오 소울 사전녹화 멘트 가로 직캠\nA2O SOUL Pre-recording horizontal fancam\nENA K POP UP CHART SHOW\n\n4K🎬 - https://youtu.be/7FvLJO6l0EY\n\n#A2O #A2OSOUL #Dancing_in_the_Dark #ENA #KPOPUPCHARTSHOW #케이팝업차트쇼 https://x.com/_THE_IDOL/status/2125180779227701685/photo/1",
-    "images": [
-     "https://pbs.twimg.com/media/HX4oiZ0aIAATJk3.jpg"
-    ],
-    "permalink": "https://x.com/_THE_IDOL/status/2125180779227701685",
-    "timestamp": "2026-11-24T10:52:36.000Z",
-    "video": false
-   },
    "2125484896483422573": {
     "author": "myidolmiim",
     "author_name": "miim miim",
@@ -5420,7 +5409,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-08T10:30+09:00",
+  "at": "2026-12-08T11:00+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
@@ -5445,7 +5434,7 @@
    "id": "2999130457",
    "since_id": "2128657226495865243"
   },
-  "since": "2130109205290082540",
+  "since": "2130120182425165922",
   "twt_my1pick": {
    "id": "1139074639374704641",
    "since_id": "2128414902549364861"
