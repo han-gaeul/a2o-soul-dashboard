@@ -141,6 +141,9 @@ def resolve_hanteo(hc):
         # 지난 발행본 순위 페이지를 아직 못 받은 날(한터 페이지 오류 등)은 낮 12시 이후 관측 = 어제 집계로 봄
         if k is None and t.hour >= 12 and cands[0] not in rd and cands[0] not in daily:
             k = cands[0]
+        # 이틀 전 순위가 이미 확정돼 있고 관측 순위와 다르면(100위 밖 포함) 어제 집계 — 오전 관측이 다음 발행까지 보류되던 문제 (12/8: 12/7 69위)
+        if k is None and cands[0] not in rd and cands[0] not in daily and cands[1] in rd and rd[cands[1]] != o["rank"]:
+            k = cands[0]
         if k:
             daily[k] = {"rank": o["rank"], "sales": o["sales"]}
     for o in obs.get("weekly") or []:

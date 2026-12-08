@@ -2144,9 +2144,11 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
         sd = _sales.load()
         hd = _sales.summary().get("hanteo_daily") or []
         obs = ((sd.get("hanteo_chart") or {}).get("obs") or {}).get("daily") or []
-        if obs and hd and (td - date.fromisoformat(obs[-1]["at"][:10])).days <= 1 and (td - date.fromisoformat(hd[-1]["date"])).days > 2:
-            stuck.append(f"- 한터 일간: 마지막 날짜 {hd[-1]['date']} (관측은 {obs[-1]['at'][:16]}) — `collector/sales.py` resolve_hanteo")
         rkd = ((sd.get("hanteo_chart") or {}).get("ranks") or {}).get("daily") or {}
+        # 100위 밖이었던 날(순위 페이지 0)은 판매량이 없는 게 정상 — 그날까지는 확인된 것으로 봄
+        known = max([hd[-1]["date"]] + [k for k, v in rkd.items() if v == 0]) if hd else None
+        if obs and known and (td - date.fromisoformat(obs[-1]["at"][:10])).days <= 1 and (td - date.fromisoformat(known)).days > 2:
+            stuck.append(f"- 한터 일간: 마지막 날짜 {hd[-1]['date']} (관측은 {obs[-1]['at'][:16]}) — `collector/sales.py` resolve_hanteo")
         if rkd and (td - date.fromisoformat(max(rkd))).days > 3:
             stuck.append(f"- 한터 지난 순위 페이지: {max(rkd)} 뒤로 못 받음 — `_ht_rank` 주소·형식 확인")
     except Exception as e:  # noqa: BLE001
