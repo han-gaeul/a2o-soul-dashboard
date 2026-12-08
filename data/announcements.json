@@ -4637,28 +4637,16 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-08T10:10+09:00",
+  "at": "2026-12-08T10:20+09:00",
   "usage_at": "2026-12-08T08:50+09:00"
  },
  "x_media": {
-  "at": "2026-12-08T10:10+09:00",
+  "at": "2026-12-08T10:20+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-07T17:30+09:00",
   "missing": [],
   "posts": {
-   "2125171608671400083": {
-    "author": "ena_kpopupshow",
-    "author_name": "ENA 케이팝업 차트쇼 (K-POP UP CHARTSHOW)",
-    "caption": "ENA 케이팝업 차트쇼 26회 \n&lt;ENA K-POP UP BEST MUSIC&gt; 수상자 🏆✨\n\n♬ We're dancing in the dark ☆ ໒꒱ ‧₊˚\n\n#A2OSOUL &lt;Dancing in the Dark&gt; \n@A2O_SOUL\n\n수상을 축하드립니다 👏🏻 🩷 https://x.com/ena_kpopupshow/status/2125171608671400083/video/1",
-    "images": [
-     "https://pbs.twimg.com/media/HX4gP2hboAEK0O6.jpg",
-     "https://pbs.twimg.com/amplify_video_thumb/2125171555735162881/img/l_2qNYL8hkwuv57U.jpg"
-    ],
-    "permalink": "https://x.com/ena_kpopupshow/status/2125171608671400083",
-    "timestamp": "2026-11-24T10:16:09.000Z",
-    "video": true
-   },
    "2125177420219314367": {
     "author": "_THE_IDOL",
     "author_name": "THE IDOL",
