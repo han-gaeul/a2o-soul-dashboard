@@ -4715,27 +4715,16 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-09T07:40+09:00",
+  "at": "2026-12-09T07:51+09:00",
   "usage_at": "2026-12-09T05:51+09:00"
  },
  "x_media": {
-  "at": "2026-12-09T07:40+09:00",
+  "at": "2026-12-09T07:51+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-08T17:30+09:00",
   "missing": [],
   "posts": {
-   "2125497030458188088": {
-    "author": "inga_sbs",
-    "author_name": "SBS 인기가요 (SBS Inkigayo)",
-    "caption": "에이투오 소울 'Dancing in the Dark' 풀캠 직캠📹\n\nFull📺\nhttps://programs.sbs.co.kr/enter/gayo/clip/54768/22000640321\n\n#인기가요 #Inkigayo #A2O #A2OSOUL #Dancing_in_the_Dark @A2O_SOUL https://x.com/inga_sbs/status/2125497030458188088/photo/1",
-    "images": [
-     "https://pbs.twimg.com/media/HX9ISCObkAElfGx.jpg"
-    ],
-    "permalink": "https://x.com/inga_sbs/status/2125497030458188088",
-    "timestamp": "2026-11-25T07:49:16.000Z",
-    "video": false
-   },
    "2125862551871471983": {
     "author": "myidolmiim",
     "author_name": "miim miim",
@@ -5474,7 +5463,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-09T07:20+09:00",
+  "at": "2026-12-09T07:51+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
