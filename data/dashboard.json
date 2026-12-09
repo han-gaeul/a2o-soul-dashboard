@@ -17498,21 +17498,6 @@
  "recent": [
   {
    "category": "content",
-   "channel": "Hellena",
-   "delta": null,
-   "era": "Superstar",
-   "id": "Yg5FyJc7esg",
-   "member": "",
-   "predebut": false,
-   "published_at": "2026-12-09T14:08:45Z",
-   "series": "",
-   "short": true,
-   "show": "",
-   "title": "꒰꒰ amei ok   |  #fy #kpop #a2osoul #fyp  #straykids #enhypen #skz #loiramorango #edit #zai",
-   "views": 326
-  },
-  {
-   "category": "content",
    "channel": "A2O SOUL",
    "delta": 3165,
    "era": "Dancing in the Dark",
@@ -17675,6 +17660,21 @@
    "show": "",
    "title": "A2O SOUL 루시엔(LUCIEN), 우월한 비주얼",
    "views": 3454
+  },
+  {
+   "category": "content",
+   "channel": "THE IDOL × Nikon",
+   "delta": 31,
+   "era": "Superstar",
+   "id": "dBxeBgA-HmQ",
+   "member": "",
+   "predebut": false,
+   "published_at": "2026-12-04T12:00:38Z",
+   "series": "",
+   "short": true,
+   "show": "",
+   "title": "A2O SOUL 한성(HANSUNG), 유영진 보컬 느낌 확",
+   "views": 4746
   },
   {
    "category": "fancam",
@@ -23637,24 +23637,6 @@
  "videos": [
   {
    "category": "content",
-   "channel": "Hellena",
-   "delta": null,
-   "era": "Superstar",
-   "id": "Yg5FyJc7esg",
-   "member": "",
-   "mems": [
-    "ZAI"
-   ],
-   "predebut": false,
-   "published_at": "2026-12-09T14:08:45Z",
-   "series": "",
-   "short": true,
-   "show": "",
-   "title": "꒰꒰ amei ok   |  #fy #kpop #a2osoul #fyp  #straykids #enhypen #skz #loiramorango #edit #zai",
-   "views": 326
-  },
-  {
-   "category": "content",
    "channel": "A2O SOUL",
    "delta": 3165,
    "era": "Dancing in the Dark",
@@ -24024,21 +24006,6 @@
   },
   {
    "category": "content",
-   "channel": "Hellena",
-   "delta": 0,
-   "era": "Superstar",
-   "id": "nmdX5JqSsMg",
-   "member": "",
-   "predebut": false,
-   "published_at": "2026-12-02T23:53:33Z",
-   "series": "",
-   "short": true,
-   "show": "",
-   "title": "꒰꒰  TODO final de ano é assim, af  |  #a2osoul #memebr #kpop #fy #fyp",
-   "views": 3227
-  },
-  {
-   "category": "content",
    "channel": "KBS WORLD TV",
    "delta": 131,
    "era": "Dancing in the Dark",
@@ -24216,39 +24183,6 @@
    "show": "",
    "title": "A2O SOUL - Dancing in the Dark #A2O_SOUL #エーツーオー ソウル #에이투오_소울 #Shorts #MusicBank | KBS WORLD TV",
    "views": 19304
-  },
-  {
-   "category": "content",
-   "channel": "Hellena",
-   "delta": 0,
-   "era": "Superstar",
-   "id": "y29VM0hqXu0",
-   "member": "",
-   "predebut": false,
-   "published_at": "2026-12-02T03:16:58Z",
-   "series": "",
-   "short": true,
-   "show": "",
-   "title": "꒰꒰  ADEUSKKKKKKKKKKKKKK  |  #kpop #fy #a2osoul #memebr #fyp #shorts",
-   "views": 5116
-  },
-  {
-   "category": "content",
-   "channel": "Hellena",
-   "delta": 0,
-   "era": "Superstar",
-   "id": "mjORGSCGMhs",
-   "member": "",
-   "mems": [
-    "LUCIEN"
-   ],
-   "predebut": false,
-   "published_at": "2026-12-01T21:49:36Z",
-   "series": "",
-   "short": true,
-   "show": "",
-   "title": "O LUCIEN EH TAO FOFO MDS  |  #kpop #fy #a2osoul #lucien #fyp",
-   "views": 2068
   },
   {
    "category": "content",
