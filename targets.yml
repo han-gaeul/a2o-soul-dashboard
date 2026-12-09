@@ -97,7 +97,7 @@ discover:
   rules:
     # 방송사 라디오·예능 출연 (리액션·팬 채널 제외)
     - query: "A2O SOUL"
-      channels: &bc "(MBC|KBS|SBS|JTBC|Mnet|tvN|EBS|ENA)|라디오|RADIO|아리랑|Arirang|1theK|원더케이|딩고|Dingo|스튜디오 춤|STUDIO CHOOM|문명특급|주간아이돌|Weekly Idol|뮤플리|NAVER NOW|이지금|IDOL RADIO|Mhz|므흐즈"
+      channels: &bc "(MBC|KBS|SBS|JTBC|Mnet|tvN|EBS|\\bENA\\b)|라디오|RADIO|아리랑|Arirang|1theK|원더케이|딩고|Dingo|스튜디오 춤|STUDIO CHOOM|문명특급|주간아이돌|Weekly Idol|뮤플리|NAVER NOW|이지금|IDOL RADIO|Mhz|므흐즈"
     - query: "A2O SOUL 라디오|RADIO|보이는라디오|정오의 희망곡|아이돌 라디오"
       channels: *bc
     # 출근길·퇴근길 — 언론사·팬 채널 상관없이 제목에 출근길/퇴근길이 있으면
