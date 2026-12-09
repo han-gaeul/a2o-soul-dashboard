@@ -1662,3 +1662,6 @@ details.wk[open] > summary.wk-head { margin-bottom: 4px; }
 .tn-i b { color: var(--text); font-weight: 800; }
 .tn-i + .tn-i::before { content: "·"; margin-right: 6px; color: var(--muted); }
 @media (max-width: 720px) { .tn-i { font-size: 12px; } .tn-i + .tn-i::before { display: none; } #todayNum .ts-list { gap: 7px; } #todayNum .ts-h { font-size: 13.5px; } }
+#todayNum { flex-wrap: wrap; row-gap: 4px; }
+#todayNum .ts-list { flex: 1 1 0; }
+.tn-goal { flex: 1 0 100%; font-size: 12.5px; color: var(--muted); padding-left: 2px; }

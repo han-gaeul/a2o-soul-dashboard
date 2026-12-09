@@ -1127,3 +1127,9 @@ window.shareIcons = (root) => {
   const V = {"ko": {"tn_h": "어제보다"}, "en": {"tn_h": "Since yesterday"}, "ja": {"tn_h": "昨日から"}, "zh": {"tn_h": "比昨天"}, "es": {"tn_h": "Desde ayer"}, "id": {"tn_h": "Sejak kemarin"}, "th": {"tn_h": "จากเมื่อวาน"}, "pt": {"tn_h": "Desde ontem"}, "fil": {"tn_h": "Mula kahapon"}, "vi": {"tn_h": "So với hôm qua"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+
+// 홈: 다음 조회수 목표
+(function () {
+  const V = {"ko": {"tn_goal": "{s} {t}까지 {n} 남음"}, "en": {"tn_goal": "{n} to go until {s} hits {t}"}, "ja": {"tn_goal": "{s} {t}まであと{n}"}, "zh": {"tn_goal": "{s} 距离{t}还差{n}"}, "es": {"tn_goal": "Faltan {n} para que {s} llegue a {t}"}, "id": {"tn_goal": "{n} lagi sampai {s} capai {t}"}, "th": {"tn_goal": "{s} อีก {n} ถึง {t}"}, "pt": {"tn_goal": "Faltam {n} para {s} chegar a {t}"}, "fil": {"tn_goal": "{n} pa bago umabot sa {t} ang {s}"}, "vi": {"tn_goal": "{s} còn {n} nữa là đạt {t}"}};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
+})();
