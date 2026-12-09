@@ -1593,6 +1593,41 @@ def collect(cfg, rescan=False):
             print("[X] 날짜별 읽기 수(X 기준): " + " · ".join(f"{d[5:]} {n}" for d, n in sorted(got.items())[-4:]))
         except Exception as e:  # noqa: BLE001
             print(f"[X] 사용량 조회 실패: {str(e)[:120]}")
+    # 멤버 생일 전날 23시대: 팬덤 생일 해시태그 이벤트가 보통 전날 23시에 시작 → X에서 많이 쓰인 생일 태그를 찾아
+    #   0시 생일 자동 트윗에 붙임 (members.yml birthday_tags에 그해 태그를 적어 두면 검색 안 함).
+    #   생일마다 최대 2번: 23:20 이후 한 번, 못 찾으면 23:45 이후 한 번 더 (100개 읽기 ≈ $0.5)
+    if xposts.enabled() and now.hour == 23 and now.minute >= 20:
+        tmr = now + timedelta(days=1)
+        bst = store.setdefault("bday_tags", {})
+        for m in cfg["members"]:
+            manual = {str(y): v for y, v in (m.get("birthday_tags") or {}).items()}
+            if str(m.get("birthday") or "") != tmr.strftime("%m-%d") or manual.get(str(tmr.year)):
+                continue
+            st = bst.setdefault(f"{tmr.year}|{m['name']}", {})
+            if st.get("tags") or st.get("tries", 0) >= 2 or (st.get("tries") and now.minute < 45):
+                continue
+            en = re.sub(r"[^A-Za-z0-9]", "", m["name"])
+            ko = str(m.get("ko") or "")
+            st["tries"] = st.get("tries", 0) + 1
+            try:
+                found = xposts.search_posts(f'({ko} OR {en}) has:hashtags -is:retweet -is:reply', max_results=100)
+            except Exception as e:  # noqa: BLE001
+                print(f"[생일 태그] {m['name']} 검색 실패: {str(e)[:120]}")
+                continue
+            import webpush  # noqa: E402 (생일 태그 때 그룹·곡 기본 태그 제외용)
+            generic = {t.lower() for t in re.findall(r"#(\S+)", webpush.TAGS + " " + webpush.ERA_TAGS + " " + " ".join(webpush.SONG_TAGS.values()))}
+            generic |= {en.lower(), ko.lower()}
+            who = {}
+            for post in found:
+                for t in set(re.findall(r"#([0-9A-Za-z가-힣_\u3040-\u30ff\u4e00-\u9fff]+)", unicodedata.normalize("NFC", post["caption"]))):
+                    tl = t.lower()
+                    if tl in generic or not (en.lower() in tl or (ko and ko in t)):
+                        continue  # 이 멤버 이름이 들어간 태그만 (예: #HAPPYLUCIENDAY, #세상을_비추는_루시엔)
+                    who.setdefault(tl, [t, set()])[1].add(post["author"].lower())
+            best = sorted((v for v in who.values() if len(v[1]) >= 3), key=lambda v: -len(v[1]))[:3]
+            st["tags"] = [t for t, _ in best]
+            st["at"] = now.isoformat(timespec="minutes")
+            print(f"[생일 태그] {m['name']} {tmr.year}: {' '.join('#' + t for t in st['tags']) or '못 찾음'} (글 {len(found)}개)")
     # @A2O_SOUL 공식 계정만 10분마다, 판매처·매체·팬 정보·총공팀은 30분마다 (X는 빈 결과 요청도 읽기 1건으로 과금 — 12/8 기준 요청의 90%가 빈 결과)
     #   수집이 10분 간격이라 정확히 30분이면 40분으로 밀릴 수 있어 28분 기준
     x_slow = x_turn and (not xgate.get("slow_at") or now - datetime.fromisoformat(xgate["slow_at"]) >= timedelta(minutes=28))
@@ -2403,8 +2438,11 @@ def build(cfg):
                            # 최신순: signature_sources의 date가 늦은 것부터, 날짜 없는 것(처음 올린 서명)은 맨 뒤
                            for label, rel in sorted(auto["signs"], key=lambda x: str((sign_src.get(x[0]) or {}).get("date") or ""), reverse=True)],
             "birthday": str(m.get("birthday") or ""),
-            "birthday_tags": {str(y): [re.sub(r"\s+", "", str(t)).lstrip("#") for t in (ts or []) if str(t).strip()]
-                              for y, ts in (m.get("birthday_tags") or {}).items()},
+            # 그해 생일 해시태그: members.yml birthday_tags(손으로) 우선, 없으면 전날 23시 X 검색으로 찾은 것 (announcements.json bday_tags)
+            "birthday_tags": {**{k.split("|")[0]: v["tags"] for k, v in (load_json("announcements.json", {}).get("bday_tags") or {}).items()
+                                 if k.endswith("|" + m["name"]) and v.get("tags")},
+                              **{str(y): [re.sub(r"\s+", "", str(t)).lstrip("#") for t in (ts or []) if str(t).strip()]
+                                 for y, ts in (m.get("birthday_tags") or {}).items()}},
             "mbti": str(m.get("mbti") or ""),
             "real_name": str(m.get("real_name") or ""),
             "drawings": [{"src": local_img(x.get("src")), **{k: str(x[k]) for k in ("label", "url") if x.get(k)}}
