@@ -3574,7 +3574,7 @@ if ("serviceWorker" in navigator) {
       const nf = allFancams.filter((v) => isNew(v) && !seen.has(v.id)).length;
       if (nf) row("🎥", t("hs_todo_cams", { n: nf }), "", "#fancams");
       if ((data.stream_playlist?.tracks || []).length) row("🎧", t("streaming"), t("hs_todo_stream"), "#cheer", false, goStream, "stream");
-      return el("section", { class: "card hs-todo" },
+      return el("section", { class: "card hs-todo", id: "homeTodo" },  // id가 있어야 제목 눌러 접기(fold) 됨
         el("div", { class: "sec-head" }, el("h2", {}, t("hs_todo")), el("a", { class: "more", href: "#cheer" }, t("vote_more"))),
         rows.length ? el("div", { class: "td-list" }, ...rows) : empty(t("hs_todo_none")));
     };
