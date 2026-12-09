@@ -884,10 +884,10 @@ def discovered_ok(cfg, reg):
 
 
 def found_bc(cfg, reg):
-    """자동 찾기로 찾은 영상이 방송사 채널(targets.yml discover 규칙의 channels)에서 나온 것인지 — 아니면 사이트에만 싣고 알림·트윗은 안 함."""
+    """자동 찾기로 찾은 영상이 방송사 채널(targets.yml discover의 notify 규칙 channels)에서 나온 것인지 — 아니면 사이트에만 싣고 알림·트윗은 안 함."""
     disc = cfg.get("discover") or {}
     for r in disc.get("rules") or []:
-        if r.get("channels") and re.search(r["channels"], reg.get("channel_title") or "", re.I):
+        if r.get("notify") and r.get("channels") and re.search(r["channels"], reg.get("channel_title") or "", re.I):
             return True
     return False
 

@@ -97,12 +97,15 @@ discover:
   rules:
     # 방송사 라디오·예능 출연 (리액션·팬 채널 제외)
     - query: "A2O SOUL"
+      notify: true
       channels: &bc "(MBC|KBS|SBS|JTBC|Mnet|tvN|EBS|\\bENA\\b)|라디오|RADIO|아리랑|Arirang|1theK|원더케이|딩고|Dingo|스튜디오 춤|STUDIO CHOOM|문명특급|주간아이돌|Weekly Idol|뮤플리|NAVER NOW|이지금|IDOL RADIO|Mhz|므흐즈"
     - query: "A2O SOUL 라디오|RADIO|보이는라디오|정오의 희망곡|아이돌 라디오"
+      notify: true
       channels: *bc
-    # 출근길·퇴근길 — 언론사·팬 채널 상관없이 제목에 출근길/퇴근길이 있으면
+    # 출근길·퇴근길 — 방송사·언론사 채널만 (팬 채널 영상은 사이트에 안 실음). 알림·트윗은 notify 규칙(방송사)에 맞는 채널만
     - query: "A2O SOUL 출근길|퇴근길"
       title: "출근길|퇴근길|출퇴근|commute"
+      channels: "(MBC|KBS|SBS|JTBC|Mnet|tvN|EBS|\\bENA\\b)|NewsInStar|뉴스인스타|MTN|마이데일리|mydaily|PICKCON|픽콘|스타뉴스|STARPLUS|TV ?REPORT|티비리포트|OSEN|xportsnews|엑스포츠|뉴스엔|Newsen|텐아시아|tenasia|헤럴드|herald|스포츠조선|SPOTV|스타투데이|STAR ?TODAY|YTN|연합뉴스|이데일리|Edaily|뉴시스|NEWSIS|톱스타|TOPSTAR|bnt|일간스포츠|스포츠서울|스포츠경향|스포츠동아|조이뉴스|아이뉴스|디스패치|Dispatch"
 
 # 영상 시리즈 — 제목 정규식(대소문자 무시)으로 분류, 위에서부터 먼저 맞는 것 (전체 영상 탭 '시리즈' 필터)
 series:
