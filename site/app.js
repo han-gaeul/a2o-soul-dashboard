@@ -2982,17 +2982,14 @@ if ("serviceWorker" in navigator) {
     const minD = Math.min(...withBd.map((m) => ddOf(m.birthday)));
     const next = withBd.filter((m) => ddOf(m.birthday) === minD);
     if (next.length && isFinite(minD)) {
-      $("bdayCard").classList.add("bday-next");
-      $("bdayCard").append(...next.map((m) => {
-        const b = el("button", { class: "bday-card", type: "button" },
-          m.photo ? el("img", { src: m.photo, alt: "" }) : null,
-          el("div", { class: "bday-main" }, el("div", { class: "bday-t" }, t("bday_next", { name: m.name })),
-            el("div", { class: "muted small" }, `${bdayText(m)} · ${t("bday_sub")}`)),
-          el("div", { class: "bday-dd" }, minD === 1 ? t("bday_tmr") : `D-${minD}`));
-        b.addEventListener("click", () => openMember(m));
-        return b;
-      }));
-    } else $("bdayCard").remove();
+      // 생일 당일이 아니면 큰 카드 대신 '오늘' 카드 맨 위 한 줄 (홈 배너 줄이기) — 누르면 그 멤버 창
+      const row = el("button", { type: "button", class: "today-sum dd-row", id: "ddRow" },
+        el("span", { class: "ts-list" }, el("span", { class: "dd-ico" }, "🎂"), ...next.map((m) => el("span", { class: "tn-i" }, `${t("dd_bday", { name: m.name })} `, el("b", {}, minD === 1 ? t("bday_tmr") : `D-${minD}`)))),
+        el("span", { class: "ts-go" }, "›"));
+      row.onclick = () => openMember(next[0]);
+      $("todayBox")?.prepend(row);
+    }
+    $("bdayCard").replaceChildren();
   }
   // 🎉 다음 데뷔 기념일 (100일 단위 · 주년 중 가까운 것) — 생일 카드 아래 한 줄
   if (data.debut_date && $("bdayCard")) {
@@ -3002,13 +2999,20 @@ if ("serviceWorker" in navigator) {
     const atYr = Date.parse(`${+data.debut_date.slice(0, 4) + yr}${data.debut_date.slice(4)}`);
     const [at, label] = at100 <= atYr ? [at100, t("anniv_days_l", { n: c100 })] : [atYr, t("anniv_years_l", { n: yr })];
     const dd = Math.round((at - now) / 864e5);
-    $("bdayCard").append(el("div", { class: "bday-card anniv-row" },
+    if (dd > 0 && $("ddRow")) {  // 기념일 당일이 아니면 생일 줄에 같이: 🎂 LUCIEN 생일 내일! · 🎉 데뷔 100일 D-42
+      $("ddRow").querySelector(".ts-list").append(el("span", { class: "tn-i" }, `🎉 ${label} `, el("b", {}, `D-${dd}`)));
+    } else if (dd > 0 && $("todayBox")) {
+      const row = el("div", { class: "today-sum dd-row" }, el("span", { class: "ts-h" }, "🎉"), el("span", { class: "ts-list" }, el("span", { class: "tn-i" }, `${label} `, el("b", {}, `D-${dd}`))));
+      $("todayBox").prepend(row);
+    } else $("bdayCard").append(el("div", { class: "bday-card anniv-row" },
       el("span", { class: "anniv-ico" }, "🎉"),
       el("div", { class: "bday-main" }, el("div", { class: "bday-t" }, dd === 0 ? t("anniv_today", { v: label }) : label),
         el("div", { class: "muted small" }, new Date(at).toLocaleDateString(locale, { month: "long", day: "numeric", timeZone: "UTC" }))),
       el("div", { class: "bday-dd" }, dd === 0 ? "D-DAY" : `D-${dd}`)));
   }
 
+  if ($("bdayCard") && !$("bdayCard").children.length) $("bdayCard").remove();
+  if ($("todayBox") && $("todayBox").querySelector(".dd-row")) $("todayBox").hidden = false;
   // ---------- 기록 (입덕 탭) ----------
   const tl = (data.timeline || []).filter((x) => !(x.kind === "anniv" && !x.n));  // '🎉 데뷔'(0주년)는 '데뷔'와 겹쳐서 뺌
   if (tl.length) {

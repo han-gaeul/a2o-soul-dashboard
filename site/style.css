@@ -1692,3 +1692,7 @@ details.wk[open] > summary.wk-head { margin-bottom: 4px; }
 .tips-head[hidden] { display: none; }
 .tips-n { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #e5484d; color: #fff; font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; }
 @media (max-width: 720px) { .tips-head .hb-l { display: none; } }
+.today-box .today-sum + .today-sum:not([hidden]) { border-top: 1px solid var(--line); }
+.dd-row .tn-i { color: var(--text); font-weight: 600; }
+.dd-row b { color: #6c4cf5; }
+.dd-ico { align-self: center; font-size: 15px; }
