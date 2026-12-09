@@ -1704,3 +1704,28 @@ details.wk[open] > summary.wk-head { margin-bottom: 4px; }
 #tabs .quick-links .ql:hover { color: var(--accent); border-color: var(--accent-bg); }
 #tabs .quick-links + .hs-switch { margin-left: 6px; }
 body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
+
+/* ---------- 넓은 PC: 왼쪽 세로 메뉴 (1024px~) ---------- */
+.side-brand, .side-ic { display: none; }
+@media (min-width: 1024px) {
+  body { padding-left: 232px; }
+  .wrap { max-width: 1400px; }
+  #tabs { position: fixed; left: 0; top: 0; bottom: 0; width: 216px; flex-direction: column; align-items: stretch; gap: 4px;
+    padding: 24px 14px; margin: 0; background: var(--card); border-right: 1px solid var(--line); z-index: 40; overflow-y: auto; }
+  #tabs > a { border-radius: 12px; text-align: left; padding: 10px 14px; border: 0; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+  #tabs > a:not(.on):not(.side-brand):hover { background: var(--chip); color: var(--chip-fg); }
+  .side-brand { display: block !important; font-weight: 900 !important; font-size: 21px !important; letter-spacing: -.01em; color: var(--text) !important; background: none !important; padding: 2px 14px 16px !important; }
+  .side-brand b { color: var(--accent); }
+  .side-ic { display: inline; font-size: 16px; }
+  body:not([data-cur="overview"]) #tabs .quick-links { display: flex; }  /* 세로 메뉴에선 바로가기를 모든 탭에서 */
+  #tabs .quick-links { flex-direction: column; align-items: stretch; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); gap: 2px; }
+  #tabs .quick-links .ql { text-align: left; border: 0; background: none; padding: 9px 12px; font-size: 13.5px; border-radius: 10px; white-space: normal; }
+  #tabs .quick-links + .hs-switch, #tabs .hs-switch { margin: auto 0 0; text-align: left; border: 0; background: none; padding: 9px 12px; white-space: normal; }
+}
+/* ---------- 한눈에 오른쪽 사이드바 (1240px~) ---------- */
+.pc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
+.pc-side > * { margin-bottom: 14px; }
+.pc-side #eventsSection .sec-head { flex-wrap: wrap; row-gap: 6px; }
+.pc-side #eventsSection .sec-head h2 { font-size: 17px; }
+.pc-side .ev-view { font-size: 12.5px; padding: 5px 10px; white-space: nowrap; }
+.pc-side .wi-l { display: none; }
