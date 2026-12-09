@@ -355,7 +355,8 @@ def candidates(dash, site, now):
     for m in dash.get("members") or []:  # 멤버 생일 당일 (KST 0시부터 하루 동안, 한 번만)
         if m.get("birthday") == today:
             out.append((f"bd|{now.year}|{m['name']}", "birthday", "birthday",
-                        {"name": m["name"], "ko": m.get("ko") or m["name"], "url": site + "#member/" + m["name"]}))
+                        {"name": m["name"], "ko": m.get("ko") or m["name"], "url": site + "#member/" + m["name"],
+                         "tags": (m.get("birthday_tags") or {}).get(str(now.year)) or []}))
     mems = dash.get("members") or []
     pub = lambda v: datetime.fromisoformat(v["published_at"].replace("Z", "+00:00"))  # noqa: E731
     recent = [v for v in dash.get("videos") or [] if v.get("published_at") and now - pub(v) < timedelta(hours=3)]
@@ -682,8 +683,10 @@ def tweet_text(kind, data):
         if kind in ("views", "subs"):
             title = title.replace("🎉 ", "🎉 A2O SOUL ", 1) if "A2O SOUL" not in title else title
     if kind == "birthday":
-        body = f"{data['ko']}의 생일을 함께 축하해요 💜 #Happy{data['name'].replace(' ', '')}Day"
-    tags = TAGS
+        # 팬덤 생일 해시태그(members.yml birthday_tags, 그해 것)가 있으면 그걸로, 없으면 #Happy이름Day
+        bt = " ".join("#" + t for t in data.get("tags") or []) or f"#Happy{re.sub(r'[^A-Za-z0-9]', '', data['name'])}Day"
+        body = f"{data['ko']}의 생일을 함께 축하해요 💜"
+    tags = TAGS if kind != "birthday" else f"{bt}\n{TAGS}"  # 생일 태그를 해시태그 맨 앞 줄에
     text_all = f"{title} {body} {data.get('name', '')} {data.get('title', '')}"
     song = " ".join(t for k, t in SONG_TAGS.items() if k.lower() in text_all.lower() and t not in ERA_TAGS and t != ACTIVE_TAG)
     mems = data.get("members") or ([(data["name"], data.get("ko"))] if kind == "birthday" else [])
