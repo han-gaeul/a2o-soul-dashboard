@@ -385,7 +385,9 @@ def candidates(dash, site, now):
                          "tags": (m.get("birthday_tags") or {}).get(str(now.year)) or []}))
     mems = dash.get("members") or []
     pub = lambda v: datetime.fromisoformat(v["published_at"].replace("Z", "+00:00"))  # noqa: E731
-    recent = [v for v in dash.get("videos") or [] if v.get("published_at") and now - pub(v) < timedelta(hours=3)]
+    # 자동 찾기로 찾은 영상(등록 채널 밖)은 방송사 채널 것만 알림·트윗 — 팬·언론사 채널 영상은 사이트에만 (12/10 팬 편집 영상 오알림)
+    recent = [v for v in dash.get("videos") or [] if v.get("published_at") and now - pub(v) < timedelta(hours=3)
+              and (not v.get("found") or v.get("bc"))]
     # 멤버 한 명씩 나온 영상(직캠·페이스캠)이 같은 채널·같은 제목으로 여러 개 → 공식 계정처럼 한 글에 '#멤버: 링크'로 묶음
     groups = {}
     for v in recent:

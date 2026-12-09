@@ -883,6 +883,15 @@ def discovered_ok(cfg, reg):
     return False
 
 
+def found_bc(cfg, reg):
+    """자동 찾기로 찾은 영상이 방송사 채널(targets.yml discover 규칙의 channels)에서 나온 것인지 — 아니면 사이트에만 싣고 알림·트윗은 안 함."""
+    disc = cfg.get("discover") or {}
+    for r in disc.get("rules") or []:
+        if r.get("channels") and re.search(r["channels"], reg.get("channel_title") or "", re.I):
+            return True
+    return False
+
+
 def other_trainee_only(cfg, title):
     """'A2O LTB DAVID, A2O LTG OA ...'처럼 유닛 뒤에 이름이 붙었는데 그 이름이 소울 멤버(별칭 포함)가 아닌 영상."""
     names = re.findall(r"\b(?:LTB|HTB)\s+([A-Z][A-Z\-]+)\b", title)
@@ -2397,6 +2406,7 @@ def build(cfg):
             "members": detect_members(cfg, reg["title"]),
             "series": next((name for name, pat in cfg["series"] if pat.search(reg["title"])), ""),
             "show": shows.get(reg.get("channel_id"), ""),
+            **({"found": True, "bc": found_bc(cfg, reg)} if vid not in overrides and reg.get("channel_id") not in tracked else {}),
         })
 
     slim = ("id", "title", "category", "member", "published_at", "channel", "views", "delta", "short", "predebut",
@@ -2586,7 +2596,8 @@ def build(cfg):
         "group_links": cfg["group_links"],
         "group_posts": [str(u) for u in cfg.get("group_posts") or []],
         # 콘텐츠·MV 중 제목에 멤버가 나오면 mems (멤버 창 '나온 콘텐츠') — 1~5명일 때만 (전원 나열 영상은 빼고)
-        "videos": [{**{k: v[k] for k in slim}, **({"mems": ms} if v["category"] != "fancam" and 0 < len(ms := detect_members(cfg, v["title"])) <= 5 else {})}
+        "videos": [{**{k: v[k] for k in slim}, **({"mems": ms} if v["category"] != "fancam" and 0 < len(ms := detect_members(cfg, v["title"])) <= 5 else {}),
+                    **({"found": True, "bc": v["bc"]} if v.get("found") else {})}  # 자동 찾기 영상: 방송사 채널이면 bc (알림·트윗은 bc만, webpush)
                    for v in sorted(videos, key=lambda v: v["published_at"] or "", reverse=True)],
         "recent": [{k: v[k] for k in slim} for v in recent],
         "fanchants": [{**{k: v[k] for k in slim}, "song": song_of(v["title"])}
