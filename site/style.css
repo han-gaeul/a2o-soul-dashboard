@@ -1642,3 +1642,17 @@ details.wk[open] > summary.wk-head { margin-bottom: 4px; }
     white-space: normal; word-break: keep-all; text-align: center; }
   .sg-ico { font-size: 18px; }
 }
+
+/* 알림 권유 (할 일 체크·투표하러 가기 직후) */
+.push-nudge { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 900; width: min(440px, calc(100% - 24px));
+  transform: translate(-50%, 140%); transition: transform .25s ease; background: var(--card, #fff); color: var(--text);
+  border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 28px rgba(0,0,0,.18); padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px; }
+.push-nudge.on { transform: translate(-50%, 0); }
+.push-nudge p { margin: 0; display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.4; }
+.push-nudge p b { font-size: 15px; }
+.push-nudge p span { color: var(--muted); font-size: 13px; }
+.push-nudge .pn-act { display: flex; justify-content: flex-end; gap: 8px; }
+.push-nudge .pn-act .install { margin: 0; }
+@media (max-width: 720px) { .push-nudge { bottom: calc(72px + env(safe-area-inset-bottom)); } }
+.pn-no { border: 0; background: none; color: var(--muted); font-weight: 700; font-size: 14px; padding: 8px 10px; cursor: pointer; }
