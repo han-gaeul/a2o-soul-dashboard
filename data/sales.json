@@ -46,7 +46,7 @@
   "total": 216202,
   "post": "https://x.com/koreansales_twt"
  },
- "checked": "2026-12-09T17:21+09:00",
+ "checked": "2026-12-09T23:31+09:00",
  "hanteo_chart": {
   "ranks": {
    "daily": {
@@ -175,33 +175,33 @@
  },
  "retail": {
   "2026-11-08": {
-   "rank": 6,
+   "rank": 7,
    "sales": 68747,
    "versions": [
     {
-     "name": "SUPERSTAR",
-     "rank": 6,
-     "sales": 39527
+     "name": "SUPERSTAR (Nemo)",
+     "rank": 11,
+     "sales": 29220
     },
     {
-     "name": "SUPERSTAR (Nemo)",
-     "rank": 10,
-     "sales": 29220
+     "name": "SUPERSTAR",
+     "rank": 7,
+     "sales": 39527
     }
    ]
   },
   "2026-11-15": {
-   "rank": 13,
+   "rank": 14,
    "sales": 11070,
    "versions": [
     {
      "name": "SUPERSTAR",
-     "rank": 13,
+     "rank": 14,
      "sales": 6508
     },
     {
      "name": "SUPERSTAR (Nemo)",
-     "rank": 15,
+     "rank": 16,
      "sales": 4562
     }
    ]
