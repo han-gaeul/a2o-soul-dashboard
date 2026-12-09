@@ -4319,6 +4319,28 @@
    "permalink": "https://x.com/BIGCChoice/status/2130220839198920750",
    "timestamp": "2026-12-08T08:40:00.000Z"
   },
+  "xo:2130508949845917945": {
+   "caption": "2026 PICK OF THE YEAR-Pre\nD-DAY Vote closes at 3PM today\n\n🏅\n#ZEROBASEONE #KIMJIWOONG #제로베이스원 #김지웅\n#A2OSOUL #ZET #에이투오소울 #제트\n#ALPHADRIVEONE #SANGWON #알파드라이브원 #상원\n#AHOF #JL #아홉 #제이엘\n#AND2BLE #ZHANGHAO #앤더블 #장하오\n#CORTIS #JAMES #코르티스 #제임스\n\n🗓️~ 12/9 3PM\n🔝 TOP 5 advance to Semi-Final\n🗳️https://buly.kr/6XpaUwx\n\n— UPICK 유픽",
+   "excerpt": "2026 PICK OF THE YEAR-Pre\nD-DAY Vote closes at 3PM today\n\n🏅\n#ZEROBASEONE #KIMJIWOONG #제로베이스원 #김지웅\n#A2OSOUL #ZET #에이투오소울 #제트\n#ALPHADRIVEONE #",
+   "items": [
+    {
+     "app": "유픽(U+PICK)",
+     "confidence": 0.9,
+     "date": "2026-12-09",
+     "end": "2026-12-09 15:00",
+     "end_date": null,
+     "kind": "vote",
+     "place": null,
+     "show": "",
+     "start": "2026-12-09 00:00",
+     "time": "15:00",
+     "title": "2026 PICK OF THE YEAR-Pre",
+     "url": "https://buly.kr/6XpaUwx"
+    }
+   ],
+   "permalink": "https://x.com/UPICK_twt/status/2130508949845917945",
+   "timestamp": "2026-12-09T03:44:51.000Z"
+  },
   "xv:2119672177347981651": {
    "caption": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아트리움\n\n[ONLINE] 뮤직아트 온라인몰\n🛒온라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 23:59 (KST)\n\n[OFFLINE] 영풍문고 스타필드수원점 내 음반매장\n🛒오프라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 21:00 (KST)\n\n🌠응모자 전원 미공개 셀카 포토카드 15종 중 1종 랜덤 증정\n\n🔗https://t.co/I1sj0S6DOk",
    "excerpt": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아",
@@ -4715,12 +4737,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-09T12:40+09:00",
-  "slow_at": "2026-12-09T12:20+09:00",
+  "at": "2026-12-09T12:50+09:00",
+  "slow_at": "2026-12-09T12:50+09:00",
   "usage_at": "2026-12-09T12:01+09:00"
  },
  "x_media": {
-  "at": "2026-12-09T12:20+09:00",
+  "at": "2026-12-09T12:50+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-08T17:30+09:00",
@@ -4933,21 +4955,23 @@
   "since_id": "2128353854001644018"
  },
  "x_official_votes": {
-  "at": "2026-12-09T09:50+09:00",
+  "at": "2026-12-09T12:50+09:00",
   "deep": 1,
   "last": {
-   "official": [],
-   "read": 3,
+   "official": [
+    "UPICK_twt"
+   ],
+   "read": 2,
    "verified": [
-    "TOP100KPOP:blue",
-    "ishkpopvotes:blue"
+    "UPICK_twt:blue",
+    "a2osoulvote:blue"
    ]
   },
-  "since_id": "2130435041822195988",
+  "since_id": "2130508949845917945",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-09T09:50+09:00",
+  "at": "2026-12-09T12:50+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -5065,7 +5089,7 @@
   "since_id": "2130225888461488176"
  },
  "x_stores": {
-  "at": "2026-12-09T06:50+09:00",
+  "at": "2026-12-09T12:50+09:00",
   "candidates": {},
   "seen": {
    "ksendy_official": {
