@@ -55,6 +55,17 @@
   .chart .sub { font-size: 24px; color: #5b4f7a; }
   .cg { position: absolute; left: 60px; right: 60px; top: 236px; height: 360px; }
   .cg svg { width: 100%; height: 100%; overflow: visible; font-family: inherit; }
+  /* iTunes 전 세계 차트 (?kind=itunes) */
+  body.itunes { background: linear-gradient(125deg, #fdecf3 0%, #efeaff 100%); }
+  .it-art { position: absolute; left: 64px; top: 92px; width: 490px; height: 490px; border-radius: 26px; box-shadow: 0 24px 60px rgba(42,29,92,.28); object-fit: cover; background: #ddd; }
+  .itunes .left { left: 610px; width: 540px; top: 86px; bottom: auto; justify-content: flex-start; gap: 4px; }
+  .itunes .kicker { font-size: 22px; letter-spacing: .04em; }
+  .it-pos { font-size: 150px; font-weight: 900; line-height: 1; color: #2a1d5c; letter-spacing: -.04em; }
+  .it-mv { display: inline-block; margin-left: 12px; font-size: 40px; font-weight: 900; color: #e5484d; vertical-align: 28px; letter-spacing: 0; }
+  .it-t { font-size: 40px; font-weight: 900; color: #2a1d5c; margin-top: 6px; }
+  .it-cc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .it-cc span { display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 7px 14px 7px 8px; font-size: 24px; font-weight: 800; color: #2a1d5c; box-shadow: 0 4px 12px rgba(42,29,92,.08); }
+  .it-cc img { width: 34px; height: 24px; border-radius: 5px; object-fit: cover; }
 </style></head>
 <body>
 <div class="conf" id="conf"></div>
@@ -67,7 +78,7 @@
   // 색종이
   const cols = kind === "views" ? ["#fff", "#ffd6f2", "#c9bcff"] : ["#a78bfa", "#f9a8d4", "#93c5fd", "#fcd34d", "#fff"];
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < (kind === "vote" || kind === "chart" ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
+  for (let i = 0; i < (["vote", "chart", "itunes"].includes(kind) ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
     const c = document.createElement("i");
     Object.assign(c.style, { left: `${rnd() * 1200}px`, top: `${rnd() * 675}px`, background: cols[i % cols.length], transform: `rotate(${rnd() * 180}deg)` });
     conf.append(c);
@@ -131,6 +142,13 @@
         <text x="${x(h)}" y="${y(r) - 20}" text-anchor="middle" font-size="${top ? 26 : 21}" font-weight="900" fill="${top ? "#e5484d" : "#2a1d5c"}">${r}</text>`;
     }
     const cg = document.createElement("div"); cg.className = "cg"; cg.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`; document.body.append(cg);
+  } else if (kind === "itunes") {  // ?kind=itunes&chart=Album&date=12/8&title=SUPERSTAR&pos=117&mv=▲60&art=…&cc=ID:2,TH:23
+    const cc = (q.get("cc") || "").split(",").filter(Boolean).map((x) => x.split(":"));
+    const art = document.createElement("img"); art.className = "it-art"; art.src = q.get("art") || ""; document.body.append(art);
+    left.innerHTML = `<div class="kicker">🌍 Worldwide iTunes ${esc(q.get("chart"))} Chart · ${esc(q.get("date"))}</div>
+      <div class="it-pos">#${esc(q.get("pos"))}${q.get("mv") ? `<span class="it-mv">${esc(q.get("mv"))}</span>` : ""}</div>
+      <div class="it-t">${esc(q.get("title"))}</div>
+      <div class="it-cc">${cc.slice(0, 8).map(([c, n]) => `<span><img src="https://flagcdn.com/w80/${esc((c === "UK" ? "gb" : c).toLowerCase())}.png" alt="">#${esc(n)}</span>`).join("")}</div>`;
   }
 </script>
 </body></html>

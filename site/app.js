@@ -1407,6 +1407,16 @@ if ("serviceWorker" in navigator) {
             el("td", {}, el("b", {}, `#${r.pos}`), el("small", { class: "muted" }, ` ${r.last.slice(5).replace("-", "/")} · ${compact.format(r.streams)}`)),
             el("td", {}, el("b", {}, `#${r.peak}`), el("small", { class: "muted" }, ` ${r.peak_date.slice(5).replace("-", "/")}`)))))))),
         el("p", { class: "muted small" }, t("sc_note"), " ", ext("https://kworb.net/spotify/artist/1sqWFSwBcJ6eunJRrCsmYb.html", "kworb ↗"))) : null,
+      // iTunes 전 세계 앨범·곡 차트 (kworb, 하루 한 번 집계) — 순위·등락·최고·차트인 일수·나라별 순위
+      ((data.itunes || {}).items || []).length ? el("div", {}, el("h3", { class: "now-h" }, `🌍 ${t("it_title")}`),
+        el("div", { class: "it-list" }, ...data.itunes.items.map((x) => {
+          const mv = /^\+\d/.test(x.move) ? el("span", { class: "up" }, `▲${x.move.slice(1)}`) : /^-\d/.test(x.move) ? el("span", { class: "down" }, `▼${x.move.slice(1)}`) : x.move ? el("span", { class: "muted" }, x.move) : null;
+          return el("div", { class: "it-row" },
+            el("div", { class: "it-h" }, el("b", { class: "it-p" }, `#${x.pos}`), mv, el("span", { class: "it-tt" }, `${x.title} · ${t(x.kind === "album" ? "it_album" : "it_song")}`),
+              el("small", { class: "muted" }, ` ${t("it_peak", { n: x.peak })}${x.days ? ` · ${t("it_days", { n: x.days })}` : ""} · ${x.date.slice(5).replace("-", "/")}`)),
+            x.cc.length ? el("div", { class: "it-cc" }, ...x.cc.map(([c, r]) => el("span", { class: `it-c${r === 1 ? " one" : ""}`, title: ccName(c) }, `${flagOf(c === "UK" ? "GB" : c)} #${r}`))) : null);
+        })),
+        el("p", { class: "muted small" }, t("it_note"), " ", ext("https://kworb.net/aww/", "kworb ↗"))) : null,
       sp && sp.artist ? ext(`https://open.spotify.com/artist/${sp.artist}`, "Spotify ↗") : null);
 
     // 판매량

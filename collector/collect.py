@@ -1539,6 +1539,14 @@ def collect(cfg, rescan=False):
             spotify_country.run()
     except Exception as e:  # noqa: BLE001
         print(f"[Spotify 나라별] 실패: {str(e)[:120]}")
+    # iTunes 전 세계 앨범·곡 차트 (kworb, 나라별 순위 포함) — 3시간마다
+    try:
+        import itunes
+        chk = itunes.load().get("checked")
+        if not chk or now - datetime.fromisoformat(chk) >= timedelta(hours=3):
+            itunes.run()
+    except Exception as e:  # noqa: BLE001
+        print(f"[iTunes] 실패: {str(e)[:120]}")
     # 라디오 선곡표에서 A2O SOUL 곡 찾기 — 3시간마다 (어제·오늘)
     try:
         import radio
@@ -2517,6 +2525,7 @@ def build(cfg):
         "radio_plays": __import__("radio").summary(),
         "kcharts": __import__("kcharts").summary(),
         "spotify_country": __import__("spotify_country").summary(),
+        "itunes": __import__("itunes").summary(),
         "media_cams": media_cams(media_state),
         # 리트윗용: 매체·방송사 계정의 A2O SOUL 글 전부 (릴스·영상·유튜브 링크 글 포함)
         "media_posts_tw": tag_mems(cfg, media_feed(cfg, media_state, keep_video=True)),

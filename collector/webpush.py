@@ -19,6 +19,8 @@ import requests
 
 KST = timezone(timedelta(hours=9))
 KCHARTS = Path(__file__).resolve().parent.parent / "data" / "kcharts.json"
+ITUNES = Path(__file__).resolve().parent.parent / "data" / "itunes.json"
+CC_EN = {"US": "US", "UK": "UK", "GB": "UK", "JP": "Japan", "ID": "Indonesia", "TH": "Thailand", "PH": "Philippines", "MY": "Malaysia", "SG": "Singapore", "HK": "Hong Kong", "TW": "Taiwan", "VN": "Vietnam", "BR": "Brazil", "MX": "Mexico", "FR": "France", "DE": "Germany", "CA": "Canada", "AU": "Australia", "IN": "India"}
 
 MSG = {
     "ko": {"views": "🎉 {name} MV {n}뷰 돌파!", "subs": "🎉 유튜브 구독자 {n} 돌파!", "birthday": "🎂 오늘은 {name} 생일", "birthday_body": "{name}의 생일을 함께 축하해요!", "chart_new": "📈 {service} 진입!", "chart_up": "🚀 {service} 급상승", "chart_new_body": "{song} {rank}위", "chart_up_body": "{song} {rank}위 (↑{n})", "nominee": "🏆 에투소 {show} 1위 후보!", "nominee_body": "{t} 생방송 투표로 1위 만들어요", "ev_show": "{show} 출연", "show_now": "🔴 지금 생방송 중", "notice": "📢 새 공지", "prerec": "🎙 사녹 신청 곧 시작", "vote": "🗳 투표 마감 임박", "vote_body": "{name} — {t} 마감",
@@ -258,6 +260,43 @@ def candidates(dash, site, now):
         if rows or best:
             out.append((f"cd|{chk[:10]}", "notice", "chart_day", {"hour": int(chk[11:13]), "date": chk[:10], "yd": yd, "rows": rows, "best": best,
                                                                  "url": site + "#cheer", "draft_only": True}))
+    # iTunes 전 세계 앨범·곡 차트 (kworb, 하루 한 번 집계) — 크게 오를 때만: 상승(50위 안 5계단·그 밖 10계단 이상)·최고 순위·첫(재)진입·나라 1위
+    try:
+        itd = json.loads(ITUNES.read_text()) if ITUNES.exists() else {}
+    except Exception:  # noqa: BLE001
+        itd = {}
+    for ikind in ("album", "song"):
+        for ititle, iv in (itd.get(ikind) or {}).items():
+            idays = iv.get("days") or {}
+            if not idays:
+                continue
+            day = max(idays)
+            if (now.date() - datetime.strptime(day, "%Y-%m-%d").date()).days > 2:
+                continue
+            cur = idays[day]
+            pday = (datetime.strptime(day, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
+            prev = idays.get(pday)
+            before = [x["pos"] for k, x in idays.items() if k < day] + [x["peak"] for k, x in idays.items() if k < day and x.get("peak")]  # kworb 최고 순위(Pk)도 (우리 기록 전 순위)
+            best_before = min(before) if before else None
+            no1 = [c for c, r in (cur.get("cc") or {}).items() if r == 1 and ((prev or {}).get("cc") or {}).get(c) != 1]
+            reason = None
+            if prev is None:
+                reason = "re" if best_before else "new"
+            elif best_before and cur["pos"] < best_before:
+                reason = "peak"
+            elif prev["pos"] - cur["pos"] >= (5 if cur["pos"] <= 50 else 10):
+                reason = "rise"
+            elif no1:
+                reason = "no1"
+            if not reason:
+                continue
+            card = f"itunes_{ikind}_{re.sub(r'[^A-Za-z0-9]+', '', ititle)[:24]}_{day}.jpg"
+            if not (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / card).exists():
+                continue  # 카드 이미지는 수집 다음 단계에서 만들어짐 → 다음 수집에 (투표 카드와 같은 방식)
+            out.append((f"it|{ikind}|{ititle}|{day}", "notice", "itunes",
+                        {"kind": ikind, "title": re.sub(r"\s*-\s*(EP|Single)$", "", ititle, flags=re.I), "day": day, "pos": cur["pos"],
+                         "up": (prev["pos"] - cur["pos"]) if prev else None, "reason": reason, "cc": cur.get("cc") or {}, "no1": no1,
+                         "card": card, "url": site + "#cheer", "auto": True, "draft_only": True}))
     nowh = chk[:13].replace("T", " ")
     for chart, by in hist.items():
         for song, hours in by.items():
@@ -477,7 +516,7 @@ SONG_TAGS = {"Dancing in the Dark": "#Dancing_in_the_Dark", "SUPERSTAR": "#SUPER
 ACTIVE_TAG = "#Dancing_in_the_Dark"  # 지금 활동곡 — 모든 초안에 항상 (활동이 바뀌면 고치기)
 LIVE_POST = re.compile(r"생방송|본방|ON\s?AIR|LIVE|잠시 후|곧 (?:시작|만나)|지금 (?:바로|방송)", re.I)
 VIDEO_WAIT = 30  # 새 영상 트윗 대기(분) — 그사이 공식·매체 글이 나오면 그 글 리트윗으로 대신 (X: 링크 글 $0.20 > 리트윗)
-NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views", "radio"}  # 생일·차트 요약·차트 진입
+NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views", "radio", "itunes"}  # 생일·차트 요약·차트 진입
 MS_ABBR = {"Dancing in the Dark": "DITD"}  # 조회수 돌파 해시태그 (팬덤에서 쓰는 형식: #DITD_5M)
 ERA_TAGS = "#SUPERSTAR #ZalphaPop"  # 지금 활동(앨범·레이블) — 280자 넘으면 빠짐
 # 확실한 정보라 확인 없이 바로 올리는 종류 (일정·생일·조회수처럼 데이터에서 그대로 나오는 것)
@@ -550,6 +589,23 @@ def tweet_text(kind, data):
         links = [f"📺 생방송 {url}", f"💜 응원법·투표 {site_cheer}"]  # 방송 보기 + 사이트(응원법·투표) 링크 둘 다
         if not url or url.rstrip("/") == site_url.rstrip("/"):  # 생방송 링크를 모르면 (예: ENA TV) 사이트 링크만
             links = [f"💜 응원법·투표 {site_cheer}"]
+    elif kind == "itunes":  # iTunes 전 세계 차트 — 해외 팬 대상이라 영어 먼저, 나라별 순위(높은 순 6개), 한국어 한 줄
+        url = data["url"]
+        t_, p_, up = data["title"], data["pos"], data.get("up")
+        chart = "Worldwide iTunes " + ("Album" if data["kind"] == "album" else "Song") + " Chart"
+        ko_chart = "전 세계 아이튠즈 " + ("앨범" if data["kind"] == "album" else "곡") + " 차트"
+        r = data["reason"]
+        title = {"peak": f'🔥 "{t_}" hits a new peak of #{p_} on the {chart}' + (f" (+{up})" if up and up > 0 else ""),
+                 "rise": f'📈 "{t_}" rises to #{p_} (+{up}) on the {chart}',
+                 "new": f'🆕 "{t_}" debuts at #{p_} on the {chart}',
+                 "re": f'↩️ "{t_}" re-enters the {chart} at #{p_}',
+                 "no1": f'🥇 "{t_}" hits #1 on iTunes in ' + ", ".join(CC_EN.get(c, c) for c in data.get("no1") or []) + f" · #{p_} on the {chart}"}[r]
+        flag = lambda c: "".join(chr(127397 + ord(x)) for x in ("GB" if c == "UK" else c))
+        ccs = sorted((data.get("cc") or {}).items(), key=lambda kv: kv[1])
+        body = " · ".join(f"{flag(c)} #{n}" for c, n in ccs[:6]) + (f" · +{len(ccs) - 6} more" if len(ccs) > 6 else "")
+        mv = f" (▲{up})" if up and up > 0 else f" (▼{-up})" if up and up < 0 else ""
+        en = {"peak": f"🔥 {t_} {ko_chart} {p_}위 최고 순위{mv}", "rise": f"📈 {t_} {ko_chart} {p_}위{mv}", "new": f"🆕 {t_} {ko_chart} {p_}위 첫 진입",
+              "re": f"↩️ {t_} {ko_chart} {p_}위 재진입", "no1": f"🥇 {t_} 아이튠즈 1위 · {ko_chart} {p_}위"}[r]  # 영어 줄 자리에 한국어 (길면 이 줄부터 빠짐)
     elif kind == "chart_day":  # 하루 한 번 차트 요약 — 국내 차트라 한국어만. 어제 하루(0~23시) 최고 순위만 (어제 기록이 없을 때만 9시 순위)
         url = data["url"]
         mv_ = lambda r, prev: "" if prev is None else f" (▲{prev - r})" if prev > r else f" (▼{r - prev})" if prev < r else " (-)"
@@ -703,6 +759,8 @@ def tweet_image(kind, data, site):
         name = data.get("card")
     elif kind == "chart_day" and data.get("best"):
         name = chart_card_name(data["yd"])
+    elif kind == "itunes":
+        name = data.get("card")
     elif kind == "views":
         m = re.search(r"(?:youtu\.be/|v=)([\w-]{11})", data.get("url") or "")
         name = f"views_{m.group(1)}_{data.get('n')}.jpg" if m else None
