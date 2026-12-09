@@ -565,18 +565,29 @@ def tweet_text(kind, data):
         if best:
             ym, yd_ = int(data["yd"][5:7]), int(data["yd"][8:10])
             title = f"📊 {ym}/{yd_} 음원 차트 하루 최고 순위"
-            for chart, items in best.items():
-                lines.append(f"\n{chart}")
-                for song, r, hrs, prev in items:
-                    hrs = hrs if isinstance(hrs, list) else []
-                    lines.append(f"{song} 최고 {r}위{mv_(r, prev)}")
-                    if hrs:  # 차트에 있던 시각: 이어진 시간은 묶어서 (9시 · 14시 · 16~20시)
-                        runs, st = [], hrs[0]
-                        for a, b in zip(hrs, hrs[1:] + [None]):
-                            if b != a + 1:
-                                runs.append(f"{st}시" if st == a else f"{st}~{a}시")
-                                st = b
-                        lines.append(f"🕐 {' · '.join(runs)} 진입 ({len(hrs)}시간)")
+            def runs_of(hrs):  # 차트에 있던 시각: 이어진 시간은 묶어서 (9시 · 14시 · 16~20시)
+                out_, st = [], hrs[0]
+                for a, b in zip(hrs, hrs[1:] + [None]):
+                    if b != a + 1:
+                        out_.append(f"{st}시" if st == a else f"{st}~{a}시")
+                        st = b
+                return " · ".join(out_)
+            mark = lambda r, prev: mv_(r, prev) if prev is not None else " (🆕)"  # 전날엔 차트 밖이었으면 🆕
+            # 길면(곡·차트가 많으면) ① 진입 시각 줄 빼고 '· n시간'만 ② 그래도 길면 차트마다 가장 높은 곡 하나만
+            for compact, top1 in ((False, False), (True, False), (True, True)):
+                lines = []
+                for chart, items in best.items():
+                    lines.append(f"\n{chart}")
+                    for song, r, hrs, prev in items[:1] if top1 else items:
+                        hrs = hrs if isinstance(hrs, list) else []
+                        if compact:
+                            lines.append(f"{song} {r}위{mark(r, prev)}" + (f" · {len(hrs)}시간" if hrs else ""))
+                        else:
+                            lines.append(f"{song} 최고 {r}위{mark(r, prev)}")
+                            if hrs:
+                                lines.append(f"🕐 {runs_of(hrs)} 진입 ({len(hrs)}시간)")
+                if x_weight(title + "\n" + "\n".join(lines)) <= 200:
+                    break
         else:
             m_, d_ = int(data["date"][5:7]), int(data["date"][8:10])
             title = f"📊 {m_}/{d_} {data['hour']}시 차트"
