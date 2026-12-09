@@ -1665,3 +1665,8 @@ details.wk[open] > summary.wk-head { margin-bottom: 4px; }
 #todayNum { flex-wrap: wrap; row-gap: 4px; }
 #todayNum .ts-list { flex: 1 1 0; }
 .tn-goal { flex: 1 0 100%; font-size: 12.5px; color: var(--muted); padding-left: 2px; }
+
+/* 이번 주 일정 이미지 버튼 */
+.wi-btn { margin-right: 6px; }
+.wi-btn + .ev-view { margin-left: 0; }
+@media (max-width: 720px) { .wi-l { display: none; } }

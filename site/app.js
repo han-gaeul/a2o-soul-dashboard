@@ -610,6 +610,58 @@ if ("serviceWorker" in navigator) {
   if (evGroup !== "all" && !allEvents.some((e) => e.group === evGroup)) evGroup = "all";
   const evHead = $("eventsSection").querySelector(".sec-head");
   evHead.insertBefore(viewBtn, evHead.querySelector(".see-all"));
+  // 🖼 이번 주 일정 이미지 (1080×1350) — 저장·공유용. 팬들이 퍼 나르면 X 비용 없이 사이트가 알려짐
+  {
+    const end7 = new Date(Date.parse(`${todayKst}T00:00:00Z`) + 6 * 864e5).toISOString().slice(0, 10);
+    const week = upcomingEvents.filter((e) => e.date <= end7);
+    if (week.length) {
+      const weekImg = () => {
+        const W = 1080, H = 1350, c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        const x = c.getContext("2d"), F = getComputedStyle(document.body).fontFamily, wd = t("weekdays");
+        const md = (s_) => { const d = new Date(`${s_}T00:00:00Z`); return `${d.getUTCMonth() + 1}.${d.getUTCDate()}`; };
+        const bg = x.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#efeaff"); bg.addColorStop(1, "#ffe9f3");
+        x.fillStyle = bg; x.fillRect(0, 0, W, H);
+        x.fillStyle = "#6c4cf5"; x.font = `700 34px ${F}`; x.fillText("A2O SOUL", 90, 130);
+        x.fillStyle = "#16161d"; x.font = `800 68px ${F}`; x.fillText(t("wi_title"), 90, 215);
+        x.fillStyle = "#6b6b7b"; x.font = `600 32px ${F}`; x.fillText(`${md(todayKst)} – ${md(end7)} · KST`, 90, 265);
+        const MAX = 10, list = week.slice(0, MAX), top = 310, rowH = Math.min(86, (H - top - 150) / list.length);
+        let prev = "";
+        list.forEach((e, i) => {
+          const y = top + i * rowH, mid = y + rowH / 2, d = new Date(`${e.date}T00:00:00Z`);
+          x.fillStyle = "rgba(255,255,255,.92)"; x.beginPath(); x.roundRect(80, y + 5, W - 160, rowH - 10, 20); x.fill();
+          if (e.date !== prev) {  // 같은 날은 날짜 한 번만
+            x.fillStyle = e.date === todayKst ? "#e5484d" : "#6c4cf5"; x.font = `800 30px ${F}`;
+            x.fillText(e.date === todayKst ? t("today") : `${md(e.date)} (${wd[d.getUTCDay()]})`, 110, mid + 11);
+          }
+          prev = e.date;
+          x.fillStyle = "#6b6b7b"; x.font = `600 28px ${F}`; x.fillText(e.time || "", 300, mid + 10);
+          const name = tx(e).replace(/\s+/g, " ").replace(/\s*D[-+]\d+$/, "");  // 생일 D-1 같은 남은 날 표시는 이미지에선 빼기
+          let f = 32, room = W - 160 - (400 - 80) - 30;
+          do { x.font = `700 ${f}px ${F}`; } while (x.measureText(name).width > room && --f > 22);
+          let txt = name;
+          while (x.measureText(txt).width > room && txt.length > 4) txt = txt.slice(0, -2);
+          x.fillStyle = "#16161d"; x.fillText(txt === name ? name : `${txt}…`, 400, mid + f * 0.35);
+        });
+        x.fillStyle = "#6b6b7b"; x.font = `600 28px ${F}`;
+        if (week.length > MAX) x.fillText(t("wi_more", { n: week.length - MAX }), 90, H - 90);
+        x.textAlign = "right"; x.fillStyle = "#6c4cf5"; x.font = `700 30px ${F}`; x.fillText("a2osoul-tracker.com", W - 90, H - 90);
+        return c;
+      };
+      const wb = el("button", { type: "button", class: "ev-view wi-btn", "aria-label": t("wi_btn") }, "🖼", el("span", { class: "wi-l" }, ` ${t("wi_btn")}`));
+      wb.addEventListener("click", async () => {
+        const blob = await new Promise((r) => weekImg().toBlob(r, "image/png"));
+        const file = new File([blob], `a2osoul-week-${todayKst}.png`, { type: "image/png" });
+        try {
+          if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: `${t("wi_title")} · a2osoul-tracker.com` }); return; }
+        } catch (e) { if (e.name === "AbortError") return; }
+        const a = el("a", { href: URL.createObjectURL(blob), download: file.name }); a.click(); toast(t("wi_saved"));
+      });
+      evHead.insertBefore(wb, viewBtn);
+      window.__weekImg = weekImg;  // 미리보기 확인용
+    }
+  }
   $("events").before(evTabs);
   $("events").after(calBox);
   renderEvents();

@@ -1133,3 +1133,9 @@ window.shareIcons = (root) => {
   const V = {"ko": {"tn_goal": "{s} {t}까지 {n} 남음"}, "en": {"tn_goal": "{n} to go until {s} hits {t}"}, "ja": {"tn_goal": "{s} {t}まであと{n}"}, "zh": {"tn_goal": "{s} 距离{t}还差{n}"}, "es": {"tn_goal": "Faltan {n} para que {s} llegue a {t}"}, "id": {"tn_goal": "{n} lagi sampai {s} capai {t}"}, "th": {"tn_goal": "{s} อีก {n} ถึง {t}"}, "pt": {"tn_goal": "Faltam {n} para {s} chegar a {t}"}, "fil": {"tn_goal": "{n} pa bago umabot sa {t} ang {s}"}, "vi": {"tn_goal": "{s} còn {n} nữa là đạt {t}"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+
+// 이번 주 일정 이미지
+(function () {
+  const V = {"ko": {"wi_title": "이번 주 일정", "wi_btn": "이미지", "wi_more": "외 {n}개 더", "wi_saved": "이미지를 저장했어요"}, "en": {"wi_title": "This week's schedule", "wi_btn": "Image", "wi_more": "+{n} more", "wi_saved": "Image saved"}, "ja": {"wi_title": "今週のスケジュール", "wi_btn": "画像", "wi_more": "ほか{n}件", "wi_saved": "画像を保存しました"}, "zh": {"wi_title": "本周行程", "wi_btn": "图片", "wi_more": "另有{n}个", "wi_saved": "图片已保存"}, "es": {"wi_title": "Agenda de la semana", "wi_btn": "Imagen", "wi_more": "+{n} más", "wi_saved": "Imagen guardada"}, "id": {"wi_title": "Jadwal minggu ini", "wi_btn": "Gambar", "wi_more": "+{n} lagi", "wi_saved": "Gambar disimpan"}, "th": {"wi_title": "ตารางสัปดาห์นี้", "wi_btn": "รูปภาพ", "wi_more": "อีก {n} รายการ", "wi_saved": "บันทึกรูปแล้ว"}, "pt": {"wi_title": "Agenda da semana", "wi_btn": "Imagem", "wi_more": "+{n} mais", "wi_saved": "Imagem salva"}, "fil": {"wi_title": "Schedule ngayong linggo", "wi_btn": "Larawan", "wi_more": "+{n} pa", "wi_saved": "Na-save ang larawan"}, "vi": {"wi_title": "Lịch tuần này", "wi_btn": "Ảnh", "wi_more": "+{n} nữa", "wi_saved": "Đã lưu ảnh"}};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
+})();
