@@ -727,8 +727,21 @@ if ("serviceWorker" in navigator) {
   };
   window.drawTodayNum = drawTodayNum;
   drawTodayNum();
+  // 🔗 바로가기 칩 (설문: 가이드·멤버별 모음·번역·해외 팬 이벤트를 '있는데 못 찾음') — 항상 보이게 홈 위쪽에 한 줄
+  if ($("quickLinks")) {
+    const go = (hash, sec) => () => { location.hash = hash; if (sec) setTimeout(() => $(sec)?.scrollIntoView({ behavior: "smooth", block: "start" }), 150); };
+    const me = pref.get("bias", "");
+    const chips = [
+      ["📖", t("ql_guide"), go("#cheer", "howtoSec"), !!$("howtoSec")],
+      ["👥", me ? t("ql_bias", { m: (data.members.find((m) => m.name === me) || {}).ko && LANG === "ko" ? data.members.find((m) => m.name === me).ko : me }) : t("ql_members"), go(me ? `#member/${encodeURIComponent(me)}` : "#members"), true],
+      ["🌐", t("ql_tr"), go("#notice"), LANG !== "ko"],  // 한국어 화면은 번역이 필요 없음
+      ["🌏", t("ql_events"), go("#collab"), LANG !== "ko" && !!$("collabSec")],
+    ].filter((x) => x[3]);
+    $("quickLinks").replaceChildren(...chips.map(([ico, label, fn]) => { const b = el("button", { type: "button", class: "ql" }, `${ico} ${label}`); b.onclick = fn; return b; }));
+    $("quickLinks").hidden = !chips.length;
+  }
   // 📖 스밍·투표 가이드 바로가기 (설문: 가이드 요청 많은데 응원 탭 안쪽이라 못 찾음) — 한 번 열어 보면 숨김
-  if ($("guideLink") && $("howtoSec") && !pref.get("guideSeen", false)) {
+  if (false && $("guideLink")) {  // 홈 바로가기 칩(📖)으로 바꿈 — 예전 한 줄 안내는 안 씀
     const g = $("guideLink");
     g.replaceChildren(el("span", { class: "gl-t" }, `📖 ${t("guide_link")}`), el("span", { class: "muted small" }, t("guide_link_sub")), el("span", { class: "ts-go" }, "›"));
     g.hidden = false;
@@ -3768,7 +3781,7 @@ if ("serviceWorker" in navigator) {
   // 한눈에 맨 위 안내(설문·사용법·가이드·화면 스타일·먹지찬)는 홈에 펼치지 않고 '📣 안내 n개' 한 줄 → 눌러서 창으로
   {
     const dlg = $("tipsDlg"), box = $("tipsBox"), btn = $("tipsBtn");
-    const items = [$("surveyHero"), $("tourTip"), $("guideLink"), $("menuHero")].filter(Boolean);
+    const items = [$("surveyHero"), $("tourTip"), $("menuHero")].filter(Boolean);  // 가이드는 홈 바로가기 칩으로 옮김
     box.append(...items);  // 원래 요소를 그대로 옮김 (✕·링크 동작 유지)
     const grabStyle = () => { if (pref.get("hsPicked", false)) box.querySelector(".hs-pick")?.remove(); const hs = document.querySelector("#homeStyle .hs-pick"); if (hs) { box.querySelector(".hs-pick")?.remove(); box.insertBefore(hs, $("menuHero") || null); } };
     const TITLE = (n) => (n.id === "surveyHero" ? t("tips_survey") : n.id === "tourTip" ? t("tips_tour") : n.id === "guideLink" ? t("guide_link") : n.id === "menuHero" ? t("tips_menu") : t("hs_title"));
