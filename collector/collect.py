@@ -1585,6 +1585,11 @@ def collect(cfg, rescan=False):
             print("[X] 날짜별 읽기 수(X 기준): " + " · ".join(f"{d[5:]} {n}" for d, n in sorted(got.items())[-4:]))
         except Exception as e:  # noqa: BLE001
             print(f"[X] 사용량 조회 실패: {str(e)[:120]}")
+    # @A2O_SOUL 공식 계정만 10분마다, 판매처·매체·팬 정보·총공팀은 30분마다 (X는 빈 결과 요청도 읽기 1건으로 과금 — 12/8 기준 요청의 90%가 빈 결과)
+    #   수집이 10분 간격이라 정확히 30분이면 40분으로 밀릴 수 있어 28분 기준
+    x_slow = x_turn and (not xgate.get("slow_at") or now - datetime.fromisoformat(xgate["slow_at"]) >= timedelta(minutes=28))
+    if xposts.enabled() and x_slow:
+        xgate["slow_at"] = now.isoformat(timespec="minutes")
     if xposts.enabled() and x_turn:
         xgate["at"] = now.isoformat(timespec="minutes")
         xstate = store.setdefault("x", {})
@@ -1622,45 +1627,42 @@ def collect(cfg, rescan=False):
         if vendors:
             vst = store.setdefault("x_vendors", {})
             names = {v["handle"].lower(): v["name"] for v in vendors}
+            # 팬싸·영통 공지 + 럭키드로우·특전 포카 공지를 검색 한 번으로 (예전엔 따로 2번 → 요청 2배) — 받은 뒤 본문으로 나눔
             base = ("(\"A2O SOUL\" OR A2OSOUL OR A2O_SOUL OR 에이투오소울 OR \"에이투오 소울\") "
-                    "(팬사인회 OR 사인회 OR 영상통화 OR 영통 OR fansign OR \"fan sign\" OR \"video call\") ")
-            # 검색어는 512자 제한 → 판매처를 몇 개씩 나눠서
+                    "(팬사인회 OR 사인회 OR 영상통화 OR 영통 OR fansign OR \"fan sign\" OR \"video call\" "
+                    "OR 럭키드로우 OR \"럭키 드로우\" OR \"lucky draw\" OR 미공개 OR 포토카드) ")
+            # 검색어는 512자 제한 → 판매처를 몇 개씩 나눠서 (바이트 기준, 한글 3바이트 — 509바이트 검색어가 400으로 실패한 적 있음)
             groups, cur = [], []
             for v in vendors:
-                # 바이트 기준(한글 3바이트)·긴 쪽(포카 검색어) 기준으로 여유 있게 — 509바이트 검색어가 400으로 실패한 적 있음
-                if cur and len(base.encode()) + 40 + len(" OR ".join("from:" + h for h in cur + [v["handle"]])) + 30 > 450:
+                if cur and len(base.encode()) + len(" OR ".join("from:" + h for h in cur + [v["handle"]])) + 40 > 480:
                     groups.append(cur)
                     cur = []
                 cur.append(v["handle"])
             if cur:
                 groups.append(cur)
-            posts = []
-            for g in groups:
-                query = base + f"({' OR '.join('from:' + h for h in g)}) -is:retweet -is:reply"
-                try:
-                    posts += xposts.search_posts(query, since_id=vst.get("since_id"), media=True)  # 공지 이미지도 (날짜가 이미지에만 있을 때 읽으려고)
-                except Exception as e:  # noqa: BLE001
-                    print(f"[공지] X 판매처 검색 실패: {e}")
-            # 럭키드로우·특전 포카 공지 (팬싸 단어가 없는 글) — 새 포카 소식용, 따로 since_id
-            pc_base = ("(\"A2O SOUL\" OR A2OSOUL OR A2O_SOUL OR 에이투오소울 OR \"에이투오 소울\") "
-                       "(럭키드로우 OR \"럭키 드로우\" OR \"lucky draw\" OR 미공개 OR 포토카드) -팬사인회 -영상통화 -fansign ")
-            pc_posts = []
-            for g in groups:
-                try:
-                    pc_posts += xposts.search_posts(pc_base + f"({' OR '.join('from:' + h for h in g)}) -is:retweet -is:reply",
-                                                    since_id=vst.get("since_id_pc"), media=True)
-                except Exception as e:  # noqa: BLE001
-                    print(f"[포카 소식] X 판매처 검색 실패: {e}")
+            got_v, failed_v = [], False
+            if x_slow:
+                for g in groups:
+                    query = base + f"({' OR '.join('from:' + h for h in g)}) -is:retweet -is:reply"
+                    try:
+                        got_v += xposts.search_posts(query, since_id=vst.get("since_id"), media=True)  # 공지 이미지도 (날짜가 이미지에만 있을 때 읽으려고)
+                    except Exception as e:  # noqa: BLE001
+                        failed_v = True
+                        print(f"[공지] X 판매처 검색 실패: {e}")
+            fs_re = re.compile(r"팬사인회|사인회|영상통화|영통|fan ?sign|video call", re.I)
+            posts = [p_ for p_ in got_v if fs_re.search(p_["caption"])]
+            pc_posts = [p_ for p_ in got_v if not fs_re.search(p_["caption"])]
             if pc_posts:
-                vst["since_id_pc"] = max(pc_posts, key=lambda p: int(p["tweet_id"]))["tweet_id"]
                 for post in pc_posts:
                     if post["id"] not in store["posts"]:
                         store["posts"][post["id"]] = {"caption": post["caption"], "permalink": post["permalink"],
                                                       "timestamp": post.get("timestamp"), "vendor": names.get(post["author"].lower(), post["author"]),
                                                       "pc_only": True}
-            print(f"[공지] X 판매처 새 글 {len(posts)}개 · 포카 소식 {len(pc_posts)}개")
+            if x_slow:
+                print(f"[공지] X 판매처 새 글 {len(posts)}개 · 포카 소식 {len(pc_posts)}개")
+            if got_v and not failed_v:  # 한 묶음이라도 실패하면 since_id 그대로 (다음에 다시 읽게)
+                vst["since_id"] = max(got_v, key=lambda p: int(p["tweet_id"]))["tweet_id"]
             if posts:
-                vst["since_id"] = max(posts, key=lambda p: int(p["tweet_id"]))["tweet_id"]
                 for post in posts:
                     vendor = names.get(post["author"].lower(), post["author"])
                     # 본문에서 행사 날짜를 못 찾으면 공지 이미지 글자를 읽어 본문 뒤에 붙임
@@ -1718,8 +1720,8 @@ def collect(cfg, rescan=False):
                 mst["checked"] = now.isoformat(timespec="minutes")
             except Exception as e:  # noqa: BLE001
                 print(f"[매체] 아이디 확인 실패: {e}")
-        # 매 수집(약 10분마다) — since_id로 새 글만 읽어서 비용 적음. 매체 콘텐츠는 빨리 퍼 나르는 게 중요
-        if cfg["x_media"] and (not mst.get("at") or now - datetime.fromisoformat(mst["at"]) >= timedelta(minutes=8)):
+        # 30분마다(x_slow) — since_id로 새 글만
+        if cfg["x_media"] and x_slow and (not mst.get("at") or now - datetime.fromisoformat(mst["at"]) >= timedelta(minutes=8)):
             base = "(\"A2O SOUL\" OR A2OSOUL OR A2O_SOUL OR 에이투오소울 OR \"에이투오 소울\") "
             live = [v["handle"] for v in cfg["x_media"] if v["handle"] not in (mst.get("missing") or [])]
             groups, cur = [], []
@@ -1964,42 +1966,44 @@ def collect(cfg, rescan=False):
             if hits:
                 announce.run(hits, store, today, kst_datetime, official_extract, limit)
             print(f"[투표 이미지] 투표 앱 새 글 중 이미지에 A2O SOUL {len(hits)}개")
-        # 팬 계정(정보 계정) — 일정·투표 후보만 뽑아 전부 '확인 필요' 이슈로 (사이트에 바로 반영 안 함, 새 글 피드에도 안 섞음)
+        # 팬 계정(정보 계정) + 음원 총공팀 — 타임라인을 계정마다 부르지 않고 from: 검색 한 번으로 (30분마다)
+        #   팬 계정: 일정·투표 후보만 뽑아 전부 '확인 필요' 이슈로 (사이트에 바로 반영 안 함, 새 글 피드에도 안 섞음)
+        #   총공팀: 최근 글 보관 (총공 일정은 build에서 글을 읽어 만듦)
         fstate = store.setdefault("x_fans", {})
-        for username in cfg["x_fans"]:
-            st = fstate.setdefault(username, {})
-            try:
-                if not st.get("id"):  # setdefault는 인자를 매번 계산해서 사용자 조회($0.01)가 매번 나갔음
-                    st["id"] = xposts.user_id(username)
-                posts = xposts.fetch_posts(st["id"], username, since_id=st.get("since_id"))
-            except Exception as e:  # noqa: BLE001
-                print(f"[공지] X 팬 계정 @{username} 조회 실패: {e}")
-                continue
-            print(f"[공지] X 팬 계정 @{username} 새 글 {len(posts)}개")
-            if posts:
-                st["since_id"] = max(posts, key=lambda p: int(p["tweet_id"]))["tweet_id"]
-                for xp in posts:
-                    xp["id"] = "xf:" + xp["tweet_id"]
-                announce.run(posts, store, today, kst_datetime, fan_extract, limit)
-        # 음원 총공팀 — 최근 글 보관 (총공 일정은 build에서 글을 읽어 만듦)
         sst = store.setdefault("x_stream", {})
-        for username in cfg["x_stream"]:
-            st = sst.setdefault(username, {})
+        fans_l = {u.lower() for u in cfg["x_fans"]}
+        stream_l = {u.lower() for u in cfg["x_stream"]}
+        tl = store.setdefault("x_tl", {})
+        if x_slow and (fans_l or stream_l):
+            if not tl.get("since_id"):  # 처음: 계정별로 저장해 둔 since_id 중 가장 오래된 것부터
+                olds = [st_.get("since_id") for st_ in list(fstate.values()) + list(sst.values()) if isinstance(st_, dict) and st_.get("since_id")]
+                if olds:
+                    tl["since_id"] = min(olds, key=int)
+            handles = list(cfg["x_fans"]) + list(cfg["x_stream"])
             try:
-                if not st.get("id"):  # setdefault는 인자를 매번 계산해서 사용자 조회($0.01)가 매번 나갔음
-                    st["id"] = xposts.user_id(username)
-                posts = xposts.fetch_posts(st["id"], username, since_id=st.get("since_id"), first_limit=30)
+                got_t = xposts.search_posts(f"({' OR '.join('from:' + h for h in handles)}) -is:retweet -is:reply",
+                                            since_id=tl.get("since_id"), max_results=100, media=True)
             except Exception as e:  # noqa: BLE001
-                print(f"[총공] X @{username} 조회 실패: {e}")
-                continue
-            print(f"[총공] X @{username} 새 글 {len(posts)}개")
-            if posts:
-                st["since_id"] = max(posts, key=lambda p: int(p["tweet_id"]))["tweet_id"]
-                keep = {p_["tweet_id"]: p_ for p_ in st.get("posts") or []}
-                for xp in posts:
-                    keep[xp["tweet_id"]] = {"tweet_id": xp["tweet_id"], "caption": xp["caption"][:1500], "timestamp": xp.get("timestamp"),
-                                            "permalink": xp["permalink"], "images": (xp.get("images") or [])[:1]}
-                st["posts"] = sorted(keep.values(), key=lambda p_: int(p_["tweet_id"]), reverse=True)[:40]
+                got_t = None
+                print(f"[공지] X 팬 정보·총공팀 검색 실패: {e}")
+            if got_t:
+                tl["since_id"] = max(got_t, key=lambda p: int(p["tweet_id"]))["tweet_id"]
+                fposts = [dict(xp, id="xf:" + xp["tweet_id"]) for xp in got_t if xp["author"].lower() in fans_l]
+                if fposts:
+                    announce.run(fposts, store, today, kst_datetime, fan_extract, limit)
+                for username in cfg["x_stream"]:
+                    mine = [xp for xp in got_t if xp["author"].lower() == username.lower()]
+                    if not mine:
+                        continue
+                    st = sst.setdefault(username, {})
+                    keep = {p_["tweet_id"]: p_ for p_ in st.get("posts") or []}
+                    for xp in mine:
+                        keep[xp["tweet_id"]] = {"tweet_id": xp["tweet_id"], "caption": xp["caption"][:1500], "timestamp": xp.get("timestamp"),
+                                                "permalink": xp["permalink"], "images": (xp.get("images") or [])[:1]}
+                    st["posts"] = sorted(keep.values(), key=lambda p_: int(p_["tweet_id"]), reverse=True)[:40]
+                    st["since_id"] = max(mine, key=lambda p: int(p["tweet_id"]))["tweet_id"]
+            if got_t is not None:
+                print(f"[공지] X 팬 정보·총공팀 새 글 {len(got_t)}개")
     elif cfg["x"]:
         print("[공지] X_BEARER_TOKEN 없음 — X 건너뜀")
     save_json("announcements.json", store)
