@@ -314,6 +314,15 @@ def candidates(dash, site, now):
                          "card": card, "url": site + "#cheer", "auto": True, "draft_only": True}))
     if now < datetime.fromisoformat(APOLOGY_UNTIL):
         out.append(("sorry|video|2026-12-10", "video", "apology", {"url": site, "no_draft": True}))
+    # Spotify 곡별 하루 재생 — 크게 오른 날만 (합계 +10%·곡 최고 기록·누적 500만 단위 돌파), 카드 이미지가 만들어진 뒤에 (12/10 수집분부터)
+    try:
+        import spotify as _sp
+        sph = _sp.highlight()
+    except Exception:  # noqa: BLE001
+        sph = None
+    if sph and sph["day"] >= "2026-12-10" and (now.date() - datetime.strptime(sph["day"], "%Y-%m-%d").date()).days <= 1 \
+            and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / sph["card"]).exists():
+        out.append((f"sp|{sph['day']}", "notice", "spotify", {**sph, "url": site + "#cheer", "auto": True, "draft_only": True}))
     nowh = chk[:13].replace("T", " ")
     for chart, by in hist.items():
         for song, hours in by.items():
@@ -537,7 +546,7 @@ SONG_TAGS = {"Dancing in the Dark": "#Dancing_in_the_Dark", "SUPERSTAR": "#SUPER
 ACTIVE_TAG = "#Dancing_in_the_Dark"  # 지금 활동곡 — 모든 초안에 항상 (활동이 바뀌면 고치기)
 LIVE_POST = re.compile(r"생방송|본방|ON\s?AIR|LIVE|잠시 후|곧 (?:시작|만나)|지금 (?:바로|방송)", re.I)
 VIDEO_WAIT = 30  # 새 영상 트윗 대기(분) — 그사이 공식·매체 글이 나오면 그 글 리트윗으로 대신 (X: 링크 글 $0.20 > 리트윗)
-NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views", "radio", "itunes"}  # 생일·차트 요약·차트 진입
+NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views", "radio", "itunes", "spotify"}  # 생일·차트 요약·차트 진입
 MS_ABBR = {"Dancing in the Dark": "DITD"}  # 조회수 돌파 해시태그 (팬덤에서 쓰는 형식: #DITD_5M)
 ERA_TAGS = "#SUPERSTAR #ZalphaPop"  # 지금 활동(앨범·레이블) — 280자 넘으면 빠짐
 # 확실한 정보라 확인 없이 바로 올리는 종류 (일정·생일·조회수처럼 데이터에서 그대로 나오는 것)
@@ -627,6 +636,22 @@ def tweet_text(kind, data):
         mv = f" (▲{up})" if up and up > 0 else f" (▼{-up})" if up and up < 0 else ""
         en = {"peak": f"🔥 {t_} {ko_chart} {p_}위 최고 순위{mv}", "rise": f"📈 {t_} {ko_chart} {p_}위{mv}", "new": f"🆕 {t_} {ko_chart} {p_}위 첫 진입",
               "re": f"↩️ {t_} {ko_chart} {p_}위 재진입", "no1": f"🥇 {t_} 아이튠즈 1위 · {ko_chart} {p_}위"}[r]  # 영어 줄 자리에 한국어 (길면 이 줄부터 빠짐)
+    elif kind == "spotify":  # Spotify 하루 재생 — 해외 팬 대상이라 영어 먼저, 한국어 한 줄 (표는 이미지에)
+        url = data["url"]
+        r, lb = data["reasons"], data["label"]
+        if "ms" in r:
+            s_, n_ = data["ms"][0]
+            title = f'🎉 "{s_}" surpasses {n_ // 1_000_000}M streams on Spotify'
+            en = f"🎉 {s_} 스포티파이 누적 {n_ // 10000:,}만 회 돌파"
+        elif "best" in r:
+            s_ = data["best"][0]
+            v_ = next(x["daily"] for x in data["rows"] if x["song"] == s_)
+            title = f'🔥 "{s_}" hits a new daily high on Spotify — {v_:,} streams ({lb})'
+            en = f"🔥 {s_} 스포티파이 하루 재생 최고 기록 {v_:,}회"
+        else:
+            title = f"📈 A2O SOUL earned {data['total']:,} streams on Spotify ({lb}) [+{data['pct']:.2f}%]"
+            en = f"📈 스포티파이 하루 재생 {data['total']:,}회 (+{data['pct']:.2f}%)"
+        body = f'"{data["top"]}" saw the biggest rise — +{data["top_pct"]:.2f}%' if data["top_pct"] > 0 and "ms" not in r and data["top"] not in (data.get("best") or [])[:1] else ""
     elif kind == "chart_day":  # 하루 한 번 차트 요약 — 국내 차트라 한국어만. 어제 하루(0~23시) 최고 순위만 (어제 기록이 없을 때만 9시 순위)
         url = data["url"]
         mv_ = lambda r, prev: "" if prev is None else f" (▲{prev - r})" if prev > r else f" (▼{r - prev})" if prev < r else " (-)"
@@ -782,7 +807,7 @@ def tweet_image(kind, data, site):
         name = data.get("card")
     elif kind == "chart_day" and data.get("best"):
         name = chart_card_name(data["yd"])
-    elif kind == "itunes":
+    elif kind in ("itunes", "spotify"):
         name = data.get("card")
     elif kind == "views":
         m = re.search(r"(?:youtu\.be/|v=)([\w-]{11})", data.get("url") or "")
