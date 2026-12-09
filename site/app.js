@@ -9,7 +9,7 @@ const pref = {
 // 오늘 할 일 체크 (이 기기에만, KST 날짜 바뀌면 새로) — 응원 탭·한눈에 탭이 같이 씀
 const kstDay = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const todoDone = () => { const s = pref.get("todo", {}); return s.day === kstDay() ? s.done || {} : {}; };
-const todoMark = (k, on) => { const d = todoDone(); if (on) d[k] = 1; else delete d[k]; pref.set("todo", { day: kstDay(), done: d }); };
+const todoMark = (k, on) => { const d = todoDone(); if (on) d[k] = 1; else delete d[k]; pref.set("todo", { day: kstDay(), done: d }); if (on && window.pushNudge) window.pushNudge(); };
 const LANG = (() => {
   try {
     const q = new URLSearchParams(location.search).get("lang");  // 공유 링크 ?lang=en 등
@@ -3816,6 +3816,24 @@ if ("serviceWorker" in navigator) {
         $("pushBody").replaceChildren(...body);
       };
       btn.onclick = () => { render(); dlg.showModal(); };
+      // 알림 권유: 할 일 체크·투표하러 가기를 누른 직후 (필요를 느낀 순간) 아래에 작게 — 구독 안 한 기기만, 한 번 보면 그 방문엔 다시 안 뜨고, '괜찮아요'면 7일 동안 안 뜸
+      let nudged = false;
+      window.pushNudge = async () => {
+        if (nudged || document.querySelector(".push-nudge")) return;
+        if (Date.now() - pref.get("pushNudgeOff", 0) < 7 * 864e5) return;
+        if (supported && Notification.permission === "denied") return;
+        if (await getSub().catch(() => null)) return;
+        nudged = true;
+        const yes = el("button", { type: "button", class: "install" }, `🔔 ${t("pn_yes")}`);
+        const no = el("button", { type: "button", class: "pn-no" }, t("pn_no"));
+        const bar = el("div", { class: "push-nudge", role: "dialog", "aria-label": t("push_title") },
+          el("p", {}, el("b", {}, t("pn_title")), el("span", {}, t("pn_desc"))), el("div", { class: "pn-act" }, no, yes));
+        const close = () => { bar.classList.remove("on"); setTimeout(() => bar.remove(), 250); };
+        yes.onclick = () => { close(); btn.click(); };
+        no.onclick = () => { pref.set("pushNudgeOff", Date.now()); close(); };
+        setTimeout(() => { document.body.append(bar); requestAnimationFrame(() => bar.classList.add("on")); }, 700);  // 투표 링크가 새 탭으로 열린 뒤 돌아왔을 때 보이게
+      };
+      document.addEventListener("click", (e) => { if (e.target.closest(".vr-go, .vote-go, .vt-go")) window.pushNudge(); });
       $("pushClose").onclick = () => dlg.close();
       dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
     }
