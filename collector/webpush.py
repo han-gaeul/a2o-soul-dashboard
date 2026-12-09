@@ -180,7 +180,12 @@ def candidates(dash, site, now):
         end, start = _kst(v["end"]), _kst(v.get("start") or v["end"])
         if start <= now and timedelta(0) < end - now <= timedelta(hours=3):
             name = " · ".join(x for x in [v.get("show"), v.get("title")] if x)
-            out.append((f"vt|{v['end']}|{name}", "vote", "vote",
+            # 카드 이미지는 수집 다음 단계(Vote cards)에서 만들어져서, 새 투표는 첫 수집 땐 아직 없음 → 링크 글로 나가던 문제
+            #   카드가 없으면 이번엔 건너뛰고 다음 수집(10분 뒤)에 이미지 글로 (마감 2시간 40분 전까지 없으면 링크 글로라도)
+            has_card = (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / vote_card_name(v)).exists()
+            if not has_card and end - now > timedelta(hours=2, minutes=40):
+                continue
+            out.append((f"vt|{v['end']}|{name}" + ("|img" if has_card else ""), "vote", "vote",
                         {"name": name, "t": v["end"][11:], "url": site + "#vote", "parts": [v.get("show"), v.get("title")], "tr": tr, "app": v.get("app") or "",
                          "card": vote_card_name(v)}))
     lives = (dash.get("info") or {}).get("show_live") or []
@@ -769,6 +774,9 @@ def _run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
     sent = set(state.get("sent") or [])
     first = "sent" not in state
     new = [c for c in cands if c[0] not in sent]
+    for c in new:  # 링크 글로 먼저 나간 투표를 이미지 글로 다시 만들 때(…|img) — 알림은 이미 보냈으니 초안만
+        if c[2] == "vote" and c[0].endswith("|img") and c[0][:-4] in sent:
+            c[3]["draft_only"] = True
     # 새 영상 제목이 바뀜(같은 영상, 다른 키): 옛 예약이 아직 안 올라갔으면 취소하고 새 제목으로 다시 예약, 이미 올라갔으면 새 것은 버림
     for c in [c for c in new if c[0].startswith("vd|") and c[0].count("|") == 2]:
         vid = c[0].split("|")[1]
