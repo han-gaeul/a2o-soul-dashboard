@@ -6259,6 +6259,7 @@
    "aliases": [],
    "birth_year": 2007,
    "birthday": "04-07",
+   "birthday_tags": {},
    "career": [
     "창원 TNS보컬댄스학원 출신",
     "비공개 연습생으로 데뷔"
@@ -6543,6 +6544,7 @@
    "aliases": [],
    "birth_year": 2007,
    "birthday": "07-30",
+   "birthday_tags": {},
    "career": [
     "EXPG STUDIO 오사카 출신",
     "키즈·틴즈 댄스 배틀 'THE FUTURE' 키즈 부문 준우승 2회, 그랜드 챔피언 대회 키즈 부문 우승",
@@ -6711,6 +6713,7 @@
    "aliases": [],
    "birth_year": 2008,
    "birthday": "01-01",
+   "birthday_tags": {},
    "career": [
     "경기소년소녀합창단 활동",
     "비공개 연습생으로 데뷔"
@@ -6913,6 +6916,7 @@
    "aliases": [],
    "birth_year": 2009,
    "birthday": "07-30",
+   "birthday_tags": {},
    "career": [
     "중국 댄스 방송 출연",
     "다수 댄스 대회 수상",
@@ -7209,6 +7213,7 @@
    "aliases": [],
    "birth_year": 2009,
    "birthday": "09-04",
+   "birthday_tags": {},
    "career": [
     "URIZIP KPOP ACADEMY 출신",
     "A2O Rookies LTB(2024.10~) → HTB(2025.2~)",
@@ -7578,6 +7583,7 @@
    ],
    "birth_year": 2009,
    "birthday": "11-09",
+   "birthday_tags": {},
    "career": [
     "A2O Rookies HTB '쥔린(JUNLIN)' (2025.2~)"
    ],
@@ -7779,6 +7785,7 @@
    "aliases": [],
    "birth_year": 2010,
    "birthday": "02-25",
+   "birthday_tags": {},
    "career": [
     "POWERVOCAL Star Incubating Center 출신",
     "비공개 연습생으로 데뷔"
@@ -7870,6 +7877,13 @@
    "aliases": [],
    "birth_year": 2010,
    "birthday": "12-10",
+   "birthday_tags": {
+    "2026": [
+     "HAPPYLUCIENDAY",
+     "세상을_비추는_루시엔",
+     "LUCIENS16THBIRTHDAY"
+    ]
+   },
    "career": [
     "AJS·REDSTAGE 아카데미 출신",
     "비공개 연습생으로 데뷔"
@@ -7975,6 +7989,7 @@
    ],
    "birth_year": 2011,
    "birthday": "02-10",
+   "birthday_tags": {},
    "career": [
     "키즈모델 활동",
     "댄스 보컬 아카데미 HIBEAT 출신",
@@ -8131,6 +8146,7 @@
    "aliases": [],
    "birth_year": 2011,
    "birthday": "07-08",
+   "birthday_tags": {},
    "career": [
     "태국어 더빙 아역 성우 — 디즈니 '엔칸토' 안토니오, '피노키오'(2022) 피노키오 등",
     "태국 One31 시트콤 'Ban Saran Land'(2018) 출연",
@@ -8238,6 +8254,7 @@
    "aliases": [],
    "birth_year": 2011,
    "birthday": "08-09",
+   "birthday_tags": {},
    "career": [
     "SM엔터테인먼트 아역 모델 선발대회 결선 진출",
     "영화 'The Marked Sheep'(2022) 조연",
@@ -8764,6 +8781,7 @@
    "aliases": [],
    "birth_year": 2011,
    "birthday": "11-05",
+   "birthday_tags": {},
    "career": [
     "A2O Rookies LTB (2025.8~)"
    ],
@@ -8891,6 +8909,7 @@
    ],
    "birth_year": 2012,
    "birthday": "01-06",
+   "birthday_tags": {},
    "career": [
     "A2O Rookies LTB 'JIAYI' (2024.10~)",
     "제트와 같은 댄스 스튜디오 출신으로 약 4년간 함께 연습"
@@ -9567,6 +9586,7 @@
    "aliases": [],
    "birth_year": 2012,
    "birthday": "03-27",
+   "birthday_tags": {},
    "career": [
     "A2O Rookies LTB (2024.10~)",
     "솔로 'Love Is Gone' Zal-Dance 영상(2025.4)"
@@ -10036,6 +10056,7 @@
    ],
    "birth_year": 2012,
    "birthday": "06-21",
+   "birthday_tags": {},
    "career": [
     "A2O Rookies LTB '한저(HANZE)' (2024.10~)",
     "솔로 'Palette' Zal-Dance 영상(2025.6)"
