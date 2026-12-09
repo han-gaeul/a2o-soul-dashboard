@@ -145,6 +145,8 @@ if ("serviceWorker" in navigator) {
   };
   // 긴 목록 접기: 앞의 n개만 보이고 '더 보기 (+k)' — 폰에서 세로로 너무 길어지지 않게
   const MOBILE = window.matchMedia("(max-width: 720px)").matches;
+  // 넓은 PC(1024px~): 왼쪽 세로 메뉴 · 1240px~: 한눈에 오른쪽 사이드바 (웹사이트처럼 3단)
+  const WIDE = window.matchMedia("(min-width: 1024px)").matches;
   // 음방 생방송 보는 곳 (info.yml show_live) — 제목에 방송 이름이 들어 있으면
   const liveFor = (text) => (data.info?.show_live || []).find((x) => String(text || "").includes(x.show));
   const liveLink = (text, cls = "live-link") => {
@@ -740,7 +742,8 @@ if ("serviceWorker" in navigator) {
     ].filter((x) => x[3]);
     $("quickLinks").replaceChildren(...chips.map(([ico, label, fn]) => { const b = el("button", { type: "button", class: "ql" }, `${ico} ${label}`); b.onclick = fn; return b; }));
     $("quickLinks").hidden = !chips.length;
-    if (!MOBILE && $("tabs") && chips.length <= 2) $("tabs").append($("quickLinks"));  // PC: 탭 줄 오른쪽(화면 스타일 왼쪽)으로 — 칩이 4개(한국어 외)면 탭 줄이 넘쳐서 홈에 그대로
+    // PC: 왼쪽 세로 메뉴(넓은 화면) 또는 탭 줄 오른쪽(중간 화면, 칩 2개일 때)으로 — 홈 줄 하나 덜 차지
+    if (!MOBILE && $("tabs") && (WIDE || chips.length <= 2)) $("tabs").append($("quickLinks"));
   }
   // 📖 스밍·투표 가이드 바로가기 (설문: 가이드 요청 많은데 응원 탭 안쪽이라 못 찾음) — 한 번 열어 보면 숨김
   if (false && $("guideLink")) {  // 홈 바로가기 칩(📖)으로 바꿈 — 예전 한 줄 안내는 안 씀
@@ -3809,6 +3812,37 @@ if ("serviceWorker" in navigator) {
     const mo = new MutationObserver(update);
     mo.observe(box, { attributes: true, attributeFilter: ["hidden"], subtree: true, childList: true });
     if ($("homeStyle")) new MutationObserver(update).observe($("homeStyle"), { childList: true });
+  }
+
+  // ---------- 넓은 PC 레이아웃: 왼쪽 세로 메뉴(로고·아이콘) + 한눈에 오른쪽 사이드바 ----------
+  {
+    const tabs = $("tabs");
+    if (tabs && !tabs.querySelector(".side-brand")) {
+      const IC = { overview: "🏠", notice: "📢", cheer: "💜", members: "👥", videos: "🎬", guide: "📖", community: "💬" };
+      tabs.querySelectorAll(":scope > a").forEach((a) => { const k = (a.getAttribute("href") || "").slice(1); if (IC[k]) a.prepend(el("span", { class: "side-ic", "aria-hidden": "true" }, IC[k])); });
+      tabs.prepend(el("a", { class: "side-brand", href: "#overview" }, "SOUL ", el("b", {}, "Tracker")));
+    }
+    // 한눈에: 오늘 카드·투표·다가오는 일정은 오른쪽 사이드바로 (창을 좁히면 제자리로)
+    const ov = document.querySelector('[data-tab="overview"]'), SIDE = ["todayBox", "voteHome", "eventsSection"];
+    const marks = new Map();
+    let grid = null;
+    const lay = () => {
+      const wide = window.matchMedia("(min-width: 1240px)").matches;
+      if (wide && !grid && ov) {
+        grid = el("div", { class: "pc-grid" });
+        const main = el("div", { class: "pc-main" }), side = el("aside", { class: "pc-side" });
+        for (const id of SIDE) { const n = $(id); if (!n) continue; const m = document.createComment(id); n.before(m); marks.set(id, m); side.append(n); }
+        main.append(...[...ov.childNodes].filter((n) => n.nodeType === 1 || n.nodeType === 8));
+        grid.append(main, side); ov.append(grid);
+      } else if (!wide && grid) {
+        const main = grid.querySelector(".pc-main");
+        ov.append(...main.childNodes);
+        for (const [id, m] of marks) { const n = $(id); if (n && m.parentNode) m.replaceWith(n); }
+        marks.clear(); grid.remove(); grid = null;
+      }
+    };
+    lay();
+    window.matchMedia("(min-width: 1240px)").addEventListener("change", lay);
   }
 
   // ---------- 🔍 사이트 안 검색 (멤버·영상·일정·투표·팬싸) — 띄어쓰기로 나눈 말이 다 들어간 것만 ----------
