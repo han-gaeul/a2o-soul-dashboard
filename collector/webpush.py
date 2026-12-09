@@ -237,19 +237,33 @@ def candidates(dash, site, now):
     # 국내 음원 차트 (collector/kcharts.py가 1시간마다 기록)
     kc = dash.get("kcharts") or {}
     chk = kc.get("checked") or ""
+    try:  # 1시간마다 기록한 차트 순위 {차트: {곡: {"YYYY-MM-DD HH": 순위}}}
+        hist = json.loads(KCHARTS.read_text()).get("ranks") or {} if KCHARTS.exists() else {}
+    except Exception:  # noqa: BLE001
+        hist = {}
     if chk[:10] == now.strftime("%Y-%m-%d") and 9 <= int(chk[11:13] or 0) and now.hour < 12:  # 하루 한 번 오전 차트 요약 (9시 기록 기준)
         rows = {}
         for sg in kc.get("songs") or []:
             for r in sg.get("ranks") or []:
                 if "주간" not in r["chart"]:
                     rows.setdefault(r["chart"], []).append((sg["song"], r["rank"], r.get("prev")))
-        if rows:
-            out.append((f"cd|{chk[:10]}", "notice", "chart_day", {"hour": int(chk[11:13]), "date": chk[:10], "rows": rows,
+        # 어제 하루 최고 순위 (9시엔 차트 밖인 날이 많아서) — 곡마다 최고 순위·차트에 있던 시간 수·그 전날 최고와 비교
+        yd = (now - timedelta(days=1)).strftime("%Y-%m-%d")
+        d2 = (now - timedelta(days=2)).strftime("%Y-%m-%d")
+        best = {}
+        for chart, by in hist.items():
+            if "주간" in chart:
+                continue
+            for song, hours in by.items():
+                yh = [r for h, r in hours.items() if h[:10] == yd]
+                if yh:
+                    ph = [r for h, r in hours.items() if h[:10] == d2]
+                    best.setdefault(chart, []).append((song, min(yh), len(yh), min(ph) if ph else None))
+        for v in best.values():
+            v.sort(key=lambda x: x[1])
+        if rows or best:
+            out.append((f"cd|{chk[:10]}", "notice", "chart_day", {"hour": int(chk[11:13]), "date": chk[:10], "yd": yd, "rows": rows, "best": best,
                                                                  "url": site + "#cheer", "draft_only": True}))
-    try:  # 차트 첫 진입 — 그 차트·곡의 기록이 지금 시각 하나뿐일 때
-        hist = json.loads(KCHARTS.read_text()).get("ranks") or {} if KCHARTS.exists() else {}
-    except Exception:  # noqa: BLE001
-        hist = {}
     nowh = chk[:13].replace("T", " ")
     for chart, by in hist.items():
         for song, hours in by.items():
@@ -542,15 +556,30 @@ def tweet_text(kind, data):
         links = [f"📺 생방송 {url}", f"💜 응원법·투표 {site_cheer}"]  # 방송 보기 + 사이트(응원법·투표) 링크 둘 다
         if not url or url.rstrip("/") == site_url.rstrip("/"):  # 생방송 링크를 모르면 (예: ENA TV) 사이트 링크만
             links = [f"💜 응원법·투표 {site_cheer}"]
-    elif kind == "chart_day":  # 하루 한 번 차트 요약 — 국내 차트라 한국어만
-        m_, d_ = int(data["date"][5:7]), int(data["date"][8:10])
-        title, body, url = f"📊 {m_}/{d_} {data['hour']}시 차트", "", data["url"]
+    elif kind == "chart_day":  # 하루 한 번 차트 요약 — 국내 차트라 한국어만. 어제 하루 최고 순위 + (있으면) 지금 9시 순위
+        url = data["url"]
+        mv_ = lambda r, prev: "" if prev is None else f" (▲{prev - r})" if prev > r else f" (▼{r - prev})" if prev < r else " (-)"
         lines = []
-        for chart, items in data["rows"].items():
-            lines.append(f"\n{chart}")
-            for song, r, prev in items:
-                mv = "" if prev is None else f" (▲{prev - r})" if prev > r else f" (▼{r - prev})" if prev < r else " (-)"
-                lines.append(f"{song} {r}위{mv}")
+        best = data.get("best") or {}
+        if best:
+            ym, yd_ = int(data["yd"][5:7]), int(data["yd"][8:10])
+            title = f"📊 {ym}/{yd_} 음원 차트 하루 최고 순위"
+            for chart, items in best.items():
+                lines.append(f"\n{chart}")
+                for song, r, n_h, prev in items:
+                    lines.append(f"{song} 최고 {r}위{mv_(r, prev)} · {n_h}시간 진입")
+            if data.get("rows"):
+                lines.append(f"\n지금 {data['hour']}시")
+                for chart, items in data["rows"].items():
+                    for song, r, prev in items:
+                        lines.append(f"{chart} {song} {r}위")
+        else:
+            m_, d_ = int(data["date"][5:7]), int(data["date"][8:10])
+            title = f"📊 {m_}/{d_} {data['hour']}시 차트"
+            for chart, items in data["rows"].items():
+                lines.append(f"\n{chart}")
+                for song, r, prev in items:
+                    lines.append(f"{song} {r}위{mv_(r, prev)}")
         body = "\n".join(lines).strip()
         links = [f"🎧 스밍 리스트 원클릭 담기 {url}"]
     elif kind == "stream":  # 멜론 등 국내 음원 차트라 영어 줄 없음
