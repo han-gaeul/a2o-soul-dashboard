@@ -727,6 +727,7 @@ if ("serviceWorker" in navigator) {
   };
   window.drawTodayNum = drawTodayNum;
   drawTodayNum();
+  if ($("todayBox")) $("todayBox").hidden = $("todaySum").hidden && $("todayNum").hidden;
   // 🔗 바로가기 칩 (설문: 가이드·멤버별 모음·번역·해외 팬 이벤트를 '있는데 못 찾음') — 항상 보이게 홈 위쪽에 한 줄
   if ($("quickLinks")) {
     const go = (hash, sec) => () => { location.hash = hash; if (sec) setTimeout(() => $(sec)?.scrollIntoView({ behavior: "smooth", block: "start" }), 150); };
@@ -3790,8 +3791,9 @@ if ("serviceWorker" in navigator) {
       const vis = [...box.children].filter((n) => !n.hidden);
       btn.hidden = !vis.length;
       if (!vis.length) { if (dlg.open) dlg.close(); return; }
-      btn.replaceChildren(el("span", { class: "tb-h" }, `📣 ${t("tips_n", { n: vis.length })}`),
-        el("span", { class: "muted small tb-sub" }, vis.map(TITLE).join(" · ")), el("span", { class: "ts-go" }, "›"));
+      // 홈 배너를 줄이려고 머리줄 아이콘으로 (📣 + 개수 뱃지)
+      btn.replaceChildren("📣", el("span", { class: "hb-l" }, ` ${t("tips_title").replace(/^\S+\s*/, "")}`), el("span", { class: "tips-n" }, String(vis.length)));
+      btn.title = vis.map(TITLE).join(" · ");
     };
     btn.onclick = () => dlg.showModal();
     $("tipsClose").onclick = () => dlg.close();
