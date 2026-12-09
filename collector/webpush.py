@@ -49,6 +49,21 @@ for _l, (_t, _b) in {"ko": ["🍱 오늘 뭐 먹지찬?", "점심 고민될 땐 
     if _l in MSG:
         MSG[_l].update(lunch=_t, lunch_body=_b)
 
+# 잘못 보낸 '새 영상' 알림 사과 (2026-12-10 팬 편집 영상 — 채널 이름 ENA 오인식) — 새 영상 알림 구독자에게 한 번만
+APOLOGY_UNTIL = "2026-12-10T03:00:00+09:00"
+APOLOGY = {
+    "ko": ("🙏 알림 정정", "방금 보낸 '새 영상' 알림은 공식 영상이 아니었어요. 잘못 보내서 죄송해요."),
+    "en": ("🙏 Correction", "The 'New video' alert we just sent was not an official video. Sorry for the mistake."),
+    "ja": ("🙏 お知らせの訂正", "先ほどの「新しい動画」通知は公式動画ではありませんでした。誤って送ってしまい申し訳ありません。"),
+    "zh": ("🙏 通知更正", "刚才发送的「新视频」通知并不是官方视频。误发了，非常抱歉。"),
+    "es": ("🙏 Corrección", "La alerta de 'Nuevo video' que enviamos no era un video oficial. Perdón por el error."),
+    "id": ("🙏 Koreksi", "Notifikasi 'Video baru' tadi bukan video resmi. Maaf atas kesalahannya."),
+    "th": ("🙏 แก้ไขการแจ้งเตือน", "การแจ้งเตือน 'วิดีโอใหม่' เมื่อสักครู่ไม่ใช่วิดีโอทางการ ขออภัยที่ส่งผิดพลาด"),
+    "pt": ("🙏 Correção", "O alerta de 'Novo vídeo' que enviamos não era um vídeo oficial. Desculpe pelo erro."),
+    "vi": ("🙏 Đính chính", "Thông báo 'Video mới' vừa rồi không phải video chính thức. Xin lỗi vì đã gửi nhầm."),
+    "fil": ("🙏 Pagtatama", "Hindi opisyal na video ang 'Bagong video' alert na naipadala namin. Pasensya na sa pagkakamali."),
+}
+
 
 def _b64u(b):
     return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
@@ -297,6 +312,8 @@ def candidates(dash, site, now):
                         {"kind": ikind, "title": re.sub(r"\s*-\s*(EP|Single)$", "", ititle, flags=re.I), "day": day, "pos": cur["pos"],
                          "up": (prev["pos"] - cur["pos"]) if prev else None, "reason": reason, "cc": cur.get("cc") or {}, "no1": no1,
                          "card": card, "url": site + "#cheer", "auto": True, "draft_only": True}))
+    if now < datetime.fromisoformat(APOLOGY_UNTIL):
+        out.append(("sorry|video|2026-12-10", "video", "apology", {"url": site, "no_draft": True}))
     nowh = chk[:13].replace("T", " ")
     for chart, by in hist.items():
         for song, hours in by.items():
@@ -505,6 +522,9 @@ def compose(kind, data, lang, group=None):
         return m["birthday"].format(name=name), m["birthday_body"].format(name=name), data["url"]
     if kind == "lunch":
         return m["lunch"], m["lunch_body"], data["url"]
+    if kind == "apology":
+        t, b = APOLOGY.get(lang) or APOLOGY["en"]
+        return t, b, data["url"]
     if kind == "video":
         body = data["title"] if not group or len(group) < 2 else m["video_more"].format(title=data["title"], n=len(group) - 1)
         return m["video"], body, data["url"]
