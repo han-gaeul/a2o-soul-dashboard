@@ -557,7 +557,7 @@ def tweet_text(kind, data):
         links = [f"📺 생방송 {url}", f"💜 응원법·투표 {site_cheer}"]  # 방송 보기 + 사이트(응원법·투표) 링크 둘 다
         if not url or url.rstrip("/") == site_url.rstrip("/"):  # 생방송 링크를 모르면 (예: ENA TV) 사이트 링크만
             links = [f"💜 응원법·투표 {site_cheer}"]
-    elif kind == "chart_day":  # 하루 한 번 차트 요약 — 국내 차트라 한국어만. 어제 하루 최고 순위 + (있으면) 지금 9시 순위
+    elif kind == "chart_day":  # 하루 한 번 차트 요약 — 국내 차트라 한국어만. 어제 하루(0~23시) 최고 순위만 (어제 기록이 없을 때만 9시 순위)
         url = data["url"]
         mv_ = lambda r, prev: "" if prev is None else f" (▲{prev - r})" if prev > r else f" (▼{r - prev})" if prev < r else " (-)"
         lines = []
@@ -577,11 +577,6 @@ def tweet_text(kind, data):
                                 runs.append(f"{st}시" if st == a else f"{st}~{a}시")
                                 st = b
                         lines.append(f"🕐 {' · '.join(runs)} 진입 ({len(hrs)}시간)")
-            if data.get("rows"):
-                lines.append(f"\n지금 {data['hour']}시")
-                for chart, items in data["rows"].items():
-                    for song, r, prev in items:
-                        lines.append(f"{chart} {song} {r}위")
         else:
             m_, d_ = int(data["date"][5:7]), int(data["date"][8:10])
             title = f"📊 {m_}/{d_} {data['hour']}시 차트"
