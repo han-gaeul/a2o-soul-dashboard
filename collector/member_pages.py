@@ -45,8 +45,10 @@ h1{margin:0;font-size:26px;line-height:1.25}h1 small{font-size:16px;color:var(--
 .facts{margin:6px 0 0;color:var(--muted);font-size:14px}.facts span+span::before{content:" · "}
 .go{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 16px;margin:0 0 14px}
 h2{font-size:17px;margin:0 0 10px}ul{margin:0;padding:0;list-style:none}
-.cams li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}.cams li:first-child{border-top:0}
-.cams a{flex:1;min-width:0;text-decoration:none;font-size:14.5px}.cams a b{font-weight:800}.cams a span{color:var(--muted);font-weight:600}.cams small{color:var(--muted);flex:none;font-size:13px}
+.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.cams a{display:block;text-decoration:none}.cams img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--line)}
+.ct{display:flex;flex-direction:column;gap:1px;margin-top:7px;font-size:14px;line-height:1.35}.ct b{font-weight:800}.ct span{color:var(--muted);font-weight:600}.ct small{color:var(--muted);font-size:12.5px}
+@media (max-width:520px){.cams{grid-template-columns:1fr 1fr;gap:12px}.ct{font-size:13px}}
 .tmi li{padding:6px 0;font-size:14.5px}.tmi li::before{content:"· ";color:var(--muted)}
 .mem{display:flex;flex-wrap:wrap;gap:6px}.mem a{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13.5px;text-decoration:none;font-weight:700}
 .mem a[aria-current]{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -72,8 +74,9 @@ def page(m, members, updated):
         return v.get("era") or "", where
     cam_li = "".join(
         f'<li><a href="https://www.youtube.com/watch?v={esc(v["id"])}" target="_blank" rel="noopener" title="{esc(v.get("title"))}">'
-        f'<b>{esc(cam_label(v)[0])}</b> <span>{esc(cam_label(v)[1])}</span></a>'
-        f'<small>{esc((v.get("published_at") or "")[:10][2:].replace("-", "."))} · {views(v.get("views"))}회</small></li>'
+        f'<img src="https://i.ytimg.com/vi/{esc(v["id"])}/mqdefault.jpg" alt="" loading="lazy" width="160" height="90">'
+        f'<span class="ct"><b>{esc(cam_label(v)[0])}</b><span>{esc(cam_label(v)[1])}</span>'
+        f'<small>{esc((v.get("published_at") or "")[:10][2:].replace("-", "."))} · {views(v.get("views"))}회</small></span></a></li>'
         for v in cams[:30])
     notes = [x for x in m.get("notes") or [] if x]
     cur = ' aria-current="page"'
