@@ -2984,7 +2984,7 @@ if ("serviceWorker" in navigator) {
     if (next.length && isFinite(minD)) {
       // 생일 당일이 아니면 큰 카드 대신 '오늘' 카드 맨 위 한 줄 (홈 배너 줄이기) — 누르면 그 멤버 창
       const row = el("button", { type: "button", class: "today-sum dd-row", id: "ddRow" },
-        el("span", { class: "ts-list" }, el("span", { class: "dd-ico" }, "🎂"), ...next.map((m) => el("span", { class: "tn-i" }, `${t("dd_bday", { name: m.name })} `, el("b", {}, minD === 1 ? t("bday_tmr") : `D-${minD}`)))),
+        el("span", { class: "ts-list" }, ...next.map((m) => el("span", { class: "tn-i dd-b" }, m.photo ? el("img", { class: "dd-face", src: m.photo, alt: "" }) : null, `🎂 ${t("dd_bday", { name: m.name })} `, el("b", {}, minD === 1 ? t("bday_tmr") : `D-${minD}`)))),
         el("span", { class: "ts-go" }, "›"));
       row.onclick = () => openMember(next[0]);
       $("todayBox")?.prepend(row);
