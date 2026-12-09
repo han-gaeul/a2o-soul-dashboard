@@ -23,7 +23,7 @@ ITUNES = Path(__file__).resolve().parent.parent / "data" / "itunes.json"
 CC_EN = {"US": "US", "UK": "UK", "GB": "UK", "JP": "Japan", "ID": "Indonesia", "TH": "Thailand", "PH": "Philippines", "MY": "Malaysia", "SG": "Singapore", "HK": "Hong Kong", "TW": "Taiwan", "VN": "Vietnam", "BR": "Brazil", "MX": "Mexico", "FR": "France", "DE": "Germany", "CA": "Canada", "AU": "Australia", "IN": "India"}
 
 MSG = {
-    "ko": {"views": "🎉 {name} MV {n}뷰 돌파!", "subs": "🎉 유튜브 구독자 {n} 돌파!", "birthday": "🎂 오늘은 {name} 생일", "birthday_body": "{name}의 생일을 축하합니다!", "chart_new": "📈 {service} 진입!", "chart_up": "🚀 {service} 급상승", "chart_new_body": "{song} {rank}위", "chart_up_body": "{song} {rank}위 (↑{n})", "nominee": "🏆 에투소 {show} 1위 후보!", "nominee_body": "{t} 생방송 투표 많은 참여 부탁드립니다", "ev_show": "{show} 출연", "show_now": "🔴 지금 생방송 중", "notice": "📢 새 공지", "prerec": "🎙 사녹 신청 곧 시작", "vote": "🗳 투표 마감 임박", "vote_body": "{name} — {t} 마감",
+    "ko": {"views": "🎉 {name} MV {n}뷰 돌파!", "subs": "🎉 유튜브 구독자 {n} 돌파!", "birthday": "🎂 오늘은 {name} 생일", "birthday_body": "{name}의 생일을 함께 축하해요!", "chart_new": "📈 {service} 진입!", "chart_up": "🚀 {service} 급상승", "chart_new_body": "{song} {rank}위", "chart_up_body": "{song} {rank}위 (↑{n})", "nominee": "🏆 에투소 {show} 1위 후보!", "nominee_body": "{t} 생방송 투표로 1위 만들어요", "ev_show": "{show} 출연", "show_now": "🔴 지금 생방송 중", "notice": "📢 새 공지", "prerec": "🎙 사녹 신청 곧 시작", "vote": "🗳 투표 마감 임박", "vote_body": "{name} — {t} 마감",
            "show": "📺 곧 시작", "show_body": "{t} {name}", "video": "🎬 새 영상", "video_more": "{title} 외 {n}개"},
     "en": {"views": "🎉 {name} MV hit {n} views!", "subs": "🎉 {n} YouTube subscribers!", "birthday": "🎂 Happy birthday, {name}!", "birthday_body": "Today is {name}'s birthday — celebrate together!", "chart_new": "📈 Entered {service}!", "chart_up": "🚀 Rising on {service}", "chart_new_body": "{song} #{rank}", "chart_up_body": "{song} #{rank} (↑{n})", "nominee": "🏆 A2O SOUL is a #1 nominee on {show}!", "nominee_body": "Live vote at {t} KST — let's win", "ev_show": "On {show}", "show_now": "🔴 Live now", "notice": "📢 New notice", "prerec": "🎙 Pre-recording sign-up opens soon", "vote": "🗳 Vote closing soon", "vote_body": "{name} — ends {t} KST",
            "show": "📺 Starting soon", "show_body": "{t} KST {name}", "video": "🎬 New video", "video_more": "{title} +{n} more"},
@@ -45,7 +45,7 @@ MSG = {
 
 
 # 오늘 뭐 먹지찬 점심 알림 (lunch 주제를 고른 사람만)
-for _l, (_t, _b) in {"ko": ["🍱 오늘 뭐 먹지찬?", "점심 메뉴가 고민될 때 식권 한 장으로 골라 드립니다"], "en": ["🍱 What should we eat today?", "Can't decide on lunch? Pull a meal ticket"], "ja": ["🍱 今日なに食べよう？", "お昼に迷ったら食券を一枚引いてみて"], "zh": ["🍱 今天吃什么？", "午饭纠结时抽一张餐券吧"], "es": ["🍱 ¿Qué comemos hoy?", "¿No sabes qué almorzar? Saca un ticket"], "id": ["🍱 Makan apa hari ini?", "Bingung makan siang? Ambil satu tiket makan"], "th": ["🍱 วันนี้กินอะไรดี?", "คิดไม่ออกว่าจะกินอะไร ลองสุ่มคูปองอาหารสักใบ"], "pt": ["🍱 O que vamos comer hoje?", "Sem ideia para o almoço? Tire um ticket"], "fil": ["🍱 Ano kakainin natin ngayon?", "Hindi makapili ng lunch? Bumunot ng meal ticket"], "vi": ["🍱 Hôm nay ăn gì đây?", "Phân vân bữa trưa? Rút thử một phiếu ăn"]}.items():
+for _l, (_t, _b) in {"ko": ["🍱 오늘 뭐 먹지찬?", "점심 고민될 땐 식권 한 장 뽑아 봐요"], "en": ["🍱 What should we eat today?", "Can't decide on lunch? Pull a meal ticket"], "ja": ["🍱 今日なに食べよう？", "お昼に迷ったら食券を一枚引いてみて"], "zh": ["🍱 今天吃什么？", "午饭纠结时抽一张餐券吧"], "es": ["🍱 ¿Qué comemos hoy?", "¿No sabes qué almorzar? Saca un ticket"], "id": ["🍱 Makan apa hari ini?", "Bingung makan siang? Ambil satu tiket makan"], "th": ["🍱 วันนี้กินอะไรดี?", "คิดไม่ออกว่าจะกินอะไร ลองสุ่มคูปองอาหารสักใบ"], "pt": ["🍱 O que vamos comer hoje?", "Sem ideia para o almoço? Tire um ticket"], "fil": ["🍱 Ano kakainin natin ngayon?", "Hindi makapili ng lunch? Bumunot ng meal ticket"], "vi": ["🍱 Hôm nay ăn gì đây?", "Phân vân bữa trưa? Rút thử một phiếu ăn"]}.items():
     if _l in MSG:
         MSG[_l].update(lunch=_t, lunch_body=_b)
 
@@ -587,8 +587,8 @@ def tweet_text(kind, data):
             at = f"({hk(a)}~{(int(b[:2]) % 12 or 12) if b else ''}시)" if b else f"({hk(a)})"
         else:
             at = ""
-        txt = (f"📻 {when} {data.get('station', '')} '{data.get('program', '')}'{at}에서 A2O SOUL '{song}'{_josa(song, '이', '가')} 선곡되었습니다!\n"
-                f"라디오에서 더 자주 들을 수 있도록 신청곡 많이 부탁드립니다 💜\n"
+        txt = (f"📻 {when} {data.get('station', '')} '{data.get('program', '')}'{at}에서 A2O SOUL '{song}'{_josa(song, '이', '가')} 선곡되었어요!\n"
+                f"라디오에서 더 자주 들을 수 있게 신청곡 많이 보내 주세요 💜\n"
                 f"✉️ 신청 방법: SOUL Tracker 응원 탭 → 응원 가이드\n\n"
                 f"#A2OSOUL #A2O_SOUL #에이투오소울 #에투소 #{re.sub(r'[^0-9A-Za-z가-힣]', '', song)}")
         return txt if x_weight(txt) <= 280 else txt.replace(' #A2O_SOUL', '')  # 곡·프로그램 이름이 길면 태그 하나 빼기
@@ -600,10 +600,10 @@ def tweet_text(kind, data):
         show = mm.group(1) if mm else data["name"]
         show_en = (((data.get("tr") or {}).get(show) or {}).get("en")) or show
         if data.get("soon"):
-            title, body = f"⏰ 곧 {show} 생방송!", f"{data['t']} 시작 — A2O SOUL 무대 많은 시청 부탁드립니다 💜"
+            title, body = f"⏰ 곧 {show} 생방송!", f"{data['t']} 시작 — A2O SOUL 무대 함께 봐요 💜"
             en = f"⏰ {show_en} starts soon ({data['t']} KST)"
         else:
-            title, body = f"🔴 지금 {show} 생방송 중!", "A2O SOUL 무대 많은 시청 부탁드립니다 💜"
+            title, body = f"🔴 지금 {show} 생방송 중!", "A2O SOUL 무대 같이 봐요 💜"
             en = f"🔴 {show_en} is LIVE now — watch A2O SOUL!"
         url = data["url"]
         site_cheer = "https://a2osoul-tracker.com/#cheer"
@@ -671,9 +671,9 @@ def tweet_text(kind, data):
         when = f"{data['t']}~{data['end']}" if data.get("end") else data["t"]
         if data.get("now"):
             until = f" (~{data['end']})" if data.get("end") else ""
-            title, body, url = f"🔴 지금 {data['name']} 진행 중!{until}", "함께 스밍 부탁드립니다 💜", data["url"]
+            title, body, url = f"🔴 지금 {data['name']} 진행 중!{until}", "같이 스밍해요 💜", data["url"]
         else:
-            title, body, url = f"📢 오늘 {when} {data['name']}!", "시간 맞춰 함께 스밍 부탁드립니다 💜", data["url"]
+            title, body, url = f"📢 오늘 {when} {data['name']}!", "시간 맞춰 같이 스밍해요 💜", data["url"]
         links = [f"🎧 플레이리스트 원클릭 담기 {url}"]
         quote = data.get("post") or ""  # 총공팀 공지는 인용으로
     elif kind == "collab":  # 해외 팬 콜라보 (스테이션헤드 등) — 해외 팬 대상이라 영어 줄 포함
@@ -685,10 +685,10 @@ def tweet_text(kind, data):
         what = data["name"].replace("스테이션헤드", "Stationhead").replace("콜라보", "collab").replace("합동 스밍", "streaming party")
         if data.get("now"):
             until = f" (~{data['end']})" if data.get("end") else ""
-            title, body = f"🔴 지금 {ko_w}{data['name']} 진행 중!{until}", "함께 감상 부탁드립니다 💜"
+            title, body = f"🔴 지금 {ko_w}{data['name']} 진행 중!{until}", "같이 들어요 💜"
             en = f"🔴 {what}{en_w} is ON now (until {data['end_real']} KST)!"
         else:
-            title, body = f"📢 오늘 {when} {ko_w}{data['name']}!", "시간 맞춰 함께 감상 부탁드립니다 💜"
+            title, body = f"📢 오늘 {when} {ko_w}{data['name']}!", "시간 맞춰 같이 들어요 💜"
             en = f"📢 {what}{en_w} — {when} KST, join us!"
         url = data["post"] or site_url
         links = [f"🎧 참여 {url}"]
@@ -705,7 +705,7 @@ def tweet_text(kind, data):
     if kind == "birthday":
         # 팬덤 생일 해시태그(members.yml birthday_tags, 그해 것)가 있으면 그걸로, 없으면 #Happy이름Day
         bt = " ".join("#" + t for t in data.get("tags") or []) or f"#Happy{re.sub(r'[^A-Za-z0-9]', '', data['name'])}Day"
-        body = f"{data['ko']}의 생일을 축하합니다 💜"
+        body = f"{data['ko']}의 생일을 함께 축하해요 💜"
     tags = TAGS if kind != "birthday" else f"{bt}\n{TAGS}"  # 생일 태그를 해시태그 맨 앞 줄에
     text_all = f"{title} {body} {data.get('name', '')} {data.get('title', '')}"
     song = " ".join(t for k, t in SONG_TAGS.items() if k.lower() in text_all.lower() and t not in ERA_TAGS and t != ACTIVE_TAG)
@@ -830,7 +830,7 @@ def posted_alert(push, priv):
     if not notes:
         return
     print(f"[트윗] 자동으로 올린 글 {len(notes)}개 → 관리자 알림")
-    title = "⚡ 트윗을 자동으로 올렸습니다" + (f" ({len(notes)}개)" if len(notes) > 1 else "")
+    title = "⚡ 트윗 자동으로 올렸어요" + (f" ({len(notes)}개)" if len(notes) > 1 else "")
     alert_admin(push["api"], priv, title, "\n".join(n.get("text") or "" for n in notes[-3:]), tag="tweet-posted")
 
 
