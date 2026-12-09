@@ -2403,6 +2403,8 @@ def build(cfg):
                            # 최신순: signature_sources의 date가 늦은 것부터, 날짜 없는 것(처음 올린 서명)은 맨 뒤
                            for label, rel in sorted(auto["signs"], key=lambda x: str((sign_src.get(x[0]) or {}).get("date") or ""), reverse=True)],
             "birthday": str(m.get("birthday") or ""),
+            "birthday_tags": {str(y): [re.sub(r"\s+", "", str(t)).lstrip("#") for t in (ts or []) if str(t).strip()]
+                              for y, ts in (m.get("birthday_tags") or {}).items()},
             "mbti": str(m.get("mbti") or ""),
             "real_name": str(m.get("real_name") or ""),
             "drawings": [{"src": local_img(x.get("src")), **{k: str(x[k]) for k in ("label", "url") if x.get(k)}}
