@@ -1729,3 +1729,15 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 .pc-side #eventsSection .sec-head h2 { font-size: 17px; }
 .pc-side .ev-view { font-size: 12.5px; padding: 5px 10px; white-space: nowrap; }
 .pc-side .wi-l { display: none; }
+
+/* 현황: iTunes 전 세계 순위 */
+.it-list { display: flex; flex-direction: column; gap: 10px; }
+.it-row { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.it-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.it-p { font-size: 20px; font-weight: 900; }
+.it-h .up, .it-h .down { font-weight: 800; font-size: 13px; }
+.it-h .down { color: var(--hot); }
+.it-tt { font-weight: 700; }
+.it-cc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.it-c { background: var(--chip); color: var(--chip-fg); border-radius: 999px; padding: 3px 9px; font-size: 12.5px; font-weight: 700; }
+.it-c.one { background: #ffd54a; color: #5a3d00; }
