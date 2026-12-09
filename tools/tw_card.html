@@ -46,6 +46,15 @@
     border: 10px solid rgba(255,255,255,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .clock b { font-size: 112px; font-weight: 900; letter-spacing: -.03em; line-height: 1; }
   .clock span { font-size: 34px; font-weight: 800; opacity: .9; margin-top: 10px; }
+  /* 시간대별 차트 순위 (?kind=chart) */
+  body.chart { background: linear-gradient(125deg, #f3efff 0%, #ffeaf4 100%); }
+  .chart .left { top: 46px; bottom: auto; justify-content: flex-start; gap: 6px; width: 1040px; }
+  .chart .kicker { font-size: 22px; letter-spacing: .08em; }
+  .chart .big { font-size: 56px; white-space: nowrap; }
+  .chart .big small { font-size: 30px; font-weight: 800; margin-left: 10px; color: #6c4cf5; }
+  .chart .sub { font-size: 24px; color: #5b4f7a; }
+  .cg { position: absolute; left: 60px; right: 60px; top: 236px; height: 360px; }
+  .cg svg { width: 100%; height: 100%; overflow: visible; font-family: inherit; }
 </style></head>
 <body>
 <div class="conf" id="conf"></div>
@@ -58,7 +67,7 @@
   // 색종이
   const cols = kind === "views" ? ["#fff", "#ffd6f2", "#c9bcff"] : ["#a78bfa", "#f9a8d4", "#93c5fd", "#fcd34d", "#fff"];
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < (kind === "vote" ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
+  for (let i = 0; i < (kind === "vote" || kind === "chart" ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
     const c = document.createElement("i");
     Object.assign(c.style, { left: `${rnd() * 1200}px`, top: `${rnd() * 675}px`, background: cols[i % cols.length], transform: `rotate(${rnd() * 180}deg)` });
     conf.append(c);
@@ -94,6 +103,34 @@
     const mo = document.createElement("div"); mo.className = "mosaic";
     for (const src of (q.get("imgs") || "").split("|").filter(Boolean)) { const im = document.createElement("img"); im.src = src; mo.append(im); }
     document.body.append(mo);
+  } else if (kind === "chart") {  // ?kind=chart&date=12/8&chart=멜론 HOT100&song=SUPERSTAR&best=91&prev=94&h=9:99,14:94,16:99,…
+    const pts = (q.get("h") || "").split(",").filter(Boolean).map((x) => x.split(":").map(Number));  // [[시, 순위]]
+    const best = +q.get("best"), prev = q.get("prev") ? +q.get("prev") : null;
+    const mv = prev == null ? "🆕" : prev > best ? `▲${prev - best}` : prev < best ? `▼${best - prev}` : "-";
+    left.innerHTML = `<div class="kicker">📊 ${esc(q.get("date"))} · ${esc(q.get("chart"))} · 시간대별 순위</div>
+      <div class="big">${esc(q.get("song"))} 최고 ${best}위<small>${esc(mv)}</small></div>
+      <div class="sub">${pts.length}시간 차트 진입 · 1시간마다 기록 (KST)</div>`;
+    // 그래프: 가로 0~23시, 세로 순위(위가 높은 순위). 차트에 없던 시간은 비워 둠
+    const W = 1080, H = 360, L = 56, R = 10, T = 30, B = 44;
+    const rs = pts.map((p) => p[1]), lo = Math.max(1, Math.min(...rs) - 4), hi = Math.max(...rs) <= 100 ? Math.min(100, Math.max(...rs) + 3) : Math.max(...rs) + 3;  // TOP100 차트면 100위 아래로는 안 그림
+    const x = (h) => L + (h + .5) * (W - L - R) / 24, y = (r) => T + (r - lo) * (H - T - B) / Math.max(1, hi - lo);
+    let g = "";
+    for (let h = 0; h < 24; h++) {
+      const on = pts.some((p) => p[0] === h);
+      g += `<rect x="${x(h) - (W - L - R) / 48 + 2}" y="${T - 6}" width="${(W - L - R) / 24 - 4}" height="${H - T - B + 12}" rx="8" fill="${on ? "rgba(108,76,245,.08)" : "rgba(42,29,92,.035)"}"/>`;
+      if (h % 3 === 0 || on) g += `<text x="${x(h)}" y="${H - 12}" text-anchor="middle" font-size="18" font-weight="${on ? 800 : 600}" fill="${on ? "#2a1d5c" : "#9a90b8"}">${h}시</text>`;
+    }
+    for (const r of [lo, Math.round((lo + hi) / 2), hi]) g += `<text x="${L - 12}" y="${y(r) + 6}" text-anchor="end" font-size="17" fill="#9a90b8">${r}위</text><line x1="${L}" x2="${W - R}" y1="${y(r)}" y2="${y(r)}" stroke="rgba(42,29,92,.08)"/>`;
+    // 이어진 시간끼리만 선으로
+    let seg = [];
+    const flush = () => { if (seg.length > 1) g += `<polyline points="${seg.map((p) => `${x(p[0])},${y(p[1])}`).join(" ")}" fill="none" stroke="#6c4cf5" stroke-width="5" stroke-linejoin="round"/>`; seg = []; };
+    pts.forEach((p, i) => { if (i && p[0] !== pts[i - 1][0] + 1) flush(); seg.push(p); }); flush();
+    for (const [h, r] of pts) {
+      const top = r === best;
+      g += `<circle cx="${x(h)}" cy="${y(r)}" r="${top ? 13 : 9}" fill="${top ? "#e5484d" : "#6c4cf5"}" stroke="#fff" stroke-width="4"/>
+        <text x="${x(h)}" y="${y(r) - 20}" text-anchor="middle" font-size="${top ? 26 : 21}" font-weight="900" fill="${top ? "#e5484d" : "#2a1d5c"}">${r}</text>`;
+    }
+    const cg = document.createElement("div"); cg.className = "cg"; cg.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`; document.body.append(cg);
   }
 </script>
 </body></html>
