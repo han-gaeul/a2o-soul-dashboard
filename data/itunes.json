@@ -157,12 +157,24 @@
      "move": "+16",
      "peak": 7,
      "pos": 117
+    },
+    "2026-12-09": {
+     "cc": {
+      "HK": 163,
+      "ID": 37,
+      "PH": 186,
+      "TH": 7
+     },
+     "days": 26,
+     "move": "-44",
+     "peak": 7,
+     "pos": 161
     }
    }
   }
  },
  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3b/18/ab/3b18ab34-7d32-d62c-a1d5-c15352e3d6ab/888272192056_Cover.jpg/600x600bb.jpg",
  "backfilled_album": true,
- "checked": "2026-12-10T03:51+09:00",
+ "checked": "2026-12-10T06:51+09:00",
  "song": {}
 }
