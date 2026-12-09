@@ -66,6 +66,24 @@
   .it-cc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   .it-cc span { display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 7px 14px 7px 8px; font-size: 24px; font-weight: 800; color: #2a1d5c; box-shadow: 0 4px 12px rgba(42,29,92,.08); }
   .it-cc img { width: 34px; height: 24px; border-radius: 5px; object-fit: cover; }
+  /* Spotify 곡별 일간 재생 (?kind=spotify) */
+  body.spotify { background: linear-gradient(125deg, #eafbf1 0%, #efeaff 100%); }
+  .sp-art { position: absolute; left: 64px; top: 52px; width: 196px; height: 196px; border-radius: 20px; box-shadow: 0 16px 40px rgba(42,29,92,.25); object-fit: cover; background: #ddd; }
+  .spotify .left { left: 296px; width: 840px; top: 54px; bottom: auto; justify-content: flex-start; gap: 2px; }
+  .spotify .kicker { font-size: 22px; letter-spacing: .04em; color: #1a9a4a; }
+  .sp-big { font-size: 92px; font-weight: 900; line-height: 1.02; letter-spacing: -.03em; }
+  .sp-big small { font-size: 26px; font-weight: 800; color: #5b4f7a; margin-left: 10px; letter-spacing: 0; }
+  .sp-pct { display: inline-block; margin-left: 14px; font-size: 38px; font-weight: 900; vertical-align: 22px; letter-spacing: 0; }
+  .up { color: #1a9a4a; } .dn { color: #e5484d; }
+  .sp-tb { position: absolute; left: 64px; width: 1072px; top: 278px; border-collapse: collapse; background: rgba(255,255,255,.75); border-radius: 20px; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(42,29,92,.08); font-size: 25px; }
+  .sp-tb th { font-size: 17px; letter-spacing: .08em; color: #7a6f99; font-weight: 800; padding: 12px 20px 8px; text-align: right; }
+  .sp-tb td { padding: 9px 20px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; border-top: 1px solid rgba(42,29,92,.07); }
+  .sp-tb th:first-child, .sp-tb td:first-child { text-align: left; }
+  .sp-tb td:first-child { font-weight: 900; max-width: 430px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sp-tb tr.hot td { background: rgba(29,185,84,.12); }
+  .sp-tb tr.hot td:first-child::after { content: " 🔥"; }
+  .sp-tb td.d { font-weight: 900; color: #2a1d5c; }
 </style></head>
 <body>
 <div class="conf" id="conf"></div>
@@ -78,7 +96,7 @@
   // 색종이
   const cols = kind === "views" ? ["#fff", "#ffd6f2", "#c9bcff"] : ["#a78bfa", "#f9a8d4", "#93c5fd", "#fcd34d", "#fff"];
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < (["vote", "chart", "itunes"].includes(kind) ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
+  for (let i = 0; i < (["vote", "chart", "itunes", "spotify"].includes(kind) ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
     const c = document.createElement("i");
     Object.assign(c.style, { left: `${rnd() * 1200}px`, top: `${rnd() * 675}px`, background: cols[i % cols.length], transform: `rotate(${rnd() * 180}deg)` });
     conf.append(c);
@@ -142,6 +160,22 @@
         <text x="${x(h)}" y="${y(r) - 20}" text-anchor="middle" font-size="${top ? 26 : 21}" font-weight="900" fill="${top ? "#e5484d" : "#2a1d5c"}">${r}</text>`;
     }
     const cg = document.createElement("div"); cg.className = "cg"; cg.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`; document.body.append(cg);
+  } else if (kind === "spotify") {  // ?kind=spotify&date=Dec 7&art=…&total=427201&pct=11.38&rows=SUPERSTAR|13692635|140393|11630|9.03;…
+    const n = (v) => Number(v).toLocaleString("en-US"), sg = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + n(Math.abs(v));
+    const pc = (v) => `<span class="${v >= 0 ? "up" : "dn"}">${v >= 0 ? "▲" : "▼"}${Math.abs(v).toFixed(2)}%</span>`;
+    const rows = (q.get("rows") || "").split(";").filter(Boolean).map((r) => r.split("|"));
+    const hot = Math.max(...rows.map((r) => +r[4]));
+    const art = document.createElement("img"); art.className = "sp-art"; art.src = q.get("art") || ""; document.body.append(art);
+    const pt = +q.get("pct");
+    left.innerHTML = `<div class="kicker">🎧 Spotify Daily Streams · ${esc(q.get("date"))}</div>
+      <div class="sp-big">+${n(q.get("total"))}<span class="sp-pct">${pc(pt)}</span></div>
+      <div class="sub" style="font-size:24px;color:#5b4f7a">${rows.length} tracks total · ${sg(+q.get("chg"))} vs. day before</div>`;
+    const tb = document.createElement("table"); tb.className = "sp-tb";
+    tb.innerHTML = `<tr><th>TRACK</th><th>TOTAL</th><th>DAILY</th><th>CHANGE</th><th>%</th></tr>` + rows.map((r) =>
+      `<tr class="${+r[4] === hot && rows.length > 1 ? "hot" : ""}"><td>${esc(r[0])}</td><td>${n(r[1])}</td><td class="d">+${n(r[2])}</td>
+       <td class="${+r[3] >= 0 ? "up" : "dn"}">${sg(+r[3])}</td><td>${pc(+r[4])}</td></tr>`).join("");
+    document.body.append(tb);
+    document.querySelector(".foot").style.bottom = "22px";
   } else if (kind === "itunes") {  // ?kind=itunes&chart=Album&date=12/8&title=SUPERSTAR&pos=117&mv=▲60&art=…&cc=ID:2,TH:23
     const cc = (q.get("cc") || "").split(",").filter(Boolean).map((x) => x.split(":"));
     const art = document.createElement("img"); art.className = "it-art"; art.src = q.get("art") || ""; document.body.append(art);
