@@ -129,6 +129,17 @@ jobs:
             python tools/make_vote_cards.py
           fi
 
+      # 어제 음원 차트 시간대별 순위 이미지 (오전 9시 차트 요약 글에 붙음): 하루 한 번, 만들 게 있을 때만 (tools/make_chart_card.py)
+      - name: Chart card
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          if [ "$(python tools/make_chart_card.py --check)" = "1" ]; then
+            pip install -q playwright
+            python -m playwright install --with-deps chromium > /dev/null
+            python tools/make_chart_card.py
+          fi
+
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"

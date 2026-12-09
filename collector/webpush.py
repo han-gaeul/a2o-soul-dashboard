@@ -249,19 +249,7 @@ def candidates(dash, site, now):
                     rows.setdefault(r["chart"], []).append((sg["song"], r["rank"], r.get("prev")))
         # 어제 하루 최고 순위 (9시엔 차트 밖인 날이 많아서) — 곡마다 최고 순위·차트에 있던 시간 수·그 전날 최고와 비교
         yd = (now - timedelta(days=1)).strftime("%Y-%m-%d")
-        d2 = (now - timedelta(days=2)).strftime("%Y-%m-%d")
-        best = {}
-        for chart, by in hist.items():
-            if "주간" in chart:
-                continue
-            for song, hours in by.items():
-                yh = [r for h, r in hours.items() if h[:10] == yd]
-                if yh:
-                    ph = [r for h, r in hours.items() if h[:10] == d2]
-                    hrs = sorted(int(h[11:13]) for h in hours if h[:10] == yd)
-                    best.setdefault(chart, []).append((song, min(yh), hrs, min(ph) if ph else None))
-        for v in best.values():
-            v.sort(key=lambda x: x[1])
+        best = chart_best(hist, yd)
         if rows or best:
             out.append((f"cd|{chk[:10]}", "notice", "chart_day", {"hour": int(chk[11:13]), "date": chk[:10], "yd": yd, "rows": rows, "best": best,
                                                                  "url": site + "#cheer", "draft_only": True}))
@@ -665,6 +653,29 @@ def tweet_text(kind, data):
 LIVE_IMG = {"더쇼": "theshow", "쇼챔피언": "showchampion", "엠카운트다운": "mcountdown", "뮤직뱅크": "musicbank", "음악중심": "musiccore", "인기가요": "inkigayo"}
 
 
+
+def chart_best(hist, yd):
+    """그날(yd) 하루 차트 기록 → {차트: [(곡, 최고 순위, [진입 시각], 그 전날 최고 순위|None)]} (곡은 순위 높은 순)"""
+    d2 = (datetime.strptime(yd, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
+    best = {}
+    for chart, by in hist.items():
+        if "주간" in chart:
+            continue
+        for song, hours in by.items():
+            yh = [r for h, r in hours.items() if h[:10] == yd]
+            if yh:
+                ph = [r for h, r in hours.items() if h[:10] == d2]
+                hrs = sorted(int(h[11:13]) for h in hours if h[:10] == yd)
+                best.setdefault(chart, []).append((song, min(yh), hrs, min(ph) if ph else None))
+    for v in best.values():
+        v.sort(key=lambda x: x[1])
+    return best
+
+
+def chart_card_name(yd):
+    """어제 시간대별 순위 이미지 (tools/make_chart_card.py가 만듦)"""
+    return f"chart_{yd}.jpg"
+
 def vote_card_name(v):
     """투표 마감 임박 카드 파일 이름 (tools/make_vote_cards.py가 만듦)"""
     import hashlib
@@ -685,6 +696,8 @@ def tweet_image(kind, data, site):
         name = f"bday_{data.get('name')}.jpg"
     elif kind == "vote":
         name = data.get("card")
+    elif kind == "chart_day" and data.get("best"):
+        name = chart_card_name(data["yd"])
     elif kind == "views":
         m = re.search(r"(?:youtu\.be/|v=)([\w-]{11})", data.get("url") or "")
         name = f"views_{m.group(1)}_{data.get('n')}.jpg" if m else None
