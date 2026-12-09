@@ -1698,3 +1698,9 @@ details.wk[open] > summary.wk-head { margin-bottom: 4px; }
 .dd-ico { align-self: center; font-size: 15px; }
 .dd-b { display: inline-flex; align-items: center; gap: 6px; }
 .dd-face { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: center top; flex: none; border: 2px solid #f7c6dc; }
+/* PC: 바로가기 칩을 탭 줄 오른쪽(화면 스타일 왼쪽)에 작게 */
+#tabs .quick-links { margin: 0 0 0 auto; flex-wrap: nowrap; gap: 6px; align-items: center; }
+#tabs .quick-links .ql { font-size: 12.5px; padding: 5px 12px; color: var(--muted); font-weight: 600; }
+#tabs .quick-links .ql:hover { color: var(--accent); border-color: var(--accent-bg); }
+#tabs .quick-links + .hs-switch { margin-left: 6px; }
+body:not([data-cur="overview"]) #tabs .quick-links { display: none; }

@@ -740,6 +740,7 @@ if ("serviceWorker" in navigator) {
     ].filter((x) => x[3]);
     $("quickLinks").replaceChildren(...chips.map(([ico, label, fn]) => { const b = el("button", { type: "button", class: "ql" }, `${ico} ${label}`); b.onclick = fn; return b; }));
     $("quickLinks").hidden = !chips.length;
+    if (!MOBILE && $("tabs") && chips.length <= 2) $("tabs").append($("quickLinks"));  // PC: 탭 줄 오른쪽(화면 스타일 왼쪽)으로 — 칩이 4개(한국어 외)면 탭 줄이 넘쳐서 홈에 그대로
   }
   // 📖 스밍·투표 가이드 바로가기 (설문: 가이드 요청 많은데 응원 탭 안쪽이라 못 찾음) — 한 번 열어 보면 숨김
   if (false && $("guideLink")) {  // 홈 바로가기 칩(📖)으로 바꿈 — 예전 한 줄 안내는 안 씀
