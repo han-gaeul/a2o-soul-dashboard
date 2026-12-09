@@ -124,6 +124,8 @@
   .cc-t th { font-weight: 600; color: var(--muted); text-align: right; padding: 2px 0 4px 8px; white-space: nowrap; }
   .cc-t td { text-align: right; padding: 3px 0 3px 8px; border-top: 1px solid var(--line); white-space: nowrap; }
   .cc-t td:first-child { white-space: normal; word-break: keep-all; }
+  .cc-t tr.sub-r td { border-top: 0; padding-top: 0; font-size: 12px; color: var(--muted); }
+  .cc-t tr.sub-r td:first-child { padding-left: 10px; }
   .stat > span:nth-child(2) { min-width: 0; }
   .cc-t th:first-child, .cc-t td:first-child { text-align: left; padding-left: 0; }
   .cc-t td, .cc-t th { white-space: nowrap; }
@@ -163,6 +165,8 @@
     .cc-t { font-size: 12px; }
     .cc-t th, .cc-t td { padding-left: 8px; }
     .cc-t td:first-child { white-space: normal; word-break: keep-all; }
+  .cc-t tr.sub-r td { border-top: 0; padding-top: 0; font-size: 12px; color: var(--muted); }
+  .cc-t tr.sub-r td:first-child { padding-left: 10px; }
     .wk-t td { font-size: 13px; padding-left: 10px; }
     .cc-dlg, .cc-dlg[open] { width: calc(100vw - 20px); max-width: none; }
     .cc-dlg-b { padding: 4px 12px 14px; }
@@ -306,14 +310,13 @@
     <div class="st-g"><h3 class="st-h">🔗 어디서 와서 뭘 보나</h3><div class="st-c">
     <div class="stat" id="dvRef" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
     <div class="stat" id="gscQ" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
-    <div class="stat" id="dvRh" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
-    <div class="stat" id="dvTab" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
+        <div class="stat" id="dvTab" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
     <div class="stat" id="dvHour" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
     <div class="stat" id="dvPush" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="dvOut" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="dvAct" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     </div></div>
-    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvRhSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i></div>
+    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i></div>
   </section>
 
   <dialog class="cc-dlg" id="ccDlg"><div class="cc-dlg-h"><h3></h3><button type="button" class="ghost" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="cc-dlg-b"><table class="cc-t"></table></div></dialog>
@@ -766,12 +769,15 @@
         // 더 나눠 보기: 오늘 · 최근 7일 (기기 수, 많은 순)
         const wk = (RNG === "30" ? s.devices.month : RNG === "all" ? s.devices.all : s.devices.week) || s.devices.week || {};
         const RL = RNG === "all" && s.devices.all_from ? `전체(${+s.devices.all_from.slice(5, 7)}/${+s.devices.all_from.slice(8)}~)` : RNG_L[RNG];
-        const tbl = (id, icon, title, note, pre, names, order, perDev) => {
+        const tbl = (id, icon, title, note, pre, names, order, perDev, sub) => {  // sub: { key, pre, names } — 그 줄 아래에 세부 줄(예: 그 밖의 사이트 → 주소별)
           // 예전 화면(캐시)에서 온 값은 하나로 합침: undefined·etc → unknown
           const al = (k) => (k === "undefined" || k === "etc" ? "unknown" : k), acc = {};
           for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(pre)) { const r = acc[al(k.slice(pre.length))] ||= [al(k.slice(pre.length)), 0, 0, 0]; r[j] += v; }
           const hasPrev = !!s.devices.prev;
           if (!Object.keys(acc).length) return;
+          const subAcc = {};
+          if (sub) for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(sub.pre)) { const r = subAcc[k.slice(sub.pre.length)] ||= [k.slice(sub.pre.length), 0, 0, 0]; r[j] += v; }
+          const subRows = Object.values(subAcc).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
           // 정렬: 기본은 오늘 많은 순(같으면 기간 합), 머리줄 '오늘'·기간 이름을 누르면 그 칸 기준으로 바꿈
           const sk = tblSort[id] || 1, rows = Object.values(acc).sort(order ? (a, b) => order.indexOf(a[0]) - order.indexOf(b[0]) : (a, b) => b[sk] - a[sk] || b[3 - sk] - a[3 - sk]);
           const sumT = perDev ? today.active : rows.reduce((x, r) => x + r[1], 0), pc = (v) => (sumT ? ` (${Math.round((v / sumT) * 100)}%)` : "");
@@ -784,13 +790,17 @@
           // 칸: 이름 · 오늘(고른 날) · 전날 · 기간 합 — 오늘·기간 머리줄을 눌러 정렬
           const head = () => { const h = tr(["", TL, ...(hasPrev ? ["전날"] : []), RLx], "th");
             if (!order) [1, 2].forEach((j) => { const th = h.children[j === 2 && hasPrev ? 3 : j]; th.textContent += sk === j ? " ▼" : ""; th.classList.add("sortable"); th.onclick = () => { tblSort[id] = j; const open = $("ccDlg").open && $("ccDlg").dataset.t === id; tbl(id, icon, title, note, pre, names, order, perDev); if (open) $(id).querySelector(".cc-more")?.click(); }; });
-            return h; }, row = (r) => tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), ...(hasPrev ? [n(r[3])] : []), n(r[2])], "td");
-          $(id).querySelector(".cc-t").replaceChildren(head(), ...rows.slice(0, 8).map(row));  // 나라 표처럼 8줄까지, 넘치면 전체 보기
+            return h; }, row = (r) => {
+              const main = tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), ...(hasPrev ? [n(r[3])] : []), n(r[2])], "td");
+              if (!sub || r[0] !== sub.key || !subRows.length) return [main];
+              return [main, ...subRows.map((x) => { const t_ = tr([`└ ${sub.names[x[0]] || x[0]}`, n(x[1]), ...(hasPrev ? [n(x[3])] : []), n(x[2])], "td"); t_.className = "sub-r"; return t_; })];
+            };
+          $(id).querySelector(".cc-t").replaceChildren(head(), ...rows.slice(0, 8).flatMap(row));  // 나라 표처럼 8줄까지, 넘치면 전체 보기
           // 6줄 넘으면 '전체 보기' → 모달
           $(id).querySelector(".cc-more")?.remove();
           if (rows.length > 8) {
             const mb = el2("button", `전체 보기 (${rows.length}개)`); mb.type = "button"; mb.className = "cc-more";
-            mb.onclick = () => { const dlg = $("ccDlg"); dlg.dataset.t = id; dlg.querySelector("h3").textContent = `${icon} ${title}`; dlg.querySelector(".cc-t").replaceChildren(head(), ...rows.map(row)); if (!dlg.open) dlg.showModal(); };
+            mb.onclick = () => { const dlg = $("ccDlg"); dlg.dataset.t = id; dlg.querySelector("h3").textContent = `${icon} ${title}`; dlg.querySelector(".cc-t").replaceChildren(head(), ...rows.flatMap(row)); if (!dlg.open) dlg.showModal(); };
             $(id).querySelector(".cc-t").after(mb);
           }
           $(id).hidden = $(id + "Sep").hidden = false;
@@ -799,8 +809,9 @@
         // '_mn'으로 끝나면 먹지찬 페이지로 바로 온 링크 (예: ?src=ig_me_mn)
         const PUSHN = { show: "음방·라이브", notice: "공지", vote: "투표", video: "새 영상", birthday: "생일", lunch: "점심(먹지찬)" };
         const refName = (k) => (k.startsWith("push_") ? `🔔 알림 · ${PUSHN[k.slice(5)] || k.slice(5)}` : k.endsWith("_mn") ? `${REFN[k.slice(0, -3)] || k.slice(0, -3)} → 먹지찬` : REFN[k] || k);
-        tbl("dvRef", "🔗", "들어온 곳", "하루 처음 들어올 때 기준 · 링크에 ?src=ig 처럼 붙이면 그 이름으로 셈", "ref:", new Proxy({}, { get: (_, k) => (typeof k === "string" ? refName(k) : undefined) }));
-        tbl("dvRh", "🌐", "그 밖의 사이트", "들어온 곳 중 '그 밖의 사이트'의 주소 (사이트 이름만 셈 · 12/3 밤부터)", "rh:", { "weixin110.qq.com": "위챗 (링크 안전 확인 화면 거쳐 옴)", "m.dcinside.com": "디시인사이드 (모바일)", "gall.dcinside.com": "디시인사이드", "douban.com": "더우반(豆瓣)", "m.douban.com": "더우반(豆瓣, 모바일)", "baidu.com": "바이두 검색", "www.baidu.com": "바이두 검색", "m.baidu.com": "바이두 검색(모바일)", "search.yahoo.com": "야후 검색", "search.yahoo.co.jp": "야후 재팬 검색", "tieba.baidu.com": "바이두 티에바", "theqoo.net": "더쿠", "m.blog.naver.com": "네이버 블로그(모바일)", "blog.naver.com": "네이버 블로그", "cafe.naver.com": "네이버 카페", "m.cafe.naver.com": "네이버 카페(모바일)", "xiaohongshu.com": "샤오홍슈", "www.xiaohongshu.com": "샤오홍슈", "bilibili.com": "빌리빌리", "m.bilibili.com": "빌리빌리(모바일)" });
+        tbl("dvRef", "🔗", "들어온 곳", "하루 처음 들어올 때 기준 · 링크에 ?src=ig 처럼 붙이면 그 이름으로 셈 · 그 밖의 사이트는 아래에 주소별", "ref:", new Proxy({}, { get: (_, k) => (typeof k === "string" ? refName(k) : undefined) }), null, false,
+          { key: "other", pre: "rh:", names: { "weixin110.qq.com": "위챗 (링크 안전 확인 화면 거쳐 옴)", "m.dcinside.com": "디시인사이드 (모바일)", "gall.dcinside.com": "디시인사이드", "douban.com": "더우반(豆瓣)", "m.douban.com": "더우반(豆瓣, 모바일)", "baidu.com": "바이두 검색", "www.baidu.com": "바이두 검색", "m.baidu.com": "바이두 검색(모바일)", "search.yahoo.com": "야후 검색", "search.yahoo.co.jp": "야후 재팬 검색", "tieba.baidu.com": "바이두 티에바", "theqoo.net": "더쿠", "m.blog.naver.com": "네이버 블로그(모바일)", "blog.naver.com": "네이버 블로그", "cafe.naver.com": "네이버 카페", "m.cafe.naver.com": "네이버 카페(모바일)", "xiaohongshu.com": "샤오홍슈", "www.xiaohongshu.com": "샤오홍슈", "bilibili.com": "빌리빌리", "m.bilibili.com": "빌리빌리(모바일)" } });
+        // 그 밖의 사이트 주소별(rh:)은 들어온 곳 표의 '그 밖의 사이트' 줄 아래에 (12/3 밤부터 셈)
         tbl("dvAge", "🔁", "다시 오는 기기", "오늘 온 기기가 처음 온 지 며칠째인지", "age:",
           { new: "오늘 처음", d0: "오늘 다시", d1: "1~6일 전 처음", d7: "7~29일 전 처음", d30: "30일 넘음", unknown: "알 수 없음(예전 화면)" }, ["new", "d0", "d1", "d7", "d30", "unknown"]);
         tbl("dvLang", "🗣", "사이트 언어", "기기가 보고 있는 언어", "lang:", { ...LANGN, unknown: "알 수 없음(예전 화면)" });
