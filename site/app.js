@@ -650,13 +650,37 @@ if ("serviceWorker" in navigator) {
         return c;
       };
       const wb = el("button", { type: "button", class: "ev-view wi-btn", "aria-label": t("wi_btn") }, "🖼", el("span", { class: "wi-l" }, ` ${t("wi_btn")}`));
+      // 폰: 공유 창(인스타·카톡·X) / PC: 미리보기 창에서 이미지 복사·저장·𝕏 올리기 (PC 공유 창은 앱이 적어서)
+      const wText = () => `A2O SOUL ${t("wi_title")} 📅`;
+      const wUrl = shareLink("overview");
       wb.addEventListener("click", async () => {
-        const blob = await new Promise((r) => weekImg().toBlob(r, "image/png"));
+        const cv = weekImg();
+        const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
         const file = new File([blob], `a2osoul-week-${todayKst}.png`, { type: "image/png" });
-        try {
-          if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: `${t("wi_title")} · a2osoul-tracker.com` }); return; }
-        } catch (e) { if (e.name === "AbortError") return; }
-        const a = el("a", { href: URL.createObjectURL(blob), download: file.name }); a.click(); toast(t("wi_saved"));
+        if (MOBILE && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file], text: `${wText()}\n${wUrl}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+        }
+        const save = () => { const a = el("a", { href: URL.createObjectURL(blob), download: file.name }); a.click(); };
+        const copy = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); return true; } catch (_) { return false; } };
+        const msg = el("p", { class: "wi-msg muted small", role: "status" });
+        const b1 = el("button", { type: "button", class: "more" }, `📋 ${t("wi_copy")}`);
+        const b2 = el("button", { type: "button", class: "more" }, `💾 ${t("wi_save")}`);
+        const b3 = el("button", { type: "button", class: "install" }, `𝕏 ${t("wi_x")}`);
+        b1.onclick = async () => { msg.textContent = (await copy()) ? t("wi_copied") : t("wi_copy_fail"); };
+        b2.onclick = () => { save(); msg.textContent = t("wi_saved"); };
+        b3.onclick = async () => {
+          const ok = await copy();
+          if (!ok) save();
+          msg.textContent = ok ? t("wi_x_paste") : t("wi_x_attach");
+          window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(wText()) + "&url=" + encodeURIComponent(wUrl) + "&hashtags=A2OSOUL", "_blank", "noopener");
+        };
+        const dlg = el("dialog", { class: "wi-dlg" },
+          el("div", { class: "dlg-head" }, el("h2", {}, `🖼 ${t("wi_title")}`), (() => { const x_ = el("button", { type: "button", class: "dlg-close", "aria-label": "close" }, "✕"); x_.onclick = () => dlg.close(); return x_; })()),
+          el("img", { class: "wi-prev", src: cv.toDataURL("image/png"), alt: t("wi_title") }),
+          el("div", { class: "wi-act" }, b1, b2, b3), msg);
+        dlg.addEventListener("close", () => dlg.remove());
+        dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+        document.body.append(dlg); dlg.showModal();
       });
       evHead.insertBefore(wb, viewBtn);
       window.__weekImg = weekImg;  // 미리보기 확인용
