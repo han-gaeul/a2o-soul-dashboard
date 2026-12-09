@@ -40,6 +40,7 @@
       <div class="head-actions">
         <select class="lang" id="lang" aria-label="Language"></select>
         <button class="install search-btn" id="searchBtn" type="button" aria-label="search">🔍 <span class="hb-l" data-i18n="search_btn">검색</span></button>
+        <button class="install tips-head" id="tipsBtn" type="button" hidden aria-label="notices"></button>
         <button class="install push-btn" id="pushBtn" type="button" hidden>🔔 <span class="hb-l" data-i18n="push_btn">알림</span></button>
         <button class="install" id="installBtn" type="button" hidden data-i18n="install">앱 설치</button>
       </div>
@@ -70,11 +71,12 @@
   <!-- 한눈에 -->
   <div data-tab="overview">
     <section class="card bday" id="bdayCard"></section>
-    <button type="button" class="card today-sum" id="todaySum" hidden></button>
-    <button type="button" class="card today-sum" id="todayNum" hidden></button>
+    <div class="card today-box" id="todayBox">
+      <button type="button" class="today-sum" id="todaySum" hidden></button>
+      <button type="button" class="today-sum" id="todayNum" hidden></button>
+    </div>
     <nav class="quick-links" id="quickLinks" aria-label="shortcuts" hidden></nav>
     <a class="card guide-link" id="guideLink" href="#cheer" hidden></a>
-    <button type="button" class="card tips-btn" id="tipsBtn" hidden></button>
     <div class="hero-row">
     <div class="card menu-hero survey-hero" id="surveyHero" hidden>
       <a class="mh-link" href="https://forms.gle/EaxAGZjthBKDiBky7" target="_blank" rel="noopener" data-ev="survey">
