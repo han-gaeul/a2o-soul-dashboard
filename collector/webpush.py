@@ -258,7 +258,8 @@ def candidates(dash, site, now):
                 yh = [r for h, r in hours.items() if h[:10] == yd]
                 if yh:
                     ph = [r for h, r in hours.items() if h[:10] == d2]
-                    best.setdefault(chart, []).append((song, min(yh), len(yh), min(ph) if ph else None))
+                    hrs = sorted(int(h[11:13]) for h in hours if h[:10] == yd)
+                    best.setdefault(chart, []).append((song, min(yh), hrs, min(ph) if ph else None))
         for v in best.values():
             v.sort(key=lambda x: x[1])
         if rows or best:
@@ -566,8 +567,16 @@ def tweet_text(kind, data):
             title = f"📊 {ym}/{yd_} 음원 차트 하루 최고 순위"
             for chart, items in best.items():
                 lines.append(f"\n{chart}")
-                for song, r, n_h, prev in items:
-                    lines.append(f"{song} 최고 {r}위{mv_(r, prev)} · {n_h}시간 진입")
+                for song, r, hrs, prev in items:
+                    hrs = hrs if isinstance(hrs, list) else []
+                    lines.append(f"{song} 최고 {r}위{mv_(r, prev)}")
+                    if hrs:  # 차트에 있던 시각: 이어진 시간은 묶어서 (9시 · 14시 · 16~20시)
+                        runs, st = [], hrs[0]
+                        for a, b in zip(hrs, hrs[1:] + [None]):
+                            if b != a + 1:
+                                runs.append(f"{st}시" if st == a else f"{st}~{a}시")
+                                st = b
+                        lines.append(f"🕐 {' · '.join(runs)} 진입 ({len(hrs)}시간)")
             if data.get("rows"):
                 lines.append(f"\n지금 {data['hour']}시")
                 for chart, items in data["rows"].items():
