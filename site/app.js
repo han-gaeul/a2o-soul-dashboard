@@ -630,6 +630,19 @@ if ("serviceWorker" in navigator) {
     box.onclick = () => $("eventsSection").scrollIntoView({ behavior: "smooth", block: "start" });
     box.hidden = !todays.length && !nxt;
   }
+  // 📈 어제보다 한 줄 (MV·직캠 조회수 하루 증가, Spotify 하루 재생) — 매일 들어올 이유. 누르면 응원 탭 현황으로
+  if ($("todayNum")) {
+    const kp = Object.fromEntries((data.kpis || []).map((k) => [k.key, k]));
+    const spDay = ((data.spotify && data.spotify.songs) || []).reduce((a, x) => a + (x.daily || 0), 0);
+    const items = [["MV", kp.mv_total && kp.mv_total.delta], [t("cat.fancam"), kp.fancam_total && kp.fancam_total.delta], ["Spotify", spDay]]
+      .filter(([, v]) => v > 0);
+    const box = $("todayNum");
+    box.replaceChildren(el("span", { class: "ts-h" }, `📈 ${t("tn_h")}`),
+      el("span", { class: "ts-list" }, ...items.map(([k, v]) => el("span", { class: "tn-i" }, `${k} `, el("b", {}, `+${compact.format(v)}`)))),
+      el("span", { class: "ts-go" }, "›"));
+    box.hidden = !items.length;
+    box.onclick = () => { location.hash = "#cheer"; setTimeout(() => $("chartsSec")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150); };
+  }
   // 📖 스밍·투표 가이드 바로가기 (설문: 가이드 요청 많은데 응원 탭 안쪽이라 못 찾음) — 한 번 열어 보면 숨김
   if ($("guideLink") && $("howtoSec") && !pref.get("guideSeen", false)) {
     const g = $("guideLink");
