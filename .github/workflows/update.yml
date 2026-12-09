@@ -129,16 +129,17 @@ jobs:
             python tools/make_vote_cards.py
           fi
 
-      # 어제 음원 차트 시간대별 순위 이미지 (오전 9시 차트 요약 글에 붙음) + iTunes 전 세계 차트 카드: 만들 게 있을 때만
+      # 어제 음원 차트 시간대별 순위 이미지 (오전 9시 차트 요약 글에 붙음) + iTunes 전 세계 차트 카드 + Spotify 재생 카드: 만들 게 있을 때만
       - name: Chart card
         if: github.event_name != 'push'
         continue-on-error: true
         run: |
-          if [ "$(python tools/make_chart_card.py --check)" = "1" ] || [ "$(python tools/make_itunes_card.py --check)" = "1" ]; then
+          if [ "$(python tools/make_chart_card.py --check)" = "1" ] || [ "$(python tools/make_itunes_card.py --check)" = "1" ] || [ "$(python tools/make_spotify_card.py --check)" = "1" ]; then
             pip install -q playwright
             python -m playwright install --with-deps chromium > /dev/null
             python tools/make_chart_card.py
             python tools/make_itunes_card.py   # iTunes 전 세계 차트 카드 (크게 오른 날 트윗에)
+            python tools/make_spotify_card.py  # Spotify 곡별 하루 재생 카드 (크게 오른 날 트윗에)
           fi
 
       - name: Commit data

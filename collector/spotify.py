@@ -50,3 +50,61 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def daily(days, day):
+    """수집일 day의 곡별 하루 재생 수 (전날 수집과 이어져 있을 때만, 아니면 None)."""
+    ks = sorted(days)
+    if day not in ks or ks.index(day) == 0:
+        return None
+    p = ks[ks.index(day) - 1]
+    if (datetime.strptime(day, "%Y-%m-%d") - datetime.strptime(p, "%Y-%m-%d")).days != 1:
+        return None
+    return {s: days[day][s] - days[p][s] for s in days[day] if s in days[p]}
+
+
+MILESTONE = 5_000_000  # 누적 돌파 단위
+
+
+def highlight(data=None):
+    """최신 수집일이 '크게 오른 날'이면 카드·트윗에 쓸 내용, 아니면 None.
+    기준: 곡 합계 하루 재생 +10% 이상 · 곡 하루 재생 최고 기록(일주일 넘게 쌓인 기록 대비) · 누적 500만 단위 돌파.
+    Spotify 숫자는 이틀 늦게 반영 → 표시 날짜(sdate)는 수집일 −2일."""
+    if data is None:
+        data = json.loads(PATH.read_text()) if PATH.exists() else {}
+    days = data.get("days") or {}
+    if len(days) < 3:
+        return None
+    ks = sorted(days)
+    day = ks[-1]
+    cur, prev = daily(days, day), daily(days, ks[-2])
+    if not cur or not prev:
+        return None
+    tot, ptot = sum(cur.values()), sum(prev.get(s, 0) for s in cur)
+    pct = (tot - ptot) / ptot * 100 if ptot else 0
+    hist = [daily(days, k) for k in ks[:-1]]
+    hist = [h for h in hist if h]
+    best = []
+    if len(hist) >= 7:
+        for s, v in cur.items():
+            before = [h[s] for h in hist if s in h]
+            if before and v > max(before):
+                best.append(s)
+    ms = []
+    pk = ks[-2]
+    for s, n in days[day].items():
+        if s in days[pk] and days[pk][s] // MILESTONE < n // MILESTONE:
+            ms.append((s, n // MILESTONE * MILESTONE))
+    reasons = (["ms"] if ms else []) + (["best"] if best else []) + (["rise"] if pct >= 10 else [])
+    if not reasons:
+        return None
+    sd = datetime.strptime(day, "%Y-%m-%d") - timedelta(days=2)
+    rows = []
+    for s, v in cur.items():
+        pv = prev.get(s)
+        rows.append({"song": s, "total": days[day][s], "daily": v, "chg": v - pv if pv else 0,
+                     "pct": round((v - pv) / pv * 100, 2) if pv else 0.0})
+    top = max(rows, key=lambda r: r["pct"])
+    return {"day": day, "sdate": sd.strftime("%Y-%m-%d"), "label": sd.strftime("%b ") + str(sd.day), "total": tot, "chg": tot - ptot,
+            "pct": round(pct, 2), "rows": rows, "reasons": reasons, "best": best, "ms": ms, "top": top["song"], "top_pct": top["pct"],
+            "card": f"spotify_{day}.jpg"}
