@@ -1139,6 +1139,9 @@ def auto_items(today):
             if i["confidence"] < announce.AUTO_CONFIDENCE:
                 key = (i.get("date"), i["title"])
                 # 날짜 없는 항목: 팬 계정 투표 독려 글은 확인할 게 없어서 빼고, 나머지도 올라온 지 2일 지나면 뺌
+                # 날짜 없는 '기타'(사진·비하인드·컨셉 포토 공개 등)는 일정이 아니라 뺌 — 12/7 멤버십 Year Book 사진 공개가 일정 후보로 뜨던 문제
+                if not i.get("date") and i["kind"] == "other":
+                    continue
                 if not i.get("date") and (pid.startswith("xf:") and i["kind"] == "vote"
                                           or posted < (date.fromisoformat(today) - timedelta(days=2)).isoformat()):
                     continue
