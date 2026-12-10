@@ -3844,7 +3844,7 @@ if ("serviceWorker" in navigator) {
     const lay = () => {
       const wide = window.matchMedia("(min-width: 1240px)").matches;
       if (wide && !grid && ov) {
-        grid = el("div", { class: "pc-grid" });
+        grid = el("div", { class: "wide-grid" });
         const main = el("div", { class: "pc-main" }), side = el("aside", { class: "pc-side" });
         for (const id of SIDE) { const n = $(id); if (!n) continue; const m = document.createComment(id); n.before(m); marks.set(id, m); side.append(n); }
         main.append(...[...ov.childNodes].filter((n) => n.nodeType === 1 || n.nodeType === 8));
