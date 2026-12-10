@@ -134,12 +134,13 @@ jobs:
         if: github.event_name != 'push'
         continue-on-error: true
         run: |
-          if [ "$(python tools/make_chart_card.py --check)" = "1" ] || [ "$(python tools/make_itunes_card.py --check)" = "1" ] || [ "$(python tools/make_spotify_card.py --check)" = "1" ]; then
+          if [ "$(python tools/make_chart_card.py --check)" = "1" ] || [ "$(python tools/make_itunes_card.py --check)" = "1" ] || [ "$(python tools/make_spotify_card.py --check)" = "1" ] || [ "$(python tools/make_tw_cards.py --check)" = "1" ]; then
             pip install -q playwright
             python -m playwright install --with-deps chromium > /dev/null
             python tools/make_chart_card.py
             python tools/make_itunes_card.py   # iTunes 전 세계 차트 카드 (크게 오른 날 트윗에)
             python tools/make_spotify_card.py  # Spotify 곡별 하루 재생 카드 (크게 오른 날 트윗에)
+            if [ "$(python tools/make_tw_cards.py --check)" = "1" ]; then python tools/make_tw_cards.py; fi  # 생일·MV 돌파 카드: 프로필 사진·카드 디자인 바뀌면 다시
           fi
 
       - name: Commit data

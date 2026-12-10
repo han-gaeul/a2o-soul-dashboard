@@ -2181,7 +2181,7 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
         made = (json.loads(twc.read_text("utf-8")) or {}).get("photos") or {}
         old = [m["name"] for m in members or [] if m.get("photo") and made.get(m["name"]) != m.get("photo")]
         if old:
-            secs.append(("트윗 이미지 다시 만들기", "멤버 프로필 사진이 바뀜 → `node tools/make_tw_cards.js` (생일·조회수 이미지를 최신 컨셉 포토로)", [f"- {n}" for n in old]))
+            secs.append(("트윗 이미지 다시 만들기", "멤버 프로필 사진이 바뀜 → 다음 수집 때 Actions가 tools/make_tw_cards.py로 다시 만듦", [f"- {n}" for n in old]))
     # 매체·콘텐츠: 없는 아이디, 새 후보
     ms = media_state or {}
     if ms.get("missing"):
