@@ -334,6 +334,15 @@ def candidates(dash, site, now):
             out.append((f"td|{td}", "show", "today", {"date": td, "url": site + "#cheer", "auto": True, "tr": dash.get("tr") or {},
                                                       "events": [{"time": e.get("time") or "", "title": e["title"]} for e in evs],
                                                       "votes": [{"end": v["end"][11:16], "title": v.get("title") or "", "app": v.get("app") or ""} for v in vts]}))
+    # 일요일 밤 주간 요약 — 카드(tools/make_weekly_card.py)가 만들어진 뒤 트윗만 (알림 없음)
+    if now.weekday() == 6 and now.hour >= 20:
+        try:
+            import weekly as _wk
+            wk = _wk.summary(dash, now.replace(tzinfo=None))
+        except Exception:  # noqa: BLE001
+            wk = None
+        if wk and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / wk["card"]).exists():
+            out.append((f"wk|{wk['to']}", "notice", "weekly", {**wk, "url": site, "auto": True, "draft_only": True}))
     nowh = chk[:13].replace("T", " ")
     for chart, by in hist.items():
         for song, hours in by.items():
@@ -568,7 +577,7 @@ SONG_TAGS = {"Dancing in the Dark": "#Dancing_in_the_Dark", "SUPERSTAR": "#SUPER
 ACTIVE_TAG = "#Dancing_in_the_Dark"  # 지금 활동곡 — 모든 초안에 항상 (활동이 바뀌면 고치기)
 LIVE_POST = re.compile(r"생방송|본방|ON\s?AIR|LIVE|잠시 후|곧 (?:시작|만나)|지금 (?:바로|방송)", re.I)
 VIDEO_WAIT = 30  # 새 영상 트윗 대기(분) — 그사이 공식·매체 글이 나오면 그 글 리트윗으로 대신 (X: 링크 글 $0.20 > 리트윗)
-NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views", "radio", "itunes", "spotify", "today"}  # 생일·차트 요약·차트 진입
+NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views", "radio", "itunes", "spotify", "today", "weekly"}  # 생일·차트 요약·차트 진입
 MS_ABBR = {"Dancing in the Dark": "DITD"}  # 조회수 돌파 해시태그 (팬덤에서 쓰는 형식: #DITD_5M)
 ERA_TAGS = "#SUPERSTAR #ZalphaPop"  # 지금 활동(앨범·레이블) — 280자 넘으면 빠짐
 # 확실한 정보라 확인 없이 바로 올리는 종류 (일정·생일·조회수처럼 데이터에서 그대로 나오는 것)
@@ -623,6 +632,24 @@ def tweet_text(kind, data):
                 f"✉️ 신청 방법: SOUL Tracker 응원 탭 → 응원 가이드\n\n"
                 f"#A2OSOUL #A2O_SOUL #에이투오소울 #에투소 #{re.sub(r'[^0-9A-Za-z가-힣]', '', song)}")
         return txt if x_weight(txt) <= 280 else txt.replace(' #A2O_SOUL', '')  # 곡·프로그램 이름이 길면 태그 하나 빼기
+    if kind == "weekly":  # 주간 요약 — 한국어, 링크 없음 (숫자는 카드에도)
+        def man(n):
+            return f"{n // 10000:,}만" if n >= 1_000_000 else f"{n / 10000:.1f}".rstrip("0").rstrip(".") + "만" if n >= 10000 else f"{n:,}"
+        w = data
+        lines = [f"📊 이번 주 A2O SOUL ({w['label'].replace(' ', '')})"]
+        if w.get("mv_gain"):
+            lines.append(f"🎬 MV 조회수 +{man(w['mv_gain'])}")
+        if w.get("sp_gain"):
+            lines.append(f"🎧 Spotify 재생 +{man(w['sp_gain'])}")
+        if w.get("ig_gain"):
+            lines.append(f"📸 인스타 팔로워 +{man(w['ig_gain'])}")
+        if w.get("videos"):
+            lines.append(f"🎥 새 영상 {w['videos']}개")
+        if w.get("wins"):
+            lines.append(f"🏆 음방 1위 {len(w['wins'])}번")
+        if w.get("itunes"):
+            lines.append(f"🌍 iTunes 전 세계 최고 #{w['itunes']['pos']}")
+        return "\n".join(lines) + "\n\n#A2OSOUL #에이투오소울 #에투소"
     if kind == "today":  # 오늘 일정 — 한국어만, 링크 없음
         d_ = datetime.strptime(data["date"], "%Y-%m-%d")
         head = f"📅 오늘({d_.month}/{d_.day} {'월화수목금토일'[d_.weekday()]}) A2O SOUL"
@@ -840,7 +867,7 @@ def tweet_image(kind, data, site):
         name = data.get("card")
     elif kind == "chart_day" and data.get("best"):
         name = chart_card_name(data["yd"])
-    elif kind in ("itunes", "spotify"):
+    elif kind in ("itunes", "spotify", "weekly"):
         name = data.get("card")
     elif kind == "views":
         m = re.search(r"(?:youtu\.be/|v=)([\w-]{11})", data.get("url") or "")

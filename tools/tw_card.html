@@ -91,6 +91,17 @@
   .foot .go em { font-style: normal; opacity: .9; } .foot .go em::after { content: " 👉"; }
   .foot .go b { font-size: 25px; font-weight: 900; letter-spacing: -.01em; }
   .views .foot .go { background: #fff; color: #6c4cf5; }
+  /* 주간 요약 (?kind=weekly) */
+  body.weekly { background: linear-gradient(125deg, #f3ecff 0%, #e6f0ff 100%); }
+  .weekly .left { left: 64px; right: 64px; width: auto; top: 48px; bottom: auto; justify-content: flex-start; gap: 0; }
+  .weekly .kicker { font-size: 22px; letter-spacing: .04em; }
+  .wk-h { font-size: 58px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; margin-top: 4px; }
+  .wk-g { position: absolute; left: 64px; right: 64px; top: 178px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .wk-t { background: rgba(255,255,255,.82); border-radius: 22px; padding: 20px 24px; box-shadow: 0 8px 24px rgba(42,29,92,.08); min-height: 176px; }
+  .wk-t .l { font-size: 21px; font-weight: 800; color: #6b5f8f; }
+  .wk-t .n { font-size: 54px; font-weight: 900; letter-spacing: -.03em; line-height: 1.15; margin-top: 6px; color: #2a1d5c; }
+  .wk-t .n.up { color: #1a9a4a; }
+  .wk-t .s { font-size: 19px; font-weight: 700; color: #7a6f99; margin-top: 2px; }
 </style></head>
 <body>
 <div class="conf" id="conf"></div>
@@ -104,7 +115,7 @@
   // 색종이
   const cols = kind === "views" ? ["#fff", "#ffd6f2", "#c9bcff"] : ["#a78bfa", "#f9a8d4", "#93c5fd", "#fcd34d", "#fff"];
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < (["vote", "chart", "itunes", "spotify"].includes(kind) ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
+  for (let i = 0; i < (["vote", "chart", "itunes", "spotify", "weekly"].includes(kind) ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
     const c = document.createElement("i");
     Object.assign(c.style, { left: `${rnd() * 1200}px`, top: `${rnd() * 675}px`, background: cols[i % cols.length], transform: `rotate(${rnd() * 180}deg)` });
     conf.append(c);
@@ -168,6 +179,15 @@
         <text x="${x(h)}" y="${y(r) - 20}" text-anchor="middle" font-size="${top ? 26 : 21}" font-weight="900" fill="${top ? "#e5484d" : "#2a1d5c"}">${r}</text>`;
     }
     const cg = document.createElement("div"); cg.className = "cg"; cg.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`; document.body.append(cg);
+  } else if (kind === "weekly") {  // ?kind=weekly&label=12/7 ~ 12/13&tiles=아이콘|라벨|숫자|보조;…  (숫자가 +로 시작하면 초록)
+    left.innerHTML = `<div class="kicker">📊 A2O SOUL WEEKLY · ${esc(q.get("label"))}</div><div class="wk-h">이번 주 에투소</div>`;
+    const g = document.createElement("div"); g.className = "wk-g";
+    g.innerHTML = (q.get("tiles") || "").split(";").filter(Boolean).slice(0, 6).map((x) => {
+      const [ic, l, n, sub] = x.split("|");
+      return `<div class="wk-t"><div class="l">${esc(ic)} ${esc(l)}</div><div class="n ${String(n).startsWith("+") ? "up" : ""}">${esc(n)}</div><div class="s">${esc(sub || "")}</div></div>`;
+    }).join("");
+    if (g.children.length === 4) g.style.gridTemplateColumns = "repeat(2, 1fr)";
+    document.body.append(g);
   } else if (kind === "spotify") {  // ?kind=spotify&date=Dec 7&art=…&total=427201&pct=11.38&rows=SUPERSTAR|13692635|140393|11630|9.03;…
     const n = (v) => Number(v).toLocaleString("en-US"), sg = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + n(Math.abs(v));
     const pc = (v) => `<span class="${v >= 0 ? "up" : "dn"}">${v >= 0 ? "▲" : "▼"}${Math.abs(v).toFixed(2)}%</span>`;
