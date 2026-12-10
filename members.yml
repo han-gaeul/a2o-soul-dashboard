@@ -52,6 +52,7 @@ group_posts: []
 signature_sources:
   사인: { label: THE KPOP, url: "", date: "2026-11-18" }
 
+# match: '나와 닮은 멤버' 테스트용 — notes(공식 프로필·QQ뮤직·쿠거우뮤직 답변)에 있는 것만. animal(dog·cat·small·sea·wild·any) / vibe(care 챙김·mood 분위기 메이커·calm 차분) / rest(쉬는 날: photo·sports·walk·food·music·lang·fashion)
 members:
   - name: MOON
     ko: 문
@@ -60,6 +61,7 @@ members:
     birth_year: 2007
     birthday: "04-07"
     mbti: INFP
+    match: { animal: [cat, dog], vibe: [care], rest: [] }
     position: 리더, 보컬, 비주얼 센터
     career: [창원 TNS보컬댄스학원 출신, 비공개 연습생으로 데뷔]
     notes: [팀의 맏형으로 동생들을 잘 챙김, 소울메이트로 동갑 멤버 소라를 꼽음, "QQ뮤직 TMI: 멤버랑 둘이 '뮤직뱅크' 계단 난간 안에 들어가 사진을 찍다가 못 나올 뻔했다", "쿠거우뮤직: 좋아하는 동물: 강아지 같은 고양이 · 불리고 싶은 별명: 멍문"]
@@ -72,6 +74,7 @@ members:
     birth_year: 2007
     birthday: "07-30"
     mbti: INFP
+    match: { animal: [any], vibe: [], rest: [] }
     position: 메인댄서
     career:
       - EXPG STUDIO 오사카 출신
@@ -89,6 +92,7 @@ members:
     birth_year: 2008
     birthday: "01-01"
     mbti: INFP
+    match: { animal: [cat], vibe: [], rest: [] }
     position: 메인보컬
     career: [경기소년소녀합창단 활동, 비공개 연습생으로 데뷔]
     notes: ["'SUPERSTAR' 고음 파트 담당", 데뷔 쇼케이스 영상 영어 내레이션, 무표정과 웃는 얼굴의 반전 매력, "QQ뮤직 TMI: 알람 소리를 못 들어서 늘 멤버들이 깨워 준다", "쿠거우뮤직: 좋아하는 동물: 고양이 · 불리고 싶은 별명: '목소리가 정말 좋은 그 사람'"]
@@ -101,6 +105,7 @@ members:
     birth_year: 2009
     birthday: "07-30"
     mbti: ENFP
+    match: { animal: [dog], vibe: [mood], rest: [food] }
     position: 메인댄서
     nicknames: [공식 텐션왕]
     career: [중국 댄스 방송 출연, 다수 댄스 대회 수상, "A2O Rookies LTB(2024.10~) → HTB(2025.2~)"]
@@ -115,6 +120,7 @@ members:
     birth_year: 2009
     birthday: "09-04"
     mbti: ISFP
+    match: { animal: [small], vibe: [], rest: [food] }
     position: 비주얼
     career: [URIZIP KPOP ACADEMY 출신, "A2O Rookies LTB(2024.10~) → HTB(2025.2~)", "HTB 'REVOLUTION', 'CHAMPAGNE' 참여"]
     notes: [해산물을 좋아함, "QQ뮤직 TMI: 어제 드디어 일본에서 보낸 택배를 받았다", "쿠거우뮤직: 좋아하는 동물: 작은 동물 거의 다 · 불리고 싶은 별명: 갓쿤"]
@@ -128,6 +134,7 @@ members:
     birth_year: 2009
     birthday: "11-09"
     mbti: INFP
+    match: { animal: [dog], vibe: [], rest: [sports, fashion] }
     position: ""
     aliases: [JUNLIN, 쥔린]
     career: ["A2O Rookies HTB '쥔린(JUNLIN)' (2025.2~)"]
@@ -142,6 +149,7 @@ members:
     birth_year: 2010
     birthday: "02-25"
     mbti: ENFP
+    match: { animal: [wild], vibe: [], rest: [music] }
     position: 메인보컬
     nicknames: [토마토]
     career: [POWERVOCAL Star Incubating Center 출신, 비공개 연습생으로 데뷔]
@@ -156,6 +164,7 @@ members:
     birthday: "12-10"
     birthday_tags: { 2026: [HAPPYLUCIENDAY, 세상을_비추는_루시엔, LUCIENS16THBIRTHDAY] }
     mbti: INFP
+    match: { animal: [cat], vibe: [calm], rest: [music] }
     position: 랩, 댄스
     career: [AJS·REDSTAGE 아카데미 출신, 비공개 연습생으로 데뷔]
     notes: [팀에서 가장 차분한 성격, 네오 소울을 좋아함 (최애 아티스트 에리카 바두), "QQ뮤직 TMI: 요즘 밴드 Korn 노래를 자주 듣는다", "쿠거우뮤직: 좋아하는 동물: 고양이 · 불리고 싶은 별명: 루, 따개비루"]
@@ -168,6 +177,7 @@ members:
     birth_year: 2011
     birthday: "02-10"
     mbti: ENFP
+    match: { animal: [cat, small], vibe: [], rest: [music] }
     position: 보컬, 랩
     aliases: [SEEONE, SEE ONE]
     career: [키즈모델 활동, 댄스 보컬 아카데미 HIBEAT 출신, 전 JYP엔터테인먼트 연습생]
@@ -181,6 +191,7 @@ members:
     birth_year: 2011
     birthday: "07-08"
     mbti: ENFJ
+    match: { animal: [small, wild], vibe: [], rest: [music] }
     position: 보컬
     nicknames: [아기 명창]
     career:
@@ -197,6 +208,7 @@ members:
     birth_year: 2011
     birthday: "08-09"
     mbti: INTJ-A
+    match: { animal: [dog], vibe: [], rest: [walk, food] }
     position: 콘셉트 센터, 메인댄서
     career: [SM엔터테인먼트 아역 모델 선발대회 결선 진출, "영화 'The Marked Sheep'(2022) 조연", A2O Rookies LTB (2024.10~)]
     notes: [초등학생 때 밴드를 결성해 싱글 발매, 시티워크를 좋아함, "QQ뮤직 TMI: 요즘 밤마다 먹방을 보는데, 너무 배고파서 기회가 되면 실컷 먹고 싶다", "쿠거우뮤직: 좋아하는 동물: 강아지 · 불리고 싶은 별명: 늑대, 타이타이"]
@@ -210,6 +222,7 @@ members:
     birth_year: 2011
     birthday: "11-05"
     mbti: ENTP
+    match: { animal: [sea], vibe: [mood], rest: [lang] }
     position: 비주얼
     career: [A2O Rookies LTB (2025.8~)]
     notes: [팀의 분위기 메이커, 일본어·한국어·영어·중국어 4개 국어, "QQ뮤직 TMI: 즉흥 랩 실력이 늘었다", "쿠거우뮤직: 좋아하는 동물: 대게 · 불리고 싶은 별명: 소노 님(SONO 大人)"]
@@ -223,6 +236,7 @@ members:
     birth_year: 2012
     birthday: "01-06"
     mbti: ESFP-T
+    match: { animal: [cat, small], vibe: [], rest: [] }
     position: 올라운더 (보컬·댄스)
     nicknames: [두바이, 지아이]
     aliases: [JIAYI]
@@ -238,6 +252,7 @@ members:
     birth_year: 2012
     birthday: "03-27"
     mbti: INFP
+    match: { animal: [cat], vibe: [], rest: [photo] }
     position: 리드보컬, 메인댄서
     nicknames: [도입 요정]
     career: [A2O Rookies LTB (2024.10~), "솔로 'Love Is Gone' Zal-Dance 영상(2025.4)"]
@@ -252,6 +267,7 @@ members:
     birth_year: 2012
     birthday: "06-21"
     mbti: ENFP
+    match: { animal: [wild, sea], vibe: [], rest: [food] }
     position: 댄스, 에이스
     nicknames: [오케스트라 보이]
     aliases: [HANZE, 한저]
