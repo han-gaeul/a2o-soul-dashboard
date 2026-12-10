@@ -352,6 +352,12 @@ def candidates(dash, site, now):
     if hth and (now.date() - datetime.strptime(hth["date"], "%Y-%m-%d").date()).days <= 2 \
             and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / hth["card"]).exists():
         out.append((f"ht|{hth['date']}", "notice", "hanteo", {**hth, "url": site + "#cheer", "auto": True, "draft_only": True}))
+    try:  # 한터 월간 — 지난달 차트가 나온 달에 한 번
+        htm = _sl.hanteo_monthly_highlight()
+    except Exception:  # noqa: BLE001
+        htm = None
+    if htm and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / htm["card"]).exists():
+        out.append((f"htm|{htm['date']}", "notice", "hanteo", {**htm, "url": site + "#cheer", "auto": True, "draft_only": True}))
     nowh = chk[:13].replace("T", " ")
     for chart, by in hist.items():
         for song, hours in by.items():
@@ -643,9 +649,14 @@ def tweet_text(kind, data):
         return txt if x_weight(txt) <= 280 else txt.replace(' #A2O_SOUL', '')  # 곡·프로그램 이름이 길면 태그 하나 빼기
     if kind == "hanteo":  # 한터 일간 — 국내 차트라 한국어만, 링크 없음
         d_ = data["date"]
-        line = f"💿 {data['album']} 한터차트 일간 앨범 {data['rank']}위 ({int(d_[5:7])}/{int(d_[8:10])})"
-        if data.get("sales", 0) >= 500:
-            line += f"\n하루 {data['sales']:,}장 판매"
+        if data.get("term") == "monthly":  # 일간·주간·월간을 글에 꼭 적기
+            line = f"💿 {data['album']} 한터차트 월간 앨범 {data['rank']}위 ({int(d_[5:7])}월)"
+            if data.get("sales", 0) >= 500:
+                line += f"\n{int(d_[5:7])}월 한 달 {data['sales']:,}장 판매"
+        else:
+            line = f"💿 {data['album']} 한터차트 일간 앨범 {data['rank']}위 ({int(d_[5:7])}/{int(d_[8:10])})"
+            if data.get("sales", 0) >= 500:
+                line += f"\n하루 {data['sales']:,}장 판매"
         return line + "\n\n#A2OSOUL #에이투오소울 #에투소 #SUPERSTAR"
     if kind == "weekly":  # 주간 요약 — 한국어, 링크 없음 (숫자는 카드에도)
         def man(n):
