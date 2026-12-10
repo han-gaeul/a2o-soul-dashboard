@@ -4037,11 +4037,91 @@ if ("serviceWorker" in navigator) {
       b.addEventListener("click", fn);
       return b;
     };
+    // 🪪 내 포카 수집증 — 모은 개수·등급·멤버별 진행을 카드 이미지로 (저장·공유, 토벌수첩 '자격증' 참고)
+    const PCC_GRADES = [[0, "pcc_g0"], [1, "pcc_g1"], [10, "pcc_g2"], [30, "pcc_g3"], [60, "pcc_g4"], [100, "pcc_g5"]];
+    const pccGrade = (pct) => t(PCC_GRADES.filter(([p]) => (p === 1 ? pct > 0 : pct >= p)).at(-1)[1]);
+    const pccDraw = async (nick) => {
+      const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+      const x = c.getContext("2d"), F = getComputedStyle(document.body).fontFamily;
+      const have = pcs.filter((p) => PCM.has(p)).length, pct = pcs.length ? Math.round((have / pcs.length) * 100) : 0;
+      const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#efeaff"); bg.addColorStop(1, "#ffe9f3");
+      x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      x.fillStyle = "#fffdf8"; x.beginPath(); x.roundRect(60, 60, W - 120, 620, 36); x.fill();
+      x.strokeStyle = "rgba(108,76,245,.25)"; x.lineWidth = 3; x.setLineDash([10, 8]); x.beginPath(); x.roundRect(78, 78, W - 156, 584, 28); x.stroke(); x.setLineDash([]);
+      x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.fillText("A2O SOUL · SOUL TRACKER", 120, 150);
+      x.fillStyle = "#16161d"; x.font = `900 76px ${F}`; x.fillText(t("pcc_title"), 120, 245);
+      x.fillStyle = "#16161d"; x.font = `800 54px ${F}`;
+      let nm = nick || t("pcc_anon"); while (x.measureText(nm).width > 560 && nm.length > 2) nm = nm.slice(0, -1);
+      x.fillText(nm, 120, 350);
+      const g = pccGrade(pct); x.font = `800 34px ${F}`; const gw = x.measureText(g).width + 44;
+      x.fillStyle = "#6c4cf5"; x.beginPath(); x.roundRect(120, 380, gw, 58, 29); x.fill(); x.fillStyle = "#fff"; x.fillText(g, 142, 421);
+      x.fillStyle = "#6b6b7b"; x.font = `700 30px ${F}`; x.fillText(t("pcc_have"), 120, 505);
+      x.fillStyle = "#16161d"; x.font = `900 84px ${F}`; x.fillText(String(have), 120, 595);
+      const hw = x.measureText(String(have)).width; x.fillStyle = "#6b6b7b"; x.font = `800 44px ${F}`; x.fillText(` / ${pcs.length} · ${pct}%`, 120 + hw, 595);
+      const me = (data.members || []).find((m) => m.name === bias);  // 최애 사진 (없으면 비워 둠)
+      if (me && me.photo) {
+        try {
+          const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = me.photo; });
+          const cx = 820, cy = 450, r = 150; x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.clip();
+          const k = Math.max((2 * r) / im.width, (2 * r) / im.height); x.drawImage(im, cx - (im.width * k) / 2, cy - r, im.width * k, im.height * k); x.restore();
+          x.strokeStyle = "#fff"; x.lineWidth = 10; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke();
+          x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.textAlign = "center"; x.fillText(`💜 ${LANG === "ko" ? me.ko || me.name : me.name}`, cx, cy + r + 50); x.textAlign = "left";
+        } catch (_) {}
+      }
+      // 멤버별 n/m — 3칸 × 5줄 막대
+      const ms = [...new Set(pcs.map((p) => p.member))], cw = (W - 120) / 3;
+      x.fillStyle = "#16161d"; x.font = `800 32px ${F}`; x.fillText(t("pcc_by_mem"), 60, 750);
+      ms.slice(0, 15).forEach((m, i) => {
+        const col = i % 3, row = Math.floor(i / 3), X = 60 + col * cw, Y = 790 + row * 92;
+        const all = pcs.filter((p) => p.member === m).length, h = pcs.filter((p) => p.member === m && PCM.has(p)).length;
+        x.fillStyle = "rgba(255,255,255,.9)"; x.beginPath(); x.roundRect(X, Y, cw - 16, 76, 18); x.fill();
+        x.fillStyle = m === bias ? "#6c4cf5" : "#16161d"; x.font = `800 26px ${F}`; x.fillText(m, X + 18, Y + 32);
+        x.fillStyle = "#6b6b7b"; x.font = `700 24px ${F}`; x.textAlign = "right"; x.fillText(`${h}/${all}`, X + cw - 34, Y + 32); x.textAlign = "left";
+        x.fillStyle = "#ece8f8"; x.beginPath(); x.roundRect(X + 18, Y + 48, cw - 52, 12, 6); x.fill();
+        if (h) { x.fillStyle = h === all ? "#e5487f" : "#6c4cf5"; x.beginPath(); x.roundRect(X + 18, Y + 48, Math.max(12, (cw - 52) * (h / all)), 12, 6); x.fill(); }
+      });
+      x.textAlign = "right"; x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.fillText("a2osoul-tracker.com", W - 60, H - 50);
+      x.textAlign = "left"; x.fillStyle = "#6b6b7b"; x.font = `600 24px ${F}`; x.fillText(todayKst.replaceAll("-", "."), 60, H - 50);
+      return c;
+    };
+    const openPcCard = async () => {
+      let nick = ""; try { nick = localStorage.getItem("pcc_nick") || ""; } catch (_) {}
+      const img = el("img", { class: "wi-prev", alt: t("pcc_title") });
+      const inp = el("input", { type: "text", maxlength: "16", placeholder: t("pcc_anon"), value: nick, class: "pcc-nick", "aria-label": t("pcc_nick") });
+      let cv = await pccDraw(nick); img.src = cv.toDataURL("image/png");
+      let tm; inp.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(async () => { nick = inp.value.trim(); try { localStorage.setItem("pcc_nick", nick); } catch (_) {} cv = await pccDraw(nick); img.src = cv.toDataURL("image/png"); }, 250); });
+      const msg = el("p", { class: "wi-msg muted small", role: "status" });
+      const blobOf = () => new Promise((r) => cv.toBlob(r, "image/png"));
+      const name = `a2osoul-photocards-${todayKst}.png`, txt = `${t("pcc_share")} 🪪`, url = shareLink("members");
+      const b1 = el("button", { type: "button", class: "install" }, `📤 ${t("pcc_save")}`);
+      b1.onclick = async () => {
+        const blob = await blobOf(), file = new File([blob], name, { type: "image/png" });
+        if (MOBILE && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file], text: `${txt}\n${url}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+        }
+        el("a", { href: URL.createObjectURL(blob), download: name }).click(); msg.textContent = t("wi_saved");
+      };
+      const b2 = el("button", { type: "button", class: "more" }, `𝕏 ${t("wi_x")}`);
+      b2.onclick = async () => {
+        const blob = await blobOf(); let ok = false;
+        try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); ok = true; } catch (_) { el("a", { href: URL.createObjectURL(blob), download: name }).click(); }
+        msg.textContent = ok ? t("wi_x_paste") : t("wi_x_attach");
+        window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url) + "&hashtags=A2OSOUL", "_blank", "noopener");
+      };
+      const dlg = el("dialog", { class: "wi-dlg" },
+        el("div", { class: "dlg-head" }, el("h2", {}, `🪪 ${t("pcc_title")}`), (() => { const x_ = el("button", { type: "button", class: "dlg-close", "aria-label": "close" }, "✕"); x_.onclick = () => dlg.close(); return x_; })()),
+        el("label", { class: "pcc-l small" }, t("pcc_nick"), inp), img, el("div", { class: "wi-act" }, b1, b2), msg);
+      dlg.addEventListener("close", () => dlg.remove());
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+      document.body.append(dlg); dlg.showModal();
+    };
+    window.__pccDraw = pccDraw;  // 미리보기 확인용
     // 내 포카: 개수 · 체크하기 · 가진 것/없는 것 · 로그인(다른 기기와 같이)
     const drawMine = () => {
       const n = pcs.filter((x) => PCM.has(x)).length;
       const left = el("div", { class: "pcm-left" }, el("b", { class: "pcm-n" }, `${t("pcm_title")} `, el("span", {}, `${n}`), `/${pcs.length}`),
         btn(PCM.on ? t("pcm_done") : t("pcm_check"), PCM.on, () => { PCM.on = !PCM.on; TRD.on = false; $("pcSec").classList.toggle("pc-checking", PCM.on); drawMine(); }),
+        n ? btn(`🪪 ${t("pcc_btn")}`, false, openPcCard) : null,
         btn(`🔁 ${t("pc_trade_btn")}`, TRD.on, () => { TRD.on = !TRD.on; PCM.on = false; $("pcSec").classList.remove("pc-checking"); $("pcSec").classList.toggle("pc-trading", TRD.on); if (!TRD.on) { TRD.sel.clear(); drawPc(); } drawMine(); }),
         n || PCM.filter ? el("div", { class: "pcm-seg" }, ...[["", "pcm_all"], ["have", "pcm_have"], ["need", "pcm_need"]].map(([f, k]) =>
           btn(t(k), PCM.filter === f, () => { PCM.filter = f; drawPc(); drawMine(); }))) : null);
