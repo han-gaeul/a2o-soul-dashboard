@@ -343,6 +343,15 @@ def candidates(dash, site, now):
             wk = None
         if wk and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / wk["card"]).exists():
             out.append((f"wk|{wk['to']}", "notice", "weekly", {**wk, "url": site, "auto": True, "draft_only": True}))
+    # 한터 일간 앨범 차트 — 크게 오른 날만 (30위 안·하루 500장 이상), 카드가 만들어진 뒤 자동 (링크 없음, 알림 없음)
+    try:
+        import sales as _sl
+        hth = _sl.hanteo_highlight()
+    except Exception:  # noqa: BLE001
+        hth = None
+    if hth and (now.date() - datetime.strptime(hth["date"], "%Y-%m-%d").date()).days <= 2 \
+            and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / hth["card"]).exists():
+        out.append((f"ht|{hth['date']}", "notice", "hanteo", {**hth, "url": site + "#cheer", "auto": True, "draft_only": True}))
     nowh = chk[:13].replace("T", " ")
     for chart, by in hist.items():
         for song, hours in by.items():
@@ -577,7 +586,7 @@ SONG_TAGS = {"Dancing in the Dark": "#Dancing_in_the_Dark", "SUPERSTAR": "#SUPER
 ACTIVE_TAG = "#Dancing_in_the_Dark"  # 지금 활동곡 — 모든 초안에 항상 (활동이 바뀌면 고치기)
 LIVE_POST = re.compile(r"생방송|본방|ON\s?AIR|LIVE|잠시 후|곧 (?:시작|만나)|지금 (?:바로|방송)", re.I)
 VIDEO_WAIT = 30  # 새 영상 트윗 대기(분) — 그사이 공식·매체 글이 나오면 그 글 리트윗으로 대신 (X: 링크 글 $0.20 > 리트윗)
-NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views", "radio", "itunes", "spotify", "today", "weekly"}  # 생일·차트 요약·차트 진입
+NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views", "radio", "itunes", "spotify", "today", "weekly", "hanteo"}  # 생일·차트 요약·차트 진입
 MS_ABBR = {"Dancing in the Dark": "DITD"}  # 조회수 돌파 해시태그 (팬덤에서 쓰는 형식: #DITD_5M)
 ERA_TAGS = "#SUPERSTAR #ZalphaPop"  # 지금 활동(앨범·레이블) — 280자 넘으면 빠짐
 # 확실한 정보라 확인 없이 바로 올리는 종류 (일정·생일·조회수처럼 데이터에서 그대로 나오는 것)
@@ -632,6 +641,12 @@ def tweet_text(kind, data):
                 f"✉️ 신청 방법: SOUL Tracker 응원 탭 → 응원 가이드\n\n"
                 f"#A2OSOUL #A2O_SOUL #에이투오소울 #에투소 #{re.sub(r'[^0-9A-Za-z가-힣]', '', song)}")
         return txt if x_weight(txt) <= 280 else txt.replace(' #A2O_SOUL', '')  # 곡·프로그램 이름이 길면 태그 하나 빼기
+    if kind == "hanteo":  # 한터 일간 — 국내 차트라 한국어만, 링크 없음
+        d_ = data["date"]
+        line = f"💿 {data['album']} 한터차트 일간 앨범 {data['rank']}위 ({int(d_[5:7])}/{int(d_[8:10])})"
+        if data.get("sales", 0) >= 500:
+            line += f"\n하루 {data['sales']:,}장 판매"
+        return line + "\n\n#A2OSOUL #에이투오소울 #에투소 #SUPERSTAR"
     if kind == "weekly":  # 주간 요약 — 한국어, 링크 없음 (숫자는 카드에도)
         def man(n):
             return f"{n // 10000:,}만" if n >= 1_000_000 else f"{n / 10000:.1f}".rstrip("0").rstrip(".") + "만" if n >= 10000 else f"{n:,}"
@@ -647,6 +662,8 @@ def tweet_text(kind, data):
             lines.append(f"🎥 새 영상 {w['videos']}개")
         if w.get("wins"):
             lines.append(f"🏆 음방 1위 {len(w['wins'])}번")
+        if w.get("hanteo"):
+            lines.append(f"💿 한터 일간 최고 {w['hanteo']}위")
         if w.get("itunes"):
             lines.append(f"🌍 iTunes 전 세계 최고 #{w['itunes']['pos']}")
         return "\n".join(lines) + "\n\n#A2OSOUL #에이투오소울 #에투소"
@@ -867,7 +884,7 @@ def tweet_image(kind, data, site):
         name = data.get("card")
     elif kind == "chart_day" and data.get("best"):
         name = chart_card_name(data["yd"])
-    elif kind in ("itunes", "spotify", "weekly"):
+    elif kind in ("itunes", "spotify", "weekly", "hanteo"):
         name = data.get("card")
     elif kind == "views":
         m = re.search(r"(?:youtu\.be/|v=)([\w-]{11})", data.get("url") or "")

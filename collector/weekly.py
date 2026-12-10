@@ -48,13 +48,19 @@ def summary(dash=None, today=None):
     wins = [e["title"] for e in evs if e.get("type") == "1위"]
     vids = [v for v in dash.get("videos") or [] if w0 <= kst_day(v.get("published_at")) <= b]
     fancams = len([v for v in vids if v.get("category") == "fancam"])
+    try:  # 한터 일간 앨범 차트 이번 주 최고 순위
+        import sales
+        hd_, _ = sales.resolve_hanteo(sales.load().get("hanteo_chart") or {})
+        ht = min((v["rank"] for k, v in hd_.items() if w0 <= k <= b and v.get("rank")), default=None)
+    except Exception:  # noqa: BLE001
+        ht = None
     it = None
     for x in (dash.get("itunes") or {}).get("items") or []:
         tr = [p for d_, p in x.get("trend") or [] if w0 <= d_ <= b]
         if tr:
             it = {"pos": min(tr), "title": x["title"], "kind": x["kind"], "cc": sorted(x.get("cc") or [], key=lambda c: c[1])[:1]}
     return {"from": w0, "to": b, "label": f"{mon.month}/{mon.day} ~ {today.month}/{today.day}", "mv_gain": mv_gain, "mv_total": mv_total,
-            "sp_gain": sp_gain, "sp_total": sp_total, "ig_gain": ig_gain, "shows": shows, "wins": wins, "videos": len(vids), "fancams": fancams, "itunes": it,
+            "sp_gain": sp_gain, "sp_total": sp_total, "ig_gain": ig_gain, "shows": shows, "wins": wins, "videos": len(vids), "fancams": fancams, "itunes": it, "hanteo": ht,
             "card": f"weekly_{b}.jpg"}
 
 

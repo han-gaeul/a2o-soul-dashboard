@@ -296,3 +296,18 @@ def summary():
                        "week_url": f"https://www.hanteochart.com/ko/charts/album/weekly/{wk1}"},
             "circle": weeks, "retail": [{"start": k, **v} for k, v in sorted((d.get("retail") or {}).items())],
             "hanteo_daily": ht_days, "hanteo_weekly": ht_weeks}
+
+
+def hanteo_highlight():
+    """한터 일간 앨범 차트 — 크게 오른 날만 트윗 (30위 안 또는 하루 500장 이상, 초동 주 이후). 아니면 None"""
+    d = load()
+    hd_, _ = resolve_hanteo(d.get("hanteo_chart") or {})
+    first_end = (RELEASE + timedelta(days=6)).isoformat()
+    ks = [k for k in sorted(hd_) if k > first_end and hd_[k].get("rank")]
+    if not ks:
+        return None
+    k = ks[-1]
+    v = hd_[k]
+    if not (v["rank"] <= 30 or (v.get("sales") or 0) >= 500):
+        return None
+    return {"date": k, "rank": v["rank"], "sales": v.get("sales") or 0, "album": d.get("album") or ALBUM, "card": f"hanteo_{k}.jpg"}
