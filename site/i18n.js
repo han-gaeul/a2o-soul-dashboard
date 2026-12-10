@@ -1173,3 +1173,8 @@ window.shareIcons = (root) => {
   const V = {"ko": {"sales_month": "한터 월간"}, "en": {"sales_month": "Hanteo monthly"}, "ja": {"sales_month": "ハンター月間"}, "zh": {"sales_month": "Hanteo 月榜"}, "es": {"sales_month": "Hanteo mensual"}, "id": {"sales_month": "Hanteo bulanan"}, "th": {"sales_month": "Hanteo รายเดือน"}, "pt": {"sales_month": "Hanteo mensal"}, "vi": {"sales_month": "Hanteo tháng"}, "fil": {"sales_month": "Hanteo buwanan"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+
+(() => {  // 판매량 칸: 한터 일간·주간 표시
+  const V = {"ko": {"sales_ht_weekly": "한터 주간", "sales_ht_daily": "한터 일간"}, "en": {"sales_ht_weekly": "Hanteo weekly", "sales_ht_daily": "Hanteo daily"}, "ja": {"sales_ht_weekly": "ハンター週間", "sales_ht_daily": "ハンター日間"}, "zh": {"sales_ht_weekly": "Hanteo 周榜", "sales_ht_daily": "Hanteo 日榜"}, "es": {"sales_ht_weekly": "Hanteo semanal", "sales_ht_daily": "Hanteo diario"}, "id": {"sales_ht_weekly": "Hanteo mingguan", "sales_ht_daily": "Hanteo harian"}, "th": {"sales_ht_weekly": "Hanteo รายสัปดาห์", "sales_ht_daily": "Hanteo รายวัน"}, "pt": {"sales_ht_weekly": "Hanteo semanal", "sales_ht_daily": "Hanteo diário"}, "vi": {"sales_ht_weekly": "Hanteo tuần", "sales_ht_daily": "Hanteo ngày"}, "fil": {"sales_ht_weekly": "Hanteo lingguhan", "sales_ht_daily": "Hanteo araw-araw"}};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
+})();
