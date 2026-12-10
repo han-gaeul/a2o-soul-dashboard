@@ -1464,6 +1464,14 @@ if ("serviceWorker" in navigator) {
         el("summary", { class: "sp-head" }, el("b", {}, t("sales_title", { a: sl.album }))),
         el("div", { class: "sales-tiles" },
           cum ? el("div", { class: "now-tile big" }, el("span", { class: "muted small" }, t("sales_cum")), el("b", {}, n(cum)), el("small", { class: "muted" }, "Hanteo")) : null,
+          (() => {  // 써클 누적 (공식 주간 합계)
+            const cw = (sl.circle || []).filter((x) => x.sales), cc = cw.reduce((a, x) => a + x.sales, 0);
+            if (!cc) return null;
+            const [y, w] = cw.at(-1).week.split("-").map(Number), j4 = new Date(Date.UTC(y, 0, 4));
+            const sun = new Date(j4.getTime() + ((w - 1) * 7 - ((j4.getUTCDay() + 6) % 7) + 6) * 86400000);
+            return el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_circle_cum")), el("b", {}, n(cc)),
+              el("small", { class: "muted" }, `Circle · ~${sun.getUTCMonth() + 1}/${sun.getUTCDate()}`));
+          })(),
           hs.first_week ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_first")), el("b", {}, n(hs.first_week)), el("small", { class: "muted" }, `${mon(sl.release)} 7${t("sales_days")}${hs.week_rank ? ` · ${t("sales_wk_rank", { n: hs.week_rank })}` : ""}`)) : null,
           hw.length ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, `${t("sales_ht_weekly")} · ${t("sales_last_week")}`), el("b", {}, n(hw.at(-1).sales)), el("small", { class: "muted" }, `${mon(hw.at(-1).start)} · #${hw.at(-1).rank}`)) : null,
           (sl.hanteo_monthly || []).length ? (() => {  // 한터 월간 (지난달) — 일간·주간과 헷갈리지 않게 '월간' 표시
