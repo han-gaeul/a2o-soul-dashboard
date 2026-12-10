@@ -155,6 +155,7 @@ def shell(lang, key, title, desc, h1, lead, body, tab, updated, members):
         + f'<link rel="alternate" hreflang="x-default" href="{page_url("en", key)}">\n'
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "description": desc, "inLanguage": HTML_LANG[lang],
           "about": {"@type": "MusicGroup", "name": "A2O SOUL", "alternateName": ["에이투오소울", "에투소"]}}
+    og = f"{SITE}/img/og/{lang}_{key}.jpg" if (ROOT / "site" / "img" / "og" / f"{lang}_{key}.jpg").exists() else f"{SITE}/og.png"  # tools/make_og.py
     site_tab = f"{up}{'' if lang == 'ko' else '?lang=' + lang}{tab}"
     return f"""<!doctype html>
 <html lang="{HTML_LANG[lang]}">
@@ -169,7 +170,7 @@ def shell(lang, key, title, desc, h1, lead, body, tab, updated, members):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/og.png">
+<meta property="og:image" content="{og}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}icons/favicon-32.png" sizes="32x32">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">

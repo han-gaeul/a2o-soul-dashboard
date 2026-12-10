@@ -102,6 +102,14 @@
   .wk-t .n { font-size: 54px; font-weight: 900; letter-spacing: -.03em; line-height: 1.15; margin-top: 6px; color: #2a1d5c; }
   .wk-t .n.up { color: #1a9a4a; }
   .wk-t .s { font-size: 19px; font-weight: 700; color: #7a6f99; margin-top: 2px; }
+  /* 링크 미리보기 이미지 (1200x630, ?kind=og_member / og_page) — tools/make_og.py */
+  body.og_member, body.og_page { background: linear-gradient(125deg, #f3ecff 0%, #e6f0ff 100%); }
+  .og_member .photo { top: 45px; height: 540px; width: 420px; } .og_member .foot { right: 540px; }
+  .og_member .big small { display: block; font-size: 40px; font-weight: 800; color: #6c4cf5; margin-top: 6px; letter-spacing: .02em; }
+  .og_page .left { width: auto; right: 80px; justify-content: flex-start; top: 56px; bottom: auto; gap: 6px; }
+  .og-l { width: 1040px; margin-top: 18px; background: rgba(255,255,255,.82); border-radius: 24px; padding: 14px 28px; box-shadow: 0 8px 24px rgba(42,29,92,.08); }
+  .og-l div { font-size: 29px; font-weight: 700; padding: 9px 0; border-top: 1px solid rgba(42,29,92,.08); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .og-l div:first-child { border-top: 0; } .og-l b { color: #6c4cf5; font-weight: 900; margin-right: 14px; }
 </style></head>
 <body>
 <div class="conf" id="conf"></div>
@@ -115,11 +123,25 @@
   // 색종이
   const cols = kind === "views" ? ["#fff", "#ffd6f2", "#c9bcff"] : ["#a78bfa", "#f9a8d4", "#93c5fd", "#fcd34d", "#fff"];
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < (["vote", "chart", "itunes", "spotify", "weekly"].includes(kind) ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
+  for (let i = 0; i < (["vote", "chart", "itunes", "spotify", "weekly", "og_member", "og_page"].includes(kind) ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
     const c = document.createElement("i");
     Object.assign(c.style, { left: `${rnd() * 1200}px`, top: `${rnd() * 675}px`, background: cols[i % cols.length], transform: `rotate(${rnd() * 180}deg)` });
     conf.append(c);
   }
+  if (kind && kind.startsWith("og_")) {  // 링크 미리보기는 1200x630
+    document.documentElement.style.height = document.body.style.height = "630px";
+    document.querySelector(".foot").style.bottom = "26px";
+  }
+  if (kind === "og_member") {  // ?kind=og_member&ko=루시엔&en=LUCIEN&sub=…&img=…&go=…
+    left.innerHTML = `<div class="kicker">A2O SOUL</div><div class="big">${esc(q.get("ko"))}<small>${esc(q.get("en"))}</small></div>
+      <div class="sub">${esc(q.get("sub"))}</div>`;
+    const ph = document.createElement("div"); ph.className = "photo"; ph.innerHTML = `<img src="${esc(q.get("img"))}" alt="">`; document.body.append(ph);
+  } else if (kind === "og_page") {  // ?kind=og_page&kicker=…&title=…&lines=날짜|내용;…&go=…
+    const ls = (q.get("lines") || "").split(";").filter(Boolean).slice(0, 5);
+    left.innerHTML = `<div class="kicker">${esc(q.get("kicker") || "A2O SOUL")}</div><div class="big" style="font-size:64px">${esc(q.get("title"))}</div>`
+      + (ls.length ? `<div class="og-l">${ls.map((l) => { const [a, b] = l.split("|"); return `<div><b>${esc(a)}</b>${esc(b || "")}</div>`; }).join("")}</div>` : "");
+  }
+  if (q.get("go")) document.getElementById("goTx").textContent = q.get("go");
   if (kind === "bday") {  // ?kind=bday&ko=서하&en=SEOHA&date=01.01&img=../site/img/members/댄인닼_서하.webp
     left.innerHTML = `<div class="emoji">🎂</div><div class="kicker">HAPPY ${esc(q.get("en"))} DAY</div>
       <div class="big">${esc(q.get("ko"))}의<br>생일 축하해요!</div>

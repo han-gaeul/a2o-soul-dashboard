@@ -65,6 +65,7 @@ def page(m, members, updated):
             f"A2O SOUL {name} fancams, profile and schedule — 비공식 팬사이트 SOUL Tracker")
     url = f"{SITE}/member/{slug(name)}.html"
     photo = f"{SITE}/{quote(m['photo'])}" if m.get("photo") else f"{SITE}/og.png"
+    og = f"{SITE}/img/og/member_{slug(name)}.jpg" if (ROOT / "site" / "img" / "og" / f"member_{slug(name)}.jpg").exists() else photo  # tools/make_og.py
     bd = m.get("birthday") or ""
     facts = [x for x in [m.get("real_name"), m.get("position"),
                          f"{int(bd[:2])}월 {int(bd[3:5])}일생" if len(bd) == 5 else "", m.get("mbti"), m.get("nationality")] if x]
@@ -99,8 +100,8 @@ def page(m, members, updated):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{esc(photo)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{esc(og)}">
+<meta name="twitter:card" content="{'summary_large_image' if og != photo else 'summary'}">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>{CSS}</style>
