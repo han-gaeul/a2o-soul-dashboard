@@ -6536,6 +6536,16 @@
    "ig_mentions": [],
    "instagram_posts": [],
    "ko": "문",
+   "match": {
+    "animal": [
+     "cat",
+     "dog"
+    ],
+    "rest": [],
+    "vibe": [
+     "care"
+    ]
+   },
    "mbti": "INFP",
    "name": "MOON",
    "nationality": "한국",
@@ -6704,6 +6714,13 @@
    "ig_mentions": [],
    "instagram_posts": [],
    "ko": "소라",
+   "match": {
+    "animal": [
+     "any"
+    ],
+    "rest": [],
+    "vibe": []
+   },
    "mbti": "INFP",
    "name": "SORA",
    "nationality": "일본",
@@ -6907,6 +6924,13 @@
    ],
    "instagram_posts": [],
    "ko": "서하",
+   "match": {
+    "animal": [
+     "cat"
+    ],
+    "rest": [],
+    "vibe": []
+   },
    "mbti": "INFP",
    "name": "SEOHA",
    "nationality": "한국",
@@ -7021,6 +7045,17 @@
    ],
    "instagram_posts": [],
    "ko": "테오",
+   "match": {
+    "animal": [
+     "dog"
+    ],
+    "rest": [
+     "food"
+    ],
+    "vibe": [
+     "mood"
+    ]
+   },
    "mbti": "ENFP",
    "name": "TEO",
    "nationality": "중국",
@@ -7393,6 +7428,15 @@
    ],
    "instagram_posts": [],
    "ko": "가쿠",
+   "match": {
+    "animal": [
+     "small"
+    ],
+    "rest": [
+     "food"
+    ],
+    "vibe": []
+   },
    "mbti": "ISFP",
    "name": "GAKU",
    "nationality": "일본",
@@ -7686,6 +7730,16 @@
    ],
    "instagram_posts": [],
    "ko": "준",
+   "match": {
+    "animal": [
+     "dog"
+    ],
+    "rest": [
+     "sports",
+     "fashion"
+    ],
+    "vibe": []
+   },
    "mbti": "INFP",
    "name": "JUNE",
    "nationality": "중국",
@@ -7867,6 +7921,15 @@
    "ig_mentions": [],
    "instagram_posts": [],
    "ko": "한성",
+   "match": {
+    "animal": [
+     "wild"
+    ],
+    "rest": [
+     "music"
+    ],
+    "vibe": []
+   },
    "mbti": "ENFP",
    "name": "HANSUNG",
    "nationality": "한국",
@@ -7984,6 +8047,17 @@
    ],
    "instagram_posts": [],
    "ko": "루시엔",
+   "match": {
+    "animal": [
+     "cat"
+    ],
+    "rest": [
+     "music"
+    ],
+    "vibe": [
+     "calm"
+    ]
+   },
    "mbti": "INFP",
    "name": "LUCIEN",
    "nationality": "한국·미국",
@@ -8145,6 +8219,16 @@
    ],
    "instagram_posts": [],
    "ko": "시원",
+   "match": {
+    "animal": [
+     "cat",
+     "small"
+    ],
+    "rest": [
+     "music"
+    ],
+    "vibe": []
+   },
    "mbti": "ENFP",
    "name": "SEE-ONE",
    "nationality": "한국·일본",
@@ -8250,6 +8334,16 @@
    "ig_mentions": [],
    "instagram_posts": [],
    "ko": "알루어",
+   "match": {
+    "animal": [
+     "small",
+     "wild"
+    ],
+    "rest": [
+     "music"
+    ],
+    "vibe": []
+   },
    "mbti": "ENFJ",
    "name": "ALURE",
    "nationality": "태국",
@@ -8508,6 +8602,16 @@
    "ig_mentions": [],
    "instagram_posts": [],
    "ko": "타이",
+   "match": {
+    "animal": [
+     "dog"
+    ],
+    "rest": [
+     "walk",
+     "food"
+    ],
+    "vibe": []
+   },
    "mbti": "INTJ-A",
    "name": "TAI",
    "nationality": "중국",
@@ -8905,6 +9009,17 @@
    ],
    "instagram_posts": [],
    "ko": "소노",
+   "match": {
+    "animal": [
+     "sea"
+    ],
+    "rest": [
+     "lang"
+    ],
+    "vibe": [
+     "mood"
+    ]
+   },
    "mbti": "ENTP",
    "name": "SONO",
    "nationality": "일본",
@@ -9235,6 +9350,14 @@
    ],
    "instagram_posts": [],
    "ko": "자이",
+   "match": {
+    "animal": [
+     "cat",
+     "small"
+    ],
+    "rest": [],
+    "vibe": []
+   },
    "mbti": "ESFP-T",
    "name": "ZAI",
    "nationality": "중국",
@@ -9749,6 +9872,15 @@
    "ig_mentions": [],
    "instagram_posts": [],
    "ko": "에이든",
+   "match": {
+    "animal": [
+     "cat"
+    ],
+    "rest": [
+     "photo"
+    ],
+    "vibe": []
+   },
    "mbti": "INFP",
    "name": "AYDEN",
    "nationality": "중국",
@@ -10309,6 +10441,16 @@
    "ig_mentions": [],
    "instagram_posts": [],
    "ko": "제트",
+   "match": {
+    "animal": [
+     "wild",
+     "sea"
+    ],
+    "rest": [
+     "food"
+    ],
+    "vibe": []
+   },
    "mbti": "ENFP",
    "name": "ZET",
    "nationality": "중국",
