@@ -137,7 +137,7 @@ def main(out_dir):
     # sitemap: 기존 + 멤버 페이지 + 주제 페이지
     today = datetime.now(KST).strftime("%Y-%m-%d")
     urls = [(f"{SITE}/", "hourly", "1.0"), (f"{SITE}/menu.html", "daily", "0.8")] \
-        + [(f"{SITE}/{k}.html", "daily", "0.8") for k in topics] \
+        + [(u, "daily", "0.8") for u in topics] \
         + [(f"{SITE}/member/{slug(m['name'])}.html", "daily", "0.7") for m in members] + [(f"{SITE}/privacy.html", "monthly", "0.2")]
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
