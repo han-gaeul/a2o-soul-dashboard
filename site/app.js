@@ -3246,6 +3246,7 @@ if ("serviceWorker" in navigator) {
   function setBias(name) {
     bias = name;
     pref.set("bias", name);
+    if (name && window.pushNudge) window.pushNudge("bias", data.members.find((x) => x.name === name)?.[LANG === "ko" ? "ko" : "name"] || name);  // 최애 고른 순간
     drawTodayNum();
     renderBias();
     applyTheme();
@@ -3980,7 +3981,7 @@ if ("serviceWorker" in navigator) {
       btn.onclick = () => { render(); dlg.showModal(); };
       // 알림 권유: 할 일 체크·투표하러 가기를 누른 직후 (필요를 느낀 순간) 아래에 작게 — 구독 안 한 기기만, 한 번 보면 그 방문엔 다시 안 뜨고, '괜찮아요'면 7일 동안 안 뜸
       let nudged = false;
-      window.pushNudge = async () => {
+      window.pushNudge = async (why, who) => {  // why: show(일정 누름) · bias(최애 고름) → 그 순간에 맞는 문구
         if (nudged || document.querySelector(".push-nudge")) return;
         if (Date.now() - pref.get("pushNudgeOff", 0) < 7 * 864e5) return;
         if (supported && Notification.permission === "denied") return;
@@ -3989,13 +3990,17 @@ if ("serviceWorker" in navigator) {
         const yes = el("button", { type: "button", class: "install" }, `🔔 ${t("pn_yes")}`);
         const no = el("button", { type: "button", class: "pn-no" }, t("pn_no"));
         const bar = el("div", { class: "push-nudge", role: "dialog", "aria-label": t("push_title") },
-          el("p", {}, el("b", {}, t("pn_title")), el("span", {}, t("pn_desc"))), el("div", { class: "pn-act" }, no, yes));
+          el("p", {}, el("b", {}, why === "show" ? t("pn_title_show") : why === "bias" ? t("pn_title_bias", { m: who }) : t("pn_title")),
+            el("span", {}, why === "bias" ? t("pn_desc_bias") : t("pn_desc"))), el("div", { class: "pn-act" }, no, yes));
         const close = () => { bar.classList.remove("on"); setTimeout(() => bar.remove(), 250); };
         yes.onclick = () => { close(); btn.click(); };
         no.onclick = () => { pref.set("pushNudgeOff", Date.now()); close(); };
         setTimeout(() => { document.body.append(bar); requestAnimationFrame(() => bar.classList.add("on")); }, 700);  // 투표 링크가 새 탭으로 열린 뒤 돌아왔을 때 보이게
       };
-      document.addEventListener("click", (e) => { if (e.target.closest(".vr-go, .vote-go, .vt-go")) window.pushNudge(); });
+      document.addEventListener("click", (e) => {
+        if (e.target.closest(".vr-go, .vote-go, .vt-go")) window.pushNudge();
+        else if (e.target.closest("#events li:not(.empty), #eventsSection .cal-cell")) window.pushNudge("show");  // 일정을 눌러 볼 때
+      });
       $("pushClose").onclick = () => dlg.close();
       dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
     }
