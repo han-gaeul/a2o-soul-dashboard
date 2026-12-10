@@ -4961,7 +4961,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-10T15:40+09:00",
+  "at": "2026-12-10T15:44+09:00",
   "slow_at": "2026-12-10T15:20+09:00",
   "usage_at": "2026-12-10T15:20+09:00"
  },
@@ -5653,7 +5653,7 @@
   "since_id": "2129507400948584687"
  },
  "x_vendor_discover": {
-  "at": "2026-12-09T15:41+09:00",
+  "at": "2026-12-10T15:44+09:00",
   "candidates": {
    "xv:2127324923425108421": {
     "author": "fansign_info",
@@ -5714,9 +5714,15 @@
     "caption": "lmao Ayden gave an (indirect) shoutout to RIIZE at the fansign event while the staff was not looking 😂\n \nFan: What song have u been listening to recently?\n \n0:29\nAyden: (Turns around to confirm that the staff is not watching him) I’ve been listening to Insomnia by RIIZE seniors! \n\n#A2OSOUL #에이든 #AYD",
     "permalink": "https://x.com/a2oanalysis/status/2130235334785134853",
     "timestamp": "2026-12-08T09:37:36.000Z"
+   },
+   "xv:2130705052964983223": {
+    "author": "ktngxx",
+    "caption": "มีใครเคยได้ไซน์ VIDEO CALL EVENT\nไหมคะ ปกติเขาให้คุยกี่นาที แล้วได้คุยแบบไหนหรอคะ\nถ้าใครเคยรบกวน Dm มาบอกเขาหน่อยนะคับบ พึ่งได้ไซน์ครั้งแรก🙇‍♀️\n\n#ตลาดนัดA2OSOUL #ตลาดนัดA2O",
+    "permalink": "https://x.com/ktngxx/status/2130705052964983223",
+    "timestamp": "2026-12-09T16:44:05.000Z"
    }
   },
-  "since_id": "2130535887281012842"
+  "since_id": "2130705052964983223"
  },
  "x_vendors": {
   "since_id": "2130542963088642447",
