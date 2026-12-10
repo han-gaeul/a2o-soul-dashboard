@@ -75,23 +75,31 @@
   .sp-big small { font-size: 26px; font-weight: 800; color: #5b4f7a; margin-left: 10px; letter-spacing: 0; }
   .sp-pct { display: inline-block; margin-left: 14px; font-size: 38px; font-weight: 900; vertical-align: 22px; letter-spacing: 0; }
   .up { color: #1a9a4a; } .dn { color: #e5484d; }
-  .sp-tb { position: absolute; left: 64px; width: 1072px; top: 278px; border-collapse: collapse; background: rgba(255,255,255,.75); border-radius: 20px; overflow: hidden;
+  .sp-tb { position: absolute; left: 64px; width: 1072px; top: 268px; border-collapse: collapse; background: rgba(255,255,255,.75); border-radius: 20px; overflow: hidden;
     box-shadow: 0 8px 24px rgba(42,29,92,.08); font-size: 25px; }
   .sp-tb th { font-size: 17px; letter-spacing: .08em; color: #7a6f99; font-weight: 800; padding: 12px 20px 8px; text-align: right; }
-  .sp-tb td { padding: 9px 20px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; border-top: 1px solid rgba(42,29,92,.07); }
+  .sp-tb td { padding: 7px 20px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; border-top: 1px solid rgba(42,29,92,.07); }
   .sp-tb th:first-child, .sp-tb td:first-child { text-align: left; }
   .sp-tb td:first-child { font-weight: 900; max-width: 430px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sp-tb tr.hot td { background: rgba(29,185,84,.12); }
   .sp-tb tr.hot td:first-child::after { content: " 🔥"; }
   .sp-tb td.d { font-weight: 900; color: #2a1d5c; }
+  /* 사이트 주소 — 트윗에서 사이트로 들어오게 크게 (링크 없는 이미지 트윗) */
+  .foot { justify-content: flex-end; opacity: 1; }
+  .foot .go { display: inline-flex; align-items: center; gap: 12px; background: #6c4cf5; color: #fff; border-radius: 999px; padding: 9px 22px 9px 18px;
+    box-shadow: 0 8px 22px rgba(108,76,245,.28); font-size: 21px; font-weight: 700; }
+  .foot .go em { font-style: normal; opacity: .9; } .foot .go em::after { content: " 👉"; }
+  .foot .go b { font-size: 25px; font-weight: 900; letter-spacing: -.01em; }
+  .views .foot .go { background: #fff; color: #6c4cf5; }
 </style></head>
 <body>
 <div class="conf" id="conf"></div>
 <div class="left" id="left"></div>
-<div class="foot"><span>A2O SOUL</span><span>a2osoul-tracker.com</span></div>
+<div class="foot"><span class="go" id="goUrl"><em id="goTx">투표·스밍·일정 한 번에</em><b>a2osoul-tracker.com</b></span></div>
 <script>
   const q = new URLSearchParams(location.search), kind = q.get("kind");
   document.body.className = kind;
+  if (["itunes", "spotify"].includes(kind)) document.getElementById("goTx").textContent = "Votes · streaming · schedule";  // 해외 팬 대상 카드
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // 색종이
   const cols = kind === "views" ? ["#fff", "#ffd6f2", "#c9bcff"] : ["#a78bfa", "#f9a8d4", "#93c5fd", "#fcd34d", "#fff"];
@@ -175,7 +183,7 @@
       `<tr class="${+r[4] === hot && rows.length > 1 ? "hot" : ""}"><td>${esc(r[0])}</td><td>${n(r[1])}</td><td class="d">+${n(r[2])}</td>
        <td class="${+r[3] >= 0 ? "up" : "dn"}">${sg(+r[3])}</td><td>${pc(+r[4])}</td></tr>`).join("");
     document.body.append(tb);
-    document.querySelector(".foot").style.bottom = "22px";
+    document.querySelector(".foot").style.bottom = "16px";
   } else if (kind === "itunes") {  // ?kind=itunes&chart=Album&date=12/8&title=SUPERSTAR&pos=117&mv=▲60&art=…&cc=ID:2,TH:23
     const cc = (q.get("cc") || "").split(",").filter(Boolean).map((x) => x.split(":"));
     const art = document.createElement("img"); art.className = "it-art"; art.src = q.get("art") || ""; document.body.append(art);
