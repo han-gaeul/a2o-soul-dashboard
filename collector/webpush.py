@@ -323,6 +323,17 @@ def candidates(dash, site, now):
     if sph and sph["day"] >= "2026-12-10" and (now.date() - datetime.strptime(sph["day"], "%Y-%m-%d").date()).days <= 1 \
             and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / sph["card"]).exists():
         out.append((f"sp|{sph['day']}", "notice", "spotify", {**sph, "url": site + "#cheer", "auto": True, "draft_only": True}))
+    # 매일 아침 8시: 오늘 일정(총공·팬 주최 제외) + 오늘 마감 투표 → '음방·라이브' 알림 + X 글(링크 없음). 아무것도 없는 날은 안 보냄
+    if 8 <= now.hour < 11:
+        td = now.strftime("%Y-%m-%d")
+        evs = sorted([e for e in dash.get("events") or [] if e.get("date") == td and e.get("type") != "총공" and not e.get("credit")],
+                     key=lambda e: e.get("time") or "99")
+        vts = sorted([v for v in dash.get("votes") or [] if (v.get("end") or "")[:10] == td and (v.get("end") or "") > now.strftime("%Y-%m-%d %H:%M")],
+                     key=lambda v: v["end"])
+        if evs or vts:
+            out.append((f"td|{td}", "show", "today", {"date": td, "url": site + "#cheer", "auto": True, "tr": dash.get("tr") or {},
+                                                      "events": [{"time": e.get("time") or "", "title": e["title"]} for e in evs],
+                                                      "votes": [{"end": v["end"][11:16], "title": v.get("title") or "", "app": v.get("app") or ""} for v in vts]}))
     nowh = chk[:13].replace("T", " ")
     for chart, by in hist.items():
         for song, hours in by.items():
@@ -496,6 +507,11 @@ def _members_in(v, members):
 def compose(kind, data, lang, group=None):
     m = MSG.get(lang) or MSG["en"]
     trs = lambda s: (((data.get("tr") or {}).get(s) or {}).get(lang) or ((data.get("tr") or {}).get(s) or {}).get("en") or s) if s and lang != "ko" else s  # noqa: E731
+    if kind == "today":  # 오늘 일정 (아침 8시)
+        ev, vt = data["events"], data["votes"]
+        title = TODAY_T.get(lang, TODAY_T["en"]).format(n=len(ev) + len(vt))
+        parts = [f"{e['time']} {trs(e['title'])}".strip() for e in ev] + [f"🗳 {re.sub(r'^[^0-9A-Za-z가-힣ぁ-ん一-鿿]+', '', trs(v['title']))} ({v['end']})" for v in vt]
+        return title, " · ".join(parts)[:180], data["url"]
     if kind == "notice":
         return m["notice"], data["body"], data["url"]
     if kind == "prerec":
@@ -543,12 +559,16 @@ def compose(kind, data, lang, group=None):
 
 
 # 트윗 초안 해시태그 — 공식 계정·유통사(STONE MUSIC)가 쓰는 표기에 맞춤
+TODAY_T = {"ko": "📅 오늘 A2O SOUL 일정 {n}개", "en": "📅 A2O SOUL today: {n} events", "ja": "📅 今日のA2O SOUL予定 {n}件",
+           "zh": "📅 A2O SOUL 今日行程 {n}项", "es": "📅 A2O SOUL hoy: {n} eventos", "id": "📅 Jadwal A2O SOUL hari ini: {n}",
+           "th": "📅 ตารางวันนี้ของ A2O SOUL {n} รายการ", "pt": "📅 A2O SOUL hoje: {n} eventos", "vi": "📅 Lịch A2O SOUL hôm nay: {n}",
+           "fil": "📅 A2O SOUL ngayon: {n} kaganapan"}
 TAGS = "#A2OSOUL #A2O #에이투오소울 #에투소"
 SONG_TAGS = {"Dancing in the Dark": "#Dancing_in_the_Dark", "SUPERSTAR": "#SUPERSTAR"}  # 글에 곡 이름이 있으면
 ACTIVE_TAG = "#Dancing_in_the_Dark"  # 지금 활동곡 — 모든 초안에 항상 (활동이 바뀌면 고치기)
 LIVE_POST = re.compile(r"생방송|본방|ON\s?AIR|LIVE|잠시 후|곧 (?:시작|만나)|지금 (?:바로|방송)", re.I)
 VIDEO_WAIT = 30  # 새 영상 트윗 대기(분) — 그사이 공식·매체 글이 나오면 그 글 리트윗으로 대신 (X: 링크 글 $0.20 > 리트윗)
-NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views", "radio", "itunes", "spotify"}  # 생일·차트 요약·차트 진입
+NO_LINK_KINDS = {"birthday", "chart_day", "chart", "views", "radio", "itunes", "spotify", "today"}  # 생일·차트 요약·차트 진입
 MS_ABBR = {"Dancing in the Dark": "DITD"}  # 조회수 돌파 해시태그 (팬덤에서 쓰는 형식: #DITD_5M)
 ERA_TAGS = "#SUPERSTAR #ZalphaPop"  # 지금 활동(앨범·레이블) — 280자 넘으면 빠짐
 # 확실한 정보라 확인 없이 바로 올리는 종류 (일정·생일·조회수처럼 데이터에서 그대로 나오는 것)
@@ -603,6 +623,17 @@ def tweet_text(kind, data):
                 f"✉️ 신청 방법: SOUL Tracker 응원 탭 → 응원 가이드\n\n"
                 f"#A2OSOUL #A2O_SOUL #에이투오소울 #에투소 #{re.sub(r'[^0-9A-Za-z가-힣]', '', song)}")
         return txt if x_weight(txt) <= 280 else txt.replace(' #A2O_SOUL', '')  # 곡·프로그램 이름이 길면 태그 하나 빼기
+    if kind == "today":  # 오늘 일정 — 한국어만, 링크 없음
+        d_ = datetime.strptime(data["date"], "%Y-%m-%d")
+        head = f"📅 오늘({d_.month}/{d_.day} {'월화수목금토일'[d_.weekday()]}) A2O SOUL"
+        lines = [f"{e['time']} {e['title']}".strip() for e in data["events"]]
+        lines += [f"🗳 오늘 마감: {re.sub(r'^[^0-9A-Za-z가-힣]+', '', v['title'])} ({v['end']})" for v in data["votes"]]
+        while lines:
+            txt = head + "\n" + "\n".join(lines) + "\n\n#A2OSOUL #에이투오소울"
+            if x_weight(txt) <= 280:
+                return txt
+            lines = lines[:-1]  # 길면 뒤에서부터 뺌
+        return head + "\n\n#A2OSOUL #에이투오소울"
     site_url = "https://a2osoul-tracker.com/"
     if kind == "media":  # 매체 글은 초안 페이지에서 리트윗 (본문은 미리보기용)
         title, body, url = f"📸 {data['name']} 새 콘텐츠", data["title"], data["url"]
