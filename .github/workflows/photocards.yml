@@ -45,6 +45,20 @@ jobs:
           z=https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models
           [ $(stat -c%s /tmp/fr/face_detection_yunet_2023mar.onnx 2>/dev/null || echo 0) -gt 10000 ] || curl -sSL -o /tmp/fr/face_detection_yunet_2023mar.onnx $z/face_detection_yunet/face_detection_yunet_2023mar.onnx
           [ $(stat -c%s /tmp/fr/face_recognition_sface_2021dec.onnx 2>/dev/null || echo 0) -gt 10000 ] || curl -sSL -o /tmp/fr/face_recognition_sface_2021dec.onnx $z/face_recognition_sface/face_recognition_sface_2021dec.onnx
+      - name: 회원 등록 포카 (3명 확인) → main 바로
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: |
+          python collector/pc_user.py
+          if [ -f pc_user_added.txt ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            while IFS= read -r f; do git add "$f"; done < pc_user_added.txt
+            git add collector/pc_user.json
+            git commit -q -m "회원 등록 포카 추가 (다른 회원 3명 확인)"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+            rm -f pc_user_added.txt
+          fi
       - name: Watch @soultemplates
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}

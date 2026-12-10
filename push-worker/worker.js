@@ -239,6 +239,83 @@ async function myPhotocards(req, env) {
   return json(req, { ids: r ? JSON.parse(r.data) : [], at: r ? r.at : 0 });
 }
 
+// 회원 포카 등록 — 구글 로그인한 사람이 사진·버전·판매처·멤버를 올리고, 다른 회원 3명이 '맞아요'를 누르면 확인 완료
+// → 포카 워크플로(collector/pc_user.py)가 가져가 같은 카드인지 사진으로 비교한 뒤 사이트에 바로 추가 (토벌수첩 '직접 등록' 참고)
+const PC_NEED = 3, PC_NO = 2, PC_DAY = 10;
+const b64of = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+async function pcSubmissions(req, env, url) {
+  if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS pcsub (id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT, version TEXT, label TEXT, member TEXT, type TEXT, data BLOB, at INTEGER, ok INTEGER DEFAULT 0, no INTEGER DEFAULT 0, status TEXT DEFAULT 'wait', done INTEGER DEFAULT 0, result TEXT)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS pcvote (sub INTEGER, uid TEXT, ok INTEGER, PRIMARY KEY (sub, uid))"),
+  ]);
+  const p = url.pathname;
+  if (p === "/pc/subimg") {
+    const r = await env.DB.prepare("SELECT type, data, status FROM pcsub WHERE id = ?").bind(Number(url.searchParams.get("id"))).first();
+    if (!r || r.status === "no") return new Response("not found", { status: 404, headers: cors(req) });
+    return new Response(new Uint8Array(r.data), { headers: { "Content-Type": r.type, "Cache-Control": "public, max-age=86400", ...cors(req) } });
+  }
+  if (p === "/pc/approved") {  // 수집기만 — 확인 끝났고 아직 안 가져간 것 (사진 포함)
+    if (!(await isAdmin(req, env))) return json(req, { error: "forbidden" }, 403);
+    const { results } = await env.DB.prepare("SELECT id, version, label, member, type, data FROM pcsub WHERE status = 'ok' AND done = 0 ORDER BY id LIMIT 20").all();
+    return json(req, { items: results.map((r) => ({ id: r.id, version: r.version, label: r.label, member: r.member, type: r.type,
+      b64: b64of(new Uint8Array(r.data)) })) });
+  }
+  if (p === "/pc/imported" && req.method === "POST") {  // 수집기만 — 가져간 결과 (added / dup / nocard)
+    if (!(await isAdmin(req, env))) return json(req, { error: "forbidden" }, 403);
+    const b = await req.json().catch(() => ({}));
+    const rs = (Array.isArray(b.items) ? b.items : []).slice(0, 50);
+    if (rs.length) await env.DB.batch(rs.map((x) => env.DB.prepare("UPDATE pcsub SET done = 1, result = ? WHERE id = ?").bind(clean(x.result, 80), Number(x.id))));
+    return json(req, { ok: true });
+  }
+  const me = await who(req, env);
+  if (p === "/pc/subs") {  // 확인 기다리는 것 + 최근 결과 (사진은 /pc/subimg)
+    const { results } = await env.DB.prepare("SELECT id, uid, version, label, member, at, ok, no, status, done, result FROM pcsub WHERE status != 'no' OR at > ? ORDER BY id DESC LIMIT 60")
+      .bind(Date.now() - 7 * 864e5).all();
+    const mine = me.uid ? new Map((await env.DB.prepare("SELECT sub, ok FROM pcvote WHERE uid = ?").bind(me.uid).all()).results.map((v) => [v.sub, v.ok])) : new Map();
+    return json(req, { need: PC_NEED, login: !!me.uid, items: results.filter((r) => !(r.done && r.status === "ok" && r.at < Date.now() - 7 * 864e5)).map((r) => ({
+      id: r.id, version: r.version, label: r.label, member: r.member, at: r.at, ok: r.ok, no: r.no, status: r.status, result: r.done ? r.result : "",
+      mine: !!me.uid && r.uid === me.uid, voted: mine.has(r.id) ? (mine.get(r.id) ? "ok" : "no") : "" })) });
+  }
+  if (req.method !== "POST") return json(req, { error: "not found" }, 404);
+  if (!me.uid) return json(req, { error: "login" }, 401);
+  if (me.banned) return json(req, { error: "지금은 등록할 수 없어요" }, 403);
+  const b = await req.json().catch(() => ({}));
+  if (p === "/pc/submit") {
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM pcsub WHERE uid = ? AND at > ?").bind(me.uid, Date.now() - 864e5).first("n");
+    if (n >= PC_DAY && !me.admin) return json(req, { error: `하루 ${PC_DAY}장까지 등록할 수 있어요` }, 429);
+    const version = clean(b.version, 30), label = clean(b.label, 60), member = clean(b.member, 20);
+    if (!version || !label || !member || /[_|/\\]/.test(version + label + member)) return json(req, { error: "버전·판매처·멤버를 확인해 주세요" }, 400);
+    const m = String(b.image || "").match(/^data:(image\/(jpeg|png|webp));base64,(.+)$/);
+    if (!m) return json(req, { error: "사진을 넣어 주세요" }, 400);
+    const data = Uint8Array.from(atob(m[3]), (c) => c.charCodeAt(0));
+    if (data.length > 900000) return json(req, { error: "사진이 너무 커요" }, 400);
+    const r = await env.DB.prepare("INSERT INTO pcsub (uid, version, label, member, type, data, at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(me.uid, version, label, member, m[1], data, Date.now()).run();
+    return json(req, { ok: true, id: r.meta.last_row_id });
+  }
+  if (p === "/pc/vote") {  // 맞아요(ok) / 아니에요 — 내가 올린 건 못 누름, 한 사람 한 번
+    const id = Number(b.id), ok = b.ok ? 1 : 0;
+    const s = await env.DB.prepare("SELECT uid, status FROM pcsub WHERE id = ?").bind(id).first();
+    if (!s || s.status !== "wait") return json(req, { error: "이미 끝난 등록이에요" }, 400);
+    if (s.uid === me.uid && !me.admin) return json(req, { error: "내가 올린 카드는 다른 분들이 확인해요" }, 400);
+    const ins = await env.DB.prepare("INSERT OR IGNORE INTO pcvote (sub, uid, ok) VALUES (?, ?, ?)").bind(id, me.uid, ok).run();
+    if (!ins.meta.changes) return json(req, { error: "이미 확인했어요" }, 400);
+    const c = await env.DB.prepare("SELECT SUM(ok) AS y, COUNT(*) - SUM(ok) AS n FROM pcvote WHERE sub = ?").bind(id).first();
+    const st = (me.admin && ok) || c.y >= PC_NEED ? "ok" : (me.admin && !ok) || c.n >= PC_NO ? "no" : "wait";  // 운영자는 한 번에 확정
+    await env.DB.prepare("UPDATE pcsub SET ok = ?, no = ?, status = ? WHERE id = ?").bind(c.y, c.n, st, id).run();
+    return json(req, { ok: true, status: st, y: c.y, n: c.n });
+  }
+  if (p === "/pc/withdraw") {  // 내가 올린 것 취소 (확인 끝나기 전) / 운영자는 언제든
+    const id = Number(b.id);
+    const s = await env.DB.prepare("SELECT uid, status FROM pcsub WHERE id = ?").bind(id).first();
+    if (!s || (!me.admin && (s.uid !== me.uid || s.status !== "wait"))) return json(req, { error: "취소할 수 없어요" }, 400);
+    await env.DB.prepare("UPDATE pcsub SET status = 'no', done = 1, result = 'withdrawn' WHERE id = ?").bind(id).run();
+    return json(req, { ok: true });
+  }
+  return json(req, { error: "not found" }, 404);
+}
+
 async function board(req, env, url) {
   if (!env.DB) return json(req, { error: "게시판 준비 중이에요" }, 503);
   await schema(env);
@@ -1291,6 +1368,7 @@ export default {
     if (url.pathname === "/yt-hook") return youtubeHook(req, env);
     if (url.pathname === "/auth/google" && req.method === "POST") return sessIssue(req, env);
     if (url.pathname === "/pc/mine") return myPhotocards(req, env);
+    if (url.pathname.startsWith("/pc/")) return pcSubmissions(req, env, url);  // 회원 포카 등록·확인
     // 건의함 확인 대기 목록 (수집기가 관리자 토큰으로 10분마다 확인 → 관리자 기기 알림)
     if (url.pathname === "/board/held") {
       if (!(await isAdmin(req, env))) return json(req, { error: "forbidden" }, 403);

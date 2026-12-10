@@ -4116,12 +4116,91 @@ if ("serviceWorker" in navigator) {
       document.body.append(dlg); dlg.showModal();
     };
     window.__pccDraw = pccDraw;  // 미리보기 확인용
+    // 📮 포카 등록: 회원이 공식 포카 사진을 올리면 다른 회원 3명이 '맞아요' → 3시간마다 사이트에 추가 (pc_user.py)
+    const PCS = { api: ((data.push || {}).api || "").replace(/\/$/, ""), wait: 0 };
+    const pcsErr = (e) => ({ login: t("pcs_e_login"), "429": t("pcs_e_day") }[e] || t("pcs_e_fail"));
+    const pcsCall = (path, body) => fetch(PCS.api + path, body ? { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json", Authorization: `Bearer ${gtok()}` } }
+      : { headers: gtok() ? { Authorization: `Bearer ${gtok()}` } : {} }).then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw (r.status === 401 ? "login" : String(r.status)); return j; });
+    const pcsShrink = (file) => new Promise((ok, no) => {  // 긴 변 1600px JPEG, 900KB 안으로
+      const im = new Image(); im.onerror = no;
+      im.onload = () => {
+        const s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        let q = 0.88, u = c.toDataURL("image/jpeg", q);
+        while (u.length * 0.75 > 880000 && q > 0.4) { q -= 0.1; u = c.toDataURL("image/jpeg", q); }
+        URL.revokeObjectURL(im.src); ok(u);
+      };
+      im.src = URL.createObjectURL(file);
+    });
+    const pcsCount = () => {  // 내가 확인할 수 있는 카드 수 → 버튼 배지
+      if (!PCS.api) return;
+      pcsCall("/pc/subs").then((j) => { PCS.wait = (j.items || []).filter((x) => x.status === "wait" && !x.mine && !x.voted).length; drawMine(); }).catch(() => {});
+    };
+    const openPcSubmit = () => {
+      const msg = el("p", { class: "wi-msg small", role: "status" });
+      const verSel = el("select", { class: "sel", "aria-label": t("pcs_ver") }, ...versions.map((v) => el("option", { value: v }, tc(v))));
+      const dl = el("datalist", { id: "pcsLabels" });
+      const lab = el("input", { type: "text", maxlength: "60", list: "pcsLabels", class: "pcc-nick", placeholder: t("pcs_label_ph"), "aria-label": t("pcs_label") });
+      const fillLabels = () => dl.replaceChildren(...[...new Set(pcs.filter((x) => x.version === verSel.value).map((x) => x.label))].map((l) => el("option", { value: l })));
+      verSel.onchange = fillLabels; fillLabels();
+      const memSel = el("select", { class: "sel", "aria-label": t("pcs_mem") }, ...mems.map((m) => el("option", { value: m, ...(m === bias ? { selected: "" } : {}) }, m)));
+      const prev = el("img", { class: "pcs-prev", alt: "", hidden: "" });
+      let img = "";
+      const file = el("input", { type: "file", accept: "image/*", class: "pcs-file", "aria-label": t("pcs_photo") });
+      file.onchange = async () => { const f = file.files[0]; if (!f) return; try { img = await pcsShrink(f); prev.src = img; prev.hidden = false; } catch (_) { msg.textContent = t("pcs_e_fail"); } };
+      const send = el("button", { type: "button", class: "install" }, `📮 ${t("pcs_send")}`);
+      send.onclick = async () => {
+        const v = { version: verSel.value, label: lab.value.trim(), member: memSel.value, image: img };
+        if (!v.label || /[_|/\\]/.test(v.label)) { msg.textContent = t("pcs_e_label"); lab.focus(); return; }
+        if (!img) { msg.textContent = t("pcs_e_photo"); return; }
+        send.disabled = true; msg.textContent = "…";
+        try { await pcsCall("/pc/submit", v); msg.textContent = t("pcs_done"); img = ""; prev.hidden = true; file.value = ""; lab.value = ""; loadList(); }
+        catch (e) { msg.textContent = pcsErr(e); } finally { send.disabled = false; }
+      };
+      const form = gtok() ? el("div", { class: "pcs-form" },
+        el("label", { class: "pcc-l small" }, t("pcs_ver"), verSel), el("label", { class: "pcc-l small" }, t("pcs_label"), lab, dl),
+        el("label", { class: "pcc-l small" }, t("pcs_mem"), memSel), el("label", { class: "pcc-l small" }, t("pcs_photo"), file), prev,
+        el("div", { class: "wi-act" }, send), msg)
+        : el("p", { class: "small" }, t("pcs_login"), " ", Object.assign(el("button", { type: "button", class: "linkbtn" }, t("pcm_login_btn")), { onclick: () => { dlg.close(); gLogin(); } }));
+      const list = el("div", { class: "pcs-list" });
+      const RES = { added: "pcs_r_added", dup: "pcs_r_dup", nocard: "pcs_r_nocard", withdrawn: "pcs_r_withdrawn" };
+      const row = (x, need) => {
+        const state = x.status === "no" ? t(RES[x.result] || "pcs_r_no") : x.status === "ok" ? t(x.result ? RES[x.result] || "pcs_r_added" : "pcs_r_ok")
+          : `✅ ${x.ok}/${need}${x.no ? ` · ❌ ${x.no}` : ""}`;
+        const act = el("div", { class: "pcs-act" });
+        const vote = (ok) => Object.assign(el("button", { type: "button", class: ok ? "install" : "more" }, ok ? `✅ ${t("pcs_yes")}` : `❌ ${t("pcs_no")}`), {
+          onclick: async (e) => { e.target.disabled = true; try { await pcsCall("/pc/vote", { id: x.id, ok }); loadList(); pcsCount(); } catch (er) { msg.textContent = pcsErr(er); e.target.disabled = false; } } });
+        if (x.status === "wait") {
+          if (x.mine) act.append(el("span", { class: "muted small" }, t("pcs_mine")), Object.assign(el("button", { type: "button", class: "linkbtn" }, t("pcs_withdraw")),
+            { onclick: async () => { try { await pcsCall("/pc/withdraw", { id: x.id }); loadList(); } catch (er) { msg.textContent = pcsErr(er); } } }));
+          else if (x.voted) act.append(el("span", { class: "muted small" }, t("pcs_voted")));
+          else if (gtok()) act.append(vote(true), vote(false));
+        }
+        return el("div", { class: "pcs-row" + (x.status === "wait" ? "" : " pcs-end") },
+          el("img", { src: `${PCS.api}/pc/subimg?id=${x.id}`, alt: "", loading: "lazy", class: "pcs-th" }),
+          el("div", { class: "pcs-info" }, el("b", {}, x.member), el("span", { class: "small" }, `${tc(x.version)} · ${x.label}`), el("span", { class: "small muted" }, state), act));
+      };
+      const loadList = () => pcsCall("/pc/subs").then((j) => {
+        const items = j.items || [], w = items.filter((x) => x.status === "wait"), d = items.filter((x) => x.status !== "wait").slice(0, 10);
+        list.replaceChildren(el("h3", { class: "pcs-h" }, `${t("pcs_wait")} ${w.length}`),
+          w.length ? el("div", {}, ...w.map((x) => row(x, j.need))) : el("p", { class: "muted small" }, t("pcs_none")),
+          ...(d.length ? [el("h3", { class: "pcs-h" }, t("pcs_recent")), el("div", {}, ...d.map((x) => row(x, j.need)))] : []));
+      }).catch(() => list.replaceChildren(el("p", { class: "muted small" }, t("pcs_e_fail"))));
+      const dlg = el("dialog", { class: "wi-dlg pcs-dlg" },
+        el("div", { class: "dlg-head" }, el("h2", {}, `📮 ${t("pcs_title")}`), (() => { const x_ = el("button", { type: "button", class: "dlg-close", "aria-label": "close" }, "✕"); x_.onclick = () => dlg.close(); return x_; })()),
+        el("p", { class: "muted small" }, t("pcs_note")), form, list);
+      dlg.addEventListener("close", () => dlg.remove());
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+      document.body.append(dlg); dlg.showModal(); loadList();
+    };
+    window.__pcsOpen = openPcSubmit;
     // 내 포카: 개수 · 체크하기 · 가진 것/없는 것 · 로그인(다른 기기와 같이)
     const drawMine = () => {
       const n = pcs.filter((x) => PCM.has(x)).length;
       const left = el("div", { class: "pcm-left" }, el("b", { class: "pcm-n" }, `${t("pcm_title")} `, el("span", {}, `${n}`), `/${pcs.length}`),
         btn(PCM.on ? t("pcm_done") : t("pcm_check"), PCM.on, () => { PCM.on = !PCM.on; TRD.on = false; $("pcSec").classList.toggle("pc-checking", PCM.on); drawMine(); }),
         n ? btn(`🪪 ${t("pcc_btn")}`, false, openPcCard) : null,
+        PCS.api ? btn(el("span", {}, `📮 ${t("pcs_btn")}`, PCS.wait ? el("span", { class: "pcs-badge", title: t("pcs_wait") }, String(PCS.wait)) : null), false, openPcSubmit) : null,
         btn(`🔁 ${t("pc_trade_btn")}`, TRD.on, () => { TRD.on = !TRD.on; PCM.on = false; $("pcSec").classList.remove("pc-checking"); $("pcSec").classList.toggle("pc-trading", TRD.on); if (!TRD.on) { TRD.sel.clear(); drawPc(); } drawMine(); }),
         n || PCM.filter ? el("div", { class: "pcm-seg" }, ...[["", "pcm_all"], ["have", "pcm_have"], ["need", "pcm_need"]].map(([f, k]) =>
           btn(t(k), PCM.filter === f, () => { PCM.filter = f; drawPc(); drawMine(); }))) : null);
@@ -4184,6 +4263,7 @@ if ("serviceWorker" in navigator) {
     drawPc();
     drawMine();
     PCM.pull();
+    pcsCount(); window.addEventListener("gtoken", pcsCount);
     $("pcCredit").replaceWith(Object.assign(pcCreditLine() || el("p"), { id: "pcCredit" }));
     $("pcGrid").after(tradeRecent(""));
   } else {
