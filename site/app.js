@@ -1466,6 +1466,10 @@ if ("serviceWorker" in navigator) {
           cum ? el("div", { class: "now-tile big" }, el("span", { class: "muted small" }, t("sales_cum")), el("b", {}, n(cum)), el("small", { class: "muted" }, "Hanteo")) : null,
           hs.first_week ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_first")), el("b", {}, n(hs.first_week)), el("small", { class: "muted" }, `${mon(sl.release)} 7${t("sales_days")}${hs.week_rank ? ` · ${t("sales_wk_rank", { n: hs.week_rank })}` : ""}`)) : null,
           hw.length ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_last_week")), el("b", {}, n(hw.at(-1).sales)), el("small", { class: "muted" }, `${mon(hw.at(-1).start)} · #${hw.at(-1).rank}`)) : null,
+          (sl.hanteo_monthly || []).length ? (() => {  // 한터 월간 (지난달) — 일간·주간과 헷갈리지 않게 '월간' 표시
+            const m = sl.hanteo_monthly.at(-1), mn = new Date(`${m.month}-01T00:00:00Z`).toLocaleDateString(locale, { month: "short", timeZone: "UTC" });
+            return el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_month")), el("b", {}, n(m.sales)), el("small", { class: "muted" }, `${mn} · #${m.rank}`));
+          })() : null,
           yest ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t(yest.date === new Date(Date.now() + 9 * 3600000 - 86400000).toISOString().slice(0, 10) ? "sales_yday" : "sales_latest_day")), el("b", {}, n(yest.sales)), el("small", { class: "muted" }, `${yest.date.slice(5).replace("-", "/")} · #${yest.rank}`)) : null),
         el("table", { class: "sp-table sales-weeks" },
           el("thead", {}, el("tr", {}, el("th", {}, t("sales_week")), el("th", {}, "Hanteo"), el("th", {}, "Circle"), el("th", {}, t("sales_retail")))),

@@ -99,12 +99,13 @@ HT_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/53
 
 
 def update_hanteo_chart(d):
-    """한터 공식 일간·주간 차트 API에서 SUPERSTAR 판매량 — 관측 기록만 남김 (날짜는 resolve_hanteo가 정함)
+    """한터 공식 일간·주간·월간 차트 API에서 SUPERSTAR 판매량 — 관측 기록만 남김 (날짜는 resolve_hanteo가 정함)
     차트 페이지의 '집계 기준' 날짜는 API보다 한 발행 늦게 바뀔 때가 있어 날짜가 하루·한 주 밀려 저장되던 문제가 있었음 (2026-11)"""
     hc = d.setdefault("hanteo_chart", {})
     obs = hc.setdefault("obs", {"daily": [], "weekly": []})
+    obs.setdefault("monthly", [])
     now = datetime.now(KST).isoformat(timespec="minutes")
-    for term in ("daily", "weekly"):
+    for term in ("daily", "weekly", "monthly"):  # monthly: 지난달 집계 (매달 초 발행)
         try:
             j = requests.get(f"https://www.hanteochart.com/api/chart-sales?type=album&term={term}&genre=basic", headers=HT_UA, timeout=20).json()
         except Exception as e:  # noqa: BLE001
@@ -162,6 +163,19 @@ def resolve_hanteo(hc):
             if free:
                 put(free)
     return {k: daily[k] for k in sorted(daily)}, {k: weekly[k] for k in sorted(weekly) if k >= _monday(RELEASE).isoformat()}
+
+
+def resolve_hanteo_monthly(hc):
+    """월간 관측 → 집계 달 (본 날의 지난달). 매달 1~2일은 지난달 차트가 아직 안 나왔을 수 있어 건너뜀"""
+    out = {}
+    for o in (hc.get("obs") or {}).get("monthly") or []:
+        t = datetime.fromisoformat(o["at"])
+        if t.day < 3:
+            continue
+        m = (t.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
+        if m >= RELEASE.strftime("%Y-%m"):
+            out[m] = {"rank": o["rank"], "sales": o["sales"]}
+    return {k: out[k] for k in sorted(out)}
 
 
 HT_RANK = re.compile(r'"rank":(\d+),"rankDiff":-?\d+,"targetIdx":"' + HT_TARGET + '"')
@@ -295,7 +309,21 @@ def summary():
                        "week_rank": (rk.get("weekly") or {}).get(wk1) or None,
                        "week_url": f"https://www.hanteochart.com/ko/charts/album/weekly/{wk1}"},
             "circle": weeks, "retail": [{"start": k, **v} for k, v in sorted((d.get("retail") or {}).items())],
-            "hanteo_daily": ht_days, "hanteo_weekly": ht_weeks}
+            "hanteo_daily": ht_days, "hanteo_weekly": ht_weeks,
+            "hanteo_monthly": [{"month": k, **v} for k, v in resolve_hanteo_monthly(hc).items()]}
+
+
+def hanteo_monthly_highlight():
+    """한터 월간 앨범 차트 — 지난달 차트가 발행된 달(그달 안)에 한 번 트윗 (100위 안일 때)"""
+    hm = resolve_hanteo_monthly(load().get("hanteo_chart") or {})
+    if not hm:
+        return None
+    k = max(hm)
+    v = hm[k]
+    if (datetime.now(KST).replace(day=1) - timedelta(days=1)).strftime("%Y-%m") != k or not v.get("rank"):
+        return None
+    return {"term": "monthly", "date": k, "rank": v["rank"], "sales": v.get("sales") or 0, "album": load().get("album") or ALBUM,
+            "card": f"hanteo_m_{k}.jpg"}
 
 
 def hanteo_highlight():
@@ -310,4 +338,4 @@ def hanteo_highlight():
     v = hd_[k]
     if not (v["rank"] <= 30 or (v.get("sales") or 0) >= 500):
         return None
-    return {"date": k, "rank": v["rank"], "sales": v.get("sales") or 0, "album": d.get("album") or ALBUM, "card": f"hanteo_{k}.jpg"}
+    return {"term": "daily", "date": k, "rank": v["rank"], "sales": v.get("sales") or 0, "album": d.get("album") or ALBUM, "card": f"hanteo_{k}.jpg"}
