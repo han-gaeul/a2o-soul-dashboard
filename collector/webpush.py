@@ -800,7 +800,7 @@ def tweet_image(kind, data, site):
         slug = next((v for k, v in LIVE_IMG.items() if k in data.get("name", "")), None)
         if slug:
             return f"{site.rstrip('/')}/img/live/{slug}-{'live' if data.get('now') else 'soon'}.jpg"
-    # 생일·MV 조회수 돌파: tools/make_tw_cards.js로 미리 만든 이미지 (site/img/tw/)
+    # 생일·MV 조회수 돌파: tools/make_tw_cards.py로 미리 만든 이미지 (site/img/tw/)
     tw = Path(__file__).resolve().parent.parent / "site" / "img" / "tw"
     name = None
     if kind == "birthday":
