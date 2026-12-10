@@ -3075,6 +3075,71 @@ if ("serviceWorker" in navigator) {
   if (allFancams.length) { pickFancam(); $("pickBtn").addEventListener("click", pickFancam); }
   else $("pickSec").remove();
 
+  // ---------- 🪞 나와 닮은 멤버 (입덕 탭) — 공식 정보만: MBTI·포지션 + members.yml match(QQ뮤직·쿠거우뮤직 답변) ----------
+  (() => {
+    const box = $("like"), ms = (data.members || []).filter((m) => m.mbti || m.position);
+    if (!box || ms.length < 4) { $("likeSec")?.remove(); return; }
+    const partsOf = (m) => [["vocal", /보컬|올라운더/], ["dance", /댄|올라운더/], ["rap", /랩/], ["visual", /비주얼/]].filter(([, r]) => r.test(m.position || "")).map(([k]) => k);
+    const Q = [
+      { k: "animal", opts: ["dog", "cat", "small", "sea", "wild"] },
+      { k: "part", opts: ["vocal", "dance", "rap", "visual"] },
+      { k: "vibe", opts: ["care", "mood", "calm"] },
+      { k: "rest", opts: ["photo", "sports", "walk", "food", "music", "lang", "fashion"] },
+    ];
+    const ans = {};
+    const score = (m) => {
+      const why = [], mb = (m.mbti || "").slice(0, 4).toUpperCase();
+      let s = 0;
+      if (ans.mbti && mb.length === 4) {
+        const same = [...ans.mbti].filter((c, i) => c === mb[i]).length;
+        s += same + (same === 4 ? 1 : 0);
+        if (same === 4) why.push(t("lk_why_mbti", { m: m.mbti })); else if (same === 3) why.push(t("lk_why_mbti3", { m: m.mbti }));
+      }
+      const mt = m.match || {}, has = (k, v) => (k === "part" ? partsOf(m) : mt[k] || []).includes(v);
+      if (ans.animal && (has("animal", ans.animal) || has("animal", "any"))) { s += has("animal", ans.animal) ? 2 : 1; why.push(t("lk_why_animal", { a: t(`lk_animal_${ans.animal}`) })); }
+      for (const k of ["part", "vibe", "rest"]) if (ans[k] && has(k, ans[k])) { s += 2; why.push(t(`lk_why_${k}`, { a: t(`lk_${k}_${ans[k]}`) })); }
+      return { m, s, why, r: Math.random() };
+    };
+    const opt = (label, fn) => Object.assign(el("button", { class: "quiz-opt", type: "button" }, label), { onclick: fn });
+    const step = (i) => {
+      const head = el("p", { class: "quiz-q" }, el("span", { class: "muted small" }, `${i + 1} / ${Q.length + 1}  `), t(i ? `lk_q_${Q[i - 1].k}` : "lk_q_mbti"));
+      if (i === 0) {  // MBTI: 네 글자 고르기 (몰라요 가능)
+        const pick = ["", "", "", ""];
+        const go = el("button", { class: "more", type: "button", disabled: "" }, t("quiz_next"));
+        const rows = ["EI", "NS", "FT", "PJ"].map((pair, j) => el("div", { class: "lk-pair" }, ...[...pair].map((c) => {
+          const b = el("button", { class: "quiz-opt", type: "button" }, c, el("span", { class: "muted small" }, ` ${t(`lk_mb_${c}`)}`));
+          b.onclick = () => { pick[j] = c; b.parentNode.querySelectorAll("button").forEach((x) => x.classList.toggle("ok", x === b)); if (pick.every(Boolean)) go.disabled = false; };
+          return b;
+        })));
+        go.onclick = () => { ans.mbti = pick.join(""); step(1); };
+        const skip = Object.assign(el("button", { class: "linkbtn", type: "button" }, t("lk_skip_mbti")), { onclick: () => { ans.mbti = ""; step(1); } });
+        return box.replaceChildren(head, ...rows, el("div", { class: "lk-nav" }, skip, go));
+      }
+      const q = Q[i - 1];
+      const next = (v) => { ans[q.k] = v; i < Q.length ? step(i + 1) : result(); };
+      box.replaceChildren(head, el("div", { class: "quiz-opts" }, ...q.opts.map((v) => opt(t(`lk_${q.k}_${v}`), () => next(v)))),
+        el("div", { class: "lk-nav" }, Object.assign(el("button", { class: "linkbtn", type: "button" }, t("lk_skip")), { onclick: () => next("") })));
+    };
+    const result = () => {
+      const rank = ms.map(score).sort((a, b) => b.s - a.s || b.r - a.r);
+      const top = rank[0];
+      try { localStorage.setItem("lk_last", top.m.name); } catch (_) {}
+      const again = Object.assign(el("button", { class: "more", type: "button" }, t("quiz_again")), { onclick: () => { Object.keys(ans).forEach((k) => delete ans[k]); step(0); } });
+      const share = Object.assign(el("button", { class: "install", type: "button" }, `𝕏 ${t("lk_share")}`), {
+        onclick: () => window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(t("lk_share_text", { n: top.m.name })) + "&url=" + encodeURIComponent(shareLink("members")) + "&hashtags=A2OSOUL", "_blank", "noopener") });
+      box.replaceChildren(el("div", { class: "lk-res" },
+        top.m.photo ? el("img", { class: "lk-photo", src: top.m.photo, alt: top.m.name }) : null,
+        el("div", { class: "lk-body" }, el("p", { class: "muted small" }, t("lk_res")), el("div", { class: "quiz-big" }, top.m.name, top.m.ko ? el("span", { class: "muted lk-ko" }, ` ${top.m.ko}`) : null),
+          top.why.length ? el("ul", { class: "lk-why" }, ...top.why.map((w) => el("li", {}, w))) : el("p", { class: "muted small" }, t("lk_why_none")))),
+        el("p", { class: "muted small" }, t("lk_next"), " ", rank.slice(1, 3).map((x) => x.m.name).join(" · ")),
+        el("p", { class: "pf-src" }, t("lk_src")),
+        el("div", { class: "wi-act" }, again, share));
+    };
+    const start = el("button", { class: "more", type: "button" }, t("lk_start"));
+    start.onclick = () => step(0);
+    box.append(el("p", { class: "note small" }, t("lk_desc")), start);
+  })();
+
   // ---------- 멤버 맞히기 퀴즈 (입덕 탭) ----------
   // 멤버 사진(members.yml photo·profile_history)이 4명 이상 있으면 사진 퀴즈,
   // 없으면 직캠 장면 퀴즈 (썸네일은 이름 글씨가 있어서 영상 장면 사용, 화질 좋은 것부터 시도)

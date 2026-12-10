@@ -1759,3 +1759,14 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 .pcs-act { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
 .pcs-act button { margin: 0; height: 34px; padding: 0 14px; font-size: 13px; border-radius: 999px; display: inline-flex; align-items: center; }
 .pcs-badge { display: inline-block; min-width: 20px; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #e5487f; color: #fff; font-size: 12px; font-weight: 800; text-align: center; }
+
+/* 🪞 나와 닮은 멤버 */
+.lk-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.lk-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; }
+.lk-nav .more { margin: 0; }
+.lk-res { display: flex; gap: 16px; align-items: flex-start; }
+.lk-photo { width: 120px; height: 150px; object-fit: cover; border-radius: 14px; flex: none; }
+.lk-body { min-width: 0; }
+.lk-body .quiz-big { font-size: 30px; text-align: left; }
+.lk-ko { font-size: 16px; font-weight: 600; }
+.lk-why { margin: 8px 0 0; padding-left: 18px; line-height: 1.6; font-size: 14px; word-break: keep-all; }
