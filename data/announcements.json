@@ -4917,12 +4917,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-10T14:11+09:00",
-  "slow_at": "2026-12-10T13:50+09:00",
+  "at": "2026-12-10T14:20+09:00",
+  "slow_at": "2026-12-10T14:20+09:00",
   "usage_at": "2026-12-10T12:11+09:00"
  },
  "x_media": {
-  "at": "2026-12-10T13:50+09:00",
+  "at": "2026-12-10T14:20+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-09T17:30+09:00",
@@ -5134,9 +5134,18 @@
     "permalink": "https://x.com/myidolmiim/status/2130528150711112188",
     "timestamp": "2026-12-09T05:01:09.000Z",
     "video": false
+   },
+   "2130888146523226344": {
+    "author": "showkpop_live",
+    "author_name": "SHOW K-POP",
+    "caption": "💟SHOW K-POP EP.9 LINEUP💟\n\n아홉(AHOF), dodree (도드리), EVNNE (이븐), idntt, 제이콥 (Jacob Bae), Kevin Moon (케빈문), KEYVITUP, LIGHTSUM, MMZ(마바타키모세즈), OURBIRTHDAY, TUNEXX, VAYONN, X:IN(엑신)\n\n🎤 SPECIAL MC : SEOHA & HANSUNG & AYDEN (A2O SOUL)\n\n⏰방송시간 : 26.12.14 (월) 18:00 (KST)\n📺스트리밍 : 👉🏻 SHOW K-POP TikTok Live 👈🏻\n\n#AHOF #dodree #EVNNE #idntt #JacobBae #KevinMoon #KEYVITUP #LIGHTSUM #MMZ #OURBIRTHDAY #TUNEXX #VAYONN #XIN #아홉 #도드리 #이븐 #아이덴티티 #제이콥 #케빈문 #키빗업 #라잇썸 #마바타키모세즈 #아워벌스데이 #튜넥스 #베이온 #엑신\n\n#A2OSOUL #SEOHA #HANSUNG #AYDEN #에이투오소울 #서하 #한성 #에이든\n\n#쇼케이팝_라인업 #SHOWKPOP_LINEUP",
+    "images": [],
+    "permalink": "https://x.com/showkpop_live/status/2130888146523226344",
+    "timestamp": "2026-12-10T04:51:38.000Z",
+    "video": false
    }
   },
-  "since_id": "2130528150711112188"
+  "since_id": "2130888146523226344"
  },
  "x_official_votes": {
   "at": "2026-12-10T13:00+09:00",
