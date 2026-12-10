@@ -117,6 +117,7 @@ def page(m, members, updated):
 {f'<section class="card"><h2>🎥 {esc(ko or name)} 직캠 {n_cam}개 <small style="color:var(--muted);font-weight:600">조회수순</small></h2><ul class="cams">{cam_li}</ul></section>' if cams else ""}
 {f'<section class="card"><h2>💬 {esc(ko or name)} TMI</h2><ul class="tmi">{"".join(f"<li>{esc(x)}</li>" for x in notes)}</ul></section>' if notes else ""}
 <section class="card"><h2>👥 A2O SOUL 멤버</h2><div class="mem">{others}</div></section>
+<section class="card"><h2>🔎 더 보기</h2><div class="mem"><a href="../schedule.html">📅 일정</a><a href="../vote.html">🗳 투표</a><a href="../fanchant.html">📣 응원법</a></div></section>
 <footer>비공식 팬메이드 사이트 · 조회수 {esc(updated)} 기준 · <a href="../">a2osoul-tracker.com</a></footer>
 </div></body>
 </html>
@@ -131,9 +132,12 @@ def main(out_dir):
     (out / "member").mkdir(parents=True, exist_ok=True)
     for m in members:
         (out / "member" / f"{slug(m['name'])}.html").write_text(page(m, members, updated), encoding="utf-8")
-    # sitemap: 기존 + 멤버 페이지
+    import topic_pages  # 주제별 검색용 페이지 (일정·투표·응원법)
+    topics = topic_pages.main(out)
+    # sitemap: 기존 + 멤버 페이지 + 주제 페이지
     today = datetime.now(KST).strftime("%Y-%m-%d")
     urls = [(f"{SITE}/", "hourly", "1.0"), (f"{SITE}/menu.html", "daily", "0.8")] \
+        + [(f"{SITE}/{k}.html", "daily", "0.8") for k in topics] \
         + [(f"{SITE}/member/{slug(m['name'])}.html", "daily", "0.7") for m in members] + [(f"{SITE}/privacy.html", "monthly", "0.2")]
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
