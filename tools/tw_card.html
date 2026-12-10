@@ -56,10 +56,10 @@
   .cg { position: absolute; left: 60px; right: 60px; top: 236px; height: 360px; }
   .cg svg { width: 100%; height: 100%; overflow: visible; font-family: inherit; }
   /* iTunes 전 세계 차트 (?kind=itunes) */
-  body.itunes { background: linear-gradient(125deg, #fdecf3 0%, #efeaff 100%); }
+  body.itunes, body.hanteo { background: linear-gradient(125deg, #fdecf3 0%, #efeaff 100%); }
   .it-art { position: absolute; left: 64px; top: 92px; width: 490px; height: 490px; border-radius: 26px; box-shadow: 0 24px 60px rgba(42,29,92,.28); object-fit: cover; background: #ddd; }
-  .itunes .left { left: 610px; width: 540px; top: 86px; bottom: auto; justify-content: flex-start; gap: 4px; }
-  .itunes .kicker { font-size: 22px; letter-spacing: .04em; }
+  .itunes .left, .hanteo .left { left: 610px; width: 540px; top: 86px; bottom: auto; justify-content: flex-start; gap: 4px; }
+  .itunes .kicker, .hanteo .kicker { font-size: 22px; letter-spacing: .04em; }
   .it-pos { font-size: 150px; font-weight: 900; line-height: 1; color: #2a1d5c; letter-spacing: -.04em; }
   .it-mv { display: inline-block; margin-left: 12px; font-size: 40px; font-weight: 900; color: #e5484d; vertical-align: 28px; letter-spacing: 0; }
   .it-t { font-size: 40px; font-weight: 900; color: #2a1d5c; margin-top: 6px; }
@@ -123,7 +123,7 @@
   // 색종이
   const cols = kind === "views" ? ["#fff", "#ffd6f2", "#c9bcff"] : ["#a78bfa", "#f9a8d4", "#93c5fd", "#fcd34d", "#fff"];
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < (["vote", "chart", "itunes", "spotify", "weekly", "og_member", "og_page"].includes(kind) ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
+  for (let i = 0; i < (["vote", "chart", "itunes", "hanteo", "spotify", "weekly", "og_member", "og_page"].includes(kind) ? 0 : 38); i++) {  // 투표 카드는 색종이 없이
     const c = document.createElement("i");
     Object.assign(c.style, { left: `${rnd() * 1200}px`, top: `${rnd() * 675}px`, background: cols[i % cols.length], transform: `rotate(${rnd() * 180}deg)` });
     conf.append(c);
@@ -226,6 +226,13 @@
        <td class="${+r[3] >= 0 ? "up" : "dn"}">${sg(+r[3])}</td><td>${pc(+r[4])}</td></tr>`).join("");
     document.body.append(tb);
     document.querySelector(".foot").style.bottom = "16px";
+  } else if (kind === "hanteo") {  // ?kind=hanteo&date=12/9&title=SUPERSTAR&rank=8&sales=906&art=…  (한터 일간 앨범 차트, 국내라 한국어)
+    const art = document.createElement("img"); art.className = "it-art"; art.src = q.get("art") || ""; document.body.append(art);
+    const n = +q.get("sales");
+    left.innerHTML = `<div class="kicker">💿 한터차트 일간 앨범 · ${esc(q.get("date"))}</div>
+      <div class="it-pos">${esc(q.get("rank"))}<span style="font-size:70px;margin-left:6px">위</span></div>
+      <div class="it-t">${esc(q.get("title"))}</div>
+      ${n >= 500 ? `<div class="it-cc"><span style="padding:9px 18px">💿 하루 ${n.toLocaleString("ko-KR")}장</span></div>` : ""}`;
   } else if (kind === "itunes") {  // ?kind=itunes&chart=Album&date=12/8&title=SUPERSTAR&pos=117&mv=▲60&art=…&cc=ID:2,TH:23
     const cc = (q.get("cc") || "").split(",").filter(Boolean).map((x) => x.split(":"));
     const art = document.createElement("img"); art.className = "it-art"; art.src = q.get("art") || ""; document.body.append(art);

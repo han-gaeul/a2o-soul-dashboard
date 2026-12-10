@@ -38,6 +38,8 @@ def tiles(w):
         t.append(("🎥", "새 영상", f"{w['videos']}개", f"직캠 {w['fancams']}개 포함" if w["fancams"] else ""))
     if w["wins"] or w["shows"]:
         t.append(("🏆" if w["wins"] else "📺", "음방", f"1위 {len(w['wins'])}번" if w["wins"] else f"{w['shows']}회 출연", f"출연 {w['shows']}회" if w["wins"] else ""))
+    if w.get("hanteo"):
+        t.append(("💿", "한터 일간", f"{w['hanteo']}위", "이번 주 최고"))
     if w["itunes"]:
         it = w["itunes"]
         cc = it["cc"][0] if it["cc"] else None
