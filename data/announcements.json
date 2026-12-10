@@ -5023,28 +5023,17 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-11T03:50+09:00",
-  "slow_at": "2026-12-11T03:50+09:00",
-  "usage_at": "2026-12-11T03:50+09:00"
+  "at": "2026-12-11T06:50+09:00",
+  "slow_at": "2026-12-11T06:50+09:00",
+  "usage_at": "2026-12-11T06:50+09:00"
  },
  "x_media": {
-  "at": "2026-12-11T03:50+09:00",
+  "at": "2026-12-11T06:50+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-10T17:31+09:00",
   "missing": [],
   "posts": {
-   "2126176043346411692": {
-    "author": "inga_sbs",
-    "author_name": "SBS 인기가요 (SBS Inkigayo)",
-    "caption": "📍이번 주 인기가요 Ep.1333 라인업 공개✨\n\n나연 / LNGSHOT / 앰퍼샌드원 / UNCHILD / AIMERS / A2O SOUL / ENHYPEN / 윤서빈 / 이예지 / izna / KIIRAS / Keyveatz /  KEYVITUP / 투모로우바이투게더 / H1-KEY / HEART OF WOMAN\n\n🔗https://programs.sbs.co.kr/enter/gayo/board/54772?cmd=view&page=1&board_no=152439\n\n#인기가요 #인기가요_라인업 https://x.com/inga_sbs/status/2126176043346411692/photo/1",
-    "images": [
-     "https://pbs.twimg.com/media/HYGx1z9bUAAYYiJ.jpg"
-    ],
-    "permalink": "https://x.com/inga_sbs/status/2126176043346411692",
-    "timestamp": "2026-11-27T04:47:25.000Z",
-    "video": false
-   },
    "2126224762108264535": {
     "author": "myidolmiim",
     "author_name": "miim miim",
@@ -5254,18 +5243,20 @@
   "since_id": "2130888146523226344"
  },
  "x_official_votes": {
-  "at": "2026-12-11T03:50+09:00",
+  "at": "2026-12-11T06:50+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 0,
-   "verified": []
+   "read": 2,
+   "verified": [
+    "ishkpopvotes:blue"
+   ]
   },
-  "since_id": "2131008320190189646",
+  "since_id": "2131121592692552112",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-11T03:50+09:00",
+  "at": "2026-12-11T06:50+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -5806,7 +5797,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-11T03:50+09:00",
+  "at": "2026-12-11T06:50+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
