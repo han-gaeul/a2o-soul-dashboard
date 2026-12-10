@@ -1745,3 +1745,17 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 /* 🪪 내 포카 수집증 — 닉네임 입력 */
 .pcc-l { display: flex; align-items: center; gap: 8px; margin: 4px 0 10px; font-weight: 700; }
 .pcc-nick { flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: var(--card, #fff); color: inherit; }
+
+/* 📮 포카 등록 */
+.pcs-dlg .sel { flex: 1; min-width: 0; }
+.pcs-file { flex: 1; min-width: 0; font: inherit; font-size: 13px; }
+.pcs-prev { display: block; max-width: 100%; max-height: 240px; margin: 0 auto 10px; border-radius: 10px; }
+.pcs-h { font-size: 15px; margin: 18px 0 8px; }
+.pcs-row { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.pcs-end { opacity: .75; }
+.pcs-th { width: 68px; height: 105px; object-fit: cover; border-radius: 8px; background: var(--line); flex: none; }
+.pcs-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.pcs-info span { overflow-wrap: anywhere; }
+.pcs-act { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.pcs-act button { margin: 0; height: 34px; padding: 0 14px; font-size: 13px; border-radius: 999px; display: inline-flex; align-items: center; }
+.pcs-badge { display: inline-block; min-width: 20px; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #e5487f; color: #fff; font-size: 12px; font-weight: 800; text-align: center; }
