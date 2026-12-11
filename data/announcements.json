@@ -5210,28 +5210,17 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-12T00:50+09:00",
-  "slow_at": "2026-12-12T00:50+09:00",
-  "usage_at": "2026-12-12T00:50+09:00"
+  "at": "2026-12-12T03:50+09:00",
+  "slow_at": "2026-12-12T03:50+09:00",
+  "usage_at": "2026-12-12T03:50+09:00"
  },
  "x_media": {
-  "at": "2026-12-12T00:50+09:00",
+  "at": "2026-12-12T03:50+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-11T17:40+09:00",
   "missing": [],
   "posts": {
-   "2126482456123420999": {
-    "author": "StudioK_twt",
-    "author_name": "KBS Kpop",
-    "caption": "[🖥/ #K_Choreo8K]\n8K Full 직캠을 지금 바로 확인하세요!\n\n261127 #A2OSOUL - 'Dancing in the Dark'\n\n▶︎ https://youtu.be/9XvzSlFqkdU\n\n#뮤직뱅크 #뮤뱅 #StudioK #8K \n#직캠 #직캠8K #뮤뱅직캠 #뮤뱅8K \n@A2O_SOUL https://x.com/StudioK_twt/status/2126482456123420999/photo/1",
-    "images": [
-     "https://pbs.twimg.com/media/HYIIvxNbEAA_dZI.jpg"
-    ],
-    "permalink": "https://x.com/StudioK_twt/status/2126482456123420999",
-    "timestamp": "2026-11-28T01:05:00.000Z",
-    "video": false
-   },
    "2126847326300114965": {
     "author": "DazedKorea",
     "author_name": "DAZED KOREA 데이즈드 코리아",
@@ -5402,20 +5391,18 @@
   "since_id": "2130888146523226344"
  },
  "x_official_votes": {
-  "at": "2026-12-12T00:11+09:00",
+  "at": "2026-12-12T03:50+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 1,
-   "verified": [
-    "a2osoulvote:blue"
-   ]
+   "read": 0,
+   "verified": []
   },
   "since_id": "2131403704385634555",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-12T00:11+09:00",
+  "at": "2026-12-12T03:50+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -5530,7 +5517,7 @@
     "timestamp": "2026-11-29T05:40:00.000Z"
    }
   },
-  "since_id": "2131071887262490912"
+  "since_id": "2131411771001049126"
  },
  "x_stores": {
   "at": "2026-12-11T22:00+09:00",
@@ -5958,7 +5945,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-12T00:50+09:00",
+  "at": "2026-12-12T03:50+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
