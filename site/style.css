@@ -1774,7 +1774,7 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 /* 📮 빠진 투표 제보 */
 .vtip-row { margin: 10px 0 0; text-align: center; }
 .pcs-dlg input[type="datetime-local"] { flex: 1; min-width: 0; font: inherit; }
-.lk-tips { margin-top: 14px; font-size: 14px; }
-.lk-tips summary { cursor: pointer; font-weight: 700; color: var(--accent, #6c4cf5); }
-.lk-tips ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.8; }
-.lk-tips b { margin-right: 4px; }
+.lk-tips { margin-top: 14px; font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lk-tips b { color: #6c4cf5; }
+.lk-tips .sel { width: auto; }
+.lk-hint { flex-basis: 100%; margin: 0; font-weight: 700; }

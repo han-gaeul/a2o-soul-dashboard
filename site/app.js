@@ -3149,14 +3149,13 @@ if ("serviceWorker" in navigator) {
       for (const k of ["part", "vibe", "rest"]) if (ans[k] && data(k).length) { den += 2; if (has(k, ans[k])) { s += 2; why.push(t(`lk_why_${k}`, { a: t(`lk_${k}_${ans[k]}`) })); } }
       return { m, s: s / (den + 2), why };
     };
-    // 💡 멤버별 공략: 이렇게 답하면 그 멤버가 잘 나와요 (공식 정보 그대로)
-    const tips = () => el("details", { class: "lk-tips" }, el("summary", {}, t("lk_tips")),
-      el("ul", {}, ...ms.map((m) => {
-        const mt = m.match || {}, bits = [m.mbti ? m.mbti.slice(0, 4) : "",
-          ...(mt.animal || []).filter((a) => a !== "any").map((a) => t(`lk_animal_${a}`)), (mt.animal || []).includes("any") ? t("lk_any_animal") : "",
-          ...partsOf(m).map((a) => t(`lk_part_${a}`)), ...(mt.vibe || []).map((a) => t(`lk_vibe_${a}`)), ...(mt.rest || []).map((a) => t(`lk_rest_${a}`))].filter(Boolean);
-        return el("li", {}, el("b", {}, m.name), ` ${bits.join(" · ")}`);
-      })));
+    // 💡 다른 멤버 힌트: 멤버를 고르면 MBTI만 (나머지는 직접 찾아보기)
+    const tips = () => {
+      const out = el("p", { class: "small lk-hint" });
+      const sel = el("select", { class: "sel", "aria-label": t("lk_hint") }, el("option", { value: "" }, t("lk_hint_pick")), ...ms.filter((m) => m.mbti).map((m) => el("option", { value: m.name }, m.name)));
+      sel.onchange = () => { const m = ms.find((x) => x.name === sel.value); out.textContent = m ? t("lk_hint_mbti", { n: m.name, m: m.mbti.slice(0, 4) }) : ""; };
+      return el("div", { class: "lk-tips" }, el("b", {}, t("lk_hint")), sel, out);
+    };
     const opt = (label, fn) => Object.assign(el("button", { class: "quiz-opt", type: "button" }, label), { onclick: fn });
     const step = (i) => {
       const head = el("p", { class: "quiz-q" }, el("span", { class: "muted small" }, `${i + 1} / ${Q.length + 1}  `), t(i ? `lk_q_${Q[i - 1].k}` : "lk_q_mbti"));
@@ -3178,10 +3177,10 @@ if ("serviceWorker" in navigator) {
         el("div", { class: "lk-nav" }, Object.assign(el("button", { class: "linkbtn", type: "button" }, t("lk_skip")), { onclick: () => next("") })));
     };
     const result = () => {
-      // 가장 닮은 멤버가 제일 잘 나오지만, 점수가 가까운 멤버도 가끔 나오게 (점수 비례 뽑기) — 모든 멤버가 나올 수 있게
-      const all = ms.map(score), w = all.map((x) => Math.exp(x.s / 0.08)), Z = w.reduce((a, b) => a + b, 0);
-      let r = Math.random() * Z, pick = 0; while (pick < w.length - 1 && (r -= w[pick]) > 0) pick++;
-      const rank = [all[pick], ...all.filter((_, i) => i !== pick).sort((a, b) => b.s - a.s)];
+      // 같은 답이면 항상 같은 멤버 — 점수가 같은 멤버끼리는 고른 답으로 정해진 순서 (다시 해도 안 바뀜)
+      const key = [ans.mbti, ans.animal, ans.part, ans.vibe, ans.rest].join("|");
+      const hash = (str) => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+      const rank = ms.map(score).sort((a, b) => b.s - a.s || hash(key + a.m.name) - hash(key + b.m.name));
       const top = rank[0];
       try { localStorage.setItem("lk_last", top.m.name); } catch (_) {}
       const again = Object.assign(el("button", { class: "more", type: "button" }, t("quiz_again")), { onclick: () => { Object.keys(ans).forEach((k) => delete ans[k]); step(0); } });
