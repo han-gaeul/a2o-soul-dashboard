@@ -533,12 +533,13 @@ const b64uStr = (str) => b64url(new TextEncoder().encode(str));
 // 방법 ②: 서비스 계정 키 JSON을 비밀 GSC_KEY로
 const gscOn = (env) => !!(env.GSC_KEY || env.GSC_CLIENT_ID);
 // 알림 구독 변화 기록 (KST 날짜별): add 새 구독 · del 직접 해지 · gone 만료돼 정리 · chg 주제 바꿈
-async function subEvent(env, kind, n = 1, detail = null) {
+async function subEvent(env, kind, n = 1, detail = null, src = "") {
   const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const ev = (await env.SUBS.get("_subev", "json")) || {};
   const t = (ev[day] ||= {});
   t[kind] = (t[kind] || 0) + n;
   if (detail && detail.length) t[`${kind}_d`] = [...(t[`${kind}_d`] || []), ...detail].slice(-50);
+  if (src) { const m = (t[`${kind}_src`] ||= {}); m[src] = (m[src] || 0) + n; }  // 어떤 안내를 보고 구독했나
   for (const k of Object.keys(ev).sort().slice(0, -60)) delete ev[k];
   await env.SUBS.put("_subev", JSON.stringify(ev));
 }
@@ -1490,7 +1491,7 @@ export default {
       } else if (prev && (prev.topics || []).includes("tweet")) topics.push("tweet");
       const val = { sub: { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } }, topics, lang, at: Date.now() };
       await env.SUBS.put(id, JSON.stringify(val), { metadata: subMeta(val) });
-      if (!prev) await subEvent(env, "add");
+      if (!prev) await subEvent(env, "add", 1, null, ["vote", "todo", "show", "bias", "direct"].includes(body.src) ? body.src : "direct");
       else if (JSON.stringify([...(prev.topics || [])].sort()) !== JSON.stringify([...topics].sort()) || prev.lang !== lang) await subEvent(env, "chg");
       return json(req, { ok: true, id });
     }

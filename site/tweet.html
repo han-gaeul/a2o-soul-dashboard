@@ -639,7 +639,9 @@
       kpi("subs", "🔔 알림 구독", `${cur}명`, prev ? diff(cur, prev.n, "명") : "", prev ? (cur >= prev.n ? "up" : "down") : "");
       // 어디서 늘고 줄었나: 새 구독·해지·만료(그날 기록) + 주제·언어별 전날 대비 (12/4부터 기록)
       const dK = DAY || (h[hi] && h[hi].d) || "", ev = (s.subev || {})[dK] || {};
-      const evL = [ev.add ? `새 구독 +${ev.add}` : "", ev.del ? `해지 -${ev.del}` : "", ev.gone ? `만료 정리 -${ev.gone}${goneD(ev.gone_d)}` : "", ev.chg ? `주제 바꿈 ${ev.chg}` : ""].filter(Boolean).join(" · ");
+      const SRCN = { show: "일정 누름", bias: "최애 고름", vote: "투표하러 감", todo: "할 일 체크", direct: "직접" };
+      const srcL = ev.add_src ? ` (${Object.entries(ev.add_src).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${SRCN[k] || k} ${n}`).join(" · ")})` : "";
+      const evL = [ev.add ? `새 구독 +${ev.add}${srcL}` : "", ev.del ? `해지 -${ev.del}` : "", ev.gone ? `만료 정리 -${ev.gone}${goneD(ev.gone_d)}` : "", ev.chg ? `주제 바꿈 ${ev.chg}` : ""].filter(Boolean).join(" · ");
       const curT = DAY && h[hi] && h[hi].t ? h[hi].t : s.topics, curL = DAY && h[hi] && h[hi].l ? h[hi].l : s.langs;
       const dd = (a, b, nm) => Object.keys({ ...a, ...b }).map((k) => [k, (a[k] || 0) - (b[k] || 0)]).filter(([, d]) => d).sort((x, y) => y[1] - x[1]).map(([k, d]) => `${nm(k)} ${d > 0 ? "+" : ""}${d}`).join(" · ");
       const lN = (k) => LANGN[k] || k;

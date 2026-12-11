@@ -9,7 +9,7 @@ const pref = {
 // 오늘 할 일 체크 (이 기기에만, KST 날짜 바뀌면 새로) — 응원 탭·한눈에 탭이 같이 씀
 const kstDay = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const todoDone = () => { const s = pref.get("todo", {}); return s.day === kstDay() ? s.done || {} : {}; };
-const todoMark = (k, on) => { const d = todoDone(); if (on) d[k] = 1; else delete d[k]; pref.set("todo", { day: kstDay(), done: d }); if (on && window.pushNudge) window.pushNudge(); };
+const todoMark = (k, on) => { const d = todoDone(); if (on) d[k] = 1; else delete d[k]; pref.set("todo", { day: kstDay(), done: d }); if (on && window.pushNudge) window.pushNudge("todo"); };
 const LANG = (() => {
   try {
     const q = new URLSearchParams(location.search).get("lang");  // 공유 링크 ?lang=en 등
@@ -4090,9 +4090,10 @@ if ("serviceWorker" in navigator) {
                 (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(cfg.vapid_public) }));
               const topics = TOPICS.filter((k) => chosen.has(k));
               const r = await fetch(cfg.api.replace(/\/$/, "") + "/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ sub: s.toJSON(), topics, lang: LANG }) });
+                body: JSON.stringify({ sub: s.toJSON(), topics, lang: LANG, src: window.__pushSrc || "direct" }) });
               if (!r.ok) throw new Error(r.status);
               pref.set("pushTopics", topics);
+              window.__pushSrc = "";
               mark(true);
               render(t("push_ok"));
             } catch (_) {
@@ -4130,12 +4131,12 @@ if ("serviceWorker" in navigator) {
           el("p", {}, el("b", {}, why === "show" ? t("pn_title_show") : why === "bias" ? t("pn_title_bias", { m: who }) : t("pn_title")),
             el("span", {}, why === "bias" ? t("pn_desc_bias") : t("pn_desc"))), el("div", { class: "pn-act" }, no, yes));
         const close = () => { bar.classList.remove("on"); setTimeout(() => bar.remove(), 250); };
-        yes.onclick = () => { close(); btn.click(); };
+        yes.onclick = () => { window.__pushSrc = why || "vote"; close(); btn.click(); };  // 어떤 안내를 보고 구독했는지 (트윗 페이지 알림 구독 칸)
         no.onclick = () => { pref.set("pushNudgeOff", Date.now()); close(); };
         setTimeout(() => { document.body.append(bar); requestAnimationFrame(() => bar.classList.add("on")); }, 700);  // 투표 링크가 새 탭으로 열린 뒤 돌아왔을 때 보이게
       };
       document.addEventListener("click", (e) => {
-        if (e.target.closest(".vr-go, .vote-go, .vt-go")) window.pushNudge();
+        if (e.target.closest(".vr-go, .vote-go, .vt-go")) window.pushNudge("vote");
         else if (e.target.closest("#events li:not(.empty), #eventsSection .cal-cell")) window.pushNudge("show");  // 일정을 눌러 볼 때
       });
       $("pushClose").onclick = () => dlg.close();
