@@ -4690,6 +4690,28 @@
    "permalink": "https://x.com/BIGCChoice/status/2131267737796120986",
    "timestamp": "2026-12-11T06:00:00.000Z"
   },
+  "xo:2131293639120994751": {
+   "caption": "[ 📍Advertisement video ]\n\n🎉 November Monthly Pick\n🗂 #ROOKIE ARTIST (B)\n🏆#A20SOUL #ZET #에이투오소울 #제트🏆\n\n📍Period : 12/11~12/13 KST\n✨코엑스 미디어 타워 (COEX Media Tower)\n🔗https://youtu.be/QFEKT0CaLco\n\n광고 본 사람은 #제트_유픽투표_우승축하해 으로 인증🙌\nIf you saw the ad, authenticate with #ZET_Congratulations_on_winning_UPICK_vote\n\n— UPICK_twt",
+   "excerpt": "[ 📍Advertisement video ]\n\n🎉 November Monthly Pick\n🗂 #ROOKIE ARTIST (B)\n🏆#A20SOUL #ZET #에이투오소울 #제트🏆\n\n📍Period : 12/11~12/13 KST\n✨코엑스 미디어 타워 (C",
+   "items": [
+    {
+     "app": "유픽(U+PICK)",
+     "confidence": 0.9,
+     "date": "2026-12-13",
+     "end": "2026-12-13 23:59",
+     "end_date": null,
+     "kind": "vote",
+     "place": null,
+     "show": "",
+     "start": "2026-12-11 00:00",
+     "time": "23:59",
+     "title": "🎉 November Monthly Pick",
+     "url": null
+    }
+   ],
+   "permalink": "https://x.com/UPICK_twt/status/2131293639120994751",
+   "timestamp": "2026-12-11T07:42:55.000Z"
+  },
   "xv:2119672177347981651": {
    "caption": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아트리움\n\n[ONLINE] 뮤직아트 온라인몰\n🛒온라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 23:59 (KST)\n\n[OFFLINE] 영풍문고 스타필드수원점 내 음반매장\n🛒오프라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 21:00 (KST)\n\n🌠응모자 전원 미공개 셀카 포토카드 15종 중 1종 랜덤 증정\n\n🔗https://t.co/I1sj0S6DOk",
    "excerpt": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아",
@@ -5142,12 +5164,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-11T16:40+09:00",
-  "slow_at": "2026-12-11T16:20+09:00",
+  "at": "2026-12-11T16:50+09:00",
+  "slow_at": "2026-12-11T16:50+09:00",
   "usage_at": "2026-12-11T15:50+09:00"
  },
  "x_media": {
-  "at": "2026-12-11T16:20+09:00",
+  "at": "2026-12-11T16:50+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-10T17:31+09:00",
@@ -5334,7 +5356,7 @@
   "since_id": "2130888146523226344"
  },
  "x_official_votes": {
-  "at": "2026-12-11T16:40+09:00",
+  "at": "2026-12-11T16:50+09:00",
   "deep": 1,
   "last": {
    "official": [],
@@ -5888,7 +5910,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-11T16:40+09:00",
+  "at": "2026-12-11T16:50+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
@@ -5913,7 +5935,7 @@
    "id": "2999130457",
    "since_id": "2128657226495865243"
   },
-  "since": "2131293309725225427",
+  "since": "2131293794763178003",
   "twt_my1pick": {
    "id": "1139074639374704641",
    "since_id": "2128414902549364861"
