@@ -3126,15 +3126,74 @@ if ("serviceWorker" in navigator) {
       const top = rank[0];
       try { localStorage.setItem("lk_last", top.m.name); } catch (_) {}
       const again = Object.assign(el("button", { class: "more", type: "button" }, t("quiz_again")), { onclick: () => { Object.keys(ans).forEach((k) => delete ans[k]); step(0); } });
-      const share = Object.assign(el("button", { class: "install", type: "button" }, `𝕏 ${t("lk_share")}`), {
-        onclick: () => window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(t("lk_share_text", { n: top.m.name })) + "&url=" + encodeURIComponent(shareLink("members")) + "&hashtags=A2OSOUL", "_blank", "noopener") });
+      // 결과 카드 이미지 (1080×1350) — 사이트 주소가 박혀 있어서 공유되면 새로 들어올 길이 됨
+      const draw = async () => {
+        const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+        const x = c.getContext("2d"), F = getComputedStyle(document.body).fontFamily, m = top.m;
+        const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#efeaff"); bg.addColorStop(1, "#ffe9f3"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+        x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.fillText("A2O SOUL · SOUL TRACKER", 80, 120);
+        x.fillStyle = "#16161d"; x.font = `900 64px ${F}`; x.fillText(`🪞 ${t("lk_title")}`, 80, 205);
+        const px = 80, py = 260, pw = 440, ph = 560;
+        x.fillStyle = "#fff"; x.beginPath(); x.roundRect(px - 10, py - 10, pw + 20, ph + 20, 40); x.fill();
+        if (m.photo) try {
+          const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = m.photo; });
+          x.save(); x.beginPath(); x.roundRect(px, py, pw, ph, 32); x.clip();
+          const k = Math.max(pw / im.width, ph / im.height); x.drawImage(im, px + (pw - im.width * k) / 2, py, im.width * k, im.height * k); x.restore();
+        } catch (_) {}
+        const tx = 580, tw = W - tx - 70;
+        x.fillStyle = "#6b6b7b"; x.font = `700 34px ${F}`; x.fillText(t("lk_res"), tx, 320);
+        let fs = 104; x.font = `900 ${fs}px ${F}`; while (x.measureText(m.name).width > tw && fs > 50) { fs -= 6; x.font = `900 ${fs}px ${F}`; }
+        x.fillStyle = "#16161d"; x.fillText(m.name, tx, 320 + fs);
+        let y = 320 + fs;
+        if (m.ko && LANG === "ko") { x.fillStyle = "#6c4cf5"; x.font = `800 40px ${F}`; x.fillText(m.ko, tx, y + 62); y += 62; }
+        y += 40;
+        const wrap = (str, font, lh, color, bullet) => {  // 띄어쓰기 단위로 줄바꿈, 긴 덩어리(중국어·일본어)는 글자 단위
+          x.font = font; x.fillStyle = color; const max = tw - 34, lines = []; let line = "";
+          for (const tok of str.split(/(\s+)/)) {
+            if (x.measureText(line + tok).width <= max) { line += tok; continue; }
+            if (line.trim()) { lines.push(line.trim()); line = ""; }
+            for (const ch of [...tok.trimStart()]) { if (x.measureText(line + ch).width > max && line) { lines.push(line); line = ""; } line += ch; }
+          }
+          if (line.trim()) lines.push(line.trim());
+          lines.forEach((l, i) => { y += lh; if (i === 0 && bullet) x.fillText("•", tx, y); x.fillText(l, tx + 34, y); });
+        };
+        for (const w of top.why.slice(0, 5)) { wrap(w, `700 32px ${F}`, 48, "#2a2836", true); y += 8; }
+        if (!top.why.length) wrap(t("lk_why_none"), `600 30px ${F}`, 44, "#6b6b7b", false);
+        const ny = Math.max(y + 60, 900);
+        x.fillStyle = "#fff"; x.beginPath(); x.roundRect(70, ny, W - 140, 110, 28); x.fill();
+        x.fillStyle = "#6b6b7b"; x.font = `700 30px ${F}`; x.fillText(t("lk_next"), 110, ny + 68);
+        const lw = x.measureText(t("lk_next") + " ").width; x.fillStyle = "#16161d"; x.font = `800 34px ${F}`; x.fillText(rank.slice(1, 3).map((r) => r.m.name).join(" · "), 110 + lw, ny + 68);
+        x.fillStyle = "#6c4cf5"; x.beginPath(); x.roundRect(70, H - 230, W - 140, 104, 52); x.fill();
+        x.fillStyle = "#fff"; x.font = `800 38px ${F}`; x.textAlign = "center"; x.fillText(`${t("lk_cta")} 👉 a2osoul-tracker.com`, W / 2, H - 164); x.textAlign = "left";
+        x.fillStyle = "#8a8698"; x.font = `600 22px ${F}`; x.fillText(t("lk_src"), 80, H - 70);
+        return c;
+      };
+      const msg = el("p", { class: "wi-msg muted small", role: "status" });
+      const name = `a2osoul-member-match-${top.m.name}.png`, txt = t("lk_share_text", { n: top.m.name }), url = shareLink("members");
+      const blobOf = async () => { const c = await draw(); return new Promise((r) => c.toBlob(r, "image/png")); };
+      const save = Object.assign(el("button", { class: "install", type: "button" }, `📤 ${t("lk_save")}`), {
+        onclick: async () => {
+          const blob = await blobOf(), file = new File([blob], name, { type: "image/png" });
+          if (MOBILE && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], text: `${txt}\n${url}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+          }
+          el("a", { href: URL.createObjectURL(blob), download: name }).click(); msg.textContent = t("wi_saved");
+        } });
+      const share = Object.assign(el("button", { class: "more", type: "button" }, `𝕏 ${t("wi_x")}`), {
+        onclick: async () => {
+          const blob = await blobOf(); let ok = false;
+          try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); ok = true; } catch (_) { el("a", { href: URL.createObjectURL(blob), download: name }).click(); }
+          msg.textContent = ok ? t("wi_x_paste") : t("wi_x_attach");
+          window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url) + "&hashtags=A2OSOUL", "_blank", "noopener");
+        } });
+      window.__lkDraw = draw;  // 미리보기 확인용
       box.replaceChildren(el("div", { class: "lk-res" },
         top.m.photo ? el("img", { class: "lk-photo", src: top.m.photo, alt: top.m.name }) : null,
         el("div", { class: "lk-body" }, el("p", { class: "muted small" }, t("lk_res")), el("div", { class: "quiz-big" }, top.m.name, top.m.ko ? el("span", { class: "muted lk-ko" }, ` ${top.m.ko}`) : null),
           top.why.length ? el("ul", { class: "lk-why" }, ...top.why.map((w) => el("li", {}, w))) : el("p", { class: "muted small" }, t("lk_why_none")))),
         el("p", { class: "muted small" }, t("lk_next"), " ", rank.slice(1, 3).map((x) => x.m.name).join(" · ")),
         el("p", { class: "pf-src" }, t("lk_src")),
-        el("div", { class: "wi-act" }, again, share));
+        el("div", { class: "wi-act" }, again, save, share), msg);
     };
     const start = el("button", { class: "more", type: "button" }, t("lk_start"));
     start.onclick = () => step(0);
