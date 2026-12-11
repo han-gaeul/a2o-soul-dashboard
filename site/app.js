@@ -3079,6 +3079,7 @@ if ("serviceWorker" in navigator) {
   (() => {
     const box = $("like"), ms = (data.members || []).filter((m) => m.mbti || m.position);
     if (!box || ms.length < 4) { $("likeSec")?.remove(); return; }
+    $("likeLink")?.addEventListener("click", () => setTimeout(() => $("likeSec")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150));
     const partsOf = (m) => [["vocal", /보컬|올라운더/], ["dance", /댄|올라운더/], ["rap", /랩/], ["visual", /비주얼/]].filter(([, r]) => r.test(m.position || "")).map(([k]) => k);
     const Q = [
       { k: "animal", opts: ["dog", "cat", "small", "sea", "wild"] },
