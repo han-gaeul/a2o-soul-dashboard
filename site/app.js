@@ -3132,19 +3132,31 @@ if ("serviceWorker" in navigator) {
       { k: "rest", opts: ["photo", "sports", "walk", "food", "music", "lang", "fashion"] },
     ];
     const ans = {};
+    // 점수 = 맞은 점수 ÷ (그 멤버에게 공식 정보가 있는 항목의 만점 + 2) — 정보가 적은 멤버가 손해 보지 않게
     const score = (m) => {
       const why = [], mb = (m.mbti || "").slice(0, 4).toUpperCase();
-      let s = 0;
+      let s = 0, den = 0;
       if (ans.mbti && mb.length === 4) {
         const same = [...ans.mbti].filter((c, i) => c === mb[i]).length;
-        s += same + (same === 4 ? 1 : 0);
+        s += same + (same === 4 ? 1 : 0); den += 5;
         if (same === 4) why.push(t("lk_why_mbti", { m: m.mbti })); else if (same === 3) why.push(t("lk_why_mbti3", { m: m.mbti }));
       }
-      const mt = m.match || {}, has = (k, v) => (k === "part" ? partsOf(m) : mt[k] || []).includes(v);
-      if (ans.animal && (has("animal", ans.animal) || has("animal", "any"))) { s += has("animal", ans.animal) ? 2 : 1; why.push(t("lk_why_animal", { a: t(`lk_animal_${ans.animal}`) })); }
-      for (const k of ["part", "vibe", "rest"]) if (ans[k] && has(k, ans[k])) { s += 2; why.push(t(`lk_why_${k}`, { a: t(`lk_${k}_${ans[k]}`) })); }
-      return { m, s, why, r: Math.random() };
+      const mt = m.match || {}, data = (k) => (k === "part" ? partsOf(m) : mt[k] || []), has = (k, v) => data(k).includes(v);
+      if (ans.animal && data("animal").length) {
+        den += 2;
+        if (has("animal", ans.animal) || has("animal", "any")) { s += has("animal", ans.animal) ? 2 : 1; why.push(t("lk_why_animal", { a: t(`lk_animal_${ans.animal}`) })); }
+      }
+      for (const k of ["part", "vibe", "rest"]) if (ans[k] && data(k).length) { den += 2; if (has(k, ans[k])) { s += 2; why.push(t(`lk_why_${k}`, { a: t(`lk_${k}_${ans[k]}`) })); } }
+      return { m, s: s / (den + 2), why };
     };
+    // 💡 멤버별 공략: 이렇게 답하면 그 멤버가 잘 나와요 (공식 정보 그대로)
+    const tips = () => el("details", { class: "lk-tips" }, el("summary", {}, t("lk_tips")),
+      el("ul", {}, ...ms.map((m) => {
+        const mt = m.match || {}, bits = [m.mbti ? m.mbti.slice(0, 4) : "",
+          ...(mt.animal || []).filter((a) => a !== "any").map((a) => t(`lk_animal_${a}`)), (mt.animal || []).includes("any") ? t("lk_any_animal") : "",
+          ...partsOf(m).map((a) => t(`lk_part_${a}`)), ...(mt.vibe || []).map((a) => t(`lk_vibe_${a}`)), ...(mt.rest || []).map((a) => t(`lk_rest_${a}`))].filter(Boolean);
+        return el("li", {}, el("b", {}, m.name), ` ${bits.join(" · ")}`);
+      })));
     const opt = (label, fn) => Object.assign(el("button", { class: "quiz-opt", type: "button" }, label), { onclick: fn });
     const step = (i) => {
       const head = el("p", { class: "quiz-q" }, el("span", { class: "muted small" }, `${i + 1} / ${Q.length + 1}  `), t(i ? `lk_q_${Q[i - 1].k}` : "lk_q_mbti"));
@@ -3166,7 +3178,10 @@ if ("serviceWorker" in navigator) {
         el("div", { class: "lk-nav" }, Object.assign(el("button", { class: "linkbtn", type: "button" }, t("lk_skip")), { onclick: () => next("") })));
     };
     const result = () => {
-      const rank = ms.map(score).sort((a, b) => b.s - a.s || b.r - a.r);
+      // 가장 닮은 멤버가 제일 잘 나오지만, 점수가 가까운 멤버도 가끔 나오게 (점수 비례 뽑기) — 모든 멤버가 나올 수 있게
+      const all = ms.map(score), w = all.map((x) => Math.exp(x.s / 0.08)), Z = w.reduce((a, b) => a + b, 0);
+      let r = Math.random() * Z, pick = 0; while (pick < w.length - 1 && (r -= w[pick]) > 0) pick++;
+      const rank = [all[pick], ...all.filter((_, i) => i !== pick).sort((a, b) => b.s - a.s)];
       const top = rank[0];
       try { localStorage.setItem("lk_last", top.m.name); } catch (_) {}
       const again = Object.assign(el("button", { class: "more", type: "button" }, t("quiz_again")), { onclick: () => { Object.keys(ans).forEach((k) => delete ans[k]); step(0); } });
@@ -3237,7 +3252,7 @@ if ("serviceWorker" in navigator) {
           top.why.length ? el("ul", { class: "lk-why" }, ...top.why.map((w) => el("li", {}, w))) : el("p", { class: "muted small" }, t("lk_why_none")))),
         el("p", { class: "muted small" }, t("lk_next"), " ", rank.slice(1, 3).map((x) => x.m.name).join(" · ")),
         el("p", { class: "pf-src" }, t("lk_src")),
-        el("div", { class: "wi-act" }, again, save, share), msg);
+        el("div", { class: "wi-act" }, again, save, share), msg, tips());
     };
     const start = el("button", { class: "more", type: "button" }, t("lk_start"));
     start.onclick = () => step(0);
