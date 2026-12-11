@@ -3132,18 +3132,29 @@ if ("serviceWorker" in navigator) {
       { k: "rest", opts: ["photo", "sports", "walk", "food", "music", "lang", "fashion"] },
     ];
     const ans = {};
+    // 점수 = 맞은 점수 ÷ (그 멤버에게 공식 정보가 있는 항목의 만점 + 2) — 정보가 적은 멤버가 손해 보지 않게
     const score = (m) => {
       const why = [], mb = (m.mbti || "").slice(0, 4).toUpperCase();
-      let s = 0;
+      let s = 0, den = 0;
       if (ans.mbti && mb.length === 4) {
         const same = [...ans.mbti].filter((c, i) => c === mb[i]).length;
-        s += same + (same === 4 ? 1 : 0);
+        s += same + (same === 4 ? 1 : 0); den += 5;
         if (same === 4) why.push(t("lk_why_mbti", { m: m.mbti })); else if (same === 3) why.push(t("lk_why_mbti3", { m: m.mbti }));
       }
-      const mt = m.match || {}, has = (k, v) => (k === "part" ? partsOf(m) : mt[k] || []).includes(v);
-      if (ans.animal && (has("animal", ans.animal) || has("animal", "any"))) { s += has("animal", ans.animal) ? 2 : 1; why.push(t("lk_why_animal", { a: t(`lk_animal_${ans.animal}`) })); }
-      for (const k of ["part", "vibe", "rest"]) if (ans[k] && has(k, ans[k])) { s += 2; why.push(t(`lk_why_${k}`, { a: t(`lk_${k}_${ans[k]}`) })); }
-      return { m, s, why, r: Math.random() };
+      const mt = m.match || {}, data = (k) => (k === "part" ? partsOf(m) : mt[k] || []), has = (k, v) => data(k).includes(v);
+      if (ans.animal && data("animal").length) {
+        den += 2;
+        if (has("animal", ans.animal) || has("animal", "any")) { s += has("animal", ans.animal) ? 2 : 1; why.push(t("lk_why_animal", { a: t(`lk_animal_${ans.animal}`) })); }
+      }
+      for (const k of ["part", "vibe", "rest"]) if (ans[k] && data(k).length) { den += 2; if (has(k, ans[k])) { s += 2; why.push(t(`lk_why_${k}`, { a: t(`lk_${k}_${ans[k]}`) })); } }
+      return { m, s: s / (den + 2), why };
+    };
+    // 💡 다른 멤버 힌트: 멤버를 고르면 MBTI만 (나머지는 직접 찾아보기)
+    const tips = () => {
+      const out = el("p", { class: "small lk-hint" });
+      const sel = el("select", { class: "sel", "aria-label": t("lk_hint") }, el("option", { value: "" }, t("lk_hint_pick")), ...ms.filter((m) => m.mbti).map((m) => el("option", { value: m.name }, m.name)));
+      sel.onchange = () => { const m = ms.find((x) => x.name === sel.value); out.textContent = m ? t("lk_hint_mbti", { n: m.name, m: m.mbti.slice(0, 4) }) : ""; };
+      return el("div", { class: "lk-tips" }, el("b", {}, t("lk_hint")), sel, out);
     };
     const opt = (label, fn) => Object.assign(el("button", { class: "quiz-opt", type: "button" }, label), { onclick: fn });
     const step = (i) => {
@@ -3165,9 +3176,25 @@ if ("serviceWorker" in navigator) {
       box.replaceChildren(head, el("div", { class: "quiz-opts" }, ...q.opts.map((v) => opt(t(`lk_${q.k}_${v}`), () => next(v)))),
         el("div", { class: "lk-nav" }, Object.assign(el("button", { class: "linkbtn", type: "button" }, t("lk_skip")), { onclick: () => next("") })));
     };
+    const bonus = (tied) => {  // 🎲 동점일 때만 나오는 마지막 질문
+      const head = el("p", { class: "quiz-q" }, el("span", { class: "muted small" }, `🎲 ${t("lk_bonus")}  `), t("lk_q_month"));
+      const pick = (v) => { ans.month = v; result(); };
+      box.replaceChildren(head, el("p", { class: "muted small" }, t("lk_bonus_desc", { n: tied.length })),
+        el("div", { class: "quiz-opts lk-months" }, ...Array.from({ length: 12 }, (_, i) => opt(t("lk_month_n", { m: i + 1 }), () => pick(i + 1)))),
+        el("div", { class: "lk-nav" }, Object.assign(el("button", { class: "linkbtn", type: "button" }, t("lk_skip")), { onclick: () => pick(0) })));
+    };
     const result = () => {
-      const rank = ms.map(score).sort((a, b) => b.s - a.s || b.r - a.r);
+      // 같은 답이면 항상 같은 멤버 — 점수가 같은 멤버끼리는 고른 답으로 정해진 순서 (다시 해도 안 바뀜)
+      const key = [ans.mbti, ans.animal, ans.part, ans.vibe, ans.rest, ans.month].join("|");
+      const hash = (str) => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+      const all = ms.map(score), best = Math.max(...all.map((x) => x.s)), tied = all.filter((x) => best - x.s < 1e-9);
+      // 점수가 같은 멤버가 여럿이면 보너스 질문(태어난 달) → 생일 달이 가장 가까운 멤버 (공식 생일)
+      if (tied.length > 1 && ans.month === undefined) return bonus(tied);
+      const mon = (m) => Number((m.birthday || "").slice(0, 2)) || 0;
+      const dist = (m) => (ans.month && mon(m) ? Math.min(Math.abs(mon(m) - ans.month), 12 - Math.abs(mon(m) - ans.month)) : 0);
+      const rank = all.sort((a, b) => b.s - a.s || dist(a.m) - dist(b.m) || hash(key + a.m.name) - hash(key + b.m.name));
       const top = rank[0];
+      if (tied.length > 1 && ans.month && dist(top.m) <= 1) top.why.push(t(dist(top.m) ? "lk_why_month_near" : "lk_why_month", { m: mon(top.m) }));
       try { localStorage.setItem("lk_last", top.m.name); } catch (_) {}
       const again = Object.assign(el("button", { class: "more", type: "button" }, t("quiz_again")), { onclick: () => { Object.keys(ans).forEach((k) => delete ans[k]); step(0); } });
       // 결과 카드 이미지 (1080×1350) — 사이트 주소가 박혀 있어서 공유되면 새로 들어올 길이 됨
@@ -3237,7 +3264,7 @@ if ("serviceWorker" in navigator) {
           top.why.length ? el("ul", { class: "lk-why" }, ...top.why.map((w) => el("li", {}, w))) : el("p", { class: "muted small" }, t("lk_why_none")))),
         el("p", { class: "muted small" }, t("lk_next"), " ", rank.slice(1, 3).map((x) => x.m.name).join(" · ")),
         el("p", { class: "pf-src" }, t("lk_src")),
-        el("div", { class: "wi-act" }, again, save, share), msg);
+        el("div", { class: "wi-act" }, again, save, share), msg, tips());
     };
     const start = el("button", { class: "more", type: "button" }, t("lk_start"));
     start.onclick = () => step(0);
