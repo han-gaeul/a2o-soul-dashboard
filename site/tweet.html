@@ -631,8 +631,6 @@
     const TL = DAY ? `${+DAY.slice(5, 7)}/${+DAY.slice(8)}` : "오늘";
     $("dayBtn").hidden = false; $("dayBtn").onclick = () => dayTable(lastStats);
     try {
-      const tp = Object.entries(TOPIC).filter(([k]) => s.topics[k]).map(([k, n]) => `${n} ${s.topics[k]}`).join(" · ");
-      const lg = Object.entries(s.langs).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${LANGN[k] || k} ${n}`).join(" · ");
       // 날짜를 골랐으면 그날 구독자 수 (주제·언어 나눔은 날짜별 기록이 없어서 지금 기준)
       const h = s.history || [], hi = DAY && h.some((x) => x.d === DAY) ? h.findIndex((x) => x.d === DAY) : h.length - 1;
       const cur = DAY && hi >= 0 && h[hi] ? h[hi].n : s.total, prev = hi > 0 ? h[hi - 1] : null;
@@ -643,11 +641,13 @@
       const srcL = ev.add_src ? ` (${Object.entries(ev.add_src).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${SRCN[k] || k} ${n}`).join(" · ")})` : "";
       const evL = [ev.add ? `새 구독 +${ev.add}${srcL}` : "", ev.del ? `해지 -${ev.del}` : "", ev.gone ? `만료 정리 -${ev.gone}${goneD(ev.gone_d)}` : "", ev.chg ? `주제 바꿈 ${ev.chg}` : ""].filter(Boolean).join(" · ");
       const curT = DAY && h[hi] && h[hi].t ? h[hi].t : s.topics, curL = DAY && h[hi] && h[hi].l ? h[hi].l : s.langs;
-      const dd = (a, b, nm) => Object.keys({ ...a, ...b }).map((k) => [k, (a[k] || 0) - (b[k] || 0)]).filter(([, d]) => d).sort((x, y) => y[1] - x[1]).map(([k, d]) => `${nm(k)} ${d > 0 ? "+" : ""}${d}`).join(" · ");
       const lN = (k) => LANGN[k] || k;
-      const chgT = prev && prev.t ? dd(curT, prev.t, (k) => TOPIC[k] || k) : "", chgL = prev && prev.l ? dd(curL, prev.l, lN) : "";
-      const delta = [evL && `${TL}: ${evL}`, chgT && `주제 전날 대비: ${chgT}`, chgL && `언어 전날 대비: ${chgL}`].filter(Boolean).join("\n");
-      setStat("subs", "", "📊", `알림 구독 ${cur}명${DAY ? ` (${TL})` : ""}${prev ? ` (전날보다 ${cur - prev.n >= 0 ? "+" : ""}${cur - prev.n})` : ""}`, `${tp}\n${lg}${delta ? "\n" + delta : ""}${DAY && !(h[hi] && h[hi].t) ? "\n주제·언어는 지금 기준" : ""}`);
+      // 정리: 오늘(새 구독·출처) / 주제(수 + 전날 대비) / 언어(수 + 전날 대비) — 줄마다 칸 이름
+      const withD = (cur, pv, nm) => Object.entries(cur).sort((a, b) => b[1] - a[1]).map(([k, v]) => { const d = pv ? v - (pv[k] || 0) : 0; return `${nm(k)} ${v}${d ? ` (${d > 0 ? "+" : ""}${d})` : ""}`; }).join(" · ");
+      const rowsS = [[TL, evL], ["주제", withD(curT, prev && prev.t, (k) => TOPIC[k] || k)], ["언어", withD(curL, prev && prev.l, lN)]].filter((r) => r[1]);
+      setStat("subs", "", "📊", `알림 구독 ${cur}명${DAY ? ` (${TL})` : ""}${prev ? ` (전날보다 ${cur - prev.n >= 0 ? "+" : ""}${cur - prev.n})` : ""}`, DAY && !(h[hi] && h[hi].t) ? "주제·언어는 지금 기준" : "");
+      const kvS = $("subs").querySelector(".kv") || $("subs").querySelector(".trend").insertAdjacentElement("beforebegin", Object.assign(document.createElement("dl"), { className: "kv" }));
+      kvS.replaceChildren(...rowsS.flatMap(([a, b]) => [el2("dt", a), el2("dd", b)]));
       const st = $("subs").querySelector(".trend");
       if (h.length > 1) bars(st, h.slice(-7).map((x) => ({ d: x.d, v: x.n })), String);
       else { st.className = "trend note"; st.textContent = "오늘부터 날짜별로 기록해요"; }
