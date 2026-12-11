@@ -133,6 +133,23 @@ def main(out_dir):
     (out / "member").mkdir(parents=True, exist_ok=True)
     for m in members:
         (out / "member" / f"{slug(m['name'])}.html").write_text(page(m, members, updated), encoding="utf-8")
+    # 🪞 나와 닮은 멤버 결과 공유 주소 — X 미리보기에 결과 카드(img/og/like_<slug>.jpg), 열면 사이트 테스트로
+    (out / "like").mkdir(parents=True, exist_ok=True)
+    for m in members:
+        sl, nm = slug(m["name"]), m["name"]
+        og = f"{SITE}/img/og/like_{sl}.jpg" if (ROOT / "site" / "img" / "og" / f"like_{sl}.jpg").exists() else f"{SITE}/og.png"
+        t = f"나와 닮은 A2O SOUL 멤버는 {nm}!"
+        (out / "like" / f"{sl}.html").write_text(f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>{esc(t)} · A2O SOUL Tracker</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="A2O SOUL Tracker">
+<meta property="og:title" content="{esc(t)}"><meta property="og:description" content="질문 5개로 알아보는 나와 닮은 A2O SOUL 멤버 — 나도 해 보기">
+<meta property="og:url" content="{SITE}/like/{sl}.html"><meta property="og:image" content="{og}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og}">
+<meta http-equiv="refresh" content="0;url=../?src=like#members"><link rel="canonical" href="{SITE}/">
+</head><body><script>location.replace("../?src=like#members")</script>
+<p><a href="../?src=like#members">나와 닮은 멤버 찾기 ›</a></p></body></html>
+""", encoding="utf-8")
     import topic_pages  # 주제별 검색용 페이지 (일정·투표·응원법)
     topics = topic_pages.main(out)
     # sitemap: 기존 + 멤버 페이지 + 주제 페이지

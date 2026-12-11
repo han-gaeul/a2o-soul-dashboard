@@ -3122,6 +3122,7 @@ if ("serviceWorker" in navigator) {
   (() => {
     const box = $("like"), ms = (data.members || []).filter((m) => m.mbti || m.position);
     if (!box || ms.length < 4) { $("likeSec")?.remove(); return; }
+    if (new URLSearchParams(location.search).get("src") === "like") setTimeout(() => $("likeSec")?.scrollIntoView({ block: "start" }), 600);  // 공유 링크로 들어오면 테스트로
     $("likeLink")?.addEventListener("click", () => setTimeout(() => $("likeSec")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150));
     const partsOf = (m) => [["vocal", /보컬|올라운더/], ["dance", /댄|올라운더/], ["rap", /랩/], ["visual", /비주얼/]].filter(([, r]) => r.test(m.position || "")).map(([k]) => k);
     const Q = [
@@ -3212,7 +3213,7 @@ if ("serviceWorker" in navigator) {
         return c;
       };
       const msg = el("p", { class: "wi-msg muted small", role: "status" });
-      const name = `a2osoul-member-match-${top.m.name}.png`, txt = t("lk_share_text", { n: top.m.name }), url = shareLink("members");
+      const name = `a2osoul-member-match-${top.m.name}.png`, txt = t("lk_share_text", { n: top.m.name }), url = `https://a2osoul-tracker.com/like/${top.m.name.toLowerCase().replace(/ /g, "-")}.html`;  // 멤버별 공유 주소 → X 미리보기에 결과 카드
       const blobOf = async () => { const c = await draw(); return new Promise((r) => c.toBlob(r, "image/png")); };
       const save = Object.assign(el("button", { class: "install", type: "button" }, `📤 ${t("lk_save")}`), {
         onclick: async () => {
