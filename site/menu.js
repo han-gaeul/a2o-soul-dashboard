@@ -282,11 +282,15 @@
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; btn.hidden = false; });
     window.addEventListener("appinstalled", () => { btn.hidden = true; });
     const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|\bLine\/|NAVER\(inapp|; wv\)|Twitter/i.test(ua);
+    const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|\bLine\/|NAVER\(inapp|; wv\)|Twitter|GSA\//i.test(ua);
+    const kakao = /KAKAOTALK/i.test(ua), android = /android/i.test(ua);
     if (ios || inApp) btn.hidden = false;
     btn.addEventListener("click", async () => {
       if (typeof ev === "function") ev("act:install");
       if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; return; }
+      // 앱 안 브라우저 → 바로 바깥 브라우저로 (카톡: 외부 브라우저, 안드로이드: 크롬). 아이폰 X·인스타·구글 앱은 방법이 없어 안내만
+      if (inApp && kakao) { location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href); return; }
+      if (inApp && android) { location.href = "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end"; return; }
       document.getElementById("mnInApp").hidden = !inApp;
       window.shareIcons && window.shareIcons(document.getElementById("mnInstallHelp"));
       document.getElementById("mnInstallHelp").showModal();
