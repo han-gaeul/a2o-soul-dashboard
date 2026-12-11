@@ -5023,12 +5023,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-11T12:10+09:00",
-  "slow_at": "2026-12-11T11:51+09:00",
+  "at": "2026-12-11T12:20+09:00",
+  "slow_at": "2026-12-11T12:20+09:00",
   "usage_at": "2026-12-11T09:50+09:00"
  },
  "x_media": {
-  "at": "2026-12-11T11:51+09:00",
+  "at": "2026-12-11T12:20+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-10T17:31+09:00",
@@ -5366,6 +5366,15 @@
    "id": "2122910820325847040",
    "posts": [
     {
+     "caption": "PROTECT YOUR ARTIST\nPROTECT A2O SOUL\n\n#PROTECT_A2OSOUL \n@A2OWORLD @A2O_SOUL https://x.com/A2OSOUL_STREAM/status/2131223882883649854/photo/1 https://twitter.com/sssksisk/status/2130992233411436725",
+     "images": [
+      "https://pbs.twimg.com/media/HZOg0Oeb0AA49xX.jpg"
+     ],
+     "permalink": "https://x.com/A2OSOUL_STREAM/status/2131223882883649854",
+     "timestamp": "2026-12-11T03:05:44.000Z",
+     "tweet_id": "2131223882883649854"
+    },
+    {
      "caption": "12월 10일 오후 6시까지가 투표 마감입니다. 시간이 부족한 만큼 다들 열심히 부탁드립니다 https://twitter.com/A20SOUL_VOTE/status/2130943499013148819",
      "images": [],
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2130943945664274629",
@@ -5657,20 +5666,13 @@
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2126058159890641122",
      "timestamp": "2026-11-26T20:59:00.000Z",
      "tweet_id": "2126058159890641122"
-    },
-    {
-     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.26. 23:00-26:00\n(음원점수 반영-스밍40%/다운60%)\n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
-     "images": [],
-     "permalink": "https://x.com/A2OSOUL_STREAM/status/2125952463677079587",
-     "timestamp": "2026-11-26T13:59:00.000Z",
-     "tweet_id": "2125952463677079587"
     }
    ],
-   "since_id": "2130943945664274629"
+   "since_id": "2131223882883649854"
   }
  },
  "x_tl": {
-  "since_id": "2130943945664274629"
+  "since_id": "2131223882883649854"
  },
  "x_vendor_discover": {
   "at": "2026-12-10T15:44+09:00",
