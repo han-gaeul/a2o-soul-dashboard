@@ -3176,12 +3176,25 @@ if ("serviceWorker" in navigator) {
       box.replaceChildren(head, el("div", { class: "quiz-opts" }, ...q.opts.map((v) => opt(t(`lk_${q.k}_${v}`), () => next(v)))),
         el("div", { class: "lk-nav" }, Object.assign(el("button", { class: "linkbtn", type: "button" }, t("lk_skip")), { onclick: () => next("") })));
     };
+    const bonus = (tied) => {  // 🎲 동점일 때만 나오는 마지막 질문
+      const head = el("p", { class: "quiz-q" }, el("span", { class: "muted small" }, `🎲 ${t("lk_bonus")}  `), t("lk_q_month"));
+      const pick = (v) => { ans.month = v; result(); };
+      box.replaceChildren(head, el("p", { class: "muted small" }, t("lk_bonus_desc", { n: tied.length })),
+        el("div", { class: "quiz-opts lk-months" }, ...Array.from({ length: 12 }, (_, i) => opt(t("lk_month_n", { m: i + 1 }), () => pick(i + 1)))),
+        el("div", { class: "lk-nav" }, Object.assign(el("button", { class: "linkbtn", type: "button" }, t("lk_skip")), { onclick: () => pick(0) })));
+    };
     const result = () => {
       // 같은 답이면 항상 같은 멤버 — 점수가 같은 멤버끼리는 고른 답으로 정해진 순서 (다시 해도 안 바뀜)
-      const key = [ans.mbti, ans.animal, ans.part, ans.vibe, ans.rest].join("|");
+      const key = [ans.mbti, ans.animal, ans.part, ans.vibe, ans.rest, ans.month].join("|");
       const hash = (str) => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-      const rank = ms.map(score).sort((a, b) => b.s - a.s || hash(key + a.m.name) - hash(key + b.m.name));
+      const all = ms.map(score), best = Math.max(...all.map((x) => x.s)), tied = all.filter((x) => best - x.s < 1e-9);
+      // 점수가 같은 멤버가 여럿이면 보너스 질문(태어난 달) → 생일 달이 가장 가까운 멤버 (공식 생일)
+      if (tied.length > 1 && ans.month === undefined) return bonus(tied);
+      const mon = (m) => Number((m.birthday || "").slice(0, 2)) || 0;
+      const dist = (m) => (ans.month && mon(m) ? Math.min(Math.abs(mon(m) - ans.month), 12 - Math.abs(mon(m) - ans.month)) : 0);
+      const rank = all.sort((a, b) => b.s - a.s || dist(a.m) - dist(b.m) || hash(key + a.m.name) - hash(key + b.m.name));
       const top = rank[0];
+      if (tied.length > 1 && ans.month && dist(top.m) <= 1) top.why.push(t(dist(top.m) ? "lk_why_month_near" : "lk_why_month", { m: mon(top.m) }));
       try { localStorage.setItem("lk_last", top.m.name); } catch (_) {}
       const again = Object.assign(el("button", { class: "more", type: "button" }, t("quiz_again")), { onclick: () => { Object.keys(ans).forEach((k) => delete ans[k]); step(0); } });
       // 결과 카드 이미지 (1080×1350) — 사이트 주소가 박혀 있어서 공유되면 새로 들어올 길이 됨

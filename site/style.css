@@ -1778,3 +1778,4 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 .lk-tips b { color: #6c4cf5; }
 .lk-tips .sel { width: auto; }
 .lk-hint { flex-basis: 100%; margin: 0; font-weight: 700; }
+.lk-months { grid-template-columns: repeat(4, 1fr) !important; }
