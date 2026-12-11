@@ -5023,34 +5023,17 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-11T09:10+09:00",
-  "slow_at": "2026-12-11T08:50+09:00",
+  "at": "2026-12-11T09:21+09:00",
+  "slow_at": "2026-12-11T09:21+09:00",
   "usage_at": "2026-12-11T06:50+09:00"
  },
  "x_media": {
-  "at": "2026-12-11T08:50+09:00",
+  "at": "2026-12-11T09:21+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-10T17:31+09:00",
   "missing": [],
   "posts": {
-   "2126239666102055359": {
-    "author": "ena_kpopupshow",
-    "author_name": "ENA 케이팝업 차트쇼 (K-POP UP CHARTSHOW)",
-    "caption": "🎞 필름 카메라에 담긴 #A2OSOUL Ɛ ❤︎︎ 3\n\n💘 ENA 케이팝업 차트쇼 방송 \n: 매월 마지막 주 화요일 오후 5시 40분\n\n#ENA케이팝업차트쇼 #ENAKPOPUPCHARTSHOW https://x.com/ena_kpopupshow/status/2126239666102055359/photo/1",
-    "images": [
-     "https://pbs.twimg.com/media/HYHrrLebUAAL0a9.jpg",
-     "https://pbs.twimg.com/media/HYHrrgVbYAAy1N9.jpg",
-     "https://pbs.twimg.com/media/HYHrr4SaoAAN7mG.jpg",
-     "https://pbs.twimg.com/media/HYHrsL8b0AAWB2n.jpg",
-     "https://pbs.twimg.com/media/HYHrshEacAAtcGd.jpg",
-     "https://pbs.twimg.com/media/HYHrszjaQAAR9WK.jpg",
-     "https://pbs.twimg.com/media/HYHrtOha8AAHs9S.jpg"
-    ],
-    "permalink": "https://x.com/ena_kpopupshow/status/2126239666102055359",
-    "timestamp": "2026-11-27T09:00:14.000Z",
-    "video": false
-   },
    "2126482456123420999": {
     "author": "StudioK_twt",
     "author_name": "KBS Kpop",
@@ -5786,7 +5769,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-11T08:50+09:00",
+  "at": "2026-12-11T09:21+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
