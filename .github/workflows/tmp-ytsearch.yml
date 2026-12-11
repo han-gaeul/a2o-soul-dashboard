@@ -1,0 +1,13 @@
+name: tmp-ytsearch
+on: { push: { branches: [tmp-ytsearch] } }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { K: "${{ secrets.YOUTUBE_API_KEY }}" }
+        run: |
+          for q in "TNS 내가 S면 넌 나의 N이 되어줘" "창원 TNS 투어스" "TNS 보컬댄스학원" "티엔에스 창원 댄스 투어스" "TNS 댄스 TWS 커버"; do
+            echo "=== $q"
+            curl -s -G "https://www.googleapis.com/youtube/v3/search" --data-urlencode "q=$q" -d part=snippet -d type=video -d maxResults=15 -d key=$K \
+              | python3 -c "import json,sys;[print(i['id']['videoId'],'|',i['snippet']['channelTitle'],'|',i['snippet']['title'],'|',i['snippet']['publishedAt'][:10]) for i in json.load(sys.stdin).get('items',[])]"
+          done
