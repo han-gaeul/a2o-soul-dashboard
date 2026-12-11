@@ -133,7 +133,7 @@
     document.querySelector(".foot").style.bottom = "26px";
   }
   if (kind === "og_member") {  // ?kind=og_member&ko=루시엔&en=LUCIEN&sub=…&img=…&go=…
-    left.innerHTML = `<div class="kicker">A2O SOUL</div><div class="big">${esc(q.get("ko"))}<small>${esc(q.get("en"))}</small></div>
+    left.innerHTML = `<div class="kicker">${esc(q.get("kicker") || "A2O SOUL")}</div><div class="big">${esc(q.get("ko"))}<small>${esc(q.get("en"))}</small></div>
       <div class="sub">${esc(q.get("sub"))}</div>`;
     const ph = document.createElement("div"); ph.className = "photo"; ph.innerHTML = `<img src="${esc(q.get("img"))}" alt="">`; document.body.append(ph);
   } else if (kind === "og_page") {  // ?kind=og_page&kicker=…&title=…&lines=날짜|내용;…&go=…

@@ -1,4 +1,5 @@
 """링크 미리보기 이미지(og:image, 1200x630) → site/img/og/
+- 닮은 멤버 결과 공유: like_<slug>.jpg (/like/<slug>.html 미리보기)
 - 멤버 페이지: member_<slug>.jpg (멤버 사진 + 이름 + 직캠 수) — 프로필 사진·직캠 수·템플릿 바뀔 때만
 - 주제 페이지: <lang>_<key>.jpg (일정: 다가오는 일정 5개, 투표: 마감 빠른 투표, 응원법: 곡 목록) — 내용 바뀔 때만
 og.json에 내용 해시를 적어 두고 바뀐 것만 다시 만듦. member_pages.py / topic_pages.py가 파일이 있으면 og:image로 씀.
@@ -34,6 +35,9 @@ def jobs():
     for m in d.get("members") or []:
         out[f"member_{slug(m['name'])}.jpg"] = {"kind": "og_member", "ko": m.get("ko") or m["name"], "en": m["name"],
                                                 "sub": SUB["ko"].format(n=len(m.get("fancams") or [])), "img": site_file(m.get("photo")), "go": GO["ko"]}
+        # 나와 닮은 멤버 결과 공유 주소(/like/<slug>.html)의 미리보기
+        out[f"like_{slug(m['name'])}.jpg"] = {"kind": "og_member", "kicker": "🪞 나와 닮은 A2O SOUL 멤버는", "ko": f"{m.get('ko') or m['name']}!", "en": m["name"],
+                                              "sub": "질문 5개로 알아보는 나와 닮은 멤버", "img": site_file(m.get("photo")), "go": "나도 해 보기"}
     for lang in tp.LANGS:
         L, f = tp.T[lang], tp.tx(d, lang)
         evs = sorted([e for e in d.get("events") or [] if e.get("date") and t0 <= e["date"] <= end and e.get("type") != "총공"],
