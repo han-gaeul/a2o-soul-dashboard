@@ -4,17 +4,7 @@ jobs:
   s:
     runs-on: ubuntu-latest
     steps:
-      - env: { K: "${{ secrets.YOUTUBE_API_KEY }}" }
-        run: |
-          CH=$(curl -s -G "https://www.googleapis.com/youtube/v3/videos" -d part=snippet -d id=_FnoO8uTmVE -d key=$K | python3 -c "import json,sys;print(json.load(sys.stdin)['items'][0]['snippet']['channelId'])")
-          UP=$(curl -s -G "https://www.googleapis.com/youtube/v3/channels" -d part=contentDetails -d id=$CH -d key=$K | python3 -c "import json,sys;print(json.load(sys.stdin)['items'][0]['contentDetails']['relatedPlaylists']['uploads'])")
-          T=""; IDS=""
-          for p in $(seq 1 30); do
-            R=$(curl -s -G "https://www.googleapis.com/youtube/v3/playlistItems" -d part=contentDetails -d playlistId=$UP -d maxResults=50 ${T:+-d pageToken=$T} -d key=$K)
-            IDS="$IDS $(echo "$R" | python3 -c "import json,sys;print(' '.join(i['contentDetails']['videoId'] for i in json.load(sys.stdin).get('items',[])))")"
-            T=$(echo "$R" | python3 -c "import json,sys;print(json.load(sys.stdin).get('nextPageToken',''))"); [ -z "$T" ] && break
-          done
-          echo $IDS | tr ' ' '\n' | grep -v '^$' | xargs -n 50 | while read -r L; do
-            curl -s -G "https://www.googleapis.com/youtube/v3/videos" -d part=snippet,contentDetails -d id="$(echo $L | tr ' ' ',')" -d key=$K \
-              | python3 -c "import json,sys;[print(i['id'],'|',i['contentDetails']['duration'],'|',i['snippet']['publishedAt'][:10],'|',i['snippet']['title']) for i in json.load(sys.stdin).get('items',[])]"
-          done
+      - run: |
+          mkdir t; for v in _FnoO8uTmVE 8Jj8noGNsT4; do for n in hqdefault hq1 hq2 hq3; do curl -sf -o t/${v}_$n.jpg https://i.ytimg.com/vi/$v/$n.jpg || true; done; done; ls -la t
+      - uses: actions/upload-artifact@v4
+        with: { name: thumbs, path: t }
