@@ -125,6 +125,12 @@ def load_fan_files(cfg):
     for v in votes.get("votes") or []:
         cfg["votes"].append({**v, "start": _dt(v.get("start") or v.get("end"), "votes.yml start"),
                              "end": _dt(v.get("end"), "votes.yml end")})
+    import vote_tips  # 사이트 '빠진 투표 제보' 중 운영자가 확인한 것
+    for v in vote_tips.as_votes(votes.get("votes") or []):
+        try:
+            cfg["votes"].append({**v, "start": _dt(v["start"], "vote tip start"), "end": _dt(v["end"], "vote tip end")})
+        except (Exception, SystemExit):  # noqa: BLE001 — 날짜가 이상한 제보는 건너뜀
+            pass
     cfg["streaming"] = [{"title": str(x.get("title", "")), "note": str(x.get("note") or ""),
                          "links": {str(k): str(u) for k, u in (x.get("links") or {}).items() if u}}
                         for x in votes.get("streaming") or []]

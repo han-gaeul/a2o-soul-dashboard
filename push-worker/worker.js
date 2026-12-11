@@ -1117,6 +1117,44 @@ async function xCallback(env, url) {
   return back(`@${q.get("screen_name") || ""} 연결됐어요`);
 }
 
+// 🗳 빠진 투표 제보: 로그인 없이 기기당 하루 3개 → 트윗 페이지에서 운영자가 확인(✅) → 수집기가 투표 목록에 넣음
+const VT_SQL = `CREATE TABLE IF NOT EXISTS vote_tips (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, app TEXT, url TEXT, start TEXT, end TEXT, note TEXT,
+  credit TEXT, dev TEXT, status TEXT DEFAULT 'pending', at INTEGER, done INTEGER DEFAULT 0)`;
+const vtRow = (r) => ({ id: r.id, title: r.title, app: r.app, url: r.url, start: r.start, end: r.end, note: r.note, credit: r.credit, status: r.status, at: r.at });
+const vtDt = (s) => (/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(s) ? (s.length === 10 ? s + " 23:59" : s) : "");
+async function voteTips(req, env, url) {
+  await env.DB.prepare(VT_SQL).run();
+  const p = url.pathname;
+  if (p === "/vote/approved") {  // 수집기: 확인된 것 전부 (마감 안 지난 것)
+    if (!(await isAdmin(req, env))) return json(req, { error: "forbidden" }, 403);
+    const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const { results } = await env.DB.prepare("SELECT * FROM vote_tips WHERE status = 'ok' AND end >= ? ORDER BY id").bind(today).all();
+    return json(req, { items: results.map(vtRow) });
+  }
+  if (p === "/vote/pending") {  // 수집기: 확인 기다리는 제보 → 관리자 알림
+    if (!(await isAdmin(req, env))) return json(req, { error: "forbidden" }, 403);
+    const { results } = await env.DB.prepare("SELECT id, title FROM vote_tips WHERE status = 'pending' ORDER BY id DESC LIMIT 50").all();
+    return json(req, { items: results });
+  }
+  if (p === "/vote/tip" && req.method === "POST") {
+    const me = await who(req, env);
+    if (me.banned) return json(req, { error: "banned" }, 403);
+    const b = await req.json().catch(() => ({}));
+    const title = clean(b.title, 80), app = clean(b.app, 30), u = clean(b.url, 300), note = clean(b.note, 120);
+    const end = vtDt(clean(b.end, 16)), start = vtDt(clean(b.start, 16)) || "";
+    const credit = /^@?[A-Za-z0-9_]{1,15}$/.test(clean(b.credit, 16)) ? "@" + clean(b.credit, 16).replace(/^@/, "") : "";
+    if (!title) return json(req, { error: "title" }, 400);
+    if (!/^https:\/\/[^\s]+$/.test(u)) return json(req, { error: "url" }, 400);
+    if (!end || end < new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ")) return json(req, { error: "end" }, 400);
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM vote_tips WHERE dev = ? AND at > ?").bind(me.dev, Date.now() - 864e5).first("n");
+    if (n >= 3) return json(req, { error: "day" }, 429);
+    if (await env.DB.prepare("SELECT id FROM vote_tips WHERE url = ? AND status != 'no'").bind(u).first()) return json(req, { error: "dup" }, 409);
+    await env.DB.prepare("INSERT INTO vote_tips (title, app, url, start, end, note, credit, dev, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(title, app, u, start, end, note, credit, me.dev, Date.now()).run();
+    return json(req, { ok: true });
+  }
+  return json(req, { error: "not found" }, 404);
+}
 async function tweets(req, env, url) {
   const p = url.pathname;
   if (req.method === "POST" && p === "/tweet/drafts") { // 수집기(GitHub Actions)만
@@ -1193,6 +1231,24 @@ async function tweets(req, env, url) {
   if (req.method === "GET" && p === "/tweet/gsc_callback") return gscCallback(env, url);
   const b = req.method === "POST" ? await req.json().catch(() => ({})) : {};
   if (!(await sameKey(b.key, env.TWEET_KEY))) return json(req, { error: "비밀번호가 달라요" }, 403);
+  if (p === "/tweet/votetips") {  // 🗳 투표 제보: 확인 기다리는 것 + 최근 7일 처리한 것
+    await env.DB.prepare(VT_SQL).run();
+    const { results } = await env.DB.prepare("SELECT * FROM vote_tips WHERE status = 'pending' OR at > ? ORDER BY id DESC LIMIT 40").bind(Date.now() - 7 * 864e5).all();
+    return json(req, { items: results.map(vtRow) });
+  }
+  if (p === "/tweet/votetip") {  // 운영자: ok(고친 내용 같이) · no · del
+    await env.DB.prepare(VT_SQL).run();
+    const id = Number(b.id) || 0;
+    if (b.action === "ok") {
+      const f = b.fields || {}, end = vtDt(clean(f.end, 16)), start = vtDt(clean(f.start, 16));
+      if (!clean(f.title, 80) || !end) return json(req, { error: "제목·마감을 확인해 주세요" }, 400);
+      await env.DB.prepare("UPDATE vote_tips SET status = 'ok', title = ?, app = ?, url = ?, start = ?, end = ?, note = ? WHERE id = ?")
+        .bind(clean(f.title, 80), clean(f.app, 30), clean(f.url, 300), start || "", end, clean(f.note, 120), id).run();
+    } else if (b.action === "no") await env.DB.prepare("UPDATE vote_tips SET status = 'no' WHERE id = ?").bind(id).run();
+    else if (b.action === "del") await env.DB.prepare("DELETE FROM vote_tips WHERE id = ?").bind(id).run();
+    else return json(req, { error: "unknown action" }, 400);
+    return json(req, { ok: true });
+  }
   const appOk = !!(env.X_API_KEY && env.X_API_SECRET);
   if (p === "/tweet/connect") {
     if (!appOk && !env.X_CLIENT_ID) return json(req, { error: "X_API_KEY·X_API_SECRET이 아직 없어요" }, 503);
@@ -1379,6 +1435,7 @@ export default {
     }
     if (url.pathname.startsWith("/board/")) return board(req, env, url);
     if (url.pathname.startsWith("/food/")) return food(req, env, url);
+    if (url.pathname.startsWith("/vote/")) return voteTips(req, env, url);  // 빠진 투표 제보
     if (url.pathname.startsWith("/tweet/")) return tweets(req, env, url);
     if (req.method === "GET" && url.pathname === "/yt-renew") { // 10분에 한 번만
       if (Date.now() - (Number(await env.SUBS.get("_renew_at")) || 0) < 600000) return json(req, { ok: true, skipped: "10분 안에 이미 갱신" });

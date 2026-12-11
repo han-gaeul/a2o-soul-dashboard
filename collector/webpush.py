@@ -165,6 +165,25 @@ def held_check(api, priv, state):
     return state
 
 
+def vtip_check(api, priv, state):
+    """사이트 '빠진 투표 제보'가 새로 들어오면 관리자 기기로 알림 → 트윗 페이지에서 확인 (같은 제보는 한 번만)."""
+    try:
+        r = requests.get(api.rstrip("/") + "/vote/pending", headers={"Authorization": f"Bearer {_admin_token(priv)}"}, timeout=20)
+        if r.status_code != 200:
+            return state
+        items = r.json().get("items") or []
+    except Exception as e:  # noqa: BLE001
+        print(f"[투표 제보] 확인 실패: {type(e).__name__}")
+        return state
+    seen = set(state.get("vtip_seen") or [])
+    new = [x for x in items if x["id"] not in seen]
+    if new:
+        alert_admin(api, priv, f"🗳 투표 제보 {len(new)}개", "\n".join(f"· {x['title'][:40]}" for x in new[:3]), tag="vote-tip", url="https://a2osoul-tracker.com/tweet.html")
+        print(f"[투표 제보] 새 제보 알림 {len(new)}개")
+    state["vtip_seen"] = [x["id"] for x in items][:100]
+    return state
+
+
 def _kst(s):
     return datetime.fromisoformat(s).replace(tzinfo=KST)
 
@@ -975,6 +994,7 @@ def _run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
     if priv and push.get("api"):
         state = spike_check(push["api"], priv, state)
         state = held_check(push["api"], priv, state)
+        state = vtip_check(push["api"], priv, state)
     now = datetime.now(KST)
     cands = candidates(dash, site, now)
     sent = set(state.get("sent") or [])

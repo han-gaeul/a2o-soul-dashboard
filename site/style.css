@@ -1770,3 +1770,7 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 .lk-body .quiz-big { font-size: 30px; text-align: left; }
 .lk-ko { font-size: 16px; font-weight: 600; }
 .lk-why { margin: 8px 0 0; padding-left: 18px; line-height: 1.6; font-size: 14px; word-break: keep-all; }
+
+/* 📮 빠진 투표 제보 */
+.vtip-row { margin: 10px 0 0; text-align: center; }
+.pcs-dlg input[type="datetime-local"] { flex: 1; min-width: 0; font: inherit; }
