@@ -6,8 +6,15 @@ jobs:
     steps:
       - env: { K: "${{ secrets.YOUTUBE_API_KEY }}" }
         run: |
-          for q in "TNS 내가 S면 넌 나의 N이 되어줘" "창원 TNS 투어스" "TNS 보컬댄스학원" "티엔에스 창원 댄스 투어스" "TNS 댄스 TWS 커버"; do
-            echo "=== $q"
-            curl -s -G "https://www.googleapis.com/youtube/v3/search" --data-urlencode "q=$q" -d part=snippet -d type=video -d maxResults=15 -d key=$K \
-              | python3 -c "import json,sys;[print(i['id']['videoId'],'|',i['snippet']['channelTitle'],'|',i['snippet']['title'],'|',i['snippet']['publishedAt'][:10]) for i in json.load(sys.stdin).get('items',[])]"
+          CH=$(curl -s -G "https://www.googleapis.com/youtube/v3/videos" -d part=snippet -d id=_FnoO8uTmVE -d key=$K | python3 -c "import json,sys;print(json.load(sys.stdin)['items'][0]['snippet']['channelId'])")
+          UP=$(curl -s -G "https://www.googleapis.com/youtube/v3/channels" -d part=contentDetails -d id=$CH -d key=$K | python3 -c "import json,sys;print(json.load(sys.stdin)['items'][0]['contentDetails']['relatedPlaylists']['uploads'])")
+          T=""; IDS=""
+          for p in 1 2 3 4 5 6 7 8; do
+            R=$(curl -s -G "https://www.googleapis.com/youtube/v3/playlistItems" -d part=contentDetails -d playlistId=$UP -d maxResults=50 ${T:+-d pageToken=$T} -d key=$K)
+            IDS="$IDS $(echo "$R" | python3 -c "import json,sys;print(' '.join(i['contentDetails']['videoId'] for i in json.load(sys.stdin).get('items',[])))")"
+            T=$(echo "$R" | python3 -c "import json,sys;print(json.load(sys.stdin).get('nextPageToken',''))"); [ -z "$T" ] && break
+          done
+          echo $IDS | tr ' ' '\n' | grep -v '^$' | xargs -n 50 | while read -r L; do
+            curl -s -G "https://www.googleapis.com/youtube/v3/videos" -d part=snippet,contentDetails -d id="$(echo $L | tr ' ' ',')" -d key=$K \
+              | python3 -c "import json,sys;[print(i['id'],'|',i['contentDetails']['duration'],'|',i['snippet']['publishedAt'][:10],'|',i['snippet']['title']) for i in json.load(sys.stdin).get('items',[])]"
           done
