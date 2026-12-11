@@ -1105,6 +1105,49 @@ if ("serviceWorker" in navigator) {
     $("voteHome").remove();
   }
 
+  // 📮 빠진 투표 제보 → 트윗 페이지에서 운영자 확인(✅) → 투표 목록에 (collector/vote_tips.py)
+  if ((data.push || {}).api && $("votesSec")) {
+    const API = data.push.api.replace(/\/$/, "");
+    const open = () => {
+      const dev = (() => { let d = pref.get("dev", ""); if (!d) { d = crypto.getRandomValues(new Uint32Array(4)).join("-"); pref.set("dev", d); } return d; })();
+      const msg = el("p", { class: "wi-msg small", role: "status" });
+      const inp = (k, attrs) => el("input", { class: "pcc-nick", "aria-label": t(`vtip_${k}`), ...attrs });
+      const title = inp("title", { type: "text", maxlength: "80", placeholder: t("vtip_title_ph") });
+      const apps = [...new Set((data.votes || []).map((v) => v.app).filter(Boolean))];
+      const app = inp("app", { type: "text", maxlength: "30", list: "vtipApps", placeholder: t("vtip_app_ph") });
+      const url = inp("url", { type: "url", maxlength: "300", placeholder: "https://" });
+      const end = inp("end", { type: "datetime-local" });
+      const note = inp("note", { type: "text", maxlength: "120", placeholder: t("vtip_note_ph") });
+      const credit = inp("credit", { type: "text", maxlength: "16", placeholder: "@" });
+      const row = (k, x) => el("label", { class: "pcc-l small" }, t(`vtip_${k}`), x);
+      const send = el("button", { type: "button", class: "install" }, `📮 ${t("vtip_send")}`);
+      send.onclick = async () => {
+        const v = { title: title.value.trim(), app: app.value.trim(), url: url.value.trim(), end: end.value.replace("T", " "), note: note.value.trim(), credit: credit.value.trim() };
+        if (!v.title) { msg.textContent = t("vtip_e_title"); title.focus(); return; }
+        if (!/^https:\/\/\S+$/.test(v.url)) { msg.textContent = t("vtip_e_url"); url.focus(); return; }
+        if (!v.end) { msg.textContent = t("vtip_e_end"); end.focus(); return; }
+        if ((data.votes || []).some((x) => x.url && x.url === v.url)) { msg.textContent = t("vtip_e_dup"); return; }
+        send.disabled = true; msg.textContent = "…";
+        try {
+          const r = await fetch(API + "/vote/tip", { method: "POST", headers: { "Content-Type": "application/json", "X-Device": dev }, body: JSON.stringify(v) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) throw j.error || String(r.status);
+          msg.textContent = t("vtip_done"); [title, app, url, end, note].forEach((x) => { x.value = ""; });
+        } catch (e) { msg.textContent = t({ day: "vtip_e_day", dup: "vtip_e_dup", end: "vtip_e_end", url: "vtip_e_url", title: "vtip_e_title" }[e] || "pcs_e_fail"); }
+        finally { send.disabled = false; }
+      };
+      const dlg = el("dialog", { class: "wi-dlg pcs-dlg" },
+        el("div", { class: "dlg-head" }, el("h2", {}, `📮 ${t("vtip_title_h")}`), (() => { const x_ = el("button", { type: "button", class: "dlg-close", "aria-label": "close" }, "✕"); x_.onclick = () => dlg.close(); return x_; })()),
+        el("p", { class: "muted small" }, t("vtip_desc")),
+        row("title", title), row("app", app), el("datalist", { id: "vtipApps" }, ...apps.map((a) => el("option", { value: a }))), row("url", url), row("end", end), row("note", note), row("credit", credit),
+        el("div", { class: "wi-act" }, send), msg);
+      dlg.addEventListener("close", () => dlg.remove());
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+      document.body.append(dlg); dlg.showModal(); title.focus();
+    };
+    $("votesSec").append(el("p", { class: "vtip-row" }, Object.assign(el("button", { type: "button", class: "linkbtn" }, `📮 ${t("vtip_btn")}`), { onclick: open })));
+  }
+
   // 음원 총공팀 — 진행 중·예정 총공(시간·사이트·플레이리스트) + 최근 글 (총공팀 X 글에서 자동)
   const stt = data.stream_team || {};
   if (stt.handle && ((stt.pushes || []).length || (stt.posts || []).length)) {

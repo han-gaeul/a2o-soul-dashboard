@@ -83,7 +83,10 @@
   .tw .vtabs button { border: 0; background: transparent; padding: 8px 16px; border-radius: 9px; color: var(--muted); }
   .tw .vtabs button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   body[data-v="draft"] #kpis, body[data-v="draft"] .st-g { display: none !important; }
-  body[data-v="data"] #msg, body[data-v="data"] #warn, body[data-v="data"] #list { display: none !important; }
+  body[data-v="data"] #msg, body[data-v="data"] #warn, body[data-v="data"] #list, body[data-v="data"] #vtips { display: none !important; }
+  .vt-f { display: grid; grid-template-columns: 70px 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
+  .vt-f input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; min-width: 0; }
+  .vt-h { font-weight: 700; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .hkv { margin-top: 8px; }
   body.st-wait .kpis, body.st-wait .stat { opacity: .35; transition: opacity .15s; }
   .st-loading { color: var(--muted); font-size: 14px; margin: 8px 0; }
@@ -322,6 +325,7 @@
   <dialog class="cc-dlg" id="ccDlg"><div class="cc-dlg-h"><h3></h3><button type="button" class="ghost" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="cc-dlg-b"><table class="cc-t"></table></div></dialog>
   <p class="msg" id="msg" role="status"></p>
   <div id="warn"></div>
+  <div id="vtips" style="display:grid;gap:12px;margin-bottom:12px" hidden></div>
   <div id="list" style="display:grid;gap:12px"></div>
 </main>
 <aside class="rules-side"><details class="rules" open>
@@ -936,10 +940,37 @@
       }
     } catch (_) {}
   };
+
+  // 🗳 사이트 '빠진 투표 제보' — 고쳐서 ✅ 추가 / ✕ 아님 (✅ 하면 다음 수집 때 투표 목록에)
+  let voteUrls = null;
+  const loadVoteTips = async () => {
+    try {
+      if (!voteUrls) voteUrls = await fetch("data/dashboard.json", { cache: "no-store" }).then((r) => r.json()).then((d) => new Set((d.votes || []).map((v) => v.url).filter(Boolean))).catch(() => new Set());
+      const j = await call("/tweet/votetips", {});
+      const items = j.items || [], pend = items.filter((x) => x.status === "pending");
+      const box = $("vtips");
+      box.hidden = !pend.length;
+      box.replaceChildren(...pend.map((x) => {
+        const f = {}, inp = (k, v, type = "text") => (f[k] = Object.assign(document.createElement("input"), { type, value: v || "" }));
+        const fields = [["이름", inp("title", x.title)], ["앱", inp("app", x.app)], ["링크", inp("url", x.url)], ["시작", Object.assign(inp("start", x.start), { placeholder: "비우면 제보한 날부터" })], ["마감", Object.assign(inp("end", x.end), { placeholder: "YYYY-MM-DD HH:MM" })], ["메모", inp("note", x.note)]];
+        const ok = Object.assign(document.createElement("button"), { type: "button", className: "go", textContent: "✅ 투표에 추가" });
+        const no = Object.assign(document.createElement("button"), { type: "button", className: "ghost", textContent: "✕ 아님" });
+        const act = async (action) => { ok.disabled = no.disabled = true; try { await call("/tweet/votetip", { id: x.id, action, fields: Object.fromEntries(Object.entries(f).map(([k, e]) => [k, e.value.trim()])) }); msg(action === "ok" ? "투표 제보를 추가했어요 — 다음 수집(10분 안)에 사이트에 들어가요" : "투표 제보를 뺐어요"); loadVoteTips(); } catch (e) { msg(e.message, true); ok.disabled = no.disabled = false; } };
+        ok.onclick = () => act("ok"); no.onclick = () => act("no");
+        const dup = voteUrls.has(x.url);
+        return el2("div", [Object.assign(el2("div", [`🗳 투표 제보 #${x.id}`, x.credit ? Object.assign(document.createElement("span"), { className: "muted", textContent: `제보 ${x.credit}` }) : "",
+            dup ? Object.assign(document.createElement("span"), { className: "err", textContent: "⚠️ 이미 사이트에 있는 링크" }) : "",
+            Object.assign(document.createElement("a"), { href: x.url, target: "_blank", rel: "noopener", textContent: "링크 열기 ↗" })]), { className: "vt-h" }),
+          Object.assign(el2("div", fields.flatMap(([a, b]) => [el2("span", a), b])), { className: "vt-f" }),
+          Object.assign(el2("div", [no, ok]), { style: "display:flex;gap:8px;justify-content:flex-end" })]);
+      }).map((d) => { d.className = "card"; return d; }));
+    } catch (_) {}
+  };
   const load = async () => {
     if (!api || !$("key").value) return;
     const statsOn = store.get("tw_key") === $("key").value;
     if (statsOn) subStats();  // 비밀번호 맞는 걸 아는 경우 목록이랑 같이 불러오기
+    if (statsOn) loadVoteTips();
     try {
       const j = await call("/tweet/list", {});
       applyList(j, false, statsOn);
@@ -963,7 +994,7 @@
       $("disconnect").hidden = !j.connected;
       notiState();
       if (!j.ready) { const w = document.createElement("div"); w.className = "warn"; w.textContent = "X 계정이 아직 연결되지 않아서 올리기는 안 돼요 — '연결'을 눌러 올릴 계정으로 로그인해 주세요"; $("warn").append(w); }
-      if (!cached && !statsOn) subStats();
+      if (!cached && !statsOn) { subStats(); loadVoteTips(); }
       all = (j.drafts || []).sort((a, b) => b.at - a.at);
       msg(cached ? "불러오는 중…" : back || "");
       draw();
