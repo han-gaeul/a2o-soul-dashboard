@@ -9,7 +9,7 @@ jobs:
           CH=$(curl -s -G "https://www.googleapis.com/youtube/v3/videos" -d part=snippet -d id=_FnoO8uTmVE -d key=$K | python3 -c "import json,sys;print(json.load(sys.stdin)['items'][0]['snippet']['channelId'])")
           UP=$(curl -s -G "https://www.googleapis.com/youtube/v3/channels" -d part=contentDetails -d id=$CH -d key=$K | python3 -c "import json,sys;print(json.load(sys.stdin)['items'][0]['contentDetails']['relatedPlaylists']['uploads'])")
           T=""; IDS=""
-          for p in 1 2 3 4 5 6 7 8; do
+          for p in $(seq 1 30); do
             R=$(curl -s -G "https://www.googleapis.com/youtube/v3/playlistItems" -d part=contentDetails -d playlistId=$UP -d maxResults=50 ${T:+-d pageToken=$T} -d key=$K)
             IDS="$IDS $(echo "$R" | python3 -c "import json,sys;print(' '.join(i['contentDetails']['videoId'] for i in json.load(sys.stdin).get('items',[])))")"
             T=$(echo "$R" | python3 -c "import json,sys;print(json.load(sys.stdin).get('nextPageToken',''))"); [ -z "$T" ] && break
