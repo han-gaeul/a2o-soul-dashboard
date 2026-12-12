@@ -9,7 +9,7 @@ const pref = {
 // 오늘 할 일 체크 (이 기기에만, KST 날짜 바뀌면 새로) — 응원 탭·한눈에 탭이 같이 씀
 const kstDay = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const todoDone = () => { const s = pref.get("todo", {}); return s.day === kstDay() ? s.done || {} : {}; };
-const todoMark = (k, on) => { const d = todoDone(); if (on) d[k] = 1; else delete d[k]; pref.set("todo", { day: kstDay(), done: d }); if (on && window.pushNudge) window.pushNudge("todo"); };
+const todoMark = (k, on) => { const d = todoDone(); if (on && window.__stEv) window.__stEv("cheer.todo"); if (on) d[k] = 1; else delete d[k]; pref.set("todo", { day: kstDay(), done: d }); if (on && window.pushNudge) window.pushNudge("todo"); };
 const LANG = (() => {
   try {
     const q = new URLSearchParams(location.search).get("lang");  // 공유 링크 ?lang=en 등
@@ -209,6 +209,10 @@ if ("serviceWorker" in navigator) {
     } catch (_) { /* 무시 */ }
   }
   { const sp = new URLSearchParams(location.search).get("src") || ""; if (/^push_[a-z]{2,12}$/.test(sp)) ev("push:" + sp.slice(5)); }
+  // 통계용 짧은 이름: 영문·숫자만 (멤버 이름 등), 한글 제목은 짧은 해시 (트윗 페이지에서 data로 다시 이름 찾음)
+  const stSlug = (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
+  const stHash = (x) => { let h = 5381; for (const c of String(x)) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+  window.__stEv = (k) => ev("act:" + k);
   document.addEventListener("click", (e) => {  // 바깥 링크: 사이트 이름(도메인)만
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
@@ -218,6 +222,11 @@ if ("serviceWorker" in navigator) {
       let h = u.hostname.replace(/^(www|m|mobile)\./, "").toLowerCase();
       if (/^google\./.test(h) && u.pathname.startsWith("/maps")) h = "google.maps";
       ev("out:" + h.slice(0, 40));
+      // 투표 링크면 어느 투표인지, 직캠이면 어느 멤버인지도 (어디서 눌렀든)
+      if (data && (data.votes || []).some((v) => v.url && v.url === a.href)) ev("act:vote." + stHash(a.href));
+      const yid = /youtube\.com|youtu\.be/.test(h) ? (u.searchParams.get("v") || (h === "youtu.be" ? u.pathname.slice(1) : "")) : "";
+      const cam = yid && data && (data.videos || []).find((v) => v.id === yid && v.member && v.category === "fancam");
+      if (cam) ev("act:cam." + stSlug(cam.member));
     } catch (_) { /* 무시 */ }
   }, true);
   // 많이 보는 탭: 탭마다 하루 한 번 '열었어요'만 보냄 (날짜별 합계만)
@@ -288,6 +297,7 @@ if ("serviceWorker" in navigator) {
     setTimeout(() => n.remove(), 1800);
   }
   async function share(hash, title) {
+    ev("act:share." + stSlug(hash.split("/")[0]));
     const url = shareLink(hash);
     try {
       if (navigator.share) { await navigator.share({ title, url }); return; }
@@ -658,6 +668,7 @@ if ("serviceWorker" in navigator) {
       wb.addEventListener("click", async () => {
         const cv = weekImg();
         const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
+        ev("act:share.week");
         const file = new File([blob], `a2osoul-week-${todayKst}.png`, { type: "image/png" });
         if (MOBILE && navigator.canShare && navigator.canShare({ files: [file] })) {
           try { await navigator.share({ files: [file], text: `${wText()}\n${wUrl}` }); return; } catch (e) { if (e.name === "AbortError") return; }
@@ -939,6 +950,7 @@ if ("serviceWorker" in navigator) {
       });
       share.addEventListener("click", async (e) => {
         e.stopPropagation();
+        ev("act:share.win");
         if (TOUCH && navigator.share) { try { await navigator.share({ text: `${shareText}\n${site}` }); } catch (_) { /* 취소 */ } return; }
         menu.hidden = !menu.hidden;
       });
@@ -2029,12 +2041,19 @@ if ("serviceWorker" in navigator) {
 
   const icsUrl = new URL("data/calendar.ics", location.href).href;
   const webcal = icsUrl.replace(/^https?:/, "webcal:");
+  document.addEventListener("click", (e) => {  // 캘린더 구독 누름 (애플 webcal · 구글)
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    if (a.href.startsWith("webcal:")) ev("act:cheer.cal_apple");
+    else if (a.href.includes("calendar.google.com/calendar/render") && a.href.includes("calendar.ics")) ev("act:cheer.cal_google");
+  }, true);
   $("calLinks").append(
     el("a", { href: webcal }, t("cal_apple")),
     ext(`https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`, t("cal_google")),
   );
   const copyBtn = el("button", { type: "button", class: "linkbtn" }, t("cal_copy"));
   copyBtn.addEventListener("click", async () => {
+    ev("act:cheer.cal_copy");
     try { await navigator.clipboard.writeText(icsUrl); copyBtn.textContent = t("copied"); } catch (_) { prompt("URL", icsUrl); }
   });
   $("calLinks").append(copyBtn);
@@ -2408,6 +2427,7 @@ if ("serviceWorker" in navigator) {
   };
 
   function openMember(m, focus) {
+    ev("act:mem." + stSlug(m.name));
     if (!pref.get("memHintSeen", false)) { pref.set("memHintSeen", true); $("memHint")?.remove(); }
     const star = el("button", { class: "bias-btn", type: "button" });
     const paintStar = () => {
@@ -3249,6 +3269,7 @@ if ("serviceWorker" in navigator) {
       const blobOf = async () => { const c = await draw(); return new Promise((r) => c.toBlob(r, "image/png")); };
       const save = Object.assign(el("button", { class: "install", type: "button" }, `📤 ${t("lk_save")}`), {
         onclick: async () => {
+          ev("act:share.like");
           const blob = await blobOf(), file = new File([blob], name, { type: "image/png" });
           if (MOBILE && navigator.canShare && navigator.canShare({ files: [file] })) {
             try { await navigator.share({ files: [file], text: `${txt}\n${url}` }); return; } catch (e) { if (e.name === "AbortError") return; }
@@ -4300,6 +4321,7 @@ if ("serviceWorker" in navigator) {
       const name = `a2osoul-photocards-${todayKst}.png`, txt = `${t("pcc_share")} 🪪`, url = shareLink("members");
       const b1 = el("button", { type: "button", class: "install" }, `📤 ${t("pcc_save")}`);
       b1.onclick = async () => {
+        ev("act:share.pcc");
         const blob = await blobOf(), file = new File([blob], name, { type: "image/png" });
         if (MOBILE && navigator.canShare && navigator.canShare({ files: [file] })) {
           try { await navigator.share({ files: [file], text: `${txt}\n${url}` }); return; } catch (e) { if (e.name === "AbortError") return; }
