@@ -825,7 +825,7 @@
           }
           $(id).hidden = $(id + "Sep").hidden = false;
         };
-        const REFN = { direct: "직접·북마크", x: "X", instagram: "인스타", kakao: "카톡", google: "구글", naver: "네이버", daum: "다음", youtube: "유튜브", threads: "스레드", weibo: "웨이보", wechat: "위챗", baidu: "바이두", yahoo: "야후", daum: "다음", douban: "더우반(豆瓣)", dcinside: "디시인사이드", bing: "빙", other: "그 밖의 사이트", ig: "인스타(링크)", xbot: "트래커 X 글", share: "공유 링크", like: "닮은 멤버 결과 공유", x_tracker: "X @A2OSOUL_Tracker 프로필", x_me: "X @dieoana2o 프로필", ig_tracker: "인스타 트래커 계정", ig_me: "인스타 a2osoulmoon", postype: "포스타입", app: "홈 화면 앱", unknown: "알 수 없음(예전 화면)" };
+        const REFN = { direct: "직접·북마크", x: "X", instagram: "인스타", kakao: "카톡", google: "구글", naver: "네이버", daum: "다음", youtube: "유튜브", threads: "스레드", facebook: "페이스북", weibo: "웨이보", wechat: "위챗", baidu: "바이두", yahoo: "야후", daum: "다음", douban: "더우반(豆瓣)", dcinside: "디시인사이드", bing: "빙", other: "그 밖의 사이트", ig: "인스타(링크)", xbot: "트래커 X 글", share: "공유 링크", like: "닮은 멤버 결과 공유", x_tracker: "X @A2OSOUL_Tracker 프로필", x_me: "X @dieoana2o 프로필", ig_tracker: "인스타 트래커 계정", ig_me: "인스타 a2osoulmoon", postype: "포스타입", app: "홈 화면 앱", unknown: "알 수 없음(예전 화면)" };
         // '_mn'으로 끝나면 먹지찬 페이지로 바로 온 링크 (예: ?src=ig_me_mn)
         const PUSHN = { show: "음방·라이브", notice: "공지", vote: "투표", video: "새 영상", birthday: "생일", lunch: "점심(먹지찬)" };
         const refName = (k) => (k.startsWith("push_") ? `🔔 알림 · ${PUSHN[k.slice(5)] || k.slice(5)}` : k.endsWith("_mn") ? `${REFN[k.slice(0, -3)] || k.slice(0, -3)} → 먹지찬` : REFN[k] || k);
