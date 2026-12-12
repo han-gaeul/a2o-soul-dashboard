@@ -174,7 +174,7 @@ if ("serviceWorker" in navigator) {
       const src = (new URLSearchParams(location.search).get("src") || "").toLowerCase();
       let rh = ""; try { rh = document.referrer ? new URL(document.referrer).hostname : ""; } catch (_) { /* 무시 */ }
       const ref = /^[a-z0-9_-]{1,16}$/.test(src) ? src : !rh || rh === location.hostname ? "direct"
-        : /(^|\.)(t\.co|twitter\.com|x\.com)$|^com\.twitter\./.test(rh) ? "x" : /instagram\./.test(rh) ? "instagram" : /kakao/.test(rh) ? "kakao"
+        : /(^|\.)(t\.co|twitter\.com|x\.com)$|^com\.twitter\./.test(rh) ? "x" : /(^|\.)facebook\.com$|^com\.facebook\./.test(rh) ? "facebook": /instagram\./.test(rh) ? "instagram" : /kakao/.test(rh) ? "kakao"
         : /google\./.test(rh) ? "google" : /naver\./.test(rh) ? "naver" : /daum\./.test(rh) ? "daum" : /youtube\.|youtu\.be/.test(rh) ? "youtube"
         : /threads\./.test(rh) ? "threads" : /weibo\./.test(rh) ? "weibo" : /(^|\.)(weixin\.qq\.com|weixin110\.qq\.com|wechat\.com)$|^mp\.weixin/.test(rh) ? "wechat" : /bing\./.test(rh) ? "bing" : /(^|\.)baidu\.com$/.test(rh) ? "baidu" : /(^|\.)yahoo\.(com|co\.jp)$/.test(rh) ? "yahoo" : /(^|\.)daum\.net$/.test(rh) ? "daum" : /(^|\.)douban\.com$/.test(rh) ? "douban" : /(^|\.)dcinside\.com$/.test(rh) ? "dcinside" : "other";
       fetch("https://push.a2osoul-tracker.com/hit", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ new: isNew ? 1 : 0, age, ref, lang: LANG, rh: ref === "other" ? rh.replace(/^www\./, "").slice(0, 60) : undefined,
