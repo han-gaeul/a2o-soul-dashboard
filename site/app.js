@@ -3354,6 +3354,8 @@ if ("serviceWorker" in navigator) {
   // ---------- 최애 (한눈에 맨 위) ----------
 
   let bias = pref.get("bias", "");
+  const biasEv = (n) => { if (n) ev("act:bias." + String(n).toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 30)); };  // 최애별 기기 수 (기기마다 하루 한 번)
+  biasEv(bias);
   let homeRender = () => {};
   let openHomeStyle = () => {};
   function renderBias() {
@@ -3458,6 +3460,7 @@ if ("serviceWorker" in navigator) {
   function setBias(name) {
     bias = name;
     pref.set("bias", name);
+    biasEv(name);
     if (name && window.pushNudge) window.pushNudge("bias", data.members.find((x) => x.name === name)?.[LANG === "ko" ? "ko" : "name"] || name);  // 최애 고른 순간
     drawTodayNum();
     renderBias();
