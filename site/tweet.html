@@ -319,8 +319,9 @@
     <div class="stat" id="dvOut" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="dvAct" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="dvBias" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="dvLike" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     </div></div>
-    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvBiasSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i></div>
+    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvBiasSep"></i><i id="dvLikeSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i></div>
   </section>
 
   <dialog class="cc-dlg" id="ccDlg"><div class="cc-dlg-h"><h3></h3><button type="button" class="ghost" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="cc-dlg-b"><table class="cc-t"></table></div></dialog>
@@ -779,7 +780,7 @@
         const tbl = (id, icon, title, note, pre, names, order, perDev, sub) => {  // sub: { key, pre, names } — 그 줄 아래에 세부 줄(예: 그 밖의 사이트 → 주소별)
           // 예전 화면(캐시)에서 온 값은 하나로 합침: undefined·etc → unknown
           const al = (k) => (k === "undefined" || k === "etc" ? "unknown" : k), acc = {};
-          for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(pre) && !(pre === "act:" && k.startsWith("act:bias."))) { const r = acc[al(k.slice(pre.length))] ||= [al(k.slice(pre.length)), 0, 0, 0]; r[j] += v; }
+          for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(pre) && !(pre === "act:" && /^act:(bias|like)\./.test(k))) { const r = acc[al(k.slice(pre.length))] ||= [al(k.slice(pre.length)), 0, 0, 0]; r[j] += v; }
           const hasPrev = !!s.devices.prev;
           if (!Object.keys(acc).length) return;
           const subAcc = {};
@@ -832,6 +833,7 @@
         tbl("dvAct", "🍱", "먹지찬 기능", "그 기능을 쓴 기기 수", "act:",
           { vend: "식권 뽑기", wc: "월드컵 시작", wc_done: "월드컵 끝까지", roulette: "룰렛", save: "이미지 저장", share_x: "X 공유", pick: "지찬이한테 추천", month: "월간 결산", food_add: "맛집 추천 열기", tip: "메뉴 제보 열기" });
         tbl("dvBias", "⭐", "최애 고른 기기", "그날 들어온 기기 중 그 멤버를 최애로 고른 기기 수 (12/12부터 셈)", "act:bias.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase().replace(/-/g, " ") : undefined) }));
+        tbl("dvLike", "🪞", "닮은 멤버 결과", "닮은 멤버 테스트에서 그 멤버가 나온 기기 수 (12/12부터 셈)", "act:like.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase().replace(/-/g, " ") : undefined) }));
         weekly(s);
         // 🔎 구글 검색어 (Search Console, 2~3일 늦게 들어옴) — 7일/28일 바꾸기, 8줄 넘으면 전체 보기
         if (s.gsc) {

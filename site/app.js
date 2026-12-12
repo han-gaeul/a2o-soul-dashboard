@@ -3200,6 +3200,7 @@ if ("serviceWorker" in navigator) {
       const top = rank[0];
       if (tied.length > 1 && ans.month && dist(top.m) <= 1) top.why.push(t(dist(top.m) ? "lk_why_month_near" : "lk_why_month", { m: mon(top.m) }));
       try { localStorage.setItem("lk_last", top.m.name); } catch (_) {}
+      ev("act:like." + top.m.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 30));  // 닮은 멤버 결과별 기기 수 (기기마다 하루 한 번)
       const again = Object.assign(el("button", { class: "more", type: "button" }, t("quiz_again")), { onclick: () => { Object.keys(ans).forEach((k) => delete ans[k]); step(0); } });
       // 결과 카드 이미지 (1080×1350) — 사이트 주소가 박혀 있어서 공유되면 새로 들어올 길이 됨
       const draw = async () => {
