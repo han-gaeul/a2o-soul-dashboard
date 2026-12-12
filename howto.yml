@@ -188,7 +188,7 @@ music_shows:
   checked: 2026-12-05
   shows:
     - { show: 더쇼, ch: SBS M, day: 2, parts: {}, note: 점수 비율은 공개되지 않았어요 · 투표 BIGC }
-    - { show: 쇼챔피언, ch: MBC M, day: 3, parts: { digital: 35, broadcast: 20, vote: 20, album: 15, video: 10 }, music: Melon · Genie · Bugs · FLO, vote_app: IDOL CHAMP }
+    - { show: 쇼챔피언, ch: MBC M, day: 3, parts: { digital: 35, broadcast: 20, vote: 20, album: 15, sns: 10 }, music: Melon · Genie · Bugs · FLO, vote_app: IDOL CHAMP }
     - { show: 엠카운트다운, ch: Mnet, day: 4, parts: { digital: 50, album: 15, vote_pre: 15, broadcast: 10, vote_live: 10 }, vote_app: Mnet Plus }
     - { show: 뮤직뱅크, ch: KBS2, day: 5, parts: { digital: 60, broadcast: 20, vote: 10, album: 5, sns: 5 }, music: Melon · Genie · Bugs · FLO · VIBE, vote_app: FANCAST }
     - { show: 음악중심, ch: MBC, day: 6, parts: { digital: 50, album: 10, video: 10, vote_pre: 10, vote_live: 10, broadcast: 5, committee: 5 }, music: Circle Digital Chart, vote_app: Mubeat · Muniverse }
