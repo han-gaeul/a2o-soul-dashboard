@@ -684,7 +684,7 @@ def stream_pushes(posts):
 VOTE_KW = re.compile(r"투표|vote|voting|후보|nominee", re.I)
 # 투표 앱 글에 그룹 이름 없이 멤버 해시태그만 있는 개인 투표(예: 하이어 음색 투표 #알루어) — 다른 아이돌과 겹치지 않는 이름만
 MEMBER_TAG = re.compile(r"#(알루어|ALURE|루시엔|LUCIEN|가쿠|GAKU|소노|SONO|에이든|AYDEN|자이|ZAI)\b", re.I)
-OCR_A2O = re.compile(r"A[2Z][O0]\s?S[O0]UL|Dancing\s?in\s?the\s?Dark|에이투오(?!\s?라이트)", re.I)  # 에이투오 라이트(A2OLITE)는 다른 그룹  # 이미지 글자 (O↔0 오인식 감안)
+OCR_A2O = re.compile(r"A[2Z][O0]\s?S[O0]UL|Dancing\s?in\s?the\s?Dark|에이투오\s?[소쇼]울", re.I)  # '에이투오'만으론 안 됨: 에이투오 라이트·에이투오 메이는 다른 그룹  # 이미지 글자 (O↔0 오인식 감안)
 VOTE_POST = re.compile(r"투표|vote|voting|후보|nominee|결과|1위|랭킹|ranking|winner|광고|서포트|펀딩|cheer\s?up", re.I)  # 투표 관련 글 전부 (시작·중간·마감·결과)
 IG_MEDIA_NAMES = {}  # 매체 인스타 아이디 → 표시 이름 (load_config에서 채움)
 IG_REEL = re.compile(r"https://(?:www\.)?instagram\.com/reels?/[\w-]+/?")
@@ -755,7 +755,7 @@ def spotify_summary():
 RESULT_HEAD = re.compile(r"결과|RESULTS?\b|WINNERS?\b|우승자|최종\s?1위|1위를 차지|1위 복귀", re.I)
 INTERIM = re.compile(r"중간|interim|현재 순위|current\s?rank|D-\d|일간|daily", re.I)
 RANK1 = re.compile(r"1위|1등|1st|🥇|🏆|우승|winner|^\s*1\s*[.)]", re.I | re.M)
-A2O_LITE = re.compile(r"에이투오\s?라이트|A2O\s?LITE", re.I)
+A2O_LITE = re.compile(r"에이투오\s?(라이트|메이)|A[2Z][O0]\s?(LITE|MAY)", re.I)  # 다른 그룹
 
 
 def _a2o_in(text, mem):
