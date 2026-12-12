@@ -2135,7 +2135,11 @@ if ("serviceWorker" in navigator) {
       const apps = shows.filter((x) => x.vote_app).map((x) => `${tc(x.show)} ${x.vote_app}`);
       $("rules").replaceChildren(el("div", { class: "rule-wrap" }, tbl),
         el("p", { class: "muted small" }, t("rules_unit")),
-        apps.length ? el("p", { class: "muted small" }, `🗳 ${t("part_vote")}: ${apps.join(" · ")}`) : "");
+        apps.length ? el("p", { class: "muted small" }, `🗳 ${t("part_vote")}: ${apps.join(" · ")}`) : "",
+        // 스밍 참고: 방송별 음원 반영 사이트 + 메모
+        shows.some((x) => x.music || x.note) ? el("div", { class: "rule-notes" }, el("b", {}, t("rules_music")),
+          el("ul", {}, ...shows.filter((x) => x.music || x.note).map((x) => el("li", {}, el("b", {}, tc(x.show)), " ",
+            x.music ? el("span", {}, `🎧 ${x.music}`) : "", x.music && x.note ? " · " : "", x.note ? el("span", { class: "muted" }, tc(x.note)) : "")))) : "");
       $("rulesSrc").textContent = t("rules_src", { d: ms.checked || "" });
     }
   }
