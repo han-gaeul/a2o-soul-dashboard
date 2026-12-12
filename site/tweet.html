@@ -569,9 +569,14 @@
   const OUTN = { "youtube.com": "유튜브", "youtu.be": "유튜브", "x.com": "X", "twitter.com": "X", "instagram.com": "인스타", "melon.com": "멜론", "genie.co.kr": "지니", "music.bugs.co.kr": "벅스", "music-flo.com": "FLO",
     "open.spotify.com": "Spotify", "music.apple.com": "Apple Music", "ktown4u.com": "케이타운포유", "aladin.co.kr": "알라딘", "yes24.com": "예스24", "music.youtube.com": "유튜브 뮤직", "weverse.io": "위버스",
     "mnetplus.world": "엠넷플러스", "idolchamp.com": "아이돌챔프", "mubeat.tv": "뮤빗", "weibo.com": "웨이보", "bilibili.com": "빌리빌리", "tiktok.com": "틱톡", "naver.me": "네이버 지도", "map.naver.com": "네이버 지도", "naver.com": "네이버", "maps.app.goo.gl": "구글 지도", "google.maps": "구글 지도", "google.com": "구글", "sports.khan.co.kr": "스포츠경향", "news.naver.com": "네이버 뉴스", "n.news.naver.com": "네이버 뉴스", "sports.news.naver.com": "네이버 스포츠", "entertain.naver.com": "네이버 연예", "map.kakao.com": "카카오맵",
-    "a2osoul.world": "A2O SOUL 공식 홈페이지", "presave.a2osoul.world": "공식 프리세이브", "allmd8838.cafe24.com": "올엠디(앨범 공구)", "play.google.com": "구글 플레이(앱)", "apps.apple.com": "앱스토어", "docs.google.com": "구글 폼·문서", "forms.gle": "구글 폼", "ko-fi.com": "Ko-fi 후원", "buymeacoffee.com": "BMC 후원", "open.kakao.com": "카톡 오픈채팅", "posty.pe": "포스티",
+    "a2osoul.world": "A2O SOUL 공식 홈페이지", "presave.a2osoul.world": "공식 프리세이브", "allmd8838.cafe24.com": "올엠디(앨범 공구)", "play.google.com": "구글 플레이(앱)", "apps.apple.com": "앱스토어", "docs.google.com": "구글 폼", "forms.gle": "구글 폼", "ko-fi.com": "Ko-fi 후원", "buymeacoffee.com": "BMC 후원", "open.kakao.com": "카톡 오픈채팅", "posty.pe": "포스티",
     "makestar.com": "메이크스타", "withmuu.com": "위드뮤", "jumpupent.com": "점프업", "musicart.kr": "뮤직아트", "musicplant.co.kr": "뮤직플랜트", "applemusic.co.kr": "애플뮤직(음반 매장)", "mnetplusmerch.com": "엠넷플러스 굿즈",
-    "onair.kbs.co.kr": "KBS 온에어", "pbs.twimg.com": "X 이미지", "search.bilibili.com": "빌리빌리" };
+    "onair.kbs.co.kr": "KBS 온에어", "pbs.twimg.com": "X 이미지", "search.bilibili.com": "빌리빌리",
+    "artist.mnetplus.world": "엠넷플러스", "go.bigc.im": "빅크(BIGC)", "higher.fan": "하이어(HIGHER)", "weibo.cn": "웨이보", "calendar.google.com": "구글 캘린더",
+    "a2oentertainment.world": "A2O 엔터테인먼트", "sbs.co.kr": "SBS", "bit.ly": "단축 링크(bit.ly)", "abit.ly": "단축 링크(abit.ly)", "buly.kr": "단축 링크(buly.kr)" };
+  // 같은 곳인데 주소만 다른 것 → 한 줄로 합침 (유튜브 youtu.be, 구글 폼 forms.gle 등)
+  const OUTA = { "youtu.be": "youtube.com", "twitter.com": "x.com", "forms.gle": "docs.google.com", "search.bilibili.com": "bilibili.com", "weibo.cn": "weibo.com",
+    "artist.mnetplus.world": "mnetplus.world", "naver.me": "map.naver.com", "maps.app.goo.gl": "google.maps" };
   // 이번 주 요약: 최근 7일 vs 그전 7일 (기기·새 기기·유입·구독·늘어난 나라)
   const weekly = (s) => {
     const d = s.devices || {}, days = d.days || [], n = (x) => Number(Math.round(x)).toLocaleString();
@@ -786,7 +791,7 @@
         const RL = RNG === "all" && s.devices.all_from ? `전체(${+s.devices.all_from.slice(5, 7)}/${+s.devices.all_from.slice(8)}~)` : RNG_L[RNG];
         const tbl = (id, icon, title, note, pre, names, order, perDev, sub) => {  // sub: { key, pre, names } — 그 줄 아래에 세부 줄(예: 그 밖의 사이트 → 주소별)
           // 예전 화면(캐시)에서 온 값은 하나로 합침: undefined·etc → unknown
-          const al = (k) => (k === "undefined" || k === "etc" ? "unknown" : k), acc = {};
+          const al = (k) => (k === "undefined" || k === "etc" ? "unknown" : pre === "out:" ? OUTA[k] || (k.startsWith("mnmap.") || k.startsWith("food.") ? k.replace(/^(mnmap\.|food\.)(.*)$/, (_, a, b) => a + (OUTA[b] || b)) : k) : k), acc = {};
           for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(pre) && !(pre === "act:" && k.includes("."))) { const r = acc[al(k.slice(pre.length))] ||= [al(k.slice(pre.length)), 0, 0, 0]; r[j] += v; }
           const hasPrev = !!s.devices.prev;
           if (!Object.keys(acc).length) return;
