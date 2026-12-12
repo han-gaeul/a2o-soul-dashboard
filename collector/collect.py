@@ -684,7 +684,7 @@ def stream_pushes(posts):
 VOTE_KW = re.compile(r"투표|vote|voting|후보|nominee", re.I)
 # 투표 앱 글에 그룹 이름 없이 멤버 해시태그만 있는 개인 투표(예: 하이어 음색 투표 #알루어) — 다른 아이돌과 겹치지 않는 이름만
 MEMBER_TAG = re.compile(r"#(알루어|ALURE|루시엔|LUCIEN|가쿠|GAKU|소노|SONO|에이든|AYDEN|자이|ZAI)\b", re.I)
-OCR_A2O = re.compile(r"A[2Z][O0]\s?S[O0]UL|Dancing\s?in\s?the\s?Dark|에이투오", re.I)  # 이미지 글자 (O↔0 오인식 감안)
+OCR_A2O = re.compile(r"A[2Z][O0]\s?S[O0]UL|Dancing\s?in\s?the\s?Dark|에이투오(?!\s?라이트)", re.I)  # 에이투오 라이트(A2OLITE)는 다른 그룹  # 이미지 글자 (O↔0 오인식 감안)
 VOTE_POST = re.compile(r"투표|vote|voting|후보|nominee|결과|1위|랭킹|ranking|winner|광고|서포트|펀딩|cheer\s?up", re.I)  # 투표 관련 글 전부 (시작·중간·마감·결과)
 IG_MEDIA_NAMES = {}  # 매체 인스타 아이디 → 표시 이름 (load_config에서 채움)
 IG_REEL = re.compile(r"https://(?:www\.)?instagram\.com/reels?/[\w-]+/?")
@@ -752,13 +752,43 @@ def spotify_summary():
     return {"date": last, "artist": load_json("spotify.json", {}).get("artist") or "", "songs": sorted(songs, key=lambda x: -x["total"])}
 
 
+RESULT_HEAD = re.compile(r"결과|RESULTS?\b|WINNERS?\b|우승자|최종\s?1위|1위를 차지|1위 복귀", re.I)
+INTERIM = re.compile(r"중간|interim|현재 순위|current\s?rank|D-\d|일간|daily", re.I)
+RANK1 = re.compile(r"1위|1등|1st|🥇|🏆|우승|winner|^\s*1\s*[.)]", re.I | re.M)
+A2O_LITE = re.compile(r"에이투오\s?라이트|A2O\s?LITE", re.I)
+
+
+def _a2o_in(text, mem):
+    return bool(A2O_MENTION.search(text) or OCR_A2O.search(text) or (mem and mem.search(text)))
+
+
+def vote_win_ok(caption, mem=None):
+    """리트윗할 투표 글인지: A2O SOUL(본문·해시태그·이미지 글자)이 나오고, 최종 결과 글이면 A2O SOUL이 1위일 때만.
+    중간 순위·시작·마감·광고·이벤트 글은 그대로. 에이투오 라이트(A2OLITE)는 다른 그룹이라 빼고 봄."""
+    c = A2O_LITE.sub(" ", caption or "")
+    body = c.rsplit("\n\n— ", 1)[0]
+    if not VOTE_POST.search(body) or not _a2o_in(body, mem):
+        return False
+    head = " ".join([ln for ln in body.splitlines() if ln.strip()][:2])
+    if RESULT_HEAD.search(head) and not INTERIM.search(head):
+        lines = [ln for ln in body.splitlines() if ln.strip()]
+        not_low = lambda ln: not re.search(r"[2-9]\s?(위|등)|2nd|3rd|[2-9]\s?[.)]\s", ln)  # noqa: E731 — 2위·3위 줄은 빼고
+        if _a2o_in(" ".join(ln for ln in lines[1:5] if not_low(ln)), mem):  # 결과 제목 바로 밑에 A2O SOUL (우승자·진출자 소개 글)
+            return True
+        # 1위 표시 줄(🏆·1위·1등 …, 2위·3위 줄 말고)에 A2O SOUL·멤버가 있어야 (그룹별 1위 여러 줄이면 그중 하나라도)
+        return any(RANK1.search(ln) and not_low(ln) and _a2o_in(ln, mem) for ln in lines)
+    return True
+
+
 def vote_wins(store):
-    """투표 앱·방송사 공식 글(xo:) 중 A2O SOUL이 나오는 투표 글 전부 → 리트윗 후보 (최근 20개)"""
+    """투표 앱·방송사 공식 글(xo:) 중 A2O SOUL이 나오는 투표 글 → 리트윗 후보 (최근 20개, 결과 글은 A2O SOUL 1위일 때만)"""
     out = []
+    names = [str(x) for m_ in (read_yml("members.yml").get("members") or []) for x in (m_.get("name"), m_.get("ko")) if x and len(str(x)) >= 2]
+    mem = re.compile(r"#(" + "|".join(re.escape(n.replace(" ", "")) for n in names) + r")\b", re.I) if names else None
     for pid, m in (store.get("posts") or {}).items():
         c = m.get("caption") or ""
         if pid.startswith("xo:") and m.get("permalink") and m.get("timestamp") \
-                and VOTE_POST.search(c) and A2O_MENTION.search(c):
+                and vote_win_ok(c, mem):
             out.append({"url": m["permalink"], "at": kst_datetime(m["timestamp"]), "by": c.rsplit("— ", 1)[-1].strip() if "\n\n— " in c else ""})
     return sorted(out, key=lambda x: x["at"], reverse=True)[:20]
 
