@@ -1779,3 +1779,7 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 .lk-tips .sel { width: auto; }
 .lk-hint { flex-basis: 100%; margin: 0; font-weight: 700; }
 .lk-months { grid-template-columns: repeat(4, 1fr) !important; }
+
+.rule-notes { margin-top: 12px; font-size: 13.5px; line-height: 1.55; }
+.rule-notes ul { margin: 6px 0 0; padding-left: 18px; }
+.rule-notes li { margin: 3px 0; }

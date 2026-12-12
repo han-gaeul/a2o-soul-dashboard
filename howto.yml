@@ -182,14 +182,15 @@ radio:
     - { label: 그냥 좋아서, line: "우연히 듣고 계속 반복 중인 노래예요. 아직 모르는 분들도 꼭 한번 들어 보셨으면 해요!" }
 
 # 응원 탭 '🏆 음방 1위 기준' — 방송별 점수 구성(%), 음원 반영 사이트, 투표 앱
+#   2026-12-12 재확인: 쇼챔피언 SNS 10%(MBC플러스 TOP5 공지), 인기가요 SNS 20%(2024.10.06 변경), 엠카는 공식 비율 미공개
 #   2026-12-05 확인: 방송사 공지(음악중심 iMBC 2026-05-16, 인기가요 SBS 2024-09-16)와 위키백과·weknews(2026-07) 정리 — 바뀌면 고치기
 #   parts 키: digital 음원 · album 음반 · broadcast 방송 · video 영상(MV) · sns SNS · vote 투표 · vote_pre 사전투표 · vote_live 생방 투표 · committee 시청자위원회
 music_shows:
-  checked: 2026-12-05
+  checked: 2026-12-12
   shows:
     - { show: 더쇼, ch: SBS M, day: 2, parts: {}, note: 점수 비율은 공개되지 않았어요 · 투표 BIGC }
     - { show: 쇼챔피언, ch: MBC M, day: 3, parts: { digital: 35, broadcast: 20, vote: 20, album: 15, sns: 10 }, music: Melon · Genie · Bugs · FLO, vote_app: IDOL CHAMP }
-    - { show: 엠카운트다운, ch: Mnet, day: 4, parts: { digital: 50, album: 15, vote_pre: 15, broadcast: 10, vote_live: 10 }, vote_app: Mnet Plus }
+    - { show: 엠카운트다운, ch: Mnet, day: 4, parts: { digital: 50, album: 15, vote_pre: 15, broadcast: 10, vote_live: 10 }, vote_app: Mnet Plus, note: 공식 비율은 아직 공개되지 않아 바뀔 수 있어요 }
     - { show: 뮤직뱅크, ch: KBS2, day: 5, parts: { digital: 60, broadcast: 20, vote: 10, album: 5, sns: 5 }, music: Melon · Genie · Bugs · FLO · VIBE, vote_app: FANCAST }
-    - { show: 음악중심, ch: MBC, day: 6, parts: { digital: 50, album: 10, video: 10, vote_pre: 10, vote_live: 10, broadcast: 5, committee: 5 }, music: Circle Digital Chart, vote_app: Mubeat · Muniverse }
-    - { show: 인기가요, ch: SBS, day: 0, parts: { digital: 50, video: 20, album: 10, broadcast: 10, vote_pre: 5, vote_live: 5 }, music: Melon · Genie · FLO · Circle Global, vote_app: LiNC · HIGHER }
+    - { show: 음악중심, ch: MBC, day: 6, parts: { digital: 50, album: 10, video: 10, vote_pre: 10, vote_live: 10, broadcast: 5, committee: 5 }, music: Circle Digital Chart, vote_app: Mubeat · Muniverse, note: 사전 점수로 후보 3곡을 뽑고 생방송 투표(앱 6% + 문자 4%)로 1위를 정해요 }
+    - { show: 인기가요, ch: SBS, day: 0, parts: { digital: 50, sns: 20, album: 10, broadcast: 10, vote_pre: 5, vote_live: 5 }, music: Melon · Genie · FLO · Circle Global, vote_app: LiNC · HIGHER, note: 해외 음원 플랫폼도 반영해요 (어디인지는 미공개) }
