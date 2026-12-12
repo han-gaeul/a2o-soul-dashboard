@@ -2504,12 +2504,13 @@ def build(cfg):
             notices[:] = [n for n in notices if not hit(n)]
             auto_events[:] = [e for e in auto_events if not hit(e)]
     for a in fs.get("add") or []:
-        if not (a.get("date") and a.get("title")) or str(a["date"]) < today:
+        if not (a.get("date") and a.get("title")):
             continue
+        past = str(a["date"]) < today  # 지난 건 공지 카드에서만 빼고 일정에는 남김 (방문 그래프 표시·지난 일정)
         row = {"date": str(a["date"]), "time": str(a.get("time") or ""), "title": str(a["title"]), "short": str(a.get("short") or ""),
                "kind": "event", "label": announce.KINDS.get("event", "행사"), "post": str(a.get("post") or a.get("url") or ""),
                "key": f"manual|{a['date']}|{a['title']}", **{k: str(a[k]) for k in ("apply_start", "apply_end", "announce", "url") if a.get(k)}}
-        if not any(n.get("date") == row["date"] and n["title"] == row["title"] for n in notices):
+        if not past and not any(n.get("date") == row["date"] and n["title"] == row["title"] for n in notices):
             notices.append(row)
         if not any(e["date"] == row["date"] and e["title"] == row["title"] for e in cfg["events"]):
             cfg["events"].append({"date": row["date"], "time": row["time"] or None, "type": "행사", "title": row["title"],
