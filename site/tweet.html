@@ -320,8 +320,13 @@
     <div class="stat" id="dvAct" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="dvBias" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="dvLike" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="dvMem" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="dvCam" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="dvVote" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="dvShare" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="dvCheer" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     </div></div>
-    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvBiasSep"></i><i id="dvLikeSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i></div>
+    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvBiasSep"></i><i id="dvLikeSep"></i><i id="dvMemSep"></i><i id="dvCamSep"></i><i id="dvVoteSep"></i><i id="dvShareSep"></i><i id="dvCheerSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i></div>
   </section>
 
   <dialog class="cc-dlg" id="ccDlg"><div class="cc-dlg-h"><h3></h3><button type="button" class="ghost" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="cc-dlg-b"><table class="cc-t"></table></div></dialog>
@@ -472,13 +477,15 @@
   let RNG = (() => { try { return ["7", "30", "all"].includes(localStorage.getItem("tw_rng")) ? localStorage.getItem("tw_rng") : "7"; } catch (_) { return "7"; } })(), lastStats = null;
   const RNG_L = { 7: "7일", 30: "30일", all: "전체" };
   // 그래프 밑 그날 일정 (데이터 탭을 열 때 한 번만 받음)
-  let EVD = null;
+  let EVD = null, VOTEN = {};  // VOTEN: 투표 링크 해시 → 투표 이름 (사이트 app.js stHash와 같은 방식)
+  const stHash = (x) => { let h = 5381; for (const c of String(x)) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
   const EVI = { 음방: "🎤", 행사: "✍️", "1위": "🏆", 기념일: "🎂" };
   const loadEvents = async () => {
     if (EVD) return;
     EVD = {};
     try {
       const d = await (await fetch("data/dashboard.json", { cache: "no-store" })).json();
+      for (const v of d.votes || []) if (v.url) VOTEN[stHash(v.url)] = [v.show, v.title || v.app].filter(Boolean).join(" · ");
       for (const e of d.events || []) { const ic = EVI[e.type]; if (!ic || !e.date || e.credit || /마감|발표/.test(e.title || "")) continue; /* 팬 주최(단체 스밍 등)·신청 마감·당첨 발표는 빼기 */ (EVD[e.date] ||= []).push([ic, e.title || ""]); }
       if (lastStats) showStats(lastStats);
     } catch (_) { /* 무시 */ }
@@ -780,7 +787,7 @@
         const tbl = (id, icon, title, note, pre, names, order, perDev, sub) => {  // sub: { key, pre, names } — 그 줄 아래에 세부 줄(예: 그 밖의 사이트 → 주소별)
           // 예전 화면(캐시)에서 온 값은 하나로 합침: undefined·etc → unknown
           const al = (k) => (k === "undefined" || k === "etc" ? "unknown" : k), acc = {};
-          for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(pre) && !(pre === "act:" && /^act:(bias|like)\./.test(k))) { const r = acc[al(k.slice(pre.length))] ||= [al(k.slice(pre.length)), 0, 0, 0]; r[j] += v; }
+          for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(pre) && !(pre === "act:" && k.includes("."))) { const r = acc[al(k.slice(pre.length))] ||= [al(k.slice(pre.length)), 0, 0, 0]; r[j] += v; }
           const hasPrev = !!s.devices.prev;
           if (!Object.keys(acc).length) return;
           const subAcc = {};
@@ -791,7 +798,7 @@
           const sumT = perDev ? today.active : rows.reduce((x, r) => x + r[1], 0), pc = (v) => (sumT ? ` (${Math.round((v / sumT) * 100)}%)` : "");
           setStat(id, "", icon, title, note);
           // 이 항목 기록이 기간 시작보다 늦게 시작했으면 머리줄에 실제 시작일 (예: 30일(12/2~)) — 7일·30일·전체가 같아 보이는 이유
-          const kf = (s.devices.key_from || {})[pre] || "", kd2 = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
+          const kf = (pre.includes(".") ? "2026-12-12" : (s.devices.key_from || {})[pre]) || "", kd2 = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
           const rs = RNG === "7" ? kd2(6) : RNG === "30" ? kd2(29) : s.devices.all_from || "";
           const RLx = kf && kf > rs ? `${RNG_L[RNG]}(${+kf.slice(5, 7)}/${+kf.slice(8)}~)` : RL;
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
@@ -834,6 +841,13 @@
           { vend: "식권 뽑기", wc: "월드컵 시작", wc_done: "월드컵 끝까지", roulette: "룰렛", save: "이미지 저장", share_x: "X 공유", pick: "지찬이한테 추천", month: "월간 결산", food_add: "맛집 추천 열기", tip: "메뉴 제보 열기" });
         tbl("dvBias", "⭐", "최애 고른 기기", "그날 들어온 기기 중 그 멤버를 최애로 고른 기기 수 (12/12부터 셈)", "act:bias.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase().replace(/-/g, " ") : undefined) }));
         tbl("dvLike", "🪞", "닮은 멤버 결과", "닮은 멤버 테스트에서 그 멤버가 나온 기기 수 (12/12부터 셈)", "act:like.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase().replace(/-/g, " ") : undefined) }));
+        tbl("dvMem", "👥", "멤버 페이지 본 기기", "멤버 카드(페이지)를 연 기기 수 (12/12부터 셈)", "act:mem.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase().replace(/-/g, " ") : undefined) }));
+        tbl("dvCam", "🎥", "직캠 누른 기기", "사이트에서 멤버 직캠을 눌러 본 기기 수 (12/12부터 셈)", "act:cam.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase().replace(/-/g, " ") : undefined) }));
+        tbl("dvVote", "🗳", "투표하러 간 기기", "투표별 '투표하러 가기' 누른 기기 수 (12/12부터 셈, 지난 투표는 이름 대신 코드)", "act:vote.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? VOTEN[k] || `지난 투표 (${k})` : undefined) }));
+        tbl("dvShare", "📤", "공유 버튼", "무엇을 공유했는지 (기기 수, 12/12부터 셈)", "act:share.",
+          { member: "멤버 페이지", ep: "음방 영상", cmp: "직캠 비교", post: "커뮤니티 글", week: "이번 주 카드", win: "1위 축하", like: "닮은 멤버 결과", pcc: "포카 카드" });
+        tbl("dvCheer", "💜", "응원 도구", "캘린더 구독·할 일 체크한 기기 수 (12/12부터 셈)", "act:cheer.",
+          { cal_apple: "📅 캘린더 구독 (애플)", cal_google: "📅 캘린더 구독 (구글)", cal_copy: "📅 캘린더 주소 복사", todo: "✅ 할 일 체크" });
         weekly(s);
         // 🔎 구글 검색어 (Search Console, 2~3일 늦게 들어옴) — 7일/28일 바꾸기, 8줄 넘으면 전체 보기
         if (s.gsc) {
