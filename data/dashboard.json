@@ -3997,6 +3997,14 @@
    "url": "https://youtu.be/JPJokqIoIJI"
   },
   {
+   "date": "2026-11-29",
+   "short": "팬싸",
+   "time": "20:00",
+   "title": "Jumpup 팬사인회",
+   "type": "행사",
+   "url": "https://x.com/JumpUp_ent/status/2122932820913860808"
+  },
+  {
    "credit": "@A2OSOUL_STREAM",
    "date": "2026-11-29",
    "short": "총공",
@@ -4111,19 +4119,26 @@
    "url": "https://youtu.be/JPJokqIoIJI"
   },
   {
-   "auto": true,
    "date": "2026-12-04",
    "short": "팬싸",
    "time": "20:00",
    "title": "Music Plant 팬사인회",
    "type": "행사",
-   "url": "https://bit.ly/4tfVRKJ"
+   "url": "https://x.com/musicplant_kr/status/2125469534765347313"
   },
   {
    "date": "2026-12-05",
    "short": "팬싸",
    "title": "올리브영 팬사인회",
    "type": "행사"
+  },
+  {
+   "date": "2026-12-05",
+   "short": "영통",
+   "time": "18:00",
+   "title": "Mnet Plus 단체 영상통화",
+   "type": "행사",
+   "url": "https://x.com/mnetplusmerch/status/2119988541203861752"
   },
   {
    "date": "2026-12-06",
@@ -4148,6 +4163,22 @@
    "title": "세계청년대회 특집 콘서트 〈THE WAY〉 당첨 발표 (문자)",
    "type": "행사",
    "url": "https://docs.google.com/forms/d/e/1FAIpQLScedqEnbzWigCxEGQZZUEWpp-4viuvfzH5iE8-nJIOWku6_FA/viewform"
+  },
+  {
+   "date": "2026-12-11",
+   "short": "영통",
+   "time": "18:00",
+   "title": "Makestar 단체 영상통화",
+   "type": "행사",
+   "url": "https://www.makestar.com/product/22506"
+  },
+  {
+   "date": "2026-12-11",
+   "short": "팬싸",
+   "time": "20:00",
+   "title": "Makestar 팬사인회",
+   "type": "행사",
+   "url": "https://x.com/Makestarcorp/status/2124019989317390428"
   },
   {
    "auto": true,
