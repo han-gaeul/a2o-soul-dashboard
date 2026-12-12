@@ -2063,6 +2063,24 @@
    "permalink": "https://x.com/A2O_SOUL/status/2131390774734639301",
    "timestamp": "2026-12-11T14:08:54.000Z"
   },
+  "x:2131584840814481534": {
+   "caption": "[🔔]\n261225 2026 SBS 가요대전 30th 생방송 참여\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/surveys/6b1c1d6b825f8c35f16ecdb5\n\n#A2O #A2OSOUL",
+   "excerpt": "[🔔]\n261225 2026 SBS 가요대전 30th 생방송 참여\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/surveys/6b1c1d6b825f8c35f16ecdb5\n\n#A2O #A2OSOUL",
+   "items": [
+    {
+     "confidence": 0.9,
+     "date": "2026-12-25",
+     "end_date": null,
+     "kind": "broadcast",
+     "place": "SBS",
+     "time": null,
+     "title": "2026 SBS 가요대전 30th 생방송 참여",
+     "url": "https://artist.mnetplus.world/main/stg/a2osoul/surveys/6b1c1d6b825f8c35f16ecdb5"
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2131584840814481534",
+   "timestamp": "2026-12-12T03:00:03.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -5196,7 +5214,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2131390774734639301"
+   "since_id": "2131584840814481534"
   }
  },
  "x_fans": {
@@ -5210,7 +5228,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-12T11:50+09:00",
+  "at": "2026-12-12T12:01+09:00",
   "slow_at": "2026-12-12T11:50+09:00",
   "usage_at": "2026-12-12T09:50+09:00"
  },
