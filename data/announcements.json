@@ -14,7 +14,7 @@
  ],
  "bday_tags": {},
  "ig_media": {
-  "at": "2026-12-13T17:50+09:00",
+  "at": "2026-12-13T18:20+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -5236,6 +5236,27 @@
    "permalink": "https://x.com/JumpUp_ent/status/2131267740719550539",
    "timestamp": "2026-12-11T06:00:01.000Z",
    "vendor": "Jumpup"
+  },
+  "xv:2132037819229176166": {
+   "caption": "🖤 A2O SOUL DEBUT ALBUM [SUPERSTAR] MEET&amp;CALL EVENT 🖤\n\n📢 판매 마감 D-DAY ‼️\n\n🗓️ 이벤트 일시 : 12/20 (일) 14:00 (KST)\n🗓️ 응모 기간 : ~ 12/13 (일) 23:59 (KST)\n\n🤍 단체 영상통화 - 20명\n🤍 대면 - 30명\n\n#A2O #A2OSOUL\n#SUPERSTAR\n#Dancing_in_the_Dark https://twitter.com/jumpup_ent/status/2131267740719550539",
+   "excerpt": "🖤 A2O SOUL DEBUT ALBUM [SUPERSTAR] MEET&amp;CALL EVENT 🖤\n\n📢 판매 마감 D-DAY ‼️\n\n🗓️ 이벤트 일시 : 12/20 (일) 14:00 (KST)\n🗓️ 응모 기간 : ~ 12/13 (일) 23:59 (",
+   "items": [
+    {
+     "apply_end": "2026-12-13 23:59",
+     "confidence": 0.85,
+     "date": "2026-12-20",
+     "end_date": null,
+     "kind": "event",
+     "place": null,
+     "short": "영통",
+     "time": "14:00",
+     "title": "Jumpup 영상통화 팬사인회",
+     "url": null
+    }
+   ],
+   "permalink": "https://x.com/JumpUp_ent/status/2132037819229176166",
+   "timestamp": "2026-12-13T09:00:02.000Z",
+   "vendor": "Jumpup"
   }
  },
  "rules_version": 14,
@@ -5256,12 +5277,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-13T18:10+09:00",
-  "slow_at": "2026-12-13T17:50+09:00",
+  "at": "2026-12-13T18:20+09:00",
+  "slow_at": "2026-12-13T18:20+09:00",
   "usage_at": "2026-12-13T15:50+09:00"
  },
  "x_media": {
-  "at": "2026-12-13T17:20+09:00",
+  "at": "2026-12-13T18:20+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-13T17:41+09:00",
@@ -5905,7 +5926,7 @@
   "since_id": "2131963005848199440"
  },
  "x_vendors": {
-  "since_id": "2131267740719550539",
+  "since_id": "2132037819229176166",
   "since_id_pc": "2123657597698072762"
  },
  "x_vote_tl": {
@@ -5929,7 +5950,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-13T17:50+09:00",
+  "at": "2026-12-13T18:20+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
@@ -5954,7 +5975,7 @@
    "id": "2999130457",
    "since_id": "2128657226495865243"
   },
-  "since": "2132024473465262387",
+  "since": "2132041334450237786",
   "twt_my1pick": {
    "id": "1139074639374704641",
    "since_id": "2128414902549364861"
