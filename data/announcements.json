@@ -14,7 +14,7 @@
  ],
  "bday_tags": {},
  "ig_media": {
-  "at": "2026-12-13T12:50+09:00",
+  "at": "2026-12-13T13:20+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -5256,28 +5256,17 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-13T13:10+09:00",
-  "slow_at": "2026-12-13T12:50+09:00",
+  "at": "2026-12-13T13:20+09:00",
+  "slow_at": "2026-12-13T13:20+09:00",
   "usage_at": "2026-12-13T12:50+09:00"
  },
  "x_media": {
-  "at": "2026-12-13T12:50+09:00",
+  "at": "2026-12-13T13:20+09:00",
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-12T17:40+09:00",
   "missing": [],
   "posts": {
-   "2127029038300750262": {
-    "author": "DazedKorea",
-    "author_name": "DAZED KOREA 데이즈드 코리아",
-    "caption": "톰 브라운🤍A2O SOUL, 이대로 보내긴 아쉬워 #협찬\n\n#A2O_SOUL\n#ThomBrowne\n\n톰 브라운을 입고 음악 방송 무대에 오른 A2O SOUL. 어딘가 낯익다 했더니, &lt;데이즈드&gt; 디지털 커버 속 바로 그 모습. \n오늘 보고 끝내기엔 아쉬우니까, 또 만나자! 🤍\n\neditor WOOKIE https://x.com/DazedKorea/status/2127029038300750262/video/1",
-    "images": [
-     "https://pbs.twimg.com/amplify_video_thumb/2127028966896947200/img/3HTUdgDNBB1Ybw5n.jpg"
-    ],
-    "permalink": "https://x.com/DazedKorea/status/2127029038300750262",
-    "timestamp": "2026-11-29T13:16:55.000Z",
-    "video": true
-   },
    "2127266542287265831": {
     "author": "myidolmiim",
     "author_name": "miim miim",
@@ -5945,7 +5934,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-13T12:50+09:00",
+  "at": "2026-12-13T13:20+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
@@ -5970,7 +5959,7 @@
    "id": "2999130457",
    "since_id": "2128657226495865243"
   },
-  "since": "2131954512294490220",
+  "since": "2131962317441004000",
   "twt_my1pick": {
    "id": "1139074639374704641",
    "since_id": "2128414902549364861"
