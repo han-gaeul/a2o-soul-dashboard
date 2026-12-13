@@ -13,7 +13,14 @@ def _key():
 
 
 def _get(endpoint, params):
-    r = requests.get(f"{API}/{endpoint}", params={**params, "key": _key()}, timeout=20)
+    # 일시적인 시간 초과·연결 끊김은 한 번 더 시도 (한 번 끊겼다고 수집 전체가 실패하지 않게)
+    for attempt in range(2):
+        try:
+            r = requests.get(f"{API}/{endpoint}", params={**params, "key": _key()}, timeout=20)
+            break
+        except (requests.Timeout, requests.ConnectionError):
+            if attempt:
+                raise
     r.raise_for_status()
     return r.json()
 
