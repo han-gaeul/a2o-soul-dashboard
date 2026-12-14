@@ -2123,6 +2123,24 @@
    "permalink": "https://x.com/A2O_SOUL/status/2132371052043055596",
    "timestamp": "2026-12-14T07:04:11.000Z"
   },
+  "x:2132396365133320553": {
+   "caption": "[#SHOWKPOP]\n잠시 후, 6시 ’SHOW K-POP‘에 A2O SOUL 서하, 에이든, 한성이 출연합니다.\n팬 여러분의 많은 시청 부탁드립니다.\n\n#A2O #A2OSOUL",
+   "excerpt": "[#SHOWKPOP]\n잠시 후, 6시 ’SHOW K-POP‘에 A2O SOUL 서하, 에이든, 한성이 출연합니다.\n팬 여러분의 많은 시청 부탁드립니다.\n\n#A2O #A2OSOUL",
+   "items": [
+    {
+     "confidence": 0.9,
+     "date": "2026-12-14",
+     "end_date": null,
+     "kind": "music_show",
+     "place": "SHOW K-POP",
+     "time": "18:00",
+     "title": "SHOW K-POP 출연",
+     "url": null
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2132396365133320553",
+   "timestamp": "2026-12-14T08:44:46.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -5349,7 +5367,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2132371052043055596"
+   "since_id": "2132396365133320553"
   }
  },
  "x_fans": {
@@ -5363,7 +5381,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-14T17:41+09:00",
+  "at": "2026-12-14T17:50+09:00",
   "slow_at": "2026-12-14T17:30+09:00",
   "usage_at": "2026-12-14T16:00+09:00"
  },
