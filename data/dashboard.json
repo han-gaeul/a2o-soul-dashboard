@@ -1394,6 +1394,24 @@
    "title": "스테이션헤드 콜라보 (~23:00)",
    "url": "https://x.com/a2osoulstation/status/2124338639186665834",
    "with": "NINGNING 스테이션"
+  },
+  {
+   "date": "2026-12-18",
+   "host": "@a2osoulstation · @SEENCENTRAL",
+   "note": "첫날은 A2O SOUL 스테이션에서",
+   "time": "21:00",
+   "title": "스테이션헤드 콜라보 (~24:00)",
+   "url": "https://www.stationhead.com/a2osoulstation",
+   "with": "SEEN 스테이션"
+  },
+  {
+   "date": "2026-12-19",
+   "host": "@a2osoulstation · @SEENCENTRAL",
+   "note": "둘째 날은 SEEN 스테이션에서",
+   "time": "21:00",
+   "title": "스테이션헤드 콜라보 (~24:00)",
+   "url": "https://www.stationhead.com/seencentral",
+   "with": "SEEN 스테이션"
   }
  ],
  "debut_date": "2026-10-13",
@@ -20497,6 +20515,15 @@
    "th": "SBS Power FM: Cultwo Show · 'Power FM' ช่วงเช้า",
    "zh": "SBS Power FM：Cultwo Show · 早间《Power FM》"
   },
+  "SEEN 스테이션": {
+   "en": "SEEN station",
+   "es": "Estación de SEEN",
+   "id": "Stasiun SEEN",
+   "ja": "SEEN ステーション",
+   "pt": "Estação de SEEN",
+   "th": "สเตชัน SEEN",
+   "zh": "SEEN 电台"
+  },
   "SHOW K-POP": {
    "en": "SHOW K-POP",
    "es": "SHOW K-POP",
@@ -21199,6 +21226,15 @@
    "pt": "Dubai",
    "th": "ดูไบ",
    "zh": "迪拜"
+  },
+  "둘째 날은 SEEN 스테이션에서": {
+   "en": "Day 2 is on the SEEN station",
+   "es": "El segundo día es en la estación de SEEN",
+   "id": "Hari kedua di stasiun SEEN",
+   "ja": "2日目はSEENステーションで",
+   "pt": "O segundo dia é na estação do SEEN",
+   "th": "วันที่สองที่สเตชัน SEEN",
+   "zh": "第二天在 SEEN 电台"
   },
   "드려요": {
    "en": "Giving away",
@@ -23336,6 +23372,15 @@
    "th": "เป้าหมายวันแรก: Dancing in the Dark 100K สตรีม · ทั้ง EP SUPERSTAR 200K",
    "vi": "Mục tiêu ngày 1: Dancing in the Dark 100K lượt stream · cả EP SUPERSTAR 200K",
    "zh": "首日目标：Dancing in the Dark 10 万播放 · SUPERSTAR EP 合计 20 万"
+  },
+  "첫날은 A2O SOUL 스테이션에서": {
+   "en": "Day 1 is on the A2O SOUL station",
+   "es": "El primer día es en la estación de A2O SOUL",
+   "id": "Hari pertama di stasiun A2O SOUL",
+   "ja": "初日はA2O SOULステーションで",
+   "pt": "O primeiro dia é na estação do A2O SOUL",
+   "th": "วันแรกที่สเตชัน A2O SOUL",
+   "zh": "第一天在 A2O SOUL 电台"
   },
   "초등학생 때 밴드를 결성해 싱글 발매": {
    "en": "Formed a band in elementary school and released a single",
