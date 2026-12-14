@@ -4434,6 +4434,12 @@
    "url": "https://artist.mnetplus.world/main/stg/a2osoul/surveys/6b1c1d6b825f8c35f16ecdb5"
   },
   {
+   "date": "2026-12-31",
+   "time": "20:50",
+   "title": "MBC 가요대제전 출연",
+   "type": "음방"
+  },
+  {
    "anniv": true,
    "auto": true,
    "date": "2027-01-20",
@@ -20215,6 +20221,15 @@
    "pt": "MBC FM4U: Good Morning FM",
    "th": "MBC FM4U: Good Morning FM",
    "zh": "MBC FM4U：Good Morning FM"
+  },
+  "MBC 가요대제전": {
+   "en": "MBC Gayo Daejejeon",
+   "es": "MBC Gayo Daejejeon",
+   "id": "MBC Gayo Daejejeon",
+   "ja": "MBC歌謡大祭典",
+   "pt": "MBC Gayo Daejejeon",
+   "th": "MBC Gayo Daejejeon",
+   "zh": "MBC歌谣大祭典"
   },
   "MV만 반복하지 말고 사이에 다른 영상 2~3개(또는 팬 재생목록)를 섞기": {
    "en": "Don't loop the MV — watch 2–3 other videos (or a fan playlist) in between",
