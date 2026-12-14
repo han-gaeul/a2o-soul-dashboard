@@ -2102,6 +2102,27 @@
    "permalink": "https://x.com/A2O_SOUL/status/2131724719754006654",
    "timestamp": "2026-12-12T12:15:53.000Z"
   },
+  "x:2132371052043055596": {
+   "caption": "[📍]\n261214 (월) 아리랑TV SHOW K-POP 생방송에 참여하시는 분은 인원 체크 시간에 맞춰 사진 속 장소로 모여주시기 바랍니다.\n\n인원 체크 시작 시간 - PM 4:30 (KST)\n\n#A2O #A2OSOUL https://x.com/A2O_SOUL/status/2132371052043055596/photo/1",
+   "excerpt": "[📍]\n261214 (월) 아리랑TV SHOW K-POP 생방송에 참여하시는 분은 인원 체크 시간에 맞춰 사진 속 장소로 모여주시기 바랍니다.\n\n인원 체크 시작 시간 - PM 4:30 (KST)\n\n#A2O #A2OSOUL https://x.com/A2",
+   "images": [
+    "https://pbs.twimg.com/media/HZe0KXibEAAQow_.jpg"
+   ],
+   "items": [
+    {
+     "confidence": 0.95,
+     "date": "2026-12-14",
+     "end_date": null,
+     "kind": "broadcast",
+     "place": "사진 속 집합 장소(본문 이미지 참고)",
+     "time": "16:30",
+     "title": "아리랑TV SHOW K-POP 생방송 인원 체크",
+     "url": "https://x.com/A2O_SOUL/status/2132371052043055596/photo/1"
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2132371052043055596",
+   "timestamp": "2026-12-14T07:04:11.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -5328,7 +5349,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2131724719754006654"
+   "since_id": "2132371052043055596"
   }
  },
  "x_fans": {
@@ -5342,7 +5363,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-14T16:00+09:00",
+  "at": "2026-12-14T16:10+09:00",
   "slow_at": "2026-12-14T16:00+09:00",
   "usage_at": "2026-12-14T16:00+09:00"
  },
