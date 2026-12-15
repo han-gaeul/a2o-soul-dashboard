@@ -333,7 +333,7 @@ async function shareImg(req, env, url) {
   if (!mm) return new Response("not found", { status: 404 });
   const row = await env.DB.prepare("SELECT img, title, url FROM share_img WHERE id = ?").bind(mm[1]).first();
   if (!row) return Response.redirect("https://a2osoul-tracker.com/#play", 302);
-  if (mm[2]) return new Response(row.img, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=2592000, immutable" } });
+  if (mm[2]) return new Response(new Uint8Array(row.img), { headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=2592000, immutable" } });  // D1은 BLOB을 숫자 배열로 돌려줌 → Uint8Array로
   const img = `https://push.a2osoul-tracker.com/s/${mm[1]}.jpg`, t = escH(row.title || "SOUL 놀이터"), to = escH(row.url);
   return new Response(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${t}</title>
 <meta property="og:type" content="website"><meta property="og:site_name" content="SOUL Tracker"><meta property="og:title" content="${t}">
