@@ -44,7 +44,7 @@
   };
 
   // 화면 바꾸기: 목록 ↔ 게임 (#typing · #squish · #zoom · #match · #quiz)
-  const SEC = { typing: "gTyping", squish: "gSquish", zoom: "gZoom", match: "gMatch", quiz: "gQuiz" };
+  const SEC = { typing: "gTyping", squish: "gSquish", zoom: "gZoom", match: "gMatch", quiz: "gQuiz", gacha: "gGacha" };
   const show = (g) => {
     if (!SEC[g]) g = "";
     $("plHome").hidden = !!g;
@@ -816,7 +816,89 @@
     return { setup, stop };
   })();
 
-  const GAMES = { typing: Typing, squish: Squish, zoom: Zoom, match: Match, quiz: Quiz };
+  // ---------- 🎁 포카 뽑기 (하루 3번 · 한 번에 3장 · 이 기기 도감) ----------
+  const Gacha = (() => {
+    const PER_DAY = 3, PER_PACK = 3;
+    const kday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    let col = store.get("gc_col", {}), filt = null, pack = [];
+    const left = () => { const u = store.get("gc_day", {}); return u.d === kday() ? Math.max(0, PER_DAY - u.n) : PER_DAY; };
+    const use = () => { const u = store.get("gc_day", {}); store.set("gc_day", { d: kday(), n: (u.d === kday() ? u.n : 0) + 1 }); };
+    const cards = () => (DATA.photocards || []).filter((p) => p.src && p.member);
+    const members = () => (DATA.members || []).filter((m) => m.photo);
+    const drawTop = () => {
+      const all = cards(), have = all.filter((p) => col[p.src]).length, n = left();
+      $("gcLeft").textContent = n ? t("gc_left", { n }) : t("gc_none");
+      $("gcOpen").disabled = !n;
+      $("gcProg").textContent = t("gc_prog", { n: have, m: all.length });
+      $("gcBar").style.width = (all.length ? (have / all.length) * 100 : 0) + "%";
+    };
+    const drawBook = () => {
+      const all = cards(), ms = members();
+      if (filt == null) { const bias = store.get("bias", ""); filt = ms.some((m) => m.name === bias) ? bias : (ms[0] || {}).name || ""; }
+      $("gcWho").replaceChildren(...ms.map((m) => {
+        const mine = all.filter((p) => p.member === m.name), got = mine.filter((p) => col[p.src]).length;
+        return Object.assign(el("button", { type: "button", "aria-pressed": m.name === filt }, el("img", { src: m.photo, alt: "" }), `${memName(m)} ${got}/${mine.length}`), { onclick: () => { filt = m.name; drawBook(); } });
+      }));
+      const list = all.filter((p) => p.member === filt);
+      $("gcBook").replaceChildren(...list.map((p) => col[p.src]
+        ? el("div", { class: "gc-c" }, el("img", { src: p.src, alt: `${p.member} ${p.label || ""}`, loading: "lazy" }), col[p.src] > 1 ? el("span", { class: "gc-x" }, "×" + col[p.src]) : null, el("small", {}, p.label || p.version || ""))
+        : el("div", { class: "gc-c lock" }, el("span", {}, "?"), el("small", {}, p.label || p.version || ""))));
+    };
+    const open = async () => {
+      await dataP;
+      const all = cards();
+      if (!left() || all.length < PER_PACK) return;
+      use();
+      pack = Array.from({ length: PER_PACK }, () => all[Math.floor(Math.random() * all.length)]);
+      await Promise.all(pack.map((c) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = c.src; })));
+      const isNew = pack.map((c) => !col[c.src]);
+      pack.forEach((c) => { col[c.src] = (col[c.src] || 0) + 1; });
+      store.set("gc_col", col);
+      ev("act:play.gacha_open");
+      const by = Object.fromEntries(members().map((m) => [m.name, m]));
+      let flipped = 0;
+      const done = () => {
+        $("gcActs").hidden = false; $("gcAll").hidden = true; drawTop(); drawBook();
+        const nNew = isNew.filter(Boolean).length;
+        $("gcMsg").textContent = nNew ? t("gc_new_n", { n: nNew }) : t("gc_dup");
+      };
+      const row = pack.map((c, i) => {
+        const b = el("button", { type: "button", class: "mt-card gc-card", "aria-label": "?" },
+          el("div", { class: "in" }, el("div", { class: "bk" }, "A2O", el("small", {}, "SOUL")), el("img", { class: "fr", src: c.src, alt: "" })),
+          isNew[i] ? el("span", { class: "gc-new" }, "NEW") : null);
+        b.onclick = () => {
+          if (b.classList.contains("on")) return;
+          b.classList.add("on"); b.setAttribute("aria-label", c.member);
+          b.append(el("span", { class: "gc-name" }, by[c.member] ? memName(by[c.member]) : c.member));
+          if (++flipped === pack.length) setTimeout(done, 400);
+        };
+        return b;
+      });
+      $("gcPack").hidden = true; $("gcActs").hidden = true; $("gcMsg").textContent = t("gc_tap");
+      $("gcRow").replaceChildren(...row); $("gcRow").hidden = false; $("gcAll").hidden = false;
+      $("gcAll").onclick = () => row.forEach((b, i) => setTimeout(() => b.click(), i * 180));
+    };
+    const again = () => { $("gcAll").hidden = true; $("gcRow").hidden = true; $("gcActs").hidden = true; $("gcPack").hidden = false; $("gcMsg").textContent = ""; drawTop(); };
+    const share = () => {
+      const all = cards(), have = all.filter((p) => col[p.src]).length;
+      shareTxt(t("gc_share", { n: have, m: all.length }), "gacha");
+    };
+    let wired = false;
+    const setup = async () => {
+      if (!wired) {
+        wired = true;
+        $("gcOpen").addEventListener("click", () => { $("gcPack").classList.add("rip"); setTimeout(() => { $("gcPack").classList.remove("rip"); open(); }, 450); });
+        $("gcAgain").addEventListener("click", again);
+        $("gcShare").addEventListener("click", share);
+      }
+      await dataP;
+      if ($("gcRow").hidden) again();
+      drawTop(); drawBook();
+    };
+    return { setup, stop: () => { if ($("gcRow").hidden) return false; again(); return true; } };
+  })();
+
+  const GAMES = { typing: Typing, squish: Squish, zoom: Zoom, match: Match, quiz: Quiz, gacha: Gacha };
   const h = location.hash.slice(1);
   if (GAMES[h]) show(h);
 })();
