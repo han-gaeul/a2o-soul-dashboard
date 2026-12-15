@@ -54,8 +54,10 @@
     window.scrollTo(0, 0);
   };
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { history.pushState(null, "", "#" + b.dataset.go); show(b.dataset.go); }));
-  document.querySelectorAll("[data-home]").forEach((b) => b.addEventListener("click", () => { history.pushState(null, "", location.pathname + location.search); show(""); }));
-  window.addEventListener("popstate", () => show(location.hash.slice(1)));
+  const home = () => { history.pushState(null, "", location.pathname + location.search); show(""); };
+  // ‹ 뒤로: 타자연습 하는 중이면 그만하고 설정 화면으로, 그 밖엔 게임 목록으로
+  document.querySelectorAll("[data-back]").forEach((b) => { b.setAttribute("aria-label", t("pl_back_btn")); b.addEventListener("click", () => { if (!$("gTyping").hidden && Typing.stop()) return; home(); }); });
+  window.addEventListener("popstate", () => { Typing.stop(); show(location.hash.slice(1)); });
 
   let DATA = null;
   const dataP = fetch("data/dashboard.json").then((r) => r.json()).then((d) => (DATA = d)).catch(() => (DATA = {}));
@@ -165,7 +167,13 @@
       });
       $("tySkip").addEventListener("click", () => { miss++; combo = 0; hud(); next(); inp.focus(); });
     };
-    return { setup };
+    const stop = () => {  // 하는 중이거나 결과 화면이면 설정 화면으로 (기록은 안 남김) → true
+      if ($("tyPlay").hidden && $("tyRes").hidden) return false;
+      clearInterval(timer); timer = null;
+      $("tyPlay").hidden = true; $("tyRes").hidden = true; $("tySetup").hidden = false; chips();
+      return true;
+    };
+    return { setup, stop };
   })();
 
   // ---------- 🫧 말랑이 (멤버 사진 볼 늘리기) ----------
