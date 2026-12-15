@@ -1,0 +1,42 @@
+{
+ "hangul": {
+  "zh-m-chartsSec-0": [
+   "써클 디지털 주간",
+   "써클 스트리밍 주간"
+  ],
+  "zh-m-chartsSec-1": [],
+  "zh-m-chartsSec-2": [],
+  "zh-m-chartsSec-3": [],
+  "zh-m-showSchedSec-0": [],
+  "zh-pc-chartsSec-0": [
+   "써클 디지털 주간",
+   "써클 스트리밍 주간"
+  ],
+  "zh-pc-chartsSec-1": [],
+  "zh-pc-chartsSec-2": [],
+  "zh-pc-chartsSec-3": [],
+  "zh-pc-showSchedSec-0": [],
+  "en-m-chartsSec-0": [
+   "써클 디지털 주간",
+   "써클 스트리밍 주간"
+  ],
+  "en-m-chartsSec-1": [],
+  "en-m-chartsSec-2": [],
+  "en-m-chartsSec-3": [],
+  "en-m-showSchedSec-0": [],
+  "en-pc-chartsSec-0": [
+   "써클 디지털 주간",
+   "써클 스트리밍 주간"
+  ],
+  "en-pc-chartsSec-1": [],
+  "en-pc-chartsSec-2": [],
+  "en-pc-chartsSec-3": [],
+  "en-pc-showSchedSec-0": []
+ },
+ "errors": {
+  "zh-m": [],
+  "zh-pc": [],
+  "en-m": [],
+  "en-pc": []
+ }
+}
