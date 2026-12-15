@@ -14872,6 +14872,12 @@
    "version": "팬사인·영통"
   },
   {
+   "label": "Jumpup (Fansign)",
+   "member": "ZET",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Fansign%29_ZET.webp",
+   "version": "팬사인·영통"
+  },
+  {
    "label": "Makestar (Fansign)",
    "member": "MOON",
    "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%20%28Fansign%29_MOON.webp",
@@ -15686,12 +15692,6 @@
    "member": "ZET",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young%20Hongdae_ZET.webp",
    "version": "럭키드로우"
-  },
-  {
-   "label": "미분류",
-   "member": "ZET",
-   "src": "img/photocards/%EA%B8%B0%ED%83%80_%EB%AF%B8%EB%B6%84%EB%A5%98_ZET.webp",
-   "version": "기타"
   }
  ],
  "photos": [
