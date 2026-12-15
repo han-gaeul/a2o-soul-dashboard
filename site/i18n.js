@@ -1309,6 +1309,7 @@ window.shareIcons = (root) => {
 (() => {
   const V = {
     ja: {
+      cheer_now: "📊 現況",
       kc_title: "🇰🇷 韓国音源チャート", kc_now: "{h}時(韓国時間)時点 · ▲▼は昨日(Circleは先週)との比較", kc_counts: "累計再生・いいね(Genie・Melon)", kc_rank: "位", kc_out: "チャート圏外", kc_today_best: "今日の最高 {n}位", kc_genie: "Genie再生数", kc_like: "Melonいいね",
       kc_src: "Melon TOP100・HOT100・デイリー、Genie TOP200、Bugs、FLOは1時間ごと · Genie再生数・Melonいいねは1日1回 · Circleデジタル・ストリーミング週間順位は下のグラフで",
       now_best: "最高順位", now_sp: "Spotify 1日(全曲)", now_sales: "アルバム初動", now_t_rank: "📈 チャート順位", now_t_play: "🎧 再生数", now_t_sales: "💿 販売数", now_t_subs: "👥 フォロワー", now_week: "週間", now_trend: "順位推移", now_daily: "Spotify 1日の再生数",
@@ -1324,6 +1325,7 @@ window.shareIcons = (root) => {
       sales_days_src: "日別販売数: @koreansales_twt まとめ(Hanteoは過去の日別販売数を公開していません) · 順位: Hanteo公式デイリーチャート", sales_wk_rank: "週間 {n}位",
     },
     zh: {
+      cheer_now: "📊 现况",
       kc_title: "🇰🇷 韩国音源榜", kc_now: "截至{h}点(韩国时间) · ▲▼为与昨天(Circle为上周)相比", kc_counts: "累计播放·点赞(Genie·Melon)", kc_rank: "位", kc_out: "未上榜", kc_today_best: "今日最高 {n}位", kc_genie: "Genie播放", kc_like: "Melon点赞",
       kc_src: "Melon TOP100·HOT100·日榜、Genie TOP200、Bugs、FLO每小时更新 · Genie播放·Melon点赞每天一次 · Circle数字·流媒体周榜排名见下方图表",
       now_best: "最高排名", now_sp: "Spotify 每日(全部歌曲)", now_sales: "专辑首周销量", now_t_rank: "📈 榜单排名", now_t_play: "🎧 播放量", now_t_sales: "💿 销量", now_t_subs: "👥 粉丝数", now_week: "周榜", now_trend: "排名走势", now_daily: "Spotify 每日播放量",
@@ -1339,6 +1341,7 @@ window.shareIcons = (root) => {
       sales_days_src: "每日销量:@koreansales_twt 整理(Hanteo不公开过去的每日销量) · 排名:Hanteo官方日榜", sales_wk_rank: "周榜 第{n}名",
     },
     es: {
+      cheer_now: "📊 Ahora",
       kc_title: "🇰🇷 Listas musicales coreanas", kc_now: "A las {h}:00 KST · ▲▼ frente a ayer (Circle: semana pasada)", kc_counts: "Reproducciones y me gusta totales (Genie · Melon)", kc_out: "Fuera de la lista", kc_today_best: "hoy #{n}", kc_genie: "Reproducciones en Genie", kc_like: "Me gusta en Melon",
       kc_src: "Melon TOP100/HOT100/diario, Genie TOP200, Bugs y FLO cada hora · reproducciones de Genie y me gusta de Melon una vez al día · posiciones semanales de Circle (digital y streaming) en los gráficos de abajo",
       now_best: "Mejor posición", now_sp: "Spotify / día (todas las canciones)", now_sales: "Ventas de primera semana", now_t_rank: "📈 Posiciones", now_t_play: "🎧 Reproducciones", now_t_sales: "💿 Ventas", now_t_subs: "👥 Seguidores", now_week: "semanal", now_trend: "Evolución de posiciones", now_daily: "Reproducciones diarias en Spotify",
@@ -1354,6 +1357,7 @@ window.shareIcons = (root) => {
       sales_days_src: "Ventas diarias: recopiladas por @koreansales_twt (Hanteo no publica ventas diarias pasadas) · Posiciones: lista diaria oficial de Hanteo", sales_wk_rank: "semanal #{n}",
     },
     id: {
+      cheer_now: "📊 Sekarang",
       kc_title: "🇰🇷 Tangga lagu Korea", kc_now: "Per pukul {h}:00 KST · ▲▼ dibanding kemarin (Circle: minggu lalu)", kc_counts: "Total putar & suka (Genie · Melon)", kc_out: "Tidak masuk tangga", kc_today_best: "hari ini #{n}", kc_genie: "Putar di Genie", kc_like: "Suka di Melon",
       kc_src: "Melon TOP100/HOT100/harian, Genie TOP200, Bugs, FLO dicek tiap jam · putar Genie & suka Melon sekali sehari · peringkat mingguan Circle digital/streaming ada di grafik di bawah",
       now_best: "Peringkat terbaik", now_sp: "Spotify / hari (semua lagu)", now_sales: "Penjualan minggu pertama", now_t_rank: "📈 Peringkat", now_t_play: "🎧 Jumlah putar", now_t_sales: "💿 Penjualan", now_t_subs: "👥 Pengikut", now_week: "mingguan", now_trend: "Tren peringkat", now_daily: "Putar harian Spotify",
@@ -1370,6 +1374,7 @@ window.shareIcons = (root) => {
       it_album: "album",
     },
     th: {
+      cheer_now: "📊 สถานะตอนนี้",
       kc_title: "🇰🇷 ชาร์ตเพลงเกาหลี", kc_now: "ณ {h}:00 น. (เวลาเกาหลี) · ▲▼ เทียบกับเมื่อวาน (Circle: สัปดาห์ก่อน)", kc_counts: "ยอดเล่นและยอดไลก์สะสม (Genie · Melon)", kc_out: "ไม่ติดชาร์ต", kc_today_best: "วันนี้สูงสุด #{n}", kc_genie: "ยอดเล่น Genie", kc_like: "ยอดไลก์ Melon",
       kc_src: "Melon TOP100/HOT100/รายวัน, Genie TOP200, Bugs, FLO เช็กทุกชั่วโมง · ยอดเล่น Genie และยอดไลก์ Melon วันละครั้ง · อันดับรายสัปดาห์ Circle ดิจิทัล/สตรีมมิ่ง ดูในกราฟด้านล่าง",
       now_best: "อันดับสูงสุด", now_sp: "Spotify ต่อวัน (ทุกเพลง)", now_sales: "ยอดขายสัปดาห์แรก", now_t_rank: "📈 อันดับชาร์ต", now_t_play: "🎧 ยอดเล่น", now_t_sales: "💿 ยอดขาย", now_t_subs: "👥 ผู้ติดตาม", now_week: "รายสัปดาห์", now_trend: "แนวโน้มอันดับ", now_daily: "ยอดเล่น Spotify รายวัน",
@@ -1385,6 +1390,7 @@ window.shareIcons = (root) => {
       sales_days_src: "ยอดขายรายวัน: รวบรวมโดย @koreansales_twt (Hanteo ไม่เปิดเผยยอดขายรายวันย้อนหลัง) · อันดับ: ชาร์ตรายวันทางการของ Hanteo", sales_wk_rank: "รายสัปดาห์ #{n}",
     },
     pt: {
+      cheer_now: "📊 Agora",
       kc_title: "🇰🇷 Paradas musicais coreanas", kc_now: "Às {h}h KST · ▲▼ em relação a ontem (Circle: semana passada)", kc_counts: "Plays e curtidas totais (Genie · Melon)", kc_out: "Fora da parada", kc_today_best: "hoje #{n}", kc_genie: "Plays no Genie", kc_like: "Curtidas no Melon",
       kc_src: "Melon TOP100/HOT100/diário, Genie TOP200, Bugs e FLO a cada hora · plays do Genie e curtidas do Melon uma vez por dia · posições semanais da Circle (digital e streaming) nos gráficos abaixo",
       now_best: "Melhor posição", now_sp: "Spotify / dia (todas as músicas)", now_sales: "Vendas da primeira semana", now_t_rank: "📈 Posições", now_t_play: "🎧 Plays", now_t_sales: "💿 Vendas", now_t_subs: "👥 Seguidores", now_week: "semanal", now_trend: "Evolução das posições", now_daily: "Plays diários no Spotify",
@@ -1400,6 +1406,7 @@ window.shareIcons = (root) => {
       sales_days_src: "Vendas diárias: compiladas por @koreansales_twt (o Hanteo não divulga vendas diárias passadas) · Posições: parada diária oficial do Hanteo", sales_wk_rank: "semanal #{n}",
     },
     fil: {
+      cheer_now: "📊 Ngayon",
       kc_title: "🇰🇷 Mga music chart sa Korea", kc_now: "As of {h}:00 KST · ▲▼ kumpara kahapon (Circle: noong nakaraang linggo)", kc_counts: "Kabuuang plays at likes (Genie · Melon)", kc_out: "Wala sa chart", kc_today_best: "ngayon #{n}", kc_genie: "Plays sa Genie", kc_like: "Likes sa Melon",
       kc_src: "Melon TOP100/HOT100/daily, Genie TOP200, Bugs, FLO tinitingnan kada oras · Genie plays at Melon likes isang beses sa isang araw · lingguhang ranggo ng Circle digital/streaming nasa mga graph sa ibaba",
       now_best: "Pinakamataas na ranggo", now_sp: "Spotify / araw (lahat ng kanta)", now_sales: "Benta sa unang linggo", now_t_rank: "📈 Ranggo sa chart", now_t_play: "🎧 Plays", now_t_sales: "💿 Benta", now_t_subs: "👥 Followers", now_week: "lingguhan", now_trend: "Galaw ng ranggo", now_daily: "Arawang plays sa Spotify",
@@ -1416,6 +1423,7 @@ window.shareIcons = (root) => {
       it_title: "Pandaigdigang iTunes chart", it_album: "album", it_peak: "pinakamataas #{n}",
     },
     vi: {
+      cheer_now: "📊 Tình hình hiện tại",
       kc_title: "🇰🇷 Bảng xếp hạng nhạc Hàn", kc_now: "Lúc {h}:00 giờ Hàn · ▲▼ so với hôm qua (Circle: tuần trước)", kc_counts: "Tổng lượt nghe & lượt thích (Genie · Melon)", kc_out: "Ngoài bảng xếp hạng", kc_today_best: "hôm nay #{n}", kc_genie: "Lượt nghe Genie", kc_like: "Lượt thích Melon",
       kc_src: "Melon TOP100/HOT100/ngày, Genie TOP200, Bugs, FLO cập nhật mỗi giờ · lượt nghe Genie và lượt thích Melon mỗi ngày một lần · thứ hạng tuần Circle digital/streaming ở biểu đồ bên dưới",
       now_best: "Hạng cao nhất", now_sp: "Spotify / ngày (tất cả bài)", now_sales: "Doanh số tuần đầu", now_t_rank: "📈 Thứ hạng", now_t_play: "🎧 Lượt nghe", now_t_sales: "💿 Doanh số", now_t_subs: "👥 Người theo dõi", now_week: "tuần", now_trend: "Diễn biến thứ hạng", now_daily: "Lượt nghe Spotify mỗi ngày",
