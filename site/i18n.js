@@ -1490,3 +1490,9 @@ window.shareIcons = (root) => {
   const V = {"ko": "놀이터", "en": "Play", "ja": "あそび場", "zh": "游乐场", "es": "Juegos", "id": "Main", "th": "เล่นเกม", "pt": "Jogos", "fil": "Laro", "vi": "Trò chơi"};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l]["tab.play"] = v;
 })();
+
+// ☰ 더보기 정리: 메뉴 / 설정·기타
+(() => {
+  const V = {"ko": {"more_h_menu": "메뉴", "more_h_set": "설정 · 기타", "more_lang": "언어"}, "en": {"more_h_menu": "Menu", "more_h_set": "Settings & more", "more_lang": "Language"}, "ja": {"more_h_menu": "メニュー", "more_h_set": "設定・その他", "more_lang": "言語"}, "zh": {"more_h_menu": "菜单", "more_h_set": "设置 · 其他", "more_lang": "语言"}, "es": {"more_h_menu": "Menú", "more_h_set": "Ajustes y más", "more_lang": "Idioma"}, "id": {"more_h_menu": "Menu", "more_h_set": "Pengaturan & lainnya", "more_lang": "Bahasa"}, "th": {"more_h_menu": "เมนู", "more_h_set": "ตั้งค่า · อื่น ๆ", "more_lang": "ภาษา"}, "pt": {"more_h_menu": "Menu", "more_h_set": "Ajustes e mais", "more_lang": "Idioma"}, "fil": {"more_h_menu": "Menu", "more_h_set": "Settings at iba pa", "more_lang": "Wika"}, "vi": {"more_h_menu": "Menu", "more_h_set": "Cài đặt · khác", "more_lang": "Ngôn ngữ"}};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
+})();
