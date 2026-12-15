@@ -1,0 +1,49 @@
+10	A2Opics	A2O PICS	blue	815	
+7	tai_wolfie	74TAI	blue	596	
+5	imbcenews	iMBC연예	blue	37827	
+5	zethanze	z🎻	blue	8628	
+4	gakuphoria	樂々	blue	2389	
+3	solstice_hz0621	하지🐾	blue	1048	
+3	MLmoonlight_407	Moonlight_407	blue	923	
+3	soraskynuna	소라노오네쨩	blue	857	
+3	forte_zet	𝗳𝗼𝗿𝘁𝗲.	blue	3183	
+3	yangdo891	이름이	blue	174	
+3	bybamonly	bybamonly ⋆౨ৎ˚⟡	blue	171	
+3	chixiitai	jla	blue	427	
+2	Shimjangi9	AllAlu-o-	blue	23	
+2	inmar_ayden	inmar27.	blue	505	
+2	ZAI_nyangi12	냥이🐱	blue	1278	
+2	neonfansign	네온 팬싸컷 (메트 확인)	blue	1063	
+2	Zeuvvi_0329	laVague	blue	168	
+2	Barley060	보리🌾	blue	1157	
+2	Timeless_0809	𝐓𝐢𝐦𝐞𝐥𝐞𝐬𝐬.	blue	1346	
+2	applefscut	사과 팬싸컷	blue	2877	
+2	shiroiine	◞una✩︎	blue	227	
+2	Twilight__0730	Twilight	blue	385	
+2	dearlylu	Avery	blue	525	
+2	kuuzyie	kuuzyie	blue	167	
+2	thisishwdi	THIS IS.	blue	994	
+1	mondleincamine	돌아온 카민님	blue	491	
+1	dearseewon	ᴅᴏᴜʙʟᴇ ʜᴇᴀᴛ!!	blue	1005	
+1	Celune_JUNE	Celune	blue	240	
+1	uniseoha	seohaya	blue	368	
+1	LiIyhzt7	🐶LiLyhzt🐰	blue	681	
+1	VickyLam94	SUGAR🍬	blue	307	
+1	quanty200	quanty✈️✈️	blue	940	
+1	happydaridari_	대리찍사 마들렌	blue	1394	
+1	seoulstage	ソウルステージ	blue	5927	
+1	SouLite1012	수양딸	blue	614	
+1	geumkeut	niel	blue	754	
+1	ololriri	🩵olol ₌᳐･֊･₌᳐੭🩵	blue	170	
+1	showkpop_live	SHOW K-POP	blue	2874	known
+1	bansokono	🩹	blue	49	
+1	krkpopservice	JANE korean bank transfer/kpop proxy service	blue	1923	
+1	Alure0807	🥺	blue	427	
+1	Echo_TEO	ECHO	blue	751	
+1	Dicon_korea	KoreaDispatch	blue	201989	
+1	june20091109	𝐣𝐮𝐯𝐞𝐧.	blue	447	
+1	ishkpopvotes	Ishkpopvotes	blue	13465	
+1	taime0809	𝙩𝙖𝙞𝙢𝙚	blue	2050	
+1	1nOnly_106	1n'Only	blue	436	
+
+status 200 count 100
