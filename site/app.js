@@ -261,7 +261,7 @@ if ("serviceWorker" in navigator) {
   const kstDate = (s) => new Date(`${s.replace(" ", "T")}${s.length > 10 ? ":00" : "T00:00:00"}+09:00`); // "YYYY-MM-DD[ HH:MM]" KST
 
   // ---------- 탭 ----------
-  const tabs = ["overview", "notice", "cheer", "members", "videos", "guide", "community"];  // 투표·콜라보는 응원 탭, MV는 영상 탭 안으로 합침
+  const tabs = ["overview", "notice", "cheer", "members", "videos", "guide", "community", "play"];  // 투표·콜라보는 응원 탭, MV는 영상 탭 안으로 합침
   const drawn = new Set();
   let firstShow = true;  // 처음 열 때 자동으로 뜨는 한눈에 탭은 '본 탭'으로 안 셈 (주소에 #탭이 있으면 셈)
   const drawers = {};
@@ -285,9 +285,20 @@ if ("serviceWorker" in navigator) {
     if (head === "shops") setTimeout(() => $("shopHome")?.scrollIntoView({ behavior: "smooth" }), 80);  // 한눈에 '음반 구매처' 링크 → 응원 탭
     const SEC = { vote: "votesSec", collab: "collabSec", mv: "mvSec", radio: "radioSec", shows: "showSchedSec" };  // 예전 탭 주소 → 합친 탭의 그 칸으로
     if (SEC[head]) setTimeout(() => $(SEC[head])?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    if (cur === "play") {  // 놀이터 탭: 처음 열 때 play.html 불러옴 (#play/typing → 그 게임)
+      const f = $("playFrame"), g = route()[1] || "";
+      if (f && !f.src) f.src = `play.html?embed=1&lang=${LANG}${g ? "#" + encodeURIComponent(g) : ""}`;
+    }
     if (head === "fancams") setTimeout(() => $("fancamSec")?.scrollIntoView({ behavior: "smooth" }), 80);  // 예전 #fancams 링크 → 영상 탭 직캠 칸
   }
   window.addEventListener("hashchange", () => { showTab(); openRoute(); });
+  // 놀이터(iframe) → 높이 맞추기 · 게임 바꾸면 놀이터 맨 위로
+  window.addEventListener("message", (e) => {
+    const f = $("playFrame");
+    if (!f || e.source !== f.contentWindow || !e.data) return;
+    if (e.data.plH) f.style.height = Math.ceil(e.data.plH) + "px";
+    if (e.data.plTop) { const y = f.getBoundingClientRect().top + window.scrollY - 70; if (window.scrollY > y) window.scrollTo({ top: Math.max(0, y) }); }
+  });
   let openRoute = () => {};
   const SITE = location.href.split("#")[0];
   const shareLink = (hash) => { const u = new URL(SITE); u.searchParams.set("src", "share"); return `${u.href}#${hash.split("/").map(encodeURIComponent).join("/")}`; };  // 공유한 링크로 들어오면 '공유 링크'로 셈
@@ -4064,21 +4075,31 @@ if ("serviceWorker" in navigator) {
     const more = $("moreDlg");
     const go = (h) => { more.close(); location.hash = h; window.scrollTo({ top: 0 }); };
     const item = (ico, label, fn) => { const b = el("button", { type: "button", class: "more-item" }, el("span", { class: "mi-ico" }, ico), el("span", {}, label)); b.onclick = fn; return b; };
+    // 설정 줄: 아이콘 · 이름 · (오른쪽 값) ›
+    const row = (ico, label, fn, val) => { const b = el("button", { type: "button", class: "more-row" }, el("span", { class: "mi-ico" }, ico), el("span", { class: "mr-l" }, label), val ? el("span", { class: "mr-v" }, val) : null, el("span", { class: "mr-go", "aria-hidden": "true" }, "›")); b.onclick = fn; return b; };
     const fresh = $("noticeTab").querySelector(".tab-dot");
+    const langs = () => $("moreList").replaceChildren(el("div", { class: "more-rows" }, ...LANGS.map((l) => row(l === LANG ? "✓" : "", window.I18N[l].lang, () => {
+      try { localStorage.setItem("lang", l); } catch (_) { /* 무시 */ }
+      location.reload();
+    }))));
+    // 메뉴(다른 화면으로 가기) 6칸 + 설정·기타 줄 목록
     $("moreList").replaceChildren(
-      item("🗳", t("tab.vote"), () => go("vote")),
-      item("📢", t("tab.notice"), () => go("notice")),
-      item("📅", t("calendar"), () => { go("notice"); setTimeout(() => $("calendarSec")?.scrollIntoView({ behavior: "smooth" }), 80); }), item("🎬", t("tab.mv"), () => go("mv")),
-      item("🔰", t("tab.guide"), () => go("guide")),
-      item("🤝", t("tab.collab"), () => go("collab")),
-      item("🔔", t("push_btn"), () => { more.close(); $("pushBtn").click(); }),
-      item("🎨", t("hs_title"), () => { more.close(); openHomeStyle(); }),
-      item("☕", t("donate_title"), () => { more.close(); openDonate(); }),
-      ...(!$("installBtn").hidden ? [item("📱", t("install"), () => { more.close(); $("installBtn").click(); })] : []),
-      item("🌐", t("lang"), () => $("moreList").replaceChildren(...LANGS.map((l) => item(l === LANG ? "✓" : "", window.I18N[l].lang, () => {
-        try { localStorage.setItem("lang", l); } catch (_) { /* 무시 */ }
-        location.reload();
-      })))));
+      el("h3", { class: "more-h" }, t("more_h_menu")),
+      el("div", { class: "more-grid" },
+        item("📢", t("tab.notice"), () => go("notice")),
+        item("🔰", t("tab.guide"), () => go("guide")),
+        item("🎮", t("tab.play"), () => go("play")),
+        item("🗳", t("tab.vote"), () => go("vote")),
+        item("🤝", t("tab.collab"), () => go("collab")),
+        item("🎬", t("tab.mv"), () => go("mv"))),
+      el("h3", { class: "more-h" }, t("more_h_set")),
+      el("div", { class: "more-rows" },
+        row("🔔", t("push_btn"), () => { more.close(); $("pushBtn").click(); }),
+        row("📅", t("calendar"), () => { go("notice"); setTimeout(() => $("calendarSec")?.scrollIntoView({ behavior: "smooth" }), 80); }),
+        row("🎨", t("hs_title"), () => { more.close(); openHomeStyle(); }),
+        row("🌐", t("more_lang"), langs, window.I18N[LANG].lang),
+        ...(!$("installBtn").hidden ? [row("📱", t("install"), () => { more.close(); $("installBtn").click(); })] : []),
+        row("☕", t("donate_title"), () => { more.close(); openDonate(); })));
     if (fresh) $("tabMore").append(el("span", { class: "tab-dot" }, fresh.textContent));
     $("tabMore").onclick = (e) => { e.preventDefault(); more.showModal(); };
     $("moreClose").onclick = () => more.close();
@@ -4204,7 +4225,7 @@ if ("serviceWorker" in navigator) {
   {
     const tabs = $("tabs");
     if (tabs && !tabs.querySelector(".side-brand")) {
-      const IC = { overview: "🏠", notice: "📢", cheer: "💜", members: "👥", videos: "🎬", guide: "📖", community: "💬" };
+      const IC = { overview: "🏠", notice: "📢", cheer: "💜", members: "👥", videos: "🎬", guide: "📖", community: "💬", play: "🎮" };
       tabs.querySelectorAll(":scope > a").forEach((a) => { const k = (a.getAttribute("href") || "").slice(1); if (IC[k]) a.prepend(el("span", { class: "side-ic", "aria-hidden": "true" }, IC[k])); });
       tabs.prepend(el("a", { class: "side-brand", href: "#overview" }, "SOUL ", el("b", {}, "Tracker")));
     }

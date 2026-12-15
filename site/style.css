@@ -1004,6 +1004,15 @@ h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 /* 하단 탭바·더보기 (휴대폰) */
 .tabbar { display: none; }
 .sheet .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 4px 0 8px; }
+.sheet .more-h { margin: 6px 2px 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.sheet .more-h ~ .more-h { margin-top: 10px; }
+.more-rows { display: grid; border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; margin-bottom: 8px; }
+.more-row { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+.more-row:first-child { border-top: 0; }
+.more-row .mi-ico { width: 24px; text-align: center; font-size: 19px; }
+.more-row .mr-l { flex: 1; }
+.more-row .mr-v { color: var(--muted); font-size: 13.5px; font-weight: 500; }
+.more-row .mr-go { color: var(--muted); font-size: 18px; }
 .more-item { display: grid; justify-items: center; gap: 6px; padding: 14px 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--card);
   color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .more-item .mi-ico { font-size: 24px; }
@@ -1824,3 +1833,6 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 .ss-row .vote-links { margin-top: 6px; }
 .ss-past summary { cursor: pointer; color: var(--muted); padding: 4px 0; }
 .ss-past .ss-row { margin-top: 8px; opacity: .85; }
+
+/* 놀이터 탭 (play.html을 iframe으로) */
+.play-frame { display: block; width: 100%; height: 900px; border: 0; background: transparent; }

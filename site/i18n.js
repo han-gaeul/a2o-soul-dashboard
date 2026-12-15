@@ -1484,3 +1484,15 @@ window.shareIcons = (root) => {
   const V = {"ko": {"ty_rule": "다 맞혀야 끝나요. 틀린 답을 확정(Enter)하거나 넘긴 문제는 섞여서 뒤에 다시 나와요.", "ty_missed": "틀리거나 넘긴 것 {n}번"}, "en": {"ty_rule": "It ends when you get them all. Wrong answers (Enter) and skipped ones come back later.", "ty_missed": "Wrong or skipped {n} times"}, "ja": {"ty_rule": "全問正解で終わり。間違えて確定（Enter）したりスキップした問題は後でまた出ます。", "ty_missed": "間違い・スキップ {n}回"}, "zh": {"ty_rule": "全部答对才结束。答错确认（Enter）或跳过的题会打乱后再出现。", "ty_missed": "答错或跳过 {n} 次"}, "es": {"ty_rule": "Termina cuando aciertas todas. Las fallidas (Enter) o saltadas vuelven a salir más tarde.", "ty_missed": "Fallos o saltos: {n}"}, "id": {"ty_rule": "Selesai kalau semua benar. Jawaban salah (Enter) atau yang dilewati akan muncul lagi nanti.", "ty_missed": "Salah atau dilewati {n}x"}, "th": {"ty_rule": "ต้องตอบถูกทั้งหมดจึงจะจบ ข้อที่ตอบผิด (Enter) หรือข้ามจะกลับมาอีกทีหลัง", "ty_missed": "ผิดหรือข้าม {n} ครั้ง"}, "pt": {"ty_rule": "Termina quando você acerta todas. As erradas (Enter) ou puladas voltam depois.", "ty_missed": "Erros ou pulos: {n}"}, "fil": {"ty_rule": "Matatapos kapag tama lahat. Babalik mamaya ang maling sagot (Enter) o nilaktawan.", "ty_missed": "Mali o nilaktawan {n} beses"}, "vi": {"ty_rule": "Phải đúng hết mới xong. Câu sai (Enter) hoặc bỏ qua sẽ xuất hiện lại sau.", "ty_missed": "Sai hoặc bỏ qua {n} lần"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+
+// 🎮 놀이터 탭
+(() => {
+  const V = {"ko": "놀이터", "en": "Play", "ja": "あそび場", "zh": "游乐场", "es": "Juegos", "id": "Main", "th": "เล่นเกม", "pt": "Jogos", "fil": "Laro", "vi": "Trò chơi"};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l]["tab.play"] = v;
+})();
+
+// ☰ 더보기 정리: 메뉴 / 설정·기타
+(() => {
+  const V = {"ko": {"more_h_menu": "메뉴", "more_h_set": "설정 · 기타", "more_lang": "언어"}, "en": {"more_h_menu": "Menu", "more_h_set": "Settings & more", "more_lang": "Language"}, "ja": {"more_h_menu": "メニュー", "more_h_set": "設定・その他", "more_lang": "言語"}, "zh": {"more_h_menu": "菜单", "more_h_set": "设置 · 其他", "more_lang": "语言"}, "es": {"more_h_menu": "Menú", "more_h_set": "Ajustes y más", "more_lang": "Idioma"}, "id": {"more_h_menu": "Menu", "more_h_set": "Pengaturan & lainnya", "more_lang": "Bahasa"}, "th": {"more_h_menu": "เมนู", "more_h_set": "ตั้งค่า · อื่น ๆ", "more_lang": "ภาษา"}, "pt": {"more_h_menu": "Menu", "more_h_set": "Ajustes e mais", "more_lang": "Idioma"}, "fil": {"more_h_menu": "Menu", "more_h_set": "Settings at iba pa", "more_lang": "Wika"}, "vi": {"more_h_menu": "Menu", "more_h_set": "Cài đặt · khác", "more_lang": "Ngôn ngữ"}};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
+})();
