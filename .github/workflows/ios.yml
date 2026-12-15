@@ -23,6 +23,8 @@ jobs:
         with: { node-version: 24 }
       - run: npm ci --no-audit --no-fund
       - run: npx cap sync ios
+      - name: 홈 화면 위젯 붙이기
+        run: (gem list -i xcodeproj >/dev/null || gem install --user-install xcodeproj) && ruby tools/add_widget.rb
       - run: xcodebuild -version
       - name: 시뮬레이터용 빌드 (서명 없음)
         if: ${{ !inputs.upload }}
