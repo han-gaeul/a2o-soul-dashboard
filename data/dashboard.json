@@ -5911,10 +5911,16 @@
    "댄인닼": "Dancing in the Dark",
    "슈퍼스타": "SUPERSTAR"
   },
-  "photocard_credit": {
-   "label": "@soultemplates",
-   "url": "https://x.com/soultemplates"
-  },
+  "photocard_credit": [
+   {
+    "label": "@soultemplates",
+    "url": "https://x.com/soultemplates"
+   },
+   {
+    "label": "@soMUMUXIra",
+    "url": "https://x.com/soMUMUXIra/status/2132814986011725833"
+   }
+  ],
   "photocard_order": [
    "앨범",
    "예판 특전",
@@ -14060,6 +14066,60 @@
    "version": "예판 특전"
   },
   {
+   "label": "KakaoTalk",
+   "member": "MOON",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_MOON.webp",
+   "version": "예판 특전"
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "SEOHA",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_SEOHA.webp",
+   "version": "예판 특전"
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "TEO",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_TEO.webp",
+   "version": "예판 특전"
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "JUNE",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_JUNE.webp",
+   "version": "예판 특전"
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "HANSUNG",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_HANSUNG.webp",
+   "version": "예판 특전"
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "SEE-ONE",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_SEE-ONE.webp",
+   "version": "예판 특전"
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "ALURE",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_ALURE.webp",
+   "version": "예판 특전"
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "TAI",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_TAI.webp",
+   "version": "예판 특전"
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "ZET",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_ZET.webp",
+   "version": "예판 특전"
+  },
+  {
    "label": "Makestar A (Photobook)",
    "member": "MOON",
    "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_Makestar%20A%20%28Photobook%29_MOON.webp",
@@ -15051,14 +15111,86 @@
   },
   {
    "label": "Apple Music 2차 (Fansign)",
+   "member": "MOON",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_MOON.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
+   "member": "SORA",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_SORA.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
+   "member": "SEOHA",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_SEOHA.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
+   "member": "TEO",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_TEO.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
    "member": "GAKU",
    "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_GAKU.webp",
    "version": "팬사인·영통"
   },
   {
    "label": "Apple Music 2차 (Fansign)",
+   "member": "JUNE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_JUNE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
+   "member": "HANSUNG",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_HANSUNG.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
+   "member": "LUCIEN",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_LUCIEN.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
+   "member": "SEE-ONE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_SEE-ONE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
+   "member": "ALURE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_ALURE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
+   "member": "TAI",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_TAI.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
+   "member": "SONO",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_SONO.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
    "member": "ZAI",
    "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_ZAI.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Apple Music 2차 (Fansign)",
+   "member": "AYDEN",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Apple%20Music%202%EC%B0%A8%20%28Fansign%29_AYDEN.webp",
    "version": "팬사인·영통"
   },
   {
@@ -15119,6 +15251,48 @@
    "label": "Jumpup (Fansign)",
    "member": "ZET",
    "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Fansign%29_ZET.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Jumpup 1차 (Fansign)",
+   "member": "JUNE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%201%EC%B0%A8%20%28Fansign%29_JUNE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Jumpup 1차 (Fansign)",
+   "member": "HANSUNG",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%201%EC%B0%A8%20%28Fansign%29_HANSUNG.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Jumpup 1차 (Fansign)",
+   "member": "LUCIEN",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%201%EC%B0%A8%20%28Fansign%29_LUCIEN.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Jumpup 1차 (Fansign)",
+   "member": "SEE-ONE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%201%EC%B0%A8%20%28Fansign%29_SEE-ONE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Jumpup 1차 (Fansign)",
+   "member": "ALURE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%201%EC%B0%A8%20%28Fansign%29_ALURE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Jumpup 1차 (Fansign)",
+   "member": "TAI",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%201%EC%B0%A8%20%28Fansign%29_TAI.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Jumpup 1차 (Fansign)",
+   "member": "ZET",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%201%EC%B0%A8%20%28Fansign%29_ZET.webp",
    "version": "팬사인·영통"
   },
   {
@@ -15212,6 +15386,90 @@
    "version": "팬사인·영통"
   },
   {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "MOON",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_MOON.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "SORA",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_SORA.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "SEOHA",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_SEOHA.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "TEO",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_TEO.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "GAKU",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_GAKU.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "JUNE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_JUNE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "HANSUNG",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_HANSUNG.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "LUCIEN",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_LUCIEN.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "SEE-ONE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_SEE-ONE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "ALURE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_ALURE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "TAI",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_TAI.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "SONO",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_SONO.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "ZAI",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_ZAI.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Makestar 2차 (Fansign)",
+   "member": "ZET",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Makestar%202%EC%B0%A8%20%28Fansign%29_ZET.webp",
+   "version": "팬사인·영통"
+  },
+  {
    "label": "Mnet (Videocall·Fansign)",
    "member": "MOON",
    "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Mnet%20%28Videocall%C2%B7Fansign%29_MOON.webp",
@@ -15299,6 +15557,36 @@
    "label": "Mnet (Videocall·Fansign)",
    "member": "ZET",
    "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Mnet%20%28Videocall%C2%B7Fansign%29_ZET.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Mnet 2차 (Fansign)",
+   "member": "GAKU",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Mnet%202%EC%B0%A8%20%28Fansign%29_GAKU.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Mnet 2차 (Fansign)",
+   "member": "SEE-ONE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Mnet%202%EC%B0%A8%20%28Fansign%29_SEE-ONE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Mnet 2차 (Fansign)",
+   "member": "ALURE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Mnet%202%EC%B0%A8%20%28Fansign%29_ALURE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Mnet 2차 (Fansign)",
+   "member": "ZAI",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Mnet%202%EC%B0%A8%20%28Fansign%29_ZAI.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Mnet 2차 (Fansign)",
+   "member": "AYDEN",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Mnet%202%EC%B0%A8%20%28Fansign%29_AYDEN.webp",
    "version": "팬사인·영통"
   },
   {
@@ -15393,8 +15681,50 @@
   },
   {
    "label": "Withmuu (Fansign)",
+   "member": "MOON",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Withmuu%20%28Fansign%29_MOON.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Withmuu (Fansign)",
+   "member": "JUNE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Withmuu%20%28Fansign%29_JUNE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Withmuu (Fansign)",
+   "member": "HANSUNG",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Withmuu%20%28Fansign%29_HANSUNG.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Withmuu (Fansign)",
+   "member": "SEE-ONE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Withmuu%20%28Fansign%29_SEE-ONE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Withmuu (Fansign)",
+   "member": "ALURE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Withmuu%20%28Fansign%29_ALURE.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Withmuu (Fansign)",
+   "member": "TAI",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Withmuu%20%28Fansign%29_TAI.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Withmuu (Fansign)",
    "member": "ZAI",
    "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Withmuu%20%28Fansign%29_ZAI.webp",
+   "version": "팬사인·영통"
+  },
+  {
+   "label": "Withmuu (Fansign)",
+   "member": "AYDEN",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Withmuu%20%28Fansign%29_AYDEN.webp",
    "version": "팬사인·영통"
   },
   {
