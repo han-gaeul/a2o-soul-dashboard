@@ -133,13 +133,14 @@ def search_candidates(state):
     # X 비용 아끼기: 템플릿 확인은 3시간마다, 이 검색은 12시간마다만 (하루 2번)
     from datetime import datetime, timedelta, timezone
     now = datetime.now(timezone.utc)
-    if state.get("search_at") and now - datetime.fromisoformat(state["search_at"]) < timedelta(hours=11, minutes=50):
+    if state.get("search_v") == 5 and state.get("search_at") and now - datetime.fromisoformat(state["search_at"]) < timedelta(hours=11, minutes=50):
         print("[포카 검색] 12시간 안 지나서 건너뜀")
         return None
     state["search_at"] = now.isoformat(timespec="minutes")
-    deep = state.get("search_v") != 4  # 4: 일반 계정 사진 자동 자르기 시작 — 7일치 한 번 다시 (묶음마다 최대 200개)
+    deep = state.get("search_v") != 5  # 5: 양도 글·판매처 모르는 카드도 넣기 시작 — 7일치 한 번 다시 (묶음마다 최대 200개)
     if deep:
         state.pop("search_since", None)
+        state["auto_seen"] = []  # 예전에 양도 글이라 건너뛴 글도 다시 봄
     found = {}
     for i, q in enumerate(SEARCHES):
         key = f"search_since_{i}"
@@ -153,7 +154,7 @@ def search_candidates(state):
             state[key] = max(got, key=lambda p: int(p["tweet_id"]))["tweet_id"]
         for p in got:
             found.setdefault(p["tweet_id"], p)
-    state["search_v"] = 4
+    state["search_v"] = 5
     posts = sorted(found.values(), key=lambda p: int(p["tweet_id"]), reverse=True)
     posts = [p for p in posts if p.get("images")]
     print(f"[포카 검색] 후보 {len(posts)}개")

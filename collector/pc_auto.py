@@ -46,15 +46,13 @@ def banned(caption):
 
 
 def label_from(caption):
-    """글 내용 → (버전, 판매처) — 판매처가 하나로 정해질 때만. 못 정하면 None"""
+    """글 내용 → (버전, 판매처). 판매처·종류를 못 정하면 '기타'·'미분류'로 (사이트에 없는 카드는 일단 넣고 PR에서 이름만 고침)"""
     c = caption or ""
     stores = {lab for pat, lab in STORE_WORDS if re.search(pat, c, re.I)}
-    if len(stores) != 1:
-        return None
     kind = next((v for pat, v in KIND_WORDS if re.search(pat, c, re.I)), None)
-    if not kind:
-        return None
-    return kind, stores.pop()
+    if len(stores) != 1:
+        return (kind or "기타"), "미분류"
+    return (kind or "기타"), stores.pop()
 
 
 def _order(pts):
@@ -210,10 +208,10 @@ def process(posts, state):
         if banned(cap):
             print(f"[포카 자동] 금지 문구 — 건너뜀 {p['permalink']}")
             continue
-        if PRICE.search(cap) or SALE.search(cap):  # 가격·양도 글은 사진에도 가격을 써 둔 경우가 많아서
-            print(f"[포카 자동] 가격·양도 글 — 건너뜀 {p['permalink']}")
-            continue
-        lab = label_from(cap)
+        # 가격·양도 글도 봄 (새 카드 사진이 제일 많이 올라오는 곳) — 대신 가격을 써 둔 카드는 카드마다 거름(has_price_mark),
+        # 판매처는 글로 못 정하는 경우가 많아서 '미분류'로
+        sale = bool(PRICE.search(cap) or SALE.search(cap))
+        lab = label_from(cap) if not sale else (label_from(cap)[0], "미분류")
         for url in p["images"][:4]:
             try:
                 raw = requests.get(url + "?name=orig", timeout=30).content
@@ -232,9 +230,6 @@ def process(posts, state):
                 have = by_member.setdefault(member, [])
                 if _dupe(pil, fp, have):
                     continue  # 이미 있는 카드
-                if not lab:
-                    print(f"[포카 자동] 새 카드 같지만 판매처·종류를 못 정함 ({member}) {p['permalink']}")
-                    continue
                 version, store = lab
                 name = f"{version}_{store}_{member}.webp"
                 n = 2
