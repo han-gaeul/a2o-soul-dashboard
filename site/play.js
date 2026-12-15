@@ -205,6 +205,23 @@
       const o = oc.getContext("2d"); o.drawImage(img, 0, 0, W, H);
       try { SRC = o.getImageData(0, 0, W, H).data; } catch (_) { SRC = null; }
     };
+    // 끌리는 정도 f(점): 볼 가운데 1 → 멀어질수록 0, 코·입 가운데는 0
+    const fall = (px, py, k2) => {
+      const rx = px - g.x, ry = py - g.y;
+      let f = Math.exp(-(rx * rx + ry * ry) * k2);
+      if (g.nose) { const nd = Math.hypot(px - g.nose[0], py - g.nose[1]), t2 = (nd - g.np) / g.np; f *= t2 <= 0 ? 0 : t2 >= 1 ? 1 : t2 * t2 * (3 - 2 * t2); }
+      return f;
+    };
+    // 접히지 않는 한계: 당기는 방향으로 f가 줄어드는 기울기 × 거리 < 1 이어야 사진이 겹쳐 동그란 자국이 안 생김
+    let GR = [];
+    const gradGrid = () => {
+      const k2 = 1 / (2 * g.sig * g.sig), st = g.sig / 8, R = g.sig * 3; GR = [];
+      for (let y = g.y - R; y <= g.y + R; y += st) for (let x = g.x - R; x <= g.x + R; x += st) {
+        const gx = fall(x + 0.5, y, k2) - fall(x - 0.5, y, k2), gy = fall(x, y + 0.5, k2) - fall(x, y - 0.5, k2);
+        if (gx * gx + gy * gy > 1e-8) GR.push(gx, gy);
+      }
+    };
+    const safeLen = (ux, uy) => { let m = 0; for (let i = 0; i < GR.length; i += 2) { const v = -(ux * GR[i] + uy * GR[i + 1]); if (v > m) m = v; } return m > 0 ? 0.8 / m : Infinity; };
     const render = () => {
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
       if (!img || !img.complete) return;
@@ -220,12 +237,13 @@
       for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
         const qx = x0 + x, qy = y0 + y;
         // 잡은 점 둘레를 손가락 쪽으로 부드럽게 끌어당김 (앞으로 미는 변형을 거꾸로 풀어서 — 3번 반복하면 충분히 맞음)
-        let px = qx, py = qy, f = 0;
-        for (let it = 0; it < 5; it++) {
-          const rx = px - g.x, ry = py - g.y;
-          f = Math.exp(-(rx * rx + ry * ry) * k2);
-          if (g.nose) { const nd = Math.hypot(px - g.nose[0], py - g.nose[1]), t2 = (nd - g.np) / g.np; f *= t2 <= 0 ? 0 : t2 >= 1 ? 1 : t2 * t2 * (3 - 2 * t2); }  // 코·입 가운데는 안 움직이게
-          px = qx - d[0] * f; py = qy - d[1] * f;
+        // 원본 = q - d·s, s = f(q - d·s) 를 이분법으로 풂 (그냥 반복하면 코 옆에서 값이 튀어 동그란 자국이 생김)
+        let f = 0;
+        for (let it = 0; it < 4; it++) f = fall(qx - d[0] * f, qy - d[1] * f, k2);
+        if (Math.abs(f - fall(qx - d[0] * f, qy - d[1] * f, k2)) > 0.002) {  // 안 맞은 곳만 이분법
+          let lo = 0, hi = 1;
+          for (let it = 0; it < 14; it++) { const m = (lo + hi) / 2; if (m < fall(qx - d[0] * m, qy - d[1] * m, k2)) lo = m; else hi = m; }
+          f = (lo + hi) / 2;
         }
         let sx = qx - d[0] * f, sy = qy - d[1] * f;
         sx = sx < 0 ? 0 : sx > W - 1.001 ? W - 1.001 : sx; sy = sy < 0 ? 0 : sy > H - 1.001 ? H - 1.001 : sy;
@@ -237,6 +255,7 @@
     const toCv = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
     const springLoop = () => {
       v[0] = (v[0] - d[0] * 0.2) * 0.82; v[1] = (v[1] - d[1] * 0.2) * 0.82; d[0] += v[0]; d[1] += v[1];
+      const dl = Math.hypot(d[0], d[1]); if (g && dl > 0.5) { const sl = safeLen(d[0] / dl, d[1] / dl); if (dl > sl) { d[0] *= sl / dl; d[1] *= sl / dl; } }  // 되돌아올 때 반대로 튀어도 안 접히게
       render();
       if (!down && Math.abs(d[0]) + Math.abs(d[1]) + Math.abs(v[0]) + Math.abs(v[1]) > 0.4) raf = requestAnimationFrame(springLoop);
       else if (!down) { d = [0, 0]; render(); }
@@ -261,7 +280,7 @@
         // 범위는 조금 넓게, 최대로 늘어나는 거리는 범위보다 짧게 → 한 점이 길게 번져 밋밋한 빈 면이 생기지 않음
         g = { x: near[0], y: near[1], sig: E * 0.36, max: E * 0.36 * 1.1, nose: [ck.n[0] * W, ck.n[1] * H], np: E * 0.42 };
       } else g = { x, y, sig: SIG, max: MAXD };
-      d = [0, 0]; v = [0, 0]; render();
+      g.cur = 0; gradGrid(); d = [0, 0]; v = [0, 0]; render();
       down = true; t0 = Date.now(); holdSaid = new Set(); pid = e.pointerId;
       cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
       const now = Date.now();
@@ -275,10 +294,13 @@
       const [x, y] = toCv(e);
       let dx = x - g.x, dy = y - g.y;
       const len = Math.hypot(dx, dy);
-      if (len > 1) { const k = (g.max * Math.tanh(len / g.max)) / len; dx *= k; dy *= k; }  // 멀리 갈수록 덜 늘어남
+      if (len > 1) {
+        const ux = dx / len, uy = dy / len, mx = Math.min(g.max, safeLen(ux, uy)), l = mx * Math.tanh(len / mx);  // 멀리 갈수록 덜 늘어남, 접히기 전에 멈춤
+        dx = ux * l; dy = uy * l; g.cur = mx;
+      }
       d = [dx, dy]; render();
-      if (Math.hypot(dx, dy) > g.max * 0.85) say("far");
-      if (dy < -g.max * 0.75) say("up");
+      if (Math.hypot(dx, dy) > (g.cur || g.max) * 0.85) say("far");
+      if (dy < -(g.cur || g.max) * 0.75) say("up");
       const sign = Math.sign(x - lastX);
       if (sign && Math.abs(x - lastX) > 10) { const now = Date.now(); if (!flips.length || flips[flips.length - 1].s !== sign) flips.push({ s: sign, at: now }); flips = flips.filter((f) => now - f.at < 1200); if (flips.length >= 6) { say("shake"); flips = []; } }
       lastX = x;
