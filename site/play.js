@@ -626,7 +626,7 @@
       const prev = el("img", { class: "sh-prev", alt: "" });
       const note = el("p", { class: "muted small sh-note" });
       // 카드에 넣을 한마디 (선택) — 비우면 자동 문구만
-      const inp = el("input", { class: "rk-in sh-msg", maxlength: "24", placeholder: t("sh_msg_ph"), value: store.get("sh_msg_" + o.game, "") });
+      const inp = el("input", { class: "rk-in sh-msg", maxlength: "24", placeholder: t("sh_msg_ph") });  // 창 열 때마다 빈칸
       const btn = (ic, label, fn) => Object.assign(el("button", { type: "button", class: "sh-btn" }, el("span", { class: "sh-ic" }, ic), el("span", {}, label)), { onclick: fn });
       d.replaceChildren(el("div", { class: "sh-head" }, el("b", {}, t("sh_title")), Object.assign(el("button", { type: "button", class: "sh-x", "aria-label": "✕" }, "✕"), { onclick: () => d.close() })),
         prev, inp, el("div", { class: "sh-grid", id: "shGrid" }), note);
@@ -650,9 +650,9 @@
           .then((r) => (r.ok ? r.json() : {})).then((j) => j.url || url).catch(() => url);
       };
       let deb = 0;
-      inp.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(() => { msg = inp.value.trim(); store.set("sh_msg_" + o.game, msg); build(); }, 600); });
+      inp.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(() => { msg = inp.value.trim(); build(); }, 600); });
       await build();
-      const ready = async () => { clearTimeout(deb); if (inp.value.trim() !== msg) { msg = inp.value.trim(); store.set("sh_msg_" + o.game, msg); await build(); } };
+      const ready = async () => { clearTimeout(deb); if (inp.value.trim() !== msg) { msg = inp.value.trim(); await build(); } };
       const save = async () => { await ready(); const a = el("a", { href: prev.src, download: name }); document.body.append(a); a.click(); a.remove(); ev("act:play.share_save"); };
       const btns = [];
       if (navigator.canShare && navigator.canShare({ files: [file] })) btns.push(btn("📤", t("sh_share"), async () => { await ready(); try { await navigator.share({ files: [file], text: textOf() + "\n" + url }); ev("act:play.share_os"); } catch (_) { /* 취소 */ } }));
