@@ -223,7 +223,7 @@ async function banAuthor(env, row, why) {
 
 // 🎮 SOUL 놀이터 랭킹 — 게임별 이번 주(KST 월요일 0시 초기화) · 역대 최고. 사람당(로그인 uid 또는 기기) 제일 좋은 기록 하나만
 const RANK_GAMES = {  // 최대 점수(말 안 되는 값 거르기) · asc = 낮을수록 좋음(짝 맞추기: 시도×10000 + 초)
-  "typing.member_ko": { max: 150 }, "typing.member_en": { max: 150 }, "typing.card_ko": { max: 150 }, "typing.card_en": { max: 150 }, "typing.song_": { max: 150 },
+  "typing.member_ko": { max: 150 }, "typing.member_en": { max: 150 }, "typing.card_ko": { max: 150 }, "typing.card_en": { max: 150 }, "typing.cam_ko": { max: 150 }, "typing.cam_en": { max: 150 },
   "zoom": { max: 1000 }, "quiz": { max: 10 },
   "match.e": { asc: true, min: 60000 }, "match.n": { asc: true, min: 80000 }, "match.h": { asc: true, min: 100000 },
 };

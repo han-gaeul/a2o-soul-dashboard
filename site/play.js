@@ -65,8 +65,8 @@
 
   // ---------- ⌨️ 타자연습 ----------
   const Typing = (() => {
-    const MODES = ["member", "card", "song"];
-    let mode = store.get("ty_mode", "member"), nameLang = store.get("ty_lang", LANG === "ko" ? "ko" : "en");
+    const MODES = ["member", "card", "cam"];
+    let mode = MODES.includes(store.get("ty_mode", "")) ? store.get("ty_mode", "") : "member", nameLang = store.get("ty_lang", LANG === "ko" ? "ko" : "en");
     let pool = [], cur = null, hit = 0, miss = 0, combo = 0, best = 0, chars = 0, endAt = 0, timer = null;
     const norm = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[\s'’.\-·]/g, "");
     const nameOf = (m) => (nameLang === "ko" && m.ko ? m.ko : m.name);
@@ -77,18 +77,32 @@
         const by = Object.fromEntries(ms.map((m) => [m.name, m]));
         return (DATA.photocards || []).filter((p) => by[p.member]).map((p) => ({ word: nameOf(by[p.member]), pic: p.src }));
       }
-      const songs = [...new Set(((DATA.stream_playlist || {}).tracks || []).map((x) => x.song).filter(Boolean))];
-      return songs.map((s) => ({ word: s, emo: "🎵" }));
+      // 직캠 썸네일: 멤버 한 명 직캠·페이스캠만
+      const by = Object.fromEntries(ms.map((m) => [m.name, m]));
+      return ms.flatMap((m) => (m.fancams || []).filter((f) => f.id && f.member === m.name && by[f.member]).map((f) => ({ word: nameOf(m), pic: `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/mqdefault.jpg`, wide: true })));
+    };
+    // 모드 고르는 칸에 넣을 미리보기 사진 (최애 있으면 최애)
+    let thumbs = null;
+    const thumbOf = (m) => {
+      if (!DATA) return "";
+      if (!thumbs) {
+        const ms = (DATA.members || []).filter((x) => x.photo), bias = store.get("bias", ""), me = ms.find((x) => x.name === bias) || ms[0] || {};
+        const pc = (DATA.photocards || []).filter((x) => x.member === me.name), cam = (me.fancams || []).find((f) => f.id && f.member === me.name);
+        thumbs = { member: me.photo || "", card: (pickOne(pc) || pickOne(DATA.photocards || []) || {}).src || "", cam: cam ? `https://i.ytimg.com/vi/${encodeURIComponent(cam.id)}/mqdefault.jpg` : "" };
+      }
+      return thumbs[m];
     };
     const chips = () => {
-      $("tyMode").replaceChildren(...MODES.map((m) => Object.assign(el("button", { type: "button", "aria-pressed": m === mode }, t("ty_mode_" + m)), {
+      if (!DATA) dataP.then(() => chips());
+      $("tyMode").replaceChildren(...MODES.map((m) => Object.assign(el("button", { type: "button", class: "ty-mt", "aria-pressed": m === mode },
+        el("span", { class: "ty-mt-img" + (m === "cam" ? " wide" : "") }, thumbOf(m) ? el("img", { src: thumbOf(m), alt: "", loading: "lazy" }) : null), el("span", {}, t("ty_mode_" + m))), {
         onclick: () => { mode = m; store.set("ty_mode", m); chips(); } })));
       $("tyLang").replaceChildren(...["ko", "en"].map((l) => Object.assign(el("button", { type: "button", "aria-pressed": l === nameLang }, t("ty_lang_" + l)), {
         onclick: () => { nameLang = l; store.set("ty_lang", l); chips(); } })));
-      $("tyLangBox").hidden = mode === "song";
-      const b = store.get("ty_best", {})[`${mode}_${mode === "song" ? "" : nameLang}`];
+      $("tyLangBox").hidden = false;
+      const b = store.get("ty_best", {})[`${mode}_${nameLang}`];
       $("tyBestLine").textContent = b ? t("ty_best_line", { n: b }) : "";
-      Rank.box($("tyRank"), `typing.${mode}_${mode === "song" ? "" : nameLang}`);
+      Rank.box($("tyRank"), `typing.${mode}_${nameLang}`);
     };
     const next = () => {
       if (!pool.length) pool = shuffle(build());
@@ -96,7 +110,7 @@
       if (cur && c && c.word === cur.word && pool.length) { pool.unshift(c); c = pool.pop(); }  // 같은 글자 연속은 피함
       cur = c;
       const box = $("tyPicBox");
-      box.replaceChildren(cur.pic ? el("img", { class: "ty-pic", src: cur.pic, alt: "" }) : el("div", { class: "ty-pic song" }, cur.emo || "🎵"));
+      box.replaceChildren(el("img", { class: "ty-pic" + (cur.wide ? " wide" : ""), src: cur.pic, alt: "" }));
       $("tyIn").value = ""; paint();
     };
     const paint = () => {
@@ -130,7 +144,7 @@
     const finish = () => {
       clearInterval(timer); timer = null;
       $("tyPlay").hidden = true;
-      const key = `${mode}_${mode === "song" ? "" : nameLang}`, bests = store.get("ty_best", {}), isNew = hit > (bests[key] || 0);
+      const key = `${mode}_${nameLang}`, bests = store.get("ty_best", {}), isNew = hit > (bests[key] || 0);
       if (isNew) { bests[key] = hit; store.set("ty_best", bests); }
       const acc = hit + miss ? Math.round((hit / (hit + miss)) * 100) : 0;
       const rkSlot = el("div", { class: "rk-sub" });

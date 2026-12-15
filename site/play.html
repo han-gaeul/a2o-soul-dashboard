@@ -47,7 +47,12 @@
   .ty-hud { width: 100%; display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: var(--muted); }
   .ty-hud b { color: var(--text); font-variant-numeric: tabular-nums; }
   .ty-pic { width: 168px; aspect-ratio: 3/4; border-radius: 16px; object-fit: cover; background: var(--chip); box-shadow: 0 8px 24px rgba(60, 30, 150, .18); }
-  .ty-pic.song { display: grid; place-items: center; font-size: 64px; aspect-ratio: 1; width: 140px; }
+  .ty-pic.wide { width: 280px; aspect-ratio: 16/9; }
+  #tyMode { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #tyMode .ty-mt { display: grid; gap: 6px; justify-items: center; padding: 8px 8px 9px; border-radius: 16px; font-weight: 700; }
+  .ty-mt-img { width: 100%; aspect-ratio: 1; border-radius: 11px; overflow: hidden; background: var(--card); display: grid; place-items: center; }
+  .ty-mt-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+  .ty-mt-img.wide img { object-position: 50% 30%; }
   .ty-word { font-size: 34px; font-weight: 900; letter-spacing: 1px; min-height: 44px; text-align: center; }
   .ty-word .ok { color: var(--accent); } .ty-word .rest { color: color-mix(in srgb, var(--text) 25%, transparent); }
   .ty-in { width: 100%; max-width: 360px; font: inherit; font-size: 20px; text-align: center; padding: 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--text); }
@@ -149,7 +154,7 @@
   </header>
 
   <section class="pl-cards" id="plHome">
-    <button type="button" class="pl-card" data-go="typing"><div class="art">⌨️<span class="tag">NEW</span></div><b data-pl="ty_title">타자연습</b><span class="d" data-pl="ty_desc">멤버 사진·포카 보고 이름 빨리 치기</span></button>
+    <button type="button" class="pl-card" data-go="typing"><div class="art">⌨️<span class="tag">NEW</span></div><b data-pl="ty_title">타자연습</b><span class="d" data-pl="ty_desc">멤버 사진·포카·직캠 썸네일 보고 이름 빨리 치기</span></button>
     <button type="button" class="pl-card" data-go="squish"><div class="art">🫧<span class="tag">NEW</span></div><b data-pl="sq_title">말랑이</b><span class="d" data-pl="sq_desc">잡고 쭉 늘린 채로 오래 버티기 · 숨은 반응 찾기</span></button>
     <button type="button" class="pl-card" data-go="zoom"><div class="art">🔍<span class="tag">NEW</span></div><b data-pl="zm_title">누구게?</b><span class="d" data-pl="zm_desc">확대된 사진 조각 보고 어떤 멤버인지 맞히기</span></button>
     <button type="button" class="pl-card" data-go="match"><div class="art">🃏<span class="tag">NEW</span></div><b data-pl="mt_title">포카 짝 맞추기</b><span class="d" data-pl="mt_desc">뒤집힌 포카에서 같은 카드 두 장 찾기</span></button>
