@@ -1,0 +1,13 @@
+name: tmp-xfind
+on: { push: { branches: [tmp-xfind] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests pyyaml && python tmp/xfind.py
+        env: { X_BEARER_TOKEN: "${{ secrets.X_BEARER_TOKEN }}" }
+      - run: |
+          git checkout -q --orphan xfind-out && git rm -rq --cached . && git add xfind.txt
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm out && git push -qf origin xfind-out
