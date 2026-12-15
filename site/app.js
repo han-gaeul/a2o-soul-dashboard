@@ -266,7 +266,7 @@ if ("serviceWorker" in navigator) {
   let firstShow = true;  // 처음 열 때 자동으로 뜨는 한눈에 탭은 '본 탭'으로 안 셈 (주소에 #탭이 있으면 셈)
   const drawers = {};
   // 공유 링크: #member/MOON → 멤버 탭, #ep/날짜/방송 → 영상 탭, #cmp/날짜/방송/A/B → 직캠 탭
-  const ROUTE_TAB = { member: "members", ep: "videos", cmp: "videos", fancams: "videos", shops: "cheer", post: "community", vote: "cheer", collab: "cheer", mv: "videos", radio: "cheer" };  // 직캠 탭은 영상 탭으로 합침
+  const ROUTE_TAB = { member: "members", ep: "videos", cmp: "videos", fancams: "videos", shops: "cheer", post: "community", vote: "cheer", collab: "cheer", mv: "videos", radio: "cheer", shows: "cheer" };  // 직캠 탭은 영상 탭으로 합침
   const route = () => decodeURIComponent(location.hash.slice(1)).split("/");
   function showTab() {
     const [head] = route();
@@ -283,7 +283,7 @@ if ("serviceWorker" in navigator) {
     if (!(firstShow && !location.hash)) tabHit(cur);
     firstShow = false;
     if (head === "shops") setTimeout(() => $("shopHome")?.scrollIntoView({ behavior: "smooth" }), 80);  // 한눈에 '음반 구매처' 링크 → 응원 탭
-    const SEC = { vote: "votesSec", collab: "collabSec", mv: "mvSec", radio: "radioSec" };  // 예전 탭 주소 → 합친 탭의 그 칸으로
+    const SEC = { vote: "votesSec", collab: "collabSec", mv: "mvSec", radio: "radioSec", shows: "showSchedSec" };  // 예전 탭 주소 → 합친 탭의 그 칸으로
     if (SEC[head]) setTimeout(() => $(SEC[head])?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     if (head === "fancams") setTimeout(() => $("fancamSec")?.scrollIntoView({ behavior: "smooth" }), 80);  // 예전 #fancams 링크 → 영상 탭 직캠 칸
   }
@@ -822,6 +822,82 @@ if ("serviceWorker" in navigator) {
     }
   } else {
     $("prerecSec").remove();
+  }
+
+  // 🎤 음방 일정 (설문: '음방마다 사녹·방송 시간을 같이, 따로 한 페이지로') — 출연 일정 + 공식 공지(사녹 신청·인원 체크) 묶어서
+  {
+    const nposts = data.notice_posts || [];
+    const dayOf = (p) => { const m = /\b(\d{2})(\d{2})(\d{2})\b/.exec(p.text || ""); return m ? `20${m[1]}-${m[2]}-${m[3]}` : null; };
+    const airOf = (show) => { const v = (data.howto?.voting || []).find((x) => show.includes(x.show) || String(x.show).includes(show)); return (/(\d{1,2}:\d{2})/.exec(v?.when || "") || [])[1]; };
+    const kindOf = (txt) => (/사전녹화|사녹|사후녹화/.test(txt) ? "pre" : /생방송/.test(txt) ? "live" : null);
+    // 공지 제목의 방송 이름('MBC 쇼! 음악중심', '아리랑TV K-POPCON') → 번역이 있는 짧은 이름으로
+    const known = [...(data.info?.show_live || []).map((x) => x.show), ...(data.howto?.voting || []).map((x) => x.show), ...(data.events || []).map((e) => (/^(.+?) 출연$/.exec(e.title || "") || [])[1])];
+    const showName = (nm) => known.filter((k) => k && nm.includes(k)).sort((a, b) => b.length - a.length)[0]
+      || nm.replace(/^(?:아리랑TV|KBS2?|MBC|SBS(?: Life)?|ENA|Mnet)\s+/, "").replace(/^쇼!\s*/, "");
+    const shows = new Map();  // 날짜|방송 → 한 줄
+    for (const e of data.events || []) {
+      const m = /^(.+?) 출연$/.exec(e.title || "");
+      if (e.type !== "음방" || !m) continue;
+      shows.set(`${e.date}|${m[1]}`, { date: e.date, show: m[1], air: e.time || airOf(m[1]), url: e.url, checks: [], links: [] });
+    }
+    // 공식 공지(인원 체크·참여 안내)를 날짜·방송 이름으로 붙임 — 일정에 없는 출연(사녹만 공지된 것)도 한 줄로
+    for (const p of nposts.filter((x) => x.kind === "place" || x.kind === "prerec")) {
+      const d = dayOf(p); if (!d) continue;
+      let row = [...shows.values()].find((r) => r.date === d && (p.text || "").includes(r.show));
+      if (!row) {
+        const nm = /^\d{1,2}\.\d{1,2}\s*(?:\([^)]*\)\s*)?(?:A2O SOUL\s+)?(.+?)\s+(?:사전녹화|사후녹화|생방송)/.exec(p.title || "");
+        if (!nm) continue;
+        const name = showName(nm[1]);
+        row = [...shows.values()].find((r) => r.date === d && r.show === name);
+        if (!row) { row = { date: d, show: name, air: airOf(name), checks: [], links: [] }; shows.set(`${d}|${name}`, row); }
+      }
+      if (!row) continue;
+      row.kind = row.kind || kindOf(p.text || "");
+      if (p.kind === "place") {
+        if (!row.checks.length) row.checks = (p.facts || []).filter((f) => f.type === "check" || f.type === "slot");  // 최신 글이 먼저 와서 시간이 바뀐 공지가 있으면 그걸로
+        if (!row.placeUrl) row.placeUrl = p.url;
+      } else {
+        const ln = (p.facts || []).find((f) => f.type === "link");
+        const ap = (p.facts || []).find((f) => f.type === "apply");
+        if (ap && !row.apply) row.apply = ap;
+        if (ln && /참여자 안내|안내/.test(p.title || "") && !row.guideUrl) row.guideUrl = ln.url;
+      }
+    }
+    for (const v of data.prerecs || []) {  // 신청 기간 (아직 공지 목록에 없을 때)
+      const row = [...shows.values()].find((r) => r.date === v.record && (r.show.includes(v.show) || v.show.includes(r.show)));
+      if (row && !row.apply) row.apply = { date: v.start.slice(5, 10).replace("-", "."), from: v.start.slice(11), to: v.end.slice(11), url: v.url };
+      if (row) row.kind = row.kind || "pre";
+    }
+    const wd = (d) => new Date(`${d}T12:00:00+09:00`).toLocaleDateString(locale || "en", { weekday: "short", timeZone: "Asia/Seoul" });
+    const fresh = (r) => r.date >= todayKst;
+    const recent = (r) => !fresh(r) && kstDate(r.date) > Date.now() - 14 * 86400000;
+    const rowEl = (r) => {
+      const line = (ico, label, ...v) => el("div", { class: "ss-line" }, el("span", { class: "ss-k" }, `${ico} ${label}`), el("span", { class: "ss-v" }, ...v));
+      const slots = r.checks.map((f) => (f.range ? `${t("ss_slot", { r: f.range })} ${f.time}` : f.time)).join(" · ");
+      return el("div", { class: `ss-row${r.date === todayKst ? " today" : ""}` },
+        el("div", { class: "ss-h" },
+          el("b", {}, `${r.date.slice(5).replace("-", ".")} (${wd(r.date)})`), " ", el("span", {}, tc(r.show)),
+          r.kind ? el("span", { class: `chip ss-chip ${r.kind}` }, t(r.kind === "pre" ? "ss_pre" : "ss_live")) : null,
+          r.date === todayKst ? el("span", { class: "chip chip-on" }, t("ss_today")) : null),
+        line("📺", t("ss_air"), r.air ? `${r.air} KST` : el("span", { class: "muted" }, t("ss_tbd")), r.air ? el("span", { class: "muted small" }, ` ${localOf(r.date, r.air)}`) : null),
+        r.apply ? line("📝", t("ss_apply"), `${r.apply.date ? `${r.apply.date} ` : ""}${r.apply.from}~${r.apply.to}`) : null,
+        slots ? line("🙋", t(r.kind === "live" ? "ss_check_live" : "ss_check"), slots) : null,
+        !r.apply && !slots && fresh(r) ? el("div", { class: "muted small" }, t("ss_wait")) : null,
+        (r.placeUrl || r.guideUrl || r.apply?.url) ? el("div", { class: "vote-links" },
+          r.apply?.url && fresh(r) ? ext(r.apply.url, t("prerec_go")) : null,
+          r.guideUrl ? ext(r.guideUrl, t("ss_guide"), " ↗") : null,
+          r.placeUrl ? ext(r.placeUrl, t("ss_place"), " ↗") : null) : null);
+    };
+    const all = [...shows.values()];
+    const up = all.filter(fresh).sort((a, b) => a.date.localeCompare(b.date));
+    const past = all.filter(recent).sort((a, b) => b.date.localeCompare(a.date));
+    if (up.length || past.length) {
+      $("showSched").append(...up.map(rowEl));
+      if (!up.length) $("showSched").append(el("p", { class: "muted small" }, t("ss_none")));
+      if (past.length) $("showSched").append(el("details", { class: "ss-past" }, el("summary", { class: "small" }, t("ss_past", { n: past.length })), ...past.map(rowEl)));
+    } else {
+      $("showSchedSec").remove();
+    }
   }
 
   const votes = (data.votes || []).filter((v) => kstDate(v.end) > Date.now());
@@ -1397,7 +1473,7 @@ if ("serviceWorker" in navigator) {
     const hs = (sl && sl.hanteo) || {};
     const tile = (label, value, sub) => el("div", { class: "now-tile" }, el("span", { class: "muted small" }, label), el("b", {}, value), sub ? el("span", { class: "muted small" }, sub) : null);
     $("charts").append(el("div", { class: "now-tiles" },
-      tile(t("now_best"), best ? `${best.rank}${t("kc_rank")}` : t("kc_out"), best ? `${best.chart} · ${best.song}` : null),
+      tile(t("now_best"), best ? `${best.rank}${t("kc_rank")}` : t("kc_out"), best ? `${tc(best.chart)} · ${best.song}` : null),
       sp ? tile(t("now_sp"), spDay ? `+${compact.format(spDay)}` : "—", t("sp_asof", { d: sp.date.slice(5).replace("-", ".") })) : null,
       hs.first_week || hs.total ? tile(t("now_sales"), n(hs.first_week || hs.total), "Hanteo") : null));
 
@@ -1428,7 +1504,7 @@ if ("serviceWorker" in navigator) {
     const rankPane = panes.rank = el("div", { class: "now-pane" },
       el("p", { class: "muted small" }, kc ? t("kc_now", { h: (kc.checked || "").slice(11, 13) }) : t("no_charts")),
       songs.length ? el("div", { class: "now-scroll" }, el("table", { class: "now-table" },
-        el("thead", {}, el("tr", {}, el("th", {}, t("sp_song")), ...used.map((c) => el("th", {}, ...c.replace(" 주간", "").split(" ").flatMap((w, i) => i ? [el("br"), w] : [w]), /주간/.test(c) ? el("small", { class: "muted" }, ` (${t("now_week")})`) : null)))),
+        el("thead", {}, el("tr", {}, el("th", {}, t("sp_song")), ...used.map((c) => el("th", {}, ...tc(c.replace(" 주간", "")).split(" ").flatMap((w, i) => i ? [el("br"), w] : [w]), /주간/.test(c) ? el("small", { class: "muted" }, ` (${t("now_week")})`) : null)))),
         el("tbody", {}, ...songs.map((s_) => el("tr", {}, el("td", {}, s_.song), ...used.map((c) => {
           const x = s_.ranks.find((r) => r.chart === c);
           const tb = (s_.today_best || {})[c];
@@ -4036,7 +4112,7 @@ if ("serviceWorker" in navigator) {
 
   // 탭 안 작은 메뉴 (응원·영상) — 누른 묶음의 칸만 보여 줌 (세로로 너무 길어서). 마지막으로 본 묶음은 기기에 기억
   const SUBNAV = {
-    cheer: [["sg_todo", ["todoSec", "votesSec", "voteHowtoSec", "prerecSec"]], ["sg_now", ["chartsSec", "rulesSec"]], ["sg_stream", ["streamSec", "shopHome"]],
+    cheer: [["sg_todo", ["todoSec", "votesSec", "voteHowtoSec", "showSchedSec", "prerecSec"]], ["sg_now", ["chartsSec", "rulesSec"]], ["sg_stream", ["streamSec", "shopHome"]],
             ["sg_guide", ["radioSec", "fanchantSec", "howtoSec"]], ["sg_event", ["concertSec", "supportsSec", "collabSec"]]],
     videos: [["sg_mv", ["mvSec", "mvChartSec"]], ["sg_stage", ["episodesSec"]], ["sg_cam", ["fancamSec", "cmpSec"]],
              ["sg_social", ["reelsSec", "mediaPostsSec"]], ["sg_all", ["allVideosSec", "archiveSec"]]],
@@ -4638,7 +4714,7 @@ if ("serviceWorker" in navigator) {
         const canHour = !/주간/.test(pick) && hourly[pick] && Object.keys(hourly[pick]).length;
         if (!canHour) mode = "day";
         $("rankTrendPick").replaceChildren(...names.map((g) => {
-          const b_ = el("button", { type: "button", class: g === pick ? "on" : "" }, g);
+          const b_ = el("button", { type: "button", class: g === pick ? "on" : "" }, tc(g));
           b_.addEventListener("click", () => { pick = g; pref.set("rankTrend", g); draw(); });
           return b_;
         }), ...(canHour ? [el("span", { class: "rt-sep", "aria-hidden": "true" })] : []), ...(canHour ? [["day", t("rt_daily")], ["hour", t("rt_hourly")]].map(([k, label]) => {

@@ -2736,6 +2736,78 @@
   th: "Bugs Realtime"
   pt: "Bugs Realtime"
 
+"멜론 일간":
+  en: "Melon Daily"
+  ja: "Melon デイリー"
+  zh: "Melon 日榜"
+  es: "Melon diario"
+  id: "Melon Harian"
+  th: "Melon รายวัน"
+  pt: "Melon diário"
+
+"FLO 차트":
+  en: "FLO Chart"
+  ja: "FLO チャート"
+  zh: "FLO 榜单"
+  es: "Lista FLO"
+  id: "Tangga FLO"
+  th: "ชาร์ต FLO"
+  pt: "Parada FLO"
+
+"써클 디지털":
+  en: "Circle Digital"
+  ja: "Circle デジタル"
+  zh: "Circle 数字"
+  es: "Circle Digital"
+  id: "Circle Digital"
+  th: "Circle ดิจิทัล"
+  pt: "Circle Digital"
+
+"써클 스트리밍":
+  en: "Circle Streaming"
+  ja: "Circle ストリーミング"
+  zh: "Circle 流媒体"
+  es: "Circle Streaming"
+  id: "Circle Streaming"
+  th: "Circle สตรีมมิ่ง"
+  pt: "Circle Streaming"
+
+"써클 디지털 주간":
+  en: "Circle Digital weekly"
+  ja: "Circle デジタル 週間"
+  zh: "Circle 数字 周榜"
+  es: "Circle Digital semanal"
+  id: "Circle Digital mingguan"
+  th: "Circle ดิจิทัล รายสัปดาห์"
+  pt: "Circle Digital semanal"
+
+"써클 스트리밍 주간":
+  en: "Circle Streaming weekly"
+  ja: "Circle ストリーミング 週間"
+  zh: "Circle 流媒体 周榜"
+  es: "Circle Streaming semanal"
+  id: "Circle Streaming mingguan"
+  th: "Circle สตรีมมิ่ง รายสัปดาห์"
+  pt: "Circle Streaming semanal"
+
+"지니 일간 재생":
+  en: "Genie daily plays"
+  ja: "Genie 1日の再生数"
+  zh: "Genie 每日播放"
+  es: "Genie reproducciones diarias"
+  id: "Genie putar harian"
+  th: "Genie ยอดเล่นรายวัน"
+  pt: "Genie plays diários"
+
+"Spotify 일간 스트리밍":
+  en: "Spotify daily streams"
+  ja: "Spotify デイリー再生"
+  zh: "Spotify 每日播放"
+  es: "Spotify streams diarios"
+  id: "Spotify streaming harian"
+  th: "Spotify สตรีมรายวัน"
+  pt: "Spotify streams diários"
+
 "플로 24시간":
   en: "FLO 24H"
   ja: "FLO 24H"
