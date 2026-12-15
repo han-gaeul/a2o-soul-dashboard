@@ -68,7 +68,7 @@
     .mn-row3 .ask { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
     .mn-row4 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
   }
-  .mn { max-width: 520px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left)); display: grid; gap: 16px; }
+  .mn { max-width: 520px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); display: grid; gap: 16px; }  /* 상태바·홈바 피하기 (iOS 앱·홈 화면 앱) */
   .mn-back { font-size: 13px; color: var(--muted); }
   .mn h1 { font-size: 30px; }
   .mn .sub { margin: 6px 0 0; color: var(--muted); }
