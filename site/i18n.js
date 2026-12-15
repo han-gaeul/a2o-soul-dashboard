@@ -1520,3 +1520,9 @@ window.shareIcons = (root) => {
   const V = {"ko": "카드에 한마디 넣기 (선택)", "en": "Add a line to the card (optional)", "ja": "カードにひとこと（任意）", "zh": "在卡片上写一句（可选）", "es": "Añade una frase a la tarjeta (opcional)", "id": "Tambahkan satu kalimat di kartu (opsional)", "th": "เพิ่มข้อความบนการ์ด (ไม่บังคับ)", "pt": "Adicione uma frase ao card (opcional)", "fil": "Magdagdag ng linya sa card (opsyonal)", "vi": "Thêm một câu vào thẻ (tùy chọn)"};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].sh_msg_ph = v;
 })();
+
+// 📤 공유 버튼 이름 짧게 (한 줄에 5개)
+(() => {
+  const V = {"ko": {"sh_x": "X", "sh_save": "저장", "sh_copy": "링크"}, "en": {"sh_x": "X", "sh_save": "Save", "sh_copy": "Link"}, "ja": {"sh_x": "X", "sh_save": "保存", "sh_copy": "リンク"}, "zh": {"sh_x": "X", "sh_save": "保存", "sh_copy": "链接"}, "es": {"sh_x": "X", "sh_save": "Guardar", "sh_copy": "Enlace"}, "id": {"sh_x": "X", "sh_save": "Simpan", "sh_copy": "Link"}, "th": {"sh_x": "X", "sh_save": "บันทึก", "sh_copy": "ลิงก์"}, "pt": {"sh_x": "X", "sh_save": "Salvar", "sh_copy": "Link"}, "fil": {"sh_x": "X", "sh_save": "I-save", "sh_copy": "Link"}, "vi": {"sh_x": "X", "sh_save": "Lưu", "sh_copy": "Link"}};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
+})();
