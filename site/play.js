@@ -821,6 +821,17 @@
     const PER_DAY = 3, PER_PACK = 3;
     const kday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
     let col = store.get("gc_col", {}), filt = null, pack = [];
+    // 실제로 가진 카드 = 사이트 '내 포카'에 체크한 것 (이 기기 pc_have + 로그인했으면 서버 /pc/mine) — 💜로 같이 보여 줌, 뽑기 기록과는 따로
+    const pid = (x) => `${x.version}|${x.label}|${x.member}`;
+    let own = new Set(store.get("pc_have", []));
+    const loadOwn = async () => {
+      const tok = window.GAUTH ? window.GAUTH.get() : "";
+      if (!tok) return;
+      try {
+        const r = await fetch("https://push.a2osoul-tracker.com/pc/mine", { headers: { Authorization: "Bearer " + tok } });
+        if (r.ok) { const j = await r.json(); (j.ids || []).forEach((k) => own.add(k)); drawBook(); }
+      } catch (_) { /* 이 기기 것만 */ }
+    };
     const left = () => { const u = store.get("gc_day", {}); return u.d === kday() ? Math.max(0, PER_DAY - u.n) : PER_DAY; };
     const use = () => { const u = store.get("gc_day", {}); store.set("gc_day", { d: kday(), n: (u.d === kday() ? u.n : 0) + 1 }); };
     const cards = () => (DATA.photocards || []).filter((p) => p.src && p.member);
@@ -836,13 +847,15 @@
       const all = cards(), ms = members();
       if (filt == null) { const bias = store.get("bias", ""); filt = ms.some((m) => m.name === bias) ? bias : (ms[0] || {}).name || ""; }
       $("gcWho").replaceChildren(...ms.map((m) => {
-        const mine = all.filter((p) => p.member === m.name), got = mine.filter((p) => col[p.src]).length;
-        return Object.assign(el("button", { type: "button", "aria-pressed": m.name === filt }, el("img", { src: m.photo, alt: "" }), `${memName(m)} ${got}/${mine.length}`), { onclick: () => { filt = m.name; drawBook(); } });
+        const mine = all.filter((p) => p.member === m.name), got = mine.filter((p) => col[p.src]).length, real = mine.filter((p) => own.has(pid(p))).length;
+        return Object.assign(el("button", { type: "button", "aria-pressed": m.name === filt }, el("img", { src: m.photo, alt: "" }), `${memName(m)} ${got}/${mine.length}` + (real ? ` · 💜${real}` : "")), { onclick: () => { filt = m.name; drawBook(); } });
       }));
       const list = all.filter((p) => p.member === filt);
       $("gcBook").replaceChildren(...list.map((p) => col[p.src]
-        ? el("div", { class: "gc-c" }, el("img", { src: p.src, alt: `${p.member} ${p.label || ""}`, loading: "lazy" }), col[p.src] > 1 ? el("span", { class: "gc-x" }, "×" + col[p.src]) : null, el("small", {}, p.label || p.version || ""))
-        : el("div", { class: "gc-c lock" }, el("span", {}, "?"), el("small", {}, p.label || p.version || ""))));
+        ? el("div", { class: "gc-c" }, el("img", { src: p.src, alt: `${p.member} ${p.label || ""}`, loading: "lazy" }), col[p.src] > 1 ? el("span", { class: "gc-x" }, "×" + col[p.src]) : null, own.has(pid(p)) ? el("span", { class: "gc-own", title: t("gc_own") }, "💜") : null, el("small", {}, p.label || p.version || ""))
+        : el("div", { class: "gc-c lock" }, el("span", {}, "?"), own.has(pid(p)) ? el("span", { class: "gc-own", title: t("gc_own") }, "💜") : null, el("small", {}, p.label || p.version || ""))));
+      const ownAll = all.filter((p) => own.has(pid(p))).length;
+      $("gcOwn").textContent = ownAll ? t("gc_own_line", { n: ownAll, m: all.length }) : t("gc_own_none");
     };
     const open = async () => {
       await dataP;
@@ -893,7 +906,8 @@
       }
       await dataP;
       if ($("gcRow").hidden) again();
-      drawTop(); drawBook();
+      own = new Set(store.get("pc_have", []));
+      drawTop(); drawBook(); loadOwn();
     };
     return { setup, stop: () => { if ($("gcRow").hidden) return false; again(); return true; } };
   })();

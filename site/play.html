@@ -170,6 +170,8 @@
   .gc-c img, .gc-c > span:first-child { width: 100%; aspect-ratio: 55/85; border-radius: 9px; object-fit: cover; background: var(--chip); }
   .gc-c.lock > span:first-child { display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--muted); border: 2px dashed var(--line); background: none; }
   .gc-c small { font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+  .gc-info { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--chip); font-size: 13px; color: var(--muted); }
+  .gc-own { position: absolute; top: 3px; left: 4px; font-size: 14px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
   .gc-x { position: absolute; top: 4px; right: 4px; font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 99px; background: rgba(0, 0, 0, .6); color: #fff; }
   .pl-note { font-size: 12px; color: var(--muted); margin: 0; }
 </style>
@@ -188,7 +190,7 @@
     <button type="button" class="pl-card" data-go="zoom"><div class="art">🔍<span class="tag">NEW</span></div><b data-pl="zm_title">누구게?</b><span class="d" data-pl="zm_desc">확대된 사진 조각 보고 어떤 멤버인지 맞히기</span></button>
     <button type="button" class="pl-card" data-go="match"><div class="art">🃏<span class="tag">NEW</span></div><b data-pl="mt_title">포카 짝 맞추기</b><span class="d" data-pl="mt_desc">뒤집힌 포카에서 같은 카드 두 장 찾기</span></button>
     <button type="button" class="pl-card" data-go="quiz"><div class="art">❓<span class="tag">NEW</span></div><b data-pl="qz_title">에투소 퀴즈</b><span class="d" data-pl="qz_desc">생일·MBTI·포카 등 공식 정보로 푸는 퀴즈</span></button>
-    <button type="button" class="pl-card" data-go="gacha"><div class="art">🎁<span class="tag">NEW</span></div><b data-pl="gc_title">포카 뽑기</b><span class="d" data-pl="gc_desc">하루 3번 앨범 까듯 3장씩 뽑아서 포카 도감 채우기</span></button>
+    <button type="button" class="pl-card" data-go="gacha"><div class="art">🎁<span class="tag">NEW</span></div><b data-pl="gc_title">포카 뽑기</b><span class="d" data-pl="gc_desc">하루 3번 가상 앨범 까기 · 3장씩 뽑아서 포카 도감 채우기</span></button>
     <a class="pl-card" href="./?src=play#members"><div class="art">🪞</div><b data-pl="pl_like">나와 닮은 멤버 찾기</b><span class="d" data-pl="pl_like_d">질문 5개로 나와 닮은 멤버 알아보기</span></a>
   </section>
 
@@ -292,6 +294,7 @@
   <!-- 포카 뽑기 -->
   <section class="pl-game" id="gGacha" hidden>
     <div class="pl-top"><button type="button" class="pl-backbtn" data-back aria-label="뒤로">‹</button><h2 data-pl="gc_title">포카 뽑기</h2></div>
+    <p class="gc-info" data-pl="gc_info">게임 안에서 뽑는 가상 카드예요. 실제로 가진 카드와는 따로 저장돼요.</p>
     <div class="gc-top">
       <div class="gc-prog"><span id="gcProg"></span><span id="gcLeft"></span></div>
       <div class="ty-bar"><span id="gcBar" style="width:0%"></span></div>
@@ -304,6 +307,7 @@
       <button type="button" class="ghost" id="gcAll" data-pl="gc_all" hidden>모두 뒤집기</button>
     </div>
     <div><div class="lbl" data-pl="gc_book">포카 도감</div><div class="chips sq-who" id="gcWho"></div></div>
+    <p class="pl-note" id="gcOwn"></p>
     <div class="gc-book" id="gcBook"></div>
     <p class="pl-note" data-pl="gc_note">하루 3번(한국 시간 0시에 다시 생겨요) · 기록은 이 기기에만 남아요.</p>
   </section>
