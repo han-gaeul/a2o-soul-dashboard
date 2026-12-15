@@ -31,7 +31,8 @@
   .pl-game { display: grid; gap: 14px; }
   .pl-game[hidden] { display: none; }
   html.embed body { background: transparent; }
-  html.embed .pl { padding-top: 4px; padding-bottom: 24px; }
+  html.embed .pl { max-width: none; margin: 0; padding: 4px 0 24px; }
+  html.embed .pl-cards { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
   html.embed .pl-back { display: none; }
   .pl > *, .pl-game > * { min-width: 0; }
   .pl-top { display: flex; align-items: center; gap: 8px; }
@@ -41,13 +42,13 @@
   .pl .chips button { font: inherit; font-size: 14px; color: var(--text); background: var(--chip); border: 1px solid transparent; border-radius: 99px; padding: 7px 13px; cursor: pointer; }
   .pl .chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--chip-fg); font-weight: 700; }
   .pl .lbl { font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
-  .pl .go { width: 100%; font: inherit; font-weight: 800; font-size: 17px; padding: 14px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; cursor: pointer; }
+  .pl .go { width: 100%; font: inherit; font-weight: 800; font-size: 17px; padding: 14px; border: 0; border-radius: 14px; background: var(--accent-bg); color: #fff; cursor: pointer; }
   .pl .ghost { font: inherit; font-size: 14px; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
   /* 타자연습 */
   .ty-stage { display: grid; gap: 12px; justify-items: center; padding: 16px; border-radius: 20px; background: linear-gradient(180deg, #f5f1ff, #fff0f6); }
   @media (prefers-color-scheme: dark) { .ty-stage { background: linear-gradient(180deg, #221d33, #2c1f2a); } }
   .ty-bar { width: 100%; height: 8px; border-radius: 99px; background: rgba(108, 76, 245, .15); overflow: hidden; }
-  .ty-bar > span { display: block; height: 100%; background: var(--accent); transition: width .2s linear; }
+  .ty-bar > span { display: block; height: 100%; background: var(--accent-bg); transition: width .2s linear; }
   .ty-hud { width: 100%; display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: var(--muted); }
   .ty-hud b { color: var(--text); font-variant-numeric: tabular-nums; }
   .ty-pic { width: 168px; aspect-ratio: 3/4; border-radius: 16px; object-fit: cover; background: var(--chip); box-shadow: 0 8px 24px rgba(60, 30, 150, .18); }
@@ -145,6 +146,19 @@
   .rk-in:focus { outline: none; border-color: var(--accent); }
   .rk-join .go { width: auto; font-size: 15px; padding: 10px 16px; }
   .rk-done { margin: 0; font-weight: 700; }
+  .ty-blind { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); cursor: pointer; }
+  .ty-blind input { appearance: none; -webkit-appearance: none; flex: none; width: 44px; height: 26px; border-radius: 99px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+  .ty-blind input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .15s; }
+  .ty-blind input:checked { background: var(--accent-bg); }
+  .ty-blind input:checked::after { transform: translateX(18px); }
+  .ty-blind span { display: grid; gap: 2px; }
+  .ty-blind small { color: var(--muted); font-size: 12.5px; }
+  .rk-nick.anon { color: var(--muted); font-weight: 600; }
+  .rk-form { display: grid; gap: 8px; justify-items: center; width: 100%; }
+  .rk-chk { display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+  .rk-chk input { width: 18px; height: 18px; accent-color: var(--accent-bg); }
+  .rk-gsi { display: flex; justify-content: center; min-height: 32px; }
+  .rk-gsi:empty { display: none; }
   .linkish { font: inherit; font-size: 13px; background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
   /* 포카 뽑기 */
   .gc-top { display: grid; gap: 8px; }
@@ -203,6 +217,7 @@
     <div id="tySetup" class="pl-game">
       <div><div class="lbl" data-pl="ty_mode">무엇을 칠까요</div><div class="chips" id="tyMode"></div></div>
       <div id="tyLangBox"><div class="lbl" data-pl="ty_lang">이름 글자</div><div class="chips" id="tyLang"></div></div>
+      <label class="ty-blind"><input type="checkbox" id="tyBlind" role="switch"><span><b data-pl="ty_blind">블라인드 모드</b><small data-pl="ty_blind_d">이름 글씨 숨기기 · 사진만 보고 맞히기</small></span></label>
       <div id="tyCntBox"><div class="lbl" data-pl="ty_cnt">몇 문제</div><div class="chips" id="tyCnt"></div></div>
       <button type="button" class="go" id="tyStart">시작</button>
       <p class="pl-note"><span data-pl="ty_rule">다 맞혀야 끝나요. 틀린 답을 확정(Enter)하거나 넘긴 문제는 섞여서 뒤에 다시 나와요.</span> <span id="tyBestLine"></span></p>
