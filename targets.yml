@@ -243,6 +243,7 @@ x_media:
   - { handle: dingo_music, name: 딩고 뮤직 }
   - { handle: MBCkpop, name: MBCkpop }
   - { handle: imbcenews, name: iMBC 연예 }   # MBC 연예뉴스 (가요대제전 등 기사·사진)
+  - { handle: Dicon_korea, name: 디스패치 }   # Dispatch (화보·사진)
   - { handle: sbsnow, name: SBS KPOP }
   - { handle: kpop_sbs, name: SBS 인기가요 }   # 멤버별 직캠 묶음 글 (있으면 우리 초안 대신 리트윗)
   - { handle: inga_sbs, name: SBS 인기가요 }   # 인기가요 프로그램 공식 (풀캠·직캠 글)
