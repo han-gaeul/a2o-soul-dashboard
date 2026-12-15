@@ -65,7 +65,7 @@
   /* 말랑이 */
   .sq-stage { position: relative; height: 420px; border-radius: 22px; background: radial-gradient(circle at 50% 80%, #e6f6ea 0 32%, transparent 33%), linear-gradient(180deg, #fff3f8, #f2edff); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
   @media (prefers-color-scheme: dark) { .sq-stage { background: radial-gradient(circle at 50% 80%, #1f3326 0 32%, transparent 33%), linear-gradient(180deg, #2c1f2a, #221d33); } }
-  .sq-cv { position: absolute; left: 50%; top: 50%; width: 240px; height: 320px; border-radius: 18px; transform: translate(-50%, -46%); cursor: grab; touch-action: none; }
+  .sq-cv { position: absolute; left: 50%; top: 50%; width: 256px; height: 320px; border-radius: 18px; transform: translate(-50%, -46%); cursor: grab; touch-action: none; }
   .sq-cv:active { cursor: grabbing; }
   .sq-who { overflow-x: auto; flex-wrap: nowrap !important; padding-bottom: 2px; scrollbar-width: none; }
   .sq-who button { flex: none; display: inline-flex; align-items: center; gap: 6px; }
@@ -122,7 +122,7 @@
     <div class="chips sq-who" id="sqWho"></div>
     <div class="sq-stage" id="sqStage">
       <div class="sq-say" id="sqSay" hidden></div>
-      <canvas class="sq-cv" id="sqCv" width="600" height="800" aria-label="말랑이"></canvas>
+      <canvas class="sq-cv" id="sqCv" width="600" height="750" aria-label="말랑이"></canvas>
       <div class="sq-best" id="sqBest"></div>
       <div class="sq-time" id="sqTime">0.0s</div>
     </div>

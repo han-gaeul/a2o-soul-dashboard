@@ -2662,7 +2662,7 @@ def build(cfg):
                                  for m in ((load_json("announcements.json", {}).get("x_show_photos") or {}).get("fancams") or {}).values()
                                  if m.get("permalink") and m.get("timestamp")), key=lambda x: x["at"], reverse=True)[:20],
         "mvs": mvs,
-        "members": members,
+        "members": [{**m, **({"cheek": _ck[m["photo"]]} if m.get("photo") in _ck else {})} for _ck in [load_json("cheeks.json", {})] for m in members],  # 말랑이 볼 위치
         "group_links": cfg["group_links"],
         "group_posts": [str(u) for u in cfg.get("group_posts") or []],
         # 콘텐츠·MV 중 제목에 멤버가 나오면 mems (멤버 창 '나온 콘텐츠') — 1~5명일 때만 (전원 나열 영상은 빼고)
@@ -2741,6 +2741,12 @@ def main():
                 save_json("chart_entries.json", [x for x in r.json() if isinstance(x, dict)])
             except Exception as e:  # noqa: BLE001
                 print(f"[차트] 입력 순위 못 받음: {e}")
+    if not args.build:  # 멤버 사진 볼 위치 (말랑이) — 사진이 바뀐 멤버만 얼굴 인식, 모델 없으면 건너뜀
+        try:
+            import cheeks
+            cheeks.run(load_json("dashboard.json", {}).get("members") or [])
+        except Exception as e:  # noqa: BLE001
+            print(f"[볼 위치] 건너뜀: {type(e).__name__} {e}")
     build(cfg)
     # 번역 원문은 화면에 실제로 나오는 글만 (공식 피드·공지·공식 릴스)
     _d = load_json("dashboard.json", {})

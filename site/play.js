@@ -173,9 +173,10 @@
   const Squish = (() => {
     const R = ["tap", "dbl", "hold3", "hold10", "hold30", "hold60", "far", "up", "tickle", "shake"];
     const BLOB = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f4efff"/><stop offset="1" stop-color="#cbbcff"/></radialGradient></defs><rect width="300" height="400" fill="#fbf8ff"/><path d="M150 70 C 166 70 170 86 160 94 C 214 100 256 144 256 196 C 256 244 210 300 150 300 C 90 300 44 244 44 196 C 44 144 86 100 140 94 C 130 86 134 70 150 70 Z" fill="url(#g)" stroke="#6c4cf5" stroke-width="5"/><ellipse cx="98" cy="214" rx="17" ry="10" fill="#ffb3cf"/><ellipse cx="202" cy="214" rx="17" ry="10" fill="#ffb3cf"/><ellipse cx="116" cy="186" rx="9" ry="12" fill="#2d1f7a"/><ellipse cx="184" cy="186" rx="9" ry="12" fill="#2d1f7a"/><path d="M138 218 Q150 228 162 218" fill="none" stroke="#2d1f7a" stroke-width="4" stroke-linecap="round"/></svg>');
-    const W = 600, H = 800;
-    const SIG = 46;       // 늘어나는 범위 (볼 하나 크기)
-    const MAXD = 70;     // 최대로 늘어나는 거리
+    const W = 600, H = 750;  // 멤버 프로필 사진 비율(4:5)
+    const SIG = 52;       // 늘어나는 범위 (볼 하나 크기)
+    const MAXD = 85;     // 최대로 늘어나는 거리
+    let curPhoto = "";
     let found = store.get("sq_found", []), bests = store.get("sq_bests", {}), who = "", img = null;
     let cv, ctx, g = null, d = [0, 0], v = [0, 0], down = false, t0 = 0, raf = 0, lastTap = 0, taps = [], flips = [], lastX = 0, sayT = 0, holdSaid = new Set(), pid = null;
     const say = (k) => {
@@ -200,19 +201,24 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
       if (!img || !img.complete) return;
       ctx.drawImage(img, 0, 0, W, H);
-      const dl = Math.hypot(d[0], d[1]);
+      const dl = Math.hypot(d[0], d[1]);  // eslint-disable-line no-unused-vars
       if (!g || dl < 0.5 || !SRC) return;
-      const pad = SIG * 3.4;
+      const pad = g.sig * 3.4;
       const x0 = Math.max(0, Math.floor(Math.min(g.x, g.x + d[0]) - pad)), x1 = Math.min(W, Math.ceil(Math.max(g.x, g.x + d[0]) + pad));
       const y0 = Math.max(0, Math.floor(Math.min(g.y, g.y + d[1]) - pad)), y1 = Math.min(H, Math.ceil(Math.max(g.y, g.y + d[1]) + pad));
       const pw = x1 - x0, ph = y1 - y0;
       if (pw <= 0 || ph <= 0) return;
-      const out = ctx.createImageData(pw, ph), o = out.data, dd = d[0] * d[0] + d[1] * d[1], k2 = 1 / (2 * SIG * SIG);
+      const out = ctx.createImageData(pw, ph), o = out.data, k2 = 1 / (2 * g.sig * g.sig);
       for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
         const qx = x0 + x, qy = y0 + y;
         // 잡은 점 둘레를 손가락 쪽으로 부드럽게 끌어당김 (앞으로 미는 변형을 거꾸로 풀어서 — 3번 반복하면 충분히 맞음)
         let px = qx, py = qy, f = 0;
-        for (let it = 0; it < 4; it++) { const rx = px - g.x, ry = py - g.y; f = Math.exp(-(rx * rx + ry * ry) * k2); px = qx - d[0] * f; py = qy - d[1] * f; }
+        for (let it = 0; it < 5; it++) {
+          const rx = px - g.x, ry = py - g.y;
+          f = Math.exp(-(rx * rx + ry * ry) * k2);
+          if (g.nose) { const nd = Math.hypot(px - g.nose[0], py - g.nose[1]), t2 = (nd - g.np) / g.np; f *= t2 <= 0 ? 0 : t2 >= 1 ? 1 : t2 * t2 * (3 - 2 * t2); }  // 코·입 가운데는 안 움직이게
+          px = qx - d[0] * f; py = qy - d[1] * f;
+        }
         let sx = qx - d[0] * f, sy = qy - d[1] * f;
         sx = sx < 0 ? 0 : sx > W - 1.001 ? W - 1.001 : sx; sy = sy < 0 ? 0 : sy > H - 1.001 ? H - 1.001 : sy;
         const ix = sx | 0, iy = sy | 0, fx = sx - ix, fy = sy - iy, i00 = (iy * W + ix) * 4, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4, oi = (y * pw + x) * 4;
@@ -239,7 +245,13 @@
       if (down) return;
       cancelAnimationFrame(raf);
       const [x, y] = toCv(e);
-      g = { x, y };
+      // 멤버 사진이면 가까운 볼로 붙잡음 (볼 위치는 수집기가 얼굴 인식으로 미리 계산 — data/cheeks.json → members[].cheek)
+      const ck = ((DATA.members || []).find((m) => m.photo === curPhoto) || {}).cheek;
+      if (ck) {
+        const pts = ck.c.map(([cx, cy]) => [cx * W, cy * H]), near = pts.sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0];
+        const E = ck.e * W;
+        g = { x: near[0], y: near[1], sig: E * 0.3, max: E * 0.3 * 1.5, nose: [ck.n[0] * W, ck.n[1] * H], np: E * 0.42 };
+      } else g = { x, y, sig: SIG, max: MAXD };
       d = [0, 0]; v = [0, 0]; render();
       down = true; t0 = Date.now(); holdSaid = new Set(); pid = e.pointerId;
       cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
@@ -254,10 +266,10 @@
       const [x, y] = toCv(e);
       let dx = x - g.x, dy = y - g.y;
       const len = Math.hypot(dx, dy);
-      if (len > 1) { const k = (MAXD * Math.tanh(len / MAXD)) / len; dx *= k; dy *= k; }  // 멀리 갈수록 덜 늘어남
+      if (len > 1) { const k = (g.max * Math.tanh(len / g.max)) / len; dx *= k; dy *= k; }  // 멀리 갈수록 덜 늘어남
       d = [dx, dy]; render();
-      if (Math.hypot(dx, dy) > MAXD * 0.85) say("far");
-      if (dy < -MAXD * 0.75) say("up");
+      if (Math.hypot(dx, dy) > g.max * 0.85) say("far");
+      if (dy < -g.max * 0.75) say("up");
       const sign = Math.sign(x - lastX);
       if (sign && Math.abs(x - lastX) > 10) { const now = Date.now(); if (!flips.length || flips[flips.length - 1].s !== sign) flips.push({ s: sign, at: now }); flips = flips.filter((f) => now - f.at < 1200); if (flips.length >= 6) { say("shake"); flips = []; } }
       lastX = x;
@@ -276,7 +288,8 @@
       await dataP;
       const m = (DATA.members || []).find((x) => x.name === name);
       g = null; d = [0, 0];
-      img = new Image(); img.onload = () => { loadSrc(); render(); }; img.src = m && m.photo ? m.photo : BLOB;
+      curPhoto = m && m.photo ? m.photo : "";
+      img = new Image(); img.onload = () => { loadSrc(); render(); }; img.src = curPhoto || BLOB;
       $("sqWho").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.who === (name || ""))));
       drawFound();
       if (name) ev("act:play.sq_m_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 20));
