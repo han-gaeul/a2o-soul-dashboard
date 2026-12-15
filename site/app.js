@@ -3288,10 +3288,72 @@ if ("serviceWorker" in navigator) {
         top.m.photo ? el("img", { class: "lk-photo", src: top.m.photo, alt: top.m.name }) : null,
         el("div", { class: "lk-body" }, el("p", { class: "muted small" }, t("lk_res")), el("div", { class: "quiz-big" }, top.m.name, top.m.ko ? el("span", { class: "muted lk-ko" }, ` ${top.m.ko}`) : null),
           top.why.length ? el("ul", { class: "lk-why" }, ...top.why.map((w) => el("li", {}, w))) : el("p", { class: "muted small" }, t("lk_why_none")))),
-        el("p", { class: "muted small" }, t("lk_next"), " ", rank.slice(1, 3).map((x) => x.m.name).join(" · ")),
+        likeDist(top.m), likeRank(rank), likeMore(top.m),
         el("p", { class: "pf-src" }, t("lk_src")),
-        el("div", { class: "wi-act" }, again, save, share), msg, tips());
+        el("div", { class: "wi-act" }, kakaoBtn(top.m, txt, url), again, save, share), msg, likeOthers(top.m), tips());
     };
+    // 결과 더 보기 — 지금까지 몇 %가 이 멤버였는지(수집기가 하루 몇 번 모아 줌) · 닮은 순위 막대 · 이 멤버 콘텐츠 · 다른 멤버
+    const slug = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 30);
+    let distP = null;  // 워커 /like/dist (1시간 캐시) — 처음 결과 볼 때 한 번만 받음
+    function likeDist(m) {
+      const box = el("p", { class: "lk-dist", hidden: true });
+      const api = ((data.push || {}).api || "").replace(/\/$/, "");
+      if (!api) return box;
+      distP ||= fetch(api + "/like/dist").then((r) => r.json()).then((j) => j.dist || {}).catch(() => ({}));
+      distP.then((d) => {
+        const tot = Object.values(d).reduce((a, b) => a + b, 0);
+        if (tot < 30) return;  // 너무 적으면 안 보여 줌
+        box.textContent = t("lk_dist", { p: Math.max(1, Math.round(((d[slug(m.name)] || 0) / tot) * 100)), n: m.name }); box.hidden = false;
+      });
+      return box;
+    }
+    function likeRank(rank) {
+      // 점수 차이가 작아도 순위가 눈에 보이게 4제곱으로 나눠 가짐 (세 명 합 100%)
+      const top3 = rank.slice(0, 3), w = top3.map((x) => Math.pow(Math.max(x.s, 0.01), 4)), sum = w.reduce((a, b) => a + b, 0) || 1;
+      const rows = top3.map((x, i) => {
+        const p = Math.round((w[i] / sum) * 100);
+        return el("div", { class: "lk-bar" + (i ? "" : " top") }, avatar(x.m, "avatar lk-bar-av"), el("span", { class: "lk-bar-n" }, x.m.name),
+          el("span", { class: "lk-bar-t" }, el("span", { style: `width:${Math.max(4, p)}%` })), el("b", {}, `${p}%`));
+      });
+      return el("div", { class: "lk-rank" }, el("p", { class: "muted small" }, t("lk_rank")), ...rows);
+    }
+    function likeMore(m) {
+      const cams = (data.videos || []).filter((v) => v.member === m.name && v.category === "fancam").sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 3);
+      const pcs = (data.photocards || []).filter((x) => x.member === m.name).length;
+      const btn = Object.assign(el("button", { class: "more", type: "button" }, t("lk_more_page", { n: m.name })), { onclick: () => openMember(m) });
+      return el("div", { class: "lk-more" }, el("p", { class: "lk-more-h" }, t("lk_more", { n: m.name })),
+        cams.length ? el("div", { class: "lk-cams" }, ...cams.map((v) => el("a", { href: `https://youtu.be/${v.id}`, target: "_blank", rel: "noopener", class: "lk-cam" },
+          el("img", { src: `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`, alt: "", loading: "lazy" }), el("span", {}, v.show || v.era || v.channel || "")))) : null,
+        el("p", { class: "muted small" }, (cams.length ? t("lk_more_cams") + " · " : "") + (pcs ? t("lk_more_pcs", { k: pcs }) : "")), btn);
+    }
+    // 카카오톡으로 보내기 (카카오 JavaScript 키는 공개용 — developers.kakao.com에 a2osoul-tracker.com만 등록돼 있어 다른 곳에선 안 됨)
+    const KAKAO_KEY = "27fda6236f470b66ec1d3b25e9499f90";
+    let kakaoP = null;
+    const kakao = () => (kakaoP ||= new Promise((ok, no) => {
+      if (window.Kakao) return ok(window.Kakao);
+      const sc = el("script", { src: "https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js", crossorigin: "anonymous" });
+      sc.onload = () => ok(window.Kakao); sc.onerror = () => { kakaoP = null; no(new Error("kakao")); };
+      document.head.append(sc);
+    }).then((K) => { if (!K.isInitialized()) K.init(KAKAO_KEY); return K; }));
+    function kakaoBtn(m, txt, url) {
+      if (!/a2osoul-tracker\.com$/.test(location.hostname)) return null;  // 등록한 도메인에서만 동작
+      const img = m.photo ? new URL(m.photo, "https://a2osoul-tracker.com/").href : "https://a2osoul-tracker.com/og.png";
+      return Object.assign(el("button", { class: "kakao-btn", type: "button" }, t("lk_kakao")), {
+        onclick: async () => {
+          ev("act:share.kakao");
+          try {
+            const K = await kakao();
+            K.Share.sendDefault({ objectType: "feed",
+              content: { title: txt, description: t("lk_desc"), imageUrl: img, link: { mobileWebUrl: url, webUrl: url } },
+              buttons: [{ title: t("lk_kakao_see"), link: { mobileWebUrl: url, webUrl: url } },
+                { title: t("lk_cta"), link: { mobileWebUrl: "https://a2osoul-tracker.com/?src=like#members", webUrl: "https://a2osoul-tracker.com/?src=like#members" } }] });
+          } catch (_) { /* SDK 못 받으면 아무것도 안 함 — 다른 공유 버튼 쓰면 됨 */ }
+        } });
+    }
+    function likeOthers(cur) {
+      return el("div", { class: "lk-others" }, el("p", { class: "muted small" }, t("lk_others")),
+        el("div", { class: "lk-av-grid" }, ...ms.map((m) => Object.assign(el("button", { type: "button", class: "lk-av" + (m.name === cur.name ? " on" : "") }, avatar(m, "avatar"), el("span", {}, m.name)), { onclick: () => openMember(m) }))));
+    }
     const start = el("button", { class: "more", type: "button" }, t("lk_start"));
     start.onclick = () => step(0);
     box.append(el("p", { class: "note small" }, t("lk_desc")), start);

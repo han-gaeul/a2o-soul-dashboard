@@ -1783,3 +1783,29 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 .rule-notes { margin-top: 12px; font-size: 13.5px; line-height: 1.55; }
 .rule-notes ul { margin: 6px 0 0; padding-left: 18px; }
 .rule-notes li { margin: 3px 0; }
+/* 🪞 닮은 멤버 결과 더 보기 */
+.lk-dist { margin: 4px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--chip); color: var(--accent); font-weight: 700; font-size: 14px; text-align: center; }
+.lk-rank { display: grid; gap: 8px; margin: 12px 0 4px; }
+.lk-rank > p { margin: 0; }
+.lk-bar { display: grid; grid-template-columns: 30px 64px 1fr 42px; gap: 8px; align-items: center; font-size: 14px; }
+.lk-bar .lk-bar-av { width: 30px; height: 30px; font-size: 12px; }
+.lk-bar-n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lk-bar-t { height: 10px; border-radius: 99px; background: var(--chip); overflow: hidden; }
+.lk-bar-t > span { display: block; height: 100%; border-radius: 99px; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.lk-bar.top .lk-bar-t > span { background: var(--accent); }
+.lk-bar > b { text-align: right; font-variant-numeric: tabular-nums; }
+.lk-more { margin: 14px 0 4px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 8px; }
+.lk-more-h { margin: 0; font-weight: 800; }
+.lk-more > p.muted { margin: 0; }
+.lk-cams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.lk-cam { display: grid; gap: 3px; color: inherit; text-decoration: none; font-size: 11.5px; min-width: 0; }
+.lk-cam img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; background: var(--chip); }
+.lk-cam span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.lk-others { margin-top: 14px; }
+.lk-others > p { margin: 0 0 8px; }
+.lk-av-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
+.lk-av { display: grid; justify-items: center; gap: 4px; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 11.5px; color: var(--text); cursor: pointer; }
+.lk-av .avatar { width: 46px; height: 46px; }
+.lk-av.on span { font-weight: 800; color: var(--accent); }
+.lk-av.on .avatar { outline: 2px solid var(--accent); outline-offset: 2px; }
+.kakao-btn { font: inherit; font-weight: 800; border: 0; border-radius: 12px; padding: 10px 16px; background: #fee500; color: #191919; cursor: pointer; }

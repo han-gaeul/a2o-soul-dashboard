@@ -1450,6 +1450,18 @@ export default {
       const d = ((v && v.days) || []).find((x) => x.d === day);
       return json(req, { day, today: d ? d.v : 0 });
     }
+    if (req.method === "GET" && url.pathname === "/like/dist") { // 공개: 닮은 멤버 테스트 결과 분포 (멤버별 결과가 나온 기기·일 수 누적만, 1시간 캐시)
+      const ck = new Request("https://push.a2osoul-tracker.com/_cache/likedist");
+      const hit = await caches.default.match(ck);
+      if (hit) return json(req, await hit.json());
+      let dist = {};
+      try {
+        const { results } = await env.DB.prepare("SELECT k, SUM(n) AS n FROM dev_split WHERE k LIKE 'act:like.%' GROUP BY k").all();
+        dist = Object.fromEntries((results || []).map((x) => [x.k.slice(9), x.n]));
+      } catch (_) { /* 아직 표 없음 */ }
+      await caches.default.put(ck, new Response(JSON.stringify({ dist }), { headers: { "Cache-Control": "max-age=3600" } }));
+      return json(req, { dist });
+    }
     if (req.method === "POST" && url.pathname === "/hit") {
       if (!/^https:\/\/(www\.)?a2osoul-tracker\.com$/.test(req.headers.get("Origin") || "")) return json(req, { ok: false }, 403);
       const b = await req.json().catch(() => ({}));
