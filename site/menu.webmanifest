@@ -1,7 +1,7 @@
 {
   "id": "./menu.html",
-  "name": "오늘 뭐 먹지찬",
-  "short_name": "먹지찬",
+  "name": "문식당",
+  "short_name": "문식당",
   "description": "지찬(MOON)을 위한 점메추·저메추 자판기 — 비공식 팬메이드",
   "lang": "ko",
   "start_url": "./menu.html?src=app_mn",
