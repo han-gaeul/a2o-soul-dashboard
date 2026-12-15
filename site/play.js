@@ -78,7 +78,7 @@
   const cur = () => Object.keys(SEC).find((k) => !$(SEC[k]).hidden);
   // ‹ 뒤로: 게임 하는 중(또는 결과 화면)이면 그만하고 시작 화면으로, 그 밖엔 게임 목록으로
   document.querySelectorAll("[data-back]").forEach((b) => { b.setAttribute("aria-label", t("pl_back_btn")); b.addEventListener("click", () => { const g = cur(); if (g && GAMES[g].stop()) return; home(); }); });
-  window.addEventListener("popstate", () => { Object.values(GAMES).forEach((m) => m.stop()); show(location.hash.slice(1)); });
+  window.addEventListener("popstate", () => { Object.values(GAMES).forEach((m) => m.stop()); show(location.hash.slice(1).split("/")[0]); });
 
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   let DATA = null;
@@ -185,7 +185,9 @@
       const acc = hit + miss ? Math.round((hit / (hit + miss)) * 100) : 0;
       const cpm = tt ? Math.round(chars / (tt / 600)) : 0;
       const label = (mode === "member" ? t("ty_mode_member") : `${t("ty_mode_" + mode)} ${t("ty_cnt_n", { n: cnt })}`) + (blind ? " · " + t("ty_blind") : "");
-      const share = () => shareTxt(t("ty_share2", { m: label, n: total, s: fmtS(tt) }), "typing");
+      const share = () => Share.open({ game: "typing", hash: "typing/" + k, rankGame: "typing." + k, title: "⌨️ " + t("ty_title"), big: t("rk_sec", { s: fmtS(tt) }),
+        sub: [`${label} · ${t("ty_cnt_n", { n: total })}`, t("sh_sub_acc", { a: acc, c: cpm })], pics: [biasPhoto()], kakaoImg: biasPhoto(),
+        text: t("sh_t_typing", { m: label, n: total, s: fmtS(tt) }) });
       const rkSlot = el("div", { class: "rk-sub" });
       $("tyRes").replaceChildren(...[
         el("div", { class: "ty-score" }, el("div", {}, fmtS(tt), el("small", {}, t("ty_time")))),
@@ -227,7 +229,14 @@
       $("tyPlay").hidden = true; $("tyRes").hidden = true; $("tySetup").hidden = false; chips();
       return true;
     };
-    return { setup, stop };
+    // 공유 링크로 들어오면 그 모드로 (#typing/card20_en_b)
+    const preset = (opt) => {
+      const m = /^(member|card|cam)(\d*)_(ko|en)(_b)?$/.exec(opt || "");
+      if (!m) return;
+      mode = m[1]; nameLang = m[3]; blind = !!m[4]; if (CNTS.includes(+m[2])) cnt = +m[2];
+      store.set("ty_mode", mode); store.set("ty_lang", nameLang); store.set("ty_blind", blind); store.set("ty_cnt", cnt);
+    };
+    return { setup, stop, preset };
   })();
 
   // ---------- 🫧 말랑이 (멤버 사진 볼 늘리기) ----------
@@ -460,18 +469,11 @@
       }
       drawFound(); kick();
     };
-    const save = async () => {
+    const save = () => {  // 제일 많이 늘어난 순간 → 결과 카드로 공유·저장
       if (!shot) return;
-      const c = document.createElement("canvas"); c.width = W; c.height = H;
-      const x = c.getContext("2d"); x.drawImage(shot, 0, 0);
-      x.font = "700 22px Pretendard Variable, sans-serif"; x.textAlign = "right"; x.fillStyle = "rgba(255,255,255,.92)"; x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 6;
-      x.fillText("🫧 a2osoul-tracker.com/play", W - 18, H - 20);
-      const blob = await new Promise((r) => c.toBlob(r, "image/png"));
-      if (!blob) return;
-      const name = `soul-squish${who ? "-" + who.toLowerCase().replace(/[^a-z0-9]+/g, "") : ""}.png`, file = new File([blob], name, { type: "image/png" });
-      ev("act:play.sq_save");
-      try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: t("sq_share_txt") + " https://a2osoul-tracker.com/play.html#squish" }); return; } } catch (err) { if (err && err.name === "AbortError") return; }
-      const a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      const m = (DATA.members || []).find((x) => x.name === who), nm = m ? memName(m) : t("sq_blob"), b = bests[who || "blob"];
+      Share.open({ game: "squish", hash: "squish", title: "🫧 " + t("sq_title"), big: nm, sub: b ? [t("sq_best", { s: b.toFixed(1) })] : [],
+        pics: [shot], kakaoImg: m && m.photo, text: t("sh_t_squish", { w: nm }) });
     };
     const pick = async (name) => {
       who = name; store.set("sq_who", name);
@@ -512,15 +514,109 @@
 
   // ---------- 공통: 결과 화면 · 공유 · 이름 ----------
   const memName = (m) => (LANG === "ko" && m.ko ? m.ko : m.name);
+  const biasPhoto = () => { const ms = ((DATA && DATA.members) || []).filter((m) => m.photo), b = store.get("bias", ""); return ((ms.find((m) => m.name === b) || ms[0]) || {}).photo || ""; };
   const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
   const LOC = LANG === "pt" ? "pt-BR" : LANG;
   const fmtMD = (md) => { try { const [mm, dd] = md.split("-").map(Number); return new Intl.DateTimeFormat(LOC, { month: "long", day: "numeric", timeZone: "UTC" }).format(Date.UTC(2000, mm - 1, dd)); } catch (_) { return md; } };
   const fmtYMD = (s) => { try { const [y, mm, dd] = s.split("-").map(Number); return new Intl.DateTimeFormat(LOC, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(Date.UTC(y, mm - 1, dd)); } catch (_) { return s; } };
-  const shareTxt = (txt, hash) => {
-    const url = "https://a2osoul-tracker.com/play.html#" + hash;
-    if (navigator.share) navigator.share({ text: txt, url }).catch(() => {});
-    else window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url) + "&hashtags=A2OSOUL", "_blank", "noopener");
-  };
+  // ---------- 📤 결과 공유: 결과 카드 이미지 + 공유 방법 고르는 창 (X · 카톡 · 저장 · 링크) ----------
+  // 링크는 사이트 놀이터 탭의 그 게임(같은 모드)으로 바로 열림: ?src=share#play/<게임>/<모드>
+  const Share = (() => {
+    const KAKAO_KEY = "27fda6236f470b66ec1d3b25e9499f90";  // 공개용 — developers.kakao.com에 a2osoul-tracker.com만 등록
+    let kakaoP = null;
+    const kakao = () => (kakaoP ||= new Promise((ok, no) => {
+      if (window.Kakao) return ok(window.Kakao);
+      const sc = el("script", { src: "https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js", crossorigin: "anonymous" });
+      sc.onload = () => ok(window.Kakao); sc.onerror = () => { kakaoP = null; no(new Error("kakao")); };
+      document.head.append(sc);
+    }).then((K) => { if (!K.isInitialized()) K.init(KAKAO_KEY); return K; }));
+    const loadImg = (src) => new Promise((ok) => { if (!src) return ok(null); if (src instanceof HTMLCanvasElement) return ok(src); const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+    const rr = (x, a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+    const cover = (x, im, a, b, w, h, r, fy = 0.2) => {  // 사진을 칸에 꽉 차게 (위쪽 기준)
+      const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, s = Math.max(w / iw, h / ih), sw = w / s, sh = h / s;
+      x.save(); rr(x, a, b, w, h, r); x.clip(); x.drawImage(im, (iw - sw) / 2, (ih - sh) * fy, sw, sh, a, b, w, h); x.restore();
+    };
+    // 1080×1350 결과 카드
+    const card = async (o) => {
+      const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+      const x = c.getContext("2d"), cs = getComputedStyle(document.documentElement), acc = cs.getPropertyValue("--accent-bg").trim() || "#6c4cf5";
+      try { await document.fonts.load('900 60px "Pretendard Variable"'); } catch (_) { /* 기본 글꼴 */ }
+      const F = (w, s) => `${w} ${s}px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif`;
+      const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#f6f2ff"); g.addColorStop(1, "#fff0f6");
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.globalAlpha = 0.16; x.fillStyle = acc; x.beginPath(); x.arc(W - 60, 120, 260, 0, 7); x.fill(); x.beginPath(); x.arc(40, H - 80, 220, 0, 7); x.fill(); x.globalAlpha = 1;
+      // 위: 🎮 SOUL 놀이터 · 게임 이름
+      x.font = F(800, 34); const tag = "🎮 SOUL 놀이터", tw = x.measureText(tag).width;
+      rr(x, 70, 64, tw + 48, 64, 32); x.fillStyle = "#fff"; x.fill(); x.fillStyle = acc; x.textBaseline = "middle"; x.fillText(tag, 94, 97);
+      x.fillStyle = "#1d1640"; x.font = F(900, 72); x.fillText(o.title, 70, 200);
+      // 가운데: 사진 (여러 장이면 나란히)
+      const ims = (await Promise.all((o.pics || []).map(loadImg))).filter(Boolean);
+      const top = 270, ph = 640;
+      if (ims.length === 1) {
+        const w = ims[0] instanceof HTMLCanvasElement || (ims[0].naturalWidth || 1) / (ims[0].naturalHeight || 1) < 0.9 ? 512 : 860;
+        x.save(); x.shadowColor = "rgba(60,30,150,.25)"; x.shadowBlur = 40; x.shadowOffsetY = 16; rr(x, (W - w) / 2, top, w, ph, 40); x.fillStyle = "#fff"; x.fill(); x.restore();
+        cover(x, ims[0], (W - w) / 2, top, w, ph, 40);
+      } else if (ims.length) {
+        const n = Math.min(3, ims.length), gap = 28, w = Math.min(290, (W - 140 - gap * (n - 1)) / n), h = Math.min(ph, w * 85 / 55), x0 = (W - (w * n + gap * (n - 1))) / 2;
+        ims.slice(0, n).forEach((im, i) => { x.save(); x.shadowColor = "rgba(60,30,150,.25)"; x.shadowBlur = 30; x.shadowOffsetY = 12; rr(x, x0 + i * (w + gap), top + (ph - h) / 2, w, h, 22); x.fillStyle = "#fff"; x.fill(); x.restore(); cover(x, im, x0 + i * (w + gap), top + (ph - h) / 2, w, h, 22, 0); });
+      }
+      // 순위 (이번 주)
+      if (o.rank) {
+        x.font = F(800, 36); const rt = "🏆 " + t("sh_rank", { r: o.rank }), rw = x.measureText(rt).width + 56;
+        rr(x, (W - rw) / 2, top + ph - 34, rw, 68, 34); x.fillStyle = acc; x.fill(); x.fillStyle = "#fff"; x.textAlign = "center"; x.fillText(rt, W / 2, top + ph); x.textAlign = "left";
+      }
+      // 아래: 큰 기록 + 설명
+      x.textAlign = "center"; x.fillStyle = acc; x.font = F(900, o.big.length > 12 ? 84 : 110); x.fillText(o.big, W / 2, 1030);
+      x.fillStyle = "#4b4570"; x.font = F(700, 38);
+      (o.sub || []).slice(0, 2).forEach((s, i) => x.fillText(s, W / 2, 1110 + i * 52));
+      x.fillStyle = "#8a84aa"; x.font = F(700, 30); x.fillText("a2osoul-tracker.com · " + t("sh_foot"), W / 2, H - 60);
+      return c;
+    };
+    const blobOf = (c) => new Promise((r) => c.toBlob(r, "image/png"));
+    let dlg = null;
+    const sheet = () => {
+      if (dlg) return dlg;
+      dlg = el("dialog", { class: "sh-dlg" });
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+      document.body.append(dlg);
+      return dlg;
+    };
+    const open = async (o) => {
+      ev("act:play.share_" + o.game);
+      const d = sheet();
+      const url = `https://a2osoul-tracker.com/?src=share#play/${o.hash}`;
+      const rank = o.rankGame ? Rank.lastRank(o.rankGame) : 0;
+      const text = o.text + (rank ? ` · ${t("sh_rank", { r: rank })} 🏆` : "") + "\n#A2OSOUL #A2O_SOUL #에이투오소울 #에투소";
+      const prev = el("img", { class: "sh-prev", alt: "" });
+      const note = el("p", { class: "muted small sh-note" });
+      const btn = (ic, label, fn) => Object.assign(el("button", { type: "button", class: "sh-btn" }, el("span", { class: "sh-ic" }, ic), el("span", {}, label)), { onclick: fn });
+      d.replaceChildren(el("div", { class: "sh-head" }, el("b", {}, t("sh_title")), Object.assign(el("button", { type: "button", class: "sh-x", "aria-label": "✕" }, "✕"), { onclick: () => d.close() })),
+        prev, el("div", { class: "sh-grid", id: "shGrid" }), note);
+      // 사이트 놀이터 탭 안(iframe)이면 지금 보이는 자리에 띄움
+      try { if (window.frameElement) { const fr = window.frameElement.getBoundingClientRect(); d.style.top = Math.max(0, -fr.top) + 16 + "px"; d.style.maxHeight = (window.parent.innerHeight - 32) + "px"; } } catch (_) { /* 무시 */ }
+      d.showModal();
+      const c = await card({ ...o, rank });
+      const blob = await blobOf(c);
+      prev.src = URL.createObjectURL(blob);
+      const name = `soul-play-${o.game}.png`, file = new File([blob], name, { type: "image/png" });
+      const save = () => { const a = el("a", { href: prev.src, download: name }); document.body.append(a); a.click(); a.remove(); ev("act:play.share_save"); };
+      const btns = [];
+      if (navigator.canShare && navigator.canShare({ files: [file] })) btns.push(btn("📤", t("sh_share"), async () => { try { await navigator.share({ files: [file], text: text + "\n" + url }); ev("act:play.share_os"); } catch (_) { /* 취소 */ } }));
+      btns.push(btn("𝕏", t("sh_x"), () => { ev("act:play.share_x"); note.textContent = t("sh_x_tip"); window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url), "_blank", "noopener"); }));
+      if (/a2osoul-tracker\.com$/.test(location.hostname)) btns.push(btn("💬", t("sh_kakao"), async () => {
+        ev("act:play.share_kakao");
+        try {
+          const K = await kakao(), img = new URL(o.kakaoImg || "og.png", "https://a2osoul-tracker.com/").href;
+          K.Share.sendDefault({ objectType: "feed", content: { title: o.text, description: t("pl_sub"), imageUrl: img, link: { mobileWebUrl: url, webUrl: url } },
+            buttons: [{ title: t("sh_try"), link: { mobileWebUrl: url, webUrl: url } }] });
+        } catch (_) { note.textContent = t("sh_fail"); }
+      }));
+      btns.push(btn("💾", t("sh_save"), save));
+      btns.push(btn("🔗", t("sh_copy"), async () => { try { await navigator.clipboard.writeText(text + "\n" + url); note.textContent = t("sh_copied"); ev("act:play.share_copy"); } catch (_) { note.textContent = url; } }));
+      d.querySelector("#shGrid").replaceChildren(...btns);
+    };
+    return { open };
+  })();
   const result = (box, { big, unit, isNew, bestLine, stats = [], again, change, share, rank }) => {
     box.replaceChildren(...[
       el("div", { class: "ty-score" }, el("div", {}, big, el("small", {}, unit))),
@@ -636,6 +732,7 @@
         try {
           await api("/rank/submit", { game, score });
           const j = await api(`/rank/top?game=${encodeURIComponent(game)}&scope=week`);
+          if (j.my) last[game] = j.my.rank;
           slot.replaceChildren(el("p", { class: "rk-done" }, t("rk_done", { r: j.my ? j.my.rank : "-" })),
             el("p", { class: "muted small" }, `${prof.nick}${prof.hide ? " 🔒 " + t("rk_hidden_on") : ""} · `, Object.assign(el("button", { type: "button", class: "linkish" }, t("rk_set")), { onclick: () => form(slot, send) })));
           ev("act:play.rank_" + game.split(".")[0]);
@@ -660,7 +757,8 @@
       };
       step();
     };
-    return { box, after };
+    const last = {};  // 방금 등록한 이번 주 순위 (결과 공유 카드에 씀)
+    return { box, after, lastRank: (g) => last[g] || 0 };
   })();
 
   // ---------- 🔍 누구게? (크게 확대된 사진 조각 → 점점 넓게) ----------
@@ -719,7 +817,8 @@
       const best = store.get("zm_best", 0), isNew = score > best;
       if (isNew) store.set("zm_best", score);
       result($("zmRes"), { big: String(score), unit: t("g_pts"), isNew: isNew && score > 0, bestLine: t("g_best", { n: Math.max(best, score) }),
-        stats: [[`${hits}/${qs.length}`, t("ty_hit")]], again: start, share: () => shareTxt(t("zm_share", { n: score }), "zoom"), rank: [el("div", { class: "rk-sub" }), "zoom", score] });
+        stats: [[`${hits}/${qs.length}`, t("ty_hit")]], again: start, share: () => Share.open({ game: "zoom", hash: "zoom", rankGame: "zoom", title: "🔍 " + t("zm_title"), big: t("rk_pts", { n: score }),
+          sub: [t("sh_sub_hit", { h: hits, n: qs.length })], pics: [biasPhoto()], kakaoImg: biasPhoto(), text: t("sh_t_zoom", { n: score, h: hits, m: qs.length }) }), rank: [el("div", { class: "rk-sub" }), "zoom", score] });
     };
     const setup = () => { if (!$("zmPlay").hidden || !$("zmRes").hidden) return; $("zmSetup").hidden = false; Rank.box($("zmRank"), "zoom"); const b = store.get("zm_best", 0); $("zmBest").textContent = b ? t("g_best", { n: b }) : ""; };
     const stop = () => { if ($("zmPlay").hidden && $("zmRes").hidden) return false; run++; cur = null; cancelAnimationFrame(rafZ); $("zmPlay").hidden = true; $("zmRes").hidden = true; setup(); return true; };
@@ -730,6 +829,7 @@
   // ---------- 🃏 포카 짝 맞추기 ----------
   const Match = (() => {
     const LV = { e: 6, n: 8, h: 10 };
+    let pairsShown = [];
     let lv = store.get("mt_lv", "n"), open = [], done = 0, moves = 0, t0 = 0, timer = null, busy = false, pairs = 0;
     const chips = () => {
       $("mtLv").replaceChildren(...Object.keys(LV).map((k) => Object.assign(el("button", { type: "button", "aria-pressed": k === lv }, t("mt_lv_" + k)), { onclick: () => { lv = k; store.set("mt_lv", k); chips(); } })));
@@ -759,6 +859,7 @@
       open = []; done = 0; moves = 0; t0 = 0; busy = false; clearInterval(timer); timer = setInterval(tick, 500); tick();
       $("mtM").textContent = "0";
       const deck = shuffle([...cards, ...cards].map((c, k) => ({ c, k })));
+      pairsShown = cards.map((c) => c.src);
       const grid = $("mtGrid"); grid.style.gridTemplateColumns = `repeat(${pairs === 6 ? 3 : 4}, 1fr)`;
       grid.replaceChildren(...deck.map(({ c }) => {
         const b = el("button", { type: "button", class: "mt-card", "aria-label": "?" }, el("div", { class: "in" }, el("div", { class: "bk" }, "A2O", el("small", {}, "SOUL")), el("img", { class: "fr", src: c.src, alt: "" })));
@@ -793,12 +894,14 @@
       result($("mtRes"), { big: String(moves), unit: t("mt_moves"), isNew, bestLine: t("mt_best", { m: all[lv].m, s: all[lv].s }),
         stats: [[s + "s", t("mt_time")], [t("mt_lv_" + lv), t("mt_lv")]],
         again: start, change: () => { $("mtRes").hidden = true; $("mtSetup").hidden = false; chips(); },
-        share: () => shareTxt(t("mt_share", { l: t("mt_lv_" + lv), m: moves, s }), "match"), rank: [el("div", { class: "rk-sub" }), "match." + lv, moves * 10000 + Math.min(9999, s)] });
+        share: () => Share.open({ game: "match", hash: "match/" + lv, rankGame: "match." + lv, title: "🃏 " + t("mt_title"), big: t("rk_match", { m: moves, s }),
+          sub: [t("mt_lv_" + lv)], pics: shuffle(pairsShown.slice()).slice(0, 3), kakaoImg: pairsShown[0], text: t("sh_t_match", { l: t("mt_lv_" + lv), m: moves, s }) }), rank: [el("div", { class: "rk-sub" }), "match." + lv, moves * 10000 + Math.min(9999, s)] });
     };
     const setup = () => { chips(); if (!$("mtPlay").hidden || !$("mtRes").hidden) return; $("mtSetup").hidden = false; };
+    const preset = (opt) => { if (LV[opt]) { lv = opt; store.set("mt_lv", lv); } };
     const stop = () => { if ($("mtPlay").hidden && $("mtRes").hidden) return false; clearInterval(timer); timer = null; $("mtPlay").hidden = true; $("mtRes").hidden = true; $("mtSetup").hidden = false; chips(); return true; };
     $("mtStart").addEventListener("click", start);
-    return { setup, stop };
+    return { setup, stop, preset };
   })();
 
   // ---------- ❓ 에투소 퀴즈 (dashboard.json의 공식 정보로만 문제를 만듦) ----------
@@ -890,7 +993,8 @@
       const best = store.get("qz_best", 0), isNew = hits > best;
       if (isNew) store.set("qz_best", hits);
       result($("qzRes"), { big: `${hits}/${qs.length}`, unit: t("ty_hit"), isNew: isNew && hits > 0, bestLine: t("qz_best", { n: Math.max(best, hits) }), again: start,
-        share: () => shareTxt(t("qz_share", { n: hits, m: qs.length }), "quiz"), rank: qs.length === 10 ? [el("div", { class: "rk-sub" }), "quiz", hits] : null });
+        share: () => Share.open({ game: "quiz", hash: "quiz", rankGame: "quiz", title: "❓ " + t("qz_title"), big: `${hits}/${qs.length}`,
+          sub: [t("sh_sub_hit", { h: hits, n: qs.length })], pics: [biasPhoto()], kakaoImg: biasPhoto(), text: t("sh_t_quiz", { n: hits, m: qs.length }) }), rank: qs.length === 10 ? [el("div", { class: "rk-sub" }), "quiz", hits] : null });
     };
     const setup = () => { if (!$("qzPlay").hidden || !$("qzRes").hidden) return; $("qzSetup").hidden = false; Rank.box($("qzRank"), "quiz"); const b = store.get("qz_best", 0); $("qzBest").textContent = b ? t("qz_best", { n: b }) : ""; };
     const stop = () => { if ($("qzPlay").hidden && $("qzRes").hidden) return false; run++; $("qzPlay").hidden = true; $("qzRes").hidden = true; setup(); return true; };
@@ -976,7 +1080,8 @@
     const again = () => { $("gcAll").hidden = true; $("gcRow").hidden = true; $("gcActs").hidden = true; $("gcPack").hidden = false; $("gcMsg").textContent = ""; drawTop(); };
     const share = () => {
       const all = cards(), have = all.filter((p) => col[p.src]).length;
-      shareTxt(t("gc_share", { n: have, m: all.length }), "gacha");
+      Share.open({ game: "gacha", hash: "gacha", title: "🎁 " + t("gc_title"), big: `${have}/${all.length}`, sub: [t("gc_book") + " · " + pack.map((c) => { const m = members().find((x) => x.name === c.member); return m ? memName(m) : c.member; }).join(" · ")],
+        pics: pack.map((c) => c.src), kakaoImg: pack[0] && pack[0].src, text: t("sh_t_gacha", { n: have, m: all.length }) });
     };
     let wired = false;
     const setup = async () => {
@@ -995,6 +1100,6 @@
   })();
 
   const GAMES = { typing: Typing, squish: Squish, zoom: Zoom, match: Match, quiz: Quiz, gacha: Gacha };
-  const h = location.hash.slice(1);
-  if (GAMES[h]) show(h);
+  const [h, opt] = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (GAMES[h]) { if (opt && GAMES[h].preset) GAMES[h].preset(opt); show(h); }
 })();
