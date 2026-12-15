@@ -102,6 +102,41 @@
   .mt-card .bk small { display: block; font-size: 10px; letter-spacing: 2px; opacity: .85; }
   .mt-card .fr { width: 100%; height: 100%; object-fit: cover; transform: rotateY(180deg); background: var(--chip); }
   .mt-card.got .fr { box-shadow: 0 0 0 3px #30a46c; }
+  /* 랭킹 */
+  .rk { display: grid; gap: 10px; padding: 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); }
+  .rk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .rk-head b { font-size: 16px; }
+  .rk-tabs button { padding: 5px 11px !important; font-size: 13px !important; }
+  .rk-empty { margin: 6px 0; color: var(--muted); font-size: 13.5px; text-align: center; }
+  .rk-pod { display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: 8px; padding: 14px 6px 0; border-radius: 16px; background: linear-gradient(180deg, #f5f1ff, #fff0f6); }
+  @media (prefers-color-scheme: dark) { .rk-pod { background: linear-gradient(180deg, #221d33, #2c1f2a); } }
+  .rk-p { display: grid; justify-items: center; gap: 6px; min-width: 0; }
+  .rk-nick { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 13.5px; }
+  .rk-p .rk-nick { padding: 4px 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); }
+  .rk-step { width: 100%; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 10px 4px; border-radius: 12px 12px 0 0; background: var(--card); border: 1px solid var(--line); border-bottom: 0; }
+  .rk-p1 .rk-step { min-height: 96px; } .rk-p2 .rk-step { min-height: 74px; } .rk-p3 .rk-step { min-height: 60px; }
+  .rk-step i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 14px; color: #fff; }
+  .rk-p1 i { background: #f5b301; } .rk-p2 i { background: #a3acb9; } .rk-p3 i { background: #c98250; }
+  .rk-step b { font-size: 15px; color: var(--accent); font-variant-numeric: tabular-nums; text-align: center; }
+  .rk-p1 .rk-step b { font-size: 18px; }
+  .rk-p.me .rk-nick { border-color: var(--accent); color: var(--accent); }
+  .rk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: rk 3; }
+  .rk-list li { counter-increment: rk; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--chip); font-size: 14px; }
+  .rk-list li::before { content: counter(rk); width: 24px; flex: none; text-align: center; font-weight: 800; color: var(--muted); }
+  .rk-list li .rk-nick { flex: 1; }
+  .rk-list li b { font-variant-numeric: tabular-nums; }
+  .rk-list li.me { outline: 2px solid var(--accent); }
+  .rk-more { justify-self: center; }
+  .rk-more[hidden] { display: none; }
+  .rk-my { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+  .rk-cd { font-variant-numeric: tabular-nums; }
+  .rk-sub { width: 100%; display: grid; gap: 6px; justify-items: center; }
+  .rk-join { display: flex; gap: 6px; width: 100%; max-width: 360px; }
+  .rk-in { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--text); }
+  .rk-in:focus { outline: none; border-color: var(--accent); }
+  .rk-join .go { width: auto; font-size: 15px; padding: 10px 16px; }
+  .rk-done { margin: 0; font-weight: 700; }
+  .linkish { font: inherit; font-size: 13px; background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
   .pl-note { font-size: 12px; color: var(--muted); margin: 0; }
 </style>
 </head>
@@ -130,6 +165,7 @@
       <div id="tyLangBox"><div class="lbl" data-pl="ty_lang">이름 글자</div><div class="chips" id="tyLang"></div></div>
       <button type="button" class="go" id="tyStart" data-pl="ty_start">시작 (60초)</button>
       <p class="pl-note" id="tyBestLine"></p>
+      <div id="tyRank"></div>
     </div>
     <div id="tyPlay" hidden>
       <div class="ty-stage">
@@ -166,6 +202,7 @@
       <p class="sub" data-pl="zm_how">사진이 점점 넓게 보여요. 빨리 맞힐수록 점수가 높아요. (10문제)</p>
       <button type="button" class="go" id="zmStart" data-pl="g_start">시작</button>
       <p class="pl-note" id="zmBest"></p>
+      <div id="zmRank"></div>
     </div>
     <div id="zmPlay" hidden>
       <div class="ty-stage">
@@ -186,6 +223,7 @@
       <div><div class="lbl" data-pl="mt_lv">난이도</div><div class="chips" id="mtLv"></div></div>
       <button type="button" class="go" id="mtStart" data-pl="g_start">시작</button>
       <p class="pl-note" id="mtBest"></p>
+      <div id="mtRank"></div>
     </div>
     <div id="mtPlay" hidden>
       <div class="ty-stage">
@@ -203,6 +241,7 @@
       <p class="sub" data-pl="qz_how">공식 정보로 만든 10문제예요.</p>
       <button type="button" class="go" id="qzStart" data-pl="g_start">시작</button>
       <p class="pl-note" id="qzBest"></p>
+      <div id="qzRank"></div>
     </div>
     <div id="qzPlay" hidden>
       <div class="ty-stage">
@@ -217,6 +256,7 @@
   </section>
 </main>
 <script src="i18n.js"></script>
+<script src="gauth.js"></script>
 <script src="play.js"></script>
 </body>
 </html>

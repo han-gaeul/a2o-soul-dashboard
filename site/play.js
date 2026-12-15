@@ -88,6 +88,7 @@
       $("tyLangBox").hidden = mode === "song";
       const b = store.get("ty_best", {})[`${mode}_${mode === "song" ? "" : nameLang}`];
       $("tyBestLine").textContent = b ? t("ty_best_line", { n: b }) : "";
+      Rank.box($("tyRank"), `typing.${mode}_${mode === "song" ? "" : nameLang}`);
     };
     const next = () => {
       if (!pool.length) pool = shuffle(build());
@@ -132,6 +133,7 @@
       const key = `${mode}_${mode === "song" ? "" : nameLang}`, bests = store.get("ty_best", {}), isNew = hit > (bests[key] || 0);
       if (isNew) { bests[key] = hit; store.set("ty_best", bests); }
       const acc = hit + miss ? Math.round((hit / (hit + miss)) * 100) : 0;
+      const rkSlot = el("div", { class: "rk-sub" });
       const share = () => {
         const txt = t("ty_share", { n: hit, m: t("ty_mode_" + mode) }), url = "https://a2osoul-tracker.com/play.html#typing";
         if (navigator.share) navigator.share({ text: txt, url }).catch(() => {});
@@ -147,8 +149,10 @@
         el("div", { class: "ty-acts" },
           Object.assign(el("button", { type: "button", class: "go" }, t("ty_again")), { onclick: start }),
           Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_change")), { onclick: () => { $("tyRes").hidden = true; $("tySetup").hidden = false; chips(); } }),
-          Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_shareb")), { onclick: share })));
+          Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_shareb")), { onclick: share })),
+        rkSlot);
       $("tyRes").hidden = false;
+      Rank.after(rkSlot, "typing." + key, hit);
     };
     let wired = false;
     const setup = () => {
@@ -467,7 +471,7 @@
     if (navigator.share) navigator.share({ text: txt, url }).catch(() => {});
     else window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url) + "&hashtags=A2OSOUL", "_blank", "noopener");
   };
-  const result = (box, { big, unit, isNew, bestLine, stats = [], again, change, share }) => {
+  const result = (box, { big, unit, isNew, bestLine, stats = [], again, change, share, rank }) => {
     box.replaceChildren(...[
       el("div", { class: "ty-score" }, el("div", {}, big, el("small", {}, unit))),
       isNew ? el("b", {}, "🎉 " + t("ty_newbest")) : el("p", { class: "muted small" }, bestLine),
@@ -475,8 +479,10 @@
       el("div", { class: "ty-acts" },
         Object.assign(el("button", { type: "button", class: "go" }, t("ty_again")), { onclick: again }),
         change ? Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_change")), { onclick: change }) : null,
-        Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_shareb")), { onclick: share }))].filter(Boolean));
+        Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_shareb")), { onclick: share })),
+      rank ? rank[0] : null].filter(Boolean));
     box.hidden = false;
+    if (rank) Rank.after(...rank);
   };
   const choiceBtns = (box, labels, onPick) => {
     const bs = labels.map((l, i) => Object.assign(el("button", { type: "button", class: "pl-ch" }, l), { onclick: () => onPick(i, bs) }));
@@ -484,6 +490,82 @@
     return bs;
   };
   const mark = (bs, ans, picked) => { bs.forEach((b, i) => { b.disabled = true; if (i === ans) b.classList.add("ok"); else if (i === picked) b.classList.add("bad"); }); };
+
+  // ---------- 🏆 랭킹 (워커 /rank/* — 이번 주 KST 월요일 0시 초기화 · 역대 최고, 사람당 제일 좋은 기록) ----------
+  const Rank = (() => {
+    const API = "https://push.a2osoul-tracker.com";
+    const dev = (() => { try { let d = JSON.parse(localStorage.getItem("dev")); if (!d) { d = crypto.getRandomValues(new Uint32Array(4)).join("-"); localStorage.setItem("dev", JSON.stringify(d)); } return d; } catch (_) { return "x"; } })();
+    const api = async (path, body) => {
+      const tok = window.GAUTH ? window.GAUTH.get() : "";
+      const r = await fetch(API + path, { method: body ? "POST" : "GET", body: body ? JSON.stringify(body) : undefined,
+        headers: { "Content-Type": "application/json", "X-Device": dev, ...(tok ? { Authorization: "Bearer " + tok } : {}) } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || String(r.status));
+      return j;
+    };
+    const fmt = (game, sc) => game.startsWith("match") ? t("rk_match", { m: Math.floor(sc / 10000), s: sc % 10000 }) : game === "quiz" ? `${sc}/10` : game === "zoom" ? t("rk_pts", { n: sc }) : t("rk_cnt", { n: sc });
+    const cd = (ms) => {
+      const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), hh = String(Math.floor(s / 3600) % 24).padStart(2, "0"), mm = String(Math.floor(s / 60) % 60).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
+      return t("rk_reset", { t: (d ? t("rk_day", { n: d }) + " " : "") + `${hh}:${mm}:${ss}` });
+    };
+    setInterval(() => document.querySelectorAll(".rk-cd[data-at]").forEach((n) => { n.textContent = cd(Number(n.dataset.at) - Date.now()); }), 1000);
+    let scope = store.get("rk_scope", "week");
+    const box = (host, game) => {
+      if (!host) return;
+      host.dataset.game = game;
+      const load = async () => {
+        const tabs = el("div", { class: "chips rk-tabs" }, ["week", "all"].map((k) => Object.assign(el("button", { type: "button", "aria-pressed": k === scope }, t("rk_" + k)), { onclick: () => { scope = k; store.set("rk_scope", k); load(); } })));
+        const head = el("div", { class: "rk-head" }, el("b", {}, "🏆 " + t("rk_title")), tabs);
+        host.replaceChildren(el("div", { class: "rk" }, head, el("p", { class: "rk-empty" }, t("rk_loading"))));
+        let j;
+        try { j = await api(`/rank/top?game=${encodeURIComponent(game)}&scope=${scope}`); } catch (_) { host.querySelector(".rk-empty").textContent = t("rk_err"); return; }
+        if (host.dataset.game !== game) return;  // 그사이 모드 바뀜
+        const top = j.top || [];
+        const pod = top.length ? el("div", { class: "rk-pod" }, [1, 0, 2].map((i) => {
+          const r = top[i];
+          return r ? el("div", { class: `rk-p rk-p${i + 1}${r.me ? " me" : ""}` }, el("span", { class: "rk-nick" }, r.nick), el("div", { class: "rk-step" }, el("i", {}, String(i + 1)), el("b", {}, fmt(game, r.score)))) : el("div", { class: `rk-p rk-p${i + 1} none` });
+        })) : el("p", { class: "rk-empty" }, t("rk_empty"));
+        let shown = 10;
+        const list = el("ol", { class: "rk-list", start: "4" });
+        const drawList = () => {
+          list.replaceChildren(...top.slice(3, shown).map((r) => el("li", { class: r.me ? "me" : "" }, el("span", { class: "rk-nick" }, r.nick), el("b", {}, fmt(game, r.score)))));
+          more.hidden = top.length <= shown;
+        };
+        const more = Object.assign(el("button", { type: "button", class: "ghost rk-more" }, t("rk_more")), { onclick: () => { shown = 20; drawList(); } });
+        drawList();
+        const my = el("div", { class: "rk-my" },
+          el("span", {}, j.my ? t("rk_my", { r: j.my.rank, s: fmt(game, j.my.score) }) : t("rk_my_none")),
+          scope === "week" ? el("span", { class: "rk-cd", "data-at": String(j.reset) }, cd(j.reset - Date.now())) : el("span", {}, t("rk_of", { n: j.total || 0 })));
+        host.replaceChildren(el("div", { class: "rk" }, head, pod, list, more, my));
+      };
+      load();
+    };
+    // 결과 화면: 닉네임 있으면 바로 등록, 없으면 닉네임 받기
+    const after = (slot, game, score) => {
+      const send = async (nick) => {
+        slot.replaceChildren(el("p", { class: "muted small" }, t("rk_loading")));
+        try {
+          await api("/rank/submit", { game, score, nick });
+          store.set("pl_nick", nick);
+          const j = await api(`/rank/top?game=${encodeURIComponent(game)}&scope=week`);
+          slot.replaceChildren(el("p", { class: "rk-done" }, t("rk_done", { r: j.my ? j.my.rank : "-" }), " ",
+            Object.assign(el("button", { type: "button", class: "linkish" }, t("rk_change")), { onclick: ask })));
+          ev("act:play.rank_" + game.split(".")[0]);
+        } catch (e) { ask(e.message); }
+      };
+      const ask = (err) => {
+        const inp = el("input", { class: "rk-in", maxlength: "12", placeholder: t("rk_nick_ph"), value: store.get("pl_nick", ""), autocomplete: "nickname" });
+        const go = () => { const v = inp.value.trim(); if (v) send(v); else inp.focus(); };
+        inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } });
+        slot.replaceChildren(el("div", { class: "rk-join" }, inp, Object.assign(el("button", { type: "button", class: "go" }, t("rk_join")), { onclick: go })),
+          el("p", { class: "muted small" }, typeof err === "string" && err ? err : t("rk_join_d")));
+      };
+      const nick = store.get("pl_nick", "");
+      if (!(score > 0) && !game.startsWith("match")) { slot.replaceChildren(); return; }
+      if (nick) send(nick); else ask();
+    };
+    return { box, after };
+  })();
 
   // ---------- 🔍 누구게? (크게 확대된 사진 조각 → 점점 넓게) ----------
   const Zoom = (() => {
@@ -541,9 +623,9 @@
       const best = store.get("zm_best", 0), isNew = score > best;
       if (isNew) store.set("zm_best", score);
       result($("zmRes"), { big: String(score), unit: t("g_pts"), isNew: isNew && score > 0, bestLine: t("g_best", { n: Math.max(best, score) }),
-        stats: [[`${hits}/${qs.length}`, t("ty_hit")]], again: start, share: () => shareTxt(t("zm_share", { n: score }), "zoom") });
+        stats: [[`${hits}/${qs.length}`, t("ty_hit")]], again: start, share: () => shareTxt(t("zm_share", { n: score }), "zoom"), rank: [el("div", { class: "rk-sub" }), "zoom", score] });
     };
-    const setup = () => { if (!$("zmPlay").hidden || !$("zmRes").hidden) return; $("zmSetup").hidden = false; const b = store.get("zm_best", 0); $("zmBest").textContent = b ? t("g_best", { n: b }) : ""; };
+    const setup = () => { if (!$("zmPlay").hidden || !$("zmRes").hidden) return; $("zmSetup").hidden = false; Rank.box($("zmRank"), "zoom"); const b = store.get("zm_best", 0); $("zmBest").textContent = b ? t("g_best", { n: b }) : ""; };
     const stop = () => { if ($("zmPlay").hidden && $("zmRes").hidden) return false; run++; cur = null; cancelAnimationFrame(rafZ); $("zmPlay").hidden = true; $("zmRes").hidden = true; setup(); return true; };
     $("zmStart").addEventListener("click", start);
     return { setup, stop };
@@ -557,6 +639,7 @@
       $("mtLv").replaceChildren(...Object.keys(LV).map((k) => Object.assign(el("button", { type: "button", "aria-pressed": k === lv }, t("mt_lv_" + k)), { onclick: () => { lv = k; store.set("mt_lv", k); chips(); } })));
       const b = store.get("mt_best", {})[lv];
       $("mtBest").textContent = b ? t("mt_best", { m: b.m, s: b.s }) : "";
+      Rank.box($("mtRank"), "match." + lv);
     };
     const pickCards = (n) => {
       const all = (DATA.photocards || []).filter((p) => p.src);
@@ -614,7 +697,7 @@
       result($("mtRes"), { big: String(moves), unit: t("mt_moves"), isNew, bestLine: t("mt_best", { m: all[lv].m, s: all[lv].s }),
         stats: [[s + "s", t("mt_time")], [t("mt_lv_" + lv), t("mt_lv")]],
         again: start, change: () => { $("mtRes").hidden = true; $("mtSetup").hidden = false; chips(); },
-        share: () => shareTxt(t("mt_share", { l: t("mt_lv_" + lv), m: moves, s }), "match") });
+        share: () => shareTxt(t("mt_share", { l: t("mt_lv_" + lv), m: moves, s }), "match"), rank: [el("div", { class: "rk-sub" }), "match." + lv, moves * 10000 + Math.min(9999, s)] });
     };
     const setup = () => { chips(); if (!$("mtPlay").hidden || !$("mtRes").hidden) return; $("mtSetup").hidden = false; };
     const stop = () => { if ($("mtPlay").hidden && $("mtRes").hidden) return false; clearInterval(timer); timer = null; $("mtPlay").hidden = true; $("mtRes").hidden = true; $("mtSetup").hidden = false; chips(); return true; };
@@ -711,9 +794,9 @@
       const best = store.get("qz_best", 0), isNew = hits > best;
       if (isNew) store.set("qz_best", hits);
       result($("qzRes"), { big: `${hits}/${qs.length}`, unit: t("ty_hit"), isNew: isNew && hits > 0, bestLine: t("qz_best", { n: Math.max(best, hits) }), again: start,
-        share: () => shareTxt(t("qz_share", { n: hits, m: qs.length }), "quiz") });
+        share: () => shareTxt(t("qz_share", { n: hits, m: qs.length }), "quiz"), rank: qs.length === 10 ? [el("div", { class: "rk-sub" }), "quiz", hits] : null });
     };
-    const setup = () => { if (!$("qzPlay").hidden || !$("qzRes").hidden) return; $("qzSetup").hidden = false; const b = store.get("qz_best", 0); $("qzBest").textContent = b ? t("qz_best", { n: b }) : ""; };
+    const setup = () => { if (!$("qzPlay").hidden || !$("qzRes").hidden) return; $("qzSetup").hidden = false; Rank.box($("qzRank"), "quiz"); const b = store.get("qz_best", 0); $("qzBest").textContent = b ? t("qz_best", { n: b }) : ""; };
     const stop = () => { if ($("qzPlay").hidden && $("qzRes").hidden) return false; run++; $("qzPlay").hidden = true; $("qzRes").hidden = true; setup(); return true; };
     $("qzStart").addEventListener("click", start);
     return { setup, stop };
