@@ -5502,12 +5502,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-16T08:10+09:00",
-  "slow_at": "2026-12-16T07:50+09:00",
+  "at": "2026-12-16T08:20+09:00",
+  "slow_at": "2026-12-16T08:20+09:00",
   "usage_at": "2026-12-16T07:10+09:00"
  },
  "x_media": {
-  "at": "2026-12-16T07:50+09:00",
+  "at": "2026-12-16T08:20+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -5515,28 +5515,6 @@
   "discover_at": "2026-12-15T14:00+09:00",
   "missing": [],
   "posts": {
-   "2128036453708087333": {
-    "author": "kpop_sbs",
-    "author_name": "SBSKPOP X INKIGAYO",
-    "caption": "[📽#안방1열직캠] 에이투오 소울 - Dancing in the Dark\n\n#인기가요 #에이투오소울 #A2O #A2OSOUL #Dancing_in_the_Dark @A2O_SOUL \n\n#문:https://youtu.be/UaOnwJoptDA\n#소라:https://youtu.be/RDjOQUoe2uA\n#서하:https://youtu.be/fZU0fJOQu7o\n#가쿠:https://youtu.be/lVyvSvDxv00\n#알루어:https://youtu.be/wP8pugPj6RY\n#소노:https://youtu.be/dVYHKW1faLQ",
-    "images": [
-     "https://pbs.twimg.com/media/HYhLtEFbkAA8iS0.jpg"
-    ],
-    "permalink": "https://x.com/kpop_sbs/status/2128036453708087333",
-    "timestamp": "2026-12-02T08:00:02.000Z",
-    "video": false
-   },
-   "2128036697351098524": {
-    "author": "kpop_sbs",
-    "author_name": "SBSKPOP X INKIGAYO",
-    "caption": "[📽#페이스캠] 에이투오 소울 - Dancing in the Dark\n\n#인기가요 #에이투오소울 #A2O #A2OSOUL #Dancing_in_the_Dark @A2O_SOUL\n\n#타이:https://youtu.be/7tE97SS2Yi0\n#제트:https://youtu.be/k75DDPwXzJk https://x.com/kpop_sbs/status/2128036697351098524/photo/1",
-    "images": [
-     "https://pbs.twimg.com/media/HYhLvThaUAAa32I.jpg"
-    ],
-    "permalink": "https://x.com/kpop_sbs/status/2128036697351098524",
-    "timestamp": "2026-12-02T08:01:00.000Z",
-    "video": false
-   },
    "2128353854001644018": {
     "author": "myidolmiim",
     "author_name": "miim miim",
@@ -6207,7 +6185,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-16T07:50+09:00",
+  "at": "2026-12-16T08:20+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
