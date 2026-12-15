@@ -5442,7 +5442,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-15T13:51+09:00",
+  "at": "2026-12-15T14:00+09:00",
   "slow_at": "2026-12-15T13:51+09:00",
   "usage_at": "2026-12-15T13:10+09:00"
  },
@@ -5452,6 +5452,7 @@
   "auto_since": "2126521303272489128",
   "candidates": {},
   "checked": "2026-12-14T17:41+09:00",
+  "discover_at": "2026-12-15T14:00+09:00",
   "missing": [],
   "posts": {
    "2128036453708087333": {
@@ -5559,7 +5560,7 @@
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-15T12:50+09:00",
+  "at": "2026-12-15T14:00+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -5590,6 +5591,18 @@
     "author_name": "SBSKPOP X INKIGAYO",
     "permalink": "https://x.com/kpop_sbs/status/2128036697351098524",
     "timestamp": "2026-12-02T08:01:00.000Z"
+   },
+   "2132689955344539806": {
+    "author": "imbcenews",
+    "author_name": "iMBC연예",
+    "permalink": "https://x.com/imbcenews/status/2132689955344539806",
+    "timestamp": "2026-12-15T04:11:23.000Z"
+   },
+   "2132693448298025124": {
+    "author": "imbcenews",
+    "author_name": "iMBC연예",
+    "permalink": "https://x.com/imbcenews/status/2132693448298025124",
+    "timestamp": "2026-12-15T04:25:16.000Z"
    }
   },
   "posts": {
@@ -5674,7 +5687,7 @@
     "timestamp": "2026-11-29T05:40:00.000Z"
    }
   },
-  "since_id": "2132680564755071073"
+  "since_id": "2132693448298025124"
  },
  "x_stores": {
   "at": "2026-12-15T09:50+09:00",
