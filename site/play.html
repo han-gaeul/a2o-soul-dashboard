@@ -32,6 +32,7 @@
   .pl-game[hidden] { display: none; }
   .pl-top { display: flex; align-items: center; gap: 8px; }
   .pl-top h2 { margin: 0; font-size: 21px; flex: 1; }
+  .pl-backbtn { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 26px; line-height: 1; padding: 0 0 3px; cursor: pointer; }
   .pl .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .pl .chips button { font: inherit; font-size: 14px; color: var(--text); background: var(--chip); border: 1px solid transparent; border-radius: 99px; padding: 7px 13px; cursor: pointer; }
   .pl .chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--chip-fg); font-weight: 700; }
@@ -96,7 +97,7 @@
 
   <!-- 타자연습 -->
   <section class="pl-game" id="gTyping" hidden>
-    <div class="pl-top"><h2 data-pl="ty_title">타자연습</h2><button type="button" class="ghost" data-home data-pl="pl_list">목록</button></div>
+    <div class="pl-top"><button type="button" class="pl-backbtn" data-back aria-label="뒤로">‹</button><h2 data-pl="ty_title">타자연습</h2></div>
     <div id="tySetup" class="pl-game">
       <div><div class="lbl" data-pl="ty_mode">무엇을 칠까요</div><div class="chips" id="tyMode"></div></div>
       <div id="tyLangBox"><div class="lbl" data-pl="ty_lang">이름 글자</div><div class="chips" id="tyLang"></div></div>
@@ -118,7 +119,7 @@
 
   <!-- 말랑이 -->
   <section class="pl-game" id="gSquish" hidden>
-    <div class="pl-top"><h2 data-pl="sq_title">말랑이</h2><button type="button" class="ghost" data-home data-pl="pl_list">목록</button></div>
+    <div class="pl-top"><button type="button" class="pl-backbtn" data-back aria-label="뒤로">‹</button><h2 data-pl="sq_title">말랑이</h2></div>
     <div class="chips sq-who" id="sqWho"></div>
     <div class="sq-stage" id="sqStage">
       <div class="sq-say" id="sqSay" hidden></div>
