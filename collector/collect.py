@@ -794,6 +794,9 @@ def vote_wins(store):
 
 
 FANCAM_POST = re.compile(r"직캠|FANCAM|FAN\s?CAM|풀캠|FULL\s?CAM|페이스캠|FACE\s?CAM|세로캠|Choreo", re.I)
+# 새 매체 계정 자동 찾기: 이름·소개에 이런 말이 있으면 매체로 봄 / 팬 계정 표시가 있으면 뺌
+MEDIA_WORD = re.compile(r"뉴스|news|연예|enews|entertain|\bent\b|방송|broadcast|\btv\b|매거진|magazine|잡지|일보|신문|times|herald|press|media|미디어|디스패치|dispatch|스포츠|sports|기자|reporter|편집부|channel|채널", re.I)
+MEDIA_FAN = re.compile(r"fan|팬|cut|컷|base|vote|투표|proxy|대리|양도|wts|nct|stan|덕", re.I)
 X_AUTO_VERIFIED = False  # 목록에 없는 인증 계정 자동 찾기 검색 (X 비용 커서 꺼 둠)
 A2O_MENTION = re.compile(r"A2O[\s_]?SOUL|A2OSOUL|에이투오\s?소울|에이투오소울|@a2o\.soul\b", re.I)  # @a2o.soul = 공식 인스타 태그
 
@@ -1808,6 +1811,31 @@ def collect(cfg, rescan=False):
                 mst["checked"] = now.isoformat(timespec="minutes")
             except Exception as e:  # noqa: BLE001
                 print(f"[매체] 아이디 확인 실패: {e}")
+        # 새 매체 계정 자동으로 찾기 (일주일에 한 번, 글 100개 ≈ $0.5): 최근 7일 A2O SOUL을 언급한 인증 계정 중
+        #   기업·기관 체크(금색·회색)거나, 팔로워 1만 이상 + 이름에 뉴스·연예·방송·매거진 같은 말이 있는 계정 → 리트윗 목록에 자동 추가
+        amed = mst.setdefault("auto_media", {})
+        if not mst.get("discover_at") or now - datetime.fromisoformat(mst["discover_at"]) >= timedelta(days=7):
+            try:
+                j = xposts._get("/tweets/search/recent", {
+                    "query": "(\"A2O SOUL\" OR A2OSOUL OR A2O_SOUL OR 에이투오소울 OR \"에이투오 소울\") is:verified -is:retweet -is:reply -from:A2O_SOUL",
+                    "max_results": 100, "expansions": "author_id", "user.fields": "username,name,verified_type,public_metrics,description"}, tag="media_find")
+                mst["discover_at"] = now.isoformat(timespec="minutes")
+                skip_h = ({"a2o_soul"} | mknown | {v["handle"].lower() for v in cfg.get("x_vendors") or []} | {u.lower() for u in cfg["x_vote_accounts"]}
+                          | {u.lower() for u in cfg.get("x_show_accounts") or []})
+                for u in (j.get("includes") or {}).get("users", []):
+                    h, nm, desc = u.get("username", ""), u.get("name", ""), u.get("description", "")
+                    fol = (u.get("public_metrics") or {}).get("followers_count", 0)
+                    if h.lower() in skip_h or h in amed or MEDIA_FAN.search(nm + " " + h):
+                        continue
+                    if u.get("verified_type") in ("business", "government") or (fol >= 10000 and MEDIA_WORD.search(f"{nm} {h} {desc}")):
+                        amed[h] = {"name": nm, "followers": fol, "added": now.strftime("%Y-%m-%d")}
+                        print(f"[매체 찾기] 자동 추가 @{h} {nm} ({fol})")
+            except Exception as e:  # noqa: BLE001
+                print(f"[매체 찾기] 실패: {e}")
+        for h, v in amed.items():  # 자동으로 찾은 계정도 목록처럼 (targets.yml에 옮겨 적으면 됨)
+            if h.lower() not in mknown:
+                cfg["x_media"].append({"handle": h, "name": v.get("name") or h})
+                mknown.add(h.lower())
         # 30분마다(x_slow) — since_id로 새 글만
         if cfg["x_media"] and x_slow and (not mst.get("at") or now - datetime.fromisoformat(mst["at"]) >= timedelta(minutes=8)):
             base = "(\"A2O SOUL\" OR A2OSOUL OR A2O_SOUL OR 에이투오소울 OR \"에이투오 소울\") "
@@ -2226,6 +2254,10 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
         rows = [f"- @{c['handle']} {c['name']} · {c['date']} · [글]({c['url']}) — {c['text']}"
                 for c in sorted(ms["candidates"].values(), key=lambda c: c["date"], reverse=True)[:20]]
         secs.append(("새 매체·콘텐츠 계정 후보", "A2O SOUL 글을 올린 인증 기업 계정 — 매체가 맞으면 `targets.yml` x_media에 추가", rows))
+    new_auto = [f"- @{h} {v.get('name', '')} · 팔로워 {v.get('followers', 0):,} · {v.get('added', '')}" for h, v in (ms.get("auto_media") or {}).items()
+                if (v.get("added") or "") >= (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")]
+    if new_auto:
+        secs.append(("자동으로 추가한 매체 계정 (리트윗 중)", "매체가 아니면 `data/` 말고 이 이슈에 알려 주세요 — 빼 드림", new_auto))
     # 5) 투표 가이드가 오래됨
     checked = cfg["howto"].get("checked") or ""
     if checked and (date.fromisoformat(today) - date.fromisoformat(checked[:10])).days > 60:
