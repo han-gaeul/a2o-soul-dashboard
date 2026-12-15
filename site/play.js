@@ -580,16 +580,17 @@
     // 닉네임·공개 설정 칸 (처음이면 정하기, 아니면 바꾸기) → 저장하면 done()
     const form = (slot, done, err) => {
       const inp = el("input", { class: "rk-in", maxlength: "12", placeholder: t("rk_nick_ph"), value: (prof && prof.nick) || "", autocomplete: "nickname" });
+      const show = el("input", { type: "checkbox" }); show.checked = !(prof && prof.hide);
       const msg = el("p", { class: "muted small" }, err || (prof && prof.nick ? t("rk_set_d") : t("rk_first_d")));
       const save = async () => {
         const v = inp.value.trim(); if (!v) return inp.focus();
-        try { const j = await api("/rank/me", { nick: v, hide: false }); prof = { login: true, nick: j.nick, hide: j.hide }; done(); }
+        try { const j = await api("/rank/me", { nick: v, hide: !show.checked }); prof = { login: true, nick: j.nick, hide: j.hide }; done(); }
         catch (e) { msg.textContent = e.message === "login" ? t("rk_need_login") : e.message; }
       };
       inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); save(); } });
       slot.replaceChildren(el("div", { class: "rk-form" },
         el("div", { class: "rk-join" }, inp, Object.assign(el("button", { type: "button", class: "go" }, t("cm_save")), { onclick: save })),
-        msg));
+        el("label", { class: "rk-chk" }, show, t("rk_show")), msg));
       inp.focus();
     };
     const box = (host, game) => {
@@ -618,7 +619,7 @@
         const setSlot = el("div", { class: "rk-sub" });
         const left = !prof.login ? el("span", {}, t("rk_need_login"))
           : el("span", {}, j.my ? t("rk_my", { r: j.my.rank, s: fmt(game, j.my.score) }) : t("rk_my_none"), " ",
-            Object.assign(el("button", { type: "button", class: "linkish" }, prof.nick ? `${prof.nick} · ${t("rk_nick_ch")}` : t("rk_nick_ch")), { onclick: () => form(setSlot, load) }));
+            Object.assign(el("button", { type: "button", class: "linkish" }, prof.nick ? `${prof.nick}${prof.hide ? " 🔒" : ""} · ${t("rk_set")}` : t("rk_set")), { onclick: () => form(setSlot, load) }));
         const my = el("div", { class: "rk-my" }, left,
           scope === "week" ? el("span", { class: "rk-cd", "data-at": String(j.reset) }, cd(j.reset - Date.now())) : el("span", {}, t("rk_of", { n: j.total || 0 })));
         const login = !prof.login ? el("div", { class: "rk-gsi" }) : null;
@@ -636,7 +637,7 @@
           await api("/rank/submit", { game, score });
           const j = await api(`/rank/top?game=${encodeURIComponent(game)}&scope=week`);
           slot.replaceChildren(el("p", { class: "rk-done" }, t("rk_done", { r: j.my ? j.my.rank : "-" })),
-            el("p", { class: "muted small" }, `${prof.nick} · `, Object.assign(el("button", { type: "button", class: "linkish" }, t("rk_nick_ch")), { onclick: () => form(slot, send) })));
+            el("p", { class: "muted small" }, `${prof.nick}${prof.hide ? " 🔒 " + t("rk_hidden_on") : ""} · `, Object.assign(el("button", { type: "button", class: "linkish" }, t("rk_set")), { onclick: () => form(slot, send) })));
           ev("act:play.rank_" + game.split(".")[0]);
         } catch (e) {
           if (e.message === "nick") return form(slot, send);
