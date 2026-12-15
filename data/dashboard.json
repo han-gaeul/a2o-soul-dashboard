@@ -20733,6 +20733,15 @@
    "th": "แฟนไซน์ Everline",
    "zh": "Everline 签售会"
   },
+  "FLO 차트": {
+   "en": "FLO Chart",
+   "es": "Lista FLO",
+   "id": "Tangga FLO",
+   "ja": "FLO チャート",
+   "pt": "Parada FLO",
+   "th": "ชาร์ต FLO",
+   "zh": "FLO 榜单"
+  },
   "Fanplee 영상통화 팬사인회": {
    "en": "Fanplee video call fansign",
    "es": "Videollamada Fanplee",
@@ -21242,6 +21251,15 @@
    "th": "ตั้งเสียงแอป Spotify เกิน 50% และห้ามปิดเสียงแอป — ถ้าอยากเงียบให้ใช้หูฟัง",
    "vi": "Giữ âm lượng app Spotify trên 50% và không tắt tiếng app — cần yên lặng thì dùng tai nghe",
    "zh": "Spotify 应用音量保持 50% 以上，不要静音应用 — 想安静就戴耳机"
+  },
+  "Spotify 일간 스트리밍": {
+   "en": "Spotify daily streams",
+   "es": "Spotify streams diarios",
+   "id": "Spotify streaming harian",
+   "ja": "Spotify デイリー再生",
+   "pt": "Spotify streams diários",
+   "th": "Spotify สตรีมรายวัน",
+   "zh": "Spotify 每日播放"
   },
   "Stationhead 함께 듣기 (해외 팬 · 가이드 @a2osoulstation)": {
    "en": "Listen together on Stationhead (global fans · guide by @a2osoulstation)",
@@ -22128,6 +22146,15 @@
    "vi": "Cày stream & tải trên Melon",
    "zh": "Melon 播放·下载集中打榜"
   },
+  "멜론 일간": {
+   "en": "Melon Daily",
+   "es": "Melon diario",
+   "id": "Melon Harian",
+   "ja": "Melon デイリー",
+   "pt": "Melon diário",
+   "th": "Melon รายวัน",
+   "zh": "Melon 日榜"
+  },
   "멤버 맞히기 퀴즈로 얼굴 익히기": {
    "en": "Learn their faces with the guess-the-member quiz",
    "es": "Aprende sus caras con el quiz de adivinar",
@@ -23013,6 +23040,42 @@
    "pt": "Álbum físico lançado em 10/11/2026",
    "th": "อัลบั้มแบบแผ่นวางจำหน่าย 10 พ.ย. 2026",
    "zh": "实体专辑于2026年11月10日发行"
+  },
+  "써클 디지털": {
+   "en": "Circle Digital",
+   "es": "Circle Digital",
+   "id": "Circle Digital",
+   "ja": "Circle デジタル",
+   "pt": "Circle Digital",
+   "th": "Circle ดิจิทัล",
+   "zh": "Circle 数字"
+  },
+  "써클 디지털 주간": {
+   "en": "Circle Digital weekly",
+   "es": "Circle Digital semanal",
+   "id": "Circle Digital mingguan",
+   "ja": "Circle デジタル 週間",
+   "pt": "Circle Digital semanal",
+   "th": "Circle ดิจิทัล รายสัปดาห์",
+   "zh": "Circle 数字 周榜"
+  },
+  "써클 스트리밍": {
+   "en": "Circle Streaming",
+   "es": "Circle Streaming",
+   "id": "Circle Streaming",
+   "ja": "Circle ストリーミング",
+   "pt": "Circle Streaming",
+   "th": "Circle สตรีมมิ่ง",
+   "zh": "Circle 流媒体"
+  },
+  "써클 스트리밍 주간": {
+   "en": "Circle Streaming weekly",
+   "es": "Circle Streaming semanal",
+   "id": "Circle Streaming mingguan",
+   "ja": "Circle ストリーミング 週間",
+   "pt": "Circle Streaming semanal",
+   "th": "Circle สตรีมมิ่ง รายสัปดาห์",
+   "zh": "Circle 流媒体 周榜"
   },
   "아기 명창": {
    "en": "Baby vocal master",
@@ -23940,6 +24003,15 @@
    "pt": "Genie TOP200",
    "th": "Genie TOP200",
    "zh": "Genie TOP200"
+  },
+  "지니 일간 재생": {
+   "en": "Genie daily plays",
+   "es": "Genie reproducciones diarias",
+   "id": "Genie putar harian",
+   "ja": "Genie 1日の再生数",
+   "pt": "Genie plays diários",
+   "th": "Genie ยอดเล่นรายวัน",
+   "zh": "Genie 每日播放"
   },
   "지아이": {
    "en": "Jiayi",
