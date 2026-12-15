@@ -11,6 +11,8 @@ on:
         description: "TestFlight에 올리기 (서명·업로드)"
         type: boolean
         default: false
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: macos-26
@@ -42,9 +44,13 @@ jobs:
           mkdir -p $RUNNER_TEMP/shots && xcrun simctl io "$DEV" screenshot $RUNNER_TEMP/shots/home.png
           xcrun simctl terminate "$DEV" com.a2osoultracker.moonsikdang
           xcrun simctl spawn "$DEV" defaults write -g AppleLanguages -array en; true
-      - uses: actions/upload-artifact@v4
+      - name: 캡처를 ios-shots 브랜치에 올리기 (임시 확인용)
         if: ${{ !inputs.upload }}
-        with: { name: ios-shots, path: "${{ runner.temp }}/shots", retention-days: 7 }
+        working-directory: ${{ runner.temp }}/shots
+        run: |
+          git init -q && git checkout -q -b ios-shots && git add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "ios shots ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-shots
       - name: 서명·업로드 (TestFlight)
         if: ${{ inputs.upload }}
         env:
