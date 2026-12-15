@@ -3,6 +3,8 @@ name: Preview (tmp)
 on:
   push:
     branches: [survey-dec-fixes]
+permissions:
+  contents: write
 jobs:
   shot:
     runs-on: ubuntu-latest
@@ -17,7 +19,12 @@ jobs:
           python -m http.server 8000 >/dev/null 2>&1 &
           sleep 2
           python tools/_tmp_preview.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shots
-          path: shots
+      - name: Push shots to a throwaway branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan tmp-preview-shots
+          git rm -rq --cached .
+          git add -f shots
+          git commit -qm "tmp preview shots"
+          git push -qf origin tmp-preview-shots
