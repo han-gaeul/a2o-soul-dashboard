@@ -177,6 +177,7 @@
     };
     const finish = () => {
       const tt = elapsed();
+      ev("act:play.typing_done_" + mode); if (blind) ev("act:play.typing_blind");
       clearInterval(timer); timer = null;
       $("tyBar").style.width = "100%";
       $("tyPlay").hidden = true;
@@ -877,7 +878,7 @@
       ev("act:play.zoom_start"); next();
     };
     const finish = () => {
-      $("zmPlay").hidden = true;
+      $("zmPlay").hidden = true; ev("act:play.zoom_done");
       const best = store.get("zm_best", 0), isNew = score > best;
       if (isNew) store.set("zm_best", score);
       result($("zmRes"), { big: String(score), unit: t("g_pts"), isNew: isNew && score > 0, bestLine: t("g_best", { n: Math.max(best, score) }),
@@ -950,7 +951,7 @@
       }
     };
     const finish = () => {
-      clearInterval(timer); timer = null;
+      clearInterval(timer); timer = null; ev("act:play.match_" + lv + "_done");
       const s = Math.round((Date.now() - t0) / 1000), all = store.get("mt_best", {}), b = all[lv];
       const isNew = !b || moves < b.m || (moves === b.m && s < b.s);
       if (isNew) { all[lv] = { m: moves, s }; store.set("mt_best", all); }
@@ -1053,7 +1054,7 @@
       ev("act:play.quiz_start"); next();
     };
     const finish = () => {
-      $("qzPlay").hidden = true;
+      $("qzPlay").hidden = true; ev("act:play.quiz_done");
       const best = store.get("qz_best", 0), isNew = hits > best;
       if (isNew) store.set("qz_best", hits);
       result($("qzRes"), { big: `${hits}/${qs.length}`, unit: t("ty_hit"), isNew: isNew && hits > 0, bestLine: t("qz_best", { n: Math.max(best, hits) }), again: start,
@@ -1118,6 +1119,9 @@
       pack.forEach((c) => { col[c.src] = (col[c.src] || 0) + 1; });
       store.set("gc_col", col);
       ev("act:play.gacha_open");
+      { const u = store.get("gc_day", {}); if (u.n >= 2) ev("act:play.gacha_open" + Math.min(u.n, PER_DAY)); }  // 그날 2·3번째 팩
+      { const have = all.filter((p) => col[p.src]).length, r = have / all.length;  // 도감 얼마나 채웠나 (그날 마지막 상태 기준은 아님 — 구간마다 한 번)
+        ev("act:play.gc_have_" + (r >= 1 ? "100" : r >= 0.75 ? "75" : r >= 0.5 ? "50" : r >= 0.25 ? "25" : r >= 0.1 ? "10" : "0")); }
       const by = Object.fromEntries(members().map((m) => [m.name, m]));
       let flipped = 0;
       const done = () => {
