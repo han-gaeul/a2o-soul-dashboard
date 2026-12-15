@@ -1809,3 +1809,18 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 .lk-av.on span { font-weight: 800; color: var(--accent); }
 .lk-av.on .avatar { outline: 2px solid var(--accent); outline-offset: 2px; }
 .kakao-btn { font: inherit; font-weight: 800; border: 0; border-radius: 12px; padding: 10px 16px; background: #fee500; color: #191919; cursor: pointer; }
+
+/* 🎤 음방 일정 (응원 탭) — 출연마다 방송·사녹 신청·인원 체크 시간을 한 칸에 */
+.ss-list { display: grid; gap: 10px; }
+.ss-row { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.ss-row.today { border-color: var(--accent); }
+.ss-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+.ss-chip.pre { background: var(--chip); color: var(--accent); }
+.ss-chip.live { background: #ffe3e3; color: #c92a2a; }
+@media (prefers-color-scheme: dark) { .ss-chip.live { background: #3a1d1d; color: #ff8787; } }
+.ss-line { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; font-size: 14px; padding: 2px 0; }
+.ss-k { color: var(--muted); }
+.ss-v { font-variant-numeric: tabular-nums; }
+.ss-row .vote-links { margin-top: 6px; }
+.ss-past summary { cursor: pointer; color: var(--muted); padding: 4px 0; }
+.ss-past .ss-row { margin-top: 8px; opacity: .85; }
