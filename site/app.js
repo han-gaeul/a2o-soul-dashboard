@@ -2641,11 +2641,11 @@ if ("serviceWorker" in navigator) {
     }
     const myPc = (data.photocards || []).filter((x) => x.member === m.name);
     if (myPc.length) {  // 앨범·예판 특전·팬싸·럭드·방송별로 거르기
-      const cr = (data.info || {}).photocard_credit || {};
+      const cr = [].concat((data.info || {}).photocard_credit || []).filter((c) => c && c.url);
       const vers = [...new Set(myPc.map((x) => x.version))];
       const sec = filtSec("pc", "🃏", `${t("photocards")} ${myPc.length}`, myPc, [vers.map((vv) => [vv, tc(vv), (x) => x.version === vv])],
         gridBody("pc-grid", (x, l, i) => pcBtn(x, l, i, el("span", { class: "pc-cap" }, el("b", { class: "pc-who" }, tc(x.version)), pcLbl(x.label)))), 999);
-      if (cr.url) sec.append(el("p", { class: "pf-src" }, t("pc_credit"), " ", ext(cr.url, cr.label || cr.url)));
+      if (cr.length) sec.append(el("p", { class: "pf-src" }, t("pc_credit"), " ", ...cr.flatMap((c, i) => [i ? " · " : "", ext(c.url, c.label || c.url)])));
       sec.append(tradeRecent(m.name));
       sections.push(sec);
     }
@@ -4402,9 +4402,9 @@ if ("serviceWorker" in navigator) {
 
   // ---------- 포토카드 (입덕 탭): site/img/photocards/버전_라벨_멤버.webp ----------
   const pcs = data.photocards || [];
-  const pcCredit = (data.info || {}).photocard_credit || {};
-  const pcCreditLine = () => (pcCredit.url
-    ? el("p", { class: "pf-src" }, t("pc_credit"), " ", ext(pcCredit.url, pcCredit.label || pcCredit.url)) : null);
+  const pcCredit = [].concat((data.info || {}).photocard_credit || []).filter((c) => c && c.url);  // 출처 여러 개 가능
+  const pcCreditLine = () => (pcCredit.length
+    ? el("p", { class: "pf-src" }, t("pc_credit"), " ", ...pcCredit.flatMap((c, i) => [i ? " · " : "", ext(c.url, c.label || c.url)])) : null);
   // 카드 아래: 멤버 이름(굵게) + 라벨(작게, 최대 2줄) — 멤버를 고른 상태면 이름은 빼고 라벨만
   const pcCard = (x, list, i, solo) => pcBtn(x, list, i, el("span", { class: "pc-cap" },
     solo ? null : el("b", { class: "pc-who" }, x.member),

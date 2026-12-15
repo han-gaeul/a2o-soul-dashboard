@@ -128,7 +128,9 @@ shops:
 
 # 포토카드 (입덕 탭·멤버 창) — site/img/photocards/버전_라벨_멤버.webp
 #   @soultemplates 포카 리스트 템플릿에서 잘라 만듦: python3 collector/pc_crop.py 템플릿폴더
-photocard_credit: { label: "@soultemplates", url: "https://x.com/soultemplates" }
+photocard_credit:
+  - { label: "@soultemplates", url: "https://x.com/soultemplates" }
+  - { label: "@soMUMUXIra", url: "https://x.com/soMUMUXIra/status/2132814986011725833" }  # SUPERSTAR 멤버별 포카 도감 (12/15) — 팬싸 회차·카카오톡 특전 등
 photocard_order: [앨범, 예판 특전, 팬사인·영통, 방송, 럭키드로우]
 
 # 응원법 가이드 이미지 (응원 탭 '응원법' 영상 위에 표시) — site/img/fanchants/ 에 올리고 여기에 적기
