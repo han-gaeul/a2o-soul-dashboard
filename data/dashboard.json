@@ -13349,6 +13349,18 @@
    "version": "앨범"
   },
   {
+   "label": "Apple Music",
+   "member": "ZAI",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_Apple%20Music_ZAI.webp",
+   "version": "예판 특전"
+  },
+  {
+   "label": "Apple Music",
+   "member": "ZET",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_Apple%20Music_ZET.webp",
+   "version": "예판 특전"
+  },
+  {
    "label": "Apple Music A (Photobook)",
    "member": "MOON",
    "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_Apple%20Music%20A%20%28Photobook%29_MOON.webp",
