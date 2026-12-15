@@ -36,6 +36,9 @@ jobs:
           xcrun simctl list devices available | grep -i "iphone" | head -20
           DEV=$(xcrun simctl list devices available | grep -E "iPhone 1[6-9] Pro Max" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
           xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl spawn "$DEV" defaults write -g AppleLanguages -array ko
+          xcrun simctl spawn "$DEV" defaults write -g AppleLocale ko_KR
+          xcrun simctl shutdown "$DEV"; xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
           xcrun simctl status_bar "$DEV" override --time "11:30" --batteryLevel 100 --batteryState charged --cellularBars 4 --wifiBars 3 || true
           APP=$(find $RUNNER_TEMP/dd -name "App.app" -path "*iphonesimulator*" | head -1)
           xcrun simctl install "$DEV" "$APP"
@@ -43,7 +46,6 @@ jobs:
           sleep 25
           mkdir -p $RUNNER_TEMP/shots && xcrun simctl io "$DEV" screenshot $RUNNER_TEMP/shots/home.png
           xcrun simctl terminate "$DEV" com.a2osoultracker.moonsikdang
-          xcrun simctl spawn "$DEV" defaults write -g AppleLanguages -array en; true
       - name: 캡처를 ios-shots 브랜치에 올리기 (임시 확인용)
         if: ${{ !inputs.upload }}
         working-directory: ${{ runner.temp }}/shots
