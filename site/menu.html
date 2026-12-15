@@ -87,6 +87,13 @@
   .mn .seg button, .mn .chips button { font: inherit; color: var(--text); background: transparent; border: 0; border-radius: 9px; padding: 9px 8px; cursor: pointer; }
   .mn .seg button[aria-pressed="true"] { background: var(--card); color: var(--chip-fg); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
   .mn .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mn .mn-opts { margin-top: -4px; } .mn .mn-opts button { font-size: 13px; padding: 6px 11px; }
+  .mn .mn-shake { margin: -6px 0 0; text-align: center; font-size: 13px; }
+  #alDlg { padding: 20px 20px 16px; box-sizing: border-box; } #alDlg h3 { margin: 0 0 6px; } #alDlg p { margin: 0 0 8px; }
+  #alDlg .al-row { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; margin: 10px 0; }
+  #alDlg select { font: inherit; padding: 7px 8px; border-radius: 10px; border: 1px solid var(--line, #ddd); background: var(--card, #fff); color: var(--text); }
+  #alDlg .al-row button { font: inherit; font-weight: 700; min-width: 64px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line, #ddd); background: var(--chip); color: var(--text); }
+  #alDlg .al-row button[aria-pressed="true"] { background: #6c4cf5; color: #fff; border-color: #6c4cf5; }
   .mn .chips button { background: var(--chip); padding: 7px 12px; font-size: 14px; border: 1px solid transparent; border-radius: 999px; }
   .mn .chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--chip-fg); font-weight: 700; }
   .mn .go { font: inherit; font-size: 19px; font-weight: 800; padding: 14px; border: 0; border-radius: 12px; background: var(--accent-bg); color: #fff; cursor: pointer; }
@@ -293,7 +300,9 @@
       <div class="lbl" data-mn="mn_theme">이런 거</div>
       <div class="chips" id="mnTags"></div>
     </div>
+    <div class="chips mn-opts"><button type="button" id="mnSkip" aria-pressed="false" data-mn="mn_skip">🙅 최근 3일 뽑은 메뉴 빼기</button></div>
     <button type="button" class="go" id="mnGo" data-mn="mn_go">식권 뽑기</button>
+    <p class="muted mn-shake" id="mnShake" hidden data-mn="mn_shake">📳 폰을 흔들어도 뽑혀요</p>
     <div class="slot" aria-hidden="true"></div>
   </section>
 
@@ -385,6 +394,13 @@
   </section>
   </div></div>
 
+  <dialog class="fd-dlg" id="alDlg">
+    <h3 data-mn="al_title">🔔 식사 알림</h3>
+    <p class="muted" data-mn="al_desc">켜 둔 시간에 메뉴 고르라고 알려 드려요 (폰 안에서 예약돼요)</p>
+    <div class="al-row"><b data-mn="al_lunch">🍱 점심</b><select id="alLunchT"></select><button type="button" id="alLunch" aria-pressed="false"></button></div>
+    <div class="al-row"><b data-mn="al_dinner">🍽 저녁</b><select id="alDinnerT"></select><button type="button" id="alDinner" aria-pressed="false"></button></div>
+    <form method="dialog"><button class="go" data-mn="al_done">확인</button></form>
+  </dialog>
   <dialog class="fd-dlg" id="fdDlg">
     <form id="fdForm" method="dialog" novalidate>
       <h2 data-mn="fd_add_title">맛집 추천하기</h2>

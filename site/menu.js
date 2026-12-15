@@ -111,13 +111,25 @@
     * (WX && (WX.kind === "rain" || WX.kind === "snow") && (RAINY.has(x) || SOUP.has(x)) ? 2 : 1)
     * (HOT() && COOL.has(x) ? 3 : 1)
     * (meal === "night" && (MENU[c].night || []).includes(x) ? 3 : 1);
+  // 최근 3일 뽑은 메뉴 빼기 (켰을 때만, 다 빠지면 그냥 전체에서)
+  let skip = store.get("mn_skip", false);
+  const recent = () => {
+    if (!skip) return new Set();
+    const now = Date.now(), y = new Date().getFullYear();
+    return new Set(hist.filter((h) => {
+      let ts = h.ts;
+      if (!ts && h.t) { const m = /^(\d+)\/(\d+)/.exec(h.t); if (m) { ts = new Date(y, +m[1] - 1, +m[2]).getTime(); if (ts > now) ts = new Date(y - 1, +m[1] - 1, +m[2]).getTime(); } }
+      return ts && now - ts < 3 * 864e5;
+    }).map((h) => h.m));
+  };
   const pool = (cats, homeOf) => {
-    const out = [];
+    const out = [], rc = recent();
     cats.forEach((c) => items(c).forEach((it) => {
-      if (it[0] === last) return;
+      if (it[0] === last || rc.has(it[0])) return;
       const w = weight(it) * (homeOf && homeOf.includes(c) ? 3 : 1);
       for (let i = 0; i < w; i++) out.push(it);
     }));
+    if (!out.length && rc.size) { const keep = skip; skip = false; const all = pool(cats, homeOf); skip = keep; return all; }
     return out;
   };
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
@@ -159,7 +171,7 @@
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { tk.classList.remove("print"); void tk.offsetWidth; tk.classList.add("print"); }
     if (!save) return;
     const d = new Date();
-    hist.unshift({ m: menu, w: meal, t: `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` });
+    hist.unshift({ m: menu, w: meal, ts: Date.now(), t: `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` });
     hist = hist.slice(0, 8); store.set("mn_hist", hist); no++; store.set("mn_no", no); renderHist();
   }
   function renderHist() {
@@ -171,17 +183,45 @@
       li.append(a, b); return li;
     }));
   }
+  // 진동: 앱(Capacitor Haptics)이면 톡, 안드로이드 브라우저는 vibrate, 아이폰 사파리는 없음
+  const buzz = (strong) => {
+    try {
+      const H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+      if (H) return void (strong ? H.impact({ style: "MEDIUM" }) : H.selectionChanged()).catch(() => {});
+      if (navigator.vibrate) navigator.vibrate(strong ? 40 : 8);
+    } catch (_) { /* 무시 */ }
+  };
   function pick() {
     const p = pool(cat === "any" ? Object.keys(MENU) : [cat]);
-    const go = $("mnGo"); go.disabled = true;
+    const go = $("mnGo"); if (go.disabled) return; go.disabled = true;
+    shakeAsk();
     const finish = () => {
       const [m, c] = rnd(p); last = m;
-      show(m, t("mn_cat_" + c), ctxNote(m) || rnd(t("mn_notes"))); go.disabled = false;
+      show(m, t("mn_cat_" + c), ctxNote(m) || rnd(t("mn_notes"))); go.disabled = false; buzz(true);
     };
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
     let n = 0;
-    const tick = setInterval(() => { const [m, c] = rnd(p); $("mnMenu").textContent = dn(m); $("mnCat").textContent = t("mn_cat_" + c); if (++n > 9) { clearInterval(tick); finish(); } }, 70);
+    const tick = setInterval(() => { const [m, c] = rnd(p); $("mnMenu").textContent = dn(m); $("mnCat").textContent = t("mn_cat_" + c); if (n % 2 === 0) buzz(false); if (++n > 9) { clearInterval(tick); finish(); } }, 70);
   }
+  // 흔들어서 뽑기: 뽑기 화면(식권 뽑기)이 보일 때만. 아이폰은 처음 '식권 뽑기'를 누를 때 동작 권한을 물어봄
+  let shakeOn = false, shakeAt = 0, lastAcc = null;
+  const onMotion = (e) => {
+    const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+    if (lastAcc) {
+      const d = Math.abs(a.x - lastAcc.x) + Math.abs(a.y - lastAcc.y) + Math.abs(a.z - lastAcc.z);
+      const vis = !$("mvVend").hidden && document.body.dataset.mt !== "fan" && document.body.dataset.mt !== "food" && !document.querySelector("dialog[open]");
+      if (d > 28 && vis && Date.now() - shakeAt > 1500) { shakeAt = Date.now(); pick(); }
+    }
+    lastAcc = { x: a.x, y: a.y, z: a.z };
+  };
+  const shakeStart = () => { if (shakeOn) return; shakeOn = true; window.addEventListener("devicemotion", onMotion); $("mnShake").hidden = false; };
+  function shakeAsk() {
+    if (shakeOn || !("DeviceMotionEvent" in window) || !matchMedia("(pointer: coarse)").matches) return;
+    if (typeof DeviceMotionEvent.requestPermission === "function") {
+      DeviceMotionEvent.requestPermission().then((r) => { if (r === "granted") shakeStart(); }).catch(() => {});
+    } else shakeStart();
+  }
+  if ("DeviceMotionEvent" in window && typeof DeviceMotionEvent.requestPermission !== "function" && matchMedia("(pointer: coarse)").matches) shakeStart();
   function askMember(mb) {
     const who = mname(mb);
     let menu, c, note;
@@ -348,6 +388,9 @@
     b.append(s1, s2); b.onclick = () => askMember(mb); return b;
   }));
   $("mnGo").onclick = pick;
+  const drawSkip = () => $("mnSkip").setAttribute("aria-pressed", skip);
+  drawSkip();
+  $("mnSkip").onclick = () => { skip = !skip; store.set("mn_skip", skip); drawSkip(); };
   $("mnClear").onclick = () => { hist = []; store.set("mn_hist", hist); renderHist(); };
   $("mnSave").onclick = onSave;
   $("mnX").onclick = onShareX;
@@ -423,35 +466,41 @@
   (async () => {
     const btn = $("mnBell"), msg = $("mnBellMsg");
     const LN = NATIVE && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
-    if (LN) {  // 앱: 서버 없이 폰이 직접 매일 11:30에 알림 (앞으로 14일치를 예약, 앱 열 때마다 새로 채움)
+    if (LN) {  // 앱: 서버 없이 폰이 직접 알림 — 점심·저녁, 시간 고르기 (앞으로 7일치씩 예약, 앱 열 때마다 새로 채움)
       const sayN = (m) => { msg.textContent = m; msg.hidden = !m; };
-      const KEY = "lunchLocal";
-      const isOn = () => { try { return localStorage.getItem(KEY) === "1"; } catch (_) { return false; } };
-      const ids = Array.from({ length: 14 }, (_, i) => 1130 + i);
+      const AL = { lunch: { def: "11:30", opts: ["11:00", "11:30", "12:00", "12:30", "13:00"], base: 1100 }, dinner: { def: "18:00", opts: ["17:00", "17:30", "18:00", "18:30", "19:00", "19:30"], base: 1800 } };
+      const cfgOf = (k) => { const v = store.get("al_" + k, null); if (v) return v; return { on: k === "lunch" && localStorage.getItem("lunchLocal") === "1", at: AL[k].def }; };
+      const ids = (k) => Array.from({ length: 7 }, (_, i) => AL[k].base + i);
       const plan = async () => {
-        await LN.cancel({ notifications: ids.map((id) => ({ id })) }).catch(() => {});
-        if (!isOn()) return;
-        const now = new Date(), list = [];
-        for (let d = 0; d < 16 && list.length < 14; d++) {
-          const at = new Date(now); at.setDate(now.getDate() + d); at.setHours(11, 30, 0, 0);
-          if (at > now) list.push({ id: ids[list.length], title: t("nt_title"), body: t("nt_body"), schedule: { at, allowWhileIdle: true } });
-        }
-        await LN.schedule({ notifications: list });
-      };
-      const draw = () => { const on = isOn(); btn.setAttribute("aria-pressed", on); btn.textContent = on ? t("lunch_onstate") : t("lunch_on"); btn.hidden = false; };
-      draw(); plan().catch(() => {});
-      btn.onclick = async () => {
-        btn.disabled = true;
-        try {
-          if (isOn()) { localStorage.setItem(KEY, "0"); await plan(); sayN(t("lunch_off_ok")); }
-          else {
-            const p = await LN.requestPermissions();
-            if (p.display !== "granted") return sayN(t("push_denied"));
-            localStorage.setItem(KEY, "1"); await plan(); sayN(t("lunch_ok"));
+        await LN.cancel({ notifications: [...ids("lunch"), ...ids("dinner"), ...Array.from({ length: 14 }, (_, i) => 1130 + i)].map((id) => ({ id })) }).catch(() => {});
+        const list = [], now = new Date();
+        for (const k of ["lunch", "dinner"]) {
+          const c = cfgOf(k); if (!c.on) continue;
+          const [h, m] = c.at.split(":").map(Number);
+          for (let d = 0, n = 0; d < 9 && n < 7; d++) {
+            const at = new Date(now); at.setDate(now.getDate() + d); at.setHours(h, m, 0, 0);
+            if (at > now) list.push({ id: ids(k)[n++], title: t(k === "lunch" ? "nt_title" : "nt_d_title"), body: t(k === "lunch" ? "nt_body" : "nt_d_body"), schedule: { at, allowWhileIdle: true } });
           }
-        } catch (_) { sayN(t("push_fail")); }
-        finally { btn.disabled = false; draw(); }
+        }
+        if (list.length) await LN.schedule({ notifications: list });
       };
+      const anyOn = () => cfgOf("lunch").on || cfgOf("dinner").on;
+      const draw = () => { const on = anyOn(); btn.setAttribute("aria-pressed", on); btn.textContent = on ? t("al_btn_on") : t("al_btn"); btn.hidden = false; };
+      const dlg = $("alDlg");
+      for (const k of ["lunch", "dinner"]) {
+        const sel = $(k === "lunch" ? "alLunchT" : "alDinnerT"), tg = $(k === "lunch" ? "alLunch" : "alDinner");
+        sel.replaceChildren(...AL[k].opts.map((o) => { const op = document.createElement("option"); op.value = o; op.textContent = o; return op; }));
+        const drawRow = () => { const c = cfgOf(k); sel.value = c.at; tg.setAttribute("aria-pressed", c.on); tg.textContent = c.on ? t("al_on") : t("al_off"); };
+        drawRow();
+        sel.onchange = async () => { store.set("al_" + k, { ...cfgOf(k), at: sel.value }); await plan().catch(() => {}); };
+        tg.onclick = async () => {
+          const c = cfgOf(k);
+          if (!c.on) { const p = await LN.requestPermissions().catch(() => ({})); if (p.display !== "granted") { sayN(t("push_denied")); dlg.close(); return; } }
+          store.set("al_" + k, { ...c, on: !c.on }); drawRow(); draw(); await plan().catch(() => sayN(t("push_fail")));
+        };
+      }
+      draw(); plan().catch(() => {});
+      btn.onclick = () => { sayN(""); dlg.showModal(); };
       return;
     }
     const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
