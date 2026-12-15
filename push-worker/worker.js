@@ -301,6 +301,49 @@ async function rank(req, env, url) {
   return json(req, { error: "not found" }, 404);
 }
 
+// 📤 놀이터 결과 공유 이미지 — 사이트가 만든 결과 카드(JPEG)를 받아 두고, /s/<id> 링크로 미리보기(og:image)를 보여 준 뒤 사이트로 보냄
+//   X·카톡에 링크만 붙여도 결과 사진이 크게 뜨게. 30일 지나면 지움, 기기마다 하루 40장까지
+const SHARE_DAYS = 30, SHARE_DAY_MAX = 40;
+const escH = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+async function shareImg(req, env, url) {
+  if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS share_img (id TEXT PRIMARY KEY, img BLOB, title TEXT, url TEXT, dev TEXT, at INTEGER)").run();
+  const p = url.pathname;
+  if (p === "/share" && req.method === "POST") {
+    if (!/^https:\/\/(www\.)?a2osoul-tracker\.com$/.test(req.headers.get("Origin") || "")) return json(req, { error: "forbidden" }, 403);
+    const dev = await sha((env.BOARD_SALT || "a2o") + "dev:" + (req.headers.get("X-Device") || "").slice(0, 64));
+    const b = await req.json().catch(() => ({}));
+    const m = String(b.image || "").match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/);
+    if (!m) return json(req, { error: "image" }, 400);
+    const img = Uint8Array.from(atob(m[1]), (c) => c.charCodeAt(0));
+    if (img.length > 450000 || img[0] !== 0xff || img[1] !== 0xd8) return json(req, { error: "image" }, 400);
+    const to = String(b.url || "");
+    if (!/^https:\/\/a2osoul-tracker\.com\/[^\s"<>]*$/.test(to) || to.length > 300) return json(req, { error: "url" }, 400);
+    const now = Date.now();
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM share_img WHERE dev = ? AND at > ?").bind(dev, now - 864e5).first("n");
+    if (n >= SHARE_DAY_MAX) return json(req, { error: "잠시 후에 다시 해 주세요" }, 429);
+    const id = [...crypto.getRandomValues(new Uint8Array(6))].map((x) => x.toString(36).padStart(2, "0")).join("").slice(0, 10);
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM share_img WHERE at < ?").bind(now - SHARE_DAYS * 864e5),
+      env.DB.prepare("INSERT INTO share_img (id, img, title, url, dev, at) VALUES (?, ?, ?, ?, ?, ?)").bind(id, img, clean(b.title, 120), to, dev, now),
+    ]);
+    return json(req, { id, url: `https://push.a2osoul-tracker.com/s/${id}` });
+  }
+  const mm = p.match(/^\/s\/([a-z0-9]{6,12})(\.jpg)?$/);
+  if (!mm) return new Response("not found", { status: 404 });
+  const row = await env.DB.prepare("SELECT img, title, url FROM share_img WHERE id = ?").bind(mm[1]).first();
+  if (!row) return Response.redirect("https://a2osoul-tracker.com/#play", 302);
+  if (mm[2]) return new Response(row.img, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=2592000, immutable" } });
+  const img = `https://push.a2osoul-tracker.com/s/${mm[1]}.jpg`, t = escH(row.title || "SOUL 놀이터"), to = escH(row.url);
+  return new Response(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${t}</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="SOUL Tracker"><meta property="og:title" content="${t}">
+<meta property="og:description" content="A2O SOUL 팬 미니게임 · SOUL 놀이터"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://push.a2osoul-tracker.com/s/${mm[1]}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${t}"><meta name="twitter:image" content="${img}">
+<meta http-equiv="refresh" content="0;url=${to}"></head><body><a href="${to}">SOUL 놀이터로 가기</a><script>location.replace(${JSON.stringify(row.url).replace(/</g, "\\u003c")})</script></body></html>`,
+    { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+}
+
 // 내 포카 (구글 로그인한 사람만) — 가진 카드 id 목록을 D1에 저장해 기기끼리 같이 봄. 이메일은 저장 안 함(해시 uid만)
 async function myPhotocards(req, env) {
   if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
@@ -1515,6 +1558,7 @@ export default {
     }
     if (url.pathname.startsWith("/board/")) return board(req, env, url);
     if (url.pathname.startsWith("/rank/")) return rank(req, env, url);  // 놀이터 랭킹
+    if (url.pathname === "/share" || url.pathname.startsWith("/s/")) return shareImg(req, env, url);  // 놀이터 결과 공유 이미지·미리보기
     if (url.pathname.startsWith("/food/")) return food(req, env, url);
     if (url.pathname.startsWith("/vote/")) return voteTips(req, env, url);  // 빠진 투표 제보
     if (url.pathname.startsWith("/tweet/")) return tweets(req, env, url);

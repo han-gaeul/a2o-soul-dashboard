@@ -569,7 +569,43 @@
       x.textAlign = "center"; x.fillStyle = acc; x.font = F(900, o.big.length > 12 ? 84 : 110); x.fillText(o.big, W / 2, 1030);
       x.fillStyle = "#4b4570"; x.font = F(700, 38);
       (o.sub || []).slice(0, 2).forEach((s, i) => x.fillText(s, W / 2, 1110 + i * 52));
+      if (o.msg) {  // 한마디 (말풍선)
+        x.font = F(800, 40); const mt = `“${o.msg}”`, mw = Math.min(W - 120, x.measureText(mt).width + 64);
+        rr(x, (W - mw) / 2, 1172, mw, 72, 36); x.fillStyle = "#fff"; x.fill(); x.fillStyle = "#1d1640"; x.textBaseline = "middle"; x.fillText(mt, W / 2, 1209, W - 180); x.textBaseline = "alphabetic";
+      }
       x.fillStyle = "#8a84aa"; x.font = F(700, 30); x.fillText("a2osoul-tracker.com · " + t("sh_foot"), W / 2, H - 60);
+      return c;
+    };
+    // 1200×630 가로 카드 — 링크 미리보기(X·카톡)용
+    const wide = async (o) => {
+      const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
+      const x = c.getContext("2d"), acc = getComputedStyle(document.documentElement).getPropertyValue("--accent-bg").trim() || "#6c4cf5";
+      const F = (w, s) => `${w} ${s}px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif`;
+      const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#f6f2ff"); g.addColorStop(1, "#fff0f6");
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.globalAlpha = 0.16; x.fillStyle = acc; x.beginPath(); x.arc(W - 40, 40, 220, 0, 7); x.fill(); x.beginPath(); x.arc(60, H - 30, 180, 0, 7); x.fill(); x.globalAlpha = 1;
+      const ims = (await Promise.all((o.pics || []).map(loadImg))).filter(Boolean);
+      const shadow = () => { x.shadowColor = "rgba(60,30,150,.25)"; x.shadowBlur = 30; x.shadowOffsetY = 12; };
+      let tx = 70;  // 글 시작 x
+      if (ims.length === 1) {
+        x.save(); shadow(); rr(x, 60, 55, 416, 520, 32); x.fillStyle = "#fff"; x.fill(); x.restore(); cover(x, ims[0], 60, 55, 416, 520, 32); tx = 530;
+      } else if (ims.length) {
+        const n = Math.min(3, ims.length), w = 160, h = 248, gap = 16;
+        ims.slice(0, n).forEach((im, i) => { const a = 60 + i * (w + gap), b = (H - h) / 2 + (i % 2 ? 22 : -22); x.save(); shadow(); rr(x, a, b, w, h, 18); x.fillStyle = "#fff"; x.fill(); x.restore(); cover(x, im, a, b, w, h, 18, 0); });
+        tx = 60 + n * (w + gap) + 40;
+      }
+      x.textBaseline = "middle";
+      x.font = F(800, 26); const tag = "🎮 SOUL 놀이터", tw = x.measureText(tag).width;
+      rr(x, tx, 120, tw + 36, 50, 25); x.fillStyle = "#fff"; x.fill(); x.fillStyle = acc; x.fillText(tag, tx + 18, 146);
+      x.fillStyle = "#1d1640"; x.font = F(900, 54); x.fillText(o.title, tx, 230);
+      x.fillStyle = acc; x.font = F(900, o.big.length > 10 ? 70 : 96); x.fillText(o.big, tx, 340);
+      x.fillStyle = "#4b4570"; x.font = F(700, 28);
+      (o.sub || []).slice(0, 2).forEach((s2, i) => { let t2 = s2; while (x.measureText(t2).width > W - tx - 50 && t2.length > 4) t2 = t2.slice(0, -2) + "…"; x.fillText(t2, tx, 420 + i * 40); });
+      let ry = 492;
+      if (o.msg) { x.font = F(800, 30); const mt = `“${o.msg}”`, mw = Math.min(W - tx - 40, x.measureText(mt).width + 40); rr(x, tx, 492, mw, 52, 26); x.fillStyle = "#fff"; x.fill(); x.fillStyle = "#1d1640"; x.fillText(mt, tx + 20, 519, mw - 40); ry = 30; }
+      if (o.rank && ry > 100) { x.font = F(800, 28); const rt = "🏆 " + t("sh_rank", { r: o.rank }), rw = x.measureText(rt).width + 40; rr(x, tx, ry, rw, 50, 25); x.fillStyle = acc; x.fill(); x.fillStyle = "#fff"; x.fillText(rt, tx + 20, ry + 26); }
+      else if (o.rank) { x.font = F(800, 26); const rt = "🏆 " + t("sh_rank", { r: o.rank }), rw = x.measureText(rt).width + 36; rr(x, W - rw - 30, ry, rw, 48, 24); x.fillStyle = acc; x.fill(); x.fillStyle = "#fff"; x.fillText(rt, W - rw - 12, ry + 25); }
+      x.fillStyle = "#8a84aa"; x.font = F(700, 22); x.fillText("a2osoul-tracker.com", tx, 585);
       return c;
     };
     const blobOf = (c) => new Promise((r) => c.toBlob(r, "image/png"));
@@ -586,33 +622,59 @@
       const d = sheet();
       const url = `https://a2osoul-tracker.com/?src=share#play/${o.hash}`;
       const rank = o.rankGame ? Rank.lastRank(o.rankGame) : 0;
-      const text = o.text + (rank ? ` · ${t("sh_rank", { r: rank })} 🏆` : "") + "\n#A2OSOUL #A2O_SOUL #에이투오소울 #에투소";
+      const tags = "\n#A2OSOUL #A2O_SOUL #에이투오소울 #에투소";
       const prev = el("img", { class: "sh-prev", alt: "" });
       const note = el("p", { class: "muted small sh-note" });
+      // 카드에 넣을 한마디 (선택) — 비우면 자동 문구만
+      const inp = el("input", { class: "rk-in sh-msg", maxlength: "24", placeholder: t("sh_msg_ph"), value: store.get("sh_msg_" + o.game, "") });
       const btn = (ic, label, fn) => Object.assign(el("button", { type: "button", class: "sh-btn" }, el("span", { class: "sh-ic" }, ic), el("span", {}, label)), { onclick: fn });
       d.replaceChildren(el("div", { class: "sh-head" }, el("b", {}, t("sh_title")), Object.assign(el("button", { type: "button", class: "sh-x", "aria-label": "✕" }, "✕"), { onclick: () => d.close() })),
-        prev, el("div", { class: "sh-grid", id: "shGrid" }), note);
+        prev, inp, el("div", { class: "sh-grid", id: "shGrid" }), note);
       // 사이트 놀이터 탭 안(iframe)이면 지금 보이는 자리에 띄움
       try { if (window.frameElement) { const fr = window.frameElement.getBoundingClientRect(); d.style.top = Math.max(0, -fr.top) + 16 + "px"; d.style.maxHeight = (window.parent.innerHeight - 32) + "px"; } } catch (_) { /* 무시 */ }
       d.showModal();
-      const c = await card({ ...o, rank });
-      const blob = await blobOf(c);
-      prev.src = URL.createObjectURL(blob);
-      const name = `soul-play-${o.game}.png`, file = new File([blob], name, { type: "image/png" });
-      const save = () => { const a = el("a", { href: prev.src, download: name }); document.body.append(a); a.click(); a.remove(); ev("act:play.share_save"); };
+      const name = `soul-play-${o.game}.png`;
+      let msg = inp.value.trim(), blob = null, file = null, linkP = null, ver = 0;
+      const textOf = () => (msg ? `"${msg}"\n` : "") + o.text + (rank ? ` · ${t("sh_rank", { r: rank })} 🏆` : "") + tags;
+      // 카드 다시 그리기 + 링크 미리보기 이미지 올려 두기 → 공유 링크 = push…/s/<id> (X·카톡에 링크만 붙여도 결과 사진이 뜸)
+      const build = async () => {
+        const v = ++ver, oo = { ...o, rank, msg };
+        const b = await blobOf(await card(oo));
+        if (v !== ver) return;
+        blob = b; file = new File([b], name, { type: "image/png" });
+        if (prev.src) URL.revokeObjectURL(prev.src);
+        prev.src = URL.createObjectURL(b);
+        linkP = wide(oo).then((wc) => fetch("https://push.a2osoul-tracker.com/share", { method: "POST",
+          headers: { "Content-Type": "application/json", "X-Device": (() => { try { return JSON.parse(localStorage.getItem("dev")) || "x"; } catch (_) { return "x"; } })() },
+          body: JSON.stringify({ image: wc.toDataURL("image/jpeg", 0.86), title: (msg ? `"${msg}" ` : "") + o.text, url }) }))
+          .then((r) => (r.ok ? r.json() : {})).then((j) => j.url || url).catch(() => url);
+      };
+      let deb = 0;
+      inp.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(() => { msg = inp.value.trim(); store.set("sh_msg_" + o.game, msg); build(); }, 600); });
+      await build();
+      const ready = async () => { clearTimeout(deb); if (inp.value.trim() !== msg) { msg = inp.value.trim(); store.set("sh_msg_" + o.game, msg); await build(); } };
+      const save = async () => { await ready(); const a = el("a", { href: prev.src, download: name }); document.body.append(a); a.click(); a.remove(); ev("act:play.share_save"); };
       const btns = [];
-      if (navigator.canShare && navigator.canShare({ files: [file] })) btns.push(btn("📤", t("sh_share"), async () => { try { await navigator.share({ files: [file], text: text + "\n" + url }); ev("act:play.share_os"); } catch (_) { /* 취소 */ } }));
-      btns.push(btn("𝕏", t("sh_x"), () => { ev("act:play.share_x"); note.textContent = t("sh_x_tip"); window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url), "_blank", "noopener"); }));
+      if (navigator.canShare && navigator.canShare({ files: [file] })) btns.push(btn("📤", t("sh_share"), async () => { await ready(); try { await navigator.share({ files: [file], text: textOf() + "\n" + url }); ev("act:play.share_os"); } catch (_) { /* 취소 */ } }));
+      btns.push(btn("𝕏", t("sh_x"), async () => {
+        ev("act:play.share_x");
+        const w = window.open("", "_blank");  // 누른 순간 창부터 (팝업 차단 피하기) → 링크 준비되면 X로
+        await ready();
+        const link = await linkP, go = "https://x.com/intent/tweet?text=" + encodeURIComponent(textOf()) + "&url=" + encodeURIComponent(link);
+        if (w) w.location.href = go; else location.href = go;
+      }));
       if (/a2osoul-tracker\.com$/.test(location.hostname)) btns.push(btn("💬", t("sh_kakao"), async () => {
         ev("act:play.share_kakao");
         try {
-          const K = await kakao(), img = new URL(o.kakaoImg || "og.png", "https://a2osoul-tracker.com/").href;
-          K.Share.sendDefault({ objectType: "feed", content: { title: o.text, description: t("pl_sub"), imageUrl: img, link: { mobileWebUrl: url, webUrl: url } },
+          await ready();
+          const [K, link] = await Promise.all([kakao(), linkP]);
+          const img = link !== url ? link + ".jpg" : new URL(o.kakaoImg || "og.png", "https://a2osoul-tracker.com/").href;
+          K.Share.sendDefault({ objectType: "feed", content: { title: (msg ? `"${msg}" ` : "") + o.text, description: t("pl_sub"), imageUrl: img, imageWidth: 1200, imageHeight: 630, link: { mobileWebUrl: url, webUrl: url } },
             buttons: [{ title: t("sh_try"), link: { mobileWebUrl: url, webUrl: url } }] });
         } catch (_) { note.textContent = t("sh_fail"); }
       }));
       btns.push(btn("💾", t("sh_save"), save));
-      btns.push(btn("🔗", t("sh_copy"), async () => { try { await navigator.clipboard.writeText(text + "\n" + url); note.textContent = t("sh_copied"); ev("act:play.share_copy"); } catch (_) { note.textContent = url; } }));
+      btns.push(btn("🔗", t("sh_copy"), async () => { await ready(); const link = await linkP; try { await navigator.clipboard.writeText(link); note.textContent = t("sh_copied"); ev("act:play.share_copy"); } catch (_) { note.textContent = link; } }));  // 링크만
       d.querySelector("#shGrid").replaceChildren(...btns);
     };
     return { open };
