@@ -39,6 +39,16 @@
     new ResizeObserver(tell).observe(document.body);
     window.addEventListener("load", tell);
     window.__plTop = () => post({ plTop: 1 });
+    // 사이트에서 고른 최애 색 테마를 그대로 (사이트 html에 붙은 색 변수 복사, 바뀌면 따라감)
+    const VARS = ["--accent", "--accent-bg", "--chip", "--chip-fg"];
+    const sync = () => {
+      try {
+        const ps = window.parent.document.documentElement.style, me = document.documentElement.style;
+        VARS.forEach((k) => { const v = ps.getPropertyValue(k); if (v) me.setProperty(k, v); else me.removeProperty(k); });
+      } catch (_) { /* 다른 주소면 무시 */ }
+    };
+    sync();
+    try { new MutationObserver(sync).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ["style"] }); } catch (_) { /* 무시 */ }
   }
   document.querySelectorAll("[data-pl]").forEach((n) => { n.textContent = t(n.dataset.pl); });
 
@@ -547,6 +557,39 @@
     };
     setInterval(() => document.querySelectorAll(".rk-cd[data-at]").forEach((n) => { n.textContent = cd(Number(n.dataset.at) - Date.now()); }), 1000);
     let scope = store.get("rk_scope", "week");
+    // 랭킹은 구글 로그인 + 닉네임(한 번 정하면 계속, 겹치면 안 됨) · 닉네임 안 보이기 고를 수 있음
+    let prof = null;  // { login, nick, hide }
+    const me = async (force) => {
+      if (!window.GAUTH || !window.GAUTH.get()) return (prof = { login: false });
+      if (prof && prof.login && !force) return prof;
+      try { prof = await api("/rank/me"); } catch (_) { prof = { login: false }; }
+      return prof;
+    };
+    window.addEventListener("gtoken", () => { prof = null; document.querySelectorAll("[data-game]").forEach((h) => box(h, h.dataset.game)); });
+    const gsi = (slot) => {  // 구글 로그인 버튼
+      const GID = ((DATA || {}).push || {}).google_client_id;
+      if (!GID) return;
+      const go = () => { google.accounts.id.initialize({ client_id: GID, callback: (r) => window.GAUTH.save(r.credential) }); google.accounts.id.renderButton(slot, { theme: "outline", size: "medium", shape: "pill", text: "signin_with", locale: LANG }); };
+      if (window.google && google.accounts) return go();
+      const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.onload = go; document.head.append(sc);
+    };
+    const nameOf = (r) => (r.nick ? r.nick + (r.me && r.hidden ? " 🔒" : "") : t("rk_hidden_nm"));
+    // 닉네임·공개 설정 칸 (처음이면 정하기, 아니면 바꾸기) → 저장하면 done()
+    const form = (slot, done, err) => {
+      const inp = el("input", { class: "rk-in", maxlength: "12", placeholder: t("rk_nick_ph"), value: (prof && prof.nick) || "", autocomplete: "nickname" });
+      const show = el("input", { type: "checkbox" }); show.checked = !(prof && prof.hide);
+      const msg = el("p", { class: "muted small" }, err || (prof && prof.nick ? t("rk_set_d") : t("rk_first_d")));
+      const save = async () => {
+        const v = inp.value.trim(); if (!v) return inp.focus();
+        try { const j = await api("/rank/me", { nick: v, hide: !show.checked }); prof = { login: true, nick: j.nick, hide: j.hide }; done(); }
+        catch (e) { msg.textContent = e.message === "login" ? t("rk_need_login") : e.message; }
+      };
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); save(); } });
+      slot.replaceChildren(el("div", { class: "rk-form" },
+        el("div", { class: "rk-join" }, inp, Object.assign(el("button", { type: "button", class: "go" }, t("cm_save")), { onclick: save })),
+        el("label", { class: "rk-chk" }, show, t("rk_show")), msg));
+      inp.focus();
+    };
     const box = (host, game) => {
       if (!host) return;
       host.dataset.game = game;
@@ -555,51 +598,64 @@
         const head = el("div", { class: "rk-head" }, el("b", {}, "🏆 " + t("rk_title")), tabs);
         host.replaceChildren(el("div", { class: "rk" }, head, el("p", { class: "rk-empty" }, t("rk_loading"))));
         let j;
-        try { j = await api(`/rank/top?game=${encodeURIComponent(game)}&scope=${scope}`); } catch (_) { host.querySelector(".rk-empty").textContent = t("rk_err"); return; }
+        try { [j] = await Promise.all([api(`/rank/top?game=${encodeURIComponent(game)}&scope=${scope}`), me()]); } catch (_) { host.querySelector(".rk-empty").textContent = t("rk_err"); return; }
         if (host.dataset.game !== game) return;  // 그사이 모드 바뀜
         const top = j.top || [];
         const pod = top.length ? el("div", { class: "rk-pod" }, [1, 0, 2].map((i) => {
           const r = top[i];
-          return r ? el("div", { class: `rk-p rk-p${i + 1}${r.me ? " me" : ""}` }, el("span", { class: "rk-nick" }, r.nick), el("div", { class: "rk-step" }, el("i", {}, String(i + 1)), el("b", {}, fmt(game, r.score)))) : el("div", { class: `rk-p rk-p${i + 1} none` });
+          return r ? el("div", { class: `rk-p rk-p${i + 1}${r.me ? " me" : ""}` }, el("span", { class: "rk-nick" + (r.nick ? "" : " anon") }, nameOf(r)), el("div", { class: "rk-step" }, el("i", {}, String(i + 1)), el("b", {}, fmt(game, r.score)))) : el("div", { class: `rk-p rk-p${i + 1} none` });
         })) : el("p", { class: "rk-empty" }, t("rk_empty"));
         let shown = 10;
         const list = el("ol", { class: "rk-list", start: "4" });
         const drawList = () => {
-          list.replaceChildren(...top.slice(3, shown).map((r) => el("li", { class: r.me ? "me" : "" }, el("span", { class: "rk-nick" }, r.nick), el("b", {}, fmt(game, r.score)))));
+          list.replaceChildren(...top.slice(3, shown).map((r) => el("li", { class: r.me ? "me" : "" }, el("span", { class: "rk-nick" + (r.nick ? "" : " anon") }, nameOf(r)), el("b", {}, fmt(game, r.score)))));
           more.hidden = top.length <= shown;
         };
         const more = Object.assign(el("button", { type: "button", class: "ghost rk-more" }, t("rk_more")), { onclick: () => { shown = 20; drawList(); } });
         drawList();
-        const my = el("div", { class: "rk-my" },
-          el("span", {}, j.my ? t("rk_my", { r: j.my.rank, s: fmt(game, j.my.score) }) : t("rk_my_none")),
+        const setSlot = el("div", { class: "rk-sub" });
+        const left = !prof.login ? el("span", {}, t("rk_need_login"))
+          : el("span", {}, j.my ? t("rk_my", { r: j.my.rank, s: fmt(game, j.my.score) }) : t("rk_my_none"), " ",
+            Object.assign(el("button", { type: "button", class: "linkish" }, prof.nick ? `${prof.nick}${prof.hide ? " 🔒" : ""} · ${t("rk_set")}` : t("rk_set")), { onclick: () => form(setSlot, load) }));
+        const my = el("div", { class: "rk-my" }, left,
           scope === "week" ? el("span", { class: "rk-cd", "data-at": String(j.reset) }, cd(j.reset - Date.now())) : el("span", {}, t("rk_of", { n: j.total || 0 })));
-        host.replaceChildren(el("div", { class: "rk" }, head, pod, list, more, my));
+        const login = !prof.login ? el("div", { class: "rk-gsi" }) : null;
+        host.replaceChildren(el("div", { class: "rk" }, head, pod, list, more, my, setSlot, login));
+        if (login) gsi(login);
       };
       load();
     };
-    // 결과 화면: 닉네임 있으면 바로 등록, 없으면 닉네임 받기
+    // 결과 화면: 로그인 안 했으면 로그인 버튼 → 닉네임 없으면 정하기 → 등록
     const after = (slot, game, score) => {
-      const send = async (nick) => {
+      if (!(score > 0) && !game.startsWith("match")) { slot.replaceChildren(); return; }
+      const send = async () => {
         slot.replaceChildren(el("p", { class: "muted small" }, t("rk_loading")));
         try {
-          await api("/rank/submit", { game, score, nick });
-          store.set("pl_nick", nick);
+          await api("/rank/submit", { game, score });
           const j = await api(`/rank/top?game=${encodeURIComponent(game)}&scope=week`);
-          slot.replaceChildren(el("p", { class: "rk-done" }, t("rk_done", { r: j.my ? j.my.rank : "-" }), " ",
-            Object.assign(el("button", { type: "button", class: "linkish" }, t("rk_change")), { onclick: ask })));
+          slot.replaceChildren(el("p", { class: "rk-done" }, t("rk_done", { r: j.my ? j.my.rank : "-" })),
+            el("p", { class: "muted small" }, `${prof.nick}${prof.hide ? " 🔒 " + t("rk_hidden_on") : ""} · `, Object.assign(el("button", { type: "button", class: "linkish" }, t("rk_set")), { onclick: () => form(slot, send) })));
           ev("act:play.rank_" + game.split(".")[0]);
-        } catch (e) { ask(e.message); }
+        } catch (e) {
+          if (e.message === "nick") return form(slot, send);
+          if (e.message === "login") { prof = null; return step(); }
+          slot.replaceChildren(el("p", { class: "muted small" }, e.message));
+        }
       };
-      const ask = (err) => {
-        const inp = el("input", { class: "rk-in", maxlength: "12", placeholder: t("rk_nick_ph"), value: store.get("pl_nick", ""), autocomplete: "nickname" });
-        const go = () => { const v = inp.value.trim(); if (v) send(v); else inp.focus(); };
-        inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } });
-        slot.replaceChildren(el("div", { class: "rk-join" }, inp, Object.assign(el("button", { type: "button", class: "go" }, t("rk_join")), { onclick: go })),
-          el("p", { class: "muted small" }, typeof err === "string" && err ? err : t("rk_join_d")));
+      const step = async () => {
+        await me(true);
+        if (!prof.login) {
+          const b = el("div", { class: "rk-gsi" });
+          slot.replaceChildren(el("p", { class: "muted small" }, t("rk_need_login")), b);
+          gsi(b);
+          const on = () => { window.removeEventListener("gtoken", on); step(); };
+          window.addEventListener("gtoken", on);
+          return;
+        }
+        if (!prof.nick) return form(slot, send);
+        send();
       };
-      const nick = store.get("pl_nick", "");
-      if (!(score > 0) && !game.startsWith("match")) { slot.replaceChildren(); return; }
-      if (nick) send(nick); else ask();
+      step();
     };
     return { box, after };
   })();

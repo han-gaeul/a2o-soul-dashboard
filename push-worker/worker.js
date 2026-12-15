@@ -236,46 +236,66 @@ const rankWeek = (t = Date.now()) => {  // 이번 주 월요일(KST) 날짜
 async function rank(req, env, url) {
   if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
   await schema(env);
-  await env.DB.prepare("CREATE TABLE IF NOT EXISTS ranks (game TEXT, week TEXT, who TEXT, nick TEXT, score REAL, detail TEXT, at INTEGER, login INTEGER, PRIMARY KEY (game, week, who))").run();
-  const me = await who(req, env), key = me.uid ? `u:${me.uid}` : `d:${me.dev}`, p = url.pathname;
-  const game = (p === "/rank/top" ? url.searchParams.get("game") : null);
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS ranks (game TEXT, week TEXT, who TEXT, nick TEXT, score REAL, detail TEXT, at INTEGER, login INTEGER, PRIMARY KEY (game, week, who))"),
+    // 랭킹 닉네임: 구글 로그인한 사람마다 하나 (겹치면 안 됨) · hide = 랭킹에 닉네임 안 보이기
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS rank_users (uid TEXT PRIMARY KEY, nick TEXT, hide INTEGER DEFAULT 0, at INTEGER)"),
+  ]);
+  const me = await who(req, env), key = me.uid ? `u:${me.uid}` : "", p = url.pathname;
+  const prof = me.uid ? await env.DB.prepare("SELECT nick, hide FROM rank_users WHERE uid = ?").bind(me.uid).first() : null;
+  if (p === "/rank/me") {
+    if (req.method !== "POST") return json(req, { login: !!me.uid, nick: prof ? prof.nick : "", hide: !!(prof && prof.hide) });
+    if (!me.uid) return json(req, { error: "login" }, 401);
+    if (me.banned) return json(req, { error: "지금은 바꿀 수 없어요" }, 403);
+    const b = await req.json().catch(() => ({}));
+    const nick = b.nick == null && prof ? prof.nick : clean(b.nick, 12).replace(/\s+/g, " "), hide = b.hide ? 1 : 0;
+    if (!nick) return json(req, { error: "닉네임을 써 주세요" }, 400);
+    if (RISK.test(nick) || PRIVATE.test(nick) || /https?:|www\.|\.com/i.test(nick)) return json(req, { error: "다른 닉네임을 써 주세요" }, 400);
+    const dup = await env.DB.prepare("SELECT 1 FROM rank_users WHERE lower(nick) = lower(?) AND uid != ?").bind(nick, me.uid).first();
+    if (dup) return json(req, { error: "이미 쓰고 있는 닉네임이에요" }, 409);
+    await env.DB.prepare("INSERT INTO rank_users (uid, nick, hide, at) VALUES (?, ?, ?, ?) ON CONFLICT(uid) DO UPDATE SET nick = excluded.nick, hide = excluded.hide, at = excluded.at")
+      .bind(me.uid, nick, hide, Date.now()).run();
+    return json(req, { ok: true, nick, hide: !!hide });
+  }
   if (p === "/rank/top") {
-    const g = RANK_GAMES[game]; if (!g) return json(req, { error: "game" }, 400);
+    const game = url.searchParams.get("game"), g = RANK_GAMES[game]; if (!g) return json(req, { error: "game" }, 400);
     const week = url.searchParams.get("scope") === "all" ? "all" : rankWeek(), ord = g.asc ? "ASC" : "DESC";
-    const top = (await env.DB.prepare(`SELECT nick, score, detail, login, who = ? AS me FROM ranks WHERE game = ? AND week = ? ORDER BY score ${ord}, at ASC LIMIT 20`).bind(key, game, week).all()).results;
-    const mine = await env.DB.prepare("SELECT nick, score, detail, at FROM ranks WHERE game = ? AND week = ? AND who = ?").bind(game, week, key).first();
+    // 로그인한 사람 기록만 (닉네임은 지금 설정 그대로 — 안 보이기면 비움)
+    const top = (await env.DB.prepare(`SELECT u.nick, u.hide, r.score, r.who = ? AS me FROM ranks r JOIN rank_users u ON r.who = 'u:' || u.uid
+      WHERE r.game = ? AND r.week = ? ORDER BY r.score ${ord}, r.at ASC LIMIT 20`).bind(key, game, week).all()).results;
+    const mine = key ? await env.DB.prepare("SELECT score, at FROM ranks WHERE game = ? AND week = ? AND who = ?").bind(game, week, key).first() : null;
     let my = null;
     if (mine) {
-      const better = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ranks WHERE game = ? AND week = ? AND (score ${g.asc ? "<" : ">"} ? OR (score = ? AND at < ?))`).bind(game, week, mine.score, mine.score, mine.at).first("n");
-      my = { rank: better + 1, nick: mine.nick, score: mine.score, detail: mine.detail };
+      const better = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ranks WHERE game = ? AND week = ? AND who LIKE 'u:%' AND (score ${g.asc ? "<" : ">"} ? OR (score = ? AND at < ?))`).bind(game, week, mine.score, mine.score, mine.at).first("n");
+      my = { rank: better + 1, score: mine.score };
     }
-    const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM ranks WHERE game = ? AND week = ?").bind(game, week).first("n");
+    const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM ranks WHERE game = ? AND week = ? AND who LIKE 'u:%'").bind(game, week).first("n");
     const next = Date.parse(rankWeek() + "T00:00:00+09:00") + 7 * 864e5;
-    return json(req, { week, top: top.map((r) => ({ nick: r.nick, score: r.score, detail: r.detail, login: !!r.login, me: !!r.me })), my, total, reset: next });
+    return json(req, { week, top: top.map((r) => ({ nick: r.hide && !r.me ? "" : r.nick, hidden: !!r.hide, score: r.score, me: !!r.me })), my, total, reset: next });
   }
   if (p === "/rank/submit" && req.method === "POST") {
     if (!/^https:\/\/(www\.)?a2osoul-tracker\.com$/.test(req.headers.get("Origin") || "")) return json(req, { error: "forbidden" }, 403);
+    if (!me.uid) return json(req, { error: "login" }, 401);
+    if (!prof || !prof.nick) return json(req, { error: "nick" }, 400);
     if (me.banned) return json(req, { error: "지금은 등록할 수 없어요" }, 403);
     const b = await req.json().catch(() => ({}));
     const g = RANK_GAMES[b.game]; if (!g) return json(req, { error: "game" }, 400);
-    const score = Number(b.score), nick = clean(b.nick, 12).replace(/\s+/g, " ");
+    const score = Number(b.score);
     if (!Number.isFinite(score) || score < 0 || (g.max != null && score > g.max) || (g.min != null && score < g.min)) return json(req, { error: "score" }, 400);
-    if (!nick) return json(req, { error: "닉네임을 써 주세요" }, 400);
-    if (RISK.test(nick) || PRIVATE.test(nick) || /https?:|www\.|\.com/i.test(nick)) return json(req, { error: "다른 닉네임을 써 주세요" }, 400);
-    const detail = clean(b.detail, 40), now = Date.now();
-    const better = g.asc ? "excluded.score < ranks.score" : "excluded.score > ranks.score";
-    const up = (week) => env.DB.prepare(`INSERT INTO ranks (game, week, who, nick, score, detail, at, login) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    const now = Date.now(), better = g.asc ? "excluded.score < ranks.score" : "excluded.score > ranks.score";
+    const up = (week) => env.DB.prepare(`INSERT INTO ranks (game, week, who, nick, score, detail, at, login) VALUES (?, ?, ?, ?, ?, '', ?, 1)
       ON CONFLICT(game, week, who) DO UPDATE SET nick = excluded.nick,
         score = CASE WHEN ${better} THEN excluded.score ELSE ranks.score END,
-        detail = CASE WHEN ${better} THEN excluded.detail ELSE ranks.detail END,
-        at = CASE WHEN ${better} THEN excluded.at ELSE ranks.at END`).bind(b.game, week, key, nick, score, detail, now, me.uid ? 1 : 0);
+        at = CASE WHEN ${better} THEN excluded.at ELSE ranks.at END`).bind(b.game, week, key, prof.nick, score, now);
     await env.DB.batch([up(rankWeek(now)), up("all")]);
     return json(req, { ok: true });
   }
-  if (p === "/rank/hide" && req.method === "POST") {  // 운영자(관리자 구글 계정): 닉네임으로 지우기
+  if (p === "/rank/hide" && req.method === "POST") {  // 운영자(관리자 구글 계정): 닉네임으로 그 사람 기록 지우기
     if (!me.admin) return json(req, { error: "forbidden" }, 403);
     const b = await req.json().catch(() => ({}));
-    const r = await env.DB.prepare("DELETE FROM ranks WHERE nick = ?").bind(clean(b.nick, 12)).run();
+    const u = await env.DB.prepare("SELECT uid FROM rank_users WHERE nick = ?").bind(clean(b.nick, 12)).first();
+    if (!u) return json(req, { ok: true, removed: 0 });
+    const r = await env.DB.prepare("DELETE FROM ranks WHERE who = ?").bind("u:" + u.uid).run();
     return json(req, { ok: true, removed: r.meta && r.meta.changes });
   }
   return json(req, { error: "not found" }, 404);
