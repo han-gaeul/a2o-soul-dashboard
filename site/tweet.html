@@ -326,7 +326,16 @@
     <div class="stat" id="dvShare" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="dvCheer" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     </div></div>
-    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvBiasSep"></i><i id="dvLikeSep"></i><i id="dvMemSep"></i><i id="dvCamSep"></i><i id="dvVoteSep"></i><i id="dvShareSep"></i><i id="dvCheerSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i></div>
+    <div class="st-g"><h3 class="st-h">🎮 SOUL 놀이터</h3><div class="st-c">
+    <div class="stat" id="plGame" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="plMode" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="plShare" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="plShareImg" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="plRank" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="plGacha" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="plSquish" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    </div></div>
+    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvBiasSep"></i><i id="dvLikeSep"></i><i id="dvMemSep"></i><i id="dvCamSep"></i><i id="dvVoteSep"></i><i id="dvShareSep"></i><i id="dvCheerSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i><i id="plGameSep"></i><i id="plModeSep"></i><i id="plShareSep"></i><i id="plShareImgSep"></i><i id="plRankSep"></i><i id="plGachaSep"></i><i id="plSquishSep"></i></div>
   </section>
 
   <dialog class="cc-dlg" id="ccDlg"><div class="cc-dlg-h"><h3></h3><button type="button" class="ghost" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="cc-dlg-b"><table class="cc-t"></table></div></dialog>
@@ -791,10 +800,10 @@
         // 더 나눠 보기: 오늘 · 최근 7일 (기기 수, 많은 순)
         const wk = (RNG === "30" ? s.devices.month : RNG === "all" ? s.devices.all : s.devices.week) || s.devices.week || {};
         const RL = RNG === "all" && s.devices.all_from ? `전체(${+s.devices.all_from.slice(5, 7)}/${+s.devices.all_from.slice(8)}~)` : RNG_L[RNG];
-        const tbl = (id, icon, title, note, pre, names, order, perDev, sub) => {  // sub: { key, pre, names } — 그 줄 아래에 세부 줄(예: 그 밖의 사이트 → 주소별)
+        const tbl = (id, icon, title, note, pre, names, order, perDev, sub, keep) => {  // keep: 이 표에 넣을 키만 (같은 접두어 안에서 나눌 때)  // sub: { key, pre, names } — 그 줄 아래에 세부 줄(예: 그 밖의 사이트 → 주소별)
           // 예전 화면(캐시)에서 온 값은 하나로 합침: undefined·etc → unknown
           const al = (k) => (k === "undefined" || k === "etc" ? "unknown" : pre === "out:" ? OUTA[k] || (k.startsWith("mnmap.") || k.startsWith("food.") ? k.replace(/^(mnmap\.|food\.)(.*)$/, (_, a, b) => a + (OUTA[b] || b)) : k) : k), acc = {};
-          for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(pre) && !(pre === "act:" && k.includes("."))) { const r = acc[al(k.slice(pre.length))] ||= [al(k.slice(pre.length)), 0, 0, 0]; r[j] += v; }
+          for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(pre) && !(pre === "act:" && k.includes(".")) && (!keep || keep(k.slice(pre.length)))) { const r = acc[al(k.slice(pre.length))] ||= [al(k.slice(pre.length)), 0, 0, 0]; r[j] += v; }
           const hasPrev = !!s.devices.prev;
           if (!Object.keys(acc).length) return;
           const subAcc = {};
@@ -805,13 +814,13 @@
           const sumT = perDev ? today.active : rows.reduce((x, r) => x + r[1], 0), pc = (v) => (sumT ? ` (${Math.round((v / sumT) * 100)}%)` : "");
           setStat(id, "", icon, title, note);
           // 이 항목 기록이 기간 시작보다 늦게 시작했으면 머리줄에 실제 시작일 (예: 30일(12/2~)) — 7일·30일·전체가 같아 보이는 이유
-          const kf = (pre.includes(".") ? "2026-12-12" : (s.devices.key_from || {})[pre]) || "", kd2 = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
+          const kf = (pre.startsWith("act:play.") ? "2026-12-15" : pre.includes(".") ? "2026-12-12" : (s.devices.key_from || {})[pre]) || "", kd2 = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
           const rs = RNG === "7" ? kd2(6) : RNG === "30" ? kd2(29) : s.devices.all_from || "";
           const RLx = kf && kf > rs ? `${RNG_L[RNG]}(${+kf.slice(5, 7)}/${+kf.slice(8)}~)` : RL;
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
           // 칸: 이름 · 오늘(고른 날) · 전날 · 기간 합 — 오늘·기간 머리줄을 눌러 정렬
           const head = () => { const h = tr(["", TL, ...(hasPrev ? ["전날"] : []), RLx], "th");
-            if (!order) [1, 2].forEach((j) => { const th = h.children[j === 2 && hasPrev ? 3 : j]; th.textContent += sk === j ? " ▼" : ""; th.classList.add("sortable"); th.onclick = () => { tblSort[id] = j; const open = $("ccDlg").open && $("ccDlg").dataset.t === id; tbl(id, icon, title, note, pre, names, order, perDev); if (open) $(id).querySelector(".cc-more")?.click(); }; });
+            if (!order) [1, 2].forEach((j) => { const th = h.children[j === 2 && hasPrev ? 3 : j]; th.textContent += sk === j ? " ▼" : ""; th.classList.add("sortable"); th.onclick = () => { tblSort[id] = j; const open = $("ccDlg").open && $("ccDlg").dataset.t === id; tbl(id, icon, title, note, pre, names, order, perDev, sub, keep); if (open) $(id).querySelector(".cc-more")?.click(); }; });
             return h; }, row = (r) => {
               const main = tr([names[r[0]] || r[0], n(r[1]) + pc(r[1]), ...(hasPrev ? [n(r[3])] : []), n(r[2])], "td");
               if (!sub || r[0] !== sub.key || !subRows.length) return [main];
@@ -855,6 +864,38 @@
           { member: "멤버 페이지", ep: "음방 영상", cmp: "직캠 비교", post: "커뮤니티 글", week: "이번 주 카드", win: "1위 축하", like: "닮은 멤버 결과", pcc: "포카 카드" });
         tbl("dvCheer", "💜", "응원 도구", "캘린더 구독·할 일 체크한 기기 수 (12/12부터 셈)", "act:cheer.",
           { cal_apple: "📅 캘린더 구독 (애플)", cal_google: "📅 캘린더 구독 (구글)", cal_copy: "📅 캘린더 주소 복사", todo: "✅ 할 일 체크" });
+        // 🎮 SOUL 놀이터 (기기 수 — 기기마다 그 항목 하루 한 번, 12/15부터 셈 · 끝까지·2·3번째 팩·도감·블라인드는 12/16부터)
+        const PG = { typing: "⌨️ 타자 연습", squish: "🫧 말랑이", zoom: "🔍 누구게?", match: "🃏 포카 짝 맞추기", quiz: "❓ 에투소 퀴즈", gacha: "🎁 포카 뽑기" };
+        tbl("plGame", "🎮", "게임 연 기기", "놀이터에서 그 게임 화면을 연 기기 수", "act:play.", PG, null, true, null, (k) => k in PG);
+        const PM = { typing_member: "타자 · 멤버 사진 시작", typing_done_member: "└ 끝까지", typing_card: "타자 · 포카 시작", typing_done_card: "└ 끝까지", typing_cam: "타자 · 직캠 썸네일 시작", typing_done_cam: "└ 끝까지", typing_blind: "타자 · 블라인드로 끝냄",
+          zoom_start: "누구게? 시작", zoom_done: "└ 끝까지", match_e: "짝 맞추기 · 쉬움", match_e_done: "└ 끝까지", match_n: "짝 맞추기 · 보통", match_n_done: "└ 끝까지", match_h: "짝 맞추기 · 어려움", match_h_done: "└ 끝까지",
+          quiz_start: "퀴즈 시작", quiz_done: "└ 끝까지", gacha_open: "뽑기 · 1팩 이상", gacha_open2: "└ 2팩 이상", gacha_open3: "└ 3팩 다 씀" };
+        tbl("plMode", "🧩", "모드별 · 끝까지 한 기기", "시작한 기기와 마지막 문제까지 끝낸 기기 수 (끝까지·블라인드·2·3팩은 12/16부터 셈)", "act:play.", PM, Object.keys(PM), true, null, (k) => k in PM);
+        const PS = { share_save: "방법 · 이미지 저장", share_os: "방법 · 휴대폰 공유", share_x: "방법 · X", share_kakao: "방법 · 카톡", share_copy: "방법 · 링크 복사" };
+        for (const [g, nm] of Object.entries(PG)) PS["share_" + g] = "게임 · " + nm;
+        tbl("plShare", "📤", "결과 공유 연 기기", "결과 화면에서 공유 창을 연 기기(게임별)와 그 안에서 고른 방법", "act:play.", PS, null, true, null, (k) => k in PS);
+        const GH = { gc_have_0: "10% 미만", gc_have_10: "10~25%", gc_have_25: "25~50%", gc_have_50: "50~75%", gc_have_75: "75~99%", gc_have_100: "100% 다 모음" };
+        tbl("plGacha", "🎁", "포카 뽑기 도감 채운 정도", "팩을 연 기기의 도감 채운 비율 (그날 구간이 바뀌면 두 구간에 다 셈, 12/16부터)", "act:play.", GH, Object.keys(GH), false, null, (k) => k in GH);
+        const SQN = { tap: "톡", dbl: "톡톡", hold3: "3초 잡기", hold10: "10초 잡기", hold30: "30초 잡기", hold60: "60초 잡기", far: "쭉 늘리기", up: "위로 쭉", tickle: "10번 톡톡", shake: "흔들기", both: "양볼", puff: "복어볼", blush: "볼 빨개짐" };
+        tbl("plSquish", "🫧", "말랑이 발견·멤버", "처음 찾은 동작 / 고른 멤버별 기기 수", "act:play.sq_", new Proxy({}, { get: (_, k) => (typeof k !== "string" ? undefined : k.startsWith("m_") ? "멤버 · " + k.slice(2).toUpperCase().replace(/-/g, " ") : "찾음 · " + (SQN[k] || k)) }));
+        if (s.play) {
+          const P = s.play, tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
+          // 랭킹: 게임·모드별 이번 주 / 전체 등록 인원 (로그인한 사람만)
+          const GN = (g) => { const [a, b] = g.split("."); if (a !== "typing") return { zoom: "누구게?", quiz: "에투소 퀴즈" }[a] || ("짝 맞추기 · " + ({ e: "쉬움", n: "보통", h: "어려움" }[b] || b));
+            const m = /^(member|card|cam)(\d*)_(ko|en)(_b)?$/.exec(b) || []; return `타자 · ${{ member: "멤버", card: "포카", cam: "직캠" }[m[1]] || b}${m[2] ? " " + m[2] + "문제" : ""} · ${m[3] === "en" ? "영어" : "한글"}${m[4] ? " · 블라인드" : ""}`; };
+          const rk = [...new Set([...Object.keys(P.rank_all || {}), ...Object.keys(P.rank_week || {})])].map((g) => [g, (P.rank_week || {})[g] || 0, (P.rank_all || {})[g] || 0]).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
+          setStat("plRank", "", "🏆", "랭킹 등록", `닉네임 만든 사람 ${n(P.users)}명 (숨김 ${n(P.hidden || 0)}) · 한 번이라도 등록 ${n(P.ranked)}명 · 이번 주 = ${+P.week.slice(5, 7)}/${+P.week.slice(8)}(월)부터`);
+          $("plRank").querySelector(".cc-t").replaceChildren(tr(["게임", "이번 주", "전체"], "th"), ...(rk.length ? rk : [["아직 없음", 0, 0]]).map((r) => tr([r[1] === undefined ? r[0] : (r[0] === "아직 없음" ? r[0] : GN(r[0])), n(r[1]), n(r[2])], "td")));
+          $("plRank").hidden = $("plRankSep").hidden = false;
+          // 결과 공유 이미지(미리보기 링크 만든 수): 게임별 · 고른 날 / 기간 (서버에 30일만 남음)
+          const tk = DAY || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), kd3 = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
+          const from = RNG === "7" ? kd3(6) : kd3(29), acc = {};
+          for (const x of P.shares || []) { const g = String(x.g || "").split(/[/?#]/)[0]; const r = acc[g] ||= [g, 0, 0, 0]; if (x.d === tk) { r[1] += x.n; r[3] += x.v; } if (x.d >= from) r[2] += x.n; }
+          const srows = Object.values(acc).sort((a, b) => b[2] - a[2]), stot = srows.reduce((a, r) => a + r[2], 0);
+          setStat("plShareImg", "", "🖼", "공유 링크(미리보기 이미지) 만든 수", `X·카톡·링크 복사로 공유할 때 만들어짐 · ${RNG === "7" ? "7일" : "30일"} ${n(stot)}개 (서버엔 30일만 남아요)`);
+          $("plShareImg").querySelector(".cc-t").replaceChildren(tr(["게임", TL, RNG === "7" ? "7일" : "30일"], "th"), ...(srows.length ? srows : [["아직 없음", 0, 0]]).map((r) => tr([PG[r[0]] || r[0], n(r[1]), n(r[2])], "td")));
+          $("plShareImg").hidden = $("plShareImgSep").hidden = false;
+        }
         weekly(s);
         // 🔎 구글 검색어 (Search Console, 2~3일 늦게 들어옴) — 7일/28일 바꾸기, 8줄 넘으면 전체 보기
         if (s.gsc) {

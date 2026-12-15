@@ -1480,7 +1480,18 @@ async function tweets(req, env, url) {
       }
       if (dq) gsc = { ...gsc, day: dq };
     }
-    return json(req, { total, topics, langs, history: hist.slice(-30), subev: (await env.SUBS.get("_subev", "json")) || {}, x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices, gsc: gscOn(env) ? gsc : null });
+    // 🎮 놀이터: 랭킹 등록 인원(게임·모드별 이번 주/전체) · 닉네임 만든 사람 · 결과 공유 이미지(게임별·날짜별, 30일만 남음)
+    const q = (sql, ...a) => env.DB.prepare(sql).bind(...a).all().then((r) => r.results || []).catch(() => []);
+    const [rkWeek, rkAll, rkUsers, rkWho, shares] = await Promise.all([
+      q("SELECT game, COUNT(*) AS n FROM ranks WHERE week = ? AND who LIKE 'u:%' GROUP BY game", rankWeek()),
+      q("SELECT game, COUNT(*) AS n FROM ranks WHERE week = 'all' AND who LIKE 'u:%' GROUP BY game"),
+      q("SELECT COUNT(*) AS n, SUM(hide) AS h FROM rank_users"),
+      q("SELECT COUNT(DISTINCT who) AS n FROM ranks WHERE week = 'all' AND who LIKE 'u:%'"),
+      q("SELECT substr(url, instr(url, '#play/') + 6) AS g, date(at / 1000 + 32400, 'unixepoch') AS d, COUNT(*) AS n, COUNT(DISTINCT dev) AS v FROM share_img WHERE instr(url, '#play/') > 0 GROUP BY g, d"),
+    ]);
+    const play = { week: rankWeek(), rank_week: Object.fromEntries(rkWeek.map((x) => [x.game, x.n])), rank_all: Object.fromEntries(rkAll.map((x) => [x.game, x.n])),
+      users: (rkUsers[0] || {}).n || 0, hidden: (rkUsers[0] || {}).h || 0, ranked: (rkWho[0] || {}).n || 0, shares };
+    return json(req, { total, topics, langs, history: hist.slice(-30), subev: (await env.SUBS.get("_subev", "json")) || {}, x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env), devices, gsc: gscOn(env) ? gsc : null, play });
   }
   if (p === "/tweet/list") {
     const out = [];
