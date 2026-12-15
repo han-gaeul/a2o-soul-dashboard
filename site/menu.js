@@ -210,7 +210,7 @@
     if (lastAcc) {
       const d = Math.abs(a.x - lastAcc.x) + Math.abs(a.y - lastAcc.y) + Math.abs(a.z - lastAcc.z);
       const vis = !$("mvVend").hidden && document.body.dataset.mt !== "fan" && document.body.dataset.mt !== "food" && !document.querySelector("dialog[open]");
-      if (d > 28 && vis && Date.now() - shakeAt > 1500) { shakeAt = Date.now(); pick(); }
+      if (d > 28 && vis && Date.now() - shakeAt > 1500) { shakeAt = Date.now(); window.__mnEv && window.__mnEv("act:shake"); pick(); }
     }
     lastAcc = { x: a.x, y: a.y, z: a.z };
   };
@@ -451,7 +451,7 @@
     const a = e.target.closest && e.target.closest("a[href]");
     if (a) { try { const u = new URL(a.href, location.href); if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) ev("out:" + outKey(a, u)); } catch (_) { /* 무시 */ } }
     const id = e.target.closest && e.target.closest("button")?.id;  // 먹지찬 기능 누른 기기 수
-    const ACT = { mnGo: "vend", wcStart: "wc", rlSpin: "roulette", mnSave: "save", mnX: "share_x", pkBtn: "pick", moBtn: "month", fdAdd: "food_add", lgAdd: "tip" };
+    const ACT = { mnSkip: "skip", mnGo: "vend", wcStart: "wc", rlSpin: "roulette", mnSave: "save", mnX: "share_x", pkBtn: "pick", moBtn: "month", fdAdd: "food_add", lgAdd: "tip" };
     if (id && ACT[id]) ev("act:" + ACT[id]);
   }, true);
   // 많이 보는 탭: 먹지찬 페이지도 하루 한 번 '열었어요' (날짜별 합계만)
@@ -496,11 +496,12 @@
         tg.onclick = async () => {
           const c = cfgOf(k);
           if (!c.on) { const p = await LN.requestPermissions().catch(() => ({})); if (p.display !== "granted") { sayN(t("push_denied")); dlg.close(); return; } }
+          if (!c.on && k === "dinner" && window.__mnEv) window.__mnEv("act:alarm_dinner");
           store.set("al_" + k, { ...c, on: !c.on }); drawRow(); draw(); await plan().catch(() => sayN(t("push_fail")));
         };
       }
       draw(); plan().catch(() => {});
-      btn.onclick = () => { sayN(""); dlg.showModal(); };
+      btn.onclick = () => { sayN(""); window.__mnEv && window.__mnEv("act:alarm"); dlg.showModal(); };
       return;
     }
     const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
