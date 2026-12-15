@@ -87,6 +87,13 @@ def find_cards(bgr):
             short, long_ = min(a, b), max(a, b)
             if short < 60 or not 1.38 <= long_ / short <= 1.72:
                 continue
+            # 비스듬히 찍혀 펴면 많이 일그러지는 카드 빼기: 마주 보는 변 길이 차이 15% 넘거나, 모서리 각이 90°에서 12° 넘게 벗어나면
+            sides = [np.linalg.norm(q[i] - q[(i + 1) % 4]) for i in range(4)]
+            if max(sides[0], sides[2]) / min(sides[0], sides[2]) > 1.15 or max(sides[1], sides[3]) / min(sides[1], sides[3]) > 1.15:
+                continue
+            ang = [np.degrees(np.arccos(np.clip(np.dot(q[i - 1] - q[i], q[(i + 1) % 4] - q[i]) / (np.linalg.norm(q[i - 1] - q[i]) * np.linalg.norm(q[(i + 1) % 4] - q[i])), -1, 1))) for i in range(4)]
+            if max(abs(x - 90) for x in ang) > 12:
+                continue
             quads.append((area, q))
     # 겹치는 네모(카드 테두리·슬리브)는 가장 작은 것(안쪽 카드)만
     quads.sort(key=lambda t: t[0])
@@ -141,10 +148,10 @@ def who(card, det, rec, R):
     if len(fs) != 1:
         return None, 0
     f, box = fs[0]
-    if not 0.25 <= box[2] / card.shape[1] <= 0.8:  # 얼굴이 너무 작거나(여러 장·배경) 너무 큼(얼굴만 잘림)
+    if not 0.25 <= box[2] / card.shape[1] <= 0.7:  # 얼굴이 너무 작거나(여러 장·배경) 너무 큼(얼굴만 잘림·카드가 잘려 나감)
         return None, 0
     sc = sorted(((max(faces._sim(f, r) for r in R[m]), m) for m in R if R[m]), reverse=True)
-    if not sc or sc[0][0] < 0.6 or (len(sc) > 1 and sc[0][0] - sc[1][0] < 0.08):
+    if not sc or sc[0][0] < 0.65 or (len(sc) > 1 and sc[0][0] - sc[1][0] < 0.08):  # 0.6~0.65는 다른 멤버로 잘못 붙는 일이 있어서 뺌
         return None, sc[0][0] if sc else 0
     return sc[0][1], sc[0][0]
 
@@ -173,14 +180,14 @@ def _inliers(a, b):
     return int(mask.sum()) if mask is not None else 0
 
 
-def _dupe(pil, fp, have):
+def _dupe(pil, fp, have, others=()):
     """같은 멤버의 이미 있는 카드와 같은 카드인지 — 사진 지문이 아주 가깝거나, 가까운 후보 몇 장 중 특징점이 50개 넘게 맞으면 같은 카드
     (같은 카드 100~170개 / 다른 카드 25개 이하로 확인함)"""
     if any(int((fp != f2).sum()) < pc_crop.SAME for f2, _ in have):
         return True
     fe = _feat(pil)
-    near = sorted(have, key=lambda h: int((fp != h[0]).sum()))[:5]
-    return any(_inliers(fe, h[1]) >= 50 for h in near)
+    # 지문이 먼 같은 카드도 있어서(찍은 각도·조명) 전부와 특징점 비교 — 다른 멤버 카드(others)는 지문 말고 특징점으로만 (얼굴 인식이 틀렸을 때 대비)
+    return any(_inliers(fe, h[1]) >= 50 for h in list(have) + list(others))
 
 
 def process(posts, state):
@@ -228,8 +235,8 @@ def process(posts, state):
                 pil = Image.fromarray(cv2.cvtColor(card, cv2.COLOR_BGR2RGB))
                 fp = pc_crop.dhash(pil)
                 have = by_member.setdefault(member, [])
-                if _dupe(pil, fp, have):
-                    continue  # 이미 있는 카드
+                if _dupe(pil, fp, have, [x for m2, v in by_member.items() if m2 != member for x in v]):
+                    continue  # 이미 있는 카드 (얼굴 인식이 다른 멤버로 붙였을 수도 있어서 전체 카드와 비교)
                 version, store = lab
                 name = f"{version}_{store}_{member}.webp"
                 n = 2
