@@ -146,6 +146,13 @@
   .rk-in:focus { outline: none; border-color: var(--accent); }
   .rk-join .go { width: auto; font-size: 15px; padding: 10px 16px; }
   .rk-done { margin: 0; font-weight: 700; }
+  .ty-blind { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); cursor: pointer; }
+  .ty-blind input { appearance: none; -webkit-appearance: none; flex: none; width: 44px; height: 26px; border-radius: 99px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+  .ty-blind input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .15s; }
+  .ty-blind input:checked { background: var(--accent-bg); }
+  .ty-blind input:checked::after { transform: translateX(18px); }
+  .ty-blind span { display: grid; gap: 2px; }
+  .ty-blind small { color: var(--muted); font-size: 12.5px; }
   .rk-nick.anon { color: var(--muted); font-weight: 600; }
   .rk-form { display: grid; gap: 8px; justify-items: center; width: 100%; }
   .rk-chk { display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
@@ -210,6 +217,7 @@
     <div id="tySetup" class="pl-game">
       <div><div class="lbl" data-pl="ty_mode">무엇을 칠까요</div><div class="chips" id="tyMode"></div></div>
       <div id="tyLangBox"><div class="lbl" data-pl="ty_lang">이름 글자</div><div class="chips" id="tyLang"></div></div>
+      <label class="ty-blind"><input type="checkbox" id="tyBlind" role="switch"><span><b data-pl="ty_blind">블라인드 모드</b><small data-pl="ty_blind_d">이름 글씨 숨기기 · 사진만 보고 맞히기</small></span></label>
       <div id="tyCntBox"><div class="lbl" data-pl="ty_cnt">몇 문제</div><div class="chips" id="tyCnt"></div></div>
       <button type="button" class="go" id="tyStart">시작</button>
       <p class="pl-note"><span data-pl="ty_rule">다 맞혀야 끝나요. 틀린 답을 확정(Enter)하거나 넘긴 문제는 섞여서 뒤에 다시 나와요.</span> <span id="tyBestLine"></span></p>

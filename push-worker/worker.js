@@ -227,7 +227,7 @@ const RANK_GAMES = {  // 최대 점수(말 안 되는 값 거르기) · asc = �
   "match.e": { asc: true, min: 60000 }, "match.n": { asc: true, min: 80000 }, "match.h": { asc: true, min: 100000 },
   // 타자연습: 다 맞히는 데 걸린 시간(0.1초 단위, 낮을수록 좋음) — 멤버 사진은 멤버 수만큼, 포카·직캠은 10·20·30문제
   ...Object.fromEntries([["member", 15], ["card10", 10], ["card20", 20], ["card30", 30], ["cam10", 10], ["cam20", 20], ["cam30", 30]]
-    .flatMap(([m, n]) => ["ko", "en"].map((l) => [`typing.${m}_${l}`, { asc: true, min: n * 3, max: 36000 }]))),  // 한 문제 0.3초보다 빠르면 거름
+    .flatMap(([m, n]) => ["ko", "en", "ko_b", "en_b"].map((l) => [`typing.${m}_${l}`, { asc: true, min: n * 3, max: 36000 }]))),  // 한 문제 0.3초보다 빠르면 거름 · _b = 블라인드
 };
 const rankWeek = (t = Date.now()) => {  // 이번 주 월요일(KST) 날짜
   const k = new Date(t + 9 * 3600e3), dow = (k.getUTCDay() + 6) % 7;

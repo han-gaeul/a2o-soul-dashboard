@@ -88,7 +88,7 @@
   const Typing = (() => {
     const MODES = ["member", "card", "cam"], CNTS = [10, 20, 30];
     let mode = MODES.includes(store.get("ty_mode", "")) ? store.get("ty_mode", "") : "member", nameLang = store.get("ty_lang", LANG === "ko" ? "ko" : "en");
-    let cnt = CNTS.includes(store.get("ty_cnt", 0)) ? store.get("ty_cnt", 0) : 10;
+    let cnt = CNTS.includes(store.get("ty_cnt", 0)) ? store.get("ty_cnt", 0) : 10, blind = !!store.get("ty_blind", false);  // 블라인드: 이름 글씨 숨기고 사진만 보고
     let qs = [], qi = 0, total = 0, cur = null, hit = 0, miss = 0, combo = 0, best = 0, chars = 0, t0 = 0, timer = null;
     const norm = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[\s'’.\-·]/g, "");
     const nameOf = (m) => (nameLang === "ko" && m.ko ? m.ko : m.name);
@@ -102,7 +102,7 @@
     };
     // 멤버 사진 = 멤버 수만큼 한 번씩, 포카·직캠 = 고른 개수
     const nOf = () => (mode === "member" ? ((DATA && DATA.members) || []).filter((m) => m.name && m.photo).length : cnt);
-    const key = () => (mode === "member" ? `member_${nameLang}` : `${mode}${cnt}_${nameLang}`);
+    const key = () => (mode === "member" ? `member_${nameLang}` : `${mode}${cnt}_${nameLang}`) + (blind ? "_b" : "");
     // 모드 고르는 칸에 넣을 미리보기 사진 (최애 있으면 최애)
     let thumbs = null;
     const thumbOf = (m) => {
@@ -125,6 +125,7 @@
       $("tyCntBox").hidden = mode === "member";
       $("tyCnt").replaceChildren(...CNTS.map((n) => Object.assign(el("button", { type: "button", "aria-pressed": n === cnt }, t("ty_cnt_n", { n })), {
         onclick: () => { cnt = n; store.set("ty_cnt", n); chips(); } })));
+      $("tyBlind").checked = blind;
       $("tyStart").textContent = t("ty_start2", { n: nOf() || "" });
       const b = store.get("ty_best2", {})[key()];
       $("tyBestLine").textContent = b ? t("ty_best_time", { s: fmtS(b) }) : "";
@@ -142,7 +143,7 @@
     const paint = () => {
       const v = $("tyIn").value.normalize("NFC"), w = cur ? cur.word : "";
       let k = 0; while (k < v.length && k < w.length && v[k].toLowerCase() === w[k].toLowerCase()) k++;
-      $("tyWord").replaceChildren(el("span", { class: "ok" }, w.slice(0, k)), el("span", { class: "rest" }, w.slice(k)));
+      $("tyWord").replaceChildren(el("span", { class: "ok" }, w.slice(0, k)), blind ? (k ? null : el("span", { class: "rest" }, "?")) : el("span", { class: "rest" }, w.slice(k)));
     };
     // 틀리거나 넘긴 문제는 남은 문제 사이 아무 데나 다시 넣음 (바로 다음은 피함)
     const retry = () => {
@@ -152,6 +153,7 @@
       qs.splice(at, 0, cur);
       next();
     };
+    const flash = () => { if (cur) $("tyWord").replaceChildren(el("span", { class: "rest" }, t("ty_answer", { a: cur.word }))); };
     const elapsed = () => Math.round((Date.now() - t0) / 100);  // 0.1초 단위
     const hud = () => { $("tyCombo").textContent = combo; };
     const tick = () => { $("tyLeft").textContent = fmtS(elapsed()); };
@@ -182,7 +184,7 @@
       if (isNew) { bests[k] = tt; store.set("ty_best2", bests); }
       const acc = hit + miss ? Math.round((hit / (hit + miss)) * 100) : 0;
       const cpm = tt ? Math.round(chars / (tt / 600)) : 0;
-      const label = mode === "member" ? t("ty_mode_member") : `${t("ty_mode_" + mode)} ${t("ty_cnt_n", { n: cnt })}`;
+      const label = (mode === "member" ? t("ty_mode_member") : `${t("ty_mode_" + mode)} ${t("ty_cnt_n", { n: cnt })}`) + (blind ? " · " + t("ty_blind") : "");
       const share = () => shareTxt(t("ty_share2", { m: label, n: total, s: fmtS(tt) }), "typing");
       const rkSlot = el("div", { class: "rk-sub" });
       $("tyRes").replaceChildren(...[
@@ -214,9 +216,10 @@
         if (e.key !== "Enter" || e.isComposing) return;
         e.preventDefault();
         if (cur && norm(inp.value) === norm(cur.word)) return correct();
-        if (inp.value) { inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); setTimeout(retry, 220); }  // 틀린 답 확정 → 뒤에 다시
+        if (inp.value) { inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); if (blind) flash(); setTimeout(retry, blind ? 700 : 220); }  // 틀린 답 확정 → 뒤에 다시 (블라인드면 정답 잠깐 보여 줌)
       });
-      $("tySkip").addEventListener("click", () => { retry(); inp.focus(); });
+      $("tySkip").addEventListener("click", () => { if (blind) { flash(); setTimeout(retry, 700); } else retry(); inp.focus(); });
+      $("tyBlind").addEventListener("change", (e) => { blind = e.target.checked; store.set("ty_blind", blind); chips(); });
     };
     const stop = () => {  // 하는 중이거나 결과 화면이면 설정 화면으로 (기록은 안 남김) → true
       if ($("tyPlay").hidden && $("tyRes").hidden) return false;
@@ -577,17 +580,16 @@
     // 닉네임·공개 설정 칸 (처음이면 정하기, 아니면 바꾸기) → 저장하면 done()
     const form = (slot, done, err) => {
       const inp = el("input", { class: "rk-in", maxlength: "12", placeholder: t("rk_nick_ph"), value: (prof && prof.nick) || "", autocomplete: "nickname" });
-      const show = el("input", { type: "checkbox" }); show.checked = !(prof && prof.hide);
       const msg = el("p", { class: "muted small" }, err || (prof && prof.nick ? t("rk_set_d") : t("rk_first_d")));
       const save = async () => {
         const v = inp.value.trim(); if (!v) return inp.focus();
-        try { const j = await api("/rank/me", { nick: v, hide: !show.checked }); prof = { login: true, nick: j.nick, hide: j.hide }; done(); }
+        try { const j = await api("/rank/me", { nick: v, hide: false }); prof = { login: true, nick: j.nick, hide: j.hide }; done(); }
         catch (e) { msg.textContent = e.message === "login" ? t("rk_need_login") : e.message; }
       };
       inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); save(); } });
       slot.replaceChildren(el("div", { class: "rk-form" },
         el("div", { class: "rk-join" }, inp, Object.assign(el("button", { type: "button", class: "go" }, t("cm_save")), { onclick: save })),
-        el("label", { class: "rk-chk" }, show, t("rk_show")), msg));
+        msg));
       inp.focus();
     };
     const box = (host, game) => {
@@ -616,7 +618,7 @@
         const setSlot = el("div", { class: "rk-sub" });
         const left = !prof.login ? el("span", {}, t("rk_need_login"))
           : el("span", {}, j.my ? t("rk_my", { r: j.my.rank, s: fmt(game, j.my.score) }) : t("rk_my_none"), " ",
-            Object.assign(el("button", { type: "button", class: "linkish" }, prof.nick ? `${prof.nick}${prof.hide ? " 🔒" : ""} · ${t("rk_set")}` : t("rk_set")), { onclick: () => form(setSlot, load) }));
+            Object.assign(el("button", { type: "button", class: "linkish" }, prof.nick ? `${prof.nick} · ${t("rk_nick_ch")}` : t("rk_nick_ch")), { onclick: () => form(setSlot, load) }));
         const my = el("div", { class: "rk-my" }, left,
           scope === "week" ? el("span", { class: "rk-cd", "data-at": String(j.reset) }, cd(j.reset - Date.now())) : el("span", {}, t("rk_of", { n: j.total || 0 })));
         const login = !prof.login ? el("div", { class: "rk-gsi" }) : null;
@@ -634,7 +636,7 @@
           await api("/rank/submit", { game, score });
           const j = await api(`/rank/top?game=${encodeURIComponent(game)}&scope=week`);
           slot.replaceChildren(el("p", { class: "rk-done" }, t("rk_done", { r: j.my ? j.my.rank : "-" })),
-            el("p", { class: "muted small" }, `${prof.nick}${prof.hide ? " 🔒 " + t("rk_hidden_on") : ""} · `, Object.assign(el("button", { type: "button", class: "linkish" }, t("rk_set")), { onclick: () => form(slot, send) })));
+            el("p", { class: "muted small" }, `${prof.nick} · `, Object.assign(el("button", { type: "button", class: "linkish" }, t("rk_nick_ch")), { onclick: () => form(slot, send) })));
           ev("act:play.rank_" + game.split(".")[0]);
         } catch (e) {
           if (e.message === "nick") return form(slot, send);
