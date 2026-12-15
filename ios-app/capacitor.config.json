@@ -1,0 +1,16 @@
+{
+  "appId": "com.a2osoultracker.moonsikdang",
+  "appName": "문식당",
+  "webDir": "www",
+  "server": {
+    "url": "https://a2osoul-tracker.com/menu.html?src=ios",
+    "errorPath": "offline.html"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0e0e14"
+  },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#6c4cf5" }
+  }
+}

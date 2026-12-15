@@ -270,6 +270,8 @@
     window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(shareText()) + "&url=" + encodeURIComponent(siteUrl()), "_blank", "noopener");
   }
 
+  // iOS 앱(문식당, Capacitor)으로 열렸는지 — 앱에선 '앱으로 추가' 숨기고 점심 알림은 폰 안에서 예약(로컬 알림)
+  const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   // 화면 문구
   document.title = t("mn_title") + " · SOUL Tracker";
   document.querySelectorAll("[data-mn]").forEach((n) => { n.textContent = t(n.dataset.mn); });
@@ -277,7 +279,7 @@
   (() => {
     const btn = document.getElementById("mnInstall");
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-    if (!btn || standalone) return;
+    if (!btn || standalone || NATIVE) return;
     let deferred = null;
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; btn.hidden = false; });
     window.addEventListener("appinstalled", () => { btn.hidden = true; });
@@ -420,6 +422,38 @@
   // ---------- 점심 알림 (매일 11:30 KST 웹푸시, 'lunch' 주제) — 메인 사이트 알림 설정과 같은 구독을 씀 ----------
   (async () => {
     const btn = $("mnBell"), msg = $("mnBellMsg");
+    const LN = NATIVE && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+    if (LN) {  // 앱: 서버 없이 폰이 직접 매일 11:30에 알림 (앞으로 14일치를 예약, 앱 열 때마다 새로 채움)
+      const sayN = (m) => { msg.textContent = m; msg.hidden = !m; };
+      const KEY = "lunchLocal";
+      const isOn = () => { try { return localStorage.getItem(KEY) === "1"; } catch (_) { return false; } };
+      const ids = Array.from({ length: 14 }, (_, i) => 1130 + i);
+      const plan = async () => {
+        await LN.cancel({ notifications: ids.map((id) => ({ id })) }).catch(() => {});
+        if (!isOn()) return;
+        const now = new Date(), list = [];
+        for (let d = 0; d < 16 && list.length < 14; d++) {
+          const at = new Date(now); at.setDate(now.getDate() + d); at.setHours(11, 30, 0, 0);
+          if (at > now) list.push({ id: ids[list.length], title: t("nt_title"), body: t("nt_body"), schedule: { at, allowWhileIdle: true } });
+        }
+        await LN.schedule({ notifications: list });
+      };
+      const draw = () => { const on = isOn(); btn.setAttribute("aria-pressed", on); btn.textContent = on ? t("lunch_onstate") : t("lunch_on"); btn.hidden = false; };
+      draw(); plan().catch(() => {});
+      btn.onclick = async () => {
+        btn.disabled = true;
+        try {
+          if (isOn()) { localStorage.setItem(KEY, "0"); await plan(); sayN(t("lunch_off_ok")); }
+          else {
+            const p = await LN.requestPermissions();
+            if (p.display !== "granted") return sayN(t("push_denied"));
+            localStorage.setItem(KEY, "1"); await plan(); sayN(t("lunch_ok"));
+          }
+        } catch (_) { sayN(t("push_fail")); }
+        finally { btn.disabled = false; draw(); }
+      };
+      return;
+    }
     const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
