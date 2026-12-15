@@ -43,22 +43,23 @@
     } catch (_) { /* 무시 */ }
   };
 
-  // 화면 바꾸기: 목록 ↔ 게임 (#typing · #squish)
+  // 화면 바꾸기: 목록 ↔ 게임 (#typing · #squish · #zoom · #match · #quiz)
+  const SEC = { typing: "gTyping", squish: "gSquish", zoom: "gZoom", match: "gMatch", quiz: "gQuiz" };
   const show = (g) => {
+    if (!SEC[g]) g = "";
     $("plHome").hidden = !!g;
-    $("gTyping").hidden = g !== "typing";
-    $("gSquish").hidden = g !== "squish";
-    if (g) ev("act:play." + g);
-    if (g === "squish") Squish.init();
-    if (g === "typing") Typing.setup();
+    for (const [k, id] of Object.entries(SEC)) $(id).hidden = g !== k;
+    if (g) { ev("act:play." + g); const m = GAMES[g]; (m.init || m.setup)(); }
     window.scrollTo(0, 0);
   };
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { history.pushState(null, "", "#" + b.dataset.go); show(b.dataset.go); }));
   const home = () => { history.pushState(null, "", location.pathname + location.search); show(""); };
-  // ‹ 뒤로: 타자연습 하는 중이면 그만하고 설정 화면으로, 그 밖엔 게임 목록으로
-  document.querySelectorAll("[data-back]").forEach((b) => { b.setAttribute("aria-label", t("pl_back_btn")); b.addEventListener("click", () => { if (!$("gTyping").hidden && Typing.stop()) return; home(); }); });
-  window.addEventListener("popstate", () => { Typing.stop(); show(location.hash.slice(1)); });
+  const cur = () => Object.keys(SEC).find((k) => !$(SEC[k]).hidden);
+  // ‹ 뒤로: 게임 하는 중(또는 결과 화면)이면 그만하고 시작 화면으로, 그 밖엔 게임 목록으로
+  document.querySelectorAll("[data-back]").forEach((b) => { b.setAttribute("aria-label", t("pl_back_btn")); b.addEventListener("click", () => { const g = cur(); if (g && GAMES[g].stop()) return; home(); }); });
+  window.addEventListener("popstate", () => { Object.values(GAMES).forEach((m) => m.stop()); show(location.hash.slice(1)); });
 
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   let DATA = null;
   const dataP = fetch("data/dashboard.json").then((r) => r.json()).then((d) => (DATA = d)).catch(() => (DATA = {}));
 
@@ -79,7 +80,6 @@
       const songs = [...new Set(((DATA.stream_playlist || {}).tracks || []).map((x) => x.song).filter(Boolean))];
       return songs.map((s) => ({ word: s, emo: "🎵" }));
     };
-    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const chips = () => {
       $("tyMode").replaceChildren(...MODES.map((m) => Object.assign(el("button", { type: "button", "aria-pressed": m === mode }, t("ty_mode_" + m)), {
         onclick: () => { mode = m; store.set("ty_mode", m); chips(); } })));
@@ -177,16 +177,19 @@
   })();
 
   // ---------- 🫧 말랑이 (멤버 사진 볼 늘리기) ----------
-  // 사진은 그대로 두고, 잡은 곳 둘레(볼 크기)만 잘게 나눈 격자로 다시 그려서 그 부분만 쭉 늘어남 → 놓으면 통통 튀며 돌아옴
+  // 볼을 잡고 끌면 그 둘레만 쭉 늘어남 · 두 손가락이면 양볼 · 가만히 꾹 = 복어볼 · 톡 = 콕 들어감 · 오래 잡으면 볼이 빨개짐
   const Squish = (() => {
-    const R = ["tap", "dbl", "hold3", "hold10", "hold30", "hold60", "far", "up", "tickle", "shake"];
+    const R = ["tap", "dbl", "hold3", "hold10", "hold30", "hold60", "far", "up", "tickle", "shake", "both", "puff", "blush"];
     const BLOB = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f4efff"/><stop offset="1" stop-color="#cbbcff"/></radialGradient></defs><rect width="300" height="400" fill="#fbf8ff"/><path d="M150 70 C 166 70 170 86 160 94 C 214 100 256 144 256 196 C 256 244 210 300 150 300 C 90 300 44 244 44 196 C 44 144 86 100 140 94 C 130 86 134 70 150 70 Z" fill="url(#g)" stroke="#6c4cf5" stroke-width="5"/><ellipse cx="98" cy="214" rx="17" ry="10" fill="#ffb3cf"/><ellipse cx="202" cy="214" rx="17" ry="10" fill="#ffb3cf"/><ellipse cx="116" cy="186" rx="9" ry="12" fill="#2d1f7a"/><ellipse cx="184" cy="186" rx="9" ry="12" fill="#2d1f7a"/><path d="M138 218 Q150 228 162 218" fill="none" stroke="#2d1f7a" stroke-width="4" stroke-linecap="round"/></svg>');
     const W = 600, H = 750;  // 멤버 프로필 사진 비율(4:5)
     const SIG = 52;       // 늘어나는 범위 (볼 하나 크기)
     const MAXD = 85;     // 최대로 늘어나는 거리
+    const PUFF = 0.65;   // 복어볼 크기
     let curPhoto = "";
     let found = store.get("sq_found", []), bests = store.get("sq_bests", {}), who = "", img = null;
-    let cv, ctx, g = null, d = [0, 0], v = [0, 0], down = false, t0 = 0, raf = 0, lastTap = 0, taps = [], flips = [], lastX = 0, sayT = 0, holdSaid = new Set(), pid = null;
+    let cv, ctx, SRC = null, raf = 0, running = false, lastTs = 0, lastTap = 0, taps = [], flips = [], sayT = 0, holdSaid = new Set(), holdT0 = 0;
+    let snd = store.get("sq_snd", true), AC = null, shot = null, shotScore = 0;
+    const grabs = [];  // 잡은 곳마다 하나 (손가락 두 개면 양볼)
     const say = (k) => {
       const s = $("sqSay"); s.textContent = t("sq_r_" + k); s.hidden = false; clearTimeout(sayT); sayT = setTimeout(() => { s.hidden = true; }, 2000);
       if (!found.includes(k)) { found.push(k); store.set("sq_found", found); drawFound(); ev("act:play.sq_" + k); }
@@ -196,129 +199,231 @@
       $("sqFound").replaceChildren(...R.map((k) => el("div", { class: found.includes(k) ? "" : "lock" }, found.includes(k) ? t("sq_n_" + k) : "?")));
       const b = bests[who || "blob"];
       $("sqBest").textContent = b ? t("sq_best", { s: b.toFixed(1) }) : "";
+      $("sqSave").disabled = !shot;
     };
-    // 잡은 점 g에서 손가락 위치 g+d까지 '찹쌀떡처럼' 늘어나게: 화면 점 q마다 원본에서 어디를 가져올지 계산 (뒤집힘·가시 없음)
-    //   q를 g→g+d 선분에 비춘 위치 t(0~1), 그 점에서 떨어진 거리 r → 원본 = q - d·t·e^(-r²/2σ²)
-    let SRC = null;  // 원본 사진 픽셀 (W×H)
+
+    // 말랑 소리 (파일 없이 그때그때 만듦)
+    const tone = (kind, k = 1) => {
+      if (!snd) return;
+      try {
+        AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+        if (AC.state === "suspended") AC.resume();
+        const o = AC.createOscillator(), gn = AC.createGain(), t0 = AC.currentTime, f = o.frequency, a = gn.gain;
+        o.type = "sine";
+        if (kind === "pok") { f.setValueAtTime(560, t0); f.exponentialRampToValueAtTime(240, t0 + 0.09); a.setValueAtTime(0.28, t0); a.exponentialRampToValueAtTime(0.001, t0 + 0.12); }
+        else if (kind === "pop") { f.setValueAtTime(260, t0); f.exponentialRampToValueAtTime(900, t0 + 0.07); a.setValueAtTime(0.25, t0); a.exponentialRampToValueAtTime(0.001, t0 + 0.12); }
+        else { f.setValueAtTime(150 * k, t0); f.exponentialRampToValueAtTime(420 * k, t0 + 0.12); f.exponentialRampToValueAtTime(300 * k, t0 + 0.3); a.setValueAtTime(0.22, t0); a.exponentialRampToValueAtTime(0.001, t0 + 0.32); }
+        o.connect(gn).connect(AC.destination); o.start(t0); o.stop(t0 + 0.35);
+      } catch (_) { /* 소리 안 나는 기기 */ }
+    };
+    const sndBtn = () => { const b = $("sqSnd"); b.textContent = snd ? "🔊" : "🔇"; b.setAttribute("aria-label", t(snd ? "sq_snd_off" : "sq_snd_on")); b.setAttribute("aria-pressed", String(snd)); };
+
     const loadSrc = () => {
       const oc = document.createElement("canvas"); oc.width = W; oc.height = H;
       const o = oc.getContext("2d"); o.drawImage(img, 0, 0, W, H);
       try { SRC = o.getImageData(0, 0, W, H).data; } catch (_) { SRC = null; }
     };
     // 끌리는 정도 f(점): 볼 가운데 1 → 멀어질수록 0, 코·입 가운데는 0
-    const fall = (px, py, k2) => {
+    const fall = (g, px, py) => {
       const rx = px - g.x, ry = py - g.y;
-      let f = Math.exp(-(rx * rx + ry * ry) * k2);
+      let f = Math.exp(-(rx * rx + ry * ry) * g.k2);
       if (g.nose) { const nd = Math.hypot(px - g.nose[0], py - g.nose[1]), t2 = (nd - g.np) / g.np; f *= t2 <= 0 ? 0 : t2 >= 1 ? 1 : t2 * t2 * (3 - 2 * t2); }
       return f;
     };
-    // 접히지 않는 한계: 당기는 방향으로 f가 줄어드는 기울기 × 거리 < 1 이어야 사진이 겹쳐 동그란 자국이 안 생김
-    let GR = [];
-    const gradGrid = () => {
-      const k2 = 1 / (2 * g.sig * g.sig), st = g.sig / 8, R = g.sig * 3; GR = [];
-      for (let y = g.y - R; y <= g.y + R; y += st) for (let x = g.x - R; x <= g.x + R; x += st) {
-        const gx = fall(x + 0.5, y, k2) - fall(x - 0.5, y, k2), gy = fall(x, y + 0.5, k2) - fall(x, y - 0.5, k2);
-        if (gx * gx + gy * gy > 1e-8) GR.push(gx, gy);
+    // 접히지 않는 한계: 당기는 방향으로 f가 줄어드는 기울기 × 거리 < 1 이어야 사진이 겹쳐 자국이 안 생김
+    const prep = (g) => {
+      g.k2 = 1 / (2 * g.sig * g.sig);
+      const st = g.sig / 8, Rr = g.sig * 3; g.GR = [];
+      for (let y = g.y - Rr; y <= g.y + Rr; y += st) for (let x = g.x - Rr; x <= g.x + Rr; x += st) {
+        const gx = fall(g, x + 0.5, y) - fall(g, x - 0.5, y), gy = fall(g, x, y + 0.5) - fall(g, x, y - 0.5);
+        if (gx * gx + gy * gy > 1e-8) g.GR.push(gx, gy);
       }
     };
-    const safeLen = (ux, uy) => { let m = 0; for (let i = 0; i < GR.length; i += 2) { const v = -(ux * GR[i] + uy * GR[i + 1]); if (v > m) m = v; } return m > 0 ? 0.8 / m : Infinity; };
+    const safeLen = (g, ux, uy) => { let m = 0; for (let i = 0; i < g.GR.length; i += 2) { const v = -(ux * g.GR[i] + uy * g.GR[i + 1]); if (v > m) m = v; } return m > 0 ? 0.8 / m : Infinity; };
+    const clampD = (g) => { const dl = Math.hypot(g.d[0], g.d[1]); if (dl > 0.5) { const sl = safeLen(g, g.d[0] / dl, g.d[1] / dl); if (dl > sl) { g.d[0] *= sl / dl; g.d[1] *= sl / dl; } } };
+    // 화면 점 q → 원본 사진 어디서 가져올지 (끌기 → 복어볼 순서로 거꾸로 풂)
+    const P = [0, 0];
+    const invDrag = (g, qx, qy) => {
+      const dx = g.d[0], dy = g.d[1];
+      if (Math.abs(dx) + Math.abs(dy) < 0.3) { P[0] = qx; P[1] = qy; return; }
+      let f = 0;
+      for (let it = 0; it < 4; it++) f = fall(g, qx - dx * f, qy - dy * f);
+      if (Math.abs(f - fall(g, qx - dx * f, qy - dy * f)) > 0.002) {  // 안 맞은 곳만 이분법
+        let lo = 0, hi = 1;
+        for (let it = 0; it < 14; it++) { const m = (lo + hi) / 2; if (m < fall(g, qx - dx * m, qy - dy * m)) lo = m; else hi = m; }
+        f = (lo + hi) / 2;
+      }
+      P[0] = qx - dx * f; P[1] = qy - dy * f;
+    };
+    const invPuff = (g, qx, qy) => {
+      const a = g.puff, ux = qx - g.x, uy = qy - g.y, rq = Math.hypot(ux, uy);
+      if (Math.abs(a) < 0.004 || rq < 0.01) { P[0] = qx; P[1] = qy; return; }
+      const ex = ux / rq, ey = uy / rq, h = (r) => r * (1 + a * fall(g, g.x + ex * r, g.y + ey * r)) - rq;
+      let r = rq;
+      for (let it = 0; it < 5; it++) r = rq / (1 + a * fall(g, g.x + ex * r, g.y + ey * r));
+      if (Math.abs(h(r)) > 0.05) { let lo = 0, hi = rq * 2 + 1; for (let it = 0; it < 16; it++) { const m = (lo + hi) / 2; if (h(m) < 0) lo = m; else hi = m; } r = (lo + hi) / 2; }
+      P[0] = g.x + ex * r; P[1] = g.y + ey * r;
+    };
+    const live = (g) => Math.abs(g.d[0]) + Math.abs(g.d[1]) > 0.3 || Math.abs(g.puff) > 0.004;
     const render = () => {
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
       if (!img || !img.complete) return;
       ctx.drawImage(img, 0, 0, W, H);
-      const dl = Math.hypot(d[0], d[1]);  // eslint-disable-line no-unused-vars
-      if (!g || dl < 0.5 || !SRC) return;
-      const pad = g.sig * 3.4;
-      const x0 = Math.max(0, Math.floor(Math.min(g.x, g.x + d[0]) - pad)), x1 = Math.min(W, Math.ceil(Math.max(g.x, g.x + d[0]) + pad));
-      const y0 = Math.max(0, Math.floor(Math.min(g.y, g.y + d[1]) - pad)), y1 = Math.min(H, Math.ceil(Math.max(g.y, g.y + d[1]) + pad));
-      const pw = x1 - x0, ph = y1 - y0;
-      if (pw <= 0 || ph <= 0) return;
-      const out = ctx.createImageData(pw, ph), o = out.data, k2 = 1 / (2 * g.sig * g.sig);
-      for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
-        const qx = x0 + x, qy = y0 + y;
-        // 잡은 점 둘레를 손가락 쪽으로 부드럽게 끌어당김 (앞으로 미는 변형을 거꾸로 풀어서 — 3번 반복하면 충분히 맞음)
-        // 원본 = q - d·s, s = f(q - d·s) 를 이분법으로 풂 (그냥 반복하면 코 옆에서 값이 튀어 동그란 자국이 생김)
-        let f = 0;
-        for (let it = 0; it < 4; it++) f = fall(qx - d[0] * f, qy - d[1] * f, k2);
-        if (Math.abs(f - fall(qx - d[0] * f, qy - d[1] * f, k2)) > 0.002) {  // 안 맞은 곳만 이분법
-          let lo = 0, hi = 1;
-          for (let it = 0; it < 14; it++) { const m = (lo + hi) / 2; if (m < fall(qx - d[0] * m, qy - d[1] * m, k2)) lo = m; else hi = m; }
-          f = (lo + hi) / 2;
+      const act = grabs.filter(live);
+      if (act.length && SRC) {
+        let x0 = W, y0 = H, x1 = 0, y1 = 0;
+        for (const g of act) {
+          const pad = g.sig * 3.4 * (1 + Math.max(0, g.puff));
+          x0 = Math.min(x0, g.x - pad, g.x + g.d[0] - pad); x1 = Math.max(x1, g.x + pad, g.x + g.d[0] + pad);
+          y0 = Math.min(y0, g.y - pad, g.y + g.d[1] - pad); y1 = Math.max(y1, g.y + pad, g.y + g.d[1] + pad);
         }
-        let sx = qx - d[0] * f, sy = qy - d[1] * f;
-        sx = sx < 0 ? 0 : sx > W - 1.001 ? W - 1.001 : sx; sy = sy < 0 ? 0 : sy > H - 1.001 ? H - 1.001 : sy;
-        const ix = sx | 0, iy = sy | 0, fx = sx - ix, fy = sy - iy, i00 = (iy * W + ix) * 4, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4, oi = (y * pw + x) * 4;
-        for (let c = 0; c < 4; c++) o[oi + c] = (SRC[i00 + c] * (1 - fx) + SRC[i10 + c] * fx) * (1 - fy) + (SRC[i01 + c] * (1 - fx) + SRC[i11 + c] * fx) * fy;
+        x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(W, Math.ceil(x1)); y1 = Math.min(H, Math.ceil(y1));
+        const pw = x1 - x0, ph = y1 - y0;
+        if (pw > 0 && ph > 0) {
+          const out = ctx.createImageData(pw, ph), o = out.data;
+          for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
+            let sx = x0 + x, sy = y0 + y;
+            for (let k = act.length - 1; k >= 0; k--) { invDrag(act[k], sx, sy); invPuff(act[k], P[0], P[1]); sx = P[0]; sy = P[1]; }
+            sx = sx < 0 ? 0 : sx > W - 1.001 ? W - 1.001 : sx; sy = sy < 0 ? 0 : sy > H - 1.001 ? H - 1.001 : sy;
+            const ix = sx | 0, iy = sy | 0, fx = sx - ix, fy = sy - iy, i00 = (iy * W + ix) * 4, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4, oi = (y * pw + x) * 4;
+            for (let c = 0; c < 4; c++) o[oi + c] = (SRC[i00 + c] * (1 - fx) + SRC[i10 + c] * fx) * (1 - fy) + (SRC[i01 + c] * (1 - fx) + SRC[i11 + c] * fx) * fy;
+          }
+          ctx.putImageData(out, x0, y0);
+        }
       }
-      ctx.putImageData(out, x0, y0);
+      // 볼 빨개짐
+      for (const g of grabs) {
+        if (g.heat < 0.01) continue;
+        const cx = g.x + g.d[0], cy = g.y + g.d[1], r = g.sig * 1.2 * (1 + Math.max(0, g.puff) * 0.6);
+        const gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        gr.addColorStop(0, `rgba(255,96,136,${0.42 * g.heat})`); gr.addColorStop(0.55, `rgba(255,110,150,${0.22 * g.heat})`); gr.addColorStop(1, "rgba(255,120,160,0)");
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      }
+      // 제일 많이 늘어난 순간을 저장용으로 남김
+      if (grabs.some((g) => g.down)) {
+        const sc = grabs.reduce((s, g) => s + Math.hypot(g.d[0], g.d[1]) / g.sig + Math.max(0, g.puff) * 2.5 + g.heat * 0.3, 0);
+        if (sc > shotScore + 0.03 && sc > 0.5) {
+          shotScore = sc;
+          if (!shot) { shot = document.createElement("canvas"); shot.width = W; shot.height = H; }
+          shot.getContext("2d").drawImage(cv, 0, 0);
+          if ($("sqSave").disabled) $("sqSave").disabled = false;
+        }
+      }
     };
     const toCv = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
-    const springLoop = () => {
-      v[0] = (v[0] - d[0] * 0.2) * 0.82; v[1] = (v[1] - d[1] * 0.2) * 0.82; d[0] += v[0]; d[1] += v[1];
-      const dl = Math.hypot(d[0], d[1]); if (g && dl > 0.5) { const sl = safeLen(d[0] / dl, d[1] / dl); if (dl > sl) { d[0] *= sl / dl; d[1] *= sl / dl; } }  // 되돌아올 때 반대로 튀어도 안 접히게
+    const loop = () => {
+      const now = performance.now(), dt = Math.min(0.05, (now - lastTs) / 1000); lastTs = now;
+      for (const g of grabs) {
+        if (!g.down) {
+          g.v[0] = (g.v[0] - g.d[0] * 0.2) * 0.82; g.v[1] = (g.v[1] - g.d[1] * 0.2) * 0.82; g.d[0] += g.v[0]; g.d[1] += g.v[1];
+          clampD(g);  // 되돌아올 때 반대로 튀어도 안 접히게
+        }
+        if (g.down && !g.moved && now - g.t0 > 350) {  // 가만히 꾹 → 복어볼
+          g.puff += (PUFF - g.puff) * 0.12; g.pv = 0;
+          if (g.puff > PUFF * 0.85 && !g.puffed) { g.puffed = true; say("puff"); }
+        } else { g.pv = (g.pv - g.puff * 0.22) * 0.78; g.puff += g.pv; }
+        g.heat = g.down ? Math.min(1, g.heat + dt / 2.5) : Math.max(0, g.heat - dt / 1.8);
+        if (g.heat >= 1 && !g.blushed) { g.blushed = true; say("blush"); }
+      }
+      for (let i = grabs.length - 1; i >= 0; i--) {
+        const g = grabs[i];
+        if (!g.down && Math.abs(g.d[0]) + Math.abs(g.d[1]) + Math.abs(g.v[0]) + Math.abs(g.v[1]) < 0.4 && Math.abs(g.puff) + Math.abs(g.pv) < 0.004 && g.heat < 0.01) grabs.splice(i, 1);
+      }
       render();
-      if (!down && Math.abs(d[0]) + Math.abs(d[1]) + Math.abs(v[0]) + Math.abs(v[1]) > 0.4) raf = requestAnimationFrame(springLoop);
-      else if (!down) { d = [0, 0]; render(); }
+      if (grabs.some((g) => g.down)) {
+        const s = (Date.now() - holdT0) / 1000;
+        $("sqTime").textContent = s.toFixed(1) + "s";
+        for (const [k, sec] of [["hold3", 3], ["hold10", 10], ["hold30", 30], ["hold60", 60]]) if (s >= sec && !holdSaid.has(k)) { holdSaid.add(k); say(k); }
+      }
+      if (grabs.length) raf = requestAnimationFrame(loop); else running = false;
     };
-    const holdLoop = () => {
-      if (!down) return;
-      const s = (Date.now() - t0) / 1000;
-      $("sqTime").textContent = s.toFixed(1) + "s";
-      for (const [k, sec] of [["hold3", 3], ["hold10", 10], ["hold30", 30], ["hold60", 60]]) if (s >= sec && !holdSaid.has(k)) { holdSaid.add(k); say(k); }
-      requestAnimationFrame(holdLoop);
-    };
+    const kick = () => { if (!running) { running = true; lastTs = performance.now(); raf = requestAnimationFrame(loop); } };
     const onDown = (e) => {
       e.preventDefault();
-      if (down) return;
-      cancelAnimationFrame(raf);
+      const downs = grabs.filter((g) => g.down);
+      if (downs.length >= 2) return;
+      tone("none");  // 첫 터치에서 소리 켜 둠 (iOS)
       const [x, y] = toCv(e);
-      // 멤버 사진이면 가까운 볼로 붙잡음 (볼 위치는 수집기가 얼굴 인식으로 미리 계산 — data/cheeks.json → members[].cheek)
+      // 멤버 사진이면 가까운 볼로 붙잡음 (볼 위치는 수집기가 얼굴 인식으로 미리 계산 — data/cheeks.json → members[].cheek), 이미 잡은 볼이면 다른 볼
       const ck = ((DATA.members || []).find((m) => m.photo === curPhoto) || {}).cheek;
+      let g = null;
       if (ck) {
-        const pts = ck.c.map(([cx, cy]) => [cx * W, cy * H]), near = pts.sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0];
-        const E = ck.e * W;
-        // 범위는 조금 넓게, 최대로 늘어나는 거리는 범위보다 짧게 → 한 점이 길게 번져 밋밋한 빈 면이 생기지 않음
-        g = { x: near[0], y: near[1], sig: E * 0.36, max: E * 0.36 * 1.1, nose: [ck.n[0] * W, ck.n[1] * H], np: E * 0.42 };
-      } else g = { x, y, sig: SIG, max: MAXD };
-      g.cur = 0; gradGrid(); d = [0, 0]; v = [0, 0]; render();
-      down = true; t0 = Date.now(); holdSaid = new Set(); pid = e.pointerId;
-      cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
+        const pts = ck.c.map(([cx, cy]) => [cx * W, cy * H]).sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y));
+        const near = pts.find((p) => !downs.some((q) => Math.hypot(q.x - p[0], q.y - p[1]) < 1));
+        if (!near) return;
+        g = grabs.find((q) => !q.down && Math.hypot(q.x - near[0], q.y - near[1]) < 1);  // 아직 튕기는 중인 볼은 이어서 잡기
+        if (!g) {
+          const E = ck.e * W;
+          // 범위는 조금 넓게, 최대로 늘어나는 거리는 범위보다 짧게 → 한 점이 길게 번져 밋밋한 빈 면이 생기지 않음
+          g = { x: near[0], y: near[1], sig: E * 0.36, max: E * 0.36 * 1.1, nose: [ck.n[0] * W, ck.n[1] * H], np: E * 0.42, d: [0, 0], v: [0, 0], puff: 0, pv: 0, heat: 0 };
+          prep(g); grabs.push(g);
+        }
+      } else {
+        g = { x, y, sig: SIG, max: MAXD, d: [0, 0], v: [0, 0], puff: 0, pv: 0, heat: 0 };
+        prep(g); grabs.push(g);
+        while (grabs.length > 4) { const i = grabs.findIndex((q) => !q.down); if (i < 0) break; grabs.splice(i, 1); }
+      }
+      Object.assign(g, { down: true, pid: e.pointerId, t0: performance.now(), moved: false, cur: 0, sx: x - g.d[0], sy: y - g.d[1], lastX: x, puffed: false, blushed: g.heat >= 1 });
+      g.v = [0, 0];
+      try { cv.setPointerCapture(e.pointerId); } catch (_) { /* 무시 */ }
+      if (!downs.length) { holdT0 = Date.now(); holdSaid = new Set(); }
+      else say("both");
       const now = Date.now();
       if (now - lastTap < 300) say("dbl");
       lastTap = now; taps = taps.filter((x0) => now - x0 < 3000); taps.push(now);
       if (taps.length >= 10) { say("tickle"); taps = []; }
-      lastX = x; holdLoop();
+      kick();
     };
     const onMove = (e) => {
-      if (!down || (pid != null && e.pointerId !== pid)) return;
+      const g = grabs.find((q) => q.down && q.pid === e.pointerId);
+      if (!g) return;
       const [x, y] = toCv(e);
-      let dx = x - g.x, dy = y - g.y;
+      let dx = x - g.sx, dy = y - g.sy;
       const len = Math.hypot(dx, dy);
       if (len > 1) {
-        const ux = dx / len, uy = dy / len, mx = Math.min(g.max, safeLen(ux, uy)), l = mx * Math.tanh(len / mx);  // 멀리 갈수록 덜 늘어남, 접히기 전에 멈춤
+        const ux = dx / len, uy = dy / len, mx = Math.min(g.max, safeLen(g, ux, uy)), l = mx * Math.tanh(len / mx);  // 멀리 갈수록 덜 늘어남, 접히기 전에 멈춤
         dx = ux * l; dy = uy * l; g.cur = mx;
       }
-      d = [dx, dy]; render();
+      g.d = [dx, dy];
+      if (!g.moved && len > 8) g.moved = true;
       if (Math.hypot(dx, dy) > (g.cur || g.max) * 0.85) say("far");
       if (dy < -(g.cur || g.max) * 0.75) say("up");
-      const sign = Math.sign(x - lastX);
-      if (sign && Math.abs(x - lastX) > 10) { const now = Date.now(); if (!flips.length || flips[flips.length - 1].s !== sign) flips.push({ s: sign, at: now }); flips = flips.filter((f) => now - f.at < 1200); if (flips.length >= 6) { say("shake"); flips = []; } }
-      lastX = x;
+      const sign = Math.sign(x - g.lastX);
+      if (sign && Math.abs(x - g.lastX) > 10) { const now = Date.now(); if (!flips.length || flips[flips.length - 1].s !== sign) flips.push({ s: sign, at: now }); flips = flips.filter((f) => now - f.at < 1200); if (flips.length >= 6) { say("shake"); flips = []; } }
+      g.lastX = x;
     };
     const onUp = (e) => {
-      if (!down || (e && pid != null && e.pointerId !== pid)) return;
-      down = false; pid = null;
-      const s = (Date.now() - t0) / 1000, moved = Math.hypot(d[0], d[1]) > 8;
-      if (s < 0.25 && !moved) say("tap");
-      const key = who || "blob";
-      if (s >= 1 && s > (bests[key] || 0)) { bests[key] = Math.round(s * 10) / 10; store.set("sq_bests", bests); }
-      drawFound(); raf = requestAnimationFrame(springLoop);
+      const g = grabs.find((q) => q.down && q.pid === e.pointerId);
+      if (!g) return;
+      g.down = false;
+      const s = (performance.now() - g.t0) / 1000;
+      if (s < 0.25 && !g.moved) { say("tap"); g.puff = -0.3; g.pv = 0; tone("pok"); }  // 톡 → 콕 들어감
+      else if (g.puff > 0.2) tone("pop");
+      else if (g.moved) tone("boing", 0.8 + Math.min(1, Math.hypot(g.d[0], g.d[1]) / g.max) * 0.6);
+      if (!grabs.some((q) => q.down)) {
+        const hs = (Date.now() - holdT0) / 1000, key = who || "blob";
+        if (hs >= 1 && hs > (bests[key] || 0)) { bests[key] = Math.round(hs * 10) / 10; store.set("sq_bests", bests); }
+      }
+      drawFound(); kick();
+    };
+    const save = async () => {
+      if (!shot) return;
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const x = c.getContext("2d"); x.drawImage(shot, 0, 0);
+      x.font = "700 22px Pretendard Variable, sans-serif"; x.textAlign = "right"; x.fillStyle = "rgba(255,255,255,.92)"; x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 6;
+      x.fillText("🫧 a2osoul-tracker.com/play", W - 18, H - 20);
+      const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+      if (!blob) return;
+      const name = `soul-squish${who ? "-" + who.toLowerCase().replace(/[^a-z0-9]+/g, "") : ""}.png`, file = new File([blob], name, { type: "image/png" });
+      ev("act:play.sq_save");
+      try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: t("sq_share_txt") + " https://a2osoul-tracker.com/play.html#squish" }); return; } } catch (err) { if (err && err.name === "AbortError") return; }
+      const a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     };
     const pick = async (name) => {
       who = name; store.set("sq_who", name);
       await dataP;
       const m = (DATA.members || []).find((x) => x.name === name);
-      g = null; d = [0, 0];
+      grabs.length = 0; shot = null; shotScore = 0;
       curPhoto = m && m.photo ? m.photo : "";
       img = new Image(); img.onload = () => { loadSrc(); render(); }; img.src = curPhoto || BLOB;
       $("sqWho").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.who === (name || ""))));
@@ -334,6 +439,9 @@
         window.addEventListener("pointermove", onMove);
         window.addEventListener("pointerup", onUp);
         window.addEventListener("pointercancel", onUp);
+        $("sqSave").addEventListener("click", save);
+        $("sqSnd").addEventListener("click", () => { snd = !snd; store.set("sq_snd", snd); sndBtn(); if (snd) tone("pok"); });
+        sndBtn();
         await dataP;
         const ms = (DATA.members || []).filter((m) => m.photo);
         $("sqWho").replaceChildren(...ms.map((m) => Object.assign(el("button", { type: "button", "data-who": m.name }, el("img", { src: m.photo, alt: "" }), m.name), { onclick: () => pick(m.name) })),
@@ -345,9 +453,273 @@
       }
       drawFound();
     };
-    return { init };
+    return { init, stop: () => false };
   })();
 
+  // ---------- 공통: 결과 화면 · 공유 · 이름 ----------
+  const memName = (m) => (LANG === "ko" && m.ko ? m.ko : m.name);
+  const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+  const LOC = LANG === "pt" ? "pt-BR" : LANG;
+  const fmtMD = (md) => { try { const [mm, dd] = md.split("-").map(Number); return new Intl.DateTimeFormat(LOC, { month: "long", day: "numeric", timeZone: "UTC" }).format(Date.UTC(2000, mm - 1, dd)); } catch (_) { return md; } };
+  const fmtYMD = (s) => { try { const [y, mm, dd] = s.split("-").map(Number); return new Intl.DateTimeFormat(LOC, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(Date.UTC(y, mm - 1, dd)); } catch (_) { return s; } };
+  const shareTxt = (txt, hash) => {
+    const url = "https://a2osoul-tracker.com/play.html#" + hash;
+    if (navigator.share) navigator.share({ text: txt, url }).catch(() => {});
+    else window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url) + "&hashtags=A2OSOUL", "_blank", "noopener");
+  };
+  const result = (box, { big, unit, isNew, bestLine, stats = [], again, change, share }) => {
+    box.replaceChildren(...[
+      el("div", { class: "ty-score" }, el("div", {}, big, el("small", {}, unit))),
+      isNew ? el("b", {}, "🎉 " + t("ty_newbest")) : el("p", { class: "muted small" }, bestLine),
+      stats.length ? el("div", { class: "ty-stats" }, stats.map(([v, l]) => el("div", {}, el("b", {}, v), l))) : null,
+      el("div", { class: "ty-acts" },
+        Object.assign(el("button", { type: "button", class: "go" }, t("ty_again")), { onclick: again }),
+        change ? Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_change")), { onclick: change }) : null,
+        Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_shareb")), { onclick: share }))].filter(Boolean));
+    box.hidden = false;
+  };
+  const choiceBtns = (box, labels, onPick) => {
+    const bs = labels.map((l, i) => Object.assign(el("button", { type: "button", class: "pl-ch" }, l), { onclick: () => onPick(i, bs) }));
+    box.replaceChildren(...bs);
+    return bs;
+  };
+  const mark = (bs, ans, picked) => { bs.forEach((b, i) => { b.disabled = true; if (i === ans) b.classList.add("ok"); else if (i === picked) b.classList.add("bad"); }); };
+
+  // ---------- 🔍 누구게? (크게 확대된 사진 조각 → 점점 넓게) ----------
+  const Zoom = (() => {
+    const N = 10, SEC = 10;
+    let qs = [], i = 0, score = 0, t0 = 0, rafZ = 0, cur = null, hits = 0, run = 0;
+    const build = () => {
+      const ms = (DATA.members || []).filter((m) => m.photo), by = Object.fromEntries(ms.map((m) => [m.name, m]));
+      const cards = shuffle((DATA.photocards || []).filter((p) => by[p.member])).slice(0, 7).map((p) => ({ m: by[p.member], src: p.src, fx: 0.5 + (Math.random() - 0.5) * 0.3, fy: 0.36 + (Math.random() - 0.5) * 0.24 }));
+      const pics = shuffle(ms.slice()).slice(0, N - cards.length).map((m) => {
+        const c = m.cheek; const fx = c ? c.n[0] : 0.5, fy = c ? c.n[1] - 0.06 : 0.4;
+        return { m, src: m.photo, fx: fx + (Math.random() - 0.5) * 0.24, fy: fy + (Math.random() - 0.5) * 0.2 };
+      });
+      return shuffle([...cards, ...pics]);
+    };
+    const frame = () => {
+      const p = Math.min(1, (performance.now() - t0) / (SEC * 1000)), z = 1 + 3.2 * Math.pow(1 - p, 1.5);
+      $("zmImg").style.transform = `scale(${z})`;
+      $("zmBar").style.width = ((1 - p) * 100) + "%";
+      if (p < 1 && cur) rafZ = requestAnimationFrame(frame);
+    };
+    const next = () => {
+      if (i >= qs.length) return finish();
+      cur = qs[i++];
+      $("zmN").textContent = `${i}/${qs.length}`; $("zmS").textContent = score;
+      const im = $("zmImg"); im.style.transition = "none"; im.style.transformOrigin = `${cur.fx * 100}% ${cur.fy * 100}%`; im.style.transform = "scale(4.2)";
+      const others = shuffle((DATA.members || []).filter((m) => m.photo && m.name !== cur.m.name)).slice(0, 3), opts = shuffle([cur.m, ...others]);
+      const ans = opts.indexOf(cur.m);
+      const go = () => {
+        $("zmNote").textContent = "";
+        choiceBtns($("zmCh"), opts.map(memName), (k, bs) => {
+          const q = cur; cur = null; cancelAnimationFrame(rafZ);
+          const el2 = (performance.now() - t0) / 1000, ok = k === ans, pts = ok ? Math.max(10, Math.round(100 - el2 * 9)) : 0;
+          score += pts; if (ok) hits++; $("zmS").textContent = score;
+          mark(bs, ans, k);
+          $("zmNote").textContent = ok ? `+${pts}` : t("qz_no", { a: memName(q.m) });
+          im.style.transition = "transform .45s ease"; im.style.transform = "scale(1)";
+          const r = run; setTimeout(() => { if (r === run) next(); }, ok ? 1100 : 1700);
+        });
+        t0 = performance.now(); rafZ = requestAnimationFrame(frame);
+      };
+      im.onload = () => { im.onload = null; go(); };
+      im.src = cur.src;
+      if (im.complete && im.naturalWidth && im.onload) { im.onload = null; go(); }
+    };
+    const start = async () => {
+      await dataP;
+      qs = build(); i = 0; score = 0; hits = 0; run++;
+      if (qs.length < 4) return;
+      qs.forEach((q) => { const p = new Image(); p.src = q.src; });
+      $("zmSetup").hidden = true; $("zmRes").hidden = true; $("zmPlay").hidden = false;
+      ev("act:play.zoom_start"); next();
+    };
+    const finish = () => {
+      $("zmPlay").hidden = true;
+      const best = store.get("zm_best", 0), isNew = score > best;
+      if (isNew) store.set("zm_best", score);
+      result($("zmRes"), { big: String(score), unit: t("g_pts"), isNew: isNew && score > 0, bestLine: t("g_best", { n: Math.max(best, score) }),
+        stats: [[`${hits}/${qs.length}`, t("ty_hit")]], again: start, share: () => shareTxt(t("zm_share", { n: score }), "zoom") });
+    };
+    const setup = () => { if (!$("zmPlay").hidden || !$("zmRes").hidden) return; $("zmSetup").hidden = false; const b = store.get("zm_best", 0); $("zmBest").textContent = b ? t("g_best", { n: b }) : ""; };
+    const stop = () => { if ($("zmPlay").hidden && $("zmRes").hidden) return false; run++; cur = null; cancelAnimationFrame(rafZ); $("zmPlay").hidden = true; $("zmRes").hidden = true; setup(); return true; };
+    $("zmStart").addEventListener("click", start);
+    return { setup, stop };
+  })();
+
+  // ---------- 🃏 포카 짝 맞추기 ----------
+  const Match = (() => {
+    const LV = { e: 6, n: 8, h: 10 };
+    let lv = store.get("mt_lv", "n"), open = [], done = 0, moves = 0, t0 = 0, timer = null, busy = false, pairs = 0;
+    const chips = () => {
+      $("mtLv").replaceChildren(...Object.keys(LV).map((k) => Object.assign(el("button", { type: "button", "aria-pressed": k === lv }, t("mt_lv_" + k)), { onclick: () => { lv = k; store.set("mt_lv", k); chips(); } })));
+      const b = store.get("mt_best", {})[lv];
+      $("mtBest").textContent = b ? t("mt_best", { m: b.m, s: b.s }) : "";
+    };
+    const pickCards = (n) => {
+      const all = (DATA.photocards || []).filter((p) => p.src);
+      if (lv === "h") {  // 어려움: 같은 세트 카드끼리 (비슷해서 헷갈림)
+        const sets = {}; all.forEach((p) => { (sets[p.version + "|" + p.label] = sets[p.version + "|" + p.label] || []).push(p); });
+        const big = Object.values(sets).filter((a) => a.length >= n);
+        if (big.length) return shuffle(pickOne(big).slice()).slice(0, n);
+      }
+      const seen = new Set(), out = [];
+      for (const p of shuffle(all.slice())) { if (out.length >= n) break; if (!seen.has(p.member)) { seen.add(p.member); out.push(p); } }  // 멤버 겹치지 않게
+      for (const p of shuffle(all.slice())) { if (out.length >= n) break; if (!out.includes(p)) out.push(p); }
+      return out;
+    };
+    const tick = () => { $("mtT").textContent = t0 ? Math.floor((Date.now() - t0) / 1000) + "s" : "0s"; };
+    const start = async () => {
+      await dataP;
+      pairs = LV[lv];
+      const cards = pickCards(pairs);
+      if (cards.length < pairs) return;
+      await Promise.all(cards.map((c) => new Promise((r) => { const p = new Image(); p.onload = p.onerror = r; p.src = c.src; })));
+      open = []; done = 0; moves = 0; t0 = 0; busy = false; clearInterval(timer); timer = setInterval(tick, 500); tick();
+      $("mtM").textContent = "0";
+      const deck = shuffle([...cards, ...cards].map((c, k) => ({ c, k })));
+      const grid = $("mtGrid"); grid.style.gridTemplateColumns = `repeat(${pairs === 6 ? 3 : 4}, 1fr)`;
+      grid.replaceChildren(...deck.map(({ c }) => {
+        const b = el("button", { type: "button", class: "mt-card", "aria-label": "?" }, el("div", { class: "in" }, el("div", { class: "bk" }, "A2O", el("small", {}, "SOUL")), el("img", { class: "fr", src: c.src, alt: "" })));
+        b.onclick = () => flip(b, c);
+        return b;
+      }));
+      $("mtSetup").hidden = true; $("mtRes").hidden = true; $("mtPlay").hidden = false;
+      ev("act:play.match_" + lv);
+    };
+    const flip = (b, c) => {
+      if (busy || b.classList.contains("on")) return;
+      if (!t0) t0 = Date.now();
+      b.classList.add("on"); b.setAttribute("aria-label", c.member || "");
+      open.push({ b, c });
+      if (open.length < 2) return;
+      moves++; $("mtM").textContent = moves;
+      const [a, z] = open; open = [];
+      if (a.c.src === z.c.src) {
+        a.b.classList.add("got"); z.b.classList.add("got"); done++;
+        if (done === pairs) setTimeout(finish, 500);
+      } else {
+        busy = true;
+        setTimeout(() => { [a, z].forEach((x) => { x.b.classList.remove("on"); x.b.setAttribute("aria-label", "?"); }); busy = false; }, 750);
+      }
+    };
+    const finish = () => {
+      clearInterval(timer); timer = null;
+      const s = Math.round((Date.now() - t0) / 1000), all = store.get("mt_best", {}), b = all[lv];
+      const isNew = !b || moves < b.m || (moves === b.m && s < b.s);
+      if (isNew) { all[lv] = { m: moves, s }; store.set("mt_best", all); }
+      $("mtPlay").hidden = true;
+      result($("mtRes"), { big: String(moves), unit: t("mt_moves"), isNew, bestLine: t("mt_best", { m: all[lv].m, s: all[lv].s }),
+        stats: [[s + "s", t("mt_time")], [t("mt_lv_" + lv), t("mt_lv")]],
+        again: start, change: () => { $("mtRes").hidden = true; $("mtSetup").hidden = false; chips(); },
+        share: () => shareTxt(t("mt_share", { l: t("mt_lv_" + lv), m: moves, s }), "match") });
+    };
+    const setup = () => { chips(); if (!$("mtPlay").hidden || !$("mtRes").hidden) return; $("mtSetup").hidden = false; };
+    const stop = () => { if ($("mtPlay").hidden && $("mtRes").hidden) return false; clearInterval(timer); timer = null; $("mtPlay").hidden = true; $("mtRes").hidden = true; $("mtSetup").hidden = false; chips(); return true; };
+    $("mtStart").addEventListener("click", start);
+    return { setup, stop };
+  })();
+
+  // ---------- ❓ 에투소 퀴즈 (dashboard.json의 공식 정보로만 문제를 만듦) ----------
+  const Quiz = (() => {
+    const N = 10, NAT = { "한국": "KR", "일본": "JP", "중국": "CN", "태국": "TH", "미국": "US" };
+    let qs = [], i = 0, hits = 0, run = 0;
+    const region = (code, ko) => { try { return new Intl.DisplayNames([LOC], { type: "region" }).of(code) || ko; } catch (_) { return ko; } };
+    const bkey = (m) => `${m.birth_year || 0}-${m.birthday || "00-00"}`;
+    const mk = (q, ans, others, extra = {}) => {
+      const opts = shuffle([ans, ...shuffle(others.slice()).slice(0, 3)]);
+      if (opts.length < 4) return null;
+      return { q, opts: opts.map((x) => (typeof x === "string" ? x : memName(x))), ans: opts.indexOf(ans), ...extra };
+    };
+    const gens = (ms) => ({
+      card: () => {
+        const by = Object.fromEntries(ms.map((m) => [m.name, m])), p = pickOne((DATA.photocards || []).filter((x) => by[x.member]));
+        return p ? mk(t("qz_card"), by[p.member], ms.filter((m) => m.name !== p.member), { pic: p.src }) : null;
+      },
+      bday: () => {
+        const ok = ms.filter((m) => m.birthday && ms.filter((x) => x.birthday === m.birthday).length === 1);
+        const m = pickOne(ok); if (!m) return null;
+        return mk(t("qz_bday", { d: fmtMD(m.birthday) }), m, ms.filter((x) => x.birthday !== m.birthday));
+      },
+      age: () => {
+        const four = shuffle(ms.filter((m) => m.birth_year && m.birthday).slice()).slice(0, 4);
+        if (four.length < 4 || new Set(four.map(bkey)).size < 4) return null;
+        const old = Math.random() < 0.5, s = four.slice().sort((a, b) => (bkey(a) < bkey(b) ? -1 : 1)), ans = old ? s[0] : s[3];
+        return { q: t(old ? "qz_old" : "qz_young"), opts: four.map(memName), ans: four.indexOf(ans), note: four.map((m) => `${memName(m)} ${m.birth_year}.${m.birthday.replace("-", ".")}`).join(" · ") };
+      },
+      mbti: () => {
+        const base = (m) => String(m.mbti || "").slice(0, 4).toUpperCase();
+        const m = pickOne(ms.filter((x) => base(x) && ms.filter((y) => base(y) === base(x)).length === 1)); if (!m) return null;
+        return mk(t("qz_mbti", { x: m.mbti }), m, ms.filter((x) => base(x) !== base(m)));
+      },
+      nat: () => {
+        const has = (m, k) => String(m.nationality || "").split(/[·,\/]/).map((s) => s.trim()).includes(k);
+        const ks = Object.keys(NAT).filter((k) => ms.some((m) => has(m, k)) && ms.filter((m) => !has(m, k)).length >= 3);
+        const k = pickOne(ks); if (!k) return null;
+        return mk(t("qz_nat", { c: region(NAT[k], k) }), pickOne(ms.filter((m) => has(m, k))), ms.filter((m) => !has(m, k)));
+      },
+      leader: () => {
+        const ls = ms.filter((m) => /(^|[,\s])리더($|[,\s])/.test(m.position || ""));
+        return ls.length === 1 ? mk(t("qz_leader"), ls[0], ms.filter((m) => m !== ls[0])) : null;
+      },
+      debut: () => {
+        const d = DATA.debut_date; if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return null;
+        const base = Date.parse(d + "T00:00:00Z"), alt = shuffle([-14, -7, 7, 14, 21, -21]).slice(0, 3).map((k) => new Date(base + k * 864e5).toISOString().slice(0, 10));
+        return mk(t("qz_debut"), fmtYMD(d), alt.map(fmtYMD));
+      },
+      size: () => { const n = ms.length; return n > 4 ? mk(t("qz_size"), t("qz_size_n", { n }), [n - 3, n - 1, n + 1, n + 3].map((k) => t("qz_size_n", { n: k }))) : null; },
+      real: () => {
+        if (LANG !== "ko") return null;
+        const m = pickOne(ms.filter((x) => x.real_name && !/[A-Za-z]/.test(x.real_name))); if (!m) return null;
+        return mk(t("qz_real", { r: m.real_name.replace(/\s*\(.*\)\s*/, "") }), m, ms.filter((x) => x !== m));
+      },
+    });
+    const build = () => {
+      const ms = (DATA.members || []).filter((m) => m.name && m.photo), G = gens(ms);
+      const plan = shuffle(["card", "card", "card", "bday", "bday", "age", "age", "mbti", "nat", "nat", "leader", "debut", "size", "real", "mbti"]);
+      const out = [], seen = new Set();
+      for (const k of plan) {
+        if (out.length >= N) break;
+        for (let tries = 0; tries < 4; tries++) { const q = G[k](); if (q && !seen.has(q.q + (q.pic || ""))) { seen.add(q.q + (q.pic || "")); out.push(q); break; } }
+      }
+      return out;
+    };
+    const next = () => {
+      if (i >= qs.length) return finish();
+      const q = qs[i++];
+      $("qzN").textContent = `${i}/${qs.length}`; $("qzS").textContent = hits;
+      $("qzPic").replaceChildren(...(q.pic ? [el("img", { class: "ty-pic", src: q.pic, alt: "" })] : []));
+      $("qzQ").textContent = q.q; $("qzNote").textContent = "";
+      choiceBtns($("qzCh"), q.opts, (k, bs) => {
+        const ok = k === q.ans; if (ok) hits++; $("qzS").textContent = hits;
+        mark(bs, q.ans, k);
+        $("qzNote").textContent = (ok ? "⭕ " + t("qz_ok") : "❌ " + t("qz_no", { a: q.opts[q.ans] })) + (q.note ? "\n" + q.note : "");
+        const r = run; setTimeout(() => { if (r === run) next(); }, q.note ? 2400 : ok ? 1000 : 1700);
+      });
+    };
+    const start = async () => {
+      await dataP;
+      qs = build(); i = 0; hits = 0; run++;
+      if (qs.length < 3) return;
+      $("qzSetup").hidden = true; $("qzRes").hidden = true; $("qzPlay").hidden = false;
+      ev("act:play.quiz_start"); next();
+    };
+    const finish = () => {
+      $("qzPlay").hidden = true;
+      const best = store.get("qz_best", 0), isNew = hits > best;
+      if (isNew) store.set("qz_best", hits);
+      result($("qzRes"), { big: `${hits}/${qs.length}`, unit: t("ty_hit"), isNew: isNew && hits > 0, bestLine: t("qz_best", { n: Math.max(best, hits) }), again: start,
+        share: () => shareTxt(t("qz_share", { n: hits, m: qs.length }), "quiz") });
+    };
+    const setup = () => { if (!$("qzPlay").hidden || !$("qzRes").hidden) return; $("qzSetup").hidden = false; const b = store.get("qz_best", 0); $("qzBest").textContent = b ? t("qz_best", { n: b }) : ""; };
+    const stop = () => { if ($("qzPlay").hidden && $("qzRes").hidden) return false; run++; $("qzPlay").hidden = true; $("qzRes").hidden = true; setup(); return true; };
+    $("qzStart").addEventListener("click", start);
+    return { setup, stop };
+  })();
+
+  const GAMES = { typing: Typing, squish: Squish, zoom: Zoom, match: Match, quiz: Quiz };
   const h = location.hash.slice(1);
-  if (h === "typing" || h === "squish") show(h);
+  if (GAMES[h]) show(h);
 })();
