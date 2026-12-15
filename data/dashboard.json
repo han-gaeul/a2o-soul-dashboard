@@ -14652,12 +14652,6 @@
   },
   {
    "label": "미분류",
-   "member": "HANSUNG",
-   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_%EB%AF%B8%EB%B6%84%EB%A5%98_HANSUNG.webp",
-   "version": "예판 특전"
-  },
-  {
-   "label": "미분류",
    "member": "SONO",
    "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_%EB%AF%B8%EB%B6%84%EB%A5%98_SONO.webp",
    "version": "예판 특전"
@@ -15044,12 +15038,6 @@
    "label": "Withmuu (Fansign)",
    "member": "ZAI",
    "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Withmuu%20%28Fansign%29_ZAI.webp",
-   "version": "팬사인·영통"
-  },
-  {
-   "label": "미분류",
-   "member": "ZET",
-   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_%EB%AF%B8%EB%B6%84%EB%A5%98_ZET.webp",
    "version": "팬사인·영통"
   },
   {
@@ -15594,12 +15582,6 @@
   },
   {
    "label": "미분류",
-   "member": "JUNE",
-   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_%EB%AF%B8%EB%B6%84%EB%A5%98_JUNE.webp",
-   "version": "럭키드로우"
-  },
-  {
-   "label": "미분류",
    "member": "MOON",
    "src": "img/photocards/%EA%B8%B0%ED%83%80_%EB%AF%B8%EB%B6%84%EB%A5%98_MOON.webp",
    "version": "기타"
@@ -15614,12 +15596,6 @@
    "label": "미분류",
    "member": "ZET",
    "src": "img/photocards/%EA%B8%B0%ED%83%80_%EB%AF%B8%EB%B6%84%EB%A5%98_ZET.webp",
-   "version": "기타"
-  },
-  {
-   "label": "미분류 2",
-   "member": "MOON",
-   "src": "img/photocards/%EA%B8%B0%ED%83%80_%EB%AF%B8%EB%B6%84%EB%A5%98%202_MOON.webp",
    "version": "기타"
   },
   {
