@@ -58,6 +58,7 @@
     <a href="#videos" data-i18n="tab.videos">영상</a>
     <a href="#guide" data-i18n="tab.guide">가이드</a>
     <a href="#community" data-i18n="tab.community">커뮤니티</a>
+    <a href="#play" data-i18n="tab.play">놀이터</a>
   </nav>
 
   <nav class="tabbar" id="tabbar" aria-label="menu">
@@ -66,7 +67,7 @@
     <a href="#videos" data-more="mv,fancams"><b>🎬</b><span data-i18n="tab.videos">영상</span></a>
     <a href="#members"><b>👥</b><span data-i18n="tab.members">멤버</span></a>
     <a href="#community"><b>💬</b><span data-i18n="tab.community">커뮤니티</span></a>
-    <a href="#more" id="tabMore" data-more="notice,guide,collab"><b>☰</b><span data-i18n="more_menu">더보기</span></a>
+    <a href="#more" id="tabMore" data-more="notice,guide,collab,play"><b>☰</b><span data-i18n="more_menu">더보기</span></a>
   </nav>
 
   <!-- 한눈에 -->
@@ -269,11 +270,6 @@
       <span class="muted small" data-i18n="mn_link_desc">점메추 지옥에 빠진 지찬이를 위한 메뉴 자판기 — 멤버들 추천 메뉴도 있어요</span>
       <span class="menu-link-go" aria-hidden="true">›</span>
     </a>
-    <a class="card menu-link" href="play.html" id="playLink">
-      <b data-i18n="pl_link">🎮 SOUL 놀이터</b>
-      <span class="muted small" data-i18n="pl_link_desc">멤버 이름 타자연습 · 말랑이 — 가볍게 놀다 가요</span>
-      <span class="menu-link-go" aria-hidden="true">›</span>
-    </a>
     <section class="card" id="likeSec">
       <div class="sec-head"><h2 data-i18n="lk_title">나와 닮은 멤버 찾기</h2></div>
       <div id="like"></div>
@@ -359,6 +355,11 @@
   </div>
 
   <!-- 입덕 가이드 -->
+  <!-- 놀이터: play.html을 그대로 넣음 (처음 열 때 불러옴, 높이는 play.js가 알려 줌) -->
+  <div data-tab="play" hidden>
+    <iframe class="play-frame" id="playFrame" title="SOUL 놀이터" loading="lazy" scrolling="no"></iframe>
+  </div>
+
   <div data-tab="community" hidden>
     <section class="card" id="cmSec">
       <div class="sec-head"><h2 data-i18n="cm_title">커뮤니티</h2><div class="cm-auth" id="cmAuth"></div></div>

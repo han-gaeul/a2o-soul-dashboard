@@ -1484,3 +1484,9 @@ window.shareIcons = (root) => {
   const V = {"ko": {"ty_rule": "다 맞혀야 끝나요. 틀린 답을 확정(Enter)하거나 넘긴 문제는 섞여서 뒤에 다시 나와요.", "ty_missed": "틀리거나 넘긴 것 {n}번"}, "en": {"ty_rule": "It ends when you get them all. Wrong answers (Enter) and skipped ones come back later.", "ty_missed": "Wrong or skipped {n} times"}, "ja": {"ty_rule": "全問正解で終わり。間違えて確定（Enter）したりスキップした問題は後でまた出ます。", "ty_missed": "間違い・スキップ {n}回"}, "zh": {"ty_rule": "全部答对才结束。答错确认（Enter）或跳过的题会打乱后再出现。", "ty_missed": "答错或跳过 {n} 次"}, "es": {"ty_rule": "Termina cuando aciertas todas. Las fallidas (Enter) o saltadas vuelven a salir más tarde.", "ty_missed": "Fallos o saltos: {n}"}, "id": {"ty_rule": "Selesai kalau semua benar. Jawaban salah (Enter) atau yang dilewati akan muncul lagi nanti.", "ty_missed": "Salah atau dilewati {n}x"}, "th": {"ty_rule": "ต้องตอบถูกทั้งหมดจึงจะจบ ข้อที่ตอบผิด (Enter) หรือข้ามจะกลับมาอีกทีหลัง", "ty_missed": "ผิดหรือข้าม {n} ครั้ง"}, "pt": {"ty_rule": "Termina quando você acerta todas. As erradas (Enter) ou puladas voltam depois.", "ty_missed": "Erros ou pulos: {n}"}, "fil": {"ty_rule": "Matatapos kapag tama lahat. Babalik mamaya ang maling sagot (Enter) o nilaktawan.", "ty_missed": "Mali o nilaktawan {n} beses"}, "vi": {"ty_rule": "Phải đúng hết mới xong. Câu sai (Enter) hoặc bỏ qua sẽ xuất hiện lại sau.", "ty_missed": "Sai hoặc bỏ qua {n} lần"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+
+// 🎮 놀이터 탭
+(() => {
+  const V = {"ko": "놀이터", "en": "Play", "ja": "あそび場", "zh": "游乐场", "es": "Juegos", "id": "Main", "th": "เล่นเกม", "pt": "Jogos", "fil": "Laro", "vi": "Trò chơi"};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l]["tab.play"] = v;
+})();

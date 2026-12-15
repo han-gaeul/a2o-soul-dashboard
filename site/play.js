@@ -30,6 +30,16 @@
     return n;
   };
   document.title = t("pl_title") + " · SOUL Tracker";
+  // 사이트 놀이터 탭 안(iframe)에서 열렸을 때: 위 돌아가기 링크 숨기고, 높이를 사이트에 알려 줌
+  const EMBED = window.parent !== window && /[?&]embed=1/.test(location.search);
+  if (EMBED) {
+    document.documentElement.classList.add("embed");
+    const post = (m) => { try { window.parent.postMessage(m, location.origin); } catch (_) { /* 무시 */ } };
+    const tell = () => post({ plH: document.body.scrollHeight });  // html은 iframe 높이보다 작아지지 않아서 body로
+    new ResizeObserver(tell).observe(document.body);
+    window.addEventListener("load", tell);
+    window.__plTop = () => post({ plTop: 1 });
+  }
   document.querySelectorAll("[data-pl]").forEach((n) => { n.textContent = t(n.dataset.pl); });
 
   // 기기 수·이벤트 세기 (사이트와 같은 방식 — 기기마다 하루 한 번, 날짜별 합계만)
@@ -51,6 +61,7 @@
     for (const [k, id] of Object.entries(SEC)) $(id).hidden = g !== k;
     if (g) { ev("act:play." + g); const m = GAMES[g]; (m.init || m.setup)(); }
     window.scrollTo(0, 0);
+    if (window.__plTop) window.__plTop();
   };
   document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { history.pushState(null, "", "#" + b.dataset.go); show(b.dataset.go); }));
   const home = () => { history.pushState(null, "", location.pathname + location.search); show(""); };
