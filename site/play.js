@@ -250,7 +250,8 @@
       if (ck) {
         const pts = ck.c.map(([cx, cy]) => [cx * W, cy * H]), near = pts.sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0];
         const E = ck.e * W;
-        g = { x: near[0], y: near[1], sig: E * 0.3, max: E * 0.3 * 1.5, nose: [ck.n[0] * W, ck.n[1] * H], np: E * 0.42 };
+        // 범위는 조금 넓게, 최대로 늘어나는 거리는 범위보다 짧게 → 한 점이 길게 번져 밋밋한 빈 면이 생기지 않음
+        g = { x: near[0], y: near[1], sig: E * 0.36, max: E * 0.36 * 1.1, nose: [ck.n[0] * W, ck.n[1] * H], np: E * 0.42 };
       } else g = { x, y, sig: SIG, max: MAXD };
       d = [0, 0]; v = [0, 0]; render();
       down = true; t0 = Date.now(); holdSaid = new Set(); pid = e.pointerId;
