@@ -4082,16 +4082,13 @@ if ("serviceWorker" in navigator) {
       try { localStorage.setItem("lang", l); } catch (_) { /* 무시 */ }
       location.reload();
     }))));
-    // 메뉴(다른 화면으로 가기) 6칸 + 설정·기타 줄 목록
+    // 메뉴(아래 탭바에 없는 화면) 3칸 + 설정·기타 줄 목록
     $("moreList").replaceChildren(
       el("h3", { class: "more-h" }, t("more_h_menu")),
       el("div", { class: "more-grid" },
         item("📢", t("tab.notice"), () => go("notice")),
         item("🔰", t("tab.guide"), () => go("guide")),
-        item("🎮", t("tab.play"), () => go("play")),
-        item("🗳", t("tab.vote"), () => go("vote")),
-        item("🤝", t("tab.collab"), () => go("collab")),
-        item("🎬", t("tab.mv"), () => go("mv"))),
+        item("🎮", t("tab.play"), () => go("play"))),  // 투표·콜라보(응원 탭)·MV(영상 탭)는 아래 탭에 있어서 뺌
       el("h3", { class: "more-h" }, t("more_h_set")),
       el("div", { class: "more-rows" },
         row("🔔", t("push_btn"), () => { more.close(); $("pushBtn").click(); }),
