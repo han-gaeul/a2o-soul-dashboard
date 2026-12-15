@@ -202,7 +202,7 @@
       <div id="tyLangBox"><div class="lbl" data-pl="ty_lang">이름 글자</div><div class="chips" id="tyLang"></div></div>
       <div id="tyCntBox"><div class="lbl" data-pl="ty_cnt">몇 문제</div><div class="chips" id="tyCnt"></div></div>
       <button type="button" class="go" id="tyStart">시작</button>
-      <p class="pl-note" id="tyBestLine"></p>
+      <p class="pl-note"><span data-pl="ty_rule">다 맞혀야 끝나요. 틀린 답을 확정(Enter)하거나 넘긴 문제는 섞여서 뒤에 다시 나와요.</span> <span id="tyBestLine"></span></p>
       <div id="tyRank"></div>
     </div>
     <div id="tyPlay" hidden>
@@ -212,7 +212,7 @@
         <div id="tyPicBox"></div>
         <div class="ty-word" id="tyWord"></div>
         <input class="ty-in" id="tyIn" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">
-        <button type="button" class="ghost" id="tySkip" data-pl="ty_skip2">넘기기 (+3초)</button>
+        <button type="button" class="ghost" id="tySkip" data-pl="ty_skip">넘기기</button>
       </div>
     </div>
     <div id="tyRes" class="ty-res" hidden></div>

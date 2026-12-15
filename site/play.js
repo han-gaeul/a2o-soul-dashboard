@@ -65,10 +65,10 @@
 
   // ---------- ⌨️ 타자연습 ----------
   const Typing = (() => {
-    const MODES = ["member", "card", "cam"], CNTS = [10, 20, 30], SKIP_PEN = 3;  // 넘기면 +3초
+    const MODES = ["member", "card", "cam"], CNTS = [10, 20, 30];
     let mode = MODES.includes(store.get("ty_mode", "")) ? store.get("ty_mode", "") : "member", nameLang = store.get("ty_lang", LANG === "ko" ? "ko" : "en");
     let cnt = CNTS.includes(store.get("ty_cnt", 0)) ? store.get("ty_cnt", 0) : 10;
-    let qs = [], qi = 0, total = 0, cur = null, hit = 0, miss = 0, skips = 0, combo = 0, best = 0, chars = 0, t0 = 0, timer = null;
+    let qs = [], qi = 0, total = 0, cur = null, hit = 0, miss = 0, combo = 0, best = 0, chars = 0, t0 = 0, timer = null;
     const norm = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[\s'’.\-·]/g, "");
     const nameOf = (m) => (nameLang === "ko" && m.ko ? m.ko : m.name);
     const pool = () => {
@@ -112,8 +112,8 @@
     const next = () => {
       if (qi >= qs.length) return finish();
       cur = qs[qi++];
-      $("tyN").textContent = `${qi}/${qs.length}`;
-      $("tyBar").style.width = ((qi - 1) / qs.length) * 100 + "%";
+      $("tyN").textContent = `${hit}/${total}`;
+      $("tyBar").style.width = (hit / total) * 100 + "%";
       $("tyPicBox").replaceChildren(el("img", { class: "ty-pic" + (cur.wide ? " wide" : ""), src: cur.pic, alt: "" }));
       $("tyIn").value = ""; paint();
       if (qs[qi]) { const p = new Image(); p.src = qs[qi].pic; }  // 다음 사진 미리 받기
@@ -123,7 +123,15 @@
       let k = 0; while (k < v.length && k < w.length && v[k].toLowerCase() === w[k].toLowerCase()) k++;
       $("tyWord").replaceChildren(el("span", { class: "ok" }, w.slice(0, k)), el("span", { class: "rest" }, w.slice(k)));
     };
-    const elapsed = () => Math.round((Date.now() - t0) / 100) + skips * SKIP_PEN * 10;  // 0.1초 단위
+    // 틀리거나 넘긴 문제는 남은 문제 사이 아무 데나 다시 넣음 (바로 다음은 피함)
+    const retry = () => {
+      if (!cur) return;
+      miss++; combo = 0; hud();
+      const rest = qs.length - qi, at = qi + (rest > 0 ? 1 + Math.floor(Math.random() * rest) : 0);
+      qs.splice(at, 0, cur);
+      next();
+    };
+    const elapsed = () => Math.round((Date.now() - t0) / 100);  // 0.1초 단위
     const hud = () => { $("tyCombo").textContent = combo; };
     const tick = () => { $("tyLeft").textContent = fmtS(elapsed()); };
     const start = async () => {
@@ -132,7 +140,7 @@
       if (all.length < 3) { $("tyBestLine").textContent = t("ty_empty"); return; }
       if (mode === "member") qs = shuffle(all);
       else { shuffle(all); qs = []; for (let i = 0; qs.length < cnt && i < cnt * 3; i++) qs.push(all[i % all.length]); }  // 카드가 모자라면 다시 섞어 채움
-      hit = 0; miss = 0; skips = 0; combo = 0; best = 0; chars = 0; qi = 0; cur = null;
+      hit = 0; miss = 0; combo = 0; best = 0; chars = 0; qi = 0; cur = null; total = qs.length;
       $("tySetup").hidden = true; $("tyRes").hidden = true; $("tyPlay").hidden = false;
       hud(); next(); t0 = Date.now(); clearInterval(timer); timer = setInterval(tick, 100); tick();
       $("tyIn").focus();
@@ -151,10 +159,10 @@
       $("tyPlay").hidden = true;
       const k = key(), bests = store.get("ty_best2", {}), isNew = hit > 0 && (!bests[k] || tt < bests[k]);
       if (isNew) { bests[k] = tt; store.set("ty_best2", bests); }
-      const acc = hit + miss + skips ? Math.round((hit / (hit + miss + skips)) * 100) : 0;
+      const acc = hit + miss ? Math.round((hit / (hit + miss)) * 100) : 0;
       const cpm = tt ? Math.round(chars / (tt / 600)) : 0;
       const label = mode === "member" ? t("ty_mode_member") : `${t("ty_mode_" + mode)} ${t("ty_cnt_n", { n: cnt })}`;
-      const share = () => shareTxt(t("ty_share2", { m: label, n: qs.length, s: fmtS(tt) }), "typing");
+      const share = () => shareTxt(t("ty_share2", { m: label, n: total, s: fmtS(tt) }), "typing");
       const rkSlot = el("div", { class: "rk-sub" });
       $("tyRes").replaceChildren(...[
         el("div", { class: "ty-score" }, el("div", {}, fmtS(tt), el("small", {}, t("ty_time")))),
@@ -163,15 +171,14 @@
           el("div", {}, el("b", {}, `${acc}%`), t("ty_acc")),
           el("div", {}, el("b", {}, String(cpm)), t("ty_cpm")),
           el("div", {}, el("b", {}, String(best)), t("ty_maxcombo"))),
-        skips ? el("p", { class: "muted small" }, t("ty_skipped", { n: skips, s: skips * SKIP_PEN })) : null,
+        miss ? el("p", { class: "muted small" }, t("ty_missed", { n: miss })) : null,
         el("div", { class: "ty-acts" },
           Object.assign(el("button", { type: "button", class: "go" }, t("ty_again")), { onclick: start }),
           Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_change")), { onclick: () => { $("tyRes").hidden = true; $("tySetup").hidden = false; chips(); } }),
           Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_shareb")), { onclick: share })),
         rkSlot].filter(Boolean));
       $("tyRes").hidden = false;
-      if (hit === qs.length) Rank.after(rkSlot, "typing." + k, tt);  // 다 맞힌 판만 랭킹 (넘기기 없이)
-      else rkSlot.append(el("p", { class: "muted small" }, t("ty_rank_rule")));
+      Rank.after(rkSlot, "typing." + k, tt);
     };
     let wired = false;
     const setup = () => {
@@ -186,9 +193,9 @@
         if (e.key !== "Enter" || e.isComposing) return;
         e.preventDefault();
         if (cur && norm(inp.value) === norm(cur.word)) return correct();
-        if (inp.value) { miss++; combo = 0; hud(); inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); }
+        if (inp.value) { inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); setTimeout(retry, 220); }  // 틀린 답 확정 → 뒤에 다시
       });
-      $("tySkip").addEventListener("click", () => { skips++; combo = 0; hud(); tick(); next(); inp.focus(); });
+      $("tySkip").addEventListener("click", () => { retry(); inp.focus(); });
     };
     const stop = () => {  // 하는 중이거나 결과 화면이면 설정 화면으로 (기록은 안 남김) → true
       if ($("tyPlay").hidden && $("tyRes").hidden) return false;
