@@ -436,8 +436,14 @@ def photocards(cfg):
         rest = [x for x in parts if x.lower() not in keymap]
         if not member or not rest:
             continue
+        try:
+            from PIL import Image
+            with Image.open(f) as im:
+                w = im.width
+        except Exception:
+            w = 0
         out.append({"version": rest[0], "label": " ".join(rest[1:]), "member": member,
-                    "src": "img/photocards/" + urllib.parse.quote(f.name)})
+                    "src": "img/photocards/" + urllib.parse.quote(f.name), "w": w})
     order = {m["name"]: i for i, m in enumerate(cfg["members"])}
     vorder = [str(v) for v in ((cfg.get("info") or {}).get("photocard_order") or [])]
     vrank = lambda v: vorder.index(v) if v in vorder else len(vorder)

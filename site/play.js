@@ -96,7 +96,7 @@
       const ms = (DATA.members || []).filter((m) => m.name);
       if (mode === "member") return ms.filter((m) => m.photo).map((m) => ({ word: nameOf(m), pic: m.photo }));
       const by = Object.fromEntries(ms.map((m) => [m.name, m]));
-      if (mode === "card") return (DATA.photocards || []).filter((p) => by[p.member]).map((p) => ({ word: nameOf(by[p.member]), pic: p.src }));
+      if (mode === "card") return bigPcs().filter((p) => by[p.member]).map((p) => ({ word: nameOf(by[p.member]), pic: p.src }));
       // 직캠 썸네일: 멤버 한 명 직캠·페이스캠만
       return ms.flatMap((m) => (m.fancams || []).filter((f) => f.id && f.member === m.name).map((f) => ({ word: nameOf(m), pic: `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/mqdefault.jpg`, wide: true })));
     };
@@ -516,6 +516,8 @@
   const memName = (m) => (LANG === "ko" && m.ko ? m.ko : m.name);
   const biasPhoto = () => { const ms = ((DATA && DATA.members) || []).filter((m) => m.photo), b = store.get("bias", ""); return ((ms.find((m) => m.name === b) || ms[0]) || {}).photo || ""; };
   const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+  // 크게 보여 주는 게임(타자·누구게·퀴즈)은 작은 포카(템플릿에서 잘라 온 것 등) 빼기 — 너무 적으면 전부
+  const bigPcs = () => { const all = DATA.photocards || [], big = all.filter((p) => !p.w || p.w >= 200); return big.length >= 30 ? big : all; };
   const LOC = LANG === "pt" ? "pt-BR" : LANG;
   const fmtMD = (md) => { try { const [mm, dd] = md.split("-").map(Number); return new Intl.DateTimeFormat(LOC, { month: "long", day: "numeric", timeZone: "UTC" }).format(Date.UTC(2000, mm - 1, dd)); } catch (_) { return md; } };
   const fmtYMD = (s) => { try { const [y, mm, dd] = s.split("-").map(Number); return new Intl.DateTimeFormat(LOC, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(Date.UTC(y, mm - 1, dd)); } catch (_) { return s; } };
@@ -829,7 +831,7 @@
     let qs = [], i = 0, score = 0, t0 = 0, rafZ = 0, cur = null, hits = 0, run = 0;
     const build = () => {
       const ms = (DATA.members || []).filter((m) => m.photo), by = Object.fromEntries(ms.map((m) => [m.name, m]));
-      const cards = shuffle((DATA.photocards || []).filter((p) => by[p.member])).slice(0, 7).map((p) => ({ m: by[p.member], src: p.src, fx: 0.5 + (Math.random() - 0.5) * 0.3, fy: 0.36 + (Math.random() - 0.5) * 0.24 }));
+      const cards = shuffle(bigPcs().filter((p) => by[p.member])).slice(0, 7).map((p) => ({ m: by[p.member], src: p.src, fx: 0.5 + (Math.random() - 0.5) * 0.3, fy: 0.36 + (Math.random() - 0.5) * 0.24 }));
       const pics = shuffle(ms.slice()).slice(0, N - cards.length).map((m) => {
         const c = m.cheek; const fx = c ? c.n[0] : 0.5, fy = c ? c.n[1] - 0.06 : 0.4;
         return { m, src: m.photo, fx: fx + (Math.random() - 0.5) * 0.24, fy: fy + (Math.random() - 0.5) * 0.2 };
@@ -979,7 +981,7 @@
     };
     const gens = (ms) => ({
       card: () => {
-        const by = Object.fromEntries(ms.map((m) => [m.name, m])), p = pickOne((DATA.photocards || []).filter((x) => by[x.member]));
+        const by = Object.fromEntries(ms.map((m) => [m.name, m])), p = pickOne(bigPcs().filter((x) => by[x.member]));
         return p ? mk(t("qz_card"), by[p.member], ms.filter((m) => m.name !== p.member), { pic: p.src }) : null;
       },
       bday: () => {
