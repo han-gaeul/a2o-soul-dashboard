@@ -1473,7 +1473,7 @@ if ("serviceWorker" in navigator) {
     const hs = (sl && sl.hanteo) || {};
     const tile = (label, value, sub) => el("div", { class: "now-tile" }, el("span", { class: "muted small" }, label), el("b", {}, value), sub ? el("span", { class: "muted small" }, sub) : null);
     $("charts").append(el("div", { class: "now-tiles" },
-      tile(t("now_best"), best ? `${best.rank}${t("kc_rank")}` : t("kc_out"), best ? `${best.chart} · ${best.song}` : null),
+      tile(t("now_best"), best ? `${best.rank}${t("kc_rank")}` : t("kc_out"), best ? `${tc(best.chart)} · ${best.song}` : null),
       sp ? tile(t("now_sp"), spDay ? `+${compact.format(spDay)}` : "—", t("sp_asof", { d: sp.date.slice(5).replace("-", ".") })) : null,
       hs.first_week || hs.total ? tile(t("now_sales"), n(hs.first_week || hs.total), "Hanteo") : null));
 
@@ -1504,7 +1504,7 @@ if ("serviceWorker" in navigator) {
     const rankPane = panes.rank = el("div", { class: "now-pane" },
       el("p", { class: "muted small" }, kc ? t("kc_now", { h: (kc.checked || "").slice(11, 13) }) : t("no_charts")),
       songs.length ? el("div", { class: "now-scroll" }, el("table", { class: "now-table" },
-        el("thead", {}, el("tr", {}, el("th", {}, t("sp_song")), ...used.map((c) => el("th", {}, ...c.replace(" 주간", "").split(" ").flatMap((w, i) => i ? [el("br"), w] : [w]), /주간/.test(c) ? el("small", { class: "muted" }, ` (${t("now_week")})`) : null)))),
+        el("thead", {}, el("tr", {}, el("th", {}, t("sp_song")), ...used.map((c) => el("th", {}, ...tc(c.replace(" 주간", "")).split(" ").flatMap((w, i) => i ? [el("br"), w] : [w]), /주간/.test(c) ? el("small", { class: "muted" }, ` (${t("now_week")})`) : null)))),
         el("tbody", {}, ...songs.map((s_) => el("tr", {}, el("td", {}, s_.song), ...used.map((c) => {
           const x = s_.ranks.find((r) => r.chart === c);
           const tb = (s_.today_best || {})[c];
@@ -4714,7 +4714,7 @@ if ("serviceWorker" in navigator) {
         const canHour = !/주간/.test(pick) && hourly[pick] && Object.keys(hourly[pick]).length;
         if (!canHour) mode = "day";
         $("rankTrendPick").replaceChildren(...names.map((g) => {
-          const b_ = el("button", { type: "button", class: g === pick ? "on" : "" }, g);
+          const b_ = el("button", { type: "button", class: g === pick ? "on" : "" }, tc(g));
           b_.addEventListener("click", () => { pick = g; pref.set("rankTrend", g); draw(); });
           return b_;
         }), ...(canHour ? [el("span", { class: "rt-sep", "aria-hidden": "true" })] : []), ...(canHour ? [["day", t("rt_daily")], ["hour", t("rt_hourly")]].map(([k, label]) => {
