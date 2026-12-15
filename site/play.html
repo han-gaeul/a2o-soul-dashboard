@@ -146,6 +146,16 @@
   .rk-in:focus { outline: none; border-color: var(--accent); }
   .rk-join .go { width: auto; font-size: 15px; padding: 10px 16px; }
   .rk-done { margin: 0; font-weight: 700; }
+  .sh-dlg { width: min(420px, calc(100% - 24px)); padding: 16px; border: 0; border-radius: 22px; background: var(--card); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.25); overflow: auto; }
+  .sh-dlg::backdrop { background: rgba(20, 10, 40, .45); }
+  .sh-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .sh-head b { font-size: 18px; }
+  .sh-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  .sh-prev { display: block; width: 62%; margin: 0 auto 12px; aspect-ratio: 4/5; border-radius: 14px; background: var(--chip); object-fit: cover; box-shadow: 0 6px 18px rgba(60,30,150,.15); }
+  .sh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; }
+  .sh-btn { display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .sh-ic { font-size: 22px; line-height: 1.2; }
+  .sh-note { text-align: center; margin: 10px 0 0; min-height: 1em; }
   .ty-blind { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); cursor: pointer; }
   .ty-blind input { appearance: none; -webkit-appearance: none; flex: none; width: 44px; height: 26px; border-radius: 99px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
   .ty-blind input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .15s; }
@@ -247,7 +257,7 @@
       <div class="sq-best" id="sqBest"></div>
       <div class="sq-time" id="sqTime">0.0s</div>
     </div>
-    <button type="button" class="ghost sq-save" id="sqSave" data-pl="sq_save" disabled>📸 늘린 사진 저장</button>
+    <button type="button" class="ghost sq-save" id="sqSave" data-pl="sq_save" disabled>📸 늘린 사진 공유·저장</button>
     <div><div class="lbl" id="sqFoundH"></div><div class="sq-found" id="sqFound"></div></div>
     <p class="pl-note" data-pl="sq_note">꾹 누른 채로 끌어서 늘려 보세요. 톡톡 치거나 흔들어도 반응이 있어요.</p>
   </section>

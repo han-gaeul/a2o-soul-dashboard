@@ -286,8 +286,8 @@ if ("serviceWorker" in navigator) {
     const SEC = { vote: "votesSec", collab: "collabSec", mv: "mvSec", radio: "radioSec", shows: "showSchedSec" };  // 예전 탭 주소 → 합친 탭의 그 칸으로
     if (SEC[head]) setTimeout(() => $(SEC[head])?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     if (cur === "play") {  // 놀이터 탭: 처음 열 때 play.html 불러옴 (#play/typing → 그 게임)
-      const f = $("playFrame"), g = route()[1] || "";
-      if (f && !f.src) f.src = `play.html?embed=1&lang=${LANG}${g ? "#" + encodeURIComponent(g) : ""}`;
+      const f = $("playFrame"), g = route().slice(1, 3).filter(Boolean).map(encodeURIComponent).join("/");  // #play/typing/member_ko_b → 그 게임·모드
+      if (f && !f.src) f.src = `play.html?embed=1&lang=${LANG}${g ? "#" + g : ""}`;
     }
     if (head === "fancams") setTimeout(() => $("fancamSec")?.scrollIntoView({ behavior: "smooth" }), 80);  // 예전 #fancams 링크 → 영상 탭 직캠 칸
   }
