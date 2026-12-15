@@ -152,7 +152,8 @@
   .sh-head b { font-size: 18px; }
   .sh-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
   .sh-prev { display: block; width: 62%; margin: 0 auto 12px; aspect-ratio: 4/5; border-radius: 14px; background: var(--chip); object-fit: cover; box-shadow: 0 6px 18px rgba(60,30,150,.15); }
-  .sh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; }
+  .sh-grid { display: flex; gap: 6px; }  /* 버튼 수(3~5개)와 상관없이 한 줄 */
+  .sh-grid .sh-btn { flex: 1 1 0; min-width: 0; padding: 10px 2px; font-size: 11.5px; letter-spacing: -0.3px; word-break: keep-all; }
   .sh-btn { display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .sh-ic { font-size: 22px; line-height: 1.2; }
   .sh-msg { width: 100%; margin: 0 0 10px; font-size: 14.5px; }
