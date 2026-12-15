@@ -151,7 +151,7 @@ def who(card, det, rec, R):
     if not 0.25 <= box[2] / card.shape[1] <= 0.7:  # 얼굴이 너무 작거나(여러 장·배경) 너무 큼(얼굴만 잘림·카드가 잘려 나감)
         return None, 0
     sc = sorted(((max(faces._sim(f, r) for r in R[m]), m) for m in R if R[m]), reverse=True)
-    if not sc or sc[0][0] < 0.65 or (len(sc) > 1 and sc[0][0] - sc[1][0] < 0.08):  # 0.6~0.65는 다른 멤버로 잘못 붙는 일이 있어서 뺌
+    if not sc or sc[0][0] < 0.6 or (len(sc) > 1 and sc[0][0] - sc[1][0] < 0.08):
         return None, sc[0][0] if sc else 0
     return sc[0][1], sc[0][0]
 
@@ -217,8 +217,7 @@ def process(posts, state):
             continue
         # 가격·양도 글도 봄 (새 카드 사진이 제일 많이 올라오는 곳) — 대신 가격을 써 둔 카드는 카드마다 거름(has_price_mark),
         # 판매처는 글로 못 정하는 경우가 많아서 '미분류'로
-        sale = bool(PRICE.search(cap) or SALE.search(cap))
-        lab = label_from(cap) if not sale else (label_from(cap)[0], "미분류")
+        lab = label_from(cap)  # 양도 글도 판매처가 하나만 적혀 있으면 그 판매처로 (여러 판매처 묶음 양도면 '미분류')
         for url in p["images"][:4]:
             try:
                 raw = requests.get(url + "?name=orig", timeout=30).content
