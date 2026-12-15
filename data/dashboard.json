@@ -15582,26 +15582,8 @@
   },
   {
    "label": "미분류",
-   "member": "MOON",
-   "src": "img/photocards/%EA%B8%B0%ED%83%80_%EB%AF%B8%EB%B6%84%EB%A5%98_MOON.webp",
-   "version": "기타"
-  },
-  {
-   "label": "미분류",
-   "member": "TAI",
-   "src": "img/photocards/%EA%B8%B0%ED%83%80_%EB%AF%B8%EB%B6%84%EB%A5%98_TAI.webp",
-   "version": "기타"
-  },
-  {
-   "label": "미분류",
    "member": "ZET",
    "src": "img/photocards/%EA%B8%B0%ED%83%80_%EB%AF%B8%EB%B6%84%EB%A5%98_ZET.webp",
-   "version": "기타"
-  },
-  {
-   "label": "미분류 3",
-   "member": "MOON",
-   "src": "img/photocards/%EA%B8%B0%ED%83%80_%EB%AF%B8%EB%B6%84%EB%A5%98%203_MOON.webp",
    "version": "기타"
   }
  ],
