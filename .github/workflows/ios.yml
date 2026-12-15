@@ -27,7 +27,24 @@ jobs:
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tail -30
+            -derivedDataPath $RUNNER_TEMP/dd CODE_SIGNING_ALLOWED=NO build | tail -30
+      - name: 시뮬레이터 화면 캡처 (앱스토어 스크린샷 초안)
+        if: ${{ !inputs.upload }}
+        run: |
+          xcrun simctl list devices available | grep -i "iphone" | head -20
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone 1[6-9] Pro Max" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl status_bar "$DEV" override --time "11:30" --batteryLevel 100 --batteryState charged --cellularBars 4 --wifiBars 3 || true
+          APP=$(find $RUNNER_TEMP/dd -name "App.app" -path "*iphonesimulator*" | head -1)
+          xcrun simctl install "$DEV" "$APP"
+          xcrun simctl launch "$DEV" com.a2osoultracker.moonsikdang
+          sleep 25
+          mkdir -p $RUNNER_TEMP/shots && xcrun simctl io "$DEV" screenshot $RUNNER_TEMP/shots/home.png
+          xcrun simctl terminate "$DEV" com.a2osoultracker.moonsikdang
+          xcrun simctl spawn "$DEV" defaults write -g AppleLanguages -array en; true
+      - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.upload }}
+        with: { name: ios-shots, path: "${{ runner.temp }}/shots", retention-days: 7 }
       - name: 서명·업로드 (TestFlight)
         if: ${{ inputs.upload }}
         env:
