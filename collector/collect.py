@@ -252,7 +252,8 @@ def load_fan_files(cfg):
         "fanchant_guides": [{"song": str(g.get("song") or ""), "src": str(g["src"]),
                              **{k: str(g[k]) for k in ("full", "post", "video") if g.get(k)}}
                             for g in info.get("fanchant_guides") or [] if isinstance(g, dict) and g.get("src")],
-        "photocard_credit": {str(k): str(v) for k, v in (info.get("photocard_credit") or {}).items()},
+        # 포카 출처 — 하나({label,url}) 또는 여러 개([{label,url}, ...])
+        "photocard_credit": [{str(k): str(v) for k, v in c.items()} for c in (lambda c: c if isinstance(c, list) else [c])(info.get("photocard_credit") or []) if isinstance(c, dict) and c.get("url")],
         "photocard_order": [str(x) for x in info.get("photocard_order") or []],
         "wins": [{"date": str(x["date"]), "show": str(x["show"]), "ep": str(x.get("ep") or ""), "url": str(x.get("url") or ""),
                   "image": str(x.get("image") or ""), "image_post": str(x.get("image_post") or ""),
