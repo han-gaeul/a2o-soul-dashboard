@@ -10,7 +10,7 @@
 - 지원 URL: https://a2osoul-tracker.com/
 - 마케팅 URL: https://a2osoul-tracker.com/menu.html
 - 개인정보 처리방침 URL: https://a2osoul-tracker.com/privacy.html
-- 저작권: 2026 한가을  ← 판매자 이름과 맞추기
+- 저작권: 2026 (판매자 이름 — 개발자 계정에 등록된 이름과 같게)
 
 ## 프로모션 텍스트 (170자)
 점심·저녁·야식, 고르기 힘들 땐 식권 한 장! 메뉴 월드컵과 룰렛으로 오늘 메뉴를 정하고, 매일 11시 30분 점심 알림도 받아 보세요.
