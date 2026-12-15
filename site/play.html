@@ -200,18 +200,19 @@
     <div id="tySetup" class="pl-game">
       <div><div class="lbl" data-pl="ty_mode">무엇을 칠까요</div><div class="chips" id="tyMode"></div></div>
       <div id="tyLangBox"><div class="lbl" data-pl="ty_lang">이름 글자</div><div class="chips" id="tyLang"></div></div>
-      <button type="button" class="go" id="tyStart" data-pl="ty_start">시작 (60초)</button>
+      <div id="tyCntBox"><div class="lbl" data-pl="ty_cnt">몇 문제</div><div class="chips" id="tyCnt"></div></div>
+      <button type="button" class="go" id="tyStart">시작</button>
       <p class="pl-note" id="tyBestLine"></p>
       <div id="tyRank"></div>
     </div>
     <div id="tyPlay" hidden>
       <div class="ty-stage">
-        <div class="ty-bar"><span id="tyBar" style="width:100%"></span></div>
-        <div class="ty-hud"><span><span data-pl="ty_hit">맞힘</span> <b id="tyHit">0</b></span><span><span data-pl="ty_combo">콤보</span> <b id="tyCombo">0</b></span><span><b id="tyLeft">60</b>s</span></div>
+        <div class="ty-bar"><span id="tyBar" style="width:0%"></span></div>
+        <div class="ty-hud"><span><b id="tyN">1/15</b></span><span><span data-pl="ty_combo">콤보</span> <b id="tyCombo">0</b></span><span>⏱ <b id="tyLeft">0.0</b>s</span></div>
         <div id="tyPicBox"></div>
         <div class="ty-word" id="tyWord"></div>
         <input class="ty-in" id="tyIn" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">
-        <button type="button" class="ghost" id="tySkip" data-pl="ty_skip">넘기기</button>
+        <button type="button" class="ghost" id="tySkip" data-pl="ty_skip2">넘기기 (+3초)</button>
       </div>
     </div>
     <div id="tyRes" class="ty-res" hidden></div>

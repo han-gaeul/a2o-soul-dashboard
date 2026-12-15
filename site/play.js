@@ -65,22 +65,23 @@
 
   // ---------- ⌨️ 타자연습 ----------
   const Typing = (() => {
-    const MODES = ["member", "card", "cam"];
+    const MODES = ["member", "card", "cam"], CNTS = [10, 20, 30], SKIP_PEN = 3;  // 넘기면 +3초
     let mode = MODES.includes(store.get("ty_mode", "")) ? store.get("ty_mode", "") : "member", nameLang = store.get("ty_lang", LANG === "ko" ? "ko" : "en");
-    let pool = [], cur = null, hit = 0, miss = 0, combo = 0, best = 0, chars = 0, endAt = 0, timer = null;
+    let cnt = CNTS.includes(store.get("ty_cnt", 0)) ? store.get("ty_cnt", 0) : 10;
+    let qs = [], qi = 0, total = 0, cur = null, hit = 0, miss = 0, skips = 0, combo = 0, best = 0, chars = 0, t0 = 0, timer = null;
     const norm = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[\s'’.\-·]/g, "");
     const nameOf = (m) => (nameLang === "ko" && m.ko ? m.ko : m.name);
-    const build = () => {
+    const pool = () => {
       const ms = (DATA.members || []).filter((m) => m.name);
       if (mode === "member") return ms.filter((m) => m.photo).map((m) => ({ word: nameOf(m), pic: m.photo }));
-      if (mode === "card") {
-        const by = Object.fromEntries(ms.map((m) => [m.name, m]));
-        return (DATA.photocards || []).filter((p) => by[p.member]).map((p) => ({ word: nameOf(by[p.member]), pic: p.src }));
-      }
-      // 직캠 썸네일: 멤버 한 명 직캠·페이스캠만
       const by = Object.fromEntries(ms.map((m) => [m.name, m]));
-      return ms.flatMap((m) => (m.fancams || []).filter((f) => f.id && f.member === m.name && by[f.member]).map((f) => ({ word: nameOf(m), pic: `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/mqdefault.jpg`, wide: true })));
+      if (mode === "card") return (DATA.photocards || []).filter((p) => by[p.member]).map((p) => ({ word: nameOf(by[p.member]), pic: p.src }));
+      // 직캠 썸네일: 멤버 한 명 직캠·페이스캠만
+      return ms.flatMap((m) => (m.fancams || []).filter((f) => f.id && f.member === m.name).map((f) => ({ word: nameOf(m), pic: `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/mqdefault.jpg`, wide: true })));
     };
+    // 멤버 사진 = 멤버 수만큼 한 번씩, 포카·직캠 = 고른 개수
+    const nOf = () => (mode === "member" ? ((DATA && DATA.members) || []).filter((m) => m.name && m.photo).length : cnt);
+    const key = () => (mode === "member" ? `member_${nameLang}` : `${mode}${cnt}_${nameLang}`);
     // 모드 고르는 칸에 넣을 미리보기 사진 (최애 있으면 최애)
     let thumbs = null;
     const thumbOf = (m) => {
@@ -92,6 +93,7 @@
       }
       return thumbs[m];
     };
+    const fmtS = (tenths) => (tenths / 10).toFixed(1);
     const chips = () => {
       if (!DATA) dataP.then(() => chips());
       $("tyMode").replaceChildren(...MODES.map((m) => Object.assign(el("button", { type: "button", class: "ty-mt", "aria-pressed": m === mode },
@@ -99,74 +101,77 @@
         onclick: () => { mode = m; store.set("ty_mode", m); chips(); } })));
       $("tyLang").replaceChildren(...["ko", "en"].map((l) => Object.assign(el("button", { type: "button", "aria-pressed": l === nameLang }, t("ty_lang_" + l)), {
         onclick: () => { nameLang = l; store.set("ty_lang", l); chips(); } })));
-      $("tyLangBox").hidden = false;
-      const b = store.get("ty_best", {})[`${mode}_${nameLang}`];
-      $("tyBestLine").textContent = b ? t("ty_best_line", { n: b }) : "";
-      Rank.box($("tyRank"), `typing.${mode}_${nameLang}`);
+      $("tyCntBox").hidden = mode === "member";
+      $("tyCnt").replaceChildren(...CNTS.map((n) => Object.assign(el("button", { type: "button", "aria-pressed": n === cnt }, t("ty_cnt_n", { n })), {
+        onclick: () => { cnt = n; store.set("ty_cnt", n); chips(); } })));
+      $("tyStart").textContent = t("ty_start2", { n: nOf() || "" });
+      const b = store.get("ty_best2", {})[key()];
+      $("tyBestLine").textContent = b ? t("ty_best_time", { s: fmtS(b) }) : "";
+      Rank.box($("tyRank"), "typing." + key());
     };
     const next = () => {
-      if (!pool.length) pool = shuffle(build());
-      let c = pool.pop();
-      if (cur && c && c.word === cur.word && pool.length) { pool.unshift(c); c = pool.pop(); }  // 같은 글자 연속은 피함
-      cur = c;
-      const box = $("tyPicBox");
-      box.replaceChildren(el("img", { class: "ty-pic" + (cur.wide ? " wide" : ""), src: cur.pic, alt: "" }));
+      if (qi >= qs.length) return finish();
+      cur = qs[qi++];
+      $("tyN").textContent = `${qi}/${qs.length}`;
+      $("tyBar").style.width = ((qi - 1) / qs.length) * 100 + "%";
+      $("tyPicBox").replaceChildren(el("img", { class: "ty-pic" + (cur.wide ? " wide" : ""), src: cur.pic, alt: "" }));
       $("tyIn").value = ""; paint();
+      if (qs[qi]) { const p = new Image(); p.src = qs[qi].pic; }  // 다음 사진 미리 받기
     };
     const paint = () => {
       const v = $("tyIn").value.normalize("NFC"), w = cur ? cur.word : "";
       let k = 0; while (k < v.length && k < w.length && v[k].toLowerCase() === w[k].toLowerCase()) k++;
       $("tyWord").replaceChildren(el("span", { class: "ok" }, w.slice(0, k)), el("span", { class: "rest" }, w.slice(k)));
     };
-    const hud = () => { $("tyHit").textContent = hit; $("tyCombo").textContent = combo; };
-    const tick = () => {
-      const left = Math.max(0, endAt - Date.now());
-      $("tyLeft").textContent = Math.ceil(left / 1000);
-      $("tyBar").style.width = (left / 600) + "%";
-      if (left <= 0) finish();
-    };
+    const elapsed = () => Math.round((Date.now() - t0) / 100) + skips * SKIP_PEN * 10;  // 0.1초 단위
+    const hud = () => { $("tyCombo").textContent = combo; };
+    const tick = () => { $("tyLeft").textContent = fmtS(elapsed()); };
     const start = async () => {
       await dataP;
-      pool = shuffle(build());
-      if (pool.length < 3) { $("tyBestLine").textContent = t("ty_empty"); return; }
-      hit = 0; miss = 0; combo = 0; best = 0; chars = 0; cur = null;
+      let all = pool();
+      if (all.length < 3) { $("tyBestLine").textContent = t("ty_empty"); return; }
+      if (mode === "member") qs = shuffle(all);
+      else { shuffle(all); qs = []; for (let i = 0; qs.length < cnt && i < cnt * 3; i++) qs.push(all[i % all.length]); }  // 카드가 모자라면 다시 섞어 채움
+      hit = 0; miss = 0; skips = 0; combo = 0; best = 0; chars = 0; qi = 0; cur = null;
       $("tySetup").hidden = true; $("tyRes").hidden = true; $("tyPlay").hidden = false;
-      hud(); next(); endAt = Date.now() + 60000; clearInterval(timer); timer = setInterval(tick, 200); tick();
+      hud(); next(); t0 = Date.now(); clearInterval(timer); timer = setInterval(tick, 100); tick();
       $("tyIn").focus();
       ev("act:play.typing_" + mode);
     };
     const correct = () => {
       hit++; combo++; best = Math.max(best, combo); chars += [...cur.word].length; hud();
-      const pop = el("span", { class: "ty-pop" }, combo >= 3 ? `+1 🔥${combo}` : "+1");
+      const pop = el("span", { class: "ty-pop" }, combo >= 3 ? `🔥${combo}` : "✓");
       const st = $("tyPlay").querySelector(".ty-stage"); st.style.position = "relative"; pop.style.left = "50%"; pop.style.top = "45%"; st.append(pop); setTimeout(() => pop.remove(), 650);
       next();
     };
     const finish = () => {
+      const tt = elapsed();
       clearInterval(timer); timer = null;
+      $("tyBar").style.width = "100%";
       $("tyPlay").hidden = true;
-      const key = `${mode}_${nameLang}`, bests = store.get("ty_best", {}), isNew = hit > (bests[key] || 0);
-      if (isNew) { bests[key] = hit; store.set("ty_best", bests); }
-      const acc = hit + miss ? Math.round((hit / (hit + miss)) * 100) : 0;
+      const k = key(), bests = store.get("ty_best2", {}), isNew = hit > 0 && (!bests[k] || tt < bests[k]);
+      if (isNew) { bests[k] = tt; store.set("ty_best2", bests); }
+      const acc = hit + miss + skips ? Math.round((hit / (hit + miss + skips)) * 100) : 0;
+      const cpm = tt ? Math.round(chars / (tt / 600)) : 0;
+      const label = mode === "member" ? t("ty_mode_member") : `${t("ty_mode_" + mode)} ${t("ty_cnt_n", { n: cnt })}`;
+      const share = () => shareTxt(t("ty_share2", { m: label, n: qs.length, s: fmtS(tt) }), "typing");
       const rkSlot = el("div", { class: "rk-sub" });
-      const share = () => {
-        const txt = t("ty_share", { n: hit, m: t("ty_mode_" + mode) }), url = "https://a2osoul-tracker.com/play.html#typing";
-        if (navigator.share) navigator.share({ text: txt, url }).catch(() => {});
-        else window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url) + "&hashtags=A2OSOUL", "_blank", "noopener");
-      };
-      $("tyRes").replaceChildren(
-        el("div", { class: "ty-score" }, el("div", {}, String(hit), el("small", {}, t("ty_hit")))),
-        isNew && hit ? el("b", {}, "🎉 " + t("ty_newbest")) : el("p", { class: "muted small" }, t("ty_best_line", { n: bests[key] || 0 })),
+      $("tyRes").replaceChildren(...[
+        el("div", { class: "ty-score" }, el("div", {}, fmtS(tt), el("small", {}, t("ty_time")))),
+        isNew ? el("b", {}, "🎉 " + t("ty_newbest")) : el("p", { class: "muted small" }, bests[k] ? t("ty_best_time", { s: fmtS(bests[k]) }) : ""),
         el("div", { class: "ty-stats" },
           el("div", {}, el("b", {}, `${acc}%`), t("ty_acc")),
-          el("div", {}, el("b", {}, String(best)), t("ty_maxcombo")),
-          el("div", {}, el("b", {}, String(chars)), t("ty_chars"))),
+          el("div", {}, el("b", {}, String(cpm)), t("ty_cpm")),
+          el("div", {}, el("b", {}, String(best)), t("ty_maxcombo"))),
+        skips ? el("p", { class: "muted small" }, t("ty_skipped", { n: skips, s: skips * SKIP_PEN })) : null,
         el("div", { class: "ty-acts" },
           Object.assign(el("button", { type: "button", class: "go" }, t("ty_again")), { onclick: start }),
           Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_change")), { onclick: () => { $("tyRes").hidden = true; $("tySetup").hidden = false; chips(); } }),
           Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_shareb")), { onclick: share })),
-        rkSlot);
+        rkSlot].filter(Boolean));
       $("tyRes").hidden = false;
-      Rank.after(rkSlot, "typing." + key, hit);
+      if (hit === qs.length) Rank.after(rkSlot, "typing." + k, tt);  // 다 맞힌 판만 랭킹 (넘기기 없이)
+      else rkSlot.append(el("p", { class: "muted small" }, t("ty_rank_rule")));
     };
     let wired = false;
     const setup = () => {
@@ -183,7 +188,7 @@
         if (cur && norm(inp.value) === norm(cur.word)) return correct();
         if (inp.value) { miss++; combo = 0; hud(); inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); }
       });
-      $("tySkip").addEventListener("click", () => { miss++; combo = 0; hud(); next(); inp.focus(); });
+      $("tySkip").addEventListener("click", () => { skips++; combo = 0; hud(); tick(); next(); inp.focus(); });
     };
     const stop = () => {  // 하는 중이거나 결과 화면이면 설정 화면으로 (기록은 안 남김) → true
       if ($("tyPlay").hidden && $("tyRes").hidden) return false;
@@ -517,7 +522,7 @@
       if (!r.ok) throw new Error(j.error || String(r.status));
       return j;
     };
-    const fmt = (game, sc) => game.startsWith("match") ? t("rk_match", { m: Math.floor(sc / 10000), s: sc % 10000 }) : game === "quiz" ? `${sc}/10` : game === "zoom" ? t("rk_pts", { n: sc }) : t("rk_cnt", { n: sc });
+    const fmt = (game, sc) => game.startsWith("typing") ? t("rk_sec", { s: (sc / 10).toFixed(1) }) : game.startsWith("match") ? t("rk_match", { m: Math.floor(sc / 10000), s: sc % 10000 }) : game === "quiz" ? `${sc}/10` : game === "zoom" ? t("rk_pts", { n: sc }) : t("rk_cnt", { n: sc });
     const cd = (ms) => {
       const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), hh = String(Math.floor(s / 3600) % 24).padStart(2, "0"), mm = String(Math.floor(s / 60) % 60).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
       return t("rk_reset", { t: (d ? t("rk_day", { n: d }) + " " : "") + `${hh}:${mm}:${ss}` });

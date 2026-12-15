@@ -223,9 +223,11 @@ async function banAuthor(env, row, why) {
 
 // 🎮 SOUL 놀이터 랭킹 — 게임별 이번 주(KST 월요일 0시 초기화) · 역대 최고. 사람당(로그인 uid 또는 기기) 제일 좋은 기록 하나만
 const RANK_GAMES = {  // 최대 점수(말 안 되는 값 거르기) · asc = 낮을수록 좋음(짝 맞추기: 시도×10000 + 초)
-  "typing.member_ko": { max: 150 }, "typing.member_en": { max: 150 }, "typing.card_ko": { max: 150 }, "typing.card_en": { max: 150 }, "typing.cam_ko": { max: 150 }, "typing.cam_en": { max: 150 },
   "zoom": { max: 1000 }, "quiz": { max: 10 },
   "match.e": { asc: true, min: 60000 }, "match.n": { asc: true, min: 80000 }, "match.h": { asc: true, min: 100000 },
+  // 타자연습: 다 맞히는 데 걸린 시간(0.1초 단위, 낮을수록 좋음) — 멤버 사진은 멤버 수만큼, 포카·직캠은 10·20·30문제
+  ...Object.fromEntries([["member", 15], ["card10", 10], ["card20", 20], ["card30", 30], ["cam10", 10], ["cam20", 20], ["cam30", 30]]
+    .flatMap(([m, n]) => ["ko", "en"].map((l) => [`typing.${m}_${l}`, { asc: true, min: n * 3, max: 36000 }]))),  // 한 문제 0.3초보다 빠르면 거름
 };
 const rankWeek = (t = Date.now()) => {  // 이번 주 월요일(KST) 날짜
   const k = new Date(t + 9 * 3600e3), dow = (k.getUTCDay() + 6) % 7;
