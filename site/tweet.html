@@ -488,7 +488,7 @@
       try { Object.assign(VOTEN, JSON.parse(localStorage.getItem("voten") || "{}")); } catch (_) { /* 무시 */ }  // 끝나서 데이터에서 빠진 투표도 이름 기억 (이 기기)
       for (const v of d.votes || []) if (v.url) VOTEN[stHash(v.url)] = [v.show, v.title || v.app].filter(Boolean).join(" · ");
       try { localStorage.setItem("voten", JSON.stringify(VOTEN)); } catch (_) { /* 무시 */ }
-      for (const e of d.events || []) { const ic = EVI[e.type]; if (!ic || !e.date || e.credit || /마감|발표/.test(e.title || "")) continue; /* 팬 주최(단체 스밍 등)·신청 마감·당첨 발표는 빼기 */ (EVD[e.date] ||= []).push([ic, e.title || ""]); }
+      for (const e of d.events || []) { const ic = e.type === "행사" ? (/팬싸|사인회|영통|영상통화|팬미팅/.test((e.title || "") + (e.short || "")) ? "✍️" : /콘서트|공연|페스티벌|페스타|festival|concert/i.test((e.title || "") + (e.short || "")) ? "🎶" : "📍") : EVI[e.type];  /* 행사: 팬싸 ✍️ · 공연 🎶 · 그 밖 📍 */ if (!ic || !e.date || e.credit || /마감|발표/.test(e.title || "")) continue; /* 팬 주최(단체 스밍 등)·신청 마감·당첨 발표는 빼기 */ (EVD[e.date] ||= []).push([ic, e.title || ""]); }
       if (lastStats) showStats(lastStats);
     } catch (_) { /* 무시 */ }
   };
