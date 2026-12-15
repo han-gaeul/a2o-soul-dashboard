@@ -612,7 +612,7 @@ TODAY_T = {"ko": "📅 오늘 A2O SOUL 일정 {n}개", "en": "📅 A2O SOUL toda
            "zh": "📅 A2O SOUL 今日行程 {n}项", "es": "📅 A2O SOUL hoy: {n} eventos", "id": "📅 Jadwal A2O SOUL hari ini: {n}",
            "th": "📅 ตารางวันนี้ของ A2O SOUL {n} รายการ", "pt": "📅 A2O SOUL hoje: {n} eventos", "vi": "📅 Lịch A2O SOUL hôm nay: {n}",
            "fil": "📅 A2O SOUL ngayon: {n} kaganapan"}
-TAGS = "#A2OSOUL #A2O #에이투오소울 #에투소"
+TAGS = "#A2OSOUL #A2O_SOUL #에이투오소울 #에투소"  # 기본 해시태그 (운영자 지정) — 280자 넘으면 #A2O_SOUL부터 뺌
 SONG_TAGS = {"Dancing in the Dark": "#Dancing_in_the_Dark", "SUPERSTAR": "#SUPERSTAR"}  # 글에 곡 이름이 있으면
 ACTIVE_TAG = "#Dancing_in_the_Dark"  # 지금 활동곡 — 모든 초안에 항상 (활동이 바뀌면 고치기)
 LIVE_POST = re.compile(r"생방송|본방|ON\s?AIR|LIVE|잠시 후|곧 (?:시작|만나)|지금 (?:바로|방송)", re.I)
@@ -677,7 +677,7 @@ def tweet_text(kind, data):
         wk = f"{int(f_[5:7])}/{int(f_[8:10])}~{int(t_[5:7])}/{int(t_[8:10])}"
         return (f"💿 {data['album']} 써클차트 누적 판매량 {data['man']}만 장 돌파\n"
                 f"누적 {data['cum']:,}장 · {wk} 주간 {data['week_sales']:,}장" + (f" ({data['rank']}위)" if data.get("rank") else "")
-                + "\n\n#A2OSOUL #에이투오소울 #에투소 #SUPERSTAR")
+                + f"\n\n{TAGS} #SUPERSTAR")
     if kind == "hanteo":  # 한터 일간 — 국내 차트라 한국어만, 링크 없음
         d_ = data["date"]
         if data.get("term") == "monthly":  # 일간·주간·월간을 글에 꼭 적기
@@ -688,7 +688,7 @@ def tweet_text(kind, data):
             line = f"💿 {data['album']} 한터차트 일간 앨범 {data['rank']}위 ({int(d_[5:7])}/{int(d_[8:10])})"
             if data.get("sales", 0) >= 500:
                 line += f"\n하루 {data['sales']:,}장 판매"
-        return line + "\n\n#A2OSOUL #에이투오소울 #에투소 #SUPERSTAR"
+        return line + f"\n\n{TAGS} #SUPERSTAR"
     if kind == "weekly":  # 주간 요약 — 한국어, 링크 없음 (숫자는 카드에도)
         def man(n):
             return f"{n // 10000:,}만" if n >= 1_000_000 else f"{n / 10000:.1f}".rstrip("0").rstrip(".") + "만" if n >= 10000 else f"{n:,}"
@@ -708,18 +708,19 @@ def tweet_text(kind, data):
             lines.append(f"💿 한터 일간 최고 {w['hanteo']}위")
         if w.get("itunes"):
             lines.append(f"🌍 iTunes 전 세계 최고 #{w['itunes']['pos']}")
-        return "\n".join(lines) + "\n\n#A2OSOUL #에이투오소울 #에투소"
+        txt = "\n".join(lines) + f"\n\n{TAGS}"
+        return txt if x_weight(txt) <= 280 else txt.replace(" #A2O_SOUL", "")
     if kind == "today":  # 오늘 일정 — 한국어만, 링크 없음
         d_ = datetime.strptime(data["date"], "%Y-%m-%d")
         head = f"📅 오늘({d_.month}/{d_.day} {'월화수목금토일'[d_.weekday()]}) A2O SOUL"
         lines = [f"{e['time']} {e['title']}".strip() for e in data["events"]]
         lines += [f"🗳 오늘 마감: {re.sub(r'^[^0-9A-Za-z가-힣]+', '', v['title'])} ({v['end']})" for v in data["votes"]]
         while lines:
-            txt = head + "\n" + "\n".join(lines) + "\n\n#A2OSOUL #에이투오소울"
+            txt = head + "\n" + "\n".join(lines) + f"\n\n{TAGS}"
             if x_weight(txt) <= 280:
                 return txt
             lines = lines[:-1]  # 길면 뒤에서부터 뺌
-        return head + "\n\n#A2OSOUL #에이투오소울"
+        return head + f"\n\n{TAGS}"
     site_url = "https://a2osoul-tracker.com/"
     if kind == "media":  # 매체 글은 초안 페이지에서 리트윗 (본문은 미리보기용)
         title, body, url = f"📸 {data['name']} 새 콘텐츠", data["title"], data["url"]
@@ -857,7 +858,7 @@ def tweet_text(kind, data):
     if kind == "views":  # 예: #DITD_5M (100만 단위)
         ab = next((a for k, a in MS_ABBR.items() if k.lower() in (data.get("name") or "").lower()), None)
         if ab and data["n"] >= 1e6:
-            tags = f"#{ab}_{data['n'] / 1e6:g}M #A2O_SOUL " + tags  # 팬덤 돌파 해시태그 묶음 (#DITD_5M #A2O_SOUL #에이투오소울)
+            tags = f"#{ab}_{data['n'] / 1e6:g}M " + tags  # 팬덤 돌파 해시태그 묶음 (#DITD_5M + 기본 태그)
     for m_en, m_ko in mems:  # 멤버 개인 게시글이면 이름 해시태그 (한글·영어)
         tags += f" #{m_ko} #{re.sub(r'[^A-Za-z0-9]', '', m_en)}" if m_ko else f" #{re.sub(r'[^A-Za-z0-9]', '', m_en)}"
 
@@ -875,7 +876,8 @@ def tweet_text(kind, data):
         out = build(*opt)
         if x_weight(out) <= 280:
             return out
-    return out
+    tags = tags.replace(" #A2O_SOUL", "")  # 그래도 길면 기본 태그 하나 빼기
+    return build(False, False)
 
 
 LIVE_IMG = {"더쇼": "theshow", "쇼챔피언": "showchampion", "엠카운트다운": "mcountdown", "뮤직뱅크": "musicbank", "음악중심": "musiccore", "인기가요": "inkigayo"}
