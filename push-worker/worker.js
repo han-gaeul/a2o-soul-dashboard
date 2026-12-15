@@ -221,6 +221,66 @@ async function banAuthor(env, row, why) {
   await env.DB.batch(keys.map((k) => env.DB.prepare("INSERT OR REPLACE INTO bans (key, until, why) VALUES (?, ?, ?)").bind(k, until, why)));
 }
 
+// 🎮 SOUL 놀이터 랭킹 — 게임별 이번 주(KST 월요일 0시 초기화) · 역대 최고. 사람당(로그인 uid 또는 기기) 제일 좋은 기록 하나만
+const RANK_GAMES = {  // 최대 점수(말 안 되는 값 거르기) · asc = 낮을수록 좋음(짝 맞추기: 시도×10000 + 초)
+  "zoom": { max: 1000 }, "quiz": { max: 10 },
+  "match.e": { asc: true, min: 60000 }, "match.n": { asc: true, min: 80000 }, "match.h": { asc: true, min: 100000 },
+  // 타자연습: 다 맞히는 데 걸린 시간(0.1초 단위, 낮을수록 좋음) — 멤버 사진은 멤버 수만큼, 포카·직캠은 10·20·30문제
+  ...Object.fromEntries([["member", 15], ["card10", 10], ["card20", 20], ["card30", 30], ["cam10", 10], ["cam20", 20], ["cam30", 30]]
+    .flatMap(([m, n]) => ["ko", "en"].map((l) => [`typing.${m}_${l}`, { asc: true, min: n * 3, max: 36000 }]))),  // 한 문제 0.3초보다 빠르면 거름
+};
+const rankWeek = (t = Date.now()) => {  // 이번 주 월요일(KST) 날짜
+  const k = new Date(t + 9 * 3600e3), dow = (k.getUTCDay() + 6) % 7;
+  return new Date(k.getTime() - dow * 864e5).toISOString().slice(0, 10);
+};
+async function rank(req, env, url) {
+  if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
+  await schema(env);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS ranks (game TEXT, week TEXT, who TEXT, nick TEXT, score REAL, detail TEXT, at INTEGER, login INTEGER, PRIMARY KEY (game, week, who))").run();
+  const me = await who(req, env), key = me.uid ? `u:${me.uid}` : `d:${me.dev}`, p = url.pathname;
+  const game = (p === "/rank/top" ? url.searchParams.get("game") : null);
+  if (p === "/rank/top") {
+    const g = RANK_GAMES[game]; if (!g) return json(req, { error: "game" }, 400);
+    const week = url.searchParams.get("scope") === "all" ? "all" : rankWeek(), ord = g.asc ? "ASC" : "DESC";
+    const top = (await env.DB.prepare(`SELECT nick, score, detail, login, who = ? AS me FROM ranks WHERE game = ? AND week = ? ORDER BY score ${ord}, at ASC LIMIT 20`).bind(key, game, week).all()).results;
+    const mine = await env.DB.prepare("SELECT nick, score, detail, at FROM ranks WHERE game = ? AND week = ? AND who = ?").bind(game, week, key).first();
+    let my = null;
+    if (mine) {
+      const better = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ranks WHERE game = ? AND week = ? AND (score ${g.asc ? "<" : ">"} ? OR (score = ? AND at < ?))`).bind(game, week, mine.score, mine.score, mine.at).first("n");
+      my = { rank: better + 1, nick: mine.nick, score: mine.score, detail: mine.detail };
+    }
+    const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM ranks WHERE game = ? AND week = ?").bind(game, week).first("n");
+    const next = Date.parse(rankWeek() + "T00:00:00+09:00") + 7 * 864e5;
+    return json(req, { week, top: top.map((r) => ({ nick: r.nick, score: r.score, detail: r.detail, login: !!r.login, me: !!r.me })), my, total, reset: next });
+  }
+  if (p === "/rank/submit" && req.method === "POST") {
+    if (!/^https:\/\/(www\.)?a2osoul-tracker\.com$/.test(req.headers.get("Origin") || "")) return json(req, { error: "forbidden" }, 403);
+    if (me.banned) return json(req, { error: "지금은 등록할 수 없어요" }, 403);
+    const b = await req.json().catch(() => ({}));
+    const g = RANK_GAMES[b.game]; if (!g) return json(req, { error: "game" }, 400);
+    const score = Number(b.score), nick = clean(b.nick, 12).replace(/\s+/g, " ");
+    if (!Number.isFinite(score) || score < 0 || (g.max != null && score > g.max) || (g.min != null && score < g.min)) return json(req, { error: "score" }, 400);
+    if (!nick) return json(req, { error: "닉네임을 써 주세요" }, 400);
+    if (RISK.test(nick) || PRIVATE.test(nick) || /https?:|www\.|\.com/i.test(nick)) return json(req, { error: "다른 닉네임을 써 주세요" }, 400);
+    const detail = clean(b.detail, 40), now = Date.now();
+    const better = g.asc ? "excluded.score < ranks.score" : "excluded.score > ranks.score";
+    const up = (week) => env.DB.prepare(`INSERT INTO ranks (game, week, who, nick, score, detail, at, login) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(game, week, who) DO UPDATE SET nick = excluded.nick,
+        score = CASE WHEN ${better} THEN excluded.score ELSE ranks.score END,
+        detail = CASE WHEN ${better} THEN excluded.detail ELSE ranks.detail END,
+        at = CASE WHEN ${better} THEN excluded.at ELSE ranks.at END`).bind(b.game, week, key, nick, score, detail, now, me.uid ? 1 : 0);
+    await env.DB.batch([up(rankWeek(now)), up("all")]);
+    return json(req, { ok: true });
+  }
+  if (p === "/rank/hide" && req.method === "POST") {  // 운영자(관리자 구글 계정): 닉네임으로 지우기
+    if (!me.admin) return json(req, { error: "forbidden" }, 403);
+    const b = await req.json().catch(() => ({}));
+    const r = await env.DB.prepare("DELETE FROM ranks WHERE nick = ?").bind(clean(b.nick, 12)).run();
+    return json(req, { ok: true, removed: r.meta && r.meta.changes });
+  }
+  return json(req, { error: "not found" }, 404);
+}
+
 // 내 포카 (구글 로그인한 사람만) — 가진 카드 id 목록을 D1에 저장해 기기끼리 같이 봄. 이메일은 저장 안 함(해시 uid만)
 async function myPhotocards(req, env) {
   if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
@@ -1434,6 +1494,7 @@ export default {
       return json(req, { items: rows });
     }
     if (url.pathname.startsWith("/board/")) return board(req, env, url);
+    if (url.pathname.startsWith("/rank/")) return rank(req, env, url);  // 놀이터 랭킹
     if (url.pathname.startsWith("/food/")) return food(req, env, url);
     if (url.pathname.startsWith("/vote/")) return voteTips(req, env, url);  // 빠진 투표 제보
     if (url.pathname.startsWith("/tweet/")) return tweets(req, env, url);

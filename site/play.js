@@ -44,7 +44,7 @@
   };
 
   // 화면 바꾸기: 목록 ↔ 게임 (#typing · #squish · #zoom · #match · #quiz)
-  const SEC = { typing: "gTyping", squish: "gSquish", zoom: "gZoom", match: "gMatch", quiz: "gQuiz" };
+  const SEC = { typing: "gTyping", squish: "gSquish", zoom: "gZoom", match: "gMatch", quiz: "gQuiz", gacha: "gGacha" };
   const show = (g) => {
     if (!SEC[g]) g = "";
     $("plHome").hidden = !!g;
@@ -65,90 +65,120 @@
 
   // ---------- ⌨️ 타자연습 ----------
   const Typing = (() => {
-    const MODES = ["member", "card", "song"];
-    let mode = store.get("ty_mode", "member"), nameLang = store.get("ty_lang", LANG === "ko" ? "ko" : "en");
-    let pool = [], cur = null, hit = 0, miss = 0, combo = 0, best = 0, chars = 0, endAt = 0, timer = null;
+    const MODES = ["member", "card", "cam"], CNTS = [10, 20, 30];
+    let mode = MODES.includes(store.get("ty_mode", "")) ? store.get("ty_mode", "") : "member", nameLang = store.get("ty_lang", LANG === "ko" ? "ko" : "en");
+    let cnt = CNTS.includes(store.get("ty_cnt", 0)) ? store.get("ty_cnt", 0) : 10;
+    let qs = [], qi = 0, total = 0, cur = null, hit = 0, miss = 0, combo = 0, best = 0, chars = 0, t0 = 0, timer = null;
     const norm = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[\s'’.\-·]/g, "");
     const nameOf = (m) => (nameLang === "ko" && m.ko ? m.ko : m.name);
-    const build = () => {
+    const pool = () => {
       const ms = (DATA.members || []).filter((m) => m.name);
       if (mode === "member") return ms.filter((m) => m.photo).map((m) => ({ word: nameOf(m), pic: m.photo }));
-      if (mode === "card") {
-        const by = Object.fromEntries(ms.map((m) => [m.name, m]));
-        return (DATA.photocards || []).filter((p) => by[p.member]).map((p) => ({ word: nameOf(by[p.member]), pic: p.src }));
-      }
-      const songs = [...new Set(((DATA.stream_playlist || {}).tracks || []).map((x) => x.song).filter(Boolean))];
-      return songs.map((s) => ({ word: s, emo: "🎵" }));
+      const by = Object.fromEntries(ms.map((m) => [m.name, m]));
+      if (mode === "card") return (DATA.photocards || []).filter((p) => by[p.member]).map((p) => ({ word: nameOf(by[p.member]), pic: p.src }));
+      // 직캠 썸네일: 멤버 한 명 직캠·페이스캠만
+      return ms.flatMap((m) => (m.fancams || []).filter((f) => f.id && f.member === m.name).map((f) => ({ word: nameOf(m), pic: `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/mqdefault.jpg`, wide: true })));
     };
+    // 멤버 사진 = 멤버 수만큼 한 번씩, 포카·직캠 = 고른 개수
+    const nOf = () => (mode === "member" ? ((DATA && DATA.members) || []).filter((m) => m.name && m.photo).length : cnt);
+    const key = () => (mode === "member" ? `member_${nameLang}` : `${mode}${cnt}_${nameLang}`);
+    // 모드 고르는 칸에 넣을 미리보기 사진 (최애 있으면 최애)
+    let thumbs = null;
+    const thumbOf = (m) => {
+      if (!DATA) return "";
+      if (!thumbs) {
+        const ms = (DATA.members || []).filter((x) => x.photo), bias = store.get("bias", ""), me = ms.find((x) => x.name === bias) || ms[0] || {};
+        const pc = (DATA.photocards || []).filter((x) => x.member === me.name), cam = (me.fancams || []).find((f) => f.id && f.member === me.name);
+        thumbs = { member: me.photo || "", card: (pickOne(pc) || pickOne(DATA.photocards || []) || {}).src || "", cam: cam ? `https://i.ytimg.com/vi/${encodeURIComponent(cam.id)}/mqdefault.jpg` : "" };
+      }
+      return thumbs[m];
+    };
+    const fmtS = (tenths) => (tenths / 10).toFixed(1);
     const chips = () => {
-      $("tyMode").replaceChildren(...MODES.map((m) => Object.assign(el("button", { type: "button", "aria-pressed": m === mode }, t("ty_mode_" + m)), {
+      if (!DATA) dataP.then(() => chips());
+      $("tyMode").replaceChildren(...MODES.map((m) => Object.assign(el("button", { type: "button", class: "ty-mt", "aria-pressed": m === mode },
+        el("span", { class: "ty-mt-img" + (m === "cam" ? " wide" : "") }, thumbOf(m) ? el("img", { src: thumbOf(m), alt: "", loading: "lazy" }) : null), el("span", {}, t("ty_mode_" + m))), {
         onclick: () => { mode = m; store.set("ty_mode", m); chips(); } })));
       $("tyLang").replaceChildren(...["ko", "en"].map((l) => Object.assign(el("button", { type: "button", "aria-pressed": l === nameLang }, t("ty_lang_" + l)), {
         onclick: () => { nameLang = l; store.set("ty_lang", l); chips(); } })));
-      $("tyLangBox").hidden = mode === "song";
-      const b = store.get("ty_best", {})[`${mode}_${mode === "song" ? "" : nameLang}`];
-      $("tyBestLine").textContent = b ? t("ty_best_line", { n: b }) : "";
+      $("tyCntBox").hidden = mode === "member";
+      $("tyCnt").replaceChildren(...CNTS.map((n) => Object.assign(el("button", { type: "button", "aria-pressed": n === cnt }, t("ty_cnt_n", { n })), {
+        onclick: () => { cnt = n; store.set("ty_cnt", n); chips(); } })));
+      $("tyStart").textContent = t("ty_start2", { n: nOf() || "" });
+      const b = store.get("ty_best2", {})[key()];
+      $("tyBestLine").textContent = b ? t("ty_best_time", { s: fmtS(b) }) : "";
+      Rank.box($("tyRank"), "typing." + key());
     };
     const next = () => {
-      if (!pool.length) pool = shuffle(build());
-      let c = pool.pop();
-      if (cur && c && c.word === cur.word && pool.length) { pool.unshift(c); c = pool.pop(); }  // 같은 글자 연속은 피함
-      cur = c;
-      const box = $("tyPicBox");
-      box.replaceChildren(cur.pic ? el("img", { class: "ty-pic", src: cur.pic, alt: "" }) : el("div", { class: "ty-pic song" }, cur.emo || "🎵"));
+      if (qi >= qs.length) return finish();
+      cur = qs[qi++];
+      $("tyN").textContent = `${hit}/${total}`;
+      $("tyBar").style.width = (hit / total) * 100 + "%";
+      $("tyPicBox").replaceChildren(el("img", { class: "ty-pic" + (cur.wide ? " wide" : ""), src: cur.pic, alt: "" }));
       $("tyIn").value = ""; paint();
+      if (qs[qi]) { const p = new Image(); p.src = qs[qi].pic; }  // 다음 사진 미리 받기
     };
     const paint = () => {
       const v = $("tyIn").value.normalize("NFC"), w = cur ? cur.word : "";
       let k = 0; while (k < v.length && k < w.length && v[k].toLowerCase() === w[k].toLowerCase()) k++;
       $("tyWord").replaceChildren(el("span", { class: "ok" }, w.slice(0, k)), el("span", { class: "rest" }, w.slice(k)));
     };
-    const hud = () => { $("tyHit").textContent = hit; $("tyCombo").textContent = combo; };
-    const tick = () => {
-      const left = Math.max(0, endAt - Date.now());
-      $("tyLeft").textContent = Math.ceil(left / 1000);
-      $("tyBar").style.width = (left / 600) + "%";
-      if (left <= 0) finish();
+    // 틀리거나 넘긴 문제는 남은 문제 사이 아무 데나 다시 넣음 (바로 다음은 피함)
+    const retry = () => {
+      if (!cur) return;
+      miss++; combo = 0; hud();
+      const rest = qs.length - qi, at = qi + (rest > 0 ? 1 + Math.floor(Math.random() * rest) : 0);
+      qs.splice(at, 0, cur);
+      next();
     };
+    const elapsed = () => Math.round((Date.now() - t0) / 100);  // 0.1초 단위
+    const hud = () => { $("tyCombo").textContent = combo; };
+    const tick = () => { $("tyLeft").textContent = fmtS(elapsed()); };
     const start = async () => {
       await dataP;
-      pool = shuffle(build());
-      if (pool.length < 3) { $("tyBestLine").textContent = t("ty_empty"); return; }
-      hit = 0; miss = 0; combo = 0; best = 0; chars = 0; cur = null;
+      let all = pool();
+      if (all.length < 3) { $("tyBestLine").textContent = t("ty_empty"); return; }
+      if (mode === "member") qs = shuffle(all);
+      else { shuffle(all); qs = []; for (let i = 0; qs.length < cnt && i < cnt * 3; i++) qs.push(all[i % all.length]); }  // 카드가 모자라면 다시 섞어 채움
+      hit = 0; miss = 0; combo = 0; best = 0; chars = 0; qi = 0; cur = null; total = qs.length;
       $("tySetup").hidden = true; $("tyRes").hidden = true; $("tyPlay").hidden = false;
-      hud(); next(); endAt = Date.now() + 60000; clearInterval(timer); timer = setInterval(tick, 200); tick();
+      hud(); next(); t0 = Date.now(); clearInterval(timer); timer = setInterval(tick, 100); tick();
       $("tyIn").focus();
       ev("act:play.typing_" + mode);
     };
     const correct = () => {
       hit++; combo++; best = Math.max(best, combo); chars += [...cur.word].length; hud();
-      const pop = el("span", { class: "ty-pop" }, combo >= 3 ? `+1 🔥${combo}` : "+1");
+      const pop = el("span", { class: "ty-pop" }, combo >= 3 ? `🔥${combo}` : "✓");
       const st = $("tyPlay").querySelector(".ty-stage"); st.style.position = "relative"; pop.style.left = "50%"; pop.style.top = "45%"; st.append(pop); setTimeout(() => pop.remove(), 650);
       next();
     };
     const finish = () => {
+      const tt = elapsed();
       clearInterval(timer); timer = null;
+      $("tyBar").style.width = "100%";
       $("tyPlay").hidden = true;
-      const key = `${mode}_${mode === "song" ? "" : nameLang}`, bests = store.get("ty_best", {}), isNew = hit > (bests[key] || 0);
-      if (isNew) { bests[key] = hit; store.set("ty_best", bests); }
+      const k = key(), bests = store.get("ty_best2", {}), isNew = hit > 0 && (!bests[k] || tt < bests[k]);
+      if (isNew) { bests[k] = tt; store.set("ty_best2", bests); }
       const acc = hit + miss ? Math.round((hit / (hit + miss)) * 100) : 0;
-      const share = () => {
-        const txt = t("ty_share", { n: hit, m: t("ty_mode_" + mode) }), url = "https://a2osoul-tracker.com/play.html#typing";
-        if (navigator.share) navigator.share({ text: txt, url }).catch(() => {});
-        else window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url) + "&hashtags=A2OSOUL", "_blank", "noopener");
-      };
-      $("tyRes").replaceChildren(
-        el("div", { class: "ty-score" }, el("div", {}, String(hit), el("small", {}, t("ty_hit")))),
-        isNew && hit ? el("b", {}, "🎉 " + t("ty_newbest")) : el("p", { class: "muted small" }, t("ty_best_line", { n: bests[key] || 0 })),
+      const cpm = tt ? Math.round(chars / (tt / 600)) : 0;
+      const label = mode === "member" ? t("ty_mode_member") : `${t("ty_mode_" + mode)} ${t("ty_cnt_n", { n: cnt })}`;
+      const share = () => shareTxt(t("ty_share2", { m: label, n: total, s: fmtS(tt) }), "typing");
+      const rkSlot = el("div", { class: "rk-sub" });
+      $("tyRes").replaceChildren(...[
+        el("div", { class: "ty-score" }, el("div", {}, fmtS(tt), el("small", {}, t("ty_time")))),
+        isNew ? el("b", {}, "🎉 " + t("ty_newbest")) : el("p", { class: "muted small" }, bests[k] ? t("ty_best_time", { s: fmtS(bests[k]) }) : ""),
         el("div", { class: "ty-stats" },
           el("div", {}, el("b", {}, `${acc}%`), t("ty_acc")),
-          el("div", {}, el("b", {}, String(best)), t("ty_maxcombo")),
-          el("div", {}, el("b", {}, String(chars)), t("ty_chars"))),
+          el("div", {}, el("b", {}, String(cpm)), t("ty_cpm")),
+          el("div", {}, el("b", {}, String(best)), t("ty_maxcombo"))),
+        miss ? el("p", { class: "muted small" }, t("ty_missed", { n: miss })) : null,
         el("div", { class: "ty-acts" },
           Object.assign(el("button", { type: "button", class: "go" }, t("ty_again")), { onclick: start }),
           Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_change")), { onclick: () => { $("tyRes").hidden = true; $("tySetup").hidden = false; chips(); } }),
-          Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_shareb")), { onclick: share })));
+          Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_shareb")), { onclick: share })),
+        rkSlot].filter(Boolean));
       $("tyRes").hidden = false;
+      Rank.after(rkSlot, "typing." + k, tt);
     };
     let wired = false;
     const setup = () => {
@@ -163,9 +193,9 @@
         if (e.key !== "Enter" || e.isComposing) return;
         e.preventDefault();
         if (cur && norm(inp.value) === norm(cur.word)) return correct();
-        if (inp.value) { miss++; combo = 0; hud(); inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); }
+        if (inp.value) { inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); setTimeout(retry, 220); }  // 틀린 답 확정 → 뒤에 다시
       });
-      $("tySkip").addEventListener("click", () => { miss++; combo = 0; hud(); next(); inp.focus(); });
+      $("tySkip").addEventListener("click", () => { retry(); inp.focus(); });
     };
     const stop = () => {  // 하는 중이거나 결과 화면이면 설정 화면으로 (기록은 안 남김) → true
       if ($("tyPlay").hidden && $("tyRes").hidden) return false;
@@ -467,7 +497,7 @@
     if (navigator.share) navigator.share({ text: txt, url }).catch(() => {});
     else window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url) + "&hashtags=A2OSOUL", "_blank", "noopener");
   };
-  const result = (box, { big, unit, isNew, bestLine, stats = [], again, change, share }) => {
+  const result = (box, { big, unit, isNew, bestLine, stats = [], again, change, share, rank }) => {
     box.replaceChildren(...[
       el("div", { class: "ty-score" }, el("div", {}, big, el("small", {}, unit))),
       isNew ? el("b", {}, "🎉 " + t("ty_newbest")) : el("p", { class: "muted small" }, bestLine),
@@ -475,8 +505,10 @@
       el("div", { class: "ty-acts" },
         Object.assign(el("button", { type: "button", class: "go" }, t("ty_again")), { onclick: again }),
         change ? Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_change")), { onclick: change }) : null,
-        Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_shareb")), { onclick: share }))].filter(Boolean));
+        Object.assign(el("button", { type: "button", class: "ghost" }, t("ty_shareb")), { onclick: share })),
+      rank ? rank[0] : null].filter(Boolean));
     box.hidden = false;
+    if (rank) Rank.after(...rank);
   };
   const choiceBtns = (box, labels, onPick) => {
     const bs = labels.map((l, i) => Object.assign(el("button", { type: "button", class: "pl-ch" }, l), { onclick: () => onPick(i, bs) }));
@@ -484,6 +516,82 @@
     return bs;
   };
   const mark = (bs, ans, picked) => { bs.forEach((b, i) => { b.disabled = true; if (i === ans) b.classList.add("ok"); else if (i === picked) b.classList.add("bad"); }); };
+
+  // ---------- 🏆 랭킹 (워커 /rank/* — 이번 주 KST 월요일 0시 초기화 · 역대 최고, 사람당 제일 좋은 기록) ----------
+  const Rank = (() => {
+    const API = "https://push.a2osoul-tracker.com";
+    const dev = (() => { try { let d = JSON.parse(localStorage.getItem("dev")); if (!d) { d = crypto.getRandomValues(new Uint32Array(4)).join("-"); localStorage.setItem("dev", JSON.stringify(d)); } return d; } catch (_) { return "x"; } })();
+    const api = async (path, body) => {
+      const tok = window.GAUTH ? window.GAUTH.get() : "";
+      const r = await fetch(API + path, { method: body ? "POST" : "GET", body: body ? JSON.stringify(body) : undefined,
+        headers: { "Content-Type": "application/json", "X-Device": dev, ...(tok ? { Authorization: "Bearer " + tok } : {}) } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || String(r.status));
+      return j;
+    };
+    const fmt = (game, sc) => game.startsWith("typing") ? t("rk_sec", { s: (sc / 10).toFixed(1) }) : game.startsWith("match") ? t("rk_match", { m: Math.floor(sc / 10000), s: sc % 10000 }) : game === "quiz" ? `${sc}/10` : game === "zoom" ? t("rk_pts", { n: sc }) : t("rk_cnt", { n: sc });
+    const cd = (ms) => {
+      const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), hh = String(Math.floor(s / 3600) % 24).padStart(2, "0"), mm = String(Math.floor(s / 60) % 60).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
+      return t("rk_reset", { t: (d ? t("rk_day", { n: d }) + " " : "") + `${hh}:${mm}:${ss}` });
+    };
+    setInterval(() => document.querySelectorAll(".rk-cd[data-at]").forEach((n) => { n.textContent = cd(Number(n.dataset.at) - Date.now()); }), 1000);
+    let scope = store.get("rk_scope", "week");
+    const box = (host, game) => {
+      if (!host) return;
+      host.dataset.game = game;
+      const load = async () => {
+        const tabs = el("div", { class: "chips rk-tabs" }, ["week", "all"].map((k) => Object.assign(el("button", { type: "button", "aria-pressed": k === scope }, t("rk_" + k)), { onclick: () => { scope = k; store.set("rk_scope", k); load(); } })));
+        const head = el("div", { class: "rk-head" }, el("b", {}, "🏆 " + t("rk_title")), tabs);
+        host.replaceChildren(el("div", { class: "rk" }, head, el("p", { class: "rk-empty" }, t("rk_loading"))));
+        let j;
+        try { j = await api(`/rank/top?game=${encodeURIComponent(game)}&scope=${scope}`); } catch (_) { host.querySelector(".rk-empty").textContent = t("rk_err"); return; }
+        if (host.dataset.game !== game) return;  // 그사이 모드 바뀜
+        const top = j.top || [];
+        const pod = top.length ? el("div", { class: "rk-pod" }, [1, 0, 2].map((i) => {
+          const r = top[i];
+          return r ? el("div", { class: `rk-p rk-p${i + 1}${r.me ? " me" : ""}` }, el("span", { class: "rk-nick" }, r.nick), el("div", { class: "rk-step" }, el("i", {}, String(i + 1)), el("b", {}, fmt(game, r.score)))) : el("div", { class: `rk-p rk-p${i + 1} none` });
+        })) : el("p", { class: "rk-empty" }, t("rk_empty"));
+        let shown = 10;
+        const list = el("ol", { class: "rk-list", start: "4" });
+        const drawList = () => {
+          list.replaceChildren(...top.slice(3, shown).map((r) => el("li", { class: r.me ? "me" : "" }, el("span", { class: "rk-nick" }, r.nick), el("b", {}, fmt(game, r.score)))));
+          more.hidden = top.length <= shown;
+        };
+        const more = Object.assign(el("button", { type: "button", class: "ghost rk-more" }, t("rk_more")), { onclick: () => { shown = 20; drawList(); } });
+        drawList();
+        const my = el("div", { class: "rk-my" },
+          el("span", {}, j.my ? t("rk_my", { r: j.my.rank, s: fmt(game, j.my.score) }) : t("rk_my_none")),
+          scope === "week" ? el("span", { class: "rk-cd", "data-at": String(j.reset) }, cd(j.reset - Date.now())) : el("span", {}, t("rk_of", { n: j.total || 0 })));
+        host.replaceChildren(el("div", { class: "rk" }, head, pod, list, more, my));
+      };
+      load();
+    };
+    // 결과 화면: 닉네임 있으면 바로 등록, 없으면 닉네임 받기
+    const after = (slot, game, score) => {
+      const send = async (nick) => {
+        slot.replaceChildren(el("p", { class: "muted small" }, t("rk_loading")));
+        try {
+          await api("/rank/submit", { game, score, nick });
+          store.set("pl_nick", nick);
+          const j = await api(`/rank/top?game=${encodeURIComponent(game)}&scope=week`);
+          slot.replaceChildren(el("p", { class: "rk-done" }, t("rk_done", { r: j.my ? j.my.rank : "-" }), " ",
+            Object.assign(el("button", { type: "button", class: "linkish" }, t("rk_change")), { onclick: ask })));
+          ev("act:play.rank_" + game.split(".")[0]);
+        } catch (e) { ask(e.message); }
+      };
+      const ask = (err) => {
+        const inp = el("input", { class: "rk-in", maxlength: "12", placeholder: t("rk_nick_ph"), value: store.get("pl_nick", ""), autocomplete: "nickname" });
+        const go = () => { const v = inp.value.trim(); if (v) send(v); else inp.focus(); };
+        inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } });
+        slot.replaceChildren(el("div", { class: "rk-join" }, inp, Object.assign(el("button", { type: "button", class: "go" }, t("rk_join")), { onclick: go })),
+          el("p", { class: "muted small" }, typeof err === "string" && err ? err : t("rk_join_d")));
+      };
+      const nick = store.get("pl_nick", "");
+      if (!(score > 0) && !game.startsWith("match")) { slot.replaceChildren(); return; }
+      if (nick) send(nick); else ask();
+    };
+    return { box, after };
+  })();
 
   // ---------- 🔍 누구게? (크게 확대된 사진 조각 → 점점 넓게) ----------
   const Zoom = (() => {
@@ -541,9 +649,9 @@
       const best = store.get("zm_best", 0), isNew = score > best;
       if (isNew) store.set("zm_best", score);
       result($("zmRes"), { big: String(score), unit: t("g_pts"), isNew: isNew && score > 0, bestLine: t("g_best", { n: Math.max(best, score) }),
-        stats: [[`${hits}/${qs.length}`, t("ty_hit")]], again: start, share: () => shareTxt(t("zm_share", { n: score }), "zoom") });
+        stats: [[`${hits}/${qs.length}`, t("ty_hit")]], again: start, share: () => shareTxt(t("zm_share", { n: score }), "zoom"), rank: [el("div", { class: "rk-sub" }), "zoom", score] });
     };
-    const setup = () => { if (!$("zmPlay").hidden || !$("zmRes").hidden) return; $("zmSetup").hidden = false; const b = store.get("zm_best", 0); $("zmBest").textContent = b ? t("g_best", { n: b }) : ""; };
+    const setup = () => { if (!$("zmPlay").hidden || !$("zmRes").hidden) return; $("zmSetup").hidden = false; Rank.box($("zmRank"), "zoom"); const b = store.get("zm_best", 0); $("zmBest").textContent = b ? t("g_best", { n: b }) : ""; };
     const stop = () => { if ($("zmPlay").hidden && $("zmRes").hidden) return false; run++; cur = null; cancelAnimationFrame(rafZ); $("zmPlay").hidden = true; $("zmRes").hidden = true; setup(); return true; };
     $("zmStart").addEventListener("click", start);
     return { setup, stop };
@@ -557,6 +665,7 @@
       $("mtLv").replaceChildren(...Object.keys(LV).map((k) => Object.assign(el("button", { type: "button", "aria-pressed": k === lv }, t("mt_lv_" + k)), { onclick: () => { lv = k; store.set("mt_lv", k); chips(); } })));
       const b = store.get("mt_best", {})[lv];
       $("mtBest").textContent = b ? t("mt_best", { m: b.m, s: b.s }) : "";
+      Rank.box($("mtRank"), "match." + lv);
     };
     const pickCards = (n) => {
       const all = (DATA.photocards || []).filter((p) => p.src);
@@ -614,7 +723,7 @@
       result($("mtRes"), { big: String(moves), unit: t("mt_moves"), isNew, bestLine: t("mt_best", { m: all[lv].m, s: all[lv].s }),
         stats: [[s + "s", t("mt_time")], [t("mt_lv_" + lv), t("mt_lv")]],
         again: start, change: () => { $("mtRes").hidden = true; $("mtSetup").hidden = false; chips(); },
-        share: () => shareTxt(t("mt_share", { l: t("mt_lv_" + lv), m: moves, s }), "match") });
+        share: () => shareTxt(t("mt_share", { l: t("mt_lv_" + lv), m: moves, s }), "match"), rank: [el("div", { class: "rk-sub" }), "match." + lv, moves * 10000 + Math.min(9999, s)] });
     };
     const setup = () => { chips(); if (!$("mtPlay").hidden || !$("mtRes").hidden) return; $("mtSetup").hidden = false; };
     const stop = () => { if ($("mtPlay").hidden && $("mtRes").hidden) return false; clearInterval(timer); timer = null; $("mtPlay").hidden = true; $("mtRes").hidden = true; $("mtSetup").hidden = false; chips(); return true; };
@@ -711,15 +820,111 @@
       const best = store.get("qz_best", 0), isNew = hits > best;
       if (isNew) store.set("qz_best", hits);
       result($("qzRes"), { big: `${hits}/${qs.length}`, unit: t("ty_hit"), isNew: isNew && hits > 0, bestLine: t("qz_best", { n: Math.max(best, hits) }), again: start,
-        share: () => shareTxt(t("qz_share", { n: hits, m: qs.length }), "quiz") });
+        share: () => shareTxt(t("qz_share", { n: hits, m: qs.length }), "quiz"), rank: qs.length === 10 ? [el("div", { class: "rk-sub" }), "quiz", hits] : null });
     };
-    const setup = () => { if (!$("qzPlay").hidden || !$("qzRes").hidden) return; $("qzSetup").hidden = false; const b = store.get("qz_best", 0); $("qzBest").textContent = b ? t("qz_best", { n: b }) : ""; };
+    const setup = () => { if (!$("qzPlay").hidden || !$("qzRes").hidden) return; $("qzSetup").hidden = false; Rank.box($("qzRank"), "quiz"); const b = store.get("qz_best", 0); $("qzBest").textContent = b ? t("qz_best", { n: b }) : ""; };
     const stop = () => { if ($("qzPlay").hidden && $("qzRes").hidden) return false; run++; $("qzPlay").hidden = true; $("qzRes").hidden = true; setup(); return true; };
     $("qzStart").addEventListener("click", start);
     return { setup, stop };
   })();
 
-  const GAMES = { typing: Typing, squish: Squish, zoom: Zoom, match: Match, quiz: Quiz };
+  // ---------- 🎁 포카 뽑기 (하루 3번 · 한 번에 3장 · 이 기기 도감) ----------
+  const Gacha = (() => {
+    const PER_DAY = 3, PER_PACK = 3;
+    const kday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    let col = store.get("gc_col", {}), filt = null, pack = [];
+    // 실제로 가진 카드 = 사이트 '내 포카'에 체크한 것 (이 기기 pc_have + 로그인했으면 서버 /pc/mine) — 💜로 같이 보여 줌, 뽑기 기록과는 따로
+    const pid = (x) => `${x.version}|${x.label}|${x.member}`;
+    let own = new Set(store.get("pc_have", []));
+    const loadOwn = async () => {
+      const tok = window.GAUTH ? window.GAUTH.get() : "";
+      if (!tok) return;
+      try {
+        const r = await fetch("https://push.a2osoul-tracker.com/pc/mine", { headers: { Authorization: "Bearer " + tok } });
+        if (r.ok) { const j = await r.json(); (j.ids || []).forEach((k) => own.add(k)); drawBook(); }
+      } catch (_) { /* 이 기기 것만 */ }
+    };
+    const left = () => { const u = store.get("gc_day", {}); return u.d === kday() ? Math.max(0, PER_DAY - u.n) : PER_DAY; };
+    const use = () => { const u = store.get("gc_day", {}); store.set("gc_day", { d: kday(), n: (u.d === kday() ? u.n : 0) + 1 }); };
+    const cards = () => (DATA.photocards || []).filter((p) => p.src && p.member);
+    const members = () => (DATA.members || []).filter((m) => m.photo);
+    const drawTop = () => {
+      const all = cards(), have = all.filter((p) => col[p.src]).length, n = left();
+      $("gcLeft").textContent = n ? t("gc_left", { n }) : t("gc_none");
+      $("gcOpen").disabled = !n;
+      $("gcProg").textContent = t("gc_prog", { n: have, m: all.length });
+      $("gcBar").style.width = (all.length ? (have / all.length) * 100 : 0) + "%";
+    };
+    const drawBook = () => {
+      const all = cards(), ms = members();
+      if (filt == null) { const bias = store.get("bias", ""); filt = ms.some((m) => m.name === bias) ? bias : (ms[0] || {}).name || ""; }
+      $("gcWho").replaceChildren(...ms.map((m) => {
+        const mine = all.filter((p) => p.member === m.name), got = mine.filter((p) => col[p.src]).length, real = mine.filter((p) => own.has(pid(p))).length;
+        return Object.assign(el("button", { type: "button", "aria-pressed": m.name === filt }, el("img", { src: m.photo, alt: "" }), `${memName(m)} ${got}/${mine.length}` + (real ? ` · 💜${real}` : "")), { onclick: () => { filt = m.name; drawBook(); } });
+      }));
+      const list = all.filter((p) => p.member === filt);
+      $("gcBook").replaceChildren(...list.map((p) => col[p.src]
+        ? el("div", { class: "gc-c" }, el("img", { src: p.src, alt: `${p.member} ${p.label || ""}`, loading: "lazy" }), col[p.src] > 1 ? el("span", { class: "gc-x" }, "×" + col[p.src]) : null, own.has(pid(p)) ? el("span", { class: "gc-own", title: t("gc_own") }, "💜") : null, el("small", {}, p.label || p.version || ""))
+        : el("div", { class: "gc-c lock" }, el("span", {}, "?"), own.has(pid(p)) ? el("span", { class: "gc-own", title: t("gc_own") }, "💜") : null, el("small", {}, p.label || p.version || ""))));
+      const ownAll = all.filter((p) => own.has(pid(p))).length;
+      $("gcOwn").textContent = ownAll ? t("gc_own_line", { n: ownAll, m: all.length }) : t("gc_own_none");
+    };
+    const open = async () => {
+      await dataP;
+      const all = cards();
+      if (!left() || all.length < PER_PACK) return;
+      use();
+      pack = Array.from({ length: PER_PACK }, () => all[Math.floor(Math.random() * all.length)]);
+      await Promise.all(pack.map((c) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = c.src; })));
+      const isNew = pack.map((c) => !col[c.src]);
+      pack.forEach((c) => { col[c.src] = (col[c.src] || 0) + 1; });
+      store.set("gc_col", col);
+      ev("act:play.gacha_open");
+      const by = Object.fromEntries(members().map((m) => [m.name, m]));
+      let flipped = 0;
+      const done = () => {
+        $("gcActs").hidden = false; $("gcAll").hidden = true; drawTop(); drawBook();
+        const nNew = isNew.filter(Boolean).length;
+        $("gcMsg").textContent = nNew ? t("gc_new_n", { n: nNew }) : t("gc_dup");
+      };
+      const row = pack.map((c, i) => {
+        const b = el("button", { type: "button", class: "mt-card gc-card", "aria-label": "?" },
+          el("div", { class: "in" }, el("div", { class: "bk" }, "A2O", el("small", {}, "SOUL")), el("img", { class: "fr", src: c.src, alt: "" })),
+          isNew[i] ? el("span", { class: "gc-new" }, "NEW") : null);
+        b.onclick = () => {
+          if (b.classList.contains("on")) return;
+          b.classList.add("on"); b.setAttribute("aria-label", c.member);
+          b.append(el("span", { class: "gc-name" }, by[c.member] ? memName(by[c.member]) : c.member));
+          if (++flipped === pack.length) setTimeout(done, 400);
+        };
+        return b;
+      });
+      $("gcPack").hidden = true; $("gcActs").hidden = true; $("gcMsg").textContent = t("gc_tap");
+      $("gcRow").replaceChildren(...row); $("gcRow").hidden = false; $("gcAll").hidden = false;
+      $("gcAll").onclick = () => row.forEach((b, i) => setTimeout(() => b.click(), i * 180));
+    };
+    const again = () => { $("gcAll").hidden = true; $("gcRow").hidden = true; $("gcActs").hidden = true; $("gcPack").hidden = false; $("gcMsg").textContent = ""; drawTop(); };
+    const share = () => {
+      const all = cards(), have = all.filter((p) => col[p.src]).length;
+      shareTxt(t("gc_share", { n: have, m: all.length }), "gacha");
+    };
+    let wired = false;
+    const setup = async () => {
+      if (!wired) {
+        wired = true;
+        $("gcOpen").addEventListener("click", () => { $("gcPack").classList.add("rip"); setTimeout(() => { $("gcPack").classList.remove("rip"); open(); }, 450); });
+        $("gcAgain").addEventListener("click", again);
+        $("gcShare").addEventListener("click", share);
+      }
+      await dataP;
+      if ($("gcRow").hidden) again();
+      own = new Set(store.get("pc_have", []));
+      drawTop(); drawBook(); loadOwn();
+    };
+    return { setup, stop: () => { if ($("gcRow").hidden) return false; again(); return true; } };
+  })();
+
+  const GAMES = { typing: Typing, squish: Squish, zoom: Zoom, match: Match, quiz: Quiz, gacha: Gacha };
   const h = location.hash.slice(1);
   if (GAMES[h]) show(h);
 })();

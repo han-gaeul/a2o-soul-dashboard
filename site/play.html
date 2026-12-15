@@ -30,6 +30,7 @@
   .pl-card span.d { padding: 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
   .pl-game { display: grid; gap: 14px; }
   .pl-game[hidden] { display: none; }
+  .pl > *, .pl-game > * { min-width: 0; }
   .pl-top { display: flex; align-items: center; gap: 8px; }
   .pl-top h2 { margin: 0; font-size: 21px; flex: 1; }
   .pl-backbtn { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 26px; line-height: 1; padding: 0 0 3px; cursor: pointer; }
@@ -47,7 +48,12 @@
   .ty-hud { width: 100%; display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: var(--muted); }
   .ty-hud b { color: var(--text); font-variant-numeric: tabular-nums; }
   .ty-pic { width: 168px; aspect-ratio: 3/4; border-radius: 16px; object-fit: cover; background: var(--chip); box-shadow: 0 8px 24px rgba(60, 30, 150, .18); }
-  .ty-pic.song { display: grid; place-items: center; font-size: 64px; aspect-ratio: 1; width: 140px; }
+  .ty-pic.wide { width: 280px; aspect-ratio: 16/9; }
+  #tyMode { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #tyMode .ty-mt { display: grid; gap: 6px; justify-items: center; padding: 8px 8px 9px; border-radius: 16px; font-weight: 700; }
+  .ty-mt-img { width: 100%; aspect-ratio: 1; border-radius: 11px; overflow: hidden; background: var(--card); display: grid; place-items: center; }
+  .ty-mt-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+  .ty-mt-img.wide img { object-position: 50% 30%; }
   .ty-word { font-size: 34px; font-weight: 900; letter-spacing: 1px; min-height: 44px; text-align: center; }
   .ty-word .ok { color: var(--accent); } .ty-word .rest { color: color-mix(in srgb, var(--text) 25%, transparent); }
   .ty-in { width: 100%; max-width: 360px; font: inherit; font-size: 20px; text-align: center; padding: 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--text); }
@@ -102,6 +108,71 @@
   .mt-card .bk small { display: block; font-size: 10px; letter-spacing: 2px; opacity: .85; }
   .mt-card .fr { width: 100%; height: 100%; object-fit: cover; transform: rotateY(180deg); background: var(--chip); }
   .mt-card.got .fr { box-shadow: 0 0 0 3px #30a46c; }
+  /* 랭킹 */
+  .rk { display: grid; gap: 10px; padding: 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); }
+  .rk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .rk-head b { font-size: 16px; }
+  .rk-tabs button { padding: 5px 11px !important; font-size: 13px !important; }
+  .rk-empty { margin: 6px 0; color: var(--muted); font-size: 13.5px; text-align: center; }
+  .rk-pod { display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: 8px; padding: 14px 6px 0; border-radius: 16px; background: linear-gradient(180deg, #f5f1ff, #fff0f6); }
+  @media (prefers-color-scheme: dark) { .rk-pod { background: linear-gradient(180deg, #221d33, #2c1f2a); } }
+  .rk-p { display: grid; justify-items: center; gap: 6px; min-width: 0; }
+  .rk-nick { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 13.5px; }
+  .rk-p .rk-nick { padding: 4px 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); }
+  .rk-step { width: 100%; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 10px 4px; border-radius: 12px 12px 0 0; background: var(--card); border: 1px solid var(--line); border-bottom: 0; }
+  .rk-p1 .rk-step { min-height: 96px; } .rk-p2 .rk-step { min-height: 74px; } .rk-p3 .rk-step { min-height: 60px; }
+  .rk-step i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 14px; color: #fff; }
+  .rk-p1 i { background: #f5b301; } .rk-p2 i { background: #a3acb9; } .rk-p3 i { background: #c98250; }
+  .rk-step b { font-size: 15px; color: var(--accent); font-variant-numeric: tabular-nums; text-align: center; }
+  .rk-p1 .rk-step b { font-size: 18px; }
+  .rk-p.me .rk-nick { border-color: var(--accent); color: var(--accent); }
+  .rk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: rk 3; }
+  .rk-list li { counter-increment: rk; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--chip); font-size: 14px; }
+  .rk-list li::before { content: counter(rk); width: 24px; flex: none; text-align: center; font-weight: 800; color: var(--muted); }
+  .rk-list li .rk-nick { flex: 1; }
+  .rk-list li b { font-variant-numeric: tabular-nums; }
+  .rk-list li.me { outline: 2px solid var(--accent); }
+  .rk-more { justify-self: center; }
+  .rk-more[hidden] { display: none; }
+  .rk-my { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+  .rk-cd { font-variant-numeric: tabular-nums; }
+  .rk-sub { width: 100%; display: grid; gap: 6px; justify-items: center; }
+  .rk-join { display: flex; gap: 6px; width: 100%; max-width: 360px; }
+  .rk-in { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--text); }
+  .rk-in:focus { outline: none; border-color: var(--accent); }
+  .rk-join .go { width: auto; font-size: 15px; padding: 10px 16px; }
+  .rk-done { margin: 0; font-weight: 700; }
+  .linkish { font: inherit; font-size: 13px; background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
+  /* 포카 뽑기 */
+  .gc-top { display: grid; gap: 8px; }
+  .gc-prog { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .gc-stage { min-width: 0; display: grid; gap: 14px; justify-items: center; padding: 20px 14px; border-radius: 20px; background: linear-gradient(180deg, #f5f1ff, #fff0f6); min-height: 300px; align-content: center; }
+  @media (prefers-color-scheme: dark) { .gc-stage { background: linear-gradient(180deg, #221d33, #2c1f2a); } }
+  .gc-pack { display: grid; justify-items: center; gap: 12px; }
+  .gc-pack[hidden] { display: none; }
+  .gc-album { width: 150px; aspect-ratio: 3/4; border-radius: 14px; display: grid; place-content: center; text-align: center; color: #fff; font-weight: 900; font-size: 22px; line-height: 1.15; background: linear-gradient(145deg, #8b6cff, #6c4cf5 50%, #e86bb0); box-shadow: 0 12px 28px rgba(108, 76, 245, .35), inset 0 0 0 4px rgba(255, 255, 255, .3); }
+  .gc-album small { font-size: 11px; letter-spacing: 3px; opacity: .85; }
+  .gc-pack.rip .gc-album { animation: gcRip .45s ease-in forwards; }
+  @keyframes gcRip { 30% { transform: rotate(-4deg) scale(1.05); } 60% { transform: rotate(4deg) scale(1.08); } to { transform: scale(1.3); opacity: 0; } }
+  .gc-pack .go { width: 220px; }
+  .gc-pack .go:disabled { opacity: .5; cursor: default; }
+  .gc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 360px; }
+  .gc-row[hidden] { display: none; }
+  .gc-card { position: relative; }
+  .gc-new { position: absolute; top: -8px; right: -6px; z-index: 2; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 99px; background: #e5484d; color: #fff; opacity: 0; transition: opacity .2s .3s; }
+  .gc-card.on .gc-new { opacity: 1; }
+  .gc-name { position: absolute; left: 50%; bottom: -24px; transform: translateX(-50%); white-space: nowrap; font-weight: 800; font-size: 13px; }
+  .gc-msg { min-height: 20px; margin-top: 18px; font-weight: 700; text-align: center; }
+  .gc-acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .gc-acts[hidden] { display: none; }
+  .gc-book { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .gc-c { position: relative; display: grid; gap: 3px; min-width: 0; }
+  .gc-c img, .gc-c > span:first-child { width: 100%; aspect-ratio: 55/85; border-radius: 9px; object-fit: cover; background: var(--chip); }
+  .gc-c.lock > span:first-child { display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--muted); border: 2px dashed var(--line); background: none; }
+  .gc-c small { font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+  .gc-info { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--chip); font-size: 13px; color: var(--muted); }
+  .gc-own { position: absolute; top: 3px; left: 4px; font-size: 14px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+  .gc-x { position: absolute; top: 4px; right: 4px; font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 99px; background: rgba(0, 0, 0, .6); color: #fff; }
   .pl-note { font-size: 12px; color: var(--muted); margin: 0; }
 </style>
 </head>
@@ -114,11 +185,12 @@
   </header>
 
   <section class="pl-cards" id="plHome">
-    <button type="button" class="pl-card" data-go="typing"><div class="art">⌨️<span class="tag">NEW</span></div><b data-pl="ty_title">타자연습</b><span class="d" data-pl="ty_desc">멤버 사진·포카 보고 이름 빨리 치기</span></button>
+    <button type="button" class="pl-card" data-go="typing"><div class="art">⌨️<span class="tag">NEW</span></div><b data-pl="ty_title">타자연습</b><span class="d" data-pl="ty_desc">멤버 사진·포카·직캠 썸네일 보고 이름 빨리 치기</span></button>
     <button type="button" class="pl-card" data-go="squish"><div class="art">🫧<span class="tag">NEW</span></div><b data-pl="sq_title">말랑이</b><span class="d" data-pl="sq_desc">잡고 쭉 늘린 채로 오래 버티기 · 숨은 반응 찾기</span></button>
     <button type="button" class="pl-card" data-go="zoom"><div class="art">🔍<span class="tag">NEW</span></div><b data-pl="zm_title">누구게?</b><span class="d" data-pl="zm_desc">확대된 사진 조각 보고 어떤 멤버인지 맞히기</span></button>
     <button type="button" class="pl-card" data-go="match"><div class="art">🃏<span class="tag">NEW</span></div><b data-pl="mt_title">포카 짝 맞추기</b><span class="d" data-pl="mt_desc">뒤집힌 포카에서 같은 카드 두 장 찾기</span></button>
     <button type="button" class="pl-card" data-go="quiz"><div class="art">❓<span class="tag">NEW</span></div><b data-pl="qz_title">에투소 퀴즈</b><span class="d" data-pl="qz_desc">생일·MBTI·포카 등 공식 정보로 푸는 퀴즈</span></button>
+    <button type="button" class="pl-card" data-go="gacha"><div class="art">🎁<span class="tag">NEW</span></div><b data-pl="gc_title">포카 뽑기</b><span class="d" data-pl="gc_desc">하루 3번 가상 앨범 까기 · 3장씩 뽑아서 포카 도감 채우기</span></button>
     <a class="pl-card" href="./?src=play#members"><div class="art">🪞</div><b data-pl="pl_like">나와 닮은 멤버 찾기</b><span class="d" data-pl="pl_like_d">질문 5개로 나와 닮은 멤버 알아보기</span></a>
   </section>
 
@@ -128,13 +200,15 @@
     <div id="tySetup" class="pl-game">
       <div><div class="lbl" data-pl="ty_mode">무엇을 칠까요</div><div class="chips" id="tyMode"></div></div>
       <div id="tyLangBox"><div class="lbl" data-pl="ty_lang">이름 글자</div><div class="chips" id="tyLang"></div></div>
-      <button type="button" class="go" id="tyStart" data-pl="ty_start">시작 (60초)</button>
-      <p class="pl-note" id="tyBestLine"></p>
+      <div id="tyCntBox"><div class="lbl" data-pl="ty_cnt">몇 문제</div><div class="chips" id="tyCnt"></div></div>
+      <button type="button" class="go" id="tyStart">시작</button>
+      <p class="pl-note"><span data-pl="ty_rule">다 맞혀야 끝나요. 틀린 답을 확정(Enter)하거나 넘긴 문제는 섞여서 뒤에 다시 나와요.</span> <span id="tyBestLine"></span></p>
+      <div id="tyRank"></div>
     </div>
     <div id="tyPlay" hidden>
       <div class="ty-stage">
-        <div class="ty-bar"><span id="tyBar" style="width:100%"></span></div>
-        <div class="ty-hud"><span><span data-pl="ty_hit">맞힘</span> <b id="tyHit">0</b></span><span><span data-pl="ty_combo">콤보</span> <b id="tyCombo">0</b></span><span><b id="tyLeft">60</b>s</span></div>
+        <div class="ty-bar"><span id="tyBar" style="width:0%"></span></div>
+        <div class="ty-hud"><span><b id="tyN">1/15</b></span><span><span data-pl="ty_combo">콤보</span> <b id="tyCombo">0</b></span><span>⏱ <b id="tyLeft">0.0</b>s</span></div>
         <div id="tyPicBox"></div>
         <div class="ty-word" id="tyWord"></div>
         <input class="ty-in" id="tyIn" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">
@@ -166,6 +240,7 @@
       <p class="sub" data-pl="zm_how">사진이 점점 넓게 보여요. 빨리 맞힐수록 점수가 높아요. (10문제)</p>
       <button type="button" class="go" id="zmStart" data-pl="g_start">시작</button>
       <p class="pl-note" id="zmBest"></p>
+      <div id="zmRank"></div>
     </div>
     <div id="zmPlay" hidden>
       <div class="ty-stage">
@@ -186,6 +261,7 @@
       <div><div class="lbl" data-pl="mt_lv">난이도</div><div class="chips" id="mtLv"></div></div>
       <button type="button" class="go" id="mtStart" data-pl="g_start">시작</button>
       <p class="pl-note" id="mtBest"></p>
+      <div id="mtRank"></div>
     </div>
     <div id="mtPlay" hidden>
       <div class="ty-stage">
@@ -203,6 +279,7 @@
       <p class="sub" data-pl="qz_how">공식 정보로 만든 10문제예요.</p>
       <button type="button" class="go" id="qzStart" data-pl="g_start">시작</button>
       <p class="pl-note" id="qzBest"></p>
+      <div id="qzRank"></div>
     </div>
     <div id="qzPlay" hidden>
       <div class="ty-stage">
@@ -215,8 +292,29 @@
     </div>
     <div id="qzRes" class="ty-res" hidden></div>
   </section>
+  <!-- 포카 뽑기 -->
+  <section class="pl-game" id="gGacha" hidden>
+    <div class="pl-top"><button type="button" class="pl-backbtn" data-back aria-label="뒤로">‹</button><h2 data-pl="gc_title">포카 뽑기</h2></div>
+    <p class="gc-info" data-pl="gc_info">게임 안에서 뽑는 가상 카드예요. 실제로 가진 카드와는 따로 저장돼요.</p>
+    <div class="gc-top">
+      <div class="gc-prog"><span id="gcProg"></span><span id="gcLeft"></span></div>
+      <div class="ty-bar"><span id="gcBar" style="width:0%"></span></div>
+    </div>
+    <div class="gc-stage">
+      <div class="gc-pack" id="gcPack"><div class="gc-album">A2O<br>SOUL<small>PHOTOCARD</small></div><button type="button" class="go" id="gcOpen" data-pl="gc_open">앨범 까기</button></div>
+      <div class="gc-row" id="gcRow" hidden></div>
+      <div class="gc-msg" id="gcMsg"></div>
+      <div class="gc-acts" id="gcActs" hidden><button type="button" class="go" id="gcAgain" style="width:auto" data-pl="gc_again">한 번 더</button><button type="button" class="ghost" id="gcShare" data-pl="ty_shareb">결과 공유</button></div>
+      <button type="button" class="ghost" id="gcAll" data-pl="gc_all" hidden>모두 뒤집기</button>
+    </div>
+    <div><div class="lbl" data-pl="gc_book">포카 도감</div><div class="chips sq-who" id="gcWho"></div></div>
+    <p class="pl-note" id="gcOwn"></p>
+    <div class="gc-book" id="gcBook"></div>
+    <p class="pl-note" data-pl="gc_note">하루 3번(한국 시간 0시에 다시 생겨요) · 기록은 이 기기에만 남아요.</p>
+  </section>
 </main>
 <script src="i18n.js"></script>
+<script src="gauth.js"></script>
 <script src="play.js"></script>
 </body>
 </html>
