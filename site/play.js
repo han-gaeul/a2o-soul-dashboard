@@ -169,13 +169,15 @@
   })();
 
   // ---------- 🫧 말랑이 (멤버 사진 볼 늘리기) ----------
-  // 사진을 격자(메시)로 나눠 그리고, 잡은 곳 둘레 꼭짓점만 끌어당김 → 놓으면 통통 튀며 돌아옴 (사진은 사이트에 있는 공식 프로필 사진)
+  // 사진은 그대로 두고, 잡은 곳 둘레(볼 크기)만 잘게 나눈 격자로 다시 그려서 그 부분만 쭉 늘어남 → 놓으면 통통 튀며 돌아옴
   const Squish = (() => {
     const R = ["tap", "dbl", "hold3", "hold10", "hold30", "hold60", "far", "up", "tickle", "shake"];
     const BLOB = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f4efff"/><stop offset="1" stop-color="#cbbcff"/></radialGradient></defs><rect width="300" height="400" fill="#fbf8ff"/><path d="M150 70 C 166 70 170 86 160 94 C 214 100 256 144 256 196 C 256 244 210 300 150 300 C 90 300 44 244 44 196 C 44 144 86 100 140 94 C 130 86 134 70 150 70 Z" fill="url(#g)" stroke="#6c4cf5" stroke-width="5"/><ellipse cx="98" cy="214" rx="17" ry="10" fill="#ffb3cf"/><ellipse cx="202" cy="214" rx="17" ry="10" fill="#ffb3cf"/><ellipse cx="116" cy="186" rx="9" ry="12" fill="#2d1f7a"/><ellipse cx="184" cy="186" rx="9" ry="12" fill="#2d1f7a"/><path d="M138 218 Q150 228 162 218" fill="none" stroke="#2d1f7a" stroke-width="4" stroke-linecap="round"/></svg>');
-    const GX = 14, GY = 18, W = 600, H = 800;
+    const W = 600, H = 800;
+    const SIG = 34;       // 늘어나는 범위 (볼 하나 크기)
+    const MAXD = 160;     // 최대로 늘어나는 거리
     let found = store.get("sq_found", []), bests = store.get("sq_bests", {}), who = "", img = null;
-    let cv, ctx, P = [], V = [], grab = null, down = false, t0 = 0, raf = 0, lastTap = 0, taps = [], flips = [], lastX = 0, sayT = 0, holdSaid = new Set(), pid = null;
+    let cv, ctx, g = null, d = [0, 0], v = [0, 0], down = false, t0 = 0, raf = 0, lastTap = 0, taps = [], flips = [], lastX = 0, sayT = 0, holdSaid = new Set(), pid = null;
     const say = (k) => {
       const s = $("sqSay"); s.textContent = t("sq_r_" + k); s.hidden = false; clearTimeout(sayT); sayT = setTimeout(() => { s.hidden = true; }, 2000);
       if (!found.includes(k)) { found.push(k); store.set("sq_found", found); drawFound(); ev("act:play.sq_" + k); }
@@ -186,48 +188,43 @@
       const b = bests[who || "blob"];
       $("sqBest").textContent = b ? t("sq_best", { s: b.toFixed(1) }) : "";
     };
-    const reset = () => { P = []; V = []; for (let j = 0; j <= GY; j++) for (let i = 0; i <= GX; i++) { P.push([i * W / GX, j * H / GY, 0, 0]); V.push([0, 0]); } };
-    // 삼각형 하나: 원본 사진의 세 점 → 화면의 세 점 (아핀 변환 + 그 삼각형만 잘라 그림)
-    const tri = (s0, s1, s2, d0, d1, d2) => {
-      const [x0, y0] = s0, [x1, y1] = s1, [x2, y2] = s2, [u0, v0] = d0, [u1, v1] = d1, [u2, v2] = d2;
-      const den = x0 * (y2 - y1) - x1 * y2 + x2 * y1 + (x1 - x2) * y0;
-      if (!den) return;
-      const a = -(y0 * (u2 - u1) - y1 * u2 + y2 * u1 + (y1 - y2) * u0) / den, b = (y1 * v2 + y0 * (v1 - v2) - y2 * v1 + (y2 - y1) * v0) / den;
-      const c = (x0 * (u2 - u1) - x1 * u2 + x2 * u1 + (x1 - x2) * u0) / den, d = -(x1 * v2 + x0 * (v1 - v2) - x2 * v1 + (x2 - x1) * v0) / den;
-      const e = (x0 * (y2 * u1 - y1 * u2) + y0 * (x1 * u2 - x2 * u1) + (x2 * y1 - x1 * y2) * u0) / den, f = (x0 * (y2 * v1 - y1 * v2) + y0 * (x1 * v2 - x2 * v1) + (x2 * y1 - x1 * y2) * v0) / den;
-      // 이음새가 안 보이게 삼각형을 아주 조금 키워서 자름
-      const cx = (u0 + u1 + u2) / 3, cy = (v0 + v1 + v2) / 3, g = (x, y) => [x + (x - cx) * 0.02, y + (y - cy) * 0.02];
-      ctx.save(); ctx.beginPath(); ctx.moveTo(...g(u0, v0)); ctx.lineTo(...g(u1, v1)); ctx.lineTo(...g(u2, v2)); ctx.closePath(); ctx.clip();
-      ctx.setTransform(a, b, c, d, e, f); ctx.drawImage(img, 0, 0, W, H); ctx.restore();
+    // 잡은 점 g에서 손가락 위치 g+d까지 '찹쌀떡처럼' 늘어나게: 화면 점 q마다 원본에서 어디를 가져올지 계산 (뒤집힘·가시 없음)
+    //   q를 g→g+d 선분에 비춘 위치 t(0~1), 그 점에서 떨어진 거리 r → 원본 = q - d·t·e^(-r²/2σ²)
+    let SRC = null;  // 원본 사진 픽셀 (W×H)
+    const loadSrc = () => {
+      const oc = document.createElement("canvas"); oc.width = W; oc.height = H;
+      const o = oc.getContext("2d"); o.drawImage(img, 0, 0, W, H);
+      try { SRC = o.getImageData(0, 0, W, H).data; } catch (_) { SRC = null; }
     };
     const render = () => {
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
       if (!img || !img.complete) return;
-      const at = (i, j) => P[j * (GX + 1) + i], src = (i, j) => [i * W / GX, j * H / GY], dst = (i, j) => { const p = at(i, j); return [p[0] + p[2], p[1] + p[3]]; };
-      for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) {
-        tri(src(i, j), src(i + 1, j), src(i, j + 1), dst(i, j), dst(i + 1, j), dst(i, j + 1));
-        tri(src(i + 1, j), src(i + 1, j + 1), src(i, j + 1), dst(i + 1, j), dst(i + 1, j + 1), dst(i, j + 1));
+      ctx.drawImage(img, 0, 0, W, H);
+      const dl = Math.hypot(d[0], d[1]);
+      if (!g || dl < 0.5 || !SRC) return;
+      const pad = SIG * 3.2;
+      const x0 = Math.max(0, Math.floor(Math.min(g.x, g.x + d[0]) - pad)), x1 = Math.min(W, Math.ceil(Math.max(g.x, g.x + d[0]) + pad));
+      const y0 = Math.max(0, Math.floor(Math.min(g.y, g.y + d[1]) - pad)), y1 = Math.min(H, Math.ceil(Math.max(g.y, g.y + d[1]) + pad));
+      const pw = x1 - x0, ph = y1 - y0;
+      if (pw <= 0 || ph <= 0) return;
+      const out = ctx.createImageData(pw, ph), o = out.data, dd = d[0] * d[0] + d[1] * d[1], k2 = 1 / (2 * SIG * SIG);
+      for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
+        const qx = x0 + x, qy = y0 + y;
+        let tt = ((qx - g.x) * d[0] + (qy - g.y) * d[1]) / dd; tt = tt < 0 ? 0 : tt > 1 ? 1 : tt;
+        const rx = qx - (g.x + d[0] * tt), ry = qy - (g.y + d[1] * tt), f = tt * Math.exp(-(rx * rx + ry * ry) * k2);
+        let sx = qx - d[0] * f, sy = qy - d[1] * f;
+        sx = sx < 0 ? 0 : sx > W - 1.001 ? W - 1.001 : sx; sy = sy < 0 ? 0 : sy > H - 1.001 ? H - 1.001 : sy;
+        const ix = sx | 0, iy = sy | 0, fx = sx - ix, fy = sy - iy, i00 = (iy * W + ix) * 4, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4, oi = (y * pw + x) * 4;
+        for (let c = 0; c < 4; c++) o[oi + c] = (SRC[i00 + c] * (1 - fx) + SRC[i10 + c] * fx) * (1 - fy) + (SRC[i01 + c] * (1 - fx) + SRC[i11 + c] * fx) * fy;
       }
+      ctx.putImageData(out, x0, y0);
     };
     const toCv = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
-    // 잡은 점에서 가까운 꼭짓점일수록 많이 끌려옴 (가우스), 가장자리는 덜
-    const pull = (dx, dy) => {
-      const R2 = 2 * 120 * 120;
-      for (let k = 0; k < P.length; k++) {
-        const w = grab.w[k]; P[k][2] = dx * w; P[k][3] = dy * w; V[k][0] = 0; V[k][1] = 0;
-      }
-      return R2;
-    };
     const springLoop = () => {
-      let moving = 0;
-      for (let k = 0; k < P.length; k++) {
-        const p = P[k], v = V[k];
-        v[0] = (v[0] - p[2] * 0.22) * 0.8; v[1] = (v[1] - p[3] * 0.22) * 0.8; p[2] += v[0]; p[3] += v[1];
-        moving += Math.abs(p[2]) + Math.abs(p[3]) + Math.abs(v[0]) + Math.abs(v[1]);
-      }
+      v[0] = (v[0] - d[0] * 0.2) * 0.82; v[1] = (v[1] - d[1] * 0.2) * 0.82; d[0] += v[0]; d[1] += v[1];
       render();
-      if (moving > 0.5 && !down) raf = requestAnimationFrame(springLoop);
-      else if (!down) { for (const p of P) { p[2] = 0; p[3] = 0; } render(); }
+      if (!down && Math.abs(d[0]) + Math.abs(d[1]) + Math.abs(v[0]) + Math.abs(v[1]) > 0.4) raf = requestAnimationFrame(springLoop);
+      else if (!down) { d = [0, 0]; render(); }
     };
     const holdLoop = () => {
       if (!down) return;
@@ -241,9 +238,8 @@
       if (down) return;
       cancelAnimationFrame(raf);
       const [x, y] = toCv(e);
-      // 놓기 전 늘어난 상태에서 다시 잡아도 자연스럽게: 지금 모양을 바탕으로 잡음
-      const w = P.map((p) => Math.exp(-(((p[0] + p[2]) - x) ** 2 + ((p[1] + p[3]) - y) ** 2) / (2 * 110 * 110)) * Math.min(1, Math.min(p[0], W - p[0], p[1], H - p[1]) / 60 + 0.15));
-      grab = { x, y, w, base: P.map((p) => [p[2], p[3]]) };
+      g = { x, y };
+      d = [0, 0]; v = [0, 0]; render();
       down = true; t0 = Date.now(); holdSaid = new Set(); pid = e.pointerId;
       cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
       const now = Date.now();
@@ -255,13 +251,12 @@
     const onMove = (e) => {
       if (!down || (pid != null && e.pointerId !== pid)) return;
       const [x, y] = toCv(e);
-      let dx = x - grab.x, dy = y - grab.y;
-      const len = Math.hypot(dx, dy), max = 260;  // 너무 멀리는 못 늘림 (끝으로 갈수록 덜 늘어남)
-      if (len > 1) { const k = (max * Math.tanh(len / max)) / len; dx *= k; dy *= k; }
-      for (let i = 0; i < P.length; i++) { P[i][2] = grab.base[i][0] * (1 - grab.w[i]) + dx * grab.w[i] + grab.base[i][0] * grab.w[i] * 0; P[i][3] = grab.base[i][1] * (1 - grab.w[i]) + dy * grab.w[i]; }
-      render();
-      if (Math.hypot(dx, dy) > 200) say("far");
-      if (dy < -170) say("up");
+      let dx = x - g.x, dy = y - g.y;
+      const len = Math.hypot(dx, dy);
+      if (len > 1) { const k = (MAXD * Math.tanh(len / MAXD)) / len; dx *= k; dy *= k; }  // 멀리 갈수록 덜 늘어남
+      d = [dx, dy]; render();
+      if (Math.hypot(dx, dy) > MAXD * 0.85) say("far");
+      if (dy < -MAXD * 0.75) say("up");
       const sign = Math.sign(x - lastX);
       if (sign && Math.abs(x - lastX) > 10) { const now = Date.now(); if (!flips.length || flips[flips.length - 1].s !== sign) flips.push({ s: sign, at: now }); flips = flips.filter((f) => now - f.at < 1200); if (flips.length >= 6) { say("shake"); flips = []; } }
       lastX = x;
@@ -269,7 +264,7 @@
     const onUp = (e) => {
       if (!down || (e && pid != null && e.pointerId !== pid)) return;
       down = false; pid = null;
-      const s = (Date.now() - t0) / 1000, moved = P.some((p) => Math.abs(p[2]) + Math.abs(p[3]) > 8);
+      const s = (Date.now() - t0) / 1000, moved = Math.hypot(d[0], d[1]) > 8;
       if (s < 0.25 && !moved) say("tap");
       const key = who || "blob";
       if (s >= 1 && s > (bests[key] || 0)) { bests[key] = Math.round(s * 10) / 10; store.set("sq_bests", bests); }
@@ -279,7 +274,8 @@
       who = name; store.set("sq_who", name);
       await dataP;
       const m = (DATA.members || []).find((x) => x.name === name);
-      img = new Image(); img.onload = () => { reset(); render(); }; img.src = m && m.photo ? m.photo : BLOB;
+      g = null; d = [0, 0];
+      img = new Image(); img.onload = () => { loadSrc(); render(); }; img.src = m && m.photo ? m.photo : BLOB;
       $("sqWho").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.who === (name || ""))));
       drawFound();
       if (name) ev("act:play.sq_m_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 20));
