@@ -1,0 +1,22 @@
+name: tmp-fetch
+on:
+  push:
+    branches: [tmp-fetch-pc]
+    paths: [".github/workflows/tmp-fetch.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: tmp-fetch-pc }
+      - run: |
+          mkdir -p tmpfetch
+          i=0
+          for id in HZlH6eyaYAAp0mw HZlH6exaQAEvSOO HZlH6e2bQAAVLVI HZlH6e0bIAASAkI HZlH8CDbQAAC0Ch HZlH8CCbAAAjhCD HZlH8CFasAENPQ5 HZlH8CAaUAAr7Bn HZlH9eebUAAG7Yh HZlH9ena8AApstw HZlH9eda4AETj7K HZlH9ejaMAAK3P0 HZlH-1_bAAAMuFp HZlH-1-bIAAePMV HZlH-1UbgAAP0H_ HZlH-2AasAA0iVA HZlHgYya8AM1ica; do
+            i=$((i+1)); curl -sfL "https://pbs.twimg.com/media/$id?format=jpg&name=orig" -o "tmpfetch/$(printf %02d $i)_$id.jpg" || echo "fail $id"
+          done
+          ls -la tmpfetch
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add tmpfetch && git commit -m "tmp fetch" && git push
