@@ -168,42 +168,70 @@
     return { setup };
   })();
 
-  // ---------- 🫧 말랑이 ----------
+  // ---------- 🫧 말랑이 (멤버 사진 볼 늘리기) ----------
+  // 사진은 그대로 두고, 잡은 곳 둘레(볼 크기)만 잘게 나눈 격자로 다시 그려서 그 부분만 쭉 늘어남 → 놓으면 통통 튀며 돌아옴
   const Squish = (() => {
-    // 숨은 반응 10개 (찾은 건 이 기기에 저장)
     const R = ["tap", "dbl", "hold3", "hold10", "hold30", "hold60", "far", "up", "tickle", "shake"];
-    let found = store.get("sq_found", []), bestHold = store.get("sq_best", 0);
-    let blob, stage, down = false, sx = 0, sy = 0, dx = 0, dy = 0, t0 = 0, raf = 0, vx = 0, vy = 0, lastTap = 0, taps = [], dirFlips = [], lastDx = 0, sayT = 0;
-    const say = (k, unlock = true) => {
-      const s = $("sqSay"); s.textContent = t("sq_r_" + k); s.hidden = false; clearTimeout(sayT); sayT = setTimeout(() => { s.hidden = true; }, 2200);
-      if (unlock && !found.includes(k)) { found.push(k); store.set("sq_found", found); drawFound(); ev("act:play.sq_" + k); }
+    const BLOB = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f4efff"/><stop offset="1" stop-color="#cbbcff"/></radialGradient></defs><rect width="300" height="400" fill="#fbf8ff"/><path d="M150 70 C 166 70 170 86 160 94 C 214 100 256 144 256 196 C 256 244 210 300 150 300 C 90 300 44 244 44 196 C 44 144 86 100 140 94 C 130 86 134 70 150 70 Z" fill="url(#g)" stroke="#6c4cf5" stroke-width="5"/><ellipse cx="98" cy="214" rx="17" ry="10" fill="#ffb3cf"/><ellipse cx="202" cy="214" rx="17" ry="10" fill="#ffb3cf"/><ellipse cx="116" cy="186" rx="9" ry="12" fill="#2d1f7a"/><ellipse cx="184" cy="186" rx="9" ry="12" fill="#2d1f7a"/><path d="M138 218 Q150 228 162 218" fill="none" stroke="#2d1f7a" stroke-width="4" stroke-linecap="round"/></svg>');
+    const W = 600, H = 750;  // 멤버 프로필 사진 비율(4:5)
+    const SIG = 52;       // 늘어나는 범위 (볼 하나 크기)
+    const MAXD = 85;     // 최대로 늘어나는 거리
+    let curPhoto = "";
+    let found = store.get("sq_found", []), bests = store.get("sq_bests", {}), who = "", img = null;
+    let cv, ctx, g = null, d = [0, 0], v = [0, 0], down = false, t0 = 0, raf = 0, lastTap = 0, taps = [], flips = [], lastX = 0, sayT = 0, holdSaid = new Set(), pid = null;
+    const say = (k) => {
+      const s = $("sqSay"); s.textContent = t("sq_r_" + k); s.hidden = false; clearTimeout(sayT); sayT = setTimeout(() => { s.hidden = true; }, 2000);
+      if (!found.includes(k)) { found.push(k); store.set("sq_found", found); drawFound(); ev("act:play.sq_" + k); }
     };
     const drawFound = () => {
       $("sqFoundH").textContent = t("sq_found", { n: found.length, m: R.length });
       $("sqFound").replaceChildren(...R.map((k) => el("div", { class: found.includes(k) ? "" : "lock" }, found.includes(k) ? t("sq_n_" + k) : "?")));
-      $("sqBest").textContent = bestHold ? t("sq_best", { s: bestHold.toFixed(1) }) : "";
+      const b = bests[who || "blob"];
+      $("sqBest").textContent = b ? t("sq_best", { s: b.toFixed(1) }) : "";
     };
-    const face = (stretch) => {  // 늘어날수록 눈을 질끈, 많이 늘어나면 입을 벌림
-      const eyes = $("sqEyes").children;
-      for (const e of eyes) e.setAttribute("ry", stretch > 1.45 ? 2 : stretch > 1.2 ? 5 : 8);
-      $("sqMouth").setAttribute("d", stretch > 1.45 ? "M76 100 Q85 114 94 100 Q85 104 76 100" : "M78 98 Q85 104 92 98");
+    // 잡은 점 g에서 손가락 위치 g+d까지 '찹쌀떡처럼' 늘어나게: 화면 점 q마다 원본에서 어디를 가져올지 계산 (뒤집힘·가시 없음)
+    //   q를 g→g+d 선분에 비춘 위치 t(0~1), 그 점에서 떨어진 거리 r → 원본 = q - d·t·e^(-r²/2σ²)
+    let SRC = null;  // 원본 사진 픽셀 (W×H)
+    const loadSrc = () => {
+      const oc = document.createElement("canvas"); oc.width = W; oc.height = H;
+      const o = oc.getContext("2d"); o.drawImage(img, 0, 0, W, H);
+      try { SRC = o.getImageData(0, 0, W, H).data; } catch (_) { SRC = null; }
     };
-    const apply = (x, y) => {
-      const len = Math.hypot(x, y), ang = Math.atan2(y, x) * 180 / Math.PI;
-      const st = 1 + Math.min(len, 170) / 170, sq = 1 / Math.sqrt(st);
-      blob.style.transform = `translate(${x / 2}px, ${y / 2}px) rotate(${ang}deg) scale(${st}, ${sq}) rotate(${-ang}deg)`;
-      face(st);
-      return st;
+    const render = () => {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+      if (!img || !img.complete) return;
+      ctx.drawImage(img, 0, 0, W, H);
+      const dl = Math.hypot(d[0], d[1]);  // eslint-disable-line no-unused-vars
+      if (!g || dl < 0.5 || !SRC) return;
+      const pad = g.sig * 3.4;
+      const x0 = Math.max(0, Math.floor(Math.min(g.x, g.x + d[0]) - pad)), x1 = Math.min(W, Math.ceil(Math.max(g.x, g.x + d[0]) + pad));
+      const y0 = Math.max(0, Math.floor(Math.min(g.y, g.y + d[1]) - pad)), y1 = Math.min(H, Math.ceil(Math.max(g.y, g.y + d[1]) + pad));
+      const pw = x1 - x0, ph = y1 - y0;
+      if (pw <= 0 || ph <= 0) return;
+      const out = ctx.createImageData(pw, ph), o = out.data, k2 = 1 / (2 * g.sig * g.sig);
+      for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
+        const qx = x0 + x, qy = y0 + y;
+        // 잡은 점 둘레를 손가락 쪽으로 부드럽게 끌어당김 (앞으로 미는 변형을 거꾸로 풀어서 — 3번 반복하면 충분히 맞음)
+        let px = qx, py = qy, f = 0;
+        for (let it = 0; it < 5; it++) {
+          const rx = px - g.x, ry = py - g.y;
+          f = Math.exp(-(rx * rx + ry * ry) * k2);
+          if (g.nose) { const nd = Math.hypot(px - g.nose[0], py - g.nose[1]), t2 = (nd - g.np) / g.np; f *= t2 <= 0 ? 0 : t2 >= 1 ? 1 : t2 * t2 * (3 - 2 * t2); }  // 코·입 가운데는 안 움직이게
+          px = qx - d[0] * f; py = qy - d[1] * f;
+        }
+        let sx = qx - d[0] * f, sy = qy - d[1] * f;
+        sx = sx < 0 ? 0 : sx > W - 1.001 ? W - 1.001 : sx; sy = sy < 0 ? 0 : sy > H - 1.001 ? H - 1.001 : sy;
+        const ix = sx | 0, iy = sy | 0, fx = sx - ix, fy = sy - iy, i00 = (iy * W + ix) * 4, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4, oi = (y * pw + x) * 4;
+        for (let c = 0; c < 4; c++) o[oi + c] = (SRC[i00 + c] * (1 - fx) + SRC[i10 + c] * fx) * (1 - fy) + (SRC[i01 + c] * (1 - fx) + SRC[i11 + c] * fx) * fy;
+      }
+      ctx.putImageData(out, x0, y0);
     };
-    const spring = () => {  // 놓으면 통통 튀며 돌아옴
-      cancelAnimationFrame(raf);
-      const step = () => {
-        vx = (vx - dx * 0.18) * 0.82; vy = (vy - dy * 0.18) * 0.82; dx += vx; dy += vy;
-        apply(dx, dy);
-        if (Math.abs(dx) + Math.abs(dy) + Math.abs(vx) + Math.abs(vy) > 0.4) raf = requestAnimationFrame(step);
-        else { dx = dy = 0; blob.style.transform = ""; face(1); }
-      };
-      raf = requestAnimationFrame(step);
+    const toCv = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+    const springLoop = () => {
+      v[0] = (v[0] - d[0] * 0.2) * 0.82; v[1] = (v[1] - d[1] * 0.2) * 0.82; d[0] += v[0]; d[1] += v[1];
+      render();
+      if (!down && Math.abs(d[0]) + Math.abs(d[1]) + Math.abs(v[0]) + Math.abs(v[1]) > 0.4) raf = requestAnimationFrame(springLoop);
+      else if (!down) { d = [0, 0]; render(); }
     };
     const holdLoop = () => {
       if (!down) return;
@@ -212,47 +240,80 @@
       for (const [k, sec] of [["hold3", 3], ["hold10", 10], ["hold30", 30], ["hold60", 60]]) if (s >= sec && !holdSaid.has(k)) { holdSaid.add(k); say(k); }
       requestAnimationFrame(holdLoop);
     };
-    let holdSaid = new Set();
     const onDown = (e) => {
       e.preventDefault();
-      down = true; cancelAnimationFrame(raf); vx = vy = 0;
-      sx = e.clientX - dx; sy = e.clientY - dy; t0 = Date.now(); holdSaid = new Set();
-      blob.setPointerCapture && blob.setPointerCapture(e.pointerId);
+      if (down) return;
+      cancelAnimationFrame(raf);
+      const [x, y] = toCv(e);
+      // 멤버 사진이면 가까운 볼로 붙잡음 (볼 위치는 수집기가 얼굴 인식으로 미리 계산 — data/cheeks.json → members[].cheek)
+      const ck = ((DATA.members || []).find((m) => m.photo === curPhoto) || {}).cheek;
+      if (ck) {
+        const pts = ck.c.map(([cx, cy]) => [cx * W, cy * H]), near = pts.sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0];
+        const E = ck.e * W;
+        // 범위는 조금 넓게, 최대로 늘어나는 거리는 범위보다 짧게 → 한 점이 길게 번져 밋밋한 빈 면이 생기지 않음
+        g = { x: near[0], y: near[1], sig: E * 0.36, max: E * 0.36 * 1.1, nose: [ck.n[0] * W, ck.n[1] * H], np: E * 0.42 };
+      } else g = { x, y, sig: SIG, max: MAXD };
+      d = [0, 0]; v = [0, 0]; render();
+      down = true; t0 = Date.now(); holdSaid = new Set(); pid = e.pointerId;
+      cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
       const now = Date.now();
       if (now - lastTap < 300) say("dbl");
-      lastTap = now;
-      taps = taps.filter((x) => now - x < 3000); taps.push(now);
+      lastTap = now; taps = taps.filter((x0) => now - x0 < 3000); taps.push(now);
       if (taps.length >= 10) { say("tickle"); taps = []; }
-      holdLoop();
+      lastX = x; holdLoop();
     };
     const onMove = (e) => {
-      if (!down) return;
-      dx = e.clientX - sx; dy = e.clientY - sy;
-      const st = apply(dx, dy);
-      if (st > 1.9) say("far");
-      if (dy < -140) say("up");
-      const sign = Math.sign(dx - lastDx);  // 좌우로 빠르게 흔들기
-      if (sign && Math.abs(dx - lastDx) > 6) { const now = Date.now(); if (dirFlips.length && dirFlips[dirFlips.length - 1].s !== sign) dirFlips.push({ s: sign, at: now }); else if (!dirFlips.length) dirFlips.push({ s: sign, at: now }); dirFlips = dirFlips.filter((f) => now - f.at < 1200); if (dirFlips.length >= 6) { say("shake"); dirFlips = []; } }
-      lastDx = dx;
+      if (!down || (pid != null && e.pointerId !== pid)) return;
+      const [x, y] = toCv(e);
+      let dx = x - g.x, dy = y - g.y;
+      const len = Math.hypot(dx, dy);
+      if (len > 1) { const k = (g.max * Math.tanh(len / g.max)) / len; dx *= k; dy *= k; }  // 멀리 갈수록 덜 늘어남
+      d = [dx, dy]; render();
+      if (Math.hypot(dx, dy) > g.max * 0.85) say("far");
+      if (dy < -g.max * 0.75) say("up");
+      const sign = Math.sign(x - lastX);
+      if (sign && Math.abs(x - lastX) > 10) { const now = Date.now(); if (!flips.length || flips[flips.length - 1].s !== sign) flips.push({ s: sign, at: now }); flips = flips.filter((f) => now - f.at < 1200); if (flips.length >= 6) { say("shake"); flips = []; } }
+      lastX = x;
     };
-    const onUp = () => {
-      if (!down) return;
-      down = false;
-      const s = (Date.now() - t0) / 1000;
-      if (s < 0.25 && Math.hypot(dx, dy) < 8) say("tap");
-      if (s > bestHold && s >= 1) { bestHold = Math.round(s * 10) / 10; store.set("sq_best", bestHold); }
+    const onUp = (e) => {
+      if (!down || (e && pid != null && e.pointerId !== pid)) return;
+      down = false; pid = null;
+      const s = (Date.now() - t0) / 1000, moved = Math.hypot(d[0], d[1]) > 8;
+      if (s < 0.25 && !moved) say("tap");
+      const key = who || "blob";
+      if (s >= 1 && s > (bests[key] || 0)) { bests[key] = Math.round(s * 10) / 10; store.set("sq_bests", bests); }
+      drawFound(); raf = requestAnimationFrame(springLoop);
+    };
+    const pick = async (name) => {
+      who = name; store.set("sq_who", name);
+      await dataP;
+      const m = (DATA.members || []).find((x) => x.name === name);
+      g = null; d = [0, 0];
+      curPhoto = m && m.photo ? m.photo : "";
+      img = new Image(); img.onload = () => { loadSrc(); render(); }; img.src = curPhoto || BLOB;
+      $("sqWho").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.who === (name || ""))));
       drawFound();
-      spring();
+      if (name) ev("act:play.sq_m_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 20));
     };
     let ready = false;
-    const init = () => {
+    const init = async () => {
+      if (!ready) {
+        ready = true;
+        cv = $("sqCv"); ctx = cv.getContext("2d");
+        cv.addEventListener("pointerdown", onDown);
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
+        await dataP;
+        const ms = (DATA.members || []).filter((m) => m.photo);
+        $("sqWho").replaceChildren(...ms.map((m) => Object.assign(el("button", { type: "button", "data-who": m.name }, el("img", { src: m.photo, alt: "" }), m.name), { onclick: () => pick(m.name) })),
+          Object.assign(el("button", { type: "button", "data-who": "" }, "🫧 " + t("sq_blob")), { onclick: () => pick("") }));
+        const bias = store.get("bias", ""), saved = store.get("sq_who", null);
+        const first = saved !== null && (saved === "" || ms.some((m) => m.name === saved)) ? saved : (ms.some((m) => m.name === bias) ? bias : (ms[0] || {}).name || "");
+        await pick(first);
+        $("sqWho").querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: "center", block: "nearest" });
+      }
       drawFound();
-      if (ready) return; ready = true;
-      blob = $("sqBlob"); stage = $("sqStage");
-      blob.addEventListener("pointerdown", onDown);
-      window.addEventListener("pointermove", onMove);
-      window.addEventListener("pointerup", onUp);
-      window.addEventListener("pointercancel", onUp);
     };
     return { init };
   })();
