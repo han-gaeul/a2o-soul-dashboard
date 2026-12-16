@@ -1852,6 +1852,9 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 .pl-back-link { display: inline-block; margin: 4px 0 10px; font-weight: 800; color: var(--accent); text-decoration: none; }
 
 /* 앨범 — 커버 + 정보 (멜론 앨범 목록 느낌) */
+#albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+button.album { font: inherit; color: inherit; text-align: left; background: var(--card); cursor: pointer; width: 100%; }
+button.album:hover { border-color: var(--accent); }
 .album .al-head { display: grid; grid-template-columns: 132px 1fr; gap: 14px; align-items: center; }
 .album .al-cover { width: 132px; height: 132px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #fff; display: block; }
 .album .al-ph { display: grid; place-items: center; font-size: 40px; color: var(--accent); background: linear-gradient(135deg, var(--chip), #fff); }
@@ -1861,3 +1864,8 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 .album .al-artist { color: var(--accent); font-weight: 700; font-size: 14px; }
 .album .al-focus { font-size: 13px; color: var(--muted, #6b6b80); }
 @media (max-width: 480px) { .album .al-head { grid-template-columns: 104px 1fr; } .album .al-cover { width: 104px; height: 104px; } }
+dialog.al-dlg { width: min(560px, calc(100vw - 32px)); }
+.album-detail { border: 0; padding: 0; gap: 12px; }
+.album .al-cover.al-big { width: 180px; height: 180px; }
+.album-detail .al-head { grid-template-columns: 180px 1fr; }
+@media (max-width: 480px) { .album .al-cover.al-big { width: 120px; height: 120px; } .album-detail .al-head { grid-template-columns: 120px 1fr; } }
