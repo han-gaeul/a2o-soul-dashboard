@@ -1579,3 +1579,8 @@ window.shareIcons = (root) => {
   const V = {"ko": "🃏 새 포토카드 (최애를 고르면 최애 카드만 · 아니면 저녁 7시에 모아서)", "en": "🃏 New photocards (only your bias's if you picked one · otherwise a daily roundup at 7pm KST)", "ja": "🃏 新しいトレカ（推しを選ぶと推しのカードだけ・選ばないと毎日19時にまとめて）", "zh": "🃏 新小卡（选了本命只推本命的卡 · 否则每天19点汇总）", "es": "🃏 Photocards nuevas (solo de tu bias si eliges uno · si no, resumen diario 19:00 KST)", "id": "🃏 Photocard baru (hanya bias kamu jika sudah dipilih · kalau tidak, rangkuman tiap 19:00 KST)", "th": "🃏 การ์ดใหม่ (เลือกเมนแล้วจะแจ้งแค่การ์ดเมน · ไม่เลือกจะสรุปทุกวัน 19:00 KST)", "pt": "🃏 Photocards novas (só do seu bias se escolher um · senão, resumo diário às 19h KST)", "fil": "🃏 Bagong photocard (bias mo lang kung may pinili ka · kung wala, buod araw-araw 7pm KST)", "vi": "🃏 Photocard mới (chỉ của bias nếu bạn đã chọn · nếu không, tổng hợp mỗi ngày lúc 19:00 KST)"};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].push_t_pc = v;
 })();
+// 💜 친밀도 — 가장 친한 멤버
+(() => {
+  const V = {"ko": "가장 친한 멤버", "en": "Closest member", "ja": "いちばん仲良しのメンバー", "zh": "最亲密的成员", "es": "Miembro más cercano", "id": "Member terdekat", "th": "เมมเบอร์ที่สนิทที่สุด", "pt": "Membro mais próximo", "fil": "Pinakamalapit na member", "vi": "Thành viên thân nhất"};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].aff_best = v;
+})();

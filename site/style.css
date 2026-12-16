@@ -1906,3 +1906,4 @@ button.news-item:hover { background: var(--chip); }
   .pc-bylabel .pc-lblgroup .pc-grid { grid-template-columns: repeat(8, minmax(0, 112px)); }
   .pc-bylabel .pc-lblgroup .pc-grid > :nth-child(8) { grid-column-start: 1; }
 }
+.aff-best { color: var(--accent, #6c4cf5); font-weight: 800; }

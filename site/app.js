@@ -3305,6 +3305,45 @@ if ("serviceWorker" in navigator) {
       sc.onload = () => ok(window.Kakao); sc.onerror = () => { kakaoQ = null; no(new Error("kakao")); };
       document.head.append(sc);
     }).then((K) => { if (!K.isInitialized()) K.init("27fda6236f470b66ec1d3b25e9499f90"); return K; }));
+    // 공유 카드 공통: 가장 친한 멤버 칸 — 왼쪽 프로필 사진(원) + '가장 친한 멤버' + 이름·점수 크게, 오른쪽에 2·3위
+    const imgP = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+    const affBest = async (x, F, g, top, bx, by, bw, bh, ph, compact) => {
+      const [m0, n0] = top[0], mem = data.members.find((m) => m.name === m0) || {};
+      x.fillStyle = "#fff"; x.beginPath(); x.roundRect(bx, by, bw, bh, compact ? 32 : 36); x.fill();
+      const pad = compact ? 30 : 36, cx = bx + pad + ph / 2, cy = compact ? by + pad + ph / 2 : by + bh / 2;
+      const img = mem.photo ? await imgP(mem.photo) : null;
+      x.save(); x.beginPath(); x.arc(cx, cy, ph / 2, 0, Math.PI * 2); x.closePath();
+      if (img) { x.clip(); const sc = Math.max(ph / img.width, ph / img.height); x.drawImage(img, cx - (img.width * sc) / 2, cy - (img.height * sc) / 2 - (img.height * sc - ph) * 0.25, img.width * sc, img.height * sc); }
+      else { x.fillStyle = "#ece7ff"; x.fill(); }
+      x.restore();
+      x.strokeStyle = "#6c4cf5"; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, ph / 2, 0, Math.PI * 2); x.stroke();
+      const tx = bx + pad + ph + (compact ? 22 : 34), ko = LANG === "ko" && mem.ko;
+      x.fillStyle = "#6c4cf5"; x.font = `800 ${compact ? 22 : 28}px ${F}`; x.fillText(`💜 ${t("aff_best")}`, tx, cy - (compact ? 28 : 38));
+      x.fillStyle = "#16161d"; x.font = `900 ${compact ? 44 : 64}px ${F}`; x.fillText(ko ? mem.ko : m0, tx, cy + (compact ? 20 : 30));
+      const nw = x.measureText(ko ? mem.ko : m0).width;
+      x.fillStyle = "#6b6b7b"; x.font = `700 ${compact ? 22 : 30}px ${F}`;
+      if (ko) x.fillText(m0, tx + nw + 12, cy + (compact ? 20 : 30));
+      x.fillText(t("aff_pts", { n: fmt(n0) }), tx, cy + (compact ? 52 : 76));
+      // 2·3위: 큰 칸은 오른쪽 세로, 작은 칸은 아래 가로
+      const rest = top.slice(1, 3), mx = n0 || 1;
+      rest.forEach(([m, n], i) => {
+        const mm = data.members.find((q) => q.name === m) || {}, nm = LANG === "ko" && mm.ko ? mm.ko : m;
+        if (compact) {
+          const y = by + pad + ph + 26 + i * 44;
+          x.fillStyle = "#6b6b7b"; x.font = `800 22px ${F}`; x.fillText(`${i + 2}`, bx + pad, y + 20);
+          x.fillStyle = "#16161d"; x.font = `800 24px ${F}`; x.fillText(nm, bx + pad + 30, y + 20);
+          x.fillStyle = "#ece7ff"; x.beginPath(); x.roundRect(bx + 190, y + 4, bw - 190 - pad, 18, 9); x.fill();
+          x.fillStyle = g; x.beginPath(); x.roundRect(bx + 190, y + 4, Math.max(18, (bw - 190 - pad) * (n / mx)), 18, 9); x.fill();
+        } else {
+          const rx = bx + bw - 300, y = by + 50 + i * 80;
+          x.fillStyle = "#6b6b7b"; x.font = `800 26px ${F}`; x.fillText(`${i + 2}`, rx, y + 26);
+          x.fillStyle = "#16161d"; x.font = `800 30px ${F}`; x.fillText(nm, rx + 36, y + 26);
+          x.fillStyle = "#6b6b7b"; x.font = `700 24px ${F}`; x.textAlign = "right"; x.fillText(t("aff_pts", { n: fmt(n) }), bx + bw - 36, y + 26); x.textAlign = "left";
+          x.fillStyle = "#ece7ff"; x.beginPath(); x.roundRect(rx, y + 40, 264, 14, 7); x.fill();
+          x.fillStyle = g; x.beginPath(); x.roundRect(rx, y + 40, Math.max(14, 264 * (n / mx)), 14, 7); x.fill();
+        }
+      });
+    };
     // 공유 카드 (1080×1350) — 레벨·점수·항목·멤버 친밀도 + 사이트 주소
     const affShare = (r, top) => {
       const draw = async () => {
@@ -3331,17 +3370,8 @@ if ("serviceWorker" in navigator) {
           x.fillStyle = "#6b6b7b"; x.font = `700 26px ${F}`; x.fillText(`${ic} ${t("aff_" + k)}`, bx + 28, by + 52);
           x.fillStyle = "#16161d"; x.font = `900 52px ${F}`; x.fillText(fmt(r.cnt[k]), bx + 28, by + 118);
         });
-        // 멤버 친밀도 상위 3
-        const t3 = top.slice(0, 3), mx = t3.length ? t3[0][1] : 1;
-        if (t3.length) {
-          x.fillStyle = "#16161d"; x.font = `800 32px ${F}`; x.fillText(t("aff_mem"), 80, 990);
-          t3.forEach(([m, n], i) => {
-            const y = 1012 + i * 50;
-            x.fillStyle = "#16161d"; x.font = `800 30px ${F}`; x.fillText(m, 80, y + 30);
-            x.fillStyle = "#fff"; x.beginPath(); x.roundRect(300, y + 8, W - 380, 26, 13); x.fill();
-            x.fillStyle = g; x.beginPath(); x.roundRect(300, y + 8, Math.max(26, (W - 380) * (n / mx)), 26, 13); x.fill();
-          });
-        }
+        // 가장 친한 멤버 (사진·이름·점수 크게) + 2·3위
+        if (top.length) await affBest(x, F, g, top, 70, 965, W - 140, 220, 150);
         x.fillStyle = "#6c4cf5"; x.beginPath(); x.roundRect(70, H - 150, W - 140, 96, 48); x.fill();
         x.fillStyle = "#fff"; x.font = `800 36px ${F}`; x.textAlign = "center"; x.fillText(`${t("aff_cta")} 👉 a2osoul-tracker.com`, W / 2, H - 89); x.textAlign = "left";
         return c;
@@ -3359,7 +3389,7 @@ if ("serviceWorker" in navigator) {
           el("a", { href: URL.createObjectURL(blob), download: name }).click(); msg.textContent = t("wi_saved");
         } });
       // 링크 미리보기 이미지(1200×630)를 워커에 올려 두고 그 링크로 공유 → X·카톡에 결과 사진이 뜸
-      const wide = () => {
+      const wide = async () => {
         const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
         const x = c.getContext("2d"), F = getComputedStyle(document.body).fontFamily;
         const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#efeaff"); bg.addColorStop(1, "#ffe9f3"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
@@ -3371,24 +3401,16 @@ if ("serviceWorker" in navigator) {
         const p = r.next ? (r.score - r.cur) / (r.next - r.cur) : 1;
         x.fillStyle = "#fff"; x.beginPath(); x.roundRect(70, 465, 570, 24, 12); x.fill();
         x.fillStyle = g; x.beginPath(); x.roundRect(70, 465, Math.max(24, 570 * Math.min(1, p)), 24, 12); x.fill();
-        x.fillStyle = "#fff"; x.beginPath(); x.roundRect(690, 200, 440, 300, 32); x.fill();
-        const t3 = top.slice(0, 3), mx = t3.length ? t3[0][1] : 1;
-        x.fillStyle = "#16161d"; x.font = `800 30px ${F}`; x.fillText(t("aff_mem"), 725, 255);
-        t3.forEach(([m, n], i) => {
-          const y = 290 + i * 66;
-          x.fillStyle = "#16161d"; x.font = `800 30px ${F}`; x.fillText(m, 725, y + 30);
-          x.fillStyle = "#ece7ff"; x.beginPath(); x.roundRect(900, y + 10, 195, 22, 11); x.fill();
-          x.fillStyle = g; x.beginPath(); x.roundRect(900, y + 10, Math.max(22, 195 * (n / mx)), 22, 11); x.fill();
-        });
+        if (top.length) await affBest(x, F, g, top, 690, 200, 440, 300, 120, true);
         x.fillStyle = "#6c4cf5"; x.beginPath(); x.roundRect(70, H - 100, W - 140, 64, 32); x.fill();
         x.fillStyle = "#fff"; x.font = `800 30px ${F}`; x.textAlign = "center"; x.fillText(`${t("aff_cta")} 👉 a2osoul-tracker.com`, W / 2, H - 57); x.textAlign = "left";
         return c;
       };
       let linkP = null;
-      const link = () => (linkP ||= fetch("https://push.a2osoul-tracker.com/share", { method: "POST",
+      const link = () => (linkP ||= (async () => fetch("https://push.a2osoul-tracker.com/share", { method: "POST",
         headers: { "Content-Type": "application/json", "X-Device": pref.get("dev", "x") || "x" },
-        body: JSON.stringify({ image: wide().toDataURL("image/jpeg", 0.86), title: txt, url }) })
-        .then((res) => (res.ok ? res.json() : {})).then((j) => j.url || url).catch(() => url));
+        body: JSON.stringify({ image: (await wide()).toDataURL("image/jpeg", 0.86), title: txt, url }) })
+        .then((res) => (res.ok ? res.json() : {})).then((j) => j.url || url))().catch(() => url));
       const xb = Object.assign(el("button", { class: "more", type: "button" }, `𝕏 ${t("wi_x")}`), {
         onclick: async () => {
           ev("act:share.aff_x");
@@ -3418,7 +3440,9 @@ if ("serviceWorker" in navigator) {
         el("span", { class: "aff-mid" },
           el("span", { class: "aff-top" }, el("b", {}, t("aff_title")), el("span", { class: "aff-lv" }, `Lv.${r.lv}`), el("span", { class: "muted small" }, t("aff_pts", { n: fmt(r.score) }))),
           bar(p),
-          el("span", { class: "muted small" }, r.next ? t("aff_next", { n: fmt(r.next - r.score) }) : t("aff_max"))),
+          el("span", { class: "muted small" }, r.next ? t("aff_next", { n: fmt(r.next - r.score) }) : t("aff_max"),
+            r.mem.length ? " · " : null,
+            r.mem.length ? el("b", { class: "aff-best" }, `💜 ${t("aff_best")} ${(() => { const mm = data.members.find((q) => q.name === r.mem[0][0]) || {}; return LANG === "ko" && mm.ko ? mm.ko : r.mem[0][0]; })()}`) : null)),
         el("span", { class: "aff-go" }, t("aff_more"), " ›"));
     };
     card.addEventListener("click", () => {
