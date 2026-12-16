@@ -529,7 +529,8 @@ def candidates(dash, site, now):
             continue
         if x.get("text") and timedelta(0) < at - now <= timedelta(hours=6):
             key = f"mt|{x['at']}|{hashlib.md5(x['text'].encode()).hexdigest()[:8]}"
-            out.append((key, "notice", "manual", {"text": x["text"].strip(), "auto": True, "post_at": int(at.timestamp() * 1000), "draft_only": True, "url": site}))
+            out.append((key, "notice", "manual", {"text": x["text"].strip(), "auto": True, "post_at": int(at.timestamp() * 1000), "draft_only": True, "url": site,
+                                                   **({"image": str(x["image"])} if x.get("image") else {})}))
     return out
 
 
@@ -929,6 +930,11 @@ def tweet_image(kind, data, site):
         slug = next((v for k, v in LIVE_IMG.items() if k in data.get("name", "")), None)
         if slug:
             return f"{site.rstrip('/')}/img/live/{slug}-{'live' if data.get('now') else 'soon'}.jpg"
+    # 운영자가 정해 둔 글(info.yml scheduled_tweets)의 image: 사이트 안 경로 (예: img/tw/notice_2026-12-16b.jpg)
+    if kind == "manual" and data.get("image"):
+        img = str(data["image"]).lstrip("/")
+        if (Path(__file__).resolve().parent.parent / "site" / img).exists():
+            return f"{site.rstrip('/')}/{img}"
     # 생일·MV 조회수 돌파: tools/make_tw_cards.py로 미리 만든 이미지 (site/img/tw/)
     tw = Path(__file__).resolve().parent.parent / "site" / "img" / "tw"
     name = None

@@ -286,7 +286,7 @@ def load_fan_files(cfg):
                        **({"yt_channel": str(x["yt_channel"])} if x.get("yt_channel") else {})}
                       for x in info.get("show_live") or [] if x.get("show") and str(x.get("url", "")).startswith("https://")],
         # 정해진 시각에 자동으로 올릴 트윗 (webpush가 읽음)
-        "scheduled_tweets": [{"at": str(x["at"]), "text": str(x["text"])} for x in info.get("scheduled_tweets") or [] if isinstance(x, dict) and x.get("at") and x.get("text")],
+        "scheduled_tweets": [{"at": str(x["at"]), "text": str(x["text"]), **({"image": str(x["image"])} if x.get("image") else {})} for x in info.get("scheduled_tweets") or [] if isinstance(x, dict) and x.get("at") and x.get("text")],
         # 📢 트래커 소식 (공지 탭)
         "site_news": [{**{k: str(x[k]) for k in ("date", "title", "body", "url") if x.get(k)},
                        **({"go": str(x["go"])} if re.fullmatch(r"#[a-z/]+|[a-z]+\.html", str(x.get("go") or "")) else {}),
