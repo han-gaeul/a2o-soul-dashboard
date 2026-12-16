@@ -5977,6 +5977,12 @@
    "럭키드로우"
   ],
   "records": [],
+  "scheduled_tweets": [
+   {
+    "at": "2026-12-18 11:00",
+    "text": "🏆 에투소가 2026 한터뮤직어워즈 신인상 후보에 올랐어요! 지금 1차 투표 시작 🗳\n\n1차 12/18 11:00 ~ 12/30 23:59\n2차 12/31 11:00 ~ 1/14 23:59\n📱 후즈팬·엠넷플러스·쿠궁 (세 곳 1:1:1 반영)\n\n📍 프로필 링크 → 💜 응원 탭 → 🗳 투표\n\n#A2OSOUL #A2O_SOUL #에이투오소울 #에투소\n"
+   }
+  ],
   "shops": [
    {
     "kind": "앨범",
@@ -6102,6 +6108,7 @@
     "yt_channel": "UCFpfKdO4MMSc9ZoMjk2Tikg"
    }
   ],
+  "site_news": [],
   "vote_apps": [
    {
     "android": "https://play.google.com/store/apps/details?id=im.bigc.lively",
