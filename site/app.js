@@ -2758,8 +2758,8 @@ if ("serviceWorker" in navigator) {
     return card;
   }
   for (const m of data.members) $("members").append(fancamCard(m));
-  for (const m of data.members) $("guideMembers").append(fancamCard(m));
-  if (MOBILE) { fold($("members"), 6); fold($("guideMembers"), 6); }
+  if ($("guideMembers")) for (const m of data.members) $("guideMembers").append(fancamCard(m));  // 가이드 '멤버 구분하기'는 뺌(12/16) — 칸 없으면 건너뜀
+  if (MOBILE) { fold($("members"), 6); if ($("guideMembers")) fold($("guideMembers"), 6); }
 
   // 덕질 처음이에요 — 5단계 (누르면 그곳으로, 체크는 이 브라우저에만) + 자주 묻는 것
   {
@@ -3524,7 +3524,7 @@ if ("serviceWorker" in navigator) {
   const photoMode = new Set(photoQs.map((x) => x.member)).size >= 4;
   const quizPool = photoMode ? photoQs : allFancams.filter((v) => v.member).map((v) => ({ member: v.member, video: v }));
   const quizMembers = [...new Set(quizPool.map((x) => x.member))];
-  if (quizPool.length >= 4 && quizMembers.length >= 4) {
+  if ($("quiz") && quizPool.length >= 4 && quizMembers.length >= 4) {  // 가이드 '멤버 맞히기 퀴즈'는 뺌(12/16, 놀이터에 퀴즈·누구게) — 칸 없으면 건너뜀
     const ROUND = 10;
     let q = 0, score = 0;
     const best = () => pref.get("quizBest", 0);
@@ -3589,7 +3589,7 @@ if ("serviceWorker" in navigator) {
     start.addEventListener("click", ask);
     $("quiz").append(el("p", { class: "note small" }, t("quiz_desc")), start);
   } else {
-    $("quizSec").remove();
+    $("quizSec")?.remove();
   }
 
   // ---------- 최애 (한눈에 맨 위) ----------
