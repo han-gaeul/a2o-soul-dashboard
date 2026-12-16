@@ -261,7 +261,7 @@ if ("serviceWorker" in navigator) {
   const kstDate = (s) => new Date(`${s.replace(" ", "T")}${s.length > 10 ? ":00" : "T00:00:00"}+09:00`); // "YYYY-MM-DD[ HH:MM]" KST
 
   // ---------- 탭 ----------
-  const tabs = ["overview", "notice", "cheer", "members", "videos", "guide", "community", "play"];  // 투표·콜라보는 응원 탭, MV는 영상 탭 안으로 합침
+  const tabs = ["overview", "notice", "cheer", "members", "videos", "guide", "community", "play", "news"];  // 투표·콜라보는 응원 탭, MV는 영상 탭 안으로 합침
   const drawn = new Set();
   let firstShow = true;  // 처음 열 때 자동으로 뜨는 한눈에 탭은 '본 탭'으로 안 셈 (주소에 #탭이 있으면 셈)
   const drawers = {};
@@ -3243,7 +3243,7 @@ if ("serviceWorker" in navigator) {
   if (allFancams.length) { pickFancam(); $("pickBtn").addEventListener("click", pickFancam); }
   else $("pickSec").remove();
 
-  // ---------- 📢 트래커 소식 (공지 탭 맨 아래, info.yml site_news) ----------
+  // ---------- 📢 트래커 소식 (🆕 업데이트 탭, info.yml site_news) ----------
   {
     const news = (data.info?.site_news || []).filter((x) => x && x.title && x.date);
     if (news.length) {
@@ -3253,7 +3253,6 @@ if ("serviceWorker" in navigator) {
         x.body ? el("div", { class: "small" }, tc(x.body)) : null,
         x.url ? el("div", { class: "small" }, ext(x.url, t("news_post"), " ↗")) : null)));
       $("newsSec").hidden = false;
-      fold($("news"), 5);
     } else $("newsSec").remove();
   }
 
@@ -4157,7 +4156,8 @@ if ("serviceWorker" in navigator) {
       el("div", { class: "more-grid" },
         item("📢", t("tab.notice"), () => go("notice")),
         item("🔰", t("tab.guide"), () => go("guide")),
-        item("🎮", t("tab.play"), () => go("play"))),  // 투표·콜라보(응원 탭)·MV(영상 탭)는 아래 탭에 있어서 뺌
+        item("🎮", t("tab.play"), () => go("play")),
+        item("🆕", t("tab.news"), () => go("news"))),  // 투표·콜라보(응원 탭)·MV(영상 탭)는 아래 탭에 있어서 뺌
       el("h3", { class: "more-h" }, t("more_h_set")),
       el("div", { class: "more-rows" },
         row("🔔", t("push_btn"), () => { more.close(); $("pushBtn").click(); }),
@@ -4291,7 +4291,7 @@ if ("serviceWorker" in navigator) {
   {
     const tabs = $("tabs");
     if (tabs && !tabs.querySelector(".side-brand")) {
-      const IC = { overview: "🏠", notice: "📢", cheer: "💜", members: "👥", videos: "🎬", guide: "📖", community: "💬", play: "🎮" };
+      const IC = { overview: "🏠", notice: "📢", cheer: "💜", members: "👥", videos: "🎬", guide: "📖", community: "💬", play: "🎮", news: "🆕" };
       tabs.querySelectorAll(":scope > a").forEach((a) => { const k = (a.getAttribute("href") || "").slice(1); if (IC[k]) a.prepend(el("span", { class: "side-ic", "aria-hidden": "true" }, IC[k])); });
       tabs.prepend(el("a", { class: "side-brand", href: "#overview" }, "SOUL ", el("b", {}, "Tracker")));
     }

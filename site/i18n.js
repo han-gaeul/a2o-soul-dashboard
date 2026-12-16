@@ -1538,3 +1538,9 @@ window.shareIcons = (root) => {
   const V = {"ko": {"news_title": "📢 트래커 소식", "news_desc": "SOUL Tracker에 새로 생긴 기능과 운영 안내", "news_post": "공지 글"}, "en": {"news_title": "📢 Tracker news", "news_desc": "New features and notices from SOUL Tracker", "news_post": "Post"}, "ja": {"news_title": "📢 トラッカーのお知らせ", "news_desc": "SOUL Trackerの新機能と運営のお知らせ", "news_post": "お知らせ投稿"}, "zh": {"news_title": "📢 网站消息", "news_desc": "SOUL Tracker的新功能和运营通知", "news_post": "公告帖"}, "es": {"news_title": "📢 Novedades del Tracker", "news_desc": "Nuevas funciones y avisos de SOUL Tracker", "news_post": "Publicación"}, "id": {"news_title": "📢 Kabar Tracker", "news_desc": "Fitur baru dan info dari SOUL Tracker", "news_post": "Postingan"}, "th": {"news_title": "📢 ข่าวจากเว็บ", "news_desc": "ฟีเจอร์ใหม่และประกาศจาก SOUL Tracker", "news_post": "โพสต์ประกาศ"}, "pt": {"news_title": "📢 Novidades do Tracker", "news_desc": "Novos recursos e avisos do SOUL Tracker", "news_post": "Post"}, "fil": {"news_title": "📢 Balita ng Tracker", "news_desc": "Mga bagong feature at abiso ng SOUL Tracker", "news_post": "Post"}, "vi": {"news_title": "📢 Tin tức Tracker", "news_desc": "Tính năng mới và thông báo của SOUL Tracker", "news_post": "Bài đăng"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+
+// 🆕 업데이트 탭 (트래커 소식)
+(() => {
+  const V = {"ko": "업데이트", "en": "Updates", "ja": "アップデート", "zh": "更新", "es": "Novedades", "id": "Pembaruan", "th": "อัปเดต", "pt": "Novidades", "fil": "Updates", "vi": "Cập nhật"};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l]["tab.news"] = v;
+})();

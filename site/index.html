@@ -59,6 +59,7 @@
     <a href="#guide" data-i18n="tab.guide">가이드</a>
     <a href="#community" data-i18n="tab.community">커뮤니티</a>
     <a href="#play" data-i18n="tab.play">놀이터</a>
+    <a href="#news" data-i18n="tab.news">업데이트</a>
   </nav>
 
   <nav class="tabbar" id="tabbar" aria-label="menu">
@@ -67,7 +68,7 @@
     <a href="#videos" data-more="mv,fancams"><b>🎬</b><span data-i18n="tab.videos">영상</span></a>
     <a href="#members"><b>👥</b><span data-i18n="tab.members">멤버</span></a>
     <a href="#community"><b>💬</b><span data-i18n="tab.community">커뮤니티</span></a>
-    <a href="#more" id="tabMore" data-more="notice,guide,play"><b>☰</b><span data-i18n="more_menu">더보기</span></a>
+    <a href="#more" id="tabMore" data-more="notice,guide,play,news"><b>☰</b><span data-i18n="more_menu">더보기</span></a>
   </nav>
 
   <!-- 한눈에 -->
@@ -165,11 +166,6 @@
       <h2 data-i18n="calendar">캘린더 구독</h2>
       <p class="note" data-i18n="calendar_desc"></p>
       <div class="links" id="calLinks"></div>
-    </section>
-    <section class="card" id="newsSec" hidden>
-      <h2 data-i18n="news_title">📢 트래커 소식</h2>
-      <p class="muted small" data-i18n="news_desc">SOUL Tracker에 새로 생긴 기능과 운영 안내</p>
-      <ul class="news-list" id="news"></ul>
     </section>
   </div>
 
@@ -372,6 +368,15 @@
 
   <!-- 입덕 가이드 -->
   <!-- 놀이터: play.html을 그대로 넣음 (처음 열 때 불러옴, 높이는 play.js가 알려 줌) -->
+  <!-- 트래커 업데이트 소식 -->
+  <div data-tab="news" hidden>
+    <section class="card" id="newsSec" hidden>
+      <h2 data-i18n="news_title">📢 트래커 소식</h2>
+      <p class="muted small" data-i18n="news_desc">SOUL Tracker에 새로 생긴 기능과 운영 안내</p>
+      <ul class="news-list" id="news"></ul>
+    </section>
+  </div>
+
   <div data-tab="play" hidden>
     <iframe class="play-frame" id="playFrame" title="SOUL 놀이터" loading="lazy" scrolling="no"></iframe>
   </div>
