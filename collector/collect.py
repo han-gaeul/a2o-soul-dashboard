@@ -288,7 +288,10 @@ def load_fan_files(cfg):
         # 정해진 시각에 자동으로 올릴 트윗 (webpush가 읽음)
         "scheduled_tweets": [{"at": str(x["at"]), "text": str(x["text"])} for x in info.get("scheduled_tweets") or [] if isinstance(x, dict) and x.get("at") and x.get("text")],
         # 📢 트래커 소식 (공지 탭)
-        "site_news": [{k: str(x[k]) for k in ("date", "title", "body", "url") if x.get(k)}
+        "site_news": [{**{k: str(x[k]) for k in ("date", "title", "body", "url") if x.get(k)},
+                       **({"go": str(x["go"])} if re.fullmatch(r"#[a-z/]+|[a-z]+\.html", str(x.get("go") or "")) else {}),
+                       **({"image": local_img(x.get("image"))} if local_img(x.get("image")) else {}),
+                       "detail": [[str(d[0]), str(d[1])] for d in x.get("detail") or [] if isinstance(d, list) and len(d) == 2]}
                       for x in info.get("site_news") or [] if isinstance(x, dict) and x.get("date") and x.get("title")],
     }
     guide = read_yml("guide.yml")
