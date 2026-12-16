@@ -16,4 +16,42 @@
 #     credit: "@아이디"   # 선택 — 팬 제보로 넣었으면 '제보 @아이디'로 표시
 #     country: TH         # 선택 — 해외 팬 이벤트면 나라 코드 2글자 (국기·나라 거르기로 나옴, 없으면 한국)
 #   kind 예: 생일카페 · 서포트 · 광고 · 컵홀더 · 스트리밍 파티 · 상영회 · 기타
-supports: []
+supports:
+  - kind: 서포트
+    title: THE K-POP 글로벌 TV 서포트 (100% 달성 시 7일·200% 달성 시 14일 송출)
+    start: 2026-11-30
+    end: 2026-12-29
+    host: "@THEKPOP"
+    url: https://x.com/THEKPOP/status/2127296573575147615
+  - kind: 광고
+    member: ZET
+    title: 피크닠 48주차 위클리 핔차트 우승 광고 (12월 중 송출, 10:00~22:00)
+    start: 2026-12-09
+    end: 2026-12-31
+    place: 코엑스 별마당길 사이니지
+    host: "@picnic_kr"
+    url: https://x.com/picnic_kr/status/2130589108128915893
+  - kind: 광고
+    member: TAI
+    title: 피크닠 49주차 위클리 핔차트 우승 광고 (12월 중 송출, 10:00~22:00)
+    start: 2026-12-16
+    end: 2026-12-31
+    place: 코엑스 별마당길 사이니지
+    host: "@picnic_kr"
+    url: https://x.com/picnic_kr/status/2133051184160075853
+  - kind: 생일카페
+    member: SEOHA
+    title: "서하 생일카페 XIX: METONIC (12:00~19:00)"
+    start: 2027-01-01
+    end: 2027-01-02
+    place: 서울 마포구 신촌로2안길 40 카페07
+    host: "@seohaaa_0101"
+    url: https://x.com/seohafan1/status/2126645481082417522
+    credit: "@seohafan1"
+  - kind: 생일카페
+    member: SEE-ONE
+    title: 2027 시원 생일카페 (장소 곧 공개)
+    start: 2027-02-09
+    end: 2027-02-10
+    host: "@HBDSEEONE0210"
+    url: https://x.com/HBDSEEONE0210/status/2132745663343657442
