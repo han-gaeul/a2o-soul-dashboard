@@ -3,7 +3,7 @@
 VAPID_PRIVATE_KEY   VAPID 비밀키(base64url, `npx web-push generate-vapid-keys`의 Private Key) — GitHub Secrets
 targets.yml push.api / push.vapid_public — 구독 저장 Worker 주소, 공개키
 
-주제(topic): notice 새 공지·사녹 신청·차트 진입·급상승 / vote 투표 마감 3시간 전·음방 1위 후보 / show 음방·라이브 1시간 전 / video 새 MV·무대 영상·조회수 돌파 / birthday 멤버 생일 (그날 0시부터)
+주제(topic): notice 새 공지·사녹 신청·차트 진입·급상승 / vote 투표 마감 3시간 전·음방 1위 후보 / show 음방·라이브 1시간 전 / video 새 MV·무대 영상·조회수 돌파 / birthday 멤버 생일 (그날 0시부터) / pc 새 포토카드 (최애 있으면 최애 카드만 바로, 없으면 저녁 7시 모아서)
 처음 실행할 땐 지금 있는 것들을 '보낸 것'으로만 기록하고 보내지 않음 (구독 첫날 알림 폭탄 방지)
 """
 import base64
@@ -990,8 +990,115 @@ def posted_alert(push, priv):
     alert_admin(push["api"], priv, title, "\n".join(n.get("text") or "" for n in notes[-3:]), tag="tweet-posted")
 
 
+# 새 포토카드 알림 (pc 주제) — 최애를 고른 사람: 최애 카드가 들어온 그 회차에 바로 · 최애 없음: 그날 들어온 카드를 모아 저녁 7시에 한 번
+PC_MSG = {
+    "ko": ("🃏 {name} 새 포토카드 {n}장", "🃏 새 포토카드 {n}장", "외 {n}개"),
+    "en": ("🃏 {n} new {name} photocard(s)", "🃏 {n} new photocards", "+{n} more"),
+    "ja": ("🃏 {name}の新しいトレカ {n}枚", "🃏 新しいトレカ {n}枚", "ほか{n}件"),
+    "zh": ("🃏 {name} 新小卡 {n}张", "🃏 新小卡 {n}张", "等{n}项"),
+    "es": ("🃏 {n} photocard(s) nueva(s) de {name}", "🃏 {n} photocards nuevas", "+{n} más"),
+    "id": ("🃏 {n} photocard baru {name}", "🃏 {n} photocard baru", "+{n} lainnya"),
+    "th": ("🃏 การ์ดใหม่ของ {name} {n} ใบ", "🃏 การ์ดใหม่ {n} ใบ", "+อีก {n}"),
+    "pt": ("🃏 {n} photocard(s) nova(s) de {name}", "🃏 {n} photocards novas", "+{n}"),
+    "fil": ("🃏 {n} bagong photocard ni {name}", "🃏 {n} bagong photocard", "+{n} pa"),
+    "vi": ("🃏 {n} photocard mới của {name}", "🃏 {n} photocard mới", "+{n} khác"),
+}
+PC_DIGEST_HOUR = 19  # KST — 사이트에 가장 많이 들어오는 시간대
+PC_DIR = Path(__file__).resolve().parent.parent / "site"
+
+
+def _pc_labels(cards, lang, more_fmt, limit=3):
+    """[{l, v}] → 'Jumpup 2차 (Fansign) 11 · Mnet 3차 (Fansign) 8 외 1개' (라벨별 장수, 많은 순)"""
+    cnt = {}
+    for c in cards:
+        k = c.get("l") or c.get("v") or ""
+        cnt[k] = cnt.get(k, 0) + 1
+    top = sorted(cnt.items(), key=lambda kv: -kv[1])
+    s = " · ".join(f"{k} {n}" if n > 1 else k for k, n in top[:limit])
+    return s + (" " + more_fmt.format(n=len(top) - limit) if len(top) > limit else "")
+
+
+def pc_check(dash, push, priv, state, now, site):
+    """새로 생긴 포카 파일(내용 해시 기준 — 이름만 바꾼 건 새 카드 아님)을 찾아 pc 주제 구독자에게 알림."""
+    from urllib.parse import unquote
+    cur = {}
+    for x in dash.get("photocards") or []:
+        f = PC_DIR / unquote(x.get("src") or "")
+        try:
+            h = hashlib.md5(f.read_bytes()).hexdigest()[:12]
+        except OSError:
+            continue
+        cur.setdefault(h, {"m": x.get("member") or "", "l": x.get("label") or "", "v": x.get("version") or ""})
+    if not cur:
+        return state
+    if "pc_seen" not in state:  # 처음: 지금 있는 카드는 본 것으로만
+        state["pc_seen"] = sorted(cur)
+        print(f"[포카 알림] 처음 실행 — 지금 있는 {len(cur)}장은 본 것으로 기록")
+        return state
+    seen = set(state["pc_seen"])
+    fresh = [c for h, c in cur.items() if h not in seen]
+    state["pc_seen"] = sorted(seen | set(cur))[-3000:]
+    pend = (state.get("pc_pending") or []) + fresh
+    today = now.strftime("%Y-%m-%d")
+    digest = pend and now.hour >= PC_DIGEST_HOUR and state.get("pc_digest_day") != today
+    state["pc_pending"] = pend[-500:]
+    if fresh:
+        print(f"[포카 알림] 새 카드 {len(fresh)}장")
+    if not (fresh or digest):
+        return state
+    if not (priv and push.get("api")):
+        if digest:
+            state["pc_pending"], state["pc_digest_day"] = [], today
+        return state
+    try:
+        from pywebpush import WebPushException, webpush
+        subs = requests.get(push["api"].rstrip("/") + "/subs", headers={"Authorization": f"Bearer {_admin_token(priv)}"}, timeout=20)
+        subs.raise_for_status()
+        subs = subs.json()
+    except Exception as e:  # noqa: BLE001
+        print(f"[포카 알림] 구독 목록 실패: {type(e).__name__}")
+        return state
+    ko = {m.get("name"): m.get("ko") or m.get("name") for m in dash.get("members") or []}
+    sent = 0
+    for s in subs:
+        if "pc" not in (s.get("topics") or []):
+            continue
+        lang = s.get("lang") or "en"
+        tb, td, more = PC_MSG.get(lang) or PC_MSG["en"]
+        bias = s.get("bias") or ""
+        if bias:  # 최애: 최애 카드가 새로 들어왔을 때만
+            mine = [c for c in fresh if c["m"] == bias]
+            if not mine:
+                continue
+            name = ko.get(bias, bias) if lang == "ko" else bias
+            title, body, url, tag = tb.format(name=name, n=len(mine)), _pc_labels(mine, lang, more), f"{site}?src=push_pc#member/{bias}", f"pc|{bias}|{today}"
+        else:  # 최애 없음: 하루 한 번 모아서
+            if not digest:
+                continue
+            mems = list(dict.fromkeys(c["m"] for c in pend))
+            title = td.format(n=len(pend))
+            body = _pc_labels(pend, lang, more) + (" — " + ", ".join(mems[:3]) + (f" +{len(mems) - 3}" if len(mems) > 3 else "") if mems else "")
+            url, tag = f"{site}?src=push_pc#pc", f"pc|{today}"
+        try:
+            webpush(subscription_info=s["sub"], data=json.dumps({"title": title, "body": body[:180], "url": url, "tag": tag}, ensure_ascii=False),
+                    vapid_private_key=priv, vapid_claims={"sub": "https://a2osoul-tracker.com"}, ttl=6 * 3600, timeout=15)
+            sent += 1
+        except WebPushException as e:
+            print(f"[포카 알림] 실패 {e.response.status_code if e.response is not None else ''}")
+        except Exception as e:  # noqa: BLE001
+            print(f"[포카 알림] 실패: {type(e).__name__}")
+    if digest:
+        state["pc_pending"], state["pc_digest_day"] = [], today
+    print(f"[포카 알림] 보냄 {sent}" + (f" (모아 보내기 {len(pend)}장)" if digest else ""))
+    return state
+
+
 def run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
     state = _run(dash, cfg, state, site)
+    try:
+        state = pc_check(dash, cfg.get("push") or {}, os.environ.get("VAPID_PRIVATE_KEY"), state, datetime.now(KST), site)
+    except Exception as e:  # noqa: BLE001
+        print(f"[포카 알림] 실패: {type(e).__name__} {e}")
     try:
         posted_alert(cfg.get("push") or {}, os.environ.get("VAPID_PRIVATE_KEY"))
     except Exception as e:  # noqa: BLE001
