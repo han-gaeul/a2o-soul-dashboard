@@ -284,6 +284,11 @@ def load_fan_files(cfg):
         "show_live": [{"show": str(x["show"]), "label": str(x.get("label") or ""), "url": _live_url(str(x["show"])) or str(x["url"]),
                        **({"yt_channel": str(x["yt_channel"])} if x.get("yt_channel") else {})}
                       for x in info.get("show_live") or [] if x.get("show") and str(x.get("url", "")).startswith("https://")],
+        # 정해진 시각에 자동으로 올릴 트윗 (webpush가 읽음)
+        "scheduled_tweets": [{"at": str(x["at"]), "text": str(x["text"])} for x in info.get("scheduled_tweets") or [] if isinstance(x, dict) and x.get("at") and x.get("text")],
+        # 📢 트래커 소식 (공지 탭)
+        "site_news": [{k: str(x[k]) for k in ("date", "title", "body", "url") if x.get(k)}
+                      for x in info.get("site_news") or [] if isinstance(x, dict) and x.get("date") and x.get("title")],
     }
     guide = read_yml("guide.yml")
     cfg["guide"] = {"course": [{"id": str(c["id"]), "note": str(c.get("note") or "")} for c in guide.get("course") or []],
