@@ -6116,100 +6116,174 @@
    {
     "body": "멤버 탭 맨 위에서 내 활동으로 쌓인 레벨과 멤버별 친밀도를 보고, 결과 카드로 공유할 수 있어요",
     "date": "2026-12-16",
+    "detail": [
+     [
+      "📊 점수 매기는 법",
+      "방문한 날 10점 · 본 영상 2점 · 찜 3점 · 가진 포카 5점 · 투표 링크 5점 · 놀이터 게임 3점 — Lv.1부터 Lv.10까지 올라가요"
+     ],
+     [
+      "👥 멤버별 친밀도",
+      "그 멤버 영상을 보고 찜하고, 포카를 체크할수록 올라가요"
+     ],
+     [
+      "📤 결과 공유",
+      "자세히 → 카카오톡·이미지 저장·X로 결과 카드를 보낼 수 있어요"
+     ],
+     [
+      "📱 기록",
+      "이 기기에 저장돼요 — 폰과 PC 점수는 따로 쌓여요"
+     ]
+    ],
+    "go": "#members",
+    "image": "img/news/2026-12-16.webp",
     "title": "💜 나와의 친밀도",
     "url": "https://x.com/A2OSOUL_Tracker/status/2133020766186942475"
    },
    {
     "body": "가이드 탭 앨범을 커버와 함께 보고, 누르면 트랙·버전·링크가 나와요",
     "date": "2026-12-16",
+    "detail": [],
+    "go": "#guide",
     "title": "💿 앨범 상세"
    },
    {
     "body": "나와 닮은 멤버 찾기가 멤버 탭에서 놀이터 탭으로 옮겨졌어요",
     "date": "2026-12-16",
+    "detail": [],
+    "go": "#play/like",
     "title": "🪞 닮은 멤버 찾기 → 놀이터"
    },
    {
     "body": "지난 사이트 소식을 한곳에서 볼 수 있어요 (휴대폰은 ☰ 더보기 → 업데이트)",
     "date": "2026-12-16",
+    "detail": [],
+    "go": "#news",
+    "image": "img/news/2026-12-16.webp",
     "title": "🆕 업데이트 탭",
     "url": "https://x.com/A2OSOUL_Tracker/status/2133020766186942475"
    },
    {
     "body": "한눈에 탭에 1년 전·한 달 전 오늘 영상이 나오고, 영상의 ♡를 누르면 영상 탭 '찜한 영상'에 모여요",
     "date": "2026-12-16",
+    "detail": [
+     [
+      "📅 그날의 에투소",
+      "한눈에 탭 '오늘의 직캠' 아래에 1·2년 전 이맘때와 한 달 전 오늘 올라온 영상이 나와요"
+     ],
+     [
+      "💜 찜한 영상",
+      "영상 카드의 ♡를 누르면 영상 탭 맨 위 '찜한 영상'에 모여요 (이 기기에 저장)"
+     ]
+    ],
+    "go": "#overview",
+    "image": "img/news/2026-12-16.webp",
     "title": "📅 그날의 에투소 · 💜 찜한 영상",
     "url": "https://x.com/A2OSOUL_Tracker/status/2133020766186942475"
    },
    {
     "body": "타자연습·말랑이·누구게?·포카 짝 맞추기·에투소 퀴즈·포카 뽑기, 이번 주·역대 랭킹까지",
     "date": "2026-12-15",
+    "detail": [
+     [
+      "🕹 게임 6가지",
+      "타자연습 · 말랑이 · 누구게? · 포카 짝 맞추기 · 에투소 퀴즈 · 포카 뽑기"
+     ],
+     [
+      "🏆 랭킹",
+      "구글 로그인하고 닉네임을 한 번 정하면 이번 주·역대 랭킹에 올라가요"
+     ],
+     [
+      "📤 결과 공유",
+      "결과 카드를 카카오톡·X·이미지로 공유할 수 있어요"
+     ]
+    ],
+    "go": "#play",
+    "image": "img/news/2026-12-15.webp",
     "title": "🎮 SOUL 놀이터",
     "url": "https://x.com/A2OSOUL_Tracker/status/2132754013687075183"
    },
    {
     "body": "질문 5개에 답하면 나와 닮은 멤버와 닮은 이유가 나와요 (멤버가 공식적으로 밝힌 정보로만 비교)",
     "date": "2026-12-11",
+    "detail": [],
+    "go": "#play/like",
     "title": "🪞 나와 닮은 멤버 찾기",
     "url": "https://x.com/A2OSOUL_Tracker/status/2131304164810768481"
    },
    {
     "body": "가진 카드를 체크하면 내가 모은 포카를 카드 이미지로 저장·공유할 수 있어요",
     "date": "2026-12-11",
+    "detail": [],
+    "go": "#members",
     "title": "🪪 포카 수집증",
     "url": "https://x.com/A2OSOUL_Tracker/status/2131302899502493989"
    },
    {
     "body": "사이트에 없는 공식 포카를 직접 올리고, 다른 분 3명이 확인하면 추가돼요",
     "date": "2026-12-11",
+    "detail": [],
+    "go": "#members",
     "title": "📮 포카 등록",
     "url": "https://x.com/A2OSOUL_Tracker/status/2131302847992181084"
    },
    {
     "body": "공식 글 번역, 멤버 TMI, 해외 팬 이벤트·콘서트, 쇼츠·롱폼 나눠 보기",
     "date": "2026-12-05",
+    "detail": [],
     "title": "📢 설문 반영 업데이트",
     "url": "https://x.com/A2OSOUL_Tracker/status/2129158677232046217"
    },
    {
     "body": "오늘 뭐 먹지찬을 홈 화면에 따로 추가해 바로 열 수 있어요",
     "date": "2026-12-03",
+    "detail": [],
+    "go": "menu.html",
     "title": "🍱 먹지찬 앱으로 추가",
     "url": "https://x.com/A2OSOUL_Tracker/status/2128486488929431613"
    },
    {
     "body": "식권 뽑기·메뉴 월드컵·룰렛, 팬 추천 맛집 지도, 매일 점심 알림",
     "date": "2026-12-02",
+    "detail": [],
+    "go": "menu.html",
     "title": "🍱 오늘 뭐 먹지찬",
     "url": "https://x.com/A2OSOUL_Tracker/status/2127950438754648273"
    },
    {
     "body": "자동 수집·자동 트윗에 드는 X API 비용을 위한 후원 창구 (선택, 사용 내역은 매달 공개)",
     "date": "2026-11-27",
+    "detail": [],
     "title": "☕ 운영 후원 안내",
     "url": "https://x.com/A2OSOUL_Tracker/status/2126240299479687283"
    },
    {
     "body": "가진 카드를 표시하고 멤버별로 몇 장 모았는지 확인, 구글 로그인하면 폰·PC에서 같이 보기 · 퍼포먼스 비디오 칸",
     "date": "2026-11-26",
+    "detail": [],
+    "go": "#members",
     "title": "🖼️ 내 포카 체크",
     "url": "https://x.com/A2OSOUL_Tracker/status/2125857016124223992"
    },
    {
     "body": "멜론·지니·벅스·FLO 순위 1시간마다 자동 기록, 써클 주간 순위, 라디오 선곡 자동 확인, 공식 사진 멤버별 보기",
     "date": "2026-11-23",
+    "detail": [],
+    "go": "#cheer",
     "title": "📊 음원 순위 · 라디오 · 공식 사진",
     "url": "https://x.com/A2OSOUL_Tracker/status/2124779575595143530"
    },
    {
     "body": "멤버별·버전별로 포카를 한눈에 볼 수 있어요",
     "date": "2026-11-20",
+    "detail": [],
+    "go": "#members",
     "title": "📸 포토카드 도감",
     "url": "https://x.com/A2OSOUL_Tracker/status/2123687377562660903"
    },
    {
     "body": "투표·음방·스밍·새 영상 소식을 @A2OSOUL_Tracker에서 알려 드려요",
     "date": "2026-11-20",
+    "detail": [],
     "title": "💜 알림 계정 오픈",
     "url": "https://x.com/A2OSOUL_Tracker/status/2123586016242192700"
    }
@@ -22377,6 +22451,16 @@
    "vi": "Tìm a2osoulstation → khi đang ON AIR, bấm 'Start listening'",
    "zh": "搜索 a2osoulstation → 直播中（ON AIR）时点「Start listening」"
   },
+  "결과 카드를 카카오톡·X·이미지로 공유할 수 있어요": {
+   "en": "Share your result card via KakaoTalk, X or as an image",
+   "es": "Comparte tu tarjeta por KakaoTalk, X o como imagen",
+   "fil": "I-share ang result card sa KakaoTalk, X o bilang larawan",
+   "id": "Bagikan kartu hasil lewat KakaoTalk, X, atau gambar",
+   "ja": "結果カードをカカオトーク・X・画像でシェアできます",
+   "pt": "Compartilhe o card por KakaoTalk, X ou imagem",
+   "th": "แชร์การ์ดผลลัพธ์ทาง KakaoTalk, X หรือรูปภาพ",
+   "zh": "可以通过KakaoTalk、X或图片分享结果卡"
+  },
   "경기 김포": {
    "en": "Gimpo, Gyeonggi",
    "es": "Gimpo, Gyeonggi",
@@ -22524,6 +22608,16 @@
    "th": "แลก",
    "zh": "交换"
   },
+  "구글 로그인하고 닉네임을 한 번 정하면 이번 주·역대 랭킹에 올라가요": {
+   "en": "Sign in with Google and set a nickname once to join weekly and all-time rankings",
+   "es": "Inicia sesión con Google y elige un apodo una vez para entrar en los rankings",
+   "fil": "Mag-login sa Google at pumili ng nickname minsan para makasali sa ranking",
+   "id": "Login Google dan tentukan nama panggilan sekali untuk masuk peringkat mingguan dan sepanjang masa",
+   "ja": "Googleログインしてニックネームを一度決めると、今週・歴代ランキングに載ります",
+   "pt": "Entre com Google e escolha um apelido uma vez para entrar nos rankings",
+   "th": "ล็อกอิน Google และตั้งชื่อเล่นครั้งเดียวเพื่อขึ้นอันดับรายสัปดาห์และตลอดกาล",
+   "zh": "谷歌登录并设置一次昵称，就能进入本周和历代排行榜"
+  },
   "구해요": {
    "en": "Looking for",
    "es": "Busco",
@@ -22551,6 +22645,16 @@
    "pt": "Produtos e álbuns",
    "th": "สินค้า·อัลบั้ม",
    "zh": "周边·专辑"
+  },
+  "그 멤버 영상을 보고 찜하고, 포카를 체크할수록 올라가요": {
+   "en": "Goes up as you watch and save that member's videos and check their photocards",
+   "es": "Sube al ver y guardar videos de ese miembro y marcar sus photocards",
+   "fil": "Tumataas habang pinapanood at sine-save mo ang video ng member at chine-check ang photocards",
+   "id": "Naik saat kamu menonton dan menyimpan video member itu serta mencentang photocard-nya",
+   "ja": "そのメンバーの動画を見てお気に入りにし、トレカをチェックするほど上がります",
+   "pt": "Sobe quando você assiste e salva vídeos desse membro e marca os photocards",
+   "th": "ยิ่งดูและบันทึกวิดีโอของเมมเบอร์คนนั้น และติ๊กโฟโต้การ์ด ก็ยิ่งเพิ่มขึ้น",
+   "zh": "越常看、收藏该成员视频并勾选小卡，就越高"
   },
   "그냥 좋아서": {
    "en": "Just because I love it",
@@ -23360,6 +23464,16 @@
    "pt": "Lançamento",
    "th": "ปล่อยผลงาน",
    "zh": "发行"
+  },
+  "방문한 날 10점 · 본 영상 2점 · 찜 3점 · 가진 포카 5점 · 투표 링크 5점 · 놀이터 게임 3점 — Lv.1부터 Lv.10까지 올라가요": {
+   "en": "Day visited 10 · video watched 2 · saved 3 · photocard owned 5 · vote link 5 · playground game 3 — from Lv.1 up to Lv.10",
+   "es": "Día de visita 10 · video visto 2 · guardado 3 · photocard 5 · enlace de votación 5 · juego 3 — de Lv.1 a Lv.10",
+   "fil": "Araw na bumisita 10 · napanood 2 · na-save 3 · photocard 5 · vote link 5 · laro 3 — mula Lv.1 hanggang Lv.10",
+   "id": "Hari berkunjung 10 · video ditonton 2 · disimpan 3 · photocard 5 · link voting 5 · game 3 — dari Lv.1 sampai Lv.10",
+   "ja": "訪問日10点・見た動画2点・お気に入り3点・持っているトレカ5点・投票リンク5点・あそび場ゲーム3点 — Lv.1からLv.10まで",
+   "pt": "Dia de visita 10 · vídeo visto 2 · salvo 3 · photocard 5 · link de votação 5 · jogo 3 — do Lv.1 ao Lv.10",
+   "th": "เข้าเว็บ 10 · ดูวิดีโอ 2 · บันทึก 3 · โฟโต้การ์ด 5 · ลิงก์โหวต 5 · เกม 3 — จาก Lv.1 ถึง Lv.10",
+   "zh": "访问一天10分 · 看过视频2分 · 收藏3分 · 拥有小卡5分 · 投票链接5分 · 游乐场游戏3分 — 从Lv.1升到Lv.10"
   },
   "방송": {
    "en": "Music shows",
@@ -24371,6 +24485,16 @@
    "vi": "Giữ âm lượng video trên 50% — muốn yên lặng thì giảm âm lượng điện thoại/máy tính, không phải trình phát YouTube",
    "zh": "视频音量保持在 50% 以上 — 想安静就调低手机/电脑音量，而不是 YouTube 播放器"
   },
+  "영상 카드의 ♡를 누르면 영상 탭 맨 위 '찜한 영상'에 모여요 (이 기기에 저장)": {
+   "en": "Tap ♡ on a video card to collect it in 'Saved videos' at the top of the Videos tab (saved on this device)",
+   "es": "Toca ♡ en un video para guardarlo en 'Videos guardados' arriba de Videos (en este dispositivo)",
+   "fil": "I-tap ang ♡ sa video card para ma-save sa 'Na-save na video' sa taas ng Videos tab (sa device na ito)",
+   "id": "Ketuk ♡ di kartu video untuk menyimpannya di 'Video tersimpan' paling atas tab Video (di perangkat ini)",
+   "ja": "動画カードの♡を押すと動画タブ一番上の「お気に入り動画」に集まります（この端末に保存）",
+   "pt": "Toque em ♡ num vídeo para guardá-lo em 'Vídeos salvos' no topo da aba Vídeos (neste aparelho)",
+   "th": "กด ♡ ที่การ์ดวิดีโอเพื่อเก็บไว้ใน 'วิดีโอที่บันทึก' ด้านบนแท็บวิดีโอ (ในเครื่องนี้)",
+   "zh": "点视频卡片的♡，就会收进视频页最上方的「收藏的视频」（保存在本设备）"
+  },
   "영통": {
    "en": "Video call",
    "es": "Videollamada",
@@ -24803,6 +24927,16 @@
    "th": "เปิด 5 เพลงนี้วนตามลำดับด้านบน (ปิดสุ่ม) — เปิดเพลงเดียวซ้ำติดกันก็นับแค่ครั้งเดียวในชั่วโมงนั้น",
    "zh": "按上面的顺序循环这5首（关闭随机）— 同一首连放在那一小时也只算1次"
   },
+  "이 기기에 저장돼요 — 폰과 PC 점수는 따로 쌓여요": {
+   "en": "Saved on this device — phone and PC scores add up separately",
+   "es": "Se guarda en este dispositivo — móvil y PC suman por separado",
+   "fil": "Naka-save sa device na ito — hiwalay ang score sa phone at PC",
+   "id": "Tersimpan di perangkat ini — skor HP dan PC terpisah",
+   "ja": "この端末に保存 — スマホとPCは別々に貯まります",
+   "pt": "Salvo neste aparelho — celular e PC somam separadamente",
+   "th": "บันทึกในเครื่องนี้ — คะแนนมือถือกับ PC แยกกัน",
+   "zh": "保存在本设备 — 手机和电脑分开累积"
+  },
   "이용권이 있는 음원 사이트가 여러 개면 사이트마다 각각 — 가족·친구 계정도 큰 힘이 돼요 (들은 사람 수가 중요)": {
    "en": "If you have passes on several music sites, stream on each — family and friends' accounts help a lot too (the number of listeners matters)",
    "es": "Si tienes suscripción en varios sitios, reproduce en cada uno — las cuentas de familia y amigos también ayudan mucho (importa el número de oyentes)",
@@ -24920,6 +25054,16 @@
    "pt": "Os detalhes serão publicados pelos organizadores no dom 22/11",
    "th": "รายละเอียดจะประกาศโดยผู้จัดในวันอาทิตย์ 22/11",
    "zh": "详细公告将于11/22（周日）在主办账号发布"
+  },
+  "자세히 → 카카오톡·이미지 저장·X로 결과 카드를 보낼 수 있어요": {
+   "en": "Details → send your result card via KakaoTalk, image save or X",
+   "es": "Detalles → envía tu tarjeta por KakaoTalk, imagen o X",
+   "fil": "Detalye → ipadala ang result card sa KakaoTalk, image o X",
+   "id": "Detail → kirim kartu hasil lewat KakaoTalk, simpan gambar, atau X",
+   "ja": "詳しく → カカオトーク・画像保存・Xで結果カードを送れます",
+   "pt": "Detalhes → envie o card por KakaoTalk, imagem ou X",
+   "th": "รายละเอียด → ส่งการ์ดผลลัพธ์ทาง KakaoTalk บันทึกรูป หรือ X",
+   "zh": "详情 → 可通过KakaoTalk、保存图片或X发送结果卡"
   },
   "자주 쓰는 말": {
    "en": "Fandom terms",
@@ -25501,6 +25645,16 @@
    "th": "เพลงไตเติลหรือบีไซด์ก็ได้ — ในวิทยุ เพลงบีไซด์อาจได้ผลดีกว่า Dancing in the Dark",
    "zh": "主打曲·收录曲都可以 — 电台听众可能对收录曲反应比Dancing in the Dark更好"
   },
+  "타자연습 · 말랑이 · 누구게? · 포카 짝 맞추기 · 에투소 퀴즈 · 포카 뽑기": {
+   "en": "Typing · Squish · Who's this? · Photocard match · A2O SOUL quiz · Photocard gacha",
+   "es": "Mecanografía · Squish · ¿Quién es? · Parejas · Quiz · Gacha",
+   "fil": "Typing · Squish · Sino ito? · Photocard match · Quiz · Gacha",
+   "id": "Mengetik · Squish · Siapa ini? · Cocokkan photocard · Kuis · Gacha",
+   "ja": "タイピング・もちもち・だれでしょう？・トレカ神経衰弱・A2O SOULクイズ・トレカガチャ",
+   "pt": "Digitação · Squish · Quem é? · Pares · Quiz · Gacha",
+   "th": "พิมพ์ชื่อ · บีบแก้ม · ทายสิใคร · จับคู่การ์ด · ควิซ · สุ่มการ์ด",
+   "zh": "打字练习 · 捏捏脸 · 猜猜是谁 · 小卡配对 · A2O SOUL问答 · 抽小卡"
+  },
   "타자연습·말랑이·누구게?·포카 짝 맞추기·에투소 퀴즈·포카 뽑기, 이번 주·역대 랭킹까지": {
    "en": "Typing, Squish, Who's this?, photocard matching, A2O SOUL quiz and photocard gacha, with weekly and all-time rankings",
    "es": "Mecanografía, Squish, ¿Quién es?, parejas de photocards, quiz de A2O SOUL y gacha de photocards, con rankings semanales y de siempre",
@@ -25934,6 +26088,16 @@
    "th": "ไม่รู้ภาษาเกาหลีได้ไหม?",
    "zh": "不懂韩语也可以吗？"
   },
+  "한눈에 탭 '오늘의 직캠' 아래에 1·2년 전 이맘때와 한 달 전 오늘 올라온 영상이 나와요": {
+   "en": "Below 'Today's fancam' on the Home tab: videos from around this time 1–2 years ago and a month ago today",
+   "es": "Debajo de 'Fancam del día' en Inicio: videos de hace 1–2 años y de hace un mes",
+   "fil": "Sa ilalim ng 'Fancam ngayon' sa Home: video noong 1–2 taon at isang buwan na ang nakaraan",
+   "id": "Di bawah 'Fancam hari ini' di Beranda: video sekitar waktu ini 1–2 tahun lalu dan sebulan lalu",
+   "ja": "ホームの「今日の直カム」の下に、1・2年前の今ごろと1か月前の今日の動画が出ます",
+   "pt": "Abaixo de 'Fancam do dia' no Início: vídeos de 1–2 anos atrás e de um mês atrás",
+   "th": "ใต้ 'แฟนแคมวันนี้' ในหน้าแรก: วิดีโอช่วงนี้เมื่อ 1–2 ปีก่อนและเดือนก่อน",
+   "zh": "首页「今日直拍」下方会出现一两年前这几天和一个月前今天的视频"
+  },
   "한눈에 탭에 1년 전·한 달 전 오늘 영상이 나오고, 영상의 ♡를 누르면 영상 탭 '찜한 영상'에 모여요": {
    "en": "The Home tab shows videos from a year and a month ago today; tap ♡ on any video to collect it under 'Saved videos' in the Videos tab",
    "es": "La pestaña Inicio muestra videos de hace un año y un mes; toca ♡ en un video para guardarlo en 'Videos guardados' de la pestaña Videos",
@@ -26150,6 +26314,26 @@
    "th": "🎮 SOUL Playground",
    "zh": "🎮 SOUL 游乐场"
   },
+  "🏆 랭킹": {
+   "en": "🏆 Rankings",
+   "es": "🏆 Rankings",
+   "fil": "🏆 Ranking",
+   "id": "🏆 Peringkat",
+   "ja": "🏆 ランキング",
+   "pt": "🏆 Rankings",
+   "th": "🏆 อันดับ",
+   "zh": "🏆 排行榜"
+  },
+  "👥 멤버별 친밀도": {
+   "en": "👥 By member",
+   "es": "👥 Por miembro",
+   "fil": "👥 Bawat member",
+   "id": "👥 Per member",
+   "ja": "👥 メンバー別親密度",
+   "pt": "👥 Por membro",
+   "th": "👥 แยกตามเมมเบอร์",
+   "zh": "👥 各成员亲密度"
+  },
   "💘 11월의 하이픽 아티스트 중간집계 D-13": {
    "en": "💘 November HIGHER Pick Artist — mid-count, D-13",
    "es": "💘 Artista HIGHER Pick de noviembre — conteo parcial, D-13",
@@ -26179,6 +26363,16 @@
    "th": "💜 เปิดบัญชีแจ้งเตือน",
    "zh": "💜 提醒账号开通"
   },
+  "💜 찜한 영상": {
+   "en": "💜 Saved videos",
+   "es": "💜 Videos guardados",
+   "fil": "💜 Na-save na video",
+   "id": "💜 Video tersimpan",
+   "ja": "💜 お気に入り動画",
+   "pt": "💜 Vídeos salvos",
+   "th": "💜 วิดีโอที่บันทึก",
+   "zh": "💜 收藏的视频"
+  },
   "💿 앨범 상세": {
    "en": "💿 Album details",
    "es": "💿 Detalles del álbum",
@@ -26188,6 +26382,16 @@
    "pt": "💿 Detalhes do álbum",
    "th": "💿 รายละเอียดอัลบั้ม",
    "zh": "💿 专辑详情"
+  },
+  "📅 그날의 에투소": {
+   "en": "📅 On this day",
+   "es": "📅 Un día como hoy",
+   "fil": "📅 Sa araw na ito",
+   "id": "📅 Hari ini dulu",
+   "ja": "📅 あの日のA2O SOUL",
+   "pt": "📅 Neste dia",
+   "th": "📅 วันนี้ในอดีต",
+   "zh": "📅 那年今日"
   },
   "📅 그날의 에투소 · 💜 찜한 영상": {
    "en": "📅 On this day · 💜 Saved videos",
@@ -26209,6 +26413,16 @@
    "th": "📊 ชาร์ตเพลง · วิทยุ · รูปทางการ",
    "zh": "📊 音源排名 · 电台 · 官方照片"
   },
+  "📊 점수 매기는 법": {
+   "en": "📊 How points work",
+   "es": "📊 Cómo se suman puntos",
+   "fil": "📊 Paano binibilang ang puntos",
+   "id": "📊 Cara poin dihitung",
+   "ja": "📊 ポイントの仕組み",
+   "pt": "📊 Como os pontos funcionam",
+   "th": "📊 วิธีนับคะแนน",
+   "zh": "📊 积分规则"
+  },
   "📢 설문 반영 업데이트": {
    "en": "📢 Update from your survey answers",
    "es": "📢 Actualización según la encuesta",
@@ -26219,6 +26433,16 @@
    "th": "📢 อัปเดตตามแบบสอบถาม",
    "zh": "📢 根据问卷的更新"
   },
+  "📤 결과 공유": {
+   "en": "📤 Share your result",
+   "es": "📤 Comparte tu resultado",
+   "fil": "📤 I-share ang resulta",
+   "id": "📤 Bagikan hasil",
+   "ja": "📤 結果をシェア",
+   "pt": "📤 Compartilhe o resultado",
+   "th": "📤 แชร์ผลลัพธ์",
+   "zh": "📤 分享结果"
+  },
   "📮 포카 등록": {
    "en": "📮 Submit a photocard",
    "es": "📮 Enviar photocard",
@@ -26228,6 +26452,16 @@
    "pt": "📮 Enviar photocard",
    "th": "📮 ส่งโฟโต้การ์ด",
    "zh": "📮 小卡投稿"
+  },
+  "📱 기록": {
+   "en": "📱 Records",
+   "es": "📱 Registro",
+   "fil": "📱 Record",
+   "id": "📱 Catatan",
+   "ja": "📱 記録",
+   "pt": "📱 Registro",
+   "th": "📱 บันทึก",
+   "zh": "📱 记录"
   },
   "📸 포토카드 도감": {
    "en": "📸 Photocard collection",
@@ -26247,6 +26481,16 @@
    "pt": "📻 Rádio",
    "th": "📻 วิทยุ",
    "zh": "📻 电台"
+  },
+  "🕹 게임 6가지": {
+   "en": "🕹 6 games",
+   "es": "🕹 6 juegos",
+   "fil": "🕹 6 laro",
+   "id": "🕹 6 game",
+   "ja": "🕹 ゲーム6種",
+   "pt": "🕹 6 jogos",
+   "th": "🕹 6 เกม",
+   "zh": "🕹 6款游戏"
   },
   "🖼️ 내 포카 체크": {
    "en": "🖼️ Check your photocards",
