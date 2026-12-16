@@ -120,6 +120,25 @@ def spike_check(api, priv, state):
     return state
 
 
+def _send(s, msg, priv, ttl):
+    """구독 하나에 알림 — 웹 푸시(s.sub) 또는 앱 푸시(s.native, collector/apppush.py). 'ok' | 'gone' | 'skip' | 'fail'"""
+    if s.get("native"):
+        import apppush
+        return apppush.send(s["native"], msg, ttl)
+    from pywebpush import WebPushException, webpush
+    try:
+        webpush(subscription_info=s["sub"], data=json.dumps(msg, ensure_ascii=False),
+                vapid_private_key=priv, vapid_claims={"sub": "https://a2osoul-tracker.com"}, ttl=ttl, timeout=15)
+        return "ok"
+    except WebPushException as e:
+        if e.response is not None and e.response.status_code in (404, 410):
+            return "gone"
+        print(f"[푸시] 실패 {e.response.status_code if e.response is not None else ''}")
+    except Exception as e:  # noqa: BLE001
+        print(f"[푸시] 실패: {type(e).__name__}")
+    return "fail"
+
+
 def _norm(x):
     return re.sub(r"[\s_'‘’\"·\-]+", "", (x or "").lower())
 
@@ -1085,14 +1104,8 @@ def pc_check(dash, push, priv, state, now, site):
             title = td.format(n=len(pend))
             body = _pc_labels(pend, lang, more) + (" — " + ", ".join(mems[:3]) + (f" +{len(mems) - 3}" if len(mems) > 3 else "") if mems else "")
             url, tag = f"{site}?src=push_pc#pc", f"pc|{today}"
-        try:
-            webpush(subscription_info=s["sub"], data=json.dumps({"title": title, "body": body[:180], "url": url, "tag": tag}, ensure_ascii=False),
-                    vapid_private_key=priv, vapid_claims={"sub": "https://a2osoul-tracker.com"}, ttl=6 * 3600, timeout=15)
+        if _send(s, {"title": title, "body": body[:180], "url": url, "tag": tag}, priv, 6 * 3600) == "ok":
             sent += 1
-        except WebPushException as e:
-            print(f"[포카 알림] 실패 {e.response.status_code if e.response is not None else ''}")
-        except Exception as e:  # noqa: BLE001
-            print(f"[포카 알림] 실패: {type(e).__name__}")
     if digest:
         state["pc_pending"], state["pc_digest_day"] = [], today
     print(f"[포카 알림] 보냄 {sent}" + (f" (모아 보내기 {len(pend)}장)" if digest else ""))
@@ -1163,7 +1176,7 @@ def _run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
     msgs = [c for c in new if c[2] not in ("video", "media") and not c[3].get("draft_only")] + ([videos[0]] if videos else [])  # media는 초안 전용
     dead, ok = [], 0
     for s in subs:
-        if added and "tweet" in (s.get("topics") or []):  # 관리자: 올릴 트윗 초안이 생겼다고 알림
+        if added and s.get("sub") and "tweet" in (s.get("topics") or []):  # 관리자: 올릴 트윗 초안이 생겼다고 알림
             try:
                 webpush(subscription_info=s["sub"], data=json.dumps({"title": f"✍️ 올릴 트윗 초안 {added}개", "body": "눌러서 확인하고 올리기",
                         "url": site + "tweet.html", "tag": "tweet-drafts"}, ensure_ascii=False),
@@ -1177,17 +1190,12 @@ def _run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
             if url.startswith(site):  # 알림 눌러 들어온 수 세기 (데이터 탭 '알림 누르고 들어옴')
                 u0, _, frag = url.partition("#")
                 url = u0 + ("&" if "?" in u0 else "?") + "src=push_" + topic + ("#" + frag if frag else "")
-            try:
-                webpush(subscription_info=s["sub"], data=json.dumps({"title": title, "body": body, "url": url, "tag": key[:60]}, ensure_ascii=False),
-                        vapid_private_key=priv, vapid_claims={"sub": "https://a2osoul-tracker.com"}, ttl=3 * 3600, timeout=15)
+            r = _send(s, {"title": title, "body": body, "url": url, "tag": key[:60]}, priv, 3 * 3600)
+            if r == "ok":
                 ok += 1
-            except WebPushException as e:
-                if e.response is not None and e.response.status_code in (404, 410):
-                    dead.append(s["id"])
-                    break
-                print(f"[푸시] 실패 {e.response.status_code if e.response is not None else ''}")
-            except Exception as e:  # noqa: BLE001
-                print(f"[푸시] 실패: {type(e).__name__}")
+            elif r == "gone":
+                dead.append(s["id"])
+                break
     if dead:
         try:
             requests.post(push["api"].rstrip("/") + "/prune", json={"ids": dead}, timeout=20,

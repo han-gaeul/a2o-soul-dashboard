@@ -2,3 +2,4 @@ requests>=2.31
 PyYAML>=6.0
 pywebpush>=2.0
 Pillow>=10.0
+httpx[http2]>=0.27   # 앱 푸시(APNs는 HTTP/2만) — collector/apppush.py

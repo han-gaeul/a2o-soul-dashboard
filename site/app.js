@@ -63,6 +63,8 @@ document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.da
   });
 })();
 
+// SOUL Tracker 앱(Capacitor) 안이면 표시 — 상태바 여백 등 (style.css html.native-app)
+if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) document.documentElement.classList.add("native-app");
 // ---------- 앱 설치(PWA) ----------
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
@@ -70,7 +72,8 @@ if ("serviceWorker" in navigator) {
 (function installUI() {
   const btn = document.getElementById("installBtn");
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  if (standalone || !btn) return;
+  const nativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());  // SOUL Tracker 앱 안
+  if (standalone || nativeApp || !btn) return;
   let deferred = null;
   // 안드로이드·크롬: 설치 프롬프트가 오면 바로 설치, 아니면 브라우저별 안내
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; });
@@ -4643,21 +4646,49 @@ if ("serviceWorker" in navigator) {
   // ---------- 웹 푸시 알림 (🔔 알림 받기) ----------
   {
     const cfg = data.push || {};
-    const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+    // SOUL Tracker 앱(iOS·Android, Capacitor) 안에선 웹 푸시 대신 앱 푸시(APNs·FCM) — 기기 토큰을 Worker에 등록
+    const PN = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications;
+    const supported = !!PN || ("serviceWorker" in navigator && "PushManager" in window && "Notification" in window);
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     if (cfg.api && cfg.vapid_public && (supported || ios)) {
       const TOPICS = ["notice", "vote", "show", "video", "birthday", "pc", "lunch"];  // lunch: 오늘 뭐 먹지찬 점심 알림 · pc: 새 포토카드 (최애 있으면 최애 카드만) — 둘 다 기본은 꺼짐
       const dlg = $("pushDlg"), btn = $("pushBtn");
       const keyBytes = (b64) => Uint8Array.from(atob(b64.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64.length + 3) % 4)), (c) => c.charCodeAt(0));
-      const getSub = async () => (supported ? (await navigator.serviceWorker.ready).pushManager.getSubscription() : null);
+      const getSub = async () => (PN ? (pref.get("nativeTok", "") ? { native: pref.get("nativeTok", "") } : null)
+        : supported ? (await navigator.serviceWorker.ready).pushManager.getSubscription() : null);
+      const subBody = (s) => (s.native ? { native: { p: window.Capacitor.getPlatform(), t: s.native } } : { sub: s.toJSON() });
+      const nativeToken = () => new Promise((ok, no) => {  // 앱 푸시 기기 토큰 받기
+        const hs = [];
+        const done = (f, v) => { hs.forEach((h) => h && h.remove && h.remove()); f(v); };
+        PN.addListener("registration", (x) => done(ok, x.value)).then((h) => hs.push(h));
+        PN.addListener("registrationError", (e) => done(no, e)).then((h) => hs.push(h));
+        PN.register().catch((e) => done(no, e));
+        setTimeout(() => done(no, new Error("timeout")), 20000);
+      });
+      if (PN) {
+        // 알림을 누르면 그 페이지로
+        PN.addListener("pushNotificationActionPerformed", (a) => {
+          const u = a && a.notification && a.notification.data && a.notification.data.url;
+          if (u && /^https:\/\/a2osoul-tracker\.com\//.test(u)) location.href = u;
+        });
+        // 토큰이 바뀌면 다시 등록 (앱 재설치·OS 갱신)
+        if (pref.get("nativeTok", "")) nativeToken().then((tok) => {
+          const old = pref.get("nativeTok", ""), topics = pref.get("pushTopics", null);
+          if (!tok || tok === old || !Array.isArray(topics)) return;
+          pref.set("nativeTok", tok);
+          fetch(cfg.api.replace(/\/$/, "") + "/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ native: { p: window.Capacitor.getPlatform(), t: tok }, topics, lang: LANG, bias: pref.get("bias", ""), src: "app" }) }).catch(() => {});
+          fetch(cfg.api.replace(/\/$/, "") + "/unsubscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ native: { t: old } }) }).catch(() => {});
+        }).catch(() => {});
+      }
       const mark = (on) => btn.classList.toggle("on", !!on);
       btn.hidden = false;
       getSub().then(mark).catch(() => {});
       const render = async (msg) => {
         const sub = await getSub().catch(() => null);
         const body = [];
-        if (!supported || (ios && !standalone)) {
+        if (!PN && (!supported || (ios && !standalone))) {
           body.push(el("p", {}, t("push_ios")));
           const b = el("button", { type: "button", class: "more" }, t("ios_title"));
           b.onclick = () => { dlg.close(); window.shareIcons && window.shareIcons($("installHelp")); $("installHelp").showModal(); };
@@ -4674,13 +4705,20 @@ if ("serviceWorker" in navigator) {
           on.onclick = async () => {
             on.disabled = true;
             try {
-              if ((await Notification.requestPermission()) !== "granted") return render(t("push_denied"));
-              const reg = await navigator.serviceWorker.ready;
-              const s = (await reg.pushManager.getSubscription()) ||
-                (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(cfg.vapid_public) }));
+              let s;
+              if (PN) {
+                if ((await PN.requestPermissions()).receive !== "granted") return render(t("push_denied"));
+                s = { native: await nativeToken() };
+                pref.set("nativeTok", s.native);
+              } else {
+                if ((await Notification.requestPermission()) !== "granted") return render(t("push_denied"));
+                const reg = await navigator.serviceWorker.ready;
+                s = (await reg.pushManager.getSubscription()) ||
+                  (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(cfg.vapid_public) }));
+              }
               const topics = TOPICS.filter((k) => chosen.has(k));
               const r = await fetch(cfg.api.replace(/\/$/, "") + "/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ sub: s.toJSON(), topics, lang: LANG, bias: pref.get("bias", ""), src: window.__pushSrc || "direct" }) });
+                body: JSON.stringify({ ...subBody(s), topics, lang: LANG, bias: pref.get("bias", ""), src: window.__pushSrc || "direct" }) });
               if (!r.ok) throw new Error(r.status);
               pref.set("pushTopics", topics);
               window.__pushSrc = "";
@@ -4694,8 +4732,8 @@ if ("serviceWorker" in navigator) {
           if (sub) {
             const off = el("button", { type: "button", class: "more" }, t("push_off"));
             off.onclick = async () => {
-              try { await fetch(cfg.api.replace(/\/$/, "") + "/unsubscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }); } catch (_) { /* 무시 */ }
-              await sub.unsubscribe().catch(() => {});
+              try { await fetch(cfg.api.replace(/\/$/, "") + "/unsubscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sub.native ? { native: { t: sub.native } } : { endpoint: sub.endpoint }) }); } catch (_) { /* 무시 */ }
+              if (sub.native) { pref.set("nativeTok", ""); PN.unregister && PN.unregister().catch(() => {}); } else await sub.unsubscribe().catch(() => {});
               mark(false);
               render(t("push_off_ok"));
             };
@@ -4714,14 +4752,14 @@ if ("serviceWorker" in navigator) {
         const s = await getSub().catch(() => null);
         if (!s) return;
         fetch(cfg.api.replace(/\/$/, "") + "/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sub: s.toJSON(), topics, lang: LANG, bias: pref.get("bias", "") }) }).catch(() => {});
+          body: JSON.stringify({ ...subBody(s), topics, lang: LANG, bias: pref.get("bias", "") }) }).catch(() => {});
       };
       // 알림 권유: 할 일 체크·투표하러 가기를 누른 직후 (필요를 느낀 순간) 아래에 작게 — 구독 안 한 기기만, 한 번 보면 그 방문엔 다시 안 뜨고, '괜찮아요'면 7일 동안 안 뜸
       let nudged = false;
       window.pushNudge = async (why, who) => {  // why: show(일정 누름) · bias(최애 고름) → 그 순간에 맞는 문구
         if (nudged || document.querySelector(".push-nudge")) return;
         if (Date.now() - pref.get("pushNudgeOff", 0) < 7 * 864e5) return;
-        if (supported && Notification.permission === "denied") return;
+        if (!PN && supported && Notification.permission === "denied") return;
         if (await getSub().catch(() => null)) return;
         nudged = true;
         const yes = el("button", { type: "button", class: "install" }, `🔔 ${t("pn_yes")}`);
