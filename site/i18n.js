@@ -1544,3 +1544,9 @@ window.shareIcons = (root) => {
   const V = {"ko": "업데이트", "en": "Updates", "ja": "アップデート", "zh": "更新", "es": "Novedades", "id": "Pembaruan", "th": "อัปเดต", "pt": "Novidades", "fil": "Updates", "vi": "Cập nhật"};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l]["tab.news"] = v;
 })();
+
+// 🪞 나와 닮은 멤버 찾기 → 놀이터 탭
+(() => {
+  const V = {"ko": {"lk_back": "← 놀이터", "lk_link_desc": "놀이터 탭으로 옮겼어요 — 눌러서 바로 가기"}, "en": {"lk_back": "← Playground", "lk_link_desc": "Moved to the Play tab — tap to go"}, "ja": {"lk_back": "← あそび場", "lk_link_desc": "あそび場タブに移動しました — タップして移動"}, "zh": {"lk_back": "← 游乐场", "lk_link_desc": "已移到游乐场页 — 点击前往"}, "es": {"lk_back": "← Juegos", "lk_link_desc": "Se movió a la pestaña Juegos — toca para ir"}, "id": {"lk_back": "← Main", "lk_link_desc": "Pindah ke tab Main — ketuk untuk ke sana"}, "th": {"lk_back": "← เล่นเกม", "lk_link_desc": "ย้ายไปแท็บเล่นเกมแล้ว — แตะเพื่อไป"}, "pt": {"lk_back": "← Jogos", "lk_link_desc": "Foi para a aba Jogos — toque para ir"}, "fil": {"lk_back": "← Laro", "lk_link_desc": "Nilipat sa Laro tab — i-tap para pumunta"}, "vi": {"lk_back": "← Trò chơi", "lk_link_desc": "Đã chuyển sang tab Trò chơi — chạm để đến"}};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
+})();

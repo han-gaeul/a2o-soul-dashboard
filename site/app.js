@@ -285,9 +285,12 @@ if ("serviceWorker" in navigator) {
     if (head === "shops") setTimeout(() => $("shopHome")?.scrollIntoView({ behavior: "smooth" }), 80);  // 한눈에 '음반 구매처' 링크 → 응원 탭
     const SEC = { vote: "votesSec", collab: "collabSec", mv: "mvSec", radio: "radioSec", shows: "showSchedSec" };  // 예전 탭 주소 → 합친 탭의 그 칸으로
     if (SEC[head]) setTimeout(() => $(SEC[head])?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
-    if (cur === "play") {  // 놀이터 탭: 처음 열 때 play.html 불러옴 (#play/typing → 그 게임)
-      const f = $("playFrame"), g = route().slice(1, 3).filter(Boolean).map(encodeURIComponent).join("/");  // #play/typing/member_ko_b → 그 게임·모드
-      if (f && !f.src) f.src = `play.html?embed=1&lang=${LANG}${g ? "#" + g : ""}`;
+    if (cur === "play") {  // 놀이터 탭: 처음 열 때 play.html 불러옴 (#play/typing → 그 게임) · #play/like = 나와 닮은 멤버 찾기(이 페이지 안)
+      const f = $("playFrame"), like = route()[1] === "like", g = like ? "" : route().slice(1, 3).filter(Boolean).map(encodeURIComponent).join("/");  // #play/typing/member_ko_b → 그 게임·모드
+      if (f) f.hidden = like;
+      if ($("likeSec")) { $("likeSec").hidden = !like; $("likeBack").hidden = !like; }
+      if (like) window.scrollTo({ top: 0 });
+      else if (f && !f.src) f.src = `play.html?embed=1&lang=${LANG}${g ? "#" + g : ""}`;
     }
     if (head === "fancams") setTimeout(() => $("fancamSec")?.scrollIntoView({ behavior: "smooth" }), 80);  // 예전 #fancams 링크 → 영상 탭 직캠 칸
   }
@@ -3301,8 +3304,7 @@ if ("serviceWorker" in navigator) {
   (() => {
     const box = $("like"), ms = (data.members || []).filter((m) => m.mbti || m.position);
     if (!box || ms.length < 4) { $("likeSec")?.remove(); return; }
-    if (new URLSearchParams(location.search).get("src") === "like") setTimeout(() => $("likeSec")?.scrollIntoView({ block: "start" }), 600);  // 공유 링크로 들어오면 테스트로
-    $("likeLink")?.addEventListener("click", () => setTimeout(() => $("likeSec")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150));
+    if (new URLSearchParams(location.search).get("src") === "like" && route()[0] === "members") location.replace("#play/like");  // 예전 공유 링크(#members) → 놀이터 안 테스트로
     const partsOf = (m) => [["vocal", /보컬|올라운더/], ["dance", /댄|올라운더/], ["rap", /랩/], ["visual", /비주얼/]].filter(([, r]) => r.test(m.position || "")).map(([k]) => k);
     const Q = [
       { k: "animal", opts: ["dog", "cat", "small", "sea", "wild"] },
@@ -3501,7 +3503,7 @@ if ("serviceWorker" in navigator) {
             K.Share.sendDefault({ objectType: "feed",
               content: { title: txt, description: t("lk_desc"), imageUrl: img, link: { mobileWebUrl: url, webUrl: url } },
               buttons: [{ title: t("lk_kakao_see"), link: { mobileWebUrl: url, webUrl: url } },
-                { title: t("lk_cta"), link: { mobileWebUrl: "https://a2osoul-tracker.com/?src=like#members", webUrl: "https://a2osoul-tracker.com/?src=like#members" } }] });
+                { title: t("lk_cta"), link: { mobileWebUrl: "https://a2osoul-tracker.com/?src=like#play/like", webUrl: "https://a2osoul-tracker.com/?src=like#play/like" } }] });
           } catch (_) { /* SDK 못 받으면 아무것도 안 함 — 다른 공유 버튼 쓰면 됨 */ }
         } });
     }
