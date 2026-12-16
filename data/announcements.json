@@ -5524,12 +5524,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-16T15:40+09:00",
-  "slow_at": "2026-12-16T15:21+09:00",
+  "at": "2026-12-16T15:51+09:00",
+  "slow_at": "2026-12-16T15:51+09:00",
   "usage_at": "2026-12-16T13:10+09:00"
  },
  "x_media": {
-  "at": "2026-12-16T15:21+09:00",
+  "at": "2026-12-16T15:51+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -5661,19 +5661,16 @@
   "since_id": "2132698039722574035"
  },
  "x_official_votes": {
-  "at": "2026-12-16T12:50+09:00",
+  "at": "2026-12-16T15:51+09:00",
   "deep": 1,
   "last": {
-   "official": [
-    "UPICK_twt"
-   ],
+   "official": [],
    "read": 2,
    "verified": [
-    "UPICK_twt:blue",
-    "a2osoulvote:blue"
+    "picnic_kr:blue"
    ]
   },
-  "since_id": "2133040700912775663",
+  "since_id": "2133051184160075853",
   "v": 2
  },
  "x_show_photos": {
@@ -6138,14 +6135,8 @@
   "since_id": "2131626512814404009"
  },
  "x_vendor_discover": {
-  "at": "2026-12-15T15:50+09:00",
+  "at": "2026-12-16T15:51+09:00",
   "candidates": {
-   "xv:2128121690131775529": {
-    "author": "Koi_Min_Suga",
-    "caption": "[A2O SOUL SORA &amp; ZET]  FRONT VIEW | 에이투오소울 소라 제트 | Fansign Event | Novem... https://youtu.be/xPC0q7wk-Fc?si=tX6luIIGK4Jtn8bx ผ่าน @YouTube",
-    "permalink": "https://x.com/Koi_Min_Suga/status/2128121690131775529",
-    "timestamp": "2026-12-02T13:38:44.000Z"
-   },
    "xv:2129785623557120368": {
     "author": "BBBBBCys",
     "caption": "⚠️VIDEO CALL EVENT/OFFLINE FANSIGN⚠️\nWe can help you buy albums for apply\n\n#MINHO #EXO_KASE #DOKYUNGSOO #NCTDREAM #NCTWISH #MARKLEE #RIIZE #ATEEZ #IVE #ENHYPEN #TWS #NMIXX #SUNGHANBIN #TXT #ALPHADRIVEONE #AND2BLE #LNGSHOT #KickFlip #NFlying #ARTMS #idntt #EVNNE #NEXZ #A2OSOUL #oftheblue #tripleS #US",
@@ -6183,7 +6174,7 @@
     "timestamp": "2026-12-14T15:19:45.000Z"
    }
   },
-  "since_id": "2132725732321415478"
+  "since_id": "2133061021938098188"
  },
  "x_vendors": {
   "since_id": "2132037819229176166",
