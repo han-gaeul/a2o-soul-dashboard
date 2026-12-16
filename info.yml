@@ -30,6 +30,7 @@ albums:
   - title: SUPERSTAR
     type: 선공개 싱글
     kind: Single
+    cover: img/albums/superstar_ep.webp   # 미니앨범과 같은 커버
     date: 2026-10-13
     focus: [SUPERSTAR]
     tracks: [SUPERSTAR]
