@@ -6114,6 +6114,26 @@
   ],
   "site_news": [
    {
+    "body": "멤버 탭 맨 위에서 내 활동으로 쌓인 레벨과 멤버별 친밀도를 보고, 결과 카드로 공유할 수 있어요",
+    "date": "2026-12-16",
+    "title": "💜 나와의 친밀도"
+   },
+   {
+    "body": "가이드 탭 앨범을 커버와 함께 보고, 누르면 트랙·버전·링크가 나와요",
+    "date": "2026-12-16",
+    "title": "💿 앨범 상세"
+   },
+   {
+    "body": "나와 닮은 멤버 찾기가 멤버 탭에서 놀이터 탭으로 옮겨졌어요",
+    "date": "2026-12-16",
+    "title": "🪞 닮은 멤버 찾기 → 놀이터"
+   },
+   {
+    "body": "지난 사이트 소식을 한곳에서 볼 수 있어요 (휴대폰은 ☰ 더보기 → 업데이트)",
+    "date": "2026-12-16",
+    "title": "🆕 업데이트 탭"
+   },
+   {
     "body": "한눈에 탭에 1년 전·한 달 전 오늘 영상이 나오고, 영상의 ♡를 누르면 영상 탭 '찜한 영상'에 모여요",
     "date": "2026-12-16",
     "title": "📅 그날의 에투소 · 💜 찜한 영상"
@@ -22266,6 +22286,16 @@
    "th": "ท่าเต้นเบาและแม่นยำ",
    "zh": "轻盈精准的舞蹈线条"
   },
+  "가이드 탭 앨범을 커버와 함께 보고, 누르면 트랙·버전·링크가 나와요": {
+   "en": "Albums in the Guide tab now show covers; tap for tracks, versions and links",
+   "es": "Los álbumes de la pestaña Guía ahora tienen portada; toca para ver canciones, versiones y enlaces",
+   "fil": "May cover na ang albums sa Guide tab; i-tap para sa tracks, versions at links",
+   "id": "Album di tab Panduan kini dengan cover; ketuk untuk lagu, versi, dan link",
+   "ja": "ガイドタブのアルバムをジャケット付きで表示、タップで収録曲・バージョン・リンク",
+   "pt": "Os álbuns da aba Guia agora têm capa; toque para ver faixas, versões e links",
+   "th": "อัลบั้มในแท็บไกด์มีปกแล้ว แตะเพื่อดูเพลง เวอร์ชัน และลิงก์",
+   "zh": "指南页的专辑带封面显示，点开可看曲目、版本和链接"
+  },
   "가진 카드를 체크하면 내가 모은 포카를 카드 이미지로 저장·공유할 수 있어요": {
    "en": "Check the cards you own and save or share your collection as a card image",
    "es": "Marca las cartas que tienes y guarda o comparte tu colección como imagen",
@@ -22563,6 +22593,16 @@
    "pt": "Outros",
    "th": "อื่นๆ",
    "zh": "其他"
+  },
+  "나와 닮은 멤버 찾기가 멤버 탭에서 놀이터 탭으로 옮겨졌어요": {
+   "en": "'Which member are you like?' moved from the Members tab to the Play tab",
+   "es": "'¿A qué miembro te pareces?' pasó de Miembros a Juegos",
+   "fil": "Nilipat ang 'Sinong member ang kahawig mo?' mula Members tab papuntang Laro tab",
+   "id": "'Member yang mirip denganmu' pindah dari tab Member ke tab Main",
+   "ja": "似ているメンバー診断がメンバータブからあそび場タブに移動しました",
+   "pt": "'Com qual membro você parece?' foi da aba Membros para Jogos",
+   "th": "'เราเหมือนเมมเบอร์คนไหน' ย้ายจากแท็บเมมเบอร์ไปแท็บเล่นเกม",
+   "zh": "「找找和我像的成员」从成员页移到了游乐场页"
   },
   "내 상황과 연결해서 진심을 담아 쓰기 (출근길·시험 기간·오늘 있었던 일 등) — 같은 문구 복붙은 피하기": {
    "en": "Write sincerely and tie it to your own life (commute, exams, something from today) — avoid copy-pasting the same text",
@@ -23129,6 +23169,16 @@
    "pt": "Vídeo de apresentação dos membros",
    "th": "คลิปแนะนำเมมเบอร์",
    "zh": "成员介绍视频"
+  },
+  "멤버 탭 맨 위에서 내 활동으로 쌓인 레벨과 멤버별 친밀도를 보고, 결과 카드로 공유할 수 있어요": {
+   "en": "See your level and per-member affinity built from your activity at the top of the Members tab, and share it as a card",
+   "es": "Arriba en la pestaña Miembros ves tu nivel y afinidad por miembro según tu actividad, y puedes compartirlo como tarjeta",
+   "fil": "Sa taas ng Members tab, tingnan ang level at affinity bawat member mula sa activity mo at i-share bilang card",
+   "id": "Di atas tab Member, lihat level dan kedekatan per member dari aktivitasmu, lalu bagikan sebagai kartu",
+   "ja": "メンバータブの一番上で、活動で貯まるレベルとメンバー別親密度を確認し、カードでシェアできます",
+   "pt": "No topo da aba Membros veja seu nível e afinidade por membro com base na sua atividade e compartilhe como card",
+   "th": "ดูเลเวลและความสนิทแยกตามเมมเบอร์จากกิจกรรมของคุณที่ด้านบนแท็บเมมเบอร์ และแชร์เป็นการ์ดได้",
+   "zh": "在成员页最上方查看由你的活动累积的等级和各成员亲密度，还能做成卡片分享"
   },
   "멤버 탭에서 15명 사진·프로필 훑어보기": {
    "en": "Browse the 15 members' photos and profiles in the Members tab",
@@ -24994,6 +25044,16 @@
    "th": "ใส่เพลงโปรโมต Dancing in the Dark ไว้เป็นเพลงแรก จะได้ถูกเล่นทุกรอบ",
    "zh": "把当前主打 Dancing in the Dark 放在第一首 — 每循环一次都一定会播到"
   },
+  "지난 사이트 소식을 한곳에서 볼 수 있어요 (휴대폰은 ☰ 더보기 → 업데이트)": {
+   "en": "All past site news in one place (on phones: ☰ More → Updates)",
+   "es": "Todas las novedades del sitio en un lugar (en móvil: ☰ Más → Novedades)",
+   "fil": "Lahat ng balita ng site sa iisang lugar (sa phone: ☰ More → Updates)",
+   "id": "Semua kabar situs di satu tempat (di HP: ☰ Lainnya → Pembaruan)",
+   "ja": "過去のサイトのお知らせを一か所で（スマホは☰その他 → アップデート）",
+   "pt": "Todas as novidades do site em um só lugar (no celular: ☰ Mais → Novidades)",
+   "th": "ข่าวของเว็บทั้งหมดในที่เดียว (มือถือ: ☰ เพิ่มเติม → อัปเดต)",
+   "zh": "过去的网站消息集中在一处（手机：☰更多 → 更新）"
+  },
   "지니 '음악 나누기'로 받은 이용권도 받은 계정으로 로그인해서 재생해야 집계돼요": {
    "en": "Passes received via Genie 'Music Sharing' only count when you log in to the receiving account and play",
    "es": "Los pases recibidos con 'Compartir música' de Genie solo cuentan si inicias sesión en esa cuenta y reproduces",
@@ -26027,6 +26087,16 @@
    "th": "WHOSFAN",
    "zh": "WHOSFAN"
   },
+  "🆕 업데이트 탭": {
+   "en": "🆕 Updates tab",
+   "es": "🆕 Pestaña Novedades",
+   "fil": "🆕 Updates tab",
+   "id": "🆕 Tab Pembaruan",
+   "ja": "🆕 アップデートタブ",
+   "pt": "🆕 Aba Novidades",
+   "th": "🆕 แท็บอัปเดต",
+   "zh": "🆕 更新页"
+  },
   "🌟 새로운 시대를 열어갈 주역! K-POP의 새로운 아이콘은? 투표 OPEN!": {
    "en": "🌟 The leaders of a new era! Who is K-POP's new icon? Voting OPEN!",
    "es": "🌟 ¡Los protagonistas de una nueva era! ¿Quién es el nuevo ícono del K-POP? ¡Votación ABIERTA!",
@@ -26086,6 +26156,16 @@
    "th": "💘 ศิลปิน HIGHER Pick เดือนพฤศจิกายน — นับคะแนนกลาง D-13",
    "zh": "💘 11月HIGHER PICK艺人 中间统计 D-13"
   },
+  "💜 나와의 친밀도": {
+   "en": "💜 My SOUL level",
+   "es": "💜 Mi nivel SOUL",
+   "fil": "💜 Aking SOUL level",
+   "id": "💜 Level kedekatanku",
+   "ja": "💜 わたしの親密度",
+   "pt": "💜 Meu nível SOUL",
+   "th": "💜 ระดับความสนิทของฉัน",
+   "zh": "💜 我的亲密度"
+  },
   "💜 알림 계정 오픈": {
    "en": "💜 Alert account opened",
    "es": "💜 Abrimos la cuenta de avisos",
@@ -26095,6 +26175,16 @@
    "pt": "💜 Conta de avisos aberta",
    "th": "💜 เปิดบัญชีแจ้งเตือน",
    "zh": "💜 提醒账号开通"
+  },
+  "💿 앨범 상세": {
+   "en": "💿 Album details",
+   "es": "💿 Detalles del álbum",
+   "fil": "💿 Detalye ng album",
+   "id": "💿 Detail album",
+   "ja": "💿 アルバム詳細",
+   "pt": "💿 Detalhes do álbum",
+   "th": "💿 รายละเอียดอัลบั้ม",
+   "zh": "💿 专辑详情"
   },
   "📅 그날의 에투소 · 💜 찜한 영상": {
    "en": "📅 On this day · 💜 Saved videos",
@@ -26174,6 +26264,16 @@
    "pt": "🪞 Com qual membro você parece?",
    "th": "🪞 เราเหมือนเมมเบอร์คนไหน",
    "zh": "🪞 找找和我像的成员"
+  },
+  "🪞 닮은 멤버 찾기 → 놀이터": {
+   "en": "🪞 Member match → Playground",
+   "es": "🪞 ¿A qué miembro te pareces? → Juegos",
+   "fil": "🪞 Sinong kahawig mo → Playground",
+   "id": "🪞 Member yang mirip → Taman Bermain",
+   "ja": "🪞 似ているメンバー診断 → あそび場",
+   "pt": "🪞 Com qual membro você parece? → Jogos",
+   "th": "🪞 เราเหมือนเมมเบอร์คนไหน → เพลย์กราวด์",
+   "zh": "🪞 找找和我像的成员 → 游乐场"
   },
   "🪪 포카 수집증": {
    "en": "🪪 Photocard collector card",
