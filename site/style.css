@@ -1841,3 +1841,9 @@ body:not([data-cur="overview"]) #tabs .quick-links { display: none; }
 
 /* 놀이터 탭 (play.html을 iframe으로) */
 .play-frame { display: block; width: 100%; height: 900px; border: 0; background: transparent; }
+
+/* 📢 트래커 소식 */
+.news-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.news-list li { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 3px; }
+.news-list li:first-child { border-top: 0; padding-top: 4px; }
+.news-list li b { font-size: 15px; }

@@ -3243,6 +3243,20 @@ if ("serviceWorker" in navigator) {
   if (allFancams.length) { pickFancam(); $("pickBtn").addEventListener("click", pickFancam); }
   else $("pickSec").remove();
 
+  // ---------- 📢 트래커 소식 (공지 탭 맨 아래, info.yml site_news) ----------
+  {
+    const news = (data.info?.site_news || []).filter((x) => x && x.title && x.date);
+    if (news.length) {
+      $("news").replaceChildren(...news.map((x) => el("li", {},
+        el("div", { class: "muted small" }, String(x.date).replace(/-/g, ".")),
+        el("b", {}, tc(x.title)),
+        x.body ? el("div", { class: "small" }, tc(x.body)) : null,
+        x.url ? el("div", { class: "small" }, ext(x.url, t("news_post"), " ↗")) : null)));
+      $("newsSec").hidden = false;
+      fold($("news"), 5);
+    } else $("newsSec").remove();
+  }
+
   // ---------- 📅 그날의 에투소: 1·2년 전 이맘때(±3일, 데뷔 전 영상) · 한 달 전 오늘 ----------
   {
     const kd = (iso) => new Date(Date.parse(iso) + 9 * 3600e3).toISOString().slice(0, 10);
