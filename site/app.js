@@ -213,6 +213,11 @@ if ("serviceWorker" in navigator) {
   const stSlug = (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
   const stHash = (x) => { let h = 5381; for (const c of String(x)) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
   window.__stEv = (k) => ev("act:" + k);
+  // 💜 친밀도 기록 (이 기기): 방문한 날 · 투표 링크(투표마다 하루 한 번)
+  const aff = pref.get("aff", {});
+  aff.days = [...new Set([...(aff.days || []), todayKst])].sort().slice(-400);
+  aff.votes = aff.votes || [];
+  pref.set("aff", aff);
   document.addEventListener("click", (e) => {  // 바깥 링크: 사이트 이름(도메인)만
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
@@ -223,7 +228,11 @@ if ("serviceWorker" in navigator) {
       if (/^google\./.test(h) && u.pathname.startsWith("/maps")) h = "google.maps";
       ev("out:" + h.slice(0, 40));
       // 투표 링크면 어느 투표인지, 직캠이면 어느 멤버인지도 (어디서 눌렀든)
-      if (data && (data.votes || []).some((v) => v.url && v.url === a.href)) ev("act:vote." + stHash(a.href));
+      if (data && (data.votes || []).some((v) => v.url && v.url === a.href)) {
+        ev("act:vote." + stHash(a.href));
+        const k = todayKst + "|" + stHash(a.href), o = pref.get("aff", {});
+        o.votes = [...new Set([...(o.votes || []), k])].slice(-1000); pref.set("aff", o);
+      }
       const yid = /youtube\.com|youtu\.be/.test(h) ? (u.searchParams.get("v") || (h === "youtu.be" ? u.pathname.slice(1) : "")) : "";
       const cam = yid && data && (data.videos || []).find((v) => v.id === yid && v.member && v.category === "fancam");
       if (cam) ev("act:cam." + stSlug(cam.member));
@@ -3260,6 +3269,178 @@ if ("serviceWorker" in navigator) {
   }
   if (allFancams.length) { pickFancam(); $("pickBtn").addEventListener("click", pickFancam); }
   else $("pickSec").remove();
+
+  // ---------- 💜 나와의 친밀도 (멤버 탭 맨 위) — 이 기기에서 한 활동으로 점수 ----------
+  {
+    const PT = { days: 10, seen: 2, fav: 3, pc: 5, vote: 5, play: 3 };
+    const LV = [0, 50, 150, 300, 500, 800, 1200, 1700, 2300, 3000];
+    const calc = () => {
+      const a = pref.get("aff", {}), days = a.days || [];
+      let streak = 0;
+      for (let d = new Date(`${todayKst}T12:00:00Z`); days.includes(d.toISOString().slice(0, 10)); d = new Date(d - 864e5)) streak += 1;
+      const playN = Object.values((() => { try { return JSON.parse(localStorage.getItem("aff_play") || "{}"); } catch (_) { return {}; } })()).reduce((x, y) => x + (+y || 0), 0);
+      let have = [];
+      try { have = JSON.parse(localStorage.getItem("pc_have") || "[]"); } catch (_) {}
+      const favs = pref.get("fav", []);
+      const cnt = { days: days.length, seen: seen.size, fav: favs.length, pc: have.length, vote: (a.votes || []).length, play: playN };
+      const score = Object.entries(cnt).reduce((s, [k, n]) => s + n * PT[k], 0);
+      let lv = 1;
+      LV.forEach((x, i) => { if (score >= x) lv = i + 1; });
+      // 멤버별: 본 영상 2 · 찜 3 · 가진 포카 5
+      const vmem = new Map((data.videos || []).filter((v) => v.member).map((v) => [v.id, v.member]));
+      for (const m of data.members) for (const v of [...(m.fancams || []), ...(m.predebut || [])]) if (v && v.id && !vmem.has(v.id)) vmem.set(v.id, m.name);
+      const mem = {};
+      const add = (m, n) => { if (m) mem[m] = (mem[m] || 0) + n; };
+      for (const id of seen) add(vmem.get(id), 2);
+      for (const id of favs) add(vmem.get(id), 3);
+      for (const h of have) add(String(h).split("|").pop(), 5);
+      return { cnt, score, lv, streak, next: LV[lv], cur: LV[lv - 1], mem: Object.entries(mem).filter(([m]) => data.members.some((x) => x.name === m)).sort((x, y) => y[1] - x[1]) };
+    };
+    const bar = (p) => el("div", { class: "aff-bar" }, el("i", { style: `width:${Math.max(3, Math.min(100, p))}%` }));
+    // 카카오 SDK (공개용 JavaScript 키 — a2osoul-tracker.com만 등록)
+    let kakaoQ = null;
+    const kakaoSdk = () => (kakaoQ ||= new Promise((ok, no) => {
+      if (window.Kakao) return ok(window.Kakao);
+      const sc = el("script", { src: "https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js", crossorigin: "anonymous" });
+      sc.onload = () => ok(window.Kakao); sc.onerror = () => { kakaoQ = null; no(new Error("kakao")); };
+      document.head.append(sc);
+    }).then((K) => { if (!K.isInitialized()) K.init("27fda6236f470b66ec1d3b25e9499f90"); return K; }));
+    // 공유 카드 (1080×1350) — 레벨·점수·항목·멤버 친밀도 + 사이트 주소
+    const affShare = (r, top) => {
+      const draw = async () => {
+        const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+        const x = c.getContext("2d"), F = getComputedStyle(document.body).fontFamily;
+        const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#efeaff"); bg.addColorStop(1, "#ffe9f3"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+        x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.fillText("A2O SOUL · SOUL TRACKER", 80, 120);
+        x.fillStyle = "#16161d"; x.font = `900 64px ${F}`; x.fillText(`💜 ${t("aff_title")}`, 80, 205);
+        // 레벨 카드
+        x.fillStyle = "#fff"; x.beginPath(); x.roundRect(70, 260, W - 140, 330, 40); x.fill();
+        x.fillStyle = "#6c4cf5"; x.font = `900 150px ${F}`; x.fillText(`Lv.${r.lv}`, 120, 430);
+        x.fillStyle = "#16161d"; x.font = `800 46px ${F}`; x.textAlign = "right"; x.fillText(t("aff_pts", { n: fmt(r.score) }), W - 120, 420); x.textAlign = "left";
+        const p = r.next ? (r.score - r.cur) / (r.next - r.cur) : 1;
+        x.fillStyle = "#ece7ff"; x.beginPath(); x.roundRect(120, 470, W - 240, 26, 13); x.fill();
+        const g = x.createLinearGradient(120, 0, W - 120, 0); g.addColorStop(0, "#a78bfa"); g.addColorStop(1, "#6c4cf5");
+        x.fillStyle = g; x.beginPath(); x.roundRect(120, 470, Math.max(26, (W - 240) * Math.min(1, p)), 26, 13); x.fill();
+        x.fillStyle = "#6b6b7b"; x.font = `700 30px ${F}`;
+        x.fillText([r.next ? t("aff_next", { n: fmt(r.next - r.score) }) : t("aff_max"), r.streak > 1 ? `🔥 ${t("aff_streak", { n: r.streak })}` : ""].filter(Boolean).join(" · "), 120, 550);
+        // 항목 6개 (2줄 3칸)
+        const ROWS = [["days", "📅"], ["seen", "✓"], ["fav", "💜"], ["pc", "🃏"], ["vote", "🗳"], ["play", "🎮"]];
+        ROWS.forEach(([k, ic], i) => {
+          const bx = 70 + (i % 3) * 320, by = 625 + Math.floor(i / 3) * 170;
+          x.fillStyle = "#fff"; x.beginPath(); x.roundRect(bx, by, 300, 150, 28); x.fill();
+          x.fillStyle = "#6b6b7b"; x.font = `700 26px ${F}`; x.fillText(`${ic} ${t("aff_" + k)}`, bx + 28, by + 52);
+          x.fillStyle = "#16161d"; x.font = `900 52px ${F}`; x.fillText(fmt(r.cnt[k]), bx + 28, by + 118);
+        });
+        // 멤버 친밀도 상위 3
+        const t3 = top.slice(0, 3), mx = t3.length ? t3[0][1] : 1;
+        if (t3.length) {
+          x.fillStyle = "#16161d"; x.font = `800 32px ${F}`; x.fillText(t("aff_mem"), 80, 990);
+          t3.forEach(([m, n], i) => {
+            const y = 1012 + i * 50;
+            x.fillStyle = "#16161d"; x.font = `800 30px ${F}`; x.fillText(m, 80, y + 30);
+            x.fillStyle = "#fff"; x.beginPath(); x.roundRect(300, y + 8, W - 380, 26, 13); x.fill();
+            x.fillStyle = g; x.beginPath(); x.roundRect(300, y + 8, Math.max(26, (W - 380) * (n / mx)), 26, 13); x.fill();
+          });
+        }
+        x.fillStyle = "#6c4cf5"; x.beginPath(); x.roundRect(70, H - 150, W - 140, 96, 48); x.fill();
+        x.fillStyle = "#fff"; x.font = `800 36px ${F}`; x.textAlign = "center"; x.fillText(`${t("aff_cta")} 👉 a2osoul-tracker.com`, W / 2, H - 89); x.textAlign = "left";
+        return c;
+      };
+      const msg = el("p", { class: "wi-msg muted small", role: "status" });
+      const name = `a2osoul-level-${r.lv}.png`, txt = t("aff_share_text", { n: r.lv }), url = "https://a2osoul-tracker.com/?src=aff#members";
+      const blobOf = async () => { const c = await draw(); return new Promise((ok) => c.toBlob(ok, "image/png")); };
+      const save = Object.assign(el("button", { class: "install", type: "button" }, `📤 ${t("lk_save")}`), {
+        onclick: async () => {
+          ev("act:share.aff");
+          const blob = await blobOf(), file = new File([blob], name, { type: "image/png" });
+          if (MOBILE && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], text: `${txt}\n${url}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+          }
+          el("a", { href: URL.createObjectURL(blob), download: name }).click(); msg.textContent = t("wi_saved");
+        } });
+      // 링크 미리보기 이미지(1200×630)를 워커에 올려 두고 그 링크로 공유 → X·카톡에 결과 사진이 뜸
+      const wide = () => {
+        const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
+        const x = c.getContext("2d"), F = getComputedStyle(document.body).fontFamily;
+        const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#efeaff"); bg.addColorStop(1, "#ffe9f3"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+        x.fillStyle = "#6c4cf5"; x.font = `800 28px ${F}`; x.fillText("A2O SOUL · SOUL TRACKER", 70, 90);
+        x.fillStyle = "#16161d"; x.font = `900 54px ${F}`; x.fillText(`💜 ${t("aff_title")}`, 70, 165);
+        x.fillStyle = "#6c4cf5"; x.font = `900 170px ${F}`; x.fillText(`Lv.${r.lv}`, 64, 360);
+        x.fillStyle = "#16161d"; x.font = `800 44px ${F}`; x.fillText(t("aff_pts", { n: fmt(r.score) }), 74, 430);
+        const g = x.createLinearGradient(70, 0, 640, 0); g.addColorStop(0, "#a78bfa"); g.addColorStop(1, "#6c4cf5");
+        const p = r.next ? (r.score - r.cur) / (r.next - r.cur) : 1;
+        x.fillStyle = "#fff"; x.beginPath(); x.roundRect(70, 465, 570, 24, 12); x.fill();
+        x.fillStyle = g; x.beginPath(); x.roundRect(70, 465, Math.max(24, 570 * Math.min(1, p)), 24, 12); x.fill();
+        x.fillStyle = "#fff"; x.beginPath(); x.roundRect(690, 200, 440, 300, 32); x.fill();
+        const t3 = top.slice(0, 3), mx = t3.length ? t3[0][1] : 1;
+        x.fillStyle = "#16161d"; x.font = `800 30px ${F}`; x.fillText(t("aff_mem"), 725, 255);
+        t3.forEach(([m, n], i) => {
+          const y = 290 + i * 66;
+          x.fillStyle = "#16161d"; x.font = `800 30px ${F}`; x.fillText(m, 725, y + 30);
+          x.fillStyle = "#ece7ff"; x.beginPath(); x.roundRect(900, y + 10, 195, 22, 11); x.fill();
+          x.fillStyle = g; x.beginPath(); x.roundRect(900, y + 10, Math.max(22, 195 * (n / mx)), 22, 11); x.fill();
+        });
+        x.fillStyle = "#6c4cf5"; x.beginPath(); x.roundRect(70, H - 100, W - 140, 64, 32); x.fill();
+        x.fillStyle = "#fff"; x.font = `800 30px ${F}`; x.textAlign = "center"; x.fillText(`${t("aff_cta")} 👉 a2osoul-tracker.com`, W / 2, H - 57); x.textAlign = "left";
+        return c;
+      };
+      let linkP = null;
+      const link = () => (linkP ||= fetch("https://push.a2osoul-tracker.com/share", { method: "POST",
+        headers: { "Content-Type": "application/json", "X-Device": pref.get("dev", "x") || "x" },
+        body: JSON.stringify({ image: wide().toDataURL("image/jpeg", 0.86), title: txt, url }) })
+        .then((res) => (res.ok ? res.json() : {})).then((j) => j.url || url).catch(() => url));
+      const xb = Object.assign(el("button", { class: "more", type: "button" }, `𝕏 ${t("wi_x")}`), {
+        onclick: async () => {
+          ev("act:share.aff_x");
+          const w = window.open("", "_blank");  // 누른 순간 창부터 (팝업 차단 피하기)
+          const go = "https://x.com/intent/tweet?text=" + encodeURIComponent(txt + " #A2OSOUL #에투소") + "&url=" + encodeURIComponent(await link());
+          if (w) w.location.href = go; else location.href = go;
+        } });
+      const kb = /a2osoul-tracker\.com$/.test(location.hostname) ? Object.assign(el("button", { class: "kakao-btn", type: "button" }, t("lk_kakao")), {
+        onclick: async () => {
+          ev("act:share.aff_kakao");
+          try {
+            const [K, lk] = await Promise.all([kakaoSdk(), link()]);
+            const img = lk !== url ? lk + ".jpg" : "https://a2osoul-tracker.com/og.png";
+            K.Share.sendDefault({ objectType: "feed", content: { title: txt, description: t("aff_note"), imageUrl: img, imageWidth: 1200, imageHeight: 630, link: { mobileWebUrl: url, webUrl: url } },
+              buttons: [{ title: t("aff_cta"), link: { mobileWebUrl: url, webUrl: url } }] });
+          } catch (_) { msg.textContent = t("sh_fail"); }
+        } }) : null;
+      window.__affDraw = draw;  // 미리보기 확인용
+      window.__affWide = wide;
+      return el("div", {}, el("div", { class: "wi-act" }, kb, save, xb), msg);
+    };
+    const card = el("button", { type: "button", class: "card aff-card", id: "affCard" });
+    const draw = () => {
+      const r = calc(), p = r.next ? ((r.score - r.cur) / (r.next - r.cur)) * 100 : 100;
+      card.replaceChildren(
+        el("span", { class: "aff-emo", "aria-hidden": "true" }, "💜"),
+        el("span", { class: "aff-mid" },
+          el("span", { class: "aff-top" }, el("b", {}, t("aff_title")), el("span", { class: "aff-lv" }, `Lv.${r.lv}`), el("span", { class: "muted small" }, t("aff_pts", { n: fmt(r.score) }))),
+          bar(p),
+          el("span", { class: "muted small" }, r.next ? t("aff_next", { n: fmt(r.next - r.score) }) : t("aff_max"))),
+        el("span", { class: "aff-go" }, t("aff_more"), " ›"));
+    };
+    card.addEventListener("click", () => {
+      const r = calc(), dlg = $("affDialog");
+      const ROWS = [["days", "📅"], ["seen", "✓"], ["fav", "💜"], ["pc", "🃏"], ["vote", "🗳"], ["play", "🎮"]];
+      const top = r.mem.slice(0, 5), mx = top.length ? top[0][1] : 1, bias = pref.get("bias", "");
+      $("affDlgBody").replaceChildren(
+        el("div", { class: "aff-big" }, el("b", {}, `Lv.${r.lv}`), el("span", {}, t("aff_pts", { n: fmt(r.score) })),
+          bar(r.next ? ((r.score - r.cur) / (r.next - r.cur)) * 100 : 100),
+          el("span", { class: "muted small" }, r.next ? t("aff_next", { n: fmt(r.next - r.score) }) : t("aff_max"), r.streak > 1 ? ` · 🔥 ${t("aff_streak", { n: r.streak })}` : "")),
+        el("table", { class: "aff-t" }, ...ROWS.map(([k, ic]) => el("tr", {}, el("td", {}, `${ic} ${t("aff_" + k)}`), el("td", {}, fmt(r.cnt[k])), el("td", { class: "muted" }, `× ${PT[k]}`), el("td", {}, el("b", {}, fmt(r.cnt[k] * PT[k])))))),
+        el("h3", { class: "sub-h" }, t("aff_mem")),
+        top.length ? el("div", { class: "aff-mem" }, ...top.map(([m, n]) => el("div", { class: `aff-mrow${m === bias ? " on" : ""}` }, el("span", {}, m), bar((n / mx) * 100), el("span", { class: "muted small" }, fmt(n)))))
+          : el("p", { class: "muted small" }, t("aff_mem_none")),
+        el("p", { class: "note small" }, t("aff_note")),
+        affShare(r, top));
+      dlg.showModal();
+    });
+    draw();
+    document.querySelector('[data-tab="members"]')?.prepend(card);
+    window.addEventListener("storage", draw);
+  }
 
   // ---------- 📢 트래커 소식 (🆕 업데이트 탭, info.yml site_news) ----------
   {
