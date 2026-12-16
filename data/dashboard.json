@@ -6146,8 +6146,8 @@
     "date": "2026-12-16",
     "detail": [
      [
-      "📊 점수 매기는 법",
-      "방문한 날 2점 · 본 영상 5점 · 찜 3점 · 가진 포카 5점 · 투표 링크 5점 · 놀이터 게임 5점 — Lv.1부터 Lv.10까지 올라가요"
+      "📈 올리는 법",
+      "영상 보기·찜·포카 체크·투표·놀이터 게임으로 친밀도가 올라요 — Lv.1부터 Lv.10까지"
      ],
      [
       "💜 가장 친한 멤버",
@@ -6174,8 +6174,8 @@
     "date": "2026-12-16",
     "detail": [
      [
-      "📊 점수 매기는 법",
-      "방문한 날 2점 · 본 영상 5점 · 찜 3점 · 가진 포카 5점 · 투표 링크 5점 · 놀이터 게임 5점 — Lv.1부터 Lv.10까지 올라가요"
+      "📈 올리는 법",
+      "영상 보기·찜·포카 체크·투표·놀이터 게임으로 친밀도가 올라요 — Lv.1부터 Lv.10까지"
      ],
      [
       "👥 멤버별 친밀도",
@@ -24849,6 +24849,16 @@
    "th": "พื้นฐานสตรีทแดนซ์แน่นหลายแนว",
    "zh": "扎实的街舞基本功，驾驭多种风格"
   },
+  "영상 보기·찜·포카 체크·투표·놀이터 게임으로 친밀도가 올라요 — Lv.1부터 Lv.10까지": {
+   "en": "Watch and save videos, check photocards, vote and play games to level up — from Lv.1 to Lv.10",
+   "es": "Ve y guarda videos, marca photocards, vota y juega para subir — de Lv.1 a Lv.10",
+   "fil": "Manood at mag-save ng video, mag-check ng photocard, bumoto at maglaro — mula Lv.1 hanggang Lv.10",
+   "id": "Tonton dan simpan video, centang photocard, voting, dan main game untuk naik — dari Lv.1 sampai Lv.10",
+   "ja": "動画を見る・お気に入り・トレカチェック・投票・あそび場ゲームで親密度アップ — Lv.1からLv.10まで",
+   "pt": "Veja e salve vídeos, marque photocards, vote e jogue para subir — do Lv.1 ao Lv.10",
+   "th": "ดูวิดีโอ บันทึก ติ๊กการ์ด โหวต และเล่นเกมเพื่อเพิ่มความสนิท — จาก Lv.1 ถึง Lv.10",
+   "zh": "看视频·收藏·勾选小卡·投票·玩游乐场游戏提升亲密度 — 从Lv.1到Lv.10"
+  },
   "영상 볼륨은 50% 이상 — 소리를 줄이려면 유튜브 플레이어 말고 휴대폰·컴퓨터 볼륨으로": {
    "en": "Keep the video volume above 50% — to keep it quiet, lower your phone/computer volume, not the YouTube player",
    "es": "Mantén el volumen del video por encima del 50% — para silenciar, baja el volumen del móvil/PC, no el del reproductor",
@@ -26867,6 +26877,16 @@
    "pt": "📅 Neste dia · 💜 Vídeos salvos",
    "th": "📅 วันนี้ในอดีต · 💜 วิดีโอที่บันทึก",
    "zh": "📅 那年今日 · 💜 收藏视频"
+  },
+  "📈 올리는 법": {
+   "en": "📈 How to level up",
+   "es": "📈 Cómo subir",
+   "fil": "📈 Paano tumaas",
+   "id": "📈 Cara naik level",
+   "ja": "📈 上げ方",
+   "pt": "📈 Como subir",
+   "th": "📈 วิธีเพิ่ม",
+   "zh": "📈 提升方法"
   },
   "📊 음원 순위 · 라디오 · 공식 사진": {
    "en": "📊 Charts · Radio · Official photos",
