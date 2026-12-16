@@ -3272,7 +3272,7 @@ if ("serviceWorker" in navigator) {
 
   // ---------- 💜 나와의 친밀도 (멤버 탭 맨 위) — 이 기기에서 한 활동으로 점수 ----------
   {
-    const PT = { days: 10, seen: 2, fav: 3, pc: 5, vote: 5, play: 3 };
+    const PT = { days: 2, seen: 5, fav: 3, pc: 5, vote: 5, play: 5 };
     const LV = [0, 50, 150, 300, 500, 800, 1200, 1700, 2300, 3000];
     const calc = () => {
       const a = pref.get("aff", {}), days = a.days || [];
@@ -3286,14 +3286,14 @@ if ("serviceWorker" in navigator) {
       const score = Object.entries(cnt).reduce((s, [k, n]) => s + n * PT[k], 0);
       let lv = 1;
       LV.forEach((x, i) => { if (score >= x) lv = i + 1; });
-      // 멤버별: 본 영상 2 · 찜 3 · 가진 포카 5
+      // 멤버별: 본 영상·찜·가진 포카 (점수는 위 PT와 같게)
       const vmem = new Map((data.videos || []).filter((v) => v.member).map((v) => [v.id, v.member]));
       for (const m of data.members) for (const v of [...(m.fancams || []), ...(m.predebut || [])]) if (v && v.id && !vmem.has(v.id)) vmem.set(v.id, m.name);
       const mem = {};
       const add = (m, n) => { if (m) mem[m] = (mem[m] || 0) + n; };
-      for (const id of seen) add(vmem.get(id), 2);
-      for (const id of favs) add(vmem.get(id), 3);
-      for (const h of have) add(String(h).split("|").pop(), 5);
+      for (const id of seen) add(vmem.get(id), PT.seen);
+      for (const id of favs) add(vmem.get(id), PT.fav);
+      for (const h of have) add(String(h).split("|").pop(), PT.pc);
       return { cnt, score, lv, streak, next: LV[lv], cur: LV[lv - 1], mem: Object.entries(mem).filter(([m]) => data.members.some((x) => x.name === m)).sort((x, y) => y[1] - x[1]) };
     };
     const bar = (p) => el("div", { class: "aff-bar" }, el("i", { style: `width:${Math.max(3, Math.min(100, p))}%` }));
@@ -3462,8 +3462,33 @@ if ("serviceWorker" in navigator) {
       dlg.showModal();
     });
     draw();
-    document.querySelector('[data-tab="members"]')?.prepend(card);
-    window.addEventListener("storage", draw);
+    window.__affCard = card;  // 최애 칸 안 (최애 칸을 다시 그릴 때도 같이 들어감)
+    card.classList.add("aff-in");
+    const bh = $("bias")?.querySelector(".sec-head");
+    if (bh) bh.after(card); else $("bias")?.append(card);
+    // 레벨이 오르면 화면 아래에 잠깐 알림 (공유하기) · 놀이터 게임을 끝내면 '+3점'
+    let toastT = 0;
+    const toast = (msg, share) => {
+      document.querySelector(".aff-toast")?.remove();
+      const go = share ? Object.assign(el("button", { type: "button", class: "install" }, t("aff_up_share")), { onclick: () => { box.remove(); card.click(); } }) : null;
+      const box = el("div", { class: "aff-toast", role: "status" }, el("span", {}, msg), go);
+      document.body.append(box);
+      requestAnimationFrame(() => box.classList.add("on"));
+      clearTimeout(toastT); toastT = setTimeout(() => { box.classList.remove("on"); setTimeout(() => box.remove(), 300); }, share ? 7000 : 2600);
+    };
+    const checkLv = (plus) => {
+      const r = calc(), last = pref.get("aff_lv", 0);
+      draw();
+      if (!last || r.lv < last) { pref.set("aff_lv", r.lv); }
+      else if (r.lv > last) { pref.set("aff_lv", r.lv); toast(t("aff_up", { n: r.lv }), true); return; }
+      if (plus) toast(t("aff_plus", { p: plus, n: r.lv }));
+    };
+    window.__affPing = (got) => setTimeout(() => checkLv(got ? PT.play : 0), 300);  // 놀이터 한 판 끝 (하루 10판까지 점수)
+    let ckT = 0;
+    document.addEventListener("click", () => { clearTimeout(ckT); ckT = setTimeout(() => checkLv(0), 1500); }, true);  // 찜·포카 체크·투표 누름 뒤
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) checkLv(0); });
+    window.addEventListener("storage", () => checkLv(0));
+    setTimeout(() => checkLv(0), 2000);  // 오늘 방문으로 오른 경우
   }
 
   // ---------- 📢 트래커 소식 (🆕 업데이트 탭, info.yml site_news) ----------
@@ -3856,7 +3881,7 @@ if ("serviceWorker" in navigator) {
     } else {
       body.push(el("p", { class: "note small" }, t("bias_desc")));
     }
-    $("bias").replaceChildren(head, ...body);
+    $("bias").replaceChildren(head, ...(window.__affCard ? [window.__affCard] : []), ...body);  // 💜 친밀도는 최애 칸 안 (제목 바로 아래)
   }
   // 최애 색 테마 켜기·색 고르기 (최애 카드 · 최애 중심형 한눈에 카드에서 같이 씀)
   function themeControls() {
@@ -4911,10 +4936,10 @@ if ("serviceWorker" in navigator) {
           go("want"), go("give"), go("swap")));
         return;
       }
-      const right = el("div", { class: "pcm-right muted small" }, PCM.on ? t("pcm_hint")
-        : gtok() ? (PCM.synced ? t("pcm_synced") : "")
+      const right = el("div", { class: "pcm-right muted small" }, ...(PCM.on ? [t("pcm_hint")]
+        : gtok() ? [PCM.synced ? t("pcm_synced") : ""]
           : (data.push || {}).google_client_id ? [t("pcm_login"), " ",
-            Object.assign(el("button", { type: "button", class: "linkbtn" }, t("pcm_login_btn")), { onclick: gLogin })] : "");
+            Object.assign(el("button", { type: "button", class: "linkbtn" }, t("pcm_login_btn")), { onclick: gLogin })] : [""]));
       $("pcMine").replaceChildren(left, right);
     };
     PCM.fns.push(() => { drawMine(); drawPc(); });
