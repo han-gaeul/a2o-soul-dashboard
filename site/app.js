@@ -3462,7 +3462,10 @@ if ("serviceWorker" in navigator) {
       dlg.showModal();
     });
     draw();
-    ($("bias") ? $("bias").after(card) : document.querySelector('[data-tab="overview"]')?.prepend(card));  // 한눈에 탭 최애 칸 바로 아래
+    window.__affCard = card;  // 최애 칸 안 (최애 칸을 다시 그릴 때도 같이 들어감)
+    card.classList.add("aff-in");
+    const bh = $("bias")?.querySelector(".sec-head");
+    if (bh) bh.after(card); else $("bias")?.append(card);
     // 레벨이 오르면 화면 아래에 잠깐 알림 (공유하기) · 놀이터 게임을 끝내면 '+3점'
     let toastT = 0;
     const toast = (msg, share) => {
@@ -3878,7 +3881,7 @@ if ("serviceWorker" in navigator) {
     } else {
       body.push(el("p", { class: "note small" }, t("bias_desc")));
     }
-    $("bias").replaceChildren(head, ...body);
+    $("bias").replaceChildren(head, ...(window.__affCard ? [window.__affCard] : []), ...body);  // 💜 친밀도는 최애 칸 안 (제목 바로 아래)
   }
   // 최애 색 테마 켜기·색 고르기 (최애 카드 · 최애 중심형 한눈에 카드에서 같이 씀)
   function themeControls() {
