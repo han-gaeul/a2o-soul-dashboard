@@ -196,3 +196,19 @@ scheduled_tweets:
       📍 프로필 링크 → 💜 응원 탭 → 🗳 투표
 
       #A2OSOUL #A2O_SOUL #에이투오소울 #에투소
+
+# 📢 트래커 소식 (공지 탭 맨 아래) — 사이트 업데이트 공지를 올릴 때마다 맨 위에 추가. title·body는 translations.yml 번역도
+site_news:
+  - { date: "2026-12-16", title: "📅 그날의 에투소 · 💜 찜한 영상", body: "한눈에 탭에 1년 전·한 달 전 오늘 영상이 나오고, 영상의 ♡를 누르면 영상 탭 '찜한 영상'에 모여요" }
+  - { date: "2026-12-15", title: "🎮 SOUL 놀이터", body: "타자연습·말랑이·누구게?·포카 짝 맞추기·에투소 퀴즈·포카 뽑기, 이번 주·역대 랭킹까지", url: "https://x.com/A2OSOUL_Tracker/status/2132754013687075183" }
+  - { date: "2026-12-11", title: "🪞 나와 닮은 멤버 찾기", body: "질문 5개에 답하면 나와 닮은 멤버와 닮은 이유가 나와요 (멤버가 공식적으로 밝힌 정보로만 비교)", url: "https://x.com/A2OSOUL_Tracker/status/2131304164810768481" }
+  - { date: "2026-12-11", title: "🪪 포카 수집증", body: "가진 카드를 체크하면 내가 모은 포카를 카드 이미지로 저장·공유할 수 있어요", url: "https://x.com/A2OSOUL_Tracker/status/2131302899502493989" }
+  - { date: "2026-12-11", title: "📮 포카 등록", body: "사이트에 없는 공식 포카를 직접 올리고, 다른 분 3명이 확인하면 추가돼요", url: "https://x.com/A2OSOUL_Tracker/status/2131302847992181084" }
+  - { date: "2026-12-05", title: "📢 설문 반영 업데이트", body: "공식 글 번역, 멤버 TMI, 해외 팬 이벤트·콘서트, 쇼츠·롱폼 나눠 보기", url: "https://x.com/A2OSOUL_Tracker/status/2129158677232046217" }
+  - { date: "2026-12-03", title: "🍱 먹지찬 앱으로 추가", body: "오늘 뭐 먹지찬을 홈 화면에 따로 추가해 바로 열 수 있어요", url: "https://x.com/A2OSOUL_Tracker/status/2128486488929431613" }
+  - { date: "2026-12-02", title: "🍱 오늘 뭐 먹지찬", body: "식권 뽑기·메뉴 월드컵·룰렛, 팬 추천 맛집 지도, 매일 점심 알림", url: "https://x.com/A2OSOUL_Tracker/status/2127950438754648273" }
+  - { date: "2026-11-27", title: "☕ 운영 후원 안내", body: "자동 수집·자동 트윗에 드는 X API 비용을 위한 후원 창구 (선택, 사용 내역은 매달 공개)", url: "https://x.com/A2OSOUL_Tracker/status/2126240299479687283" }
+  - { date: "2026-11-26", title: "🖼️ 내 포카 체크", body: "가진 카드를 표시하고 멤버별로 몇 장 모았는지 확인, 구글 로그인하면 폰·PC에서 같이 보기 · 퍼포먼스 비디오 칸", url: "https://x.com/A2OSOUL_Tracker/status/2125857016124223992" }
+  - { date: "2026-11-23", title: "📊 음원 순위 · 라디오 · 공식 사진", body: "멜론·지니·벅스·FLO 순위 1시간마다 자동 기록, 써클 주간 순위, 라디오 선곡 자동 확인, 공식 사진 멤버별 보기", url: "https://x.com/A2OSOUL_Tracker/status/2124779575595143530" }
+  - { date: "2026-11-20", title: "📸 포토카드 도감", body: "멤버별·버전별로 포카를 한눈에 볼 수 있어요", url: "https://x.com/A2OSOUL_Tracker/status/2123687377562660903" }
+  - { date: "2026-11-20", title: "💜 알림 계정 오픈", body: "투표·음방·스밍·새 영상 소식을 @A2OSOUL_Tracker에서 알려 드려요", url: "https://x.com/A2OSOUL_Tracker/status/2123586016242192700" }
