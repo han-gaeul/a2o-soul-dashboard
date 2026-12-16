@@ -6,6 +6,8 @@ def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
 def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+def envVersionCode = System.getenv("VERSION_CODE")
+def buildNumber = envVersionCode ? envVersionCode.toInteger() : 1
 
 android {
     namespace = "com.a2osoultracker.tracker"
@@ -14,7 +16,7 @@ android {
         applicationId "com.a2osoultracker.tracker"
         minSdkVersion rootProject.ext.minSdkVersion
         // 빌드 번호는 Actions가 넣어 줌 (VERSION_CODE), 없으면 1
-        versionCode (System.getenv("VERSION_CODE") ?: "1").toInteger()
+        versionCode buildNumber
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
