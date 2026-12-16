@@ -6108,7 +6108,85 @@
     "yt_channel": "UCFpfKdO4MMSc9ZoMjk2Tikg"
    }
   ],
-  "site_news": [],
+  "site_news": [
+   {
+    "body": "한눈에 탭에 1년 전·한 달 전 오늘 영상이 나오고, 영상의 ♡를 누르면 영상 탭 '찜한 영상'에 모여요",
+    "date": "2026-12-16",
+    "title": "📅 그날의 에투소 · 💜 찜한 영상"
+   },
+   {
+    "body": "타자연습·말랑이·누구게?·포카 짝 맞추기·에투소 퀴즈·포카 뽑기, 이번 주·역대 랭킹까지",
+    "date": "2026-12-15",
+    "title": "🎮 SOUL 놀이터",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2132754013687075183"
+   },
+   {
+    "body": "질문 5개에 답하면 나와 닮은 멤버와 닮은 이유가 나와요 (멤버가 공식적으로 밝힌 정보로만 비교)",
+    "date": "2026-12-11",
+    "title": "🪞 나와 닮은 멤버 찾기",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2131304164810768481"
+   },
+   {
+    "body": "가진 카드를 체크하면 내가 모은 포카를 카드 이미지로 저장·공유할 수 있어요",
+    "date": "2026-12-11",
+    "title": "🪪 포카 수집증",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2131302899502493989"
+   },
+   {
+    "body": "사이트에 없는 공식 포카를 직접 올리고, 다른 분 3명이 확인하면 추가돼요",
+    "date": "2026-12-11",
+    "title": "📮 포카 등록",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2131302847992181084"
+   },
+   {
+    "body": "공식 글 번역, 멤버 TMI, 해외 팬 이벤트·콘서트, 쇼츠·롱폼 나눠 보기",
+    "date": "2026-12-05",
+    "title": "📢 설문 반영 업데이트",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2129158677232046217"
+   },
+   {
+    "body": "오늘 뭐 먹지찬을 홈 화면에 따로 추가해 바로 열 수 있어요",
+    "date": "2026-12-03",
+    "title": "🍱 먹지찬 앱으로 추가",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2128486488929431613"
+   },
+   {
+    "body": "식권 뽑기·메뉴 월드컵·룰렛, 팬 추천 맛집 지도, 매일 점심 알림",
+    "date": "2026-12-02",
+    "title": "🍱 오늘 뭐 먹지찬",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2127950438754648273"
+   },
+   {
+    "body": "자동 수집·자동 트윗에 드는 X API 비용을 위한 후원 창구 (선택, 사용 내역은 매달 공개)",
+    "date": "2026-11-27",
+    "title": "☕ 운영 후원 안내",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2126240299479687283"
+   },
+   {
+    "body": "가진 카드를 표시하고 멤버별로 몇 장 모았는지 확인, 구글 로그인하면 폰·PC에서 같이 보기 · 퍼포먼스 비디오 칸",
+    "date": "2026-11-26",
+    "title": "🖼️ 내 포카 체크",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2125857016124223992"
+   },
+   {
+    "body": "멜론·지니·벅스·FLO 순위 1시간마다 자동 기록, 써클 주간 순위, 라디오 선곡 자동 확인, 공식 사진 멤버별 보기",
+    "date": "2026-11-23",
+    "title": "📊 음원 순위 · 라디오 · 공식 사진",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2124779575595143530"
+   },
+   {
+    "body": "멤버별·버전별로 포카를 한눈에 볼 수 있어요",
+    "date": "2026-11-20",
+    "title": "📸 포토카드 도감",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2123687377562660903"
+   },
+   {
+    "body": "투표·음방·스밍·새 영상 소식을 @A2OSOUL_Tracker에서 알려 드려요",
+    "date": "2026-11-20",
+    "title": "💜 알림 계정 오픈",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2123586016242192700"
+   }
+  ],
   "vote_apps": [
    {
     "android": "https://play.google.com/store/apps/details?id=im.bigc.lively",
@@ -22155,6 +22233,16 @@
    "th": "X API (โพสต์·รีทวีตอัตโนมัติ)",
    "zh": "X API（自动发帖·转发）"
   },
+  "☕ 운영 후원 안내": {
+   "en": "☕ Supporting the site",
+   "es": "☕ Apoyo al sitio",
+   "fil": "☕ Suportahan ang site",
+   "id": "☕ Dukungan operasional",
+   "ja": "☕ 運営サポートのご案内",
+   "pt": "☕ Apoio ao site",
+   "th": "☕ สนับสนุนการดูแลเว็บ",
+   "zh": "☕ 运营支持说明"
+  },
   "✨복주머니 들고 리액션 빵빵 터지는 리뷰요정은 누구?!✨": {
    "en": "✨Who's the review fairy holding a lucky pouch with explosive reactions?!✨",
    "es": "✨¿Quién es el hada de las reseñas con bolsa de la suerte y reacciones explosivas?!✨",
@@ -22173,6 +22261,26 @@
    "pt": "Movimentos leves e precisos",
    "th": "ท่าเต้นเบาและแม่นยำ",
    "zh": "轻盈精准的舞蹈线条"
+  },
+  "가진 카드를 체크하면 내가 모은 포카를 카드 이미지로 저장·공유할 수 있어요": {
+   "en": "Check the cards you own and save or share your collection as a card image",
+   "es": "Marca las cartas que tienes y guarda o comparte tu colección como imagen",
+   "fil": "I-check ang mga card na meron ka at i-save o i-share ang koleksyon bilang card image",
+   "id": "Centang kartu yang kamu punya, lalu simpan atau bagikan koleksimu sebagai gambar kartu",
+   "ja": "持っているカードをチェックすると、集めたトレカをカード画像で保存・シェアできます",
+   "pt": "Marque os cards que você tem e salve ou compartilhe sua coleção como imagem",
+   "th": "ติ๊กการ์ดที่มี แล้วบันทึกหรือแชร์คอลเลกชันเป็นภาพการ์ดได้",
+   "zh": "勾选拥有的小卡，就能把收藏做成卡片图片保存或分享"
+  },
+  "가진 카드를 표시하고 멤버별로 몇 장 모았는지 확인, 구글 로그인하면 폰·PC에서 같이 보기 · 퍼포먼스 비디오 칸": {
+   "en": "Mark the cards you own and see how many you have per member; sign in with Google to sync phone and PC · Performance video section",
+   "es": "Marca las cartas que tienes y mira cuántas llevas por miembro; inicia sesión con Google para sincronizar móvil y PC · Sección de performance videos",
+   "fil": "Markahan ang cards mo at tingnan kung ilan bawat member; mag-login sa Google para sabay sa phone at PC · Performance video section",
+   "id": "Tandai kartu yang kamu punya dan lihat jumlahnya per member; login Google untuk sinkron HP dan PC · Bagian performance video",
+   "ja": "持っているカードを表示してメンバー別の枚数を確認、Googleログインでスマホ・PCで共有 · パフォーマンスビデオ欄",
+   "pt": "Marque os cards que tem e veja quantos por membro; entre com Google para sincronizar celular e PC · Seção de performance videos",
+   "th": "ทำเครื่องหมายการ์ดที่มีและดูว่าสะสมได้กี่ใบต่อเมมเบอร์ ล็อกอิน Google เพื่อซิงก์มือถือกับ PC · ช่องวิดีโอเพอร์ฟอร์แมนซ์",
+   "zh": "标记拥有的小卡、查看每位成员收集了几张，谷歌登录后手机和电脑同步 · 表演视频栏"
   },
   "같은 MV만 연속 반복하지 말고 다른 영상(무대·직캠)을 사이에 섞기": {
    "en": "Don't loop the same MV — mix in other videos (stages, fancams)",
@@ -22305,6 +22413,16 @@
    "pt": "Estudando / trabalhando",
    "th": "ระหว่างเรียน/ทำงาน",
    "zh": "学习·工作中"
+  },
+  "공식 글 번역, 멤버 TMI, 해외 팬 이벤트·콘서트, 쇼츠·롱폼 나눠 보기": {
+   "en": "Official post translations, member TMI, overseas fan events and concerts, Shorts and long videos shown separately",
+   "es": "Traducción de publicaciones oficiales, TMI de miembros, eventos de fans y conciertos en el extranjero, Shorts y videos largos por separado",
+   "fil": "Salin ng opisyal na post, member TMI, overseas fan events at concerts, hiwalay na Shorts at mahahabang video",
+   "id": "Terjemahan postingan resmi, TMI member, event fans & konser luar negeri, Shorts dan video panjang dipisah",
+   "ja": "公式投稿の翻訳、メンバーTMI、海外ファンイベント・コンサート、ショート・ロング動画の分け表示",
+   "pt": "Tradução de posts oficiais, TMI dos membros, eventos de fãs e shows no exterior, Shorts e vídeos longos separados",
+   "th": "แปลโพสต์ทางการ, TMI เมมเบอร์, อีเวนต์แฟนและคอนเสิร์ตต่างประเทศ, แยกดู Shorts กับวิดีโอยาว",
+   "zh": "官方帖子翻译、成员TMI、海外粉丝活动和演唱会、短视频和长视频分开看"
   },
   "공식 비율은 아직 공개되지 않아 바뀔 수 있어요": {
    "en": "Official weights aren't published yet, so these may change",
@@ -22971,6 +23089,16 @@
    "th": "Melon รายวัน",
    "zh": "Melon 日榜"
   },
+  "멜론·지니·벅스·FLO 순위 1시간마다 자동 기록, 써클 주간 순위, 라디오 선곡 자동 확인, 공식 사진 멤버별 보기": {
+   "en": "Melon, Genie, Bugs and FLO ranks logged hourly, Circle weekly chart, radio plays checked automatically, official photos by member",
+   "es": "Rankings de Melon, Genie, Bugs y FLO cada hora, lista semanal de Circle, radio revisada automáticamente, fotos oficiales por miembro",
+   "fil": "Melon, Genie, Bugs at FLO rank bawat oras, Circle weekly chart, awtomatikong check ng radio plays, opisyal na larawan bawat member",
+   "id": "Peringkat Melon, Genie, Bugs, FLO dicatat tiap jam, chart mingguan Circle, putaran radio dicek otomatis, foto resmi per member",
+   "ja": "メロン・ジニー・Bugs・FLOの順位を1時間ごとに自動記録、Circle週間チャート、ラジオ選曲の自動確認、公式写真をメンバー別に",
+   "pt": "Posições de Melon, Genie, Bugs e FLO registradas a cada hora, parada semanal da Circle, rádio checada automaticamente, fotos oficiais por membro",
+   "th": "บันทึกอันดับ Melon, Genie, Bugs, FLO ทุกชั่วโมง, ชาร์ตรายสัปดาห์ Circle, เช็กการเปิดเพลงในวิทยุอัตโนมัติ, ดูรูปทางการแยกตามเมมเบอร์",
+   "zh": "每小时自动记录Melon、Genie、Bugs、FLO排名，Circle周榜，自动确认电台播放，官方照片按成员看"
+  },
   "멤버 맞히기 퀴즈로 얼굴 익히기": {
    "en": "Learn their faces with the guess-the-member quiz",
    "es": "Aprende sus caras con el quiz de adivinar",
@@ -23006,6 +23134,16 @@
    "pt": "Veja fotos e perfis dos 15 membros na aba Membros",
    "th": "ดูรูปและโปรไฟล์ทั้ง 15 คนในแท็บเมมเบอร์",
    "zh": "在成员页浏览15位成员的照片和资料"
+  },
+  "멤버별·버전별로 포카를 한눈에 볼 수 있어요": {
+   "en": "See photocards by member and version at a glance",
+   "es": "Ve los photocards por miembro y versión de un vistazo",
+   "fil": "Makita ang photocards ayon sa member at version",
+   "id": "Lihat photocard per member dan versi sekilas",
+   "ja": "メンバー別・バージョン別にトレカをひと目で",
+   "pt": "Veja os photocards por membro e versão de uma vez",
+   "th": "ดูโฟโต้การ์ดแยกตามเมมเบอร์และเวอร์ชันได้ในทีเดียว",
+   "zh": "按成员、按版本一眼看完小卡"
   },
   "모르는 말이 나오면요?": {
    "en": "What if I see a word I don't know?",
@@ -23339,6 +23477,16 @@
    "pt": "Servidor do site (GitHub·Cloudflare)",
    "th": "เซิร์ฟเวอร์เว็บ (GitHub·Cloudflare)",
    "zh": "网站服务器（GitHub·Cloudflare）"
+  },
+  "사이트에 없는 공식 포카를 직접 올리고, 다른 분 3명이 확인하면 추가돼요": {
+   "en": "Upload official photocards missing from the site; they're added once 3 other fans confirm",
+   "es": "Sube photocards oficiales que faltan; se añaden cuando 3 fans más lo confirman",
+   "fil": "Mag-upload ng opisyal na photocard na wala pa sa site; idadagdag kapag kinumpirma ng 3 ibang fan",
+   "id": "Unggah photocard resmi yang belum ada; akan ditambahkan setelah 3 fans lain mengonfirmasi",
+   "ja": "サイトにない公式トレカを投稿でき、他の3人が確認すると追加されます",
+   "pt": "Envie photocards oficiais que faltam; eles entram quando 3 fãs confirmam",
+   "th": "อัปโหลดโฟโต้การ์ดทางการที่ยังไม่มีในเว็บ เมื่อแฟนอีก 3 คนยืนยันจะถูกเพิ่ม",
+   "zh": "可以上传网站上没有的官方小卡，其他3人确认后就会加入"
   },
   "사전 점수로 후보 3곡을 뽑고 생방송 투표(앱 6% + 문자 4%)로 1위를 정해요": {
    "en": "Pre-scores pick 3 nominees, then the live vote (app 6% + text 4%) decides #1",
@@ -23821,6 +23969,16 @@
    "th": "ชอบเดินเที่ยวในเมือง",
    "zh": "喜欢City Walk"
   },
+  "식권 뽑기·메뉴 월드컵·룰렛, 팬 추천 맛집 지도, 매일 점심 알림": {
+   "en": "Meal ticket draw, menu world cup, roulette, a fan-picked restaurant map and a daily lunch alert",
+   "es": "Sorteo de tickets, mundial de menús, ruleta, mapa de restaurantes recomendados por fans y aviso diario de almuerzo",
+   "fil": "Meal ticket draw, menu world cup, roulette, mapa ng kainang rekomendado ng fans at araw-araw na lunch alert",
+   "id": "Undian tiket makan, piala dunia menu, roulette, peta restoran rekomendasi fans, dan pengingat makan siang harian",
+   "ja": "食券ガチャ・メニューワールドカップ・ルーレット、ファンおすすめの店マップ、毎日のランチ通知",
+   "pt": "Sorteio de ticket, copa de cardápios, roleta, mapa de restaurantes indicados por fãs e aviso diário de almoço",
+   "th": "สุ่มคูปองอาหาร, เวิลด์คัพเมนู, รูเล็ต, แผนที่ร้านที่แฟนแนะนำ และแจ้งเตือนมื้อกลางวันทุกวัน",
+   "zh": "抽饭票、菜单世界杯、轮盘，粉丝推荐餐厅地图，每天午餐提醒"
+  },
   "신나라레코드": {
    "en": "Synnara Record",
    "es": "Synnara Record",
@@ -24238,6 +24396,16 @@
    "pt": "Brindes de pré-venda",
    "th": "ของแถมพรีออเดอร์",
    "zh": "预售特典"
+  },
+  "오늘 뭐 먹지찬을 홈 화면에 따로 추가해 바로 열 수 있어요": {
+   "en": "Add 'What should Jichan eat today' to your home screen to open it directly",
+   "es": "Añade '¿Qué come Jichan hoy?' a tu pantalla de inicio para abrirlo directamente",
+   "fil": "Idagdag ang 'Ano kakainin ni Jichan ngayon' sa home screen para direktang mabuksan",
+   "id": "Tambahkan 'Jichan makan apa hari ini' ke layar utama agar bisa langsung dibuka",
+   "ja": "「今日何食べよう」をホーム画面に追加してすぐ開けます",
+   "pt": "Adicione 'O que o Jichan come hoje' à tela inicial para abrir direto",
+   "th": "เพิ่ม 'วันนี้จีชานกินอะไรดี' ไว้ที่หน้าจอหลักเพื่อเปิดได้ทันที",
+   "zh": "可以把「今天吃什么」单独加到主屏幕，直接打开"
   },
   "오케스트라 보이": {
    "en": "Orchestra boy",
@@ -24677,6 +24845,16 @@
    "th": "ตารางงาน·ประกาศ",
    "zh": "日程·公告"
   },
+  "자동 수집·자동 트윗에 드는 X API 비용을 위한 후원 창구 (선택, 사용 내역은 매달 공개)": {
+   "en": "Optional support for the X API costs of auto-collecting and auto-posting (spending is published monthly)",
+   "es": "Apoyo opcional para los costos de la API de X de la recopilación y publicación automáticas (gastos publicados cada mes)",
+   "fil": "Opsyonal na suporta para sa X API cost ng auto-collect at auto-post (inilalabas buwan-buwan ang gastos)",
+   "id": "Dukungan opsional untuk biaya X API pengumpulan dan posting otomatis (rincian dibuka tiap bulan)",
+   "ja": "自動収集・自動ツイートにかかるX API費用のためのサポート窓口（任意、使用内訳は毎月公開）",
+   "pt": "Apoio opcional para os custos da API do X da coleta e postagem automáticas (gastos publicados todo mês)",
+   "th": "ช่องทางสนับสนุนค่า X API สำหรับการเก็บข้อมูลและโพสต์อัตโนมัติ (ไม่บังคับ เปิดเผยค่าใช้จ่ายทุกเดือน)",
+   "zh": "为自动收集和自动发推的X API费用开设的支持渠道（自愿，每月公开使用明细）"
+  },
   "자세한 공지는 11/22(일) 주최 계정에 올라와요": {
    "en": "Full details will be posted by the hosts on Sun 11/22",
    "es": "Los detalles los publicarán los organizadores el dom 22/11",
@@ -24883,6 +25061,16 @@
    "pt": "Pergunta",
    "th": "คำถาม",
    "zh": "提问"
+  },
+  "질문 5개에 답하면 나와 닮은 멤버와 닮은 이유가 나와요 (멤버가 공식적으로 밝힌 정보로만 비교)": {
+   "en": "Answer 5 questions to find the member most like you and why (compared only with info the members shared officially)",
+   "es": "Responde 5 preguntas y descubre a qué miembro te pareces y por qué (solo con información oficial de los miembros)",
+   "fil": "Sagutin ang 5 tanong para malaman kung sinong member ang kahawig mo at bakit (opisyal na impormasyon lang ng members)",
+   "id": "Jawab 5 pertanyaan untuk tahu member yang mirip denganmu dan alasannya (hanya pakai info resmi dari member)",
+   "ja": "5つの質問に答えると似ているメンバーと理由が分かります（メンバーが公式に明かした情報のみで比較）",
+   "pt": "Responda 5 perguntas e descubra com qual membro você parece e por quê (só com informações oficiais dos membros)",
+   "th": "ตอบ 5 คำถามเพื่อดูว่าเหมือนเมมเบอร์คนไหนและเพราะอะไร (เทียบจากข้อมูลที่เมมเบอร์เปิดเผยอย่างเป็นทางการเท่านั้น)",
+   "zh": "回答5个问题，就能知道和你像的成员以及原因（只用成员官方公开的信息比较）"
   },
   "창원 TNS보컬댄스학원 출신": {
    "en": "Trained at TNS Vocal & Dance Academy, Changwon",
@@ -25246,6 +25434,16 @@
    "th": "เพลงไตเติลหรือบีไซด์ก็ได้ — ในวิทยุ เพลงบีไซด์อาจได้ผลดีกว่า Dancing in the Dark",
    "zh": "主打曲·收录曲都可以 — 电台听众可能对收录曲反应比Dancing in the Dark更好"
   },
+  "타자연습·말랑이·누구게?·포카 짝 맞추기·에투소 퀴즈·포카 뽑기, 이번 주·역대 랭킹까지": {
+   "en": "Typing, Squish, Who's this?, photocard matching, A2O SOUL quiz and photocard gacha, with weekly and all-time rankings",
+   "es": "Mecanografía, Squish, ¿Quién es?, parejas de photocards, quiz de A2O SOUL y gacha de photocards, con rankings semanales y de siempre",
+   "fil": "Typing, Squish, Sino ito?, photocard matching, A2O SOUL quiz at photocard gacha, may weekly at all-time ranking",
+   "id": "Mengetik, Squish, Siapa ini?, cocokkan photocard, kuis A2O SOUL dan gacha photocard, plus peringkat mingguan dan sepanjang masa",
+   "ja": "タイピング・もちもち・だれでしょう？・トレカ神経衰弱・A2O SOULクイズ・トレカガチャ、今週・歴代ランキングも",
+   "pt": "Digitação, Squish, Quem é?, pares de photocards, quiz de A2O SOUL e gacha de photocards, com rankings da semana e de todos os tempos",
+   "th": "พิมพ์ชื่อ, บีบแก้ม, ทายสิใคร, จับคู่โฟโต้การ์ด, ควิซ A2O SOUL และสุ่มโฟโต้การ์ด พร้อมอันดับรายสัปดาห์และตลอดกาล",
+   "zh": "打字练习、捏捏脸、猜猜是谁、小卡配对、A2O SOUL问答、抽小卡，还有本周和历代排行榜"
+  },
   "태국 One31 시트콤 'Ban Saran Land'(2018) 출연": {
    "en": "Appeared in the Thai One31 sitcom 'Ban Saran Land' (2018)",
    "es": "Apareció en la comedia tailandesa de One31 'Ban Saran Land' (2018)",
@@ -25326,6 +25524,16 @@
    "pt": "Os apps e as regras mudam bastante — confira também os avisos oficiais",
    "th": "แอปและกติกาโหวตเปลี่ยนบ่อย — ตรวจประกาศทางการด้วย",
    "zh": "投票App和规则常有变化，请同时查看官方公告"
+  },
+  "투표·음방·스밍·새 영상 소식을 @A2OSOUL_Tracker에서 알려 드려요": {
+   "en": "Votes, music shows, streaming and new video alerts on @A2OSOUL_Tracker",
+   "es": "Avisos de votaciones, programas musicales, streaming y videos nuevos en @A2OSOUL_Tracker",
+   "fil": "Balita sa votes, music shows, streaming at bagong video sa @A2OSOUL_Tracker",
+   "id": "Info voting, music show, streaming dan video baru di @A2OSOUL_Tracker",
+   "ja": "投票・音楽番組・ストリーミング・新着動画を@A2OSOUL_Trackerでお知らせします",
+   "pt": "Avisos de votações, programas musicais, streaming e vídeos novos no @A2OSOUL_Tracker",
+   "th": "แจ้งโหวต รายการเพลง สตรีมมิง และวิดีโอใหม่ที่ @A2OSOUL_Tracker",
+   "zh": "在@A2OSOUL_Tracker提醒投票、打歌节目、打榜和新视频"
   },
   "투표가 너무 많은데 다 해야 하나요?": {
    "en": "There are so many votes — do I need to do them all?",
@@ -25659,6 +25867,16 @@
    "th": "ไม่รู้ภาษาเกาหลีได้ไหม?",
    "zh": "不懂韩语也可以吗？"
   },
+  "한눈에 탭에 1년 전·한 달 전 오늘 영상이 나오고, 영상의 ♡를 누르면 영상 탭 '찜한 영상'에 모여요": {
+   "en": "The Home tab shows videos from a year and a month ago today; tap ♡ on any video to collect it under 'Saved videos' in the Videos tab",
+   "es": "La pestaña Inicio muestra videos de hace un año y un mes; toca ♡ en un video para guardarlo en 'Videos guardados' de la pestaña Videos",
+   "fil": "Sa Home tab makikita ang mga video noong isang taon at isang buwan na ang nakaraan; i-tap ang ♡ para i-save sa 'Mga na-save na video' sa Videos tab",
+   "id": "Tab Beranda menampilkan video setahun dan sebulan lalu di hari ini; ketuk ♡ di video untuk menyimpannya ke 'Video tersimpan' di tab Video",
+   "ja": "ホームに1年前・1か月前の今日の動画が出ます。動画の♡を押すと動画タブの「お気に入り動画」に集まります",
+   "pt": "A aba Início mostra vídeos de um ano e um mês atrás; toque em ♡ num vídeo para guardá-lo em 'Vídeos salvos' na aba Vídeos",
+   "th": "หน้าแรกจะแสดงวิดีโอเมื่อปีก่อนและเดือนก่อนในวันนี้ กด ♡ ที่วิดีโอเพื่อเก็บไว้ใน 'วิดีโอที่บันทึกไว้' ในแท็บวิดีโอ",
+   "zh": "首页会显示一年前、一个月前今天的视频；点视频上的♡就会收进视频页的「收藏的视频」"
+  },
   "한터뮤직어워즈": {
    "en": "Hanteo Music Awards",
    "es": "Hanteo Music Awards",
@@ -25815,6 +26033,26 @@
    "th": "🌟 ผู้นำแห่งยุคใหม่! ใครคือไอคอนใหม่ของ K-POP? เปิดโหวตแล้ว!",
    "zh": "🌟 开启新时代的主角！K-POP的新偶像是谁？投票开启！"
   },
+  "🍱 먹지찬 앱으로 추가": {
+   "en": "🍱 Add the menu picker to your home screen",
+   "es": "🍱 Añade el selector de menú a tu pantalla",
+   "fil": "🍱 Idagdag ang menu picker sa home screen",
+   "id": "🍱 Tambahkan pemilih menu ke layar utama",
+   "ja": "🍱 メニュー選びをアプリとして追加",
+   "pt": "🍱 Adicione o seletor de menu à tela inicial",
+   "th": "🍱 เพิ่มตัวเลือกเมนูไว้ที่หน้าจอหลัก",
+   "zh": "🍱 把菜单机加到主屏幕"
+  },
+  "🍱 오늘 뭐 먹지찬": {
+   "en": "🍱 What should Jichan eat today",
+   "es": "🍱 ¿Qué come Jichan hoy?",
+   "fil": "🍱 Ano kakainin ni Jichan ngayon",
+   "id": "🍱 Jichan makan apa hari ini",
+   "ja": "🍱 今日何食べよう",
+   "pt": "🍱 O que o Jichan come hoje",
+   "th": "🍱 วันนี้จีชานกินอะไรดี",
+   "zh": "🍱 今天吃什么"
+  },
   "🎧 독보적인 보이스! 듣는 순간 귀에 꽂히는 음색의 아이돌은? (알루어 후보)": {
    "en": "🎧 One-of-a-kind voice! Which idol's voice captures your ears the moment you hear it? (ALURE nominated)",
    "es": "🎧 ¡Una voz única! ¿Qué idol tiene la voz que atrapa tus oídos al instante? (ALURE nominado)",
@@ -25825,6 +26063,16 @@
    "th": "🎧 เสียงเอกลักษณ์! ไอดอลคนไหนเสียงติดหูตั้งแต่ได้ยินครั้งแรก? (ALURE เข้าชิง)",
    "zh": "🎧 独一无二的嗓音！一听就抓住耳朵的偶像是？（ALURE入围）"
   },
+  "🎮 SOUL 놀이터": {
+   "en": "🎮 SOUL Playground",
+   "es": "🎮 SOUL Zona de juegos",
+   "fil": "🎮 SOUL Playground",
+   "id": "🎮 SOUL Taman Bermain",
+   "ja": "🎮 SOUL あそびば",
+   "pt": "🎮 SOUL Playground",
+   "th": "🎮 SOUL Playground",
+   "zh": "🎮 SOUL 游乐场"
+  },
   "💘 11월의 하이픽 아티스트 중간집계 D-13": {
    "en": "💘 November HIGHER Pick Artist — mid-count, D-13",
    "es": "💘 Artista HIGHER Pick de noviembre — conteo parcial, D-13",
@@ -25834,6 +26082,66 @@
    "th": "💘 ศิลปิน HIGHER Pick เดือนพฤศจิกายน — นับคะแนนกลาง D-13",
    "zh": "💘 11月HIGHER PICK艺人 中间统计 D-13"
   },
+  "💜 알림 계정 오픈": {
+   "en": "💜 Alert account opened",
+   "es": "💜 Abrimos la cuenta de avisos",
+   "fil": "💜 Binuksan ang alert account",
+   "id": "💜 Akun notifikasi dibuka",
+   "ja": "💜 お知らせアカウント開設",
+   "pt": "💜 Conta de avisos aberta",
+   "th": "💜 เปิดบัญชีแจ้งเตือน",
+   "zh": "💜 提醒账号开通"
+  },
+  "📅 그날의 에투소 · 💜 찜한 영상": {
+   "en": "📅 On this day · 💜 Saved videos",
+   "es": "📅 Un día como hoy · 💜 Videos guardados",
+   "fil": "📅 Sa araw na ito · 💜 Mga na-save na video",
+   "id": "📅 Hari ini dulu · 💜 Video tersimpan",
+   "ja": "📅 あの日のA2O SOUL · 💜 お気に入り動画",
+   "pt": "📅 Neste dia · 💜 Vídeos salvos",
+   "th": "📅 วันนี้ในอดีต · 💜 วิดีโอที่บันทึก",
+   "zh": "📅 那年今日 · 💜 收藏视频"
+  },
+  "📊 음원 순위 · 라디오 · 공식 사진": {
+   "en": "📊 Charts · Radio · Official photos",
+   "es": "📊 Listas · Radio · Fotos oficiales",
+   "fil": "📊 Charts · Radio · Opisyal na larawan",
+   "id": "📊 Chart · Radio · Foto resmi",
+   "ja": "📊 音源チャート・ラジオ・公式写真",
+   "pt": "📊 Paradas · Rádio · Fotos oficiais",
+   "th": "📊 ชาร์ตเพลง · วิทยุ · รูปทางการ",
+   "zh": "📊 音源排名 · 电台 · 官方照片"
+  },
+  "📢 설문 반영 업데이트": {
+   "en": "📢 Update from your survey answers",
+   "es": "📢 Actualización según la encuesta",
+   "fil": "📢 Update mula sa survey",
+   "id": "📢 Pembaruan dari hasil survei",
+   "ja": "📢 アンケート反映アップデート",
+   "pt": "📢 Atualização com base na pesquisa",
+   "th": "📢 อัปเดตตามแบบสอบถาม",
+   "zh": "📢 根据问卷的更新"
+  },
+  "📮 포카 등록": {
+   "en": "📮 Submit a photocard",
+   "es": "📮 Enviar photocard",
+   "fil": "📮 Mag-submit ng photocard",
+   "id": "📮 Kirim photocard",
+   "ja": "📮 トレカ登録",
+   "pt": "📮 Enviar photocard",
+   "th": "📮 ส่งโฟโต้การ์ด",
+   "zh": "📮 小卡投稿"
+  },
+  "📸 포토카드 도감": {
+   "en": "📸 Photocard collection",
+   "es": "📸 Catálogo de photocards",
+   "fil": "📸 Photocard catalog",
+   "id": "📸 Katalog photocard",
+   "ja": "📸 トレカ図鑑",
+   "pt": "📸 Catálogo de photocards",
+   "th": "📸 สมุดภาพโฟโต้การ์ด",
+   "zh": "📸 小卡图鉴"
+  },
   "📻 라디오": {
    "en": "📻 Radio",
    "es": "📻 Radio",
@@ -25842,6 +26150,36 @@
    "pt": "📻 Rádio",
    "th": "📻 วิทยุ",
    "zh": "📻 电台"
+  },
+  "🖼️ 내 포카 체크": {
+   "en": "🖼️ Check your photocards",
+   "es": "🖼️ Marca tus photocards",
+   "fil": "🖼️ I-check ang photocards mo",
+   "id": "🖼️ Centang photocard-mu",
+   "ja": "🖼️ 持っているトレカをチェック",
+   "pt": "🖼️ Marque seus photocards",
+   "th": "🖼️ ติ๊กโฟโต้การ์ดของฉัน",
+   "zh": "🖼️ 勾选我的小卡"
+  },
+  "🪞 나와 닮은 멤버 찾기": {
+   "en": "🪞 Which member are you like?",
+   "es": "🪞 ¿A qué miembro te pareces?",
+   "fil": "🪞 Sinong member ang kahawig mo?",
+   "id": "🪞 Member yang mirip denganmu",
+   "ja": "🪞 似ているメンバー診断",
+   "pt": "🪞 Com qual membro você parece?",
+   "th": "🪞 เราเหมือนเมมเบอร์คนไหน",
+   "zh": "🪞 找找和我像的成员"
+  },
+  "🪪 포카 수집증": {
+   "en": "🪪 Photocard collector card",
+   "es": "🪪 Carnet de coleccionista",
+   "fil": "🪪 Photocard collector card",
+   "id": "🪪 Kartu kolektor photocard",
+   "ja": "🪪 トレカ収集証",
+   "pt": "🪪 Carteirinha de colecionador",
+   "th": "🪪 บัตรนักสะสมโฟโต้การ์ด",
+   "zh": "🪪 小卡收集证"
   },
   "🫂 척하면 척! 팀워크가 돋보이는 아이돌 그룹은? 투표 OPEN!": {
    "en": "🫂 In Sync! Which K-pop group shows the best teamwork? Vote OPEN!",
