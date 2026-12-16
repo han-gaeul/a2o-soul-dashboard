@@ -3449,14 +3449,23 @@ if ("serviceWorker" in navigator) {
       // 같은 날짜는 한 칸에 묶음 (공지 글 링크도 한 번만)
       const byDay = new Map();
       for (const x of news) { const d = String(x.date); if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(x); }
-      const post = (u) => el("div", { class: "small" }, ext(u, t("news_post"), " ↗"));
-      $("news").replaceChildren(...[...byDay].map(([d, xs]) => {
-        const us = [...new Set(xs.map((x) => x.url).filter(Boolean))], one = us.length === 1;  // 링크가 하나면 맨 아래 한 번, 여러 개면 소식마다
-        return el("li", {},
-          el("div", { class: "muted small" }, d.replace(/-/g, ".")),
-          ...xs.map((x) => el("div", { class: "news-item" }, el("b", {}, tc(x.title)), x.body ? el("div", { class: "small" }, tc(x.body)) : null, !one && x.url ? post(x.url) : null)),
-          one ? post(us[0]) : null);
-      }));
+      // 소식을 누르면 상세 창 (설명·사진·바로 가기·공지 글)
+      const open = (x) => {
+        $("newsDlgBody").replaceChildren(
+          el("div", { class: "muted small" }, String(x.date).replace(/-/g, ".")),
+          el("h2", { class: "nd-title" }, tc(x.title)),
+          x.body ? el("p", { class: "nd-body" }, tc(x.body)) : null,
+          x.image ? el("img", { class: "nd-img", src: x.image, alt: "", loading: "lazy" }) : null,
+          ...(x.detail || []).map(([h, p]) => el("div", { class: "nd-sec" }, el("b", {}, tc(h)), el("p", {}, tc(p)))),
+          el("div", { class: "nd-acts" },
+            x.go ? Object.assign(el("a", { class: "install", href: x.go }, `${t("news_go")} ›`), { onclick: () => $("newsDialog").close() }) : null,
+            x.url ? ext(x.url, t("news_post"), " ↗") : null));
+        $("newsDialog").showModal();
+      };
+      $("news").replaceChildren(...[...byDay].map(([d, xs]) => el("li", {},
+        el("div", { class: "muted small" }, d.replace(/-/g, ".")),
+        ...xs.map((x) => Object.assign(el("button", { type: "button", class: "news-item" },
+          el("b", {}, tc(x.title), el("span", { class: "nd-more", "aria-hidden": "true" }, " ›")), x.body ? el("div", { class: "small" }, tc(x.body)) : null), { onclick: () => open(x) })))));
       $("newsSec").hidden = false;
     } else $("newsSec").remove();
   }

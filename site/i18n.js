@@ -1568,3 +1568,9 @@ window.shareIcons = (root) => {
   const V = {"ko": {"aff_cta": "나도 친밀도 확인하기", "aff_share_text": "SOUL Tracker 에투소 친밀도 Lv.{n} 💜"}, "en": {"aff_cta": "Check your level", "aff_share_text": "My A2O SOUL level on SOUL Tracker: Lv.{n} 💜"}, "ja": {"aff_cta": "わたしも親密度チェック", "aff_share_text": "SOUL TrackerでA2O SOUL親密度 Lv.{n} 💜"}, "zh": {"aff_cta": "我也来看看亲密度", "aff_share_text": "我在SOUL Tracker的A2O SOUL亲密度 Lv.{n} 💜"}, "es": {"aff_cta": "Mira tu nivel", "aff_share_text": "Mi nivel A2O SOUL en SOUL Tracker: Lv.{n} 💜"}, "id": {"aff_cta": "Cek level kamu", "aff_share_text": "Level A2O SOUL-ku di SOUL Tracker: Lv.{n} 💜"}, "th": {"aff_cta": "เช็กความสนิทของคุณ", "aff_share_text": "ความสนิทกับ A2O SOUL ใน SOUL Tracker: Lv.{n} 💜"}, "pt": {"aff_cta": "Veja seu nível", "aff_share_text": "Meu nível A2O SOUL no SOUL Tracker: Lv.{n} 💜"}, "fil": {"aff_cta": "Tingnan ang level mo", "aff_share_text": "Aking A2O SOUL level sa SOUL Tracker: Lv.{n} 💜"}, "vi": {"aff_cta": "Xem độ thân thiết", "aff_share_text": "Độ thân thiết A2O SOUL trên SOUL Tracker: Lv.{n} 💜"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+
+// 📢 소식 상세 — 바로 가기
+(() => {
+  const V = {"ko": "바로 가기", "en": "Go", "ja": "開く", "zh": "前往", "es": "Ir", "id": "Buka", "th": "ไปที่หน้า", "pt": "Ir", "fil": "Pumunta", "vi": "Đi tới"};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].news_go = v;
+})();
