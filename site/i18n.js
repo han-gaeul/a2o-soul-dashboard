@@ -1598,3 +1598,8 @@ window.shareIcons = (root) => {
     "vi": {"aff_up": "🎉 Bạn đã lên Lv.{n}!", "aff_up_share": "Chia sẻ", "aff_plus": "💜 +{p} điểm · Lv.{n}"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+// 💜 친밀도 — 올리는 법 (점수 계산식 대신)
+(() => {
+  const V = {"ko": "영상 보기·찜·포카 체크·투표·놀이터 게임으로 친밀도가 올라요", "en": "Watch and save videos, check photocards, vote and play games to raise your level", "ja": "動画を見る・お気に入り・トレカチェック・投票・あそび場ゲームで親密度が上がります", "zh": "看视频·收藏·勾选小卡·投票·玩游乐场游戏都能提升亲密度", "es": "Ve y guarda videos, marca photocards, vota y juega para subir de nivel", "id": "Tonton dan simpan video, centang photocard, voting, dan main game untuk naik level", "th": "ดูวิดีโอ บันทึก ติ๊กการ์ด โหวต และเล่นเกม เพื่อเพิ่มความสนิท", "pt": "Veja e salve vídeos, marque photocards, vote e jogue para subir de nível", "fil": "Manood at mag-save ng video, mag-check ng photocard, bumoto at maglaro para tumaas", "vi": "Xem và lưu video, đánh dấu photocard, bình chọn và chơi game để tăng độ thân thiết"};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].aff_how = v;
+})();
