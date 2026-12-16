@@ -115,6 +115,12 @@
       <div class="videos" id="pick"></div>
     </section>
 
+    <section class="card" id="otdSec" hidden>
+      <h2 data-i18n="otd_title">📅 그날의 에투소</h2>
+      <div class="filter-row era-row" id="otdTabs"></div>
+      <div class="videos" id="otd"></div>
+    </section>
+
     <section class="card">
       <div class="sec-head"><h2 id="recentHead"><span data-i18n="recent">최신 영상</span></h2><a href="#videos" class="see-all" data-i18n="see_all">전체 보기 ›</a></div>
       <div class="videos" id="recent"></div>
@@ -249,6 +255,11 @@
 
 
   <div data-tab="videos" hidden>  <!-- MV (영상 탭 맨 위, 예전 #mv) -->
+    <section class="card" id="favSec" hidden>
+      <h2><span data-i18n="fav_title">💜 찜한 영상</span> <span class="muted small" id="favCount"></span></h2>
+      <p class="note small" data-i18n="fav_desc">♡를 누른 영상이 여기 모여요 (이 기기에 저장돼요)</p>
+      <div class="videos" id="favList"></div>
+    </section>
     <section class="card" id="mvSec">
       <h2>🎬 <span data-i18n="mv">뮤직비디오</span></h2>
       <div class="videos" id="mvList"></div>
