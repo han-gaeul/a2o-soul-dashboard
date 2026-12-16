@@ -1378,9 +1378,9 @@ async function tweets(req, env, url) {
     if (b.daily && typeof b.daily === "object") {
       x.daily = x.daily || {};
       for (const [d, n] of Object.entries(b.daily)) if (/^\d{4}-\d{2}-\d{2}$/.test(d)) x.daily[d] = Math.max(0, Number(n) || 0);
-      for (const k of Object.keys(x.daily).sort().slice(0, -30)) delete x.daily[k];
+      for (const k of Object.keys(x.daily).sort().slice(0, -3650)) delete x.daily[k];  // 기록 파일용으로 계속 보관 (하루 몇십 바이트)
     }
-    for (const k of Object.keys(x.days).sort().slice(0, -14)) delete x.days[k];
+    for (const k of Object.keys(x.days).sort().slice(0, -3650)) delete x.days[k];
     let alert = false;
     if (Number(b.err402) > 0) { alert = x.err_day !== day; if (!x.err_at) x.err_at = Date.now(); x.err_day = day; }
     else if ((Number(b.reads) || 0) + (Number(b.users) || 0) + (Number(b.ok) || 0) > 0) { x.err_at = 0; }  // 호출이 하나라도 성공하면 회복 (새 글 0개여도)
@@ -1458,8 +1458,8 @@ async function tweets(req, env, url) {
     // 날마다 주제·언어별 수도 같이 남김 → 전날과 비교해 어디서 늘고 줄었는지
     const snap = { d: day, n: total, t: topics, l: langs };
     const last = hist[hist.length - 1];
-    if (!last || last.d !== day) { hist.push(snap); await env.SUBS.put("_substats", JSON.stringify(hist.slice(-120))); }
-    else if (last.n !== total || JSON.stringify(last.t) !== JSON.stringify(topics) || JSON.stringify(last.l) !== JSON.stringify(langs)) { hist[hist.length - 1] = snap; await env.SUBS.put("_substats", JSON.stringify(hist.slice(-120))); }
+    if (!last || last.d !== day) { hist.push(snap); await env.SUBS.put("_substats", JSON.stringify(hist.slice(-3650))); }
+    else if (last.n !== total || JSON.stringify(last.t) !== JSON.stringify(topics) || JSON.stringify(last.l) !== JSON.stringify(langs)) { hist[hist.length - 1] = snap; await env.SUBS.put("_substats", JSON.stringify(hist.slice(-3650))); }
     let devices = null;  // 날짜별 기기 수 (사이트 /hit) — 표가 아직 없으면 null
     // D1 읽기 줄이기: 전체 기록을 여러 번 훑는 무거운 쿼리라 같은 날짜 요청은 3분 동안 재사용 (데이터 탭이 1분마다 다시 불러옴)
     const dvKey = new Request(`https://push.a2osoul-tracker.com/_cache/devstats-${typeof b.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.day) ? b.day : "today"}`);
