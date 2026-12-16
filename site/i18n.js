@@ -1584,3 +1584,17 @@ window.shareIcons = (root) => {
   const V = {"ko": "가장 친한 멤버", "en": "Closest member", "ja": "いちばん仲良しのメンバー", "zh": "最亲密的成员", "es": "Miembro más cercano", "id": "Member terdekat", "th": "เมมเบอร์ที่สนิทที่สุด", "pt": "Membro mais próximo", "fil": "Pinakamalapit na member", "vi": "Thành viên thân nhất"};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].aff_best = v;
 })();
+// 💜 친밀도 레벨업·+점수 알림
+(() => {
+  const V = {"ko": {"aff_up": "🎉 친밀도 Lv.{n}이 됐어요!", "aff_up_share": "공유하기", "aff_plus": "💜 친밀도 +{p}점 · Lv.{n}"},
+    "en": {"aff_up": "🎉 You reached Lv.{n}!", "aff_up_share": "Share", "aff_plus": "💜 +{p} pts · Lv.{n}"},
+    "ja": {"aff_up": "🎉 親密度 Lv.{n} になりました！", "aff_up_share": "シェア", "aff_plus": "💜 親密度 +{p}点 · Lv.{n}"},
+    "zh": {"aff_up": "🎉 亲密度升到 Lv.{n} 啦！", "aff_up_share": "分享", "aff_plus": "💜 亲密度 +{p}分 · Lv.{n}"},
+    "es": {"aff_up": "🎉 ¡Llegaste a Lv.{n}!", "aff_up_share": "Compartir", "aff_plus": "💜 +{p} pts · Lv.{n}"},
+    "id": {"aff_up": "🎉 Kamu naik ke Lv.{n}!", "aff_up_share": "Bagikan", "aff_plus": "💜 +{p} poin · Lv.{n}"},
+    "th": {"aff_up": "🎉 ความสนิทขึ้นเป็น Lv.{n} แล้ว!", "aff_up_share": "แชร์", "aff_plus": "💜 +{p} คะแนน · Lv.{n}"},
+    "pt": {"aff_up": "🎉 Você chegou ao Lv.{n}!", "aff_up_share": "Compartilhar", "aff_plus": "💜 +{p} pts · Lv.{n}"},
+    "fil": {"aff_up": "🎉 Umabot ka sa Lv.{n}!", "aff_up_share": "I-share", "aff_plus": "💜 +{p} pts · Lv.{n}"},
+    "vi": {"aff_up": "🎉 Bạn đã lên Lv.{n}!", "aff_up_share": "Chia sẻ", "aff_plus": "💜 +{p} điểm · Lv.{n}"}};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
+})();

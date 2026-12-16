@@ -3462,8 +3462,30 @@ if ("serviceWorker" in navigator) {
       dlg.showModal();
     });
     draw();
-    document.querySelector('[data-tab="members"]')?.prepend(card);
-    window.addEventListener("storage", draw);
+    ($("bias") ? $("bias").after(card) : document.querySelector('[data-tab="overview"]')?.prepend(card));  // 한눈에 탭 최애 칸 바로 아래
+    // 레벨이 오르면 화면 아래에 잠깐 알림 (공유하기) · 놀이터 게임을 끝내면 '+3점'
+    let toastT = 0;
+    const toast = (msg, share) => {
+      document.querySelector(".aff-toast")?.remove();
+      const go = share ? Object.assign(el("button", { type: "button", class: "install" }, t("aff_up_share")), { onclick: () => { box.remove(); card.click(); } }) : null;
+      const box = el("div", { class: "aff-toast", role: "status" }, el("span", {}, msg), go);
+      document.body.append(box);
+      requestAnimationFrame(() => box.classList.add("on"));
+      clearTimeout(toastT); toastT = setTimeout(() => { box.classList.remove("on"); setTimeout(() => box.remove(), 300); }, share ? 7000 : 2600);
+    };
+    const checkLv = (plus) => {
+      const r = calc(), last = pref.get("aff_lv", 0);
+      draw();
+      if (!last || r.lv < last) { pref.set("aff_lv", r.lv); }
+      else if (r.lv > last) { pref.set("aff_lv", r.lv); toast(t("aff_up", { n: r.lv }), true); return; }
+      if (plus) toast(t("aff_plus", { p: plus, n: r.lv }));
+    };
+    window.__affPing = (p) => setTimeout(() => checkLv(p), 300);
+    let ckT = 0;
+    document.addEventListener("click", () => { clearTimeout(ckT); ckT = setTimeout(() => checkLv(0), 1500); }, true);  // 찜·포카 체크·투표 누름 뒤
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) checkLv(0); });
+    window.addEventListener("storage", () => checkLv(0));
+    setTimeout(() => checkLv(0), 2000);  // 오늘 방문으로 오른 경우
   }
 
   // ---------- 📢 트래커 소식 (🆕 업데이트 탭, info.yml site_news) ----------
@@ -4911,10 +4933,10 @@ if ("serviceWorker" in navigator) {
           go("want"), go("give"), go("swap")));
         return;
       }
-      const right = el("div", { class: "pcm-right muted small" }, PCM.on ? t("pcm_hint")
-        : gtok() ? (PCM.synced ? t("pcm_synced") : "")
+      const right = el("div", { class: "pcm-right muted small" }, ...(PCM.on ? [t("pcm_hint")]
+        : gtok() ? [PCM.synced ? t("pcm_synced") : ""]
           : (data.push || {}).google_client_id ? [t("pcm_login"), " ",
-            Object.assign(el("button", { type: "button", class: "linkbtn" }, t("pcm_login_btn")), { onclick: gLogin })] : "");
+            Object.assign(el("button", { type: "button", class: "linkbtn" }, t("pcm_login_btn")), { onclick: gLogin })] : [""]));
       $("pcMine").replaceChildren(left, right);
     };
     PCM.fns.push(() => { drawMine(); drawPc(); });

@@ -56,8 +56,10 @@
   // 💜 친밀도: 놀이터 한 판 끝낼 때마다 (하루 10판까지) — 사이트 '나와의 친밀도'가 읽음
   const affPlay = () => {
     const d = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date()), o = store.get("aff_play", {});
+    const got = (o[d] || 0) < 10;  // 하루 10판까지만 점수
     o[d] = Math.min((o[d] || 0) + 1, 10);
     store.set("aff_play", Object.fromEntries(Object.entries(o).sort().slice(-400)));
+    try { if (window.top !== window && window.top.__affPing) window.top.__affPing(got ? 3 : 0); } catch (_) { /* 따로 열린 놀이터 */ }
   };
   const ev = (k) => {
     try {
