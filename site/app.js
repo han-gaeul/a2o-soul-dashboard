@@ -3453,7 +3453,8 @@ if ("serviceWorker" in navigator) {
         el("div", { class: "aff-big" }, el("b", {}, `Lv.${r.lv}`), el("span", {}, t("aff_pts", { n: fmt(r.score) })),
           bar(r.next ? ((r.score - r.cur) / (r.next - r.cur)) * 100 : 100),
           el("span", { class: "muted small" }, r.next ? t("aff_next", { n: fmt(r.next - r.score) }) : t("aff_max"), r.streak > 1 ? ` · 🔥 ${t("aff_streak", { n: r.streak })}` : "")),
-        el("table", { class: "aff-t" }, ...ROWS.map(([k, ic]) => el("tr", {}, el("td", {}, `${ic} ${t("aff_" + k)}`), el("td", {}, fmt(r.cnt[k])), el("td", { class: "muted" }, `× ${PT[k]}`), el("td", {}, el("b", {}, fmt(r.cnt[k] * PT[k])))))),
+        el("table", { class: "aff-t" }, ...ROWS.map(([k, ic]) => el("tr", {}, el("td", {}, `${ic} ${t("aff_" + k)}`), el("td", {}, el("b", {}, fmt(r.cnt[k])))))),  // 횟수만 (점수 계산식은 안 보여 줌)
+        el("p", { class: "muted small" }, t("aff_how")),
         el("h3", { class: "sub-h" }, t("aff_mem")),
         top.length ? el("div", { class: "aff-mem" }, ...top.map(([m, n]) => el("div", { class: `aff-mrow${m === bias ? " on" : ""}` }, el("span", {}, m), bar((n / mx) * 100), el("span", { class: "muted small" }, fmt(n)))))
           : el("p", { class: "muted small" }, t("aff_mem_none")),
