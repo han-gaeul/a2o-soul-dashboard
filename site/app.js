@@ -2083,9 +2083,16 @@ if ("serviceWorker" in navigator) {
   else $("loreSec").remove();
   if ((info.albums || []).length) {
     for (const a of info.albums) {
+      const foc = a.tracks.filter((x) => (a.focus || []).some((f) => f.toLowerCase() === x.toLowerCase()));
       $("albums").append(el("div", { class: "album" },
-        el("div", {}, el("b", {}, a.title), a.type ? el("span", { class: "muted" }, ` · ${tc(a.type)}`) : null),
-        a.date ? el("div", { class: "muted small" }, [a.date.replaceAll("-", "."), a.time].filter(Boolean).join(" ") + " KST") : null,
+        el("div", { class: "al-head" },
+          a.cover ? el("img", { class: "al-cover", src: a.cover, alt: a.title, loading: "lazy" }) : el("div", { class: "al-cover al-ph", "aria-hidden": "true" }, "♪"),
+          el("div", { class: "al-info" },
+            a.kind || a.type ? el("div", { class: "al-kind" }, a.kind ? `[${a.kind}]` : "", a.type ? el("span", { class: "muted" }, `${a.kind ? " " : ""}${tc(a.type)}`) : null) : null,
+            el("b", { class: "al-title" }, a.title),
+            el("div", { class: "al-artist" }, "A2O SOUL"),
+            foc.length ? el("div", { class: "al-focus" }, "▶ ", foc.join(" · ")) : null,
+            a.date ? el("div", { class: "muted small" }, [a.date.replaceAll("-", "."), a.time ? `${a.time} KST` : ""].filter(Boolean).join(" "), a.tracks.length ? ` | ${t("al_tracks_n", { n: a.tracks.length })}` : "") : null)),
         a.tracks.length ? el("ol", { class: "tracks" }, ...a.tracks.map((x) => el("li", {}, x,
           (a.focus || []).some((f) => f.toLowerCase() === x.toLowerCase()) ? el("span", { class: "chip chip-on focus" }, t("focus_track")) : null))) : null,
         a.note ? el("div", { class: "muted small" }, tc(a.note)) : null,
