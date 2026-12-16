@@ -371,6 +371,18 @@ if ("serviceWorker" in navigator) {
     saveSeen();
     document.querySelectorAll(`.video[data-id="${CSS.escape(id)}"]`).forEach((c) => c.classList.toggle("seen", on));
   }
+  // 💜 찜: ♡ 버튼 → 영상 탭 '찜한 영상' (이 기기에 저장, 최근 찜한 게 앞)
+  let fav = pref.get("fav", []);
+  if (!Array.isArray(fav)) fav = [];
+  let renderFav = () => {};
+  function setFav(id, on) {
+    fav = fav.filter((x) => x !== id);
+    if (on) fav.push(id);
+    pref.set("fav", fav.slice(-500));
+    document.querySelectorAll(`.video[data-id="${CSS.escape(id)}"]`).forEach((c) => c.classList.toggle("faved", on));
+    if (on) window.__stEv?.("fav");
+    renderFav();
+  }
   // 쇼츠 세로 썸네일 (oardefault: 쇼츠 세로 원본, 없으면 hqdefault 가운데) + 뒤에 흐린 배경
   function shortThumb(id) {
     const hq = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
@@ -386,13 +398,15 @@ if ("serviceWorker" in navigator) {
     const fresh = isNew(v);
     const check = el("button", { class: "seen-btn", type: "button", "aria-label": t("seen") }, "✓");
     check.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); setSeen(v.id, !seen.has(v.id)); });
-    const card = el("a", { class: `video${fresh ? " is-new" : ""}${seen.has(v.id) ? " seen" : ""}`, "data-id": v.id,
+    const heart = el("button", { class: "fav-btn", type: "button", "aria-label": t("fav") });
+    heart.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); setFav(v.id, !fav.includes(v.id)); });
+    const card = el("a", { class: `video${fresh ? " is-new" : ""}${seen.has(v.id) ? " seen" : ""}${fav.includes(v.id) ? " faved" : ""}`, "data-id": v.id,
                            href: ytUrl(v.id), target: "_blank", rel: "noopener" },
       el("div", { class: `thumb${v.short ? " thumb-v" : ""}` },
         ...(v.short ? shortThumb(v.id) : [el("img", { src: thumbUrl(v.id), alt: "", loading: "lazy" })]),
         fresh ? el("span", { class: "new" }, "NEW") : null,
         v.short ? el("span", { class: "badge" }, t("short")) : null,
-        check),
+        heart, check),
       el("div", { class: "t" }, v.title),
       el("div", { class: "m" }, chipText ? el("span", { class: "chip" }, chipText) : null,
         el("span", { title: ymd(v.published_at), class: fresh ? "when-new" : "" }, when(v.published_at)),
@@ -3228,6 +3242,47 @@ if ("serviceWorker" in navigator) {
   }
   if (allFancams.length) { pickFancam(); $("pickBtn").addEventListener("click", pickFancam); }
   else $("pickSec").remove();
+
+  // ---------- 📅 그날의 에투소: 1·2년 전 이맘때(±3일, 데뷔 전 영상) · 한 달 전 오늘 ----------
+  {
+    const kd = (iso) => new Date(Date.parse(iso) + 9 * 3600e3).toISOString().slice(0, 10);
+    const vids = (data.videos || []).filter((v) => v.published_at);
+    const dd = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
+    const groups = [];
+    for (const n of [1, 2]) {
+      const tg = `${+todayKst.slice(0, 4) - n}${todayKst.slice(4)}`;
+      const near = vids.filter((v) => Math.abs(dd(kd(v.published_at), tg)) <= 3);
+      if (near.length) groups.push([near.some((v) => kd(v.published_at) === tg) ? t("otd_year_today", { n }) : t("otd_year", { n }), near]);
+    }
+    const [yy, mm, d0] = todayKst.split("-").map(Number);
+    const pm = new Date(Date.UTC(yy, mm - 2, d0));
+    if (pm.getUTCDate() === d0) {
+      const tg = pm.toISOString().slice(0, 10), same = vids.filter((v) => kd(v.published_at) === tg);
+      if (same.length) groups.push([t("otd_month"), same]);
+    }
+    if (groups.length) {
+      const show = (i) => {
+        $("otdTabs").querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", i === j));
+        $("otd").replaceChildren(...[...groups[i][1]].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 4).map((v) => videoCard(v, chipOf(v))));
+      };
+      $("otdTabs").replaceChildren(...groups.map(([lb, a], i) => { const b = el("button", { type: "button" }, `${lb} (${a.length})`); b.addEventListener("click", () => show(i)); return b; }));
+      show(0);
+      $("otdSec").hidden = false;
+    } else $("otdSec").remove();
+  }
+
+  // ---------- 💜 찜한 영상 (영상 탭 맨 위) ----------
+  {
+    const byId = new Map();
+    for (const v of [...(data.videos || []), ...data.members.flatMap((m) => [...(m.fancams || []), ...(m.predebut || [])])]) if (v && v.id && !byId.has(v.id)) byId.set(v.id, v);
+    renderFav = () => {
+      const list = [...fav].reverse().map((id) => byId.get(id)).filter(Boolean);
+      $("favSec").hidden = !list.length;
+      $("favCount").textContent = list.length ? `${list.length}` : "";
+      $("favList").replaceChildren(...list.map((v) => videoCard(v, chipOf(v))));
+    };
+    renderFav();
+  }
 
   // ---------- 🪞 나와 닮은 멤버 (입덕 탭) — 공식 정보만: MBTI·포지션 + members.yml match(QQ뮤직·쿠거우뮤직 답변) ----------
   (() => {
