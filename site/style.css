@@ -1901,3 +1901,8 @@ button.news-item:hover { background: var(--chip); }
 .nd .nd-sec b { font-size: 15px; }
 .nd .nd-sec p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
 .nd .nd-acts { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+/* 포카 판매처별 묶음 (PC): 15장 세트가 한 줄 7장 + 다음 줄 8장으로 나뉘게 — 8칸 격자에서 8번째 카드부터 새 줄 */
+@media (min-width: 900px) {
+  .pc-bylabel .pc-lblgroup .pc-grid { grid-template-columns: repeat(8, minmax(0, 112px)); }
+  .pc-bylabel .pc-lblgroup .pc-grid > :nth-child(8) { grid-column-start: 1; }
+}

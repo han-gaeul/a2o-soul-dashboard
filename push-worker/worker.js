@@ -6,7 +6,7 @@
 //       비밀(Secret) CHART_KEY — 차트 순위 입력 비밀번호 (총공팀 차트 담당과만 공유)
 //
 // 엔드포인트
-//   POST /subscribe   {sub, topics, lang}   — 사이트에서 구독/설정 변경
+//   POST /subscribe   {sub, topics, lang, bias}   — 사이트에서 구독/설정 변경 (bias: 최애 → 포카 알림은 최애 카드만)
 //   POST /unsubscribe {endpoint}            — 사이트에서 구독 해제
 //   GET  /subs                               — 발송용 목록 (GitHub Actions만: VAPID 비밀키 서명 토큰)
 //   POST /prune       {ids}                  — 만료된 구독 삭제 (GitHub Actions만)
@@ -20,7 +20,7 @@ const WORKFLOW = "update.yml";
 const SITE = "https://a2osoul-tracker.com";
 const HOOK = "https://push.a2osoul-tracker.com/yt-hook";
 const ORIGINS = [SITE, "http://localhost:8765"];
-const TOPICS = ["notice", "vote", "show", "video", "birthday", "lunch"];  // lunch: 오늘 뭐 먹지찬 점심 알림 (매일 11:30)
+const TOPICS = ["notice", "vote", "show", "video", "birthday", "lunch", "pc"];  // lunch: 오늘 뭐 먹지찬 점심 알림 (매일 11:30) · pc: 새 포토카드 (최애 있으면 최애 카드만)
 const LANGS = ["ko", "en", "ja", "zh", "es", "id", "th", "pt", "fil", "vi"];
 const GROUP = /A2O\s?SOUL|A2OSOUL|에이투오\s?소울/i;
 const OWN_CHANNELS = ["UCAdLPETtxpZeRVqsq_QTneA", "UCn-SYb1TUz-1itK_uz4imUA"]; // A2O SOUL, A2O WORLD — 제목 상관없이 실행
@@ -51,7 +51,7 @@ async function chartsBody(env) {
 }
 // 구독 정보를 키 메타데이터(1KB까지)에도 넣어 두면 /subs에서 목록만 읽고 끝 (구독자 수만큼 읽기 안 함)
 function subMeta(v) {
-  const m = { e: v.sub.endpoint, p: v.sub.keys.p256dh, a: v.sub.keys.auth, t: v.topics, l: v.lang, at: v.at };
+  const m = { e: v.sub.endpoint, p: v.sub.keys.p256dh, a: v.sub.keys.auth, t: v.topics, l: v.lang, at: v.at, ...(v.bias ? { b: v.bias } : {}) };
   return JSON.stringify(m).length <= 1000 ? m : undefined;
 }
 const json = (req, body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...cors(req) } });
@@ -1746,7 +1746,9 @@ export default {
         topics = ((prev && prev.topics) || []).filter((t) => t !== "tweet");
         lang = (prev && prev.lang) || lang;
       } else if (prev && (prev.topics || []).includes("tweet")) topics.push("tweet");
-      const val = { sub: { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } }, topics, lang, at: Date.now() };
+      // 최애(bias): 포카 알림을 최애 카드만 받게 — 사이트에서 최애를 바꾸면 다시 보냄. 안 보낸 요청(트윗 페이지 등)은 예전 값 유지
+      const bias = typeof body.bias === "string" ? (/^[A-Z][A-Z0-9-]{0,15}$/.test(body.bias) ? body.bias : "") : (prev && prev.bias) || "";
+      const val = { sub: { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } }, topics, lang, at: Date.now(), ...(bias ? { bias } : {}) };
       await env.SUBS.put(id, JSON.stringify(val), { metadata: subMeta(val) });
       if (!prev) await subEvent(env, "add", 1, null, ["vote", "todo", "show", "bias", "direct"].includes(body.src) ? body.src : "direct");
       else if (JSON.stringify([...(prev.topics || [])].sort()) !== JSON.stringify([...topics].sort()) || prev.lang !== lang) await subEvent(env, "chg");
@@ -1812,7 +1814,7 @@ export default {
         for (const k of page.keys) {
           if (k.name.startsWith("_")) continue; // 내부용 키
           const m = k.metadata;
-          if (m && m.e) { out.push({ id: k.name, sub: { endpoint: m.e, keys: { p256dh: m.p, auth: m.a } }, topics: m.t, lang: m.l, at: m.at }); continue; }
+          if (m && m.e) { out.push({ id: k.name, sub: { endpoint: m.e, keys: { p256dh: m.p, auth: m.a } }, topics: m.t, lang: m.l, at: m.at, bias: m.b || "" }); continue; }
           const v = await env.SUBS.get(k.name, "json");  // 예전 구독 — 한 번에 100개까지 메타데이터로 옮김
           if (!v) continue;
           out.push({ id: k.name, ...v });
