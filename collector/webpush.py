@@ -522,6 +522,14 @@ def candidates(dash, site, now):
     for x in dash.get("show_fancams") or []:  # 방송사 공식 직캠 글 (4시간 안 — 음방 사진 검색이 1~3시간마다) — 바로 리트윗
         if x.get("at") and timedelta(0) <= now - _kst(x["at"]) < timedelta(hours=4):
             out.append((f"rt|{x['url']}", "media", "media", {"name": x.get("by") or "", "title": "직캠", "url": x["url"], "members": [], "rt": True}))
+    for x in (dash.get("info") or {}).get("scheduled_tweets") or []:  # 운영자가 정해 둔 글 — 6시간 전부터 예약(트윗 페이지 ⏰ 예약됨에서 취소 가능), 그 시각에 올림 · 푸시 없음
+        try:
+            at = _kst(str(x["at"]))
+        except Exception:  # noqa: BLE001
+            continue
+        if x.get("text") and timedelta(0) < at - now <= timedelta(hours=6):
+            key = f"mt|{x['at']}|{hashlib.md5(x['text'].encode()).hexdigest()[:8]}"
+            out.append((key, "notice", "manual", {"text": x["text"].strip(), "auto": True, "post_at": int(at.timestamp() * 1000), "draft_only": True, "url": site}))
     return out
 
 
@@ -653,6 +661,8 @@ def _src_x(text):
 def tweet_text(kind, data):
     """알림 내용 → X 글 초안: 한국어 + 영어 한 줄 + 링크 + 해시태그(그룹·곡·활동·멤버). 280자 넘으면 활동 태그 → 영어 줄 순서로 뺌."""
     en, links, quote = "", [], ""  # quote: 맨 끝에 붙이는 글 주소 → X가 인용으로 보여줌
+    if kind == "manual":  # 운영자가 정해 둔 글 그대로 (info.yml scheduled_tweets)
+        return data["text"]
     if kind == "radio":  # 라디오 선곡 — 운영자가 정한 문구 그대로 (영어 줄·링크 없음)
         when = "오늘" if data.get("today") else f"{int(data['date'][5:7])}/{int(data['date'][8:10])}"
         song = data["song"]
