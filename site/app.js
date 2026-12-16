@@ -4338,7 +4338,7 @@ if ("serviceWorker" in navigator) {
             const b = el("button", { type: "button", class: "hb-m" }, x.photo ? el("img", { src: x.photo, alt: "", loading: "lazy" }) : el("span", { class: "hb-ph" }, x.name[0]), el("span", {}, x.name));
             b.onclick = () => setBias(x.name);
             return b;
-          })));
+          })), window.__affCard || null);
       }
       const bd = upcomingBirthdays(60).find((b) => b.member === m.name);
       const sel = el("select", { class: "sel", "aria-label": t("bias_pick") },
@@ -4356,6 +4356,7 @@ if ("serviceWorker" in navigator) {
             bd ? el("span", { class: "chip hc-bd" }, bd.title) : null),
           sel),
         el("div", { class: "hc-stats" }, stat(fmt(m.fancam_count), t("hs_c_cams")), stat(kr(m.fancam_views), t("hs_c_views")), stat(m.fancam_delta ? `+${kr(m.fancam_delta)}` : "–", t("hs_c_today"))),
+        window.__affCard || null,  // 💜 친밀도 (최애 중심형에선 #bias가 숨겨지니 이 카드 안으로)
         cams.length ? el("div", { class: "mg-row" }, ...cams.map((v) => el("a", { class: "mg-cam", href: ytUrl(v.id), target: "_blank", rel: "noopener" },
           el("img", { src: thumbUrl(v.id), alt: "", loading: "lazy" }), el("span", {}, tc(v.show) || when(v.published_at))))) : empty(t("fancam_pending")),
         ...(() => { const [tg, colors] = themeControls(); return [el("div", { class: "hc-foot" }, tg, prof), colors]; })());  // 최애 색 테마도 이 카드 안에
