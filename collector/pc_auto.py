@@ -200,7 +200,8 @@ def process(posts, state):
     det, rec = faces._models()
     R = faces.refs(det, rec)
     by_member = {}
-    for f in pc_crop.OUT.glob("*.webp"):
+    # 사이트에 안 올리고 보관만 하는 카드(collector/pc_hold/, 판매처 확인 전)도 같은 카드로 보고 다시 넣지 않음
+    for f in [*pc_crop.OUT.glob("*.webp"), *(Path(__file__).resolve().parent / "pc_hold").glob("*.webp")]:
         m = f.stem.split("_")[-1]
         try:
             im = Image.open(f)
