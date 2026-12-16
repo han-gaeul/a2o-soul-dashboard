@@ -304,6 +304,20 @@ async function rank(req, env, url) {
 // 📤 놀이터 결과 공유 이미지 — 사이트가 만든 결과 카드(JPEG)를 받아 두고, /s/<id> 링크로 미리보기(og:image)를 보여 준 뒤 사이트로 보냄
 //   X·카톡에 링크만 붙여도 결과 사진이 크게 뜨게. 30일 지나면 지움, 기기마다 하루 40장까지
 const SHARE_DAYS = 30, SHARE_DAY_MAX = 40;
+// 공유 수는 이미지와 따로 영구 보관: share_stat(day, g, n) — g = 놀이터 게임 / aff(친밀도) / 그 밖
+const shareKind = (u) => { const s = String(u || ""); return s.includes("#play/") ? s.slice(s.indexOf("#play/") + 6).split(/[/?#]/)[0] || "play" : s.includes("src=aff") ? "aff" : "other"; };
+async function shareStatInit(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS share_stat (day TEXT, g TEXT, n INTEGER DEFAULT 0, PRIMARY KEY (day, g))").run();
+  if (await env.SUBS.get("_share_bf")) return;
+  // 처음 한 번: 아직 남아 있는 공유 이미지(30일)로 채움
+  const { results } = await env.DB.prepare("SELECT url, at FROM share_img").all().catch(() => ({ results: [] }));
+  const agg = {};
+  for (const r of results || []) { const k = new Date(r.at + 9 * 3600e3).toISOString().slice(0, 10) + "|" + shareKind(r.url); agg[k] = (agg[k] || 0) + 1; }
+  const up = env.DB.prepare("INSERT INTO share_stat (day, g, n) VALUES (?, ?, ?) ON CONFLICT(day, g) DO UPDATE SET n = excluded.n");
+  const rows = Object.entries(agg);
+  for (let i = 0; i < rows.length; i += 50) await env.DB.batch(rows.slice(i, i + 50).map(([k, n]) => up.bind(...k.split("|"), n)));
+  await env.SUBS.put("_share_bf", "1");
+}
 const escH = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 async function shareImg(req, env, url) {
   if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
@@ -323,7 +337,9 @@ async function shareImg(req, env, url) {
     const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM share_img WHERE dev = ? AND at > ?").bind(dev, now - 864e5).first("n");
     if (n >= SHARE_DAY_MAX) return json(req, { error: "잠시 후에 다시 해 주세요" }, 429);
     const id = [...crypto.getRandomValues(new Uint8Array(6))].map((x) => x.toString(36).padStart(2, "0")).join("").slice(0, 10);
+    await shareStatInit(env);
     await env.DB.batch([
+      env.DB.prepare("INSERT INTO share_stat (day, g, n) VALUES (?, ?, 1) ON CONFLICT(day, g) DO UPDATE SET n = n + 1").bind(new Date(now + 9 * 3600e3).toISOString().slice(0, 10), shareKind(to)),
       env.DB.prepare("DELETE FROM share_img WHERE at < ?").bind(now - SHARE_DAYS * 864e5),
       env.DB.prepare("INSERT INTO share_img (id, img, title, url, dev, at) VALUES (?, ?, ?, ?, ?, ?)").bind(id, img, clean(b.title, 120), to, dev, now),
     ]);
@@ -1119,6 +1135,36 @@ async function xAuth(env, acct, method, url) {
   return acct.v === 2 ? `Bearer ${(await x2Fresh(env, acct)).access}` : await oauthHeader(env, method, url, { token: acct.token, tokenSecret: acct.secret });
 }
 // 사이트 일별 방문자 (Cloudflare Web Analytics) — 시크릿 CF_API_TOKEN(Account Analytics: Read) 필요, 10분 캐시(KV 안 씀)
+// Cloudflare Web Analytics 방문·페이지뷰를 KST 날짜별로 (한 번에 400시간까지라 15일씩 나눠 받음)
+async function cfVisits(H, acct, fromMs, toMs) {
+  const q = `query($a:String!,$f:Time!,$t:Time!){viewer{accounts(filter:{accountTag:$a}){rumPageloadEventsAdaptiveGroups(limit:400,orderBy:[datetimeHour_DESC],filter:{datetime_geq:$f,datetime_lt:$t,requestHost:"a2osoul-tracker.com"}){count sum{visits} dimensions{datetimeHour}}}}}`;
+  const by = {};
+  for (let f = fromMs; f < toMs; f += 15 * 86400e3) {
+    const iso = (ms) => new Date(ms).toISOString().slice(0, 13) + ":00:00Z";
+    const r = await (await fetch("https://api.cloudflare.com/client/v4/graphql", { method: "POST", headers: H, body: JSON.stringify({ query: q, variables: { a: acct, f: iso(f), t: iso(Math.min(toMs + 3600e3, f + 15 * 86400e3)) } }) })).json();
+    if (r.errors && r.errors.length) { if (f === fromMs && !Object.keys(by).length && toMs - fromMs <= 15 * 86400e3) return { error: String(r.errors[0].message).slice(0, 120) }; continue; }
+    const rows = (((r.data || {}).viewer || {}).accounts || [])[0];
+    for (const g of (rows && rows.rumPageloadEventsAdaptiveGroups) || []) {
+      const d = new Date(Date.parse(g.dimensions.datetimeHour) + 9 * 3600e3).toISOString().slice(0, 10);
+      const t = by[d] || (by[d] = { d, v: 0, pv: 0 }); t.v += g.sum.visits; t.pv += g.count;
+    }
+  }
+  return by;
+}
+// 방문 기록 영구 보관: visits_day(day, v, pv) — 처음 한 번은 Cloudflare가 아직 가진 만큼(사이트 연 날부터) 거슬러 받아 둠
+async function visitsKeep(env, days, H, acct) {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS visits_day (day TEXT PRIMARY KEY, v INTEGER, pv INTEGER)").run();
+    let rows = days;
+    if (!(await env.SUBS.get("_visits_bf"))) {
+      const old = await cfVisits(H, acct, Date.parse("2026-10-01T00:00:00Z"), Date.now() - 14 * 86400e3);
+      if (!old.error) { rows = [...Object.values(old), ...days]; await env.SUBS.put("_visits_bf", "1"); }
+    }
+    const up = env.DB.prepare("INSERT INTO visits_day (day, v, pv) VALUES (?, ?, ?) ON CONFLICT(day) DO UPDATE SET v = excluded.v, pv = excluded.pv");
+    for (let i = 0; i < rows.length; i += 50) await env.DB.batch(rows.slice(i, i + 50).map((x) => up.bind(x.d, x.v, x.pv)));
+  } catch (e) { console.log("방문 기록 저장 실패", e.message); }
+}
 async function siteVisits(env) {
   if (!env.CF_API_TOKEN) return null;
   const ck = new Request("https://push.a2osoul-tracker.com/_cache/visits-10m");
@@ -1130,17 +1176,10 @@ async function siteVisits(env) {
     if (!acct) { const a = await (await fetch("https://api.cloudflare.com/client/v4/accounts", { headers: H })).json(); acct = a.result && a.result[0] && a.result[0].id; }
     if (!acct) return { error: "계정을 못 찾았어요 (토큰 권한 확인)" };
     // 날짜는 KST 기준으로 묶음 (Cloudflare 날짜는 UTC라 시간 단위로 받아서 +9시간)
-    const from = new Date(Date.now() - 14 * 86400e3).toISOString().slice(0, 13) + ":00:00Z";
-    const q = `query($a:String!,$f:Time!){viewer{accounts(filter:{accountTag:$a}){rumPageloadEventsAdaptiveGroups(limit:400,orderBy:[datetimeHour_DESC],filter:{datetime_geq:$f,requestHost:"a2osoul-tracker.com"}){count sum{visits} dimensions{datetimeHour}}}}}`;
-    const r = await (await fetch("https://api.cloudflare.com/client/v4/graphql", { method: "POST", headers: H, body: JSON.stringify({ query: q, variables: { a: acct, f: from } }) })).json();
-    if (r.errors && r.errors.length) return { error: String(r.errors[0].message).slice(0, 120) };
-    const rows = (((r.data || {}).viewer || {}).accounts || [])[0];
-    const by = {};
-    for (const g of (rows && rows.rumPageloadEventsAdaptiveGroups) || []) {
-      const d = new Date(Date.parse(g.dimensions.datetimeHour) + 9 * 3600e3).toISOString().slice(0, 10);
-      const t = by[d] || (by[d] = { d, v: 0, pv: 0 }); t.v += g.sum.visits; t.pv += g.count;
-    }
+    const by = await cfVisits(H, acct, Date.now() - 14 * 86400e3, Date.now());
+    if (by.error) return by;
     const days = Object.values(by).sort((a, b) => (a.d < b.d ? -1 : 1)).slice(-14);
+    await visitsKeep(env, days, H, acct);  // Cloudflare는 최근 것만 주니까 날짜별로 D1에 계속 남겨 둠
     const out = { days, at: Date.now() };
     await caches.default.put(ck, new Response(JSON.stringify(out), { headers: { "Cache-Control": "max-age=600" } }));
     return out;
@@ -1389,10 +1428,12 @@ async function tweets(req, env, url) {
       q("SELECT day, active, fresh FROM devices ORDER BY day"),
       q("SELECT day, k, n FROM dev_split ORDER BY day, k"),
       q("SELECT r.game, r.week, CASE WHEN u.hide = 1 THEN '' ELSE COALESCE(u.nick, r.nick, '') END AS nick, r.score, r.at FROM ranks r LEFT JOIN rank_users u ON u.uid = substr(r.who, 3) WHERE r.who LIKE 'u:%' ORDER BY r.game, r.week, r.score"),
-      q("SELECT substr(url, instr(url, '#play/') + 6) AS g, date(at / 1000 + 32400, 'unixepoch') AS d, COUNT(*) AS n FROM share_img GROUP BY g, d ORDER BY d"),
+      shareStatInit(env).then(() => q("SELECT g, day AS d, n FROM share_stat ORDER BY day, g")),
     ]);
+    const vis = await siteVisits(env);  // 최근 것 갱신 겸 (처음이면 지난 기록도 받아 둠)
+    const kept = await q("SELECT day AS d, v, pv FROM visits_day ORDER BY day");
     return json(req, { at: Date.now(), devices, split, ranks, shares,
-      subs: (await env.SUBS.get("_substats", "json")) || [], x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env) });
+      subs: (await env.SUBS.get("_substats", "json")) || [], x: (await env.SUBS.get("_xstat", "json")) || null, visits: kept.length ? { days: kept } : vis });
   }
   if (p === "/tweet/stats") {  // 알림 구독자 수 (관리 비밀번호로만) — 사람 정보 없이 숫자만
     const topics = {}, langs = {};
@@ -1812,6 +1853,7 @@ export default {
       try { const a = await xAccount(env); if (a && a.v === 2) await x2Fresh(env, a, 20 * 60000); } catch (e) { console.log("토큰 미리 갱신 실패", e.message); }
       await postScheduled(env);
     })());
+    if (t.getUTCMinutes() === 5) ctx.waitUntil(siteVisits(env).catch(() => {}));  // 방문 기록 영구 보관 (매시)
     if (t.getUTCMinutes() % 10 !== 0) return;
     ctx.waitUntil(dispatch(env, "10분 정기"));
     if (t.getUTCHours() === 3 && t.getUTCMinutes() < 10) ctx.waitUntil(renewYoutube(env));
