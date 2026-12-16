@@ -2533,6 +2533,8 @@ def build(cfg):
             "real_name": str(m.get("real_name") or ""),
             "drawings": [{"src": local_img(x.get("src")), **{k: str(x[k]) for k in ("label", "url") if x.get(k)}}
                          for x in (m.get("drawings") or []) if isinstance(x, dict) and local_img(x.get("src"))],
+            "fansites": [{k: str(x[k]) for k in ("label", "url", "note", "by", "source") if x.get(k)}
+                         for x in (m.get("fansites") or []) if isinstance(x, dict) and str(x.get("url") or "").startswith("https://")],
             "profile_history": profile_history(m) + [{**x, "label": cfg["info"]["photo_labels"].get(x["label"], x["label"])}
                                                      for x in auto["extra"]
                                                      if x["photo"] not in {h.get("photo") for h in profile_history(m)}],

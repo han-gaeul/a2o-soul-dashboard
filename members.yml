@@ -112,6 +112,8 @@ members:
     notes: [댄스 브레이크 센터, 팀에서 흥이 가장 많은 멤버, 소울푸드는 짜장면, "QQ뮤직 TMI: 요즘 두바이 초콜릿이 맛있다", "쿠거우뮤직: 좋아하는 동물: 강아지(골든 리트리버) · 불리고 싶은 별명: 쉬안짜이(瑄仔), 샤오마오, 마오마오"]
     units: [{ unit: LTB, until: 2025-02-13 }, { unit: HTB, since: 2025-02-14 }]
     drawings: [{ src: img/drawings/qq_teo.webp, label: "QQ뮤직·KPOP研究社 프로필 (모음 @tweentween13)", url: "https://x.com/tweentween13/status/2119757336546005468" }]
+    # 팬 사이트: 팬이 만든 비공식 사이트 (운영자·소개 글 출처 같이)
+    fansites: [{ label: "小狮memoir", url: "https://0730teo.cn/", note: "중국 팬이 만든 비공식 아카이브 · 무대·직캠·공식 영상 모음 · 한국어 지원", by: "Bpet (웨이보)", source: "https://weibo.com/6312802035/5376402896979908" }]
 
   - name: GAKU
     ko: 가쿠

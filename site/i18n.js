@@ -1526,3 +1526,9 @@ window.shareIcons = (root) => {
   const V = {"ko": {"sh_x": "X", "sh_save": "저장", "sh_copy": "링크"}, "en": {"sh_x": "X", "sh_save": "Save", "sh_copy": "Link"}, "ja": {"sh_x": "X", "sh_save": "保存", "sh_copy": "リンク"}, "zh": {"sh_x": "X", "sh_save": "保存", "sh_copy": "链接"}, "es": {"sh_x": "X", "sh_save": "Guardar", "sh_copy": "Enlace"}, "id": {"sh_x": "X", "sh_save": "Simpan", "sh_copy": "Link"}, "th": {"sh_x": "X", "sh_save": "บันทึก", "sh_copy": "ลิงก์"}, "pt": {"sh_x": "X", "sh_save": "Salvar", "sh_copy": "Link"}, "fil": {"sh_x": "X", "sh_save": "I-save", "sh_copy": "Link"}, "vi": {"sh_x": "X", "sh_save": "Lưu", "sh_copy": "Link"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+
+// 🔗 멤버 카드 팬 사이트
+(() => {
+  const V = {"ko": {"fansite": "팬 사이트", "fansite_by": "운영 {by}", "fansite_src": "소개 글"}, "en": {"fansite": "Fan site", "fansite_by": "Run by {by}", "fansite_src": "Intro post"}, "ja": {"fansite": "ファンサイト", "fansite_by": "運営 {by}", "fansite_src": "紹介投稿"}, "zh": {"fansite": "粉丝网站", "fansite_by": "站长 {by}", "fansite_src": "介绍博文"}, "es": {"fansite": "Sitio de fans", "fansite_by": "Por {by}", "fansite_src": "Presentación"}, "id": {"fansite": "Situs fan", "fansite_by": "Dikelola {by}", "fansite_src": "Postingan perkenalan"}, "th": {"fansite": "เว็บไซต์แฟน", "fansite_by": "ดูแลโดย {by}", "fansite_src": "โพสต์แนะนำ"}, "pt": {"fansite": "Site de fãs", "fansite_by": "Por {by}", "fansite_src": "Post de apresentação"}, "fil": {"fansite": "Fan site", "fansite_by": "Pinapatakbo ni {by}", "fansite_src": "Intro post"}, "vi": {"fansite": "Trang fan", "fansite_by": "Quản lý: {by}", "fansite_src": "Bài giới thiệu"}};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
+})();
