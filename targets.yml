@@ -237,6 +237,7 @@ x_media:
   - { handle: StoneMusicEnt, name: STONE MUSIC }   # 유통사 — 인더스튜디오 등 자체 콘텐츠 예고
   - { handle: myidolmiim, name: miim }
   - { handle: 1theK, name: 1theK }
+  - { handle: Hanteo_HMAs, name: 한터뮤직어워즈 }   # HMA 2026 신인상 후보 발표·투표 안내
   - { handle: StudioK_twt, name: KBS Kpop }
   - { handle: STUDIO_CHOOM, name: STUDIO CHOOM }
   - { handle: M2MPD, name: M2 }
