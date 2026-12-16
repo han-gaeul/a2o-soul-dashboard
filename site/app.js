@@ -63,6 +63,8 @@ document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.da
   });
 })();
 
+// SOUL Tracker 앱(Capacitor) 안이면 표시 — 상태바 여백 등 (style.css html.native-app)
+if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) document.documentElement.classList.add("native-app");
 // ---------- 앱 설치(PWA) ----------
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
