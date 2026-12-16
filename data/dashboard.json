@@ -6143,6 +6143,10 @@
     "name": "키윙"
    },
    {
+    "android": "https://play.google.com/store/search?c=apps&q=WHOSFAN%20%ED%9B%84%EC%A6%88%ED%8C%AC",
+    "name": "후즈팬"
+   },
+   {
     "android": "https://play.google.com/store/apps/details?id=com.tnk.muniverse",
     "ios": "https://apps.apple.com/app/id6749677921",
     "name": "뮤니버스"
@@ -21545,6 +21549,26 @@
    "th": "แฟนไซน์ Fanplee",
    "zh": "Fanplee 签售会"
   },
+  "HMA 2026 신인상 1차 투표 (40% 반영)": {
+   "en": "HMA 2026 Rookie of the Year · Round 1 vote (40%)",
+   "es": "HMA 2026 Novato del Año · 1.ª ronda (40 %)",
+   "fil": "HMA 2026 Rookie of the Year · Round 1 vote (40%)",
+   "id": "HMA 2026 Rookie of the Year · Voting Ronde 1 (40%)",
+   "ja": "HMA 2026 新人賞 1次投票 (40%反映)",
+   "pt": "HMA 2026 Revelação do Ano · 1ª rodada (40%)",
+   "th": "HMA 2026 รางวัลศิลปินหน้าใหม่ · โหวตรอบ 1 (40%)",
+   "zh": "HMA 2026 新人奖 第一轮投票（占40%）"
+  },
+  "HMA 2026 신인상 2차 투표 (60% 반영)": {
+   "en": "HMA 2026 Rookie of the Year · Final vote (60%)",
+   "es": "HMA 2026 Novato del Año · ronda final (60 %)",
+   "fil": "HMA 2026 Rookie of the Year · Final vote (60%)",
+   "id": "HMA 2026 Rookie of the Year · Voting Final (60%)",
+   "ja": "HMA 2026 新人賞 2次投票 (60%反映)",
+   "pt": "HMA 2026 Revelação do Ano · rodada final (60%)",
+   "th": "HMA 2026 รางวัลศิลปินหน้าใหม่ · โหวตรอบสุดท้าย (60%)",
+   "zh": "HMA 2026 新人奖 第二轮投票（占60%）"
+  },
   "HOT STAGE 투표": {
    "en": "HOT STAGE vote",
    "es": "Votación HOT STAGE",
@@ -23799,6 +23823,16 @@
    "th": "Synnara Record",
    "zh": "Synnara 唱片"
   },
+  "신인상 = 한터 글로벌 차트 40% + 투표 30% + 심사 30% · 후즈팬·엠넷플러스·쿠궁 결과를 같은 비율(1:1:1)로 반영해요 — 세 앱 모두 투표하기": {
+   "en": "Rookie of the Year = Hanteo Global Chart 40% + votes 30% + judges 30% · WHOSFAN, Mnet Plus and COOGOONG count equally (1:1:1) — vote on all three apps",
+   "es": "Novato del Año = Hanteo Global Chart 40 % + votos 30 % + jurado 30 % · WHOSFAN, Mnet Plus y COOGOONG cuentan igual (1:1:1) — vota en las tres apps",
+   "fil": "Rookie of the Year = Hanteo Global Chart 40% + boto 30% + hurado 30% · Pantay ang bilang ng WHOSFAN, Mnet Plus at COOGOONG (1:1:1) — bumoto sa tatlong app",
+   "id": "Rookie of the Year = Hanteo Global Chart 40% + voting 30% + juri 30% · WHOSFAN, Mnet Plus, dan COOGOONG dihitung sama (1:1:1) — vote di ketiga aplikasi",
+   "ja": "新人賞 = HANTEOグローバルチャート40% + 投票30% + 審査30% · WHOSFAN・Mnet Plus・COOGOONGの結果を同じ比率(1:1:1)で反映 — 3つのアプリすべてで投票を",
+   "pt": "Revelação do Ano = Hanteo Global Chart 40% + votos 30% + júri 30% · WHOSFAN, Mnet Plus e COOGOONG contam igual (1:1:1) — vote nos três apps",
+   "th": "รางวัลศิลปินหน้าใหม่ = Hanteo Global Chart 40% + โหวต 30% + กรรมการ 30% · WHOSFAN, Mnet Plus และ COOGOONG นับเท่ากัน (1:1:1) — โหวตให้ครบทั้งสามแอป",
+   "zh": "新人奖 = Hanteo全球榜40% + 投票30% + 评审30% · WHOSFAN、Mnet Plus、COOGOONG三个平台结果按相同比例(1:1:1)计入——三个App都要投"
+  },
   "신청곡 보내기 좋은 프로그램": {
    "en": "Good programs for song requests",
    "es": "Buenos programas para pedir canciones",
@@ -25618,6 +25652,16 @@
    "th": "ไม่รู้ภาษาเกาหลีได้ไหม?",
    "zh": "不懂韩语也可以吗？"
   },
+  "한터뮤직어워즈": {
+   "en": "Hanteo Music Awards",
+   "es": "Hanteo Music Awards",
+   "fil": "Hanteo Music Awards",
+   "id": "Hanteo Music Awards",
+   "ja": "HANTEO MUSIC AWARDS",
+   "pt": "Hanteo Music Awards",
+   "th": "Hanteo Music Awards",
+   "zh": "Hanteo音乐颁奖典礼"
+  },
   "핫 스테이지 투표 (애프터)": {
    "en": "Hot Stage vote (After)",
    "es": "Votación Hot Stage (After)",
@@ -25743,6 +25787,16 @@
    "pt": "Relato",
    "th": "รีวิว",
    "zh": "心得"
+  },
+  "후즈팬(WHOSFAN)": {
+   "en": "WHOSFAN",
+   "es": "WHOSFAN",
+   "fil": "WHOSFAN",
+   "id": "WHOSFAN",
+   "ja": "WHOSFAN",
+   "pt": "WHOSFAN",
+   "th": "WHOSFAN",
+   "zh": "WHOSFAN"
   },
   "🌟 새로운 시대를 열어갈 주역! K-POP의 새로운 아이콘은? 투표 OPEN!": {
    "en": "🌟 The leaders of a new era! Who is K-POP's new icon? Voting OPEN!",
@@ -33233,6 +33287,72 @@
   }
  ],
  "votes": [
+  {
+   "app": "후즈팬(WHOSFAN)",
+   "credit": "@12O106",
+   "end": "2026-12-30 23:59",
+   "in_app": true,
+   "note": "신인상 = 한터 글로벌 차트 40% + 투표 30% + 심사 30% · 후즈팬·엠넷플러스·쿠궁 결과를 같은 비율(1:1:1)로 반영해요 — 세 앱 모두 투표하기",
+   "show": "한터뮤직어워즈",
+   "source": "https://x.com/Hanteo_HMAs/status/2132361322750980549",
+   "start": "2026-12-18 11:00",
+   "title": "HMA 2026 신인상 1차 투표 (40% 반영)"
+  },
+  {
+   "app": "엠넷플러스(Mnet Plus)",
+   "credit": "@12O106",
+   "end": "2026-12-30 23:59",
+   "in_app": true,
+   "note": "신인상 = 한터 글로벌 차트 40% + 투표 30% + 심사 30% · 후즈팬·엠넷플러스·쿠궁 결과를 같은 비율(1:1:1)로 반영해요 — 세 앱 모두 투표하기",
+   "show": "한터뮤직어워즈",
+   "source": "https://x.com/Hanteo_HMAs/status/2132361322750980549",
+   "start": "2026-12-18 11:00",
+   "title": "HMA 2026 신인상 1차 투표 (40% 반영)"
+  },
+  {
+   "app": "쿠궁(COOGOONG)",
+   "credit": "@12O106",
+   "end": "2026-12-30 23:59",
+   "in_app": true,
+   "note": "신인상 = 한터 글로벌 차트 40% + 투표 30% + 심사 30% · 후즈팬·엠넷플러스·쿠궁 결과를 같은 비율(1:1:1)로 반영해요 — 세 앱 모두 투표하기",
+   "show": "한터뮤직어워즈",
+   "source": "https://x.com/Hanteo_HMAs/status/2132361322750980549",
+   "start": "2026-12-18 11:00",
+   "title": "HMA 2026 신인상 1차 투표 (40% 반영)"
+  },
+  {
+   "app": "후즈팬(WHOSFAN)",
+   "credit": "@12O106",
+   "end": "2027-01-14 23:59",
+   "in_app": true,
+   "note": "신인상 = 한터 글로벌 차트 40% + 투표 30% + 심사 30% · 후즈팬·엠넷플러스·쿠궁 결과를 같은 비율(1:1:1)로 반영해요 — 세 앱 모두 투표하기",
+   "show": "한터뮤직어워즈",
+   "source": "https://x.com/Hanteo_HMAs/status/2132361322750980549",
+   "start": "2026-12-31 11:00",
+   "title": "HMA 2026 신인상 2차 투표 (60% 반영)"
+  },
+  {
+   "app": "엠넷플러스(Mnet Plus)",
+   "credit": "@12O106",
+   "end": "2027-01-14 23:59",
+   "in_app": true,
+   "note": "신인상 = 한터 글로벌 차트 40% + 투표 30% + 심사 30% · 후즈팬·엠넷플러스·쿠궁 결과를 같은 비율(1:1:1)로 반영해요 — 세 앱 모두 투표하기",
+   "show": "한터뮤직어워즈",
+   "source": "https://x.com/Hanteo_HMAs/status/2132361322750980549",
+   "start": "2026-12-31 11:00",
+   "title": "HMA 2026 신인상 2차 투표 (60% 반영)"
+  },
+  {
+   "app": "쿠궁(COOGOONG)",
+   "credit": "@12O106",
+   "end": "2027-01-14 23:59",
+   "in_app": true,
+   "note": "신인상 = 한터 글로벌 차트 40% + 투표 30% + 심사 30% · 후즈팬·엠넷플러스·쿠궁 결과를 같은 비율(1:1:1)로 반영해요 — 세 앱 모두 투표하기",
+   "show": "한터뮤직어워즈",
+   "source": "https://x.com/Hanteo_HMAs/status/2132361322750980549",
+   "start": "2026-12-31 11:00",
+   "title": "HMA 2026 신인상 2차 투표 (60% 반영)"
+  },
   {
    "app": "빅크(BIGC)",
    "auto": true,
