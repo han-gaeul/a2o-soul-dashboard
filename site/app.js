@@ -3297,6 +3297,70 @@ if ("serviceWorker" in navigator) {
       return { cnt, score, lv, streak, next: LV[lv], cur: LV[lv - 1], mem: Object.entries(mem).filter(([m]) => data.members.some((x) => x.name === m)).sort((x, y) => y[1] - x[1]) };
     };
     const bar = (p) => el("div", { class: "aff-bar" }, el("i", { style: `width:${Math.max(3, Math.min(100, p))}%` }));
+    // 공유 카드 (1080×1350) — 레벨·점수·항목·멤버 친밀도 + 사이트 주소
+    const affShare = (r, top) => {
+      const draw = async () => {
+        const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+        const x = c.getContext("2d"), F = getComputedStyle(document.body).fontFamily;
+        const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#efeaff"); bg.addColorStop(1, "#ffe9f3"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+        x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.fillText("A2O SOUL · SOUL TRACKER", 80, 120);
+        x.fillStyle = "#16161d"; x.font = `900 64px ${F}`; x.fillText(`💜 ${t("aff_title")}`, 80, 205);
+        // 레벨 카드
+        x.fillStyle = "#fff"; x.beginPath(); x.roundRect(70, 260, W - 140, 330, 40); x.fill();
+        x.fillStyle = "#6c4cf5"; x.font = `900 150px ${F}`; x.fillText(`Lv.${r.lv}`, 120, 430);
+        x.fillStyle = "#16161d"; x.font = `800 46px ${F}`; x.textAlign = "right"; x.fillText(t("aff_pts", { n: fmt(r.score) }), W - 120, 420); x.textAlign = "left";
+        const p = r.next ? (r.score - r.cur) / (r.next - r.cur) : 1;
+        x.fillStyle = "#ece7ff"; x.beginPath(); x.roundRect(120, 470, W - 240, 26, 13); x.fill();
+        const g = x.createLinearGradient(120, 0, W - 120, 0); g.addColorStop(0, "#a78bfa"); g.addColorStop(1, "#6c4cf5");
+        x.fillStyle = g; x.beginPath(); x.roundRect(120, 470, Math.max(26, (W - 240) * Math.min(1, p)), 26, 13); x.fill();
+        x.fillStyle = "#6b6b7b"; x.font = `700 30px ${F}`;
+        x.fillText([r.next ? t("aff_next", { n: fmt(r.next - r.score) }) : t("aff_max"), r.streak > 1 ? `🔥 ${t("aff_streak", { n: r.streak })}` : ""].filter(Boolean).join(" · "), 120, 550);
+        // 항목 6개 (2줄 3칸)
+        const ROWS = [["days", "📅"], ["seen", "✓"], ["fav", "💜"], ["pc", "🃏"], ["vote", "🗳"], ["play", "🎮"]];
+        ROWS.forEach(([k, ic], i) => {
+          const bx = 70 + (i % 3) * 320, by = 625 + Math.floor(i / 3) * 170;
+          x.fillStyle = "#fff"; x.beginPath(); x.roundRect(bx, by, 300, 150, 28); x.fill();
+          x.fillStyle = "#6b6b7b"; x.font = `700 26px ${F}`; x.fillText(`${ic} ${t("aff_" + k)}`, bx + 28, by + 52);
+          x.fillStyle = "#16161d"; x.font = `900 52px ${F}`; x.fillText(fmt(r.cnt[k]), bx + 28, by + 118);
+        });
+        // 멤버 친밀도 상위 3
+        const t3 = top.slice(0, 3), mx = t3.length ? t3[0][1] : 1;
+        if (t3.length) {
+          x.fillStyle = "#16161d"; x.font = `800 32px ${F}`; x.fillText(t("aff_mem"), 80, 990);
+          t3.forEach(([m, n], i) => {
+            const y = 1012 + i * 50;
+            x.fillStyle = "#16161d"; x.font = `800 30px ${F}`; x.fillText(m, 80, y + 30);
+            x.fillStyle = "#fff"; x.beginPath(); x.roundRect(300, y + 8, W - 380, 26, 13); x.fill();
+            x.fillStyle = g; x.beginPath(); x.roundRect(300, y + 8, Math.max(26, (W - 380) * (n / mx)), 26, 13); x.fill();
+          });
+        }
+        x.fillStyle = "#6c4cf5"; x.beginPath(); x.roundRect(70, H - 150, W - 140, 96, 48); x.fill();
+        x.fillStyle = "#fff"; x.font = `800 36px ${F}`; x.textAlign = "center"; x.fillText(`${t("aff_cta")} 👉 a2osoul-tracker.com`, W / 2, H - 89); x.textAlign = "left";
+        return c;
+      };
+      const msg = el("p", { class: "wi-msg muted small", role: "status" });
+      const name = `a2osoul-level-${r.lv}.png`, txt = t("aff_share_text", { n: r.lv }), url = "https://a2osoul-tracker.com/?src=aff#members";
+      const blobOf = async () => { const c = await draw(); return new Promise((ok) => c.toBlob(ok, "image/png")); };
+      const save = Object.assign(el("button", { class: "install", type: "button" }, `📤 ${t("lk_save")}`), {
+        onclick: async () => {
+          ev("act:share.aff");
+          const blob = await blobOf(), file = new File([blob], name, { type: "image/png" });
+          if (MOBILE && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], text: `${txt}\n${url}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+          }
+          el("a", { href: URL.createObjectURL(blob), download: name }).click(); msg.textContent = t("wi_saved");
+        } });
+      const xb = Object.assign(el("button", { class: "more", type: "button" }, `𝕏 ${t("wi_x")}`), {
+        onclick: async () => {
+          ev("act:share.aff_x");
+          const blob = await blobOf(); let ok = false;
+          try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); ok = true; } catch (_) { el("a", { href: URL.createObjectURL(blob), download: name }).click(); }
+          msg.textContent = ok ? t("wi_x_paste") : t("wi_x_attach");
+          window.open("https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url) + "&hashtags=A2OSOUL", "_blank", "noopener");
+        } });
+      window.__affDraw = draw;  // 미리보기 확인용
+      return el("div", {}, el("div", { class: "wi-act" }, save, xb), msg);
+    };
     const card = el("button", { type: "button", class: "card aff-card", id: "affCard" });
     const draw = () => {
       const r = calc(), p = r.next ? ((r.score - r.cur) / (r.next - r.cur)) * 100 : 100;
@@ -3320,7 +3384,8 @@ if ("serviceWorker" in navigator) {
         el("h3", { class: "sub-h" }, t("aff_mem")),
         top.length ? el("div", { class: "aff-mem" }, ...top.map(([m, n]) => el("div", { class: `aff-mrow${m === bias ? " on" : ""}` }, el("span", {}, m), bar((n / mx) * 100), el("span", { class: "muted small" }, fmt(n)))))
           : el("p", { class: "muted small" }, t("aff_mem_none")),
-        el("p", { class: "note small" }, t("aff_note")));
+        el("p", { class: "note small" }, t("aff_note")),
+        affShare(r, top));
       dlg.showModal();
     });
     draw();
