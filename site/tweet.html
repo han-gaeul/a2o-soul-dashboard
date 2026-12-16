@@ -297,7 +297,7 @@
     <p class="st-loading" id="stLoading">📊 숫자 불러오는 중…</p>
     <div class="kpis" id="kpis"></div>
 
-    <div class="st-g"><h3 class="st-h">📈 최근 7일 흐름<button type="button" class="ghost" id="dayBtn" hidden>📅 날짜별 전체</button></h3><div class="st-c wide">
+    <div class="st-g"><h3 class="st-h">📈 최근 7일 흐름<button type="button" class="ghost" id="dayBtn" hidden>📅 날짜별 전체</button><button type="button" class="ghost" id="exportBtn" hidden>📥 기록 파일로 받기</button></h3><div class="st-c wide">
     <div class="stat" id="dvWeek" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t wk-t"></table></span><span><button type="button" class="ghost" id="weekImg">이미지 저장</button></span></div>
     <div class="stat" id="devs" hidden><span class="dot">📱</span><span><b></b><small></small><div class="trend"></div></span><span></span></div>
     <div class="stat" id="visits" hidden><span class="dot">👀</span><span><b></b><small></small><div class="trend"></div></span><span><a class="ghost" href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">자세히 ↗</a></span></div>
@@ -655,10 +655,42 @@
   // 만료 정리된 구독이 어떤 거였나 (워커가 12/5부터 기록): 브라우저 · 언어 · 구독한 지 며칠
   const BRN = { apple: "아이폰·맥(Safari)", fcm: "크롬·안드로이드", firefox: "파이어폭스", edge: "엣지(윈도우)" };
   const goneD = (d) => !Array.isArray(d) || !d.length ? "" : ` (${d.map((x) => [BRN[x.b] || x.b, LANGN[x.l] || x.l, x.d != null ? `구독 ${x.d}일째` : "", x.n === 0 ? "주제 0개" : ""].filter(Boolean).join(" · ")).join(" / ")})`;
+  // 📥 저장해 둔 기록 전부를 엑셀 파일로 (일별 · 항목×날짜 · 원자료 · 랭킹 · 공유 · 알림 구독 · X 비용 · 유입)
+  const exportAll = async () => {
+    const b = $("exportBtn"), old = b.textContent;
+    b.disabled = true; b.textContent = "⏳ 만드는 중…";
+    try {
+      if (!window.XLSX) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
+      const e = await call("/tweet/export", {});
+      if (!e || !e.split) throw new Error(e && e.error || "워커가 아직 이 기능을 몰라요 (worker.js 배포 필요)");
+      const X = window.XLSX, wb = X.utils.book_new(), add = (name, rows) => X.utils.book_append_sheet(wb, X.utils.json_to_sheet(rows.length ? rows : [{ "": "기록 없음" }]), name);
+      const xd = (e.x && e.x.days) || {}, vis = Object.fromEntries(((e.visits && e.visits.days) || []).map((v) => [v.d, v])), sub = Object.fromEntries((e.subs || []).map((h) => [h.d, h.n]));
+      const COST = { post: 0.015, link: 0.2, rt: 0.015, me: 0.01, media: 0 };
+      const days = [...new Set([...e.devices.map((r) => r.day), ...Object.keys(xd), ...Object.keys(sub)])].sort();
+      const dv = Object.fromEntries(e.devices.map((r) => [r.day, r]));
+      add("일별 요약", days.map((d) => { const x = xd[d] || {}, w = x.w || {};
+        return { 날짜: d, "쓴 기기": dv[d]?.active ?? "", "새 기기": dv[d]?.fresh ?? "", 방문: vis[d]?.v ?? "", 페이지뷰: vis[d]?.pv ?? "", "알림 구독": sub[d] ?? "",
+          "X 읽기": x.reads ?? "", "X 글": w.post ?? "", "X 링크 글": w.link ?? "", "X 리트윗": w.rt ?? "",
+          "X 비용($)": x.reads != null || Object.keys(w).length ? +((x.reads || 0) * 0.005 + (x.users || 0) * 0.01 + Object.entries(w).reduce((s, [k, n]) => s + (COST[k] || 0) * n, 0)).toFixed(3) : "" }; }));
+      // 항목 × 날짜 (가로로 날짜)
+      const sd = [...new Set(e.split.map((r) => r.day))].sort(), byK = {};
+      for (const r of e.split) (byK[r.k] ||= {})[r.day] = r.n;
+      add("항목별 날짜표", Object.keys(byK).sort().map((k) => { const o = { 분류: k.includes(":") ? k.slice(0, k.indexOf(":")) : "", 항목: k, 합계: Object.values(byK[k]).reduce((a, n) => a + n, 0) }; for (const d of sd) o[d] = byK[k][d] || 0; return o; }));
+      add("원자료(날짜·항목·수)", e.split.map((r) => ({ 날짜: r.day, 항목: r.k, 수: r.n })));
+      add("놀이터 랭킹", (e.ranks || []).map((r) => ({ 게임: r.game, 주: r.week, 닉네임: r.nick || "(숨김)", 점수: r.score, 등록: r.at ? new Date(r.at + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ") : "" })));
+      add("공유 이미지", (e.shares || []).map((r) => ({ 날짜: r.d, 게임: String(r.g || "").split(/[/?#]/)[0], 수: r.n })));
+      add("알림 구독 이력", (e.subs || []).map((h) => ({ 날짜: h.d, 전체: h.n, ...Object.fromEntries(Object.entries(h.t || {}).map(([k, v]) => ["주제 " + k, v])), ...Object.fromEntries(Object.entries(h.l || {}).map(([k, v]) => ["언어 " + k, v])) })));
+      X.writeFile(wb, `soul-tracker-기록-${new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)}.xlsx`);
+      // 원본 그대로도 (나중에 다시 계산할 때)
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(e)], { type: "application/json" })); a.download = `soul-tracker-기록-${new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)}.json`; a.click();
+    } catch (err) { alert("파일을 못 만들었어요: " + (err && err.message || err)); }
+    b.disabled = false; b.textContent = old;
+  };
   const showStats = (s) => {
     lastStats = s;
     const TL = DAY ? `${+DAY.slice(5, 7)}/${+DAY.slice(8)}` : "오늘";
     $("dayBtn").hidden = false; $("dayBtn").onclick = () => dayTable(lastStats);
+    $("exportBtn").hidden = false; $("exportBtn").onclick = exportAll;
     try {
       // 날짜를 골랐으면 그날 구독자 수 (주제·언어 나눔은 날짜별 기록이 없어서 지금 기준)
       const h = s.history || [], hi = DAY && h.some((x) => x.d === DAY) ? h.findIndex((x) => x.d === DAY) : h.length - 1;
