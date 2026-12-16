@@ -239,6 +239,7 @@ def load_fan_files(cfg):
         "concerts": [{k: str(c[k]) for k in ("title", "date", "end", "city", "venue", "ticket", "open", "note", "url") if c.get(k)}
                      for c in info.get("concerts") or [] if isinstance(c, dict) and c.get("title") and c.get("date")],
         "albums": [{"title": str(a["title"]), "type": str(a.get("type") or ""), "date": str(a.get("date") or ""),
+                    "kind": str(a.get("kind") or ""), "cover": local_img(a.get("cover")),
                     "time": str(a.get("time") or ""), "tracks": [str(x) for x in a.get("tracks") or []],
                     "focus": [str(x) for x in a.get("focus") or []],
                     "note": str(a.get("note") or ""),

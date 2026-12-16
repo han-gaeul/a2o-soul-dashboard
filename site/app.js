@@ -2083,15 +2083,30 @@ if ("serviceWorker" in navigator) {
   else $("loreSec").remove();
   if ((info.albums || []).length) {
     for (const a of info.albums) {
-      $("albums").append(el("div", { class: "album" },
-        el("div", {}, el("b", {}, a.title), a.type ? el("span", { class: "muted" }, ` · ${tc(a.type)}`) : null),
-        a.date ? el("div", { class: "muted small" }, [a.date.replaceAll("-", "."), a.time].filter(Boolean).join(" ") + " KST") : null,
-        a.tracks.length ? el("ol", { class: "tracks" }, ...a.tracks.map((x) => el("li", {}, x,
-          (a.focus || []).some((f) => f.toLowerCase() === x.toLowerCase()) ? el("span", { class: "chip chip-on focus" }, t("focus_track")) : null))) : null,
-        a.note ? el("div", { class: "muted small" }, tc(a.note)) : null,
-        a.versions.length ? el("div", { class: "small" }, el("span", { class: "chip" }, t("album_versions")),
-          el("ul", { class: "versions" }, ...a.versions.map((x) => el("li", {}, tc(x))))) : null,
-        Object.keys(a.links).length ? el("div", { class: "links small" }, ...Object.entries(a.links).map(([k, u]) => ext(u, k))) : null));
+      const foc = a.tracks.filter((x) => (a.focus || []).some((f) => f.toLowerCase() === x.toLowerCase()));
+      const cover = (cls) => a.cover ? el("img", { class: `al-cover ${cls}`, src: a.cover, alt: a.title, loading: "lazy" }) : el("div", { class: `al-cover al-ph ${cls}`, "aria-hidden": "true" }, "♪");
+      const head = (cls) => el("div", { class: "al-head" }, cover(cls),
+        el("div", { class: "al-info" },
+          a.kind || a.type ? el("div", { class: "al-kind" }, a.kind ? `[${a.kind}]` : "", a.type ? el("span", { class: "muted" }, `${a.kind ? " " : ""}${tc(a.type)}`) : null) : null,
+          el("b", { class: "al-title" }, a.title),
+          el("div", { class: "al-artist" }, "A2O SOUL"),
+          foc.length ? el("div", { class: "al-focus" }, "▶ ", foc.join(" · ")) : null,
+          a.date ? el("div", { class: "muted small" }, [a.date.replaceAll("-", "."), a.time ? `${a.time} KST` : ""].filter(Boolean).join(" "), a.tracks.length ? el("span", { style: "white-space:nowrap" }, ` | ${t("al_tracks_n", { n: a.tracks.length })}`) : null) : null));
+      // 목록엔 커버·요약만, 누르면 창에 트랙·버전·링크
+      const card = el("button", { type: "button", class: "album" }, head(""));
+      card.addEventListener("click", () => {
+        const dlg = $("albumDialog");
+        $("alDlgTitle").textContent = a.title;
+        $("alDlgBody").replaceChildren(el("div", { class: "album album-detail" }, head("al-big"),
+          a.tracks.length ? el("ol", { class: "tracks" }, ...a.tracks.map((x) => el("li", {}, x,
+            foc.includes(x) ? el("span", { class: "chip chip-on focus" }, t("focus_track")) : null))) : null,
+          a.note ? el("div", { class: "muted small" }, tc(a.note)) : null,
+          a.versions.length ? el("div", { class: "small" }, el("span", { class: "chip" }, t("album_versions")),
+            el("ul", { class: "versions" }, ...a.versions.map((x) => el("li", {}, tc(x))))) : null,
+          Object.keys(a.links).length ? el("div", { class: "links small" }, ...Object.entries(a.links).map(([k, u]) => ext(u, k))) : null));
+        dlg.showModal();
+      });
+      $("albums").append(card);
     }
   } else {
     $("albumsSec").remove();

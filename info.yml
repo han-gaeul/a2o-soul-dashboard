@@ -10,6 +10,8 @@ lore:
 albums:
   - title: SUPERSTAR
     type: 데뷔 미니앨범
+    kind: EP
+    cover: img/albums/superstar_ep.webp   # 멜론 앨범 커버
     date: 2026-11-09
     time: "18:00"
     focus: [Superstar, Dancing in the Dark]   # 더블 타이틀
@@ -27,6 +29,8 @@ albums:
     links: { MV Dancing in the Dark: "https://youtu.be/JPJokqIoIJI", Mnet Plus Merch: "https://mnetplusmerch.com/product/list.html?cate_no=374" }
   - title: SUPERSTAR
     type: 선공개 싱글
+    kind: Single
+    cover: img/albums/superstar_ep.webp   # 미니앨범과 같은 커버
     date: 2026-10-13
     focus: [SUPERSTAR]
     tracks: [SUPERSTAR]
