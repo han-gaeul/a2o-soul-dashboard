@@ -1008,7 +1008,7 @@ h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 @media (prefers-color-scheme: dark) { .win-pill { background: linear-gradient(100deg, #3a2033, #2a2246); } }
 /* 하단 탭바·더보기 (휴대폰) */
 .tabbar { display: none; }
-.sheet .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 4px 0 8px; }
+.sheet .more-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 4px 0 8px; }
 .sheet .more-h { margin: 6px 2px 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .sheet .more-h ~ .more-h { margin-top: 10px; }
 .more-rows { display: grid; border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; margin-bottom: 8px; }
