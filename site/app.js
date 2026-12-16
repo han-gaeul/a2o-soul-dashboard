@@ -3446,11 +3446,17 @@ if ("serviceWorker" in navigator) {
   {
     const news = (data.info?.site_news || []).filter((x) => x && x.title && x.date);
     if (news.length) {
-      $("news").replaceChildren(...news.map((x) => el("li", {},
-        el("div", { class: "muted small" }, String(x.date).replace(/-/g, ".")),
-        el("b", {}, tc(x.title)),
-        x.body ? el("div", { class: "small" }, tc(x.body)) : null,
-        x.url ? el("div", { class: "small" }, ext(x.url, t("news_post"), " ↗")) : null)));
+      // 같은 날짜는 한 칸에 묶음 (공지 글 링크도 한 번만)
+      const byDay = new Map();
+      for (const x of news) { const d = String(x.date); if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(x); }
+      const post = (u) => el("div", { class: "small" }, ext(u, t("news_post"), " ↗"));
+      $("news").replaceChildren(...[...byDay].map(([d, xs]) => {
+        const us = [...new Set(xs.map((x) => x.url).filter(Boolean))], one = us.length === 1;  // 링크가 하나면 맨 아래 한 번, 여러 개면 소식마다
+        return el("li", {},
+          el("div", { class: "muted small" }, d.replace(/-/g, ".")),
+          ...xs.map((x) => el("div", { class: "news-item" }, el("b", {}, tc(x.title)), x.body ? el("div", { class: "small" }, tc(x.body)) : null, !one && x.url ? post(x.url) : null)),
+          one ? post(us[0]) : null);
+      }));
       $("newsSec").hidden = false;
     } else $("newsSec").remove();
   }
