@@ -1383,6 +1383,17 @@ async function tweets(req, env, url) {
     return json(req, { url: await gscConnectUrl(env, url.origin) });
   }
   if (p === "/tweet/disconnect") { await env.SUBS.delete("_twacct"); await env.SUBS.delete("_twuid"); return json(req, { ok: true }); }
+  if (p === "/tweet/export") {  // 📥 데이터 탭 기록 전부 (파일로 받기) — 사람 정보 없이 숫자만 (랭킹은 공개 닉네임만)
+    const q = (sql, ...a) => env.DB.prepare(sql).bind(...a).all().then((r) => r.results || []).catch(() => []);
+    const [devices, split, ranks, shares] = await Promise.all([
+      q("SELECT day, active, fresh FROM devices ORDER BY day"),
+      q("SELECT day, k, n FROM dev_split ORDER BY day, k"),
+      q("SELECT r.game, r.week, CASE WHEN u.hide = 1 THEN '' ELSE COALESCE(u.nick, r.nick, '') END AS nick, r.score, r.at FROM ranks r LEFT JOIN rank_users u ON u.uid = substr(r.who, 3) WHERE r.who LIKE 'u:%' ORDER BY r.game, r.week, r.score"),
+      q("SELECT substr(url, instr(url, '#play/') + 6) AS g, date(at / 1000 + 32400, 'unixepoch') AS d, COUNT(*) AS n FROM share_img GROUP BY g, d ORDER BY d"),
+    ]);
+    return json(req, { at: Date.now(), devices, split, ranks, shares,
+      subs: (await env.SUBS.get("_substats", "json")) || [], x: (await env.SUBS.get("_xstat", "json")) || null, visits: await siteVisits(env) });
+  }
   if (p === "/tweet/stats") {  // 알림 구독자 수 (관리 비밀번호로만) — 사람 정보 없이 숫자만
     const topics = {}, langs = {};
     let total = 0, cursor;
