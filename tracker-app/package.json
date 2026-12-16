@@ -1,0 +1,20 @@
+{
+  "name": "soultracker-app",
+  "private": true,
+  "description": "SOUL Tracker 앱 (Capacitor, iOS·Android) — 화면은 a2osoul-tracker.com 을 그대로 띄우고, 알림은 앱 푸시(APNs·FCM)",
+  "scripts": {
+    "sync": "cap sync",
+    "assets": "capacitor-assets generate --ios --android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/ios": "9.2.0",
+    "@capacitor/push-notifications": "9.0.0",
+    "@capacitor/haptics": "9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "@capacitor/assets": "4.0.0"
+  }
+}

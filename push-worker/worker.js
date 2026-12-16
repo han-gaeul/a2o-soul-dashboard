@@ -51,7 +51,9 @@ async function chartsBody(env) {
 }
 // 구독 정보를 키 메타데이터(1KB까지)에도 넣어 두면 /subs에서 목록만 읽고 끝 (구독자 수만큼 읽기 안 함)
 function subMeta(v) {
-  const m = { e: v.sub.endpoint, p: v.sub.keys.p256dh, a: v.sub.keys.auth, t: v.topics, l: v.lang, at: v.at, ...(v.bias ? { b: v.bias } : {}) };
+  const m = v.native  // 앱 푸시(APNs·FCM): n = ios|android, k = 기기 토큰
+    ? { n: v.native.p, k: v.native.t, t: v.topics, l: v.lang, at: v.at, ...(v.bias ? { b: v.bias } : {}) }
+    : { e: v.sub.endpoint, p: v.sub.keys.p256dh, a: v.sub.keys.auth, t: v.topics, l: v.lang, at: v.at, ...(v.bias ? { b: v.bias } : {}) };
   return JSON.stringify(m).length <= 1000 ? m : undefined;
 }
 const json = (req, body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...cors(req) } });
@@ -1442,10 +1444,10 @@ async function tweets(req, env, url) {
       const page = await env.SUBS.list({ cursor });
       const keys = page.keys.filter((k) => !k.name.startsWith("_"));
       // 메타데이터 없는 옛 구독만 한꺼번에 읽기 (하나씩 읽으면 느림)
-      const old = await Promise.all(keys.map((k) => (k.metadata && k.metadata.e) ? null : env.SUBS.get(k.name, "json")));
+      const old = await Promise.all(keys.map((k) => (k.metadata && (k.metadata.e || k.metadata.k)) ? null : env.SUBS.get(k.name, "json")));
       for (let i = 0; i < keys.length; i++) {
         let m = keys[i].metadata;
-        if (!(m && m.e)) { const v = old[i]; if (!v) continue; m = { t: v.topics, l: v.lang }; }
+        if (!(m && (m.e || m.k))) { const v = old[i]; if (!v) continue; m = { t: v.topics, l: v.lang }; }
         total++;
         for (const t of m.t || []) topics[t] = (topics[t] || 0) + 1;
         langs[m.l || "?"] = (langs[m.l || "?"] || 0) + 1;
@@ -1727,13 +1729,15 @@ export default {
     if (req.method === "POST" && url.pathname === "/subscribe") {
       const body = await req.json().catch(() => null);
       const sub = body && body.sub;
-      if (!sub || typeof sub.endpoint !== "string" || !sub.endpoint.startsWith("https://") || sub.endpoint.length > 1000
-          || !sub.keys || typeof sub.keys.p256dh !== "string" || typeof sub.keys.auth !== "string") {
+      // 앱(SOUL Tracker iOS·Android)은 웹 푸시 대신 기기 토큰: {native: {p: "ios"|"android", t: 토큰}}
+      const nat = body && body.native && ["ios", "android"].includes(body.native.p) && typeof body.native.t === "string" && /^[\w:.-]{20,400}$/.test(body.native.t) ? { p: body.native.p, t: body.native.t } : null;
+      if (!nat && (!sub || typeof sub.endpoint !== "string" || !sub.endpoint.startsWith("https://") || sub.endpoint.length > 1000
+          || !sub.keys || typeof sub.keys.p256dh !== "string" || typeof sub.keys.auth !== "string")) {
         return json(req, { error: "bad subscription" }, 400);
       }
       let topics = (Array.isArray(body.topics) ? body.topics : TOPICS).filter((t) => TOPICS.includes(t));
       let lang = LANGS.includes(body.lang) ? body.lang : "en";
-      const id = await idOf(sub.endpoint);
+      const id = await idOf(nat ? "native:" + nat.t : sub.endpoint);
       // 트윗 초안 알림(tweet): tweet.html에서 관리 비밀번호가 맞을 때만 켜짐. 기존 알림 주제는 그대로 두고 더하기만,
       // 사이트에서 알림 주제를 바꿀 때도 유지 (tweetOff로만 끔)
       const prev = await env.SUBS.get(id, "json");
@@ -1748,17 +1752,18 @@ export default {
       } else if (prev && (prev.topics || []).includes("tweet")) topics.push("tweet");
       // 최애(bias): 포카 알림을 최애 카드만 받게 — 사이트에서 최애를 바꾸면 다시 보냄. 안 보낸 요청(트윗 페이지 등)은 예전 값 유지
       const bias = typeof body.bias === "string" ? (/^[A-Z][A-Z0-9-]{0,15}$/.test(body.bias) ? body.bias : "") : (prev && prev.bias) || "";
-      const val = { sub: { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } }, topics, lang, at: Date.now(), ...(bias ? { bias } : {}) };
+      const val = { ...(nat ? { native: nat } : { sub: { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } } }), topics, lang, at: Date.now(), ...(bias ? { bias } : {}) };
       await env.SUBS.put(id, JSON.stringify(val), { metadata: subMeta(val) });
-      if (!prev) await subEvent(env, "add", 1, null, ["vote", "todo", "show", "bias", "direct"].includes(body.src) ? body.src : "direct");
+      if (!prev) await subEvent(env, "add", 1, null, nat ? "app" : ["vote", "todo", "show", "bias", "direct"].includes(body.src) ? body.src : "direct");
       else if (JSON.stringify([...(prev.topics || [])].sort()) !== JSON.stringify([...topics].sort()) || prev.lang !== lang) await subEvent(env, "chg");
       return json(req, { ok: true, id });
     }
 
     if (req.method === "POST" && url.pathname === "/unsubscribe") {
       const body = await req.json().catch(() => null);
-      if (body && typeof body.endpoint === "string") {
-        const id = await idOf(body.endpoint);
+      const nat = body && body.native && typeof body.native.t === "string" ? body.native.t : null;
+      if (body && (typeof body.endpoint === "string" || nat)) {
+        const id = await idOf(nat ? "native:" + nat : body.endpoint);
         if (await env.SUBS.get(id)) { await env.SUBS.delete(id); await subEvent(env, "del"); }
       }
       return json(req, { ok: true });
@@ -1815,6 +1820,7 @@ export default {
           if (k.name.startsWith("_")) continue; // 내부용 키
           const m = k.metadata;
           if (m && m.e) { out.push({ id: k.name, sub: { endpoint: m.e, keys: { p256dh: m.p, auth: m.a } }, topics: m.t, lang: m.l, at: m.at, bias: m.b || "" }); continue; }
+          if (m && m.k) { out.push({ id: k.name, native: { p: m.n, t: m.k }, topics: m.t, lang: m.l, at: m.at, bias: m.b || "" }); continue; }
           const v = await env.SUBS.get(k.name, "json");  // 예전 구독 — 한 번에 100개까지 메타데이터로 옮김
           if (!v) continue;
           out.push({ id: k.name, ...v });
@@ -1832,6 +1838,7 @@ export default {
       const det = [];  // 만료된 구독이 어떤 거였는지: 브라우저 종류(푸시 서버)·언어·주제 수·구독한 지 며칠 — 주소·키는 안 남김
       for (const id of (body.ids || []).slice(0, 500)) if (/^[0-9a-f]{32}$/.test(id)) {
         const v = await env.SUBS.get(id, "json").catch(() => null);
+        if (v && v.native) det.push({ b: "app-" + v.native.p, l: v.lang || "", n: (v.topics || []).length, d: v.at ? Math.floor((Date.now() - v.at) / 864e5) : null });
         if (v && v.sub) {
           const host = (() => { try { return new URL(v.sub.endpoint).host; } catch (_) { return ""; } })();
           const b = /apple\.com$/.test(host) ? "apple" : /googleapis\.com$/.test(host) ? "fcm" : /mozilla/.test(host) ? "firefox" : /windows\.com$/.test(host) ? "edge" : host.slice(0, 30);
