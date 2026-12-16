@@ -53,6 +53,12 @@
   document.querySelectorAll("[data-pl]").forEach((n) => { n.textContent = t(n.dataset.pl); });
 
   // 기기 수·이벤트 세기 (사이트와 같은 방식 — 기기마다 하루 한 번, 날짜별 합계만)
+  // 💜 친밀도: 놀이터 한 판 끝낼 때마다 (하루 10판까지) — 사이트 '나와의 친밀도'가 읽음
+  const affPlay = () => {
+    const d = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date()), o = store.get("aff_play", {});
+    o[d] = Math.min((o[d] || 0) + 1, 10);
+    store.set("aff_play", Object.fromEntries(Object.entries(o).sort().slice(-400)));
+  };
   const ev = (k) => {
     try {
       if (!/a2osoul-tracker\.com$/.test(location.hostname) || localStorage.getItem("no_stat") === "1") return;
@@ -177,7 +183,7 @@
     };
     const finish = () => {
       const tt = elapsed();
-      ev("act:play.typing_done_" + mode); if (blind) ev("act:play.typing_blind");
+      ev("act:play.typing_done_" + mode); affPlay(); if (blind) ev("act:play.typing_blind");
       clearInterval(timer); timer = null;
       $("tyBar").style.width = "100%";
       $("tyPlay").hidden = true;
@@ -878,7 +884,7 @@
       ev("act:play.zoom_start"); next();
     };
     const finish = () => {
-      $("zmPlay").hidden = true; ev("act:play.zoom_done");
+      $("zmPlay").hidden = true; ev("act:play.zoom_done"); affPlay();
       const best = store.get("zm_best", 0), isNew = score > best;
       if (isNew) store.set("zm_best", score);
       result($("zmRes"), { big: String(score), unit: t("g_pts"), isNew: isNew && score > 0, bestLine: t("g_best", { n: Math.max(best, score) }),
@@ -951,7 +957,7 @@
       }
     };
     const finish = () => {
-      clearInterval(timer); timer = null; ev("act:play.match_" + lv + "_done");
+      clearInterval(timer); timer = null; ev("act:play.match_" + lv + "_done"); affPlay();
       const s = Math.round((Date.now() - t0) / 1000), all = store.get("mt_best", {}), b = all[lv];
       const isNew = !b || moves < b.m || (moves === b.m && s < b.s);
       if (isNew) { all[lv] = { m: moves, s }; store.set("mt_best", all); }
@@ -1054,7 +1060,7 @@
       ev("act:play.quiz_start"); next();
     };
     const finish = () => {
-      $("qzPlay").hidden = true; ev("act:play.quiz_done");
+      $("qzPlay").hidden = true; ev("act:play.quiz_done"); affPlay();
       const best = store.get("qz_best", 0), isNew = hits > best;
       if (isNew) store.set("qz_best", hits);
       result($("qzRes"), { big: `${hits}/${qs.length}`, unit: t("ty_hit"), isNew: isNew && hits > 0, bestLine: t("qz_best", { n: Math.max(best, hits) }), again: start,
@@ -1118,7 +1124,7 @@
       const isNew = pack.map((c) => !col[c.src]);
       pack.forEach((c) => { col[c.src] = (col[c.src] || 0) + 1; });
       store.set("gc_col", col);
-      ev("act:play.gacha_open");
+      ev("act:play.gacha_open"); affPlay();
       { const u = store.get("gc_day", {}); if (u.n >= 2) ev("act:play.gacha_open" + Math.min(u.n, PER_DAY)); }  // 그날 2·3번째 팩
       { const have = all.filter((p) => col[p.src]).length, r = have / all.length;  // 도감 얼마나 채웠나 (그날 마지막 상태 기준은 아님 — 구간마다 한 번)
         ev("act:play.gc_have_" + (r >= 1 ? "100" : r >= 0.75 ? "75" : r >= 0.5 ? "50" : r >= 0.25 ? "25" : r >= 0.1 ? "10" : "0")); }

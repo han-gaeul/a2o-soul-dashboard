@@ -213,6 +213,11 @@ if ("serviceWorker" in navigator) {
   const stSlug = (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
   const stHash = (x) => { let h = 5381; for (const c of String(x)) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
   window.__stEv = (k) => ev("act:" + k);
+  // 💜 친밀도 기록 (이 기기): 방문한 날 · 투표 링크(투표마다 하루 한 번)
+  const aff = pref.get("aff", {});
+  aff.days = [...new Set([...(aff.days || []), todayKst])].sort().slice(-400);
+  aff.votes = aff.votes || [];
+  pref.set("aff", aff);
   document.addEventListener("click", (e) => {  // 바깥 링크: 사이트 이름(도메인)만
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
@@ -223,7 +228,11 @@ if ("serviceWorker" in navigator) {
       if (/^google\./.test(h) && u.pathname.startsWith("/maps")) h = "google.maps";
       ev("out:" + h.slice(0, 40));
       // 투표 링크면 어느 투표인지, 직캠이면 어느 멤버인지도 (어디서 눌렀든)
-      if (data && (data.votes || []).some((v) => v.url && v.url === a.href)) ev("act:vote." + stHash(a.href));
+      if (data && (data.votes || []).some((v) => v.url && v.url === a.href)) {
+        ev("act:vote." + stHash(a.href));
+        const k = todayKst + "|" + stHash(a.href), o = pref.get("aff", {});
+        o.votes = [...new Set([...(o.votes || []), k])].slice(-1000); pref.set("aff", o);
+      }
       const yid = /youtube\.com|youtu\.be/.test(h) ? (u.searchParams.get("v") || (h === "youtu.be" ? u.pathname.slice(1) : "")) : "";
       const cam = yid && data && (data.videos || []).find((v) => v.id === yid && v.member && v.category === "fancam");
       if (cam) ev("act:cam." + stSlug(cam.member));
@@ -3260,6 +3269,64 @@ if ("serviceWorker" in navigator) {
   }
   if (allFancams.length) { pickFancam(); $("pickBtn").addEventListener("click", pickFancam); }
   else $("pickSec").remove();
+
+  // ---------- 💜 나와의 친밀도 (멤버 탭 맨 위) — 이 기기에서 한 활동으로 점수 ----------
+  {
+    const PT = { days: 10, seen: 2, fav: 3, pc: 5, vote: 5, play: 3 };
+    const LV = [0, 50, 150, 300, 500, 800, 1200, 1700, 2300, 3000];
+    const calc = () => {
+      const a = pref.get("aff", {}), days = a.days || [];
+      let streak = 0;
+      for (let d = new Date(`${todayKst}T12:00:00Z`); days.includes(d.toISOString().slice(0, 10)); d = new Date(d - 864e5)) streak += 1;
+      const playN = Object.values((() => { try { return JSON.parse(localStorage.getItem("aff_play") || "{}"); } catch (_) { return {}; } })()).reduce((x, y) => x + (+y || 0), 0);
+      let have = [];
+      try { have = JSON.parse(localStorage.getItem("pc_have") || "[]"); } catch (_) {}
+      const favs = pref.get("fav", []);
+      const cnt = { days: days.length, seen: seen.size, fav: favs.length, pc: have.length, vote: (a.votes || []).length, play: playN };
+      const score = Object.entries(cnt).reduce((s, [k, n]) => s + n * PT[k], 0);
+      let lv = 1;
+      LV.forEach((x, i) => { if (score >= x) lv = i + 1; });
+      // 멤버별: 본 영상 2 · 찜 3 · 가진 포카 5
+      const vmem = new Map((data.videos || []).filter((v) => v.member).map((v) => [v.id, v.member]));
+      for (const m of data.members) for (const v of [...(m.fancams || []), ...(m.predebut || [])]) if (v && v.id && !vmem.has(v.id)) vmem.set(v.id, m.name);
+      const mem = {};
+      const add = (m, n) => { if (m) mem[m] = (mem[m] || 0) + n; };
+      for (const id of seen) add(vmem.get(id), 2);
+      for (const id of favs) add(vmem.get(id), 3);
+      for (const h of have) add(String(h).split("|").pop(), 5);
+      return { cnt, score, lv, streak, next: LV[lv], cur: LV[lv - 1], mem: Object.entries(mem).filter(([m]) => data.members.some((x) => x.name === m)).sort((x, y) => y[1] - x[1]) };
+    };
+    const bar = (p) => el("div", { class: "aff-bar" }, el("i", { style: `width:${Math.max(3, Math.min(100, p))}%` }));
+    const card = el("button", { type: "button", class: "card aff-card", id: "affCard" });
+    const draw = () => {
+      const r = calc(), p = r.next ? ((r.score - r.cur) / (r.next - r.cur)) * 100 : 100;
+      card.replaceChildren(
+        el("span", { class: "aff-emo", "aria-hidden": "true" }, "💜"),
+        el("span", { class: "aff-mid" },
+          el("span", { class: "aff-top" }, el("b", {}, t("aff_title")), el("span", { class: "aff-lv" }, `Lv.${r.lv}`), el("span", { class: "muted small" }, t("aff_pts", { n: fmt(r.score) }))),
+          bar(p),
+          el("span", { class: "muted small" }, r.next ? t("aff_next", { n: fmt(r.next - r.score) }) : t("aff_max"))),
+        el("span", { class: "aff-go" }, t("aff_more"), " ›"));
+    };
+    card.addEventListener("click", () => {
+      const r = calc(), dlg = $("affDialog");
+      const ROWS = [["days", "📅"], ["seen", "✓"], ["fav", "💜"], ["pc", "🃏"], ["vote", "🗳"], ["play", "🎮"]];
+      const top = r.mem.slice(0, 5), mx = top.length ? top[0][1] : 1, bias = pref.get("bias", "");
+      $("affDlgBody").replaceChildren(
+        el("div", { class: "aff-big" }, el("b", {}, `Lv.${r.lv}`), el("span", {}, t("aff_pts", { n: fmt(r.score) })),
+          bar(r.next ? ((r.score - r.cur) / (r.next - r.cur)) * 100 : 100),
+          el("span", { class: "muted small" }, r.next ? t("aff_next", { n: fmt(r.next - r.score) }) : t("aff_max"), r.streak > 1 ? ` · 🔥 ${t("aff_streak", { n: r.streak })}` : "")),
+        el("table", { class: "aff-t" }, ...ROWS.map(([k, ic]) => el("tr", {}, el("td", {}, `${ic} ${t("aff_" + k)}`), el("td", {}, fmt(r.cnt[k])), el("td", { class: "muted" }, `× ${PT[k]}`), el("td", {}, el("b", {}, fmt(r.cnt[k] * PT[k])))))),
+        el("h3", { class: "sub-h" }, t("aff_mem")),
+        top.length ? el("div", { class: "aff-mem" }, ...top.map(([m, n]) => el("div", { class: `aff-mrow${m === bias ? " on" : ""}` }, el("span", {}, m), bar((n / mx) * 100), el("span", { class: "muted small" }, fmt(n)))))
+          : el("p", { class: "muted small" }, t("aff_mem_none")),
+        el("p", { class: "note small" }, t("aff_note")));
+      dlg.showModal();
+    });
+    draw();
+    document.querySelector('[data-tab="members"]')?.prepend(card);
+    window.addEventListener("storage", draw);
+  }
 
   // ---------- 📢 트래커 소식 (🆕 업데이트 탭, info.yml site_news) ----------
   {
