@@ -5676,11 +5676,13 @@
  "info": {
   "albums": [
    {
+    "cover": "img/albums/superstar_ep.webp",
     "date": "2026-11-09",
     "focus": [
      "Superstar",
      "Dancing in the Dark"
     ],
+    "kind": "EP",
     "links": {
      "MV Dancing in the Dark": "https://youtu.be/JPJokqIoIJI",
      "Mnet Plus Merch": "https://mnetplusmerch.com/product/list.html?cate_no=374"
@@ -5703,10 +5705,12 @@
     ]
    },
    {
+    "cover": "img/albums/superstar_ep.webp",
     "date": "2026-10-13",
     "focus": [
      "SUPERSTAR"
     ],
+    "kind": "Single",
     "links": {
      "MV": "https://youtu.be/IAURqrShEUQ"
     },
