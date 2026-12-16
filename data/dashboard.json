@@ -5985,6 +5985,11 @@
   "records": [],
   "scheduled_tweets": [
    {
+    "at": "2026-12-16 21:00",
+    "image": "img/tw/notice_2026-12-16b.jpg",
+    "text": "📢 SOUL Tracker 업데이트\n\n🃏 새 포토카드 알림: 최애 카드는 바로, 아니면 저녁 7시에\n💜 친밀도가 최애 칸으로: 가장 친한 멤버·레벨업 알림\n🎮 놀이터 게임·영상 +5점\n🃏 팬싸 포카 38장 추가\n\n📍 프로필 링크 → 🔔 알림\n\n#A2OSOUL #A2O_SOUL #에이투오소울 #에투소\n"
+   },
+   {
     "at": "2026-12-18 11:00",
     "text": "🏆 에투소가 2026 한터뮤직어워즈 신인상 후보에 올랐어요! 지금 1차 투표 시작 🗳\n\n1차 12/18 11:00 ~ 12/30 23:59\n2차 12/31 11:00 ~ 1/14 23:59\n📱 후즈팬·엠넷플러스·쿠궁 (세 곳 1:1:1 반영)\n\n📍 프로필 링크 → 💜 응원 탭 → 🗳 투표\n\n#A2OSOUL #A2O_SOUL #에이투오소울 #에투소\n"
    }
@@ -6116,12 +6121,61 @@
   ],
   "site_news": [
    {
+    "body": "알림에서 '새 포토카드'를 켜면 최애 카드가 들어올 때 바로, 최애가 없으면 그날 들어온 카드를 저녁 7시에 모아서 알려 줘요",
+    "date": "2026-12-16",
+    "detail": [
+     [
+      "🔔 켜는 법",
+      "화면 위 🔔 알림 → '🃏 새 포토카드' 체크 → 저장"
+     ],
+     [
+      "⭐ 최애가 있으면",
+      "최애 멤버 카드가 새로 들어오면 바로 알려 줘요"
+     ],
+     [
+      "🕖 최애가 없으면",
+      "그날 들어온 카드를 모아 저녁 7시에 한 번 알려 줘요"
+     ]
+    ],
+    "go": "#pc",
+    "image": "img/news/2026-12-16b.webp",
+    "title": "🃏 새 포토카드 알림"
+   },
+   {
+    "body": "한눈에 탭 최애 칸에서 레벨과 가장 친한 멤버를 보고, 레벨이 오르면 바로 공유할 수 있어요",
+    "date": "2026-12-16",
+    "detail": [
+     [
+      "📊 점수 매기는 법",
+      "방문한 날 2점 · 본 영상 5점 · 찜 3점 · 가진 포카 5점 · 투표 링크 5점 · 놀이터 게임 5점 — Lv.1부터 Lv.10까지 올라가요"
+     ],
+     [
+      "💜 가장 친한 멤버",
+      "그 멤버 영상을 보고 찜하고 포카를 체크할수록 올라가요 — 공유 카드에도 크게 나와요"
+     ],
+     [
+      "🎉 레벨업 알림",
+      "레벨이 오르면 화면 아래에 알림이 떠요 — 놀이터 게임을 끝내도 +5점 알림"
+     ]
+    ],
+    "go": "#overview",
+    "image": "img/news/2026-12-16b.webp",
+    "title": "💜 친밀도가 최애 칸으로"
+   },
+   {
+    "body": "점프업 2차, Mnet 2·3차, 위드뮤 1차 팬싸 포카를 채웠어요 (PC에서는 7장·8장 두 줄로 보여요)",
+    "date": "2026-12-16",
+    "detail": [],
+    "go": "#pc",
+    "title": "🃏 팬싸 포카 38장 추가"
+   },
+   {
     "body": "멤버 탭 맨 위에서 내 활동으로 쌓인 레벨과 멤버별 친밀도를 보고, 결과 카드로 공유할 수 있어요",
     "date": "2026-12-16",
     "detail": [
      [
       "📊 점수 매기는 법",
-      "방문한 날 10점 · 본 영상 2점 · 찜 3점 · 가진 포카 5점 · 투표 링크 5점 · 놀이터 게임 3점 — Lv.1부터 Lv.10까지 올라가요"
+      "방문한 날 2점 · 본 영상 5점 · 찜 3점 · 가진 포카 5점 · 투표 링크 5점 · 놀이터 게임 5점 — Lv.1부터 Lv.10까지 올라가요"
      ],
      [
       "👥 멤버별 친밀도",
@@ -22615,6 +22669,16 @@
    "th": "✨ใครคือนางฟ้ารีวิวที่ถือถุงนำโชคแล้วรีแอคชั่นสุดปัง?!✨",
    "zh": "✨拿着福袋、反应超炸的测评小精灵是谁？！✨"
   },
+  "⭐ 최애가 있으면": {
+   "en": "⭐ If you picked a bias",
+   "es": "⭐ Si elegiste bias",
+   "fil": "⭐ Kung may bias ka",
+   "id": "⭐ Kalau sudah pilih bias",
+   "ja": "⭐ 推しを選んでいたら",
+   "pt": "⭐ Se escolheu um bias",
+   "th": "⭐ ถ้าเลือกเมนแล้ว",
+   "zh": "⭐ 选了本命"
+  },
   "가볍고 정확한 춤선": {
    "en": "Light, precise dance lines",
    "es": "Líneas de baile ligeras y precisas",
@@ -22907,6 +22971,16 @@
    "th": "สินค้า·อัลบั้ม",
    "zh": "周边·专辑"
   },
+  "그 멤버 영상을 보고 찜하고 포카를 체크할수록 올라가요 — 공유 카드에도 크게 나와요": {
+   "en": "Goes up as you watch and save their videos and check their cards — shown big on your share card",
+   "es": "Sube al ver y guardar sus videos y marcar sus cartas — aparece en grande en tu tarjeta",
+   "fil": "Tumataas habang pinapanood, sine-save at chine-check mo ang cards niya — malaki rin sa share card",
+   "id": "Naik saat menonton, menyimpan video, dan mencentang kartunya — tampil besar di kartu bagikan",
+   "ja": "そのメンバーの動画を見てお気に入りし、トレカをチェックするほど上がります — シェアカードにも大きく表示",
+   "pt": "Sobe ao ver e salvar os vídeos e marcar as cartas — aparece grande no card de compartilhar",
+   "th": "ยิ่งดูวิดีโอ บันทึก และติ๊กการ์ดของเมมเบอร์นั้นยิ่งสูงขึ้น — แสดงใหญ่ในการ์ดแชร์ด้วย",
+   "zh": "看该成员的视频、收藏、勾选小卡越多越高 — 分享卡上也会大大显示"
+  },
   "그 멤버 영상을 보고 찜하고, 포카를 체크할수록 올라가요": {
    "en": "Goes up as you watch and save that member's videos and check their photocards",
    "es": "Sube al ver y guardar videos de ese miembro y marcar sus photocards",
@@ -22916,6 +22990,16 @@
    "pt": "Sobe quando você assiste e salva vídeos desse membro e marca os photocards",
    "th": "ยิ่งดูและบันทึกวิดีโอของเมมเบอร์คนนั้น และติ๊กโฟโต้การ์ด ก็ยิ่งเพิ่มขึ้น",
    "zh": "越常看、收藏该成员视频并勾选小卡，就越高"
+  },
+  "그날 들어온 카드를 모아 저녁 7시에 한 번 알려 줘요": {
+   "en": "One roundup of the day's new cards at 7pm (KST)",
+   "es": "Un resumen de las cartas del día a las 19:00 KST",
+   "fil": "Isang buod ng mga bagong card tuwing 7pm KST",
+   "id": "Satu rangkuman kartu baru hari itu jam 19:00 KST",
+   "ja": "その日入ったカードをまとめて19時（KST）に1回お知らせ",
+   "pt": "Um resumo das cartas do dia às 19h KST",
+   "th": "สรุปการ์ดใหม่ของวันครั้งเดียวตอน 19:00 KST",
+   "zh": "每天19点（KST）汇总当天新卡通知一次"
   },
   "그냥 좋아서": {
    "en": "Just because I love it",
@@ -23316,6 +23400,16 @@
    "pt": "Lucky draw",
    "th": "ลัคกี้ดรอว์",
    "zh": "幸运抽奖"
+  },
+  "레벨이 오르면 화면 아래에 알림이 떠요 — 놀이터 게임을 끝내도 +5점 알림": {
+   "en": "A pop-up appears at the bottom when you level up — finishing a playground game shows +5 too",
+   "es": "Aparece un aviso abajo al subir de nivel — al terminar un juego también ves +5",
+   "fil": "May lalabas na alerto sa ibaba pag nag-level up — pati +5 pag natapos ang laro",
+   "id": "Muncul notifikasi di bawah saat naik level — selesai main game juga muncul +5",
+   "ja": "レベルが上がると画面下に通知 — あそび場のゲームを終えても+5点通知",
+   "pt": "Aparece um aviso embaixo ao subir de nível — terminar um jogo também mostra +5",
+   "th": "เลเวลขึ้นจะมีแจ้งเตือนด้านล่าง — เล่นเกมจบก็มีแจ้ง +5",
+   "zh": "升级时页面下方会弹出提醒 — 玩完游乐场游戏也会显示+5分"
   },
   "레전드 무대 투표 · 결과는 다음 음악중심 방송에서": {
    "en": "Legend stage vote · results on next week's Show! Music Core",
@@ -23735,6 +23829,16 @@
    "pt": "Dia de visita 10 · vídeo visto 2 · salvo 3 · photocard 5 · link de votação 5 · jogo 3 — do Lv.1 ao Lv.10",
    "th": "เข้าเว็บ 10 · ดูวิดีโอ 2 · บันทึก 3 · โฟโต้การ์ด 5 · ลิงก์โหวต 5 · เกม 3 — จาก Lv.1 ถึง Lv.10",
    "zh": "访问一天10分 · 看过视频2分 · 收藏3分 · 拥有小卡5分 · 投票链接5分 · 游乐场游戏3分 — 从Lv.1升到Lv.10"
+  },
+  "방문한 날 2점 · 본 영상 5점 · 찜 3점 · 가진 포카 5점 · 투표 링크 5점 · 놀이터 게임 5점 — Lv.1부터 Lv.10까지 올라가요": {
+   "en": "Day visited 2 · video watched 5 · saved 3 · photocard owned 5 · vote link 5 · playground game 5 — from Lv.1 up to Lv.10",
+   "es": "Día de visita 2 · video visto 5 · guardado 3 · photocard 5 · enlace de votación 5 · juego 5 — de Lv.1 a Lv.10",
+   "fil": "Araw na bumisita 2 · napanood 5 · na-save 3 · photocard 5 · vote link 5 · laro 5 — mula Lv.1 hanggang Lv.10",
+   "id": "Hari berkunjung 2 · video ditonton 5 · disimpan 3 · photocard 5 · link voting 5 · game 5 — dari Lv.1 sampai Lv.10",
+   "ja": "訪問日2点・見た動画5点・お気に入り3点・持っているトレカ5点・投票リンク5点・あそび場ゲーム5点 — Lv.1からLv.10まで",
+   "pt": "Dia de visita 2 · vídeo visto 5 · salvo 3 · photocard 5 · link de votação 5 · jogo 5 — do Lv.1 ao Lv.10",
+   "th": "เข้าเว็บ 2 · ดูวิดีโอ 5 · บันทึก 3 · โฟโต้การ์ด 5 · ลิงก์โหวต 5 · เกม 5 — จาก Lv.1 ถึง Lv.10",
+   "zh": "访问一天2分 · 看过视频5分 · 收藏3分 · 拥有小卡5分 · 投票链接5分 · 游乐场游戏5分 — 从Lv.1升到Lv.10"
   },
   "방송": {
    "en": "Music shows",
@@ -24576,6 +24680,16 @@
    "th": "iPhone เล่นหลายแอปเพลงพร้อมกันไม่ได้ — ใช้หนึ่งแอปบนมือถือ ที่เหลือบน PC หรือเว็บ",
    "zh": "iPhone无法同时播放多个音乐应用 — 手机放一个，其余用电脑或网页"
   },
+  "알림에서 '새 포토카드'를 켜면 최애 카드가 들어올 때 바로, 최애가 없으면 그날 들어온 카드를 저녁 7시에 모아서 알려 줘요": {
+   "en": "Turn on 'New photocards' in alerts: you'll hear right away when your bias gets a new card, or get a 7pm (KST) roundup of the day's new cards if you haven't picked one",
+   "es": "Activa 'Photocards nuevas' en los avisos: te avisamos al instante cuando tu bias tenga una carta nueva, o con un resumen a las 19:00 KST si no elegiste bias",
+   "fil": "I-on ang 'Bagong photocard' sa alerts: agad kang aabisuhan kapag may bagong card ang bias mo, o buod ng araw tuwing 7pm KST kung wala kang bias",
+   "id": "Nyalakan 'Photocard baru' di notifikasi: langsung dikabari saat bias kamu punya kartu baru, atau rangkuman jam 19:00 KST kalau belum memilih bias",
+   "ja": "通知で「新しいトレカ」をオンにすると、推しのカードが入ったらすぐ、推しを選んでいなければその日の新カードを19時（KST）にまとめてお知らせします",
+   "pt": "Ative 'Photocards novas' nos alertas: avisamos na hora quando seu bias ganhar carta nova, ou um resumo às 19h KST se você não escolheu bias",
+   "th": "เปิด 'โฟโต้การ์ดใหม่' ในการแจ้งเตือน: มีการ์ดใหม่ของเมนจะแจ้งทันที ถ้ายังไม่เลือกเมนจะสรุปการ์ดใหม่ของวันตอน 19:00 KST",
+   "zh": "在提醒里打开“新小卡”：本命有新卡时马上通知；没选本命的话，每天19点（KST）汇总当天的新卡"
+  },
   "알림을 허용하고 a2osoulstation을 팔로우하면 방송 시작 때 알림이 와요": {
    "en": "Allow notifications and follow a2osoulstation to get notified when they go on air",
    "es": "Activa las notificaciones y sigue a a2osoulstation para enterarte cuando salgan al aire",
@@ -25398,6 +25512,16 @@
    "th": "Jumpup",
    "zh": "Jumpup"
   },
+  "점프업 2차, Mnet 2·3차, 위드뮤 1차 팬싸 포카를 채웠어요 (PC에서는 7장·8장 두 줄로 보여요)": {
+   "en": "Filled in Jumpup round 2, Mnet rounds 2–3 and Withmuu round 1 fansign cards (on PC, sets show in rows of 7 and 8)",
+   "es": "Completamos las cartas de fansign de Jumpup 2, Mnet 2–3 y Withmuu 1 (en PC se ven en filas de 7 y 8)",
+   "fil": "Kinumpleto ang fansign cards ng Jumpup round 2, Mnet round 2–3 at Withmuu round 1 (sa PC, 7 at 8 kada hanay)",
+   "id": "Melengkapi kartu fansign Jumpup ke-2, Mnet ke-2–3, dan Withmuu ke-1 (di PC tampil 7 dan 8 per baris)",
+   "ja": "Jumpup 2次・Mnet 2・3次・Withmuu 1次のサイン会トレカを追加（PCでは7枚・8枚の2段で表示）",
+   "pt": "Completamos as cartas de fansign do Jumpup 2, Mnet 2–3 e Withmuu 1 (no PC aparecem em fileiras de 7 e 8)",
+   "th": "เติมการ์ดแฟนไซน์ Jumpup รอบ 2, Mnet รอบ 2–3 และ Withmuu รอบ 1 (บน PC แสดงแถวละ 7 และ 8 ใบ)",
+   "zh": "补齐了Jumpup 2次、Mnet 2·3次、Withmuu 1次签售小卡（电脑上按7张·8张两行显示）"
+  },
   "정보": {
    "en": "Info",
    "es": "Info",
@@ -25591,6 +25715,16 @@
    "pt": "Formou uma banda no ensino fundamental e lançou um single",
    "th": "ตั้งวงดนตรีตอนประถมและปล่อยซิงเกิล",
    "zh": "小学时组过乐队并发行单曲"
+  },
+  "최애 멤버 카드가 새로 들어오면 바로 알려 줘요": {
+   "en": "We'll tell you right away when a new card of your bias is added",
+   "es": "Te avisamos al instante cuando se agregue una carta nueva de tu bias",
+   "fil": "Agad kang aabisuhan kapag may bagong card ang bias mo",
+   "id": "Langsung dikabari saat kartu baru bias kamu ditambahkan",
+   "ja": "推しメンバーの新しいカードが入ったらすぐお知らせします",
+   "pt": "Avisamos na hora quando entrar uma carta nova do seu bias",
+   "th": "มีการ์ดใหม่ของเมนเข้ามาจะแจ้งทันที",
+   "zh": "本命成员有新卡加入时马上通知你"
   },
   "최애 정하기": {
    "en": "Pick your bias",
@@ -26359,6 +26493,16 @@
    "th": "ใต้ 'แฟนแคมวันนี้' ในหน้าแรก: วิดีโอช่วงนี้เมื่อ 1–2 ปีก่อนและเดือนก่อน",
    "zh": "首页「今日直拍」下方会出现一两年前这几天和一个月前今天的视频"
   },
+  "한눈에 탭 최애 칸에서 레벨과 가장 친한 멤버를 보고, 레벨이 오르면 바로 공유할 수 있어요": {
+   "en": "See your level and closest member in the bias card on the Overview tab, and share right when you level up",
+   "es": "Mira tu nivel y miembro más cercano en tu bias (pestaña Resumen) y comparte al subir de nivel",
+   "fil": "Tingnan ang level at pinakamalapit na member sa bias card ng Overview, at i-share pag nag-level up",
+   "id": "Lihat level dan member terdekat di kolom bias tab Ringkasan, lalu bagikan saat naik level",
+   "ja": "ひと目でタブの推し欄でレベルといちばん仲良しのメンバーを見て、レベルが上がったらすぐシェアできます",
+   "pt": "Veja seu nível e o membro mais próximo no card do bias (aba Resumo) e compartilhe ao subir de nível",
+   "th": "ดูเลเวลและเมมเบอร์ที่สนิทที่สุดในช่องเมนแท็บภาพรวม แล้วแชร์ได้ทันทีเมื่อเลเวลขึ้น",
+   "zh": "在总览页的本命栏查看等级和最亲密的成员，升级时可以马上分享"
+  },
   "한눈에 탭에 1년 전·한 달 전 오늘 영상이 나오고, 영상의 ♡를 누르면 영상 탭 '찜한 영상'에 모여요": {
    "en": "The Home tab shows videos from a year and a month ago today; tap ♡ on any video to collect it under 'Saved videos' in the Videos tab",
    "es": "La pestaña Inicio muestra videos de hace un año y un mes; toca ♡ en un video para guardarlo en 'Videos guardados' de la pestaña Videos",
@@ -26487,6 +26631,16 @@
    "th": "อ. 18:00 · SBS Life",
    "zh": "周二 18:00 · SBS Life"
   },
+  "화면 위 🔔 알림 → '🃏 새 포토카드' 체크 → 저장": {
+   "en": "🔔 Alerts at the top → check '🃏 New photocards' → Save",
+   "es": "🔔 Avisos arriba → marca '🃏 Photocards nuevas' → Guardar",
+   "fil": "🔔 Alerts sa itaas → i-check ang '🃏 Bagong photocard' → I-save",
+   "id": "🔔 Notifikasi di atas → centang '🃏 Photocard baru' → Simpan",
+   "ja": "画面上の🔔通知 → 「🃏 新しいトレカ」にチェック → 保存",
+   "pt": "🔔 Alertas no topo → marque '🃏 Photocards novas' → Salvar",
+   "th": "🔔 แจ้งเตือนด้านบน → ติ๊ก '🃏 โฟโต้การ์ดใหม่' → บันทึก",
+   "zh": "点页面上方🔔提醒 → 勾选“🃏 新小卡” → 保存"
+  },
   "활동곡 — 음방 무대에서 부르는 곡 (지금은 'Dancing in the Dark')": {
    "en": "Promo track — the song performed on music shows (now 'Dancing in the Dark')",
    "es": "Sencillo promocional — la canción de los programas (ahora 'Dancing in the Dark')",
@@ -26514,6 +26668,26 @@
    "pt": "WHOSFAN",
    "th": "WHOSFAN",
    "zh": "WHOSFAN"
+  },
+  "🃏 새 포토카드 알림": {
+   "en": "🃏 New photocard alerts",
+   "es": "🃏 Avisos de photocards nuevas",
+   "fil": "🃏 Alerto sa bagong photocard",
+   "id": "🃏 Notifikasi photocard baru",
+   "ja": "🃏 新しいトレカ通知",
+   "pt": "🃏 Alertas de photocards novas",
+   "th": "🃏 แจ้งเตือนโฟโต้การ์ดใหม่",
+   "zh": "🃏 新小卡提醒"
+  },
+  "🃏 팬싸 포카 38장 추가": {
+   "en": "🃏 38 fansign photocards added",
+   "es": "🃏 38 photocards de fansign añadidas",
+   "fil": "🃏 38 fansign photocard ang nadagdag",
+   "id": "🃏 38 photocard fansign ditambahkan",
+   "ja": "🃏 サイン会トレカ38枚追加",
+   "pt": "🃏 38 photocards de fansign adicionadas",
+   "th": "🃏 เพิ่มการ์ดแฟนไซน์ 38 ใบ",
+   "zh": "🃏 新增38张签售小卡"
   },
   "🆕 업데이트 탭": {
    "en": "🆕 Updates tab",
@@ -26554,6 +26728,16 @@
    "pt": "🍱 O que o Jichan come hoje",
    "th": "🍱 วันนี้จีชานกินอะไรดี",
    "zh": "🍱 今天吃什么"
+  },
+  "🎉 레벨업 알림": {
+   "en": "🎉 Level-up alert",
+   "es": "🎉 Aviso de subida de nivel",
+   "fil": "🎉 Level-up alert",
+   "id": "🎉 Notifikasi naik level",
+   "ja": "🎉 レベルアップ通知",
+   "pt": "🎉 Aviso de subir de nível",
+   "th": "🎉 แจ้งเตือนเลเวลอัป",
+   "zh": "🎉 升级提醒"
   },
   "🎧 독보적인 보이스! 듣는 순간 귀에 꽂히는 음색의 아이돌은? (알루어 후보)": {
    "en": "🎧 One-of-a-kind voice! Which idol's voice captures your ears the moment you hear it? (ALURE nominated)",
@@ -26604,6 +26788,16 @@
    "th": "💘 ศิลปิน HIGHER Pick เดือนพฤศจิกายน — นับคะแนนกลาง D-13",
    "zh": "💘 11月HIGHER PICK艺人 中间统计 D-13"
   },
+  "💜 가장 친한 멤버": {
+   "en": "💜 Closest member",
+   "es": "💜 Miembro más cercano",
+   "fil": "💜 Pinakamalapit na member",
+   "id": "💜 Member terdekat",
+   "ja": "💜 いちばん仲良しのメンバー",
+   "pt": "💜 Membro mais próximo",
+   "th": "💜 เมมเบอร์ที่สนิทที่สุด",
+   "zh": "💜 最亲密的成员"
+  },
   "💜 나와의 친밀도": {
    "en": "💜 My SOUL level",
    "es": "💜 Mi nivel SOUL",
@@ -26633,6 +26827,16 @@
    "pt": "💜 Vídeos salvos",
    "th": "💜 วิดีโอที่บันทึก",
    "zh": "💜 收藏的视频"
+  },
+  "💜 친밀도가 최애 칸으로": {
+   "en": "💜 Affinity moved into your bias card",
+   "es": "💜 La afinidad ahora está en tu bias",
+   "fil": "💜 Nasa bias card na ang affinity",
+   "id": "💜 Keakraban pindah ke kolom bias",
+   "ja": "💜 親密度が推し欄に",
+   "pt": "💜 Afinidade agora no card do bias",
+   "th": "💜 ความสนิทย้ายไปอยู่ในช่องเมน",
+   "zh": "💜 亲密度移到本命栏"
   },
   "💿 앨범 상세": {
    "en": "💿 Album details",
@@ -26742,6 +26946,26 @@
    "pt": "📻 Rádio",
    "th": "📻 วิทยุ",
    "zh": "📻 电台"
+  },
+  "🔔 켜는 법": {
+   "en": "🔔 How to turn on",
+   "es": "🔔 Cómo activarlo",
+   "fil": "🔔 Paano i-on",
+   "id": "🔔 Cara menyalakan",
+   "ja": "🔔 オンにする方法",
+   "pt": "🔔 Como ativar",
+   "th": "🔔 วิธีเปิด",
+   "zh": "🔔 开启方法"
+  },
+  "🕖 최애가 없으면": {
+   "en": "🕖 If you haven't picked one",
+   "es": "🕖 Si no elegiste bias",
+   "fil": "🕖 Kung wala kang bias",
+   "id": "🕖 Kalau belum pilih bias",
+   "ja": "🕖 推しを選んでいなければ",
+   "pt": "🕖 Se não escolheu bias",
+   "th": "🕖 ถ้ายังไม่เลือกเมน",
+   "zh": "🕖 没选本命"
   },
   "🕹 게임 6가지": {
    "en": "🕹 6 games",
