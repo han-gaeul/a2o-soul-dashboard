@@ -389,7 +389,7 @@ def candidates(dash, site, now):
     if hth and (now.date() - datetime.strptime(hth["date"], "%Y-%m-%d").date()).days <= 2 \
             and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / hth["card"]).exists():
         out.append((f"ht|{hth['date']}", "notice", "hanteo", {**hth, "url": site + "#cheer", "auto": True, "draft_only": True}))
-    try:  # 써클 누적 10만 단위 돌파 — 그 주 발표 뒤 한 번
+    try:  # 써클 주간 10위 안 또는 누적 10만 단위 돌파 — 그 주 발표 뒤 한 번
         ch = _sl.circle_highlight()
     except Exception:  # noqa: BLE001
         ch = None
@@ -701,9 +701,12 @@ def tweet_text(kind, data):
                 f"✉️ 신청 방법: SOUL Tracker 응원 탭 → 응원 가이드\n\n"
                 f"#A2OSOUL #A2O_SOUL #에이투오소울 #에투소 #{re.sub(r'[^0-9A-Za-z가-힣]', '', song)}")
         return txt if x_weight(txt) <= 280 else txt.replace(' #A2O_SOUL', '')  # 곡·프로그램 이름이 길면 태그 하나 빼기
-    if kind == "circle":  # 써클 누적 돌파 — 국내 차트라 한국어만, 링크 없음
+    if kind == "circle":  # 써클 주간 상위권·누적 돌파 — 국내 차트라 한국어만, 링크 없음
         f_, t_ = data["from"], data["to"]
         wk = f"{int(f_[5:7])}/{int(f_[8:10])}~{int(t_[5:7])}/{int(t_[8:10])}"
+        if not data.get("milestone", True):  # 순위만 (누적 돌파 아님)
+            return (f"💿 {data['album']} 써클차트 주간 앨범 {data['rank']}위 ({wk})\n"
+                    f"주간 {data['week_sales']:,}장 · 누적 {data['cum']:,}장\n\n{TAGS} #SUPERSTAR")
         return (f"💿 {data['album']} 써클차트 누적 판매량 {data['man']}만 장 돌파\n"
                 f"누적 {data['cum']:,}장 · {wk} 주간 {data['week_sales']:,}장" + (f" ({data['rank']}위)" if data.get("rank") else "")
                 + f"\n\n{TAGS} #SUPERSTAR")

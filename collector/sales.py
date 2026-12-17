@@ -341,8 +341,12 @@ def hanteo_highlight():
     return {"term": "daily", "date": k, "rank": v["rank"], "sales": v.get("sales") or 0, "album": d.get("album") or ALBUM, "card": f"hanteo_{k}.jpg"}
 
 
+CIRCLE_TOP = 10  # 써클 주간 앨범 이 순위 안이면 공지
+
+
 def circle_highlight():
-    """써클 주간 누적이 10만 단위를 새로 넘은 주 → 카드·트윗 한 번 (써클은 매주 목요일쯤 발표, 발표 주 안에만)"""
+    """써클 주간 앨범 차트 → 카드·트윗 한 번 (발표 주 안에만): 누적이 10만 단위를 새로 넘었거나, 그 주 순위가 CIRCLE_TOP위 안
+    써클 주는 일요일~토요일 (ISO 주 번호의 월요일 하루 전부터), 매주 목요일쯤 발표"""
     c = load().get("circle") or {}
     ks = [k for k in sorted(c) if c[k] and c[k].get("sales")]
     if not ks:
@@ -350,11 +354,15 @@ def circle_highlight():
     last = ks[-1]
     cum = sum(c[k]["sales"] for k in ks)
     prev = cum - c[last]["sales"]
-    if prev // 100_000 == cum // 100_000:
+    rank = c[last].get("rank")
+    milestone = prev // 100_000 != cum // 100_000
+    top = bool(rank) and rank <= CIRCLE_TOP
+    if not (milestone or top):
         return None
     y, w = map(int, last.split("-"))
     mon = date.fromisocalendar(y, w, 1)
     if (datetime.now(KST).date() - mon).days > 13:  # 그 주 월요일부터 2주 안 (발표는 다음 주 목요일쯤)
         return None
-    return {"week": last, "from": mon.isoformat(), "to": (mon + timedelta(days=6)).isoformat(), "cum": cum, "man": cum // 10_000,
-            "week_sales": c[last]["sales"], "rank": c[last].get("rank"), "album": load().get("album") or ALBUM, "card": f"circle_{last}.jpg"}
+    sun = mon - timedelta(days=1)
+    return {"week": last, "from": sun.isoformat(), "to": (sun + timedelta(days=6)).isoformat(), "cum": cum, "man": cum // 10_000,
+            "milestone": milestone, "week_sales": c[last]["sales"], "rank": rank, "album": load().get("album") or ALBUM, "card": f"circle_{last}.jpg"}
