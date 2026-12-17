@@ -182,6 +182,56 @@ def search_candidates(state):
     return parts
 
 
+
+# 🖼 @a2osoudiary2 고화질 복원 스캔 (작성자 허락: 세트 끝날 때마다 올리면 써도 됨, 2026-12-17)
+# 이미 있는 카드와 사진 지문(dhash)이 같으면 그 파일을 스캔으로 바꾸고 출처를 pc_manual.json에 남김, 못 맞춘 사진은 PR 본문에 적어 직접 확인
+DIARY = "a2osoudiary2"
+DIARY_SINCE = "2133418344300609680"  # 이 글(올리브영 2.0)까지는 손으로 반영함
+DIARY_HIT = 120  # 해밍 거리 이 미만이면 같은 카드
+DIARY_DONE = []   # [(파일, 글)]
+DIARY_MISS = []   # [(글, 몇 번째 사진, 가장 가까운 카드, 거리)]
+
+
+def diary_check(state):
+    import unicodedata
+    import numpy as np
+    st = state.setdefault("diary", {"since_id": DIARY_SINCE})
+    uid = st.get("uid") or xposts.user_id(DIARY)
+    st["uid"] = uid
+    posts = xposts.fetch_posts(uid, DIARY, since_id=st.get("since_id"), first_limit=5, exclude="replies,retweets")
+    if posts:
+        st["since_id"] = max(posts, key=lambda p: int(p["id"].split(":")[-1]))["id"].split(":")[-1]
+    posts = [p for p in posts if p.get("images") and re.search(r"scan|스캔|photocard|포카", p.get("caption") or "", re.I)]
+    if not posts:
+        return
+    lib = {}
+    for f in pc_crop.OUT.glob("*.webp"):
+        try:
+            lib[unicodedata.normalize("NFC", f.name)] = (f, pc_crop.dhash(Image.open(f)))
+        except Exception:  # noqa: BLE001
+            pass
+    man_p = Path(__file__).resolve().parent / "pc_manual.json"
+    man = json.loads(man_p.read_text()) if man_p.exists() else []
+    for p in reversed(posts):
+        for i, url in enumerate(p["images"]):
+            try:
+                img = Image.open(io.BytesIO(requests.get(url + "?name=orig", timeout=30).content)).convert("RGB")
+            except Exception as e:  # noqa: BLE001
+                print(f"[포카·diary] 사진 실패 {url}: {e}")
+                continue
+            h = pc_crop.dhash(img)
+            d, name = min(((int(np.count_nonzero(h != v[1])), k) for k, v in lib.items()), default=(999, ""))
+            if d >= DIARY_HIT:
+                DIARY_MISS.append((p["permalink"], i + 1, name, d))
+                continue
+            card = img.resize((272, round(272 * img.height / img.width)), Image.LANCZOS)
+            card.save(lib[name][0], "WEBP", quality=90, method=6)
+            man = [x for x in man if unicodedata.normalize("NFC", x["file"]) != name]
+            man.append({"file": name, "img": url, "crop": [0, 0, 1, 1], "post": p["permalink"], "credit": "@" + DIARY})
+            DIARY_DONE.append((name, p["permalink"]))
+            print(f"[포카·diary] {name} ← {p['permalink']} #{i + 1} (거리 {d})")
+    man_p.write_text(json.dumps(man, ensure_ascii=False, indent=1))
+
 def main(backfill=False):
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     drive_found = []
@@ -207,6 +257,10 @@ def main(backfill=False):
         STATE.write_text(json.dumps(state, indent=1))
         print(f"[포카] 처음 실행 — 기준점만 기록 ({len(posts)}개 글)")
         return
+    try:
+        diary_check(state)
+    except Exception as e:  # noqa: BLE001
+        print(f"[포카·diary] 실패: {type(e).__name__} {e}")
     found = []
     with tempfile.TemporaryDirectory() as tmp:
         for p in reversed(posts):  # 오래된 글부터 → 같은 템플릿이면 최신 것이 덮어씀
@@ -232,9 +286,19 @@ def main(backfill=False):
 
 
 def report(found):
-    if not found and not AUTO:
+    if not found and not AUTO and not DIARY_DONE and not DIARY_MISS:
         return
     lines = []
+    if DIARY_DONE or DIARY_MISS:
+        lines += ["### @a2osoudiary2 고화질 스캔", "있던 카드와 사진이 같은 것만 스캔으로 바꿨어요 (출처 @a2osoudiary2, 허락받음).", ""]
+        lines += [f"- {f} ← {u}" for f, u in DIARY_DONE]
+        if DIARY_MISS:
+            lines += ["", "못 맞춘 사진 (새 카드이거나 복원이 많이 달라서) — 직접 확인해 주세요:"]
+            lines += [f"- {u} {i}번째 (가장 가까운 카드 {n}, 거리 {d})" for u, i, n, d in DIARY_MISS]
+        lines += [""]
+    if not found and not AUTO:
+        REPORT.write_text("\n".join(lines) + "\n")
+        return
     if AUTO:
         lines += ["### 일반 계정 사진에서 자른 카드", "멤버는 얼굴 인식, 판매처·종류는 글 내용으로 붙였어요. 잘못 잘렸거나 라벨이 틀리면 그 파일만 지우고 머지해 주세요.", "",
                   "| 파일 | 원본 글 |", "|---|---|"] + [f"| {f} | [@{a}]({u}) |" for f, u, a in AUTO] + [""]
