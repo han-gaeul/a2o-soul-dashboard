@@ -135,7 +135,8 @@ shops:
 #   @soultemplates 포카 리스트 템플릿에서 잘라 만듦: python3 collector/pc_crop.py 템플릿폴더
 photocard_credit:
   - { label: "@soultemplates", url: "https://x.com/soultemplates" }
-  - { label: "@soMUMUXIra", url: "https://x.com/soMUMUXIra/status/2132814986011725833" }  # SUPERSTAR 멤버별 포카 도감 (12/15) — 팬싸 회차·카카오톡 특전 등
+  - { label: "@soMUMUXIra", url: "https://x.com/soMUMUXIra/status/2132814986011725833" }
+  - { label: "@a2osoudiary2", url: "https://x.com/a2osoudiary2" }  # Mnet 예판 특전(포토북)·올리브영 홍대 럭키드로우 고화질 복원 스캔 30장 (12/17, 작성자 허락받음)  # SUPERSTAR 멤버별 포카 도감 (12/15) — 팬싸 회차·카카오톡 특전 등
 photocard_order: [앨범, 예판 특전, 팬사인·영통, 방송, 럭키드로우]
 
 # 응원법 가이드 이미지 (응원 탭 '응원법' 영상 위에 표시) — site/img/fanchants/ 에 올리고 여기에 적기
