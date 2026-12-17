@@ -94,10 +94,15 @@ jobs:
           if [ -n "$(git status --porcelain site/img/photocards)" ]; then
             BR=photocards-auto
             git checkout -B "$BR"
-            git add site/img/photocards
+            git add site/img/photocards collector/pc_manual.json
             git commit -m "포카: 새 카드 (템플릿·일반 계정 사진)"
             git push -f origin "$BR"
             NUM=$(gh pr list --head "$BR" --state open --json number --jq '.[0].number')
             if [ -n "$NUM" ]; then gh pr edit "$NUM" --body-file pc_report.md
             else gh pr create --head "$BR" --base main --title "포카: 새 카드 (템플릿·일반 계정 사진)" --body-file pc_report.md; fi
+          fi
+          # 3) @a2osoudiary2 스캔 중 못 맞춘 것만 있을 때 → 포카 후보 이슈에 댓글
+          if [ -z "$(git status --porcelain site/img/photocards)" ] && [ -f pc_report.md ] && grep -q "a2osoudiary2" pc_report.md; then
+            NUM=$(gh issue list --state open --search "in:title 포카 후보" --json number --jq '.[0].number')
+            [ -n "$NUM" ] && gh issue comment "$NUM" --body-file pc_report.md
           fi
