@@ -1137,10 +1137,10 @@ FAN_PRE_DAYS = 7
 FAN_PRE_HOUR = 20  # KST
 FAN_PRE = {"ko": "⏰ D-{n} · {d}부터 {who}{kind}", "en": "⏰ D-{n} · {who}{kind} from {d}", "ja": "⏰ D-{n} · {d}から {who}{kind}", "zh": "⏰ D-{n} · {d} 开始：{who}{kind}",
            "es": "⏰ D-{n} · {who}{kind} desde {d}", "id": "⏰ D-{n} · {who}{kind} mulai {d}", "th": "⏰ D-{n} · {who}{kind} เริ่ม {d}", "pt": "⏰ D-{n} · {who}{kind} a partir de {d}",
-           "fil": "⏰ D-{n} · {who}{kind} simula {d}", "vi": "⏰ D-{n}
+           "fil": "⏰ D-{n} · {who}{kind} simula {d}", "vi": "⏰ D-{n} · {who}{kind} từ {d}"}
 FAN_PRE_ONE = {"ko": "⏰ D-{n} · {d} 하루만 {who}{kind}", "en": "⏰ D-{n} · {who}{kind} on {d} only", "ja": "⏰ D-{n} · {d} 1日だけ {who}{kind}", "zh": "⏰ D-{n} · 仅 {d} 一天：{who}{kind}",
                "es": "⏰ D-{n} · {who}{kind} solo el {d}", "id": "⏰ D-{n} · {who}{kind} hanya {d}", "th": "⏰ D-{n} · {who}{kind} วันที่ {d} วันเดียว", "pt": "⏰ D-{n} · {who}{kind} só em {d}",
-               "fil": "⏰ D-{n} · {who}{kind} sa {d} lang", "vi": "⏰ D-{n} · {who}{kind} chỉ ngày {d}"} · {who}{kind} từ {d}"}
+               "fil": "⏰ D-{n} · {who}{kind} sa {d} lang", "vi": "⏰ D-{n} · {who}{kind} chỉ ngày {d}"}
 
 
 def fan_check(dash, push, priv, state, now, site):
