@@ -348,6 +348,7 @@
   document.querySelectorAll("#mnTabs button").forEach((b) => { b.onclick = () => setMt(b.dataset.mt, true); });
   setMt(/^#(fan|food)$/.test(location.hash) ? location.hash.slice(1) : "vend");
   $("mnBack").href = "./" + (LANG === "ko" ? "" : "?lang=" + LANG) + "#members";
+  if (NATIVE) $("mnBack").hidden = true;  // 문식당 앱(iOS·Android)에선 트래커로 가는 링크 숨김
   function renderCtx() {
     const chip = (icon, text, cls, title) => {
       const c = document.createElement("span"); c.className = "cx" + (cls ? " " + cls : "");
