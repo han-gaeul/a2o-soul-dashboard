@@ -1,0 +1,15 @@
+name: pcfetch-diary
+on: { push: { branches: [pcfetch-diary] } }
+permissions: { contents: write }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tmp_diary/mnet tmp_diary/oy
+          i=1; for id in HZtWIMrWkAAvjAh HZtWIgoXYAArVdE HZtWI0HWoAAHOyu HZtWJKNXYAA3X6J HZtWJk2XEAAgdLR HZtWJ6dWEAEiB6V HZtWKODWgAAy5Uh HZtWKjUWUAAiwis HZtWK6JXkAAuY4_ HZtWLPMX0AAY3St HZtWLiBWAAA9y2P HZtWL1TXIAAtXZe HZtWMQzW8AAskg3 HZtWMsDW8AAFzj0 HZtWM_hWUAAjpwI; do curl -sfL "https://pbs.twimg.com/media/$id?format=jpg&name=orig" -o tmp_diary/mnet/$(printf %02d $i).jpg; i=$((i+1)); done
+          i=1; for id in HZtsmeZXIAA9iKD HZtsmyNX0AAeJT3 HZtsnFNW0AA2xZ0 HZtsnYUXIAAPYQh HZtsnypXsAAFCC1 HZtsoG7XgAArNJS HZtsob6XYAAJLvO HZtsov6WgAAfxmG HZtspPSXcAAmxdi HZtspkKWMAIjY3D HZtsp7mWYAAZy94 HZtsqP5W4AANZo7 HZtsqjdWEAAc14n HZtsq2AXIAE4qbU HZtsrRDWMAAg-Hf; do curl -sfL "https://pbs.twimg.com/media/$id?format=jpg&name=orig" -o tmp_diary/oy/$(printf %02d $i).jpg; i=$((i+1)); done
+          ls -la tmp_diary/*
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add tmp_diary && git commit -m "tmp: diary scans" && git push
