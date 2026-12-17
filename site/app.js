@@ -63,6 +63,7 @@ document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.da
   });
 })();
 
+const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 // SOUL Tracker 앱(Capacitor) 안이면 표시 — 상태바 여백 등 (style.css html.native-app)
 if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
   document.documentElement.classList.add("native-app");
@@ -4471,6 +4472,7 @@ if ("serviceWorker" in navigator) {
   };
   $("donateFoot").textContent = `☕ ${t("donate_title")}`;
   $("donateFoot").onclick = openDonate;
+  if (IS_APP) $("donateFoot").style.display = "none";  // 앱(iOS·Android)에선 외부 후원 링크 숨김 — 인앱 후원은 결제 계약 승인 뒤
   $("donateClose").onclick = () => $("donateDlg").close();
   $("donateDlg").onclick = (e) => { if (e.target === $("donateDlg")) $("donateDlg").close(); };
 
@@ -4501,7 +4503,7 @@ if ("serviceWorker" in navigator) {
         row("🎨", t("hs_title"), () => { more.close(); openHomeStyle(); }),
         row("🌐", t("more_lang"), langs, window.I18N[LANG].lang),
         ...(!$("installBtn").hidden ? [row("📱", t("install"), () => { more.close(); $("installBtn").click(); })] : []),
-        row("☕", t("donate_title"), () => { more.close(); openDonate(); })));
+        ...(IS_APP ? [] : [row("☕", t("donate_title"), () => { more.close(); openDonate(); })])));  // 앱에선 외부 결제 후원 링크 금지(스토어 정책) → 숨김
     if (fresh) $("tabMore").append(el("span", { class: "tab-dot" }, fresh.textContent));
     $("tabMore").onclick = (e) => { e.preventDefault(); more.showModal(); };
     $("moreClose").onclick = () => more.close();
