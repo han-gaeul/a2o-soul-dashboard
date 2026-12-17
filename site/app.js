@@ -4801,8 +4801,9 @@ if ("serviceWorker" in navigator) {
               window.__pushSrc = "";
               mark(true);
               render(t("push_ok"));
-            } catch (_) {
-              render(t("push_fail"));
+            } catch (e) {  // 원인을 짧게 같이 보여 줌 (앱 토큰 오류·시간 초과·서버 응답 코드) — 원인 찾기용
+              const why = String((e && (e.error || e.message || e.code)) || e || "").replace(/\s+/g, " ").slice(0, 80);
+              render(t("push_fail") + (why ? ` (${why})` : ""));
             }
           };
           const row = el("div", { class: "push-actions" }, on);
