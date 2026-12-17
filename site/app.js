@@ -4495,8 +4495,45 @@ if ("serviceWorker" in navigator) {
       try { localStorage.setItem("lang", l); } catch (_) { /* 무시 */ }
       location.reload();
     }))));
+    // ☁️ 기록 동기화 (sync.js) — 구글 로그인 + 켜기. 켠 기기끼리 친밀도·체크·설정을 맞춤. 앱(웹뷰)은 구글 로그인이 막혀서 아직 숨김
+    const syncPanel = () => {
+      const S = window.SYNC, msg = el("p", { class: "muted small", role: "status" });
+      const when = () => (S.last() ? t("sync_last", { t: new Date(S.last()).toLocaleString(LANG, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) }) : "");
+      const back = el("button", { type: "button", class: "more-row" }, el("span", { class: "mi-ico" }, "‹"), el("span", { class: "mr-l" }, t("more_back")));
+      back.onclick = home;
+      const body = [];
+      const run = async (fn) => {
+        msg.textContent = t("sync_ing");
+        try { const ch = await fn(); msg.textContent = t("sync_done"); if (ch) setTimeout(() => location.reload(), 700); else syncPanel(); }
+        catch (_) { msg.textContent = t("sync_fail"); }
+      };
+      if (!S.on() || !GAUTH.get()) {
+        const go = el("button", { type: "button", class: "install" }, GAUTH.get() ? t("sync_on") : t("sync_login"));
+        go.onclick = () => {
+          if (GAUTH.get()) return run(() => S.enable());
+          const back2 = () => { more.showModal(); syncPanel(); };
+          const once = () => { window.removeEventListener("gtoken", once); S.enable().then((ch) => (ch ? location.reload() : back2())).catch(back2); };
+          window.addEventListener("gtoken", once);
+          more.close();  // 구글 로그인 창이 메뉴 뒤에 깔리지 않게
+          gLogin();
+        };
+        body.push(el("p", {}, t("sync_desc")), el("p", { class: "muted small" }, t("sync_what")), go);
+      } else {
+        const now = el("button", { type: "button", class: "install" }, t("sync_now"));
+        now.onclick = () => run(() => S.sync());
+        const off = el("button", { type: "button", class: "more" }, t("sync_off"));
+        let armed = false;
+        off.onclick = async () => {
+          if (!armed) { armed = true; msg.textContent = t("sync_off_q"); return; }
+          await S.disable(true); syncPanel();
+        };
+        body.push(el("p", {}, `✅ ${t("sync_is_on")}`), el("p", { class: "muted small" }, when()), el("div", { class: "push-actions" }, now, off));
+      }
+      $("moreList").replaceChildren(el("div", { class: "more-rows" }, back), el("h3", { class: "more-h" }, `☁️ ${t("sync_title")}`),
+        el("div", { class: "sync-box" }, ...body, msg));
+    };
     // 메뉴(아래 탭바에 없는 화면) 3칸 + 설정·기타 줄 목록
-    $("moreList").replaceChildren(
+    const home = () => $("moreList").replaceChildren(
       el("h3", { class: "more-h" }, t("more_h_menu")),
       el("div", { class: "more-grid" },
         item("📢", t("tab.notice"), () => go("notice")),
@@ -4509,8 +4546,11 @@ if ("serviceWorker" in navigator) {
         row("📅", t("calendar"), () => { go("notice"); setTimeout(() => $("calendarSec")?.scrollIntoView({ behavior: "smooth" }), 80); }),
         row("🎨", t("hs_title"), () => { more.close(); openHomeStyle(); }),
         row("🌐", t("more_lang"), langs, window.I18N[LANG].lang),
+        ...(window.SYNC && !IS_APP && (data.push || {}).google_client_id ? [row("☁️", t("sync_title"), syncPanel, window.SYNC.on() && GAUTH.get() ? "ON" : "")] : []),
         ...(!$("installBtn").hidden ? [row("📱", t("install"), () => { more.close(); $("installBtn").click(); })] : []),
         ...(IS_APP ? [] : [row("☕", t("donate_title"), () => { more.close(); openDonate(); })])));  // 앱에선 외부 결제 후원 링크 금지(스토어 정책) → 숨김
+    home();
+    more.addEventListener("close", home);  // 언어·동기화 화면에서 닫으면 다음엔 처음 목록
     if (fresh) $("tabMore").append(el("span", { class: "tab-dot" }, fresh.textContent));
     $("tabMore").onclick = (e) => { e.preventDefault(); more.showModal(); };
     $("moreClose").onclick = () => more.close();

@@ -1938,3 +1938,10 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
 .sales-basis { margin-top: 8px; }
 .sales-basis summary { cursor: pointer; color: var(--muted); }
 .sales-basis ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
+
+/* ☁️ 기록 동기화 (더보기) */
+.sync-box { padding: 4px 6px 8px; display: grid; gap: 10px; }
+.sync-box p { margin: 0; }
+.sync-box .install { justify-self: start; }
+.sync-box .push-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.sync-box .push-actions .more { margin: 0; }
