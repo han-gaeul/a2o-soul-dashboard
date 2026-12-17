@@ -64,7 +64,11 @@ document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.da
 })();
 
 // SOUL Tracker 앱(Capacitor) 안이면 표시 — 상태바 여백 등 (style.css html.native-app)
-if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) document.documentElement.classList.add("native-app");
+if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+  document.documentElement.classList.add("native-app");
+  // 앱에선 확대 고정 — 아이폰은 글자 작은 입력칸을 누르면 화면이 커진 채로 남음
+  document.querySelector('meta[name="viewport"]')?.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover");
+}
 // ---------- 앱 설치(PWA) ----------
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

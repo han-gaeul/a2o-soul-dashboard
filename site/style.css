@@ -1932,4 +1932,4 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
 @media (max-width: 480px) { .mem-tabs { gap: 4px; } .mem-tabs button { font-size: 13px; padding: 6px 10px; } .mem-tabs .mt-n { font-size: 11px; } }
 .aff-move { margin-top: 14px; border-top: 1px solid var(--line, #e6e6ee); padding-top: 10px; }
 .aff-move summary { cursor: pointer; font-weight: 700; font-size: 14px; }
-.aff-move .mv-ta { width: 100%; box-sizing: border-box; margin: 8px 0; font: 12px/1.4 ui-monospace, monospace; border-radius: 10px; padding: 8px; border: 1px solid var(--line, #ddd); }
+.aff-move .mv-ta { width: 100%; box-sizing: border-box; margin: 8px 0; font: 16px/1.4 ui-monospace, monospace; border-radius: 10px; padding: 8px; border: 1px solid var(--line, #ddd); }
