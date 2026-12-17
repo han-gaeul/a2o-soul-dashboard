@@ -35,7 +35,8 @@ def zh(title, tr):
 
 
 def week_post(d, today, nxt=False):  # nxt: 다음 주 카드 (목요일부터 미리 만들어 둠)
-    mon = today - timedelta(days=today.weekday()) + timedelta(days=7 if nxt else 0)
+    # 한 주 = 일~토 (운영자 요청). 변수 이름은 예전 그대로 mon=시작일·sun=끝날
+    mon = today - timedelta(days=(today.weekday() + 1) % 7) + timedelta(days=7 if nxt else 0)
     sun = mon + timedelta(days=6)
     tr = d.get("tr") or {}
     rows = []
