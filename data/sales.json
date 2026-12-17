@@ -48,6 +48,18 @@
     }
    ],
    "v": 3
+  },
+  "2026-50": {
+   "rank": 2,
+   "sales": 55053,
+   "versions": [
+    {
+     "name": "SUPERSTAR",
+     "rank": 2,
+     "sales": 55053
+    }
+   ],
+   "v": 3
   }
  },
  "hanteo": {
@@ -63,7 +75,7 @@
   "total": 216202,
   "post": "https://x.com/koreansales_twt"
  },
- "checked": "2026-12-17T08:52+09:00",
+ "checked": "2026-12-17T15:01+09:00",
  "hanteo_chart": {
   "ranks": {
    "daily": {
@@ -198,6 +210,11 @@
      "at": "2026-12-14T13:22+09:00",
      "rank": 66,
      "sales": 27
+    },
+    {
+     "at": "2026-12-17T15:01+09:00",
+     "rank": 1,
+     "sales": 5061
     }
    ],
    "weekly": [
