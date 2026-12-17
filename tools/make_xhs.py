@@ -34,8 +34,8 @@ def zh(title, tr):
     return None  # 번역 없는 일정은 카드에서 뺌 (한국어 섞이면 읽기 어려움)
 
 
-def week_post(d, today):
-    mon = today - timedelta(days=today.weekday())
+def week_post(d, today, nxt=False):  # nxt: 다음 주 카드 (목요일부터 미리 만들어 둠)
+    mon = today - timedelta(days=today.weekday()) + timedelta(days=7 if nxt else 0)
     sun = mon + timedelta(days=6)
     tr = d.get("tr") or {}
     rows = []
@@ -68,12 +68,13 @@ def week_post(d, today):
             seen.add((r["d"], r["t"]))
             uniq.append(r)
     rng = f"{mon.month}/{mon.day}-{sun.month}/{sun.day}"
-    body = [f"📅 A2O SOUL本周行程（{rng}）", ""]
+    wk = "下周" if nxt else "本周"
+    body = [f"📅 A2O SOUL{wk}行程（{rng}）", ""]
     body += [f"▪️ {r['d']}（{r['w']}）{r['t']}" + (f"｜{r['s']}" if r["s"] else "") for r in uniq]
     body += ["", "时间为韩国时间（北京时间晚1小时）", "行程会更新，以官方公告为准💜", "", TAGS]
-    card = {"kicker": "A2O SOUL WEEKLY", "head": "本周行程", "sub": rng, "rows": uniq}
+    card = {"kicker": "A2O SOUL WEEKLY", "head": f"{wk}行程", "sub": rng, "rows": uniq}
     key = hashlib.md5(json.dumps(uniq, ensure_ascii=False).encode()).hexdigest()[:6]
-    return {"id": f"week_{mon.isoformat()}_{key}", "kind": "week", "title": f"本周行程{rng}💜A2O SOUL"[:20],
+    return {"id": f"{'wknext' if nxt else 'week'}_{mon.isoformat()}_{key}", "kind": "week", "title": f"{wk}行程{rng}💜A2O SOUL"[:20],
             "body": "\n".join(body), "card": card}
 
 
@@ -112,7 +113,7 @@ def sales_posts():
 def wanted():
     d = json.loads((R / "data" / "dashboard.json").read_text(encoding="utf-8"))
     today = datetime.now(KST).date()
-    posts = [p for p in [week_post(d, today)] + sales_posts() if p]
+    posts = [p for p in [week_post(d, today)] + ([week_post(d, today, nxt=True)] if today.weekday() >= 3 else []) + sales_posts() if p]
     have = {x["id"] for x in (json.loads(LIST.read_text(encoding="utf-8")) if LIST.exists() else [])}
     return [p for p in posts if p["id"] not in have]
 
