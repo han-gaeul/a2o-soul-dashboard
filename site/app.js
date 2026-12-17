@@ -1635,10 +1635,13 @@ if ("serviceWorker" in navigator) {
       for (const x of after) { wkSum[wkOf(x.date)] = (wkSum[wkOf(x.date)] || 0) + x.sales; (wkDays[wkOf(x.date)] = wkDays[wkOf(x.date)] || []).push(`${+x.date.slice(5, 7)}/${+x.date.slice(8)}`); }
       // 주차 날짜는 한터 기준(발매 주 월요일부터 7일씩) — 리테일(일요일 시작) 날짜가 섞이지 않게
       for (let k = 1; k <= curWk; k++) weeks[k] = { ...(weeks[k] || {}), label: rng(new Date(rel.getTime() + (k - 1) * 7 * 86400000).toISOString().slice(0, 10)) };  // 한터 주 = 월~일
-      const cell = (lab, v, rank, vers, out, cut, kCut, kOut, empty, date) => el("td", { "data-l": lab }, el("div", { class: "cv" }, ...(date && (v != null || out) ? [el("div", { class: "muted small wk-date" }, date)] : []), ...(v != null
-        ? [n(v), vers && vers.length > 1 ? null : (rank ? el("small", { class: "muted" }, ` #${rank}`) : null),
-           ...(vers && vers.length > 1 ? vers.map((x) => el("div", { class: "muted small ver" }, el("i", {}, x.name.replace(/^.*?\((.+)\)$/, "$1")), " ", el("span", { class: "nw" }, `${n(x.sales)} #${x.rank}`))) : [])]
-        : [el("span", { class: "muted small" }, out ? (cut ? t(kCut, { n: n(cut) }) : t(kOut)) : empty)])));
+      const cell = (lab, v, rank, vers, out, cut, kCut, kOut, empty) => {  // 합계 + 순위만 (버전별·컷은 눌러 보기/툴팁)
+        const best = vers && vers.length ? Math.min(...vers.map((x) => x.rank || 999)) : rank;
+        const tip = vers && vers.length > 1 ? vers.map((x) => `${x.name.replace(/^.*?\((.+)\)$/, "$1")} ${n(x.sales)} #${x.rank}`).join(" · ") : (out && cut ? t(kCut, { n: n(cut) }) : "");
+        return el("td", { "data-l": lab, ...(tip ? { title: tip } : {}) }, el("div", { class: "cv" }, ...(v != null
+          ? [n(v), best && best < 999 ? el("small", { class: "muted" }, ` #${best}`) : null]
+          : [el("span", { class: "muted small" }, out ? t(kOut) : empty)])));
+      };
       salesPane.append(el("details", { class: "sp-box sales-box", open: "" },
         el("summary", { class: "sp-head" }, el("b", {}, t("sales_title", { a: sl.album }))),
         el("div", { class: "sales-tiles" },
@@ -1659,12 +1662,12 @@ if ("serviceWorker" in navigator) {
           })() : null,
           yest ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_ht_daily")), el("b", {}, n(yest.sales)), el("small", { class: "muted" }, `${t("sales_tallied", { d: `${+yest.date.slice(5, 7)}/${+yest.date.slice(8)}` })} · #${yest.rank}`)) : null),
         el("table", { class: "sp-table sales-weeks" },
-          el("thead", {}, el("tr", {}, el("th", {}, t("sales_week")), el("th", {}, "Hanteo"), el("th", {}, "Circle"), el("th", {}, t("sales_retail")))),
+          el("thead", {}, el("tr", {}, el("th", {}, t("sales_week")), ...[["Hanteo", "sales_h_ht"], ["Circle", "sales_h_ci"], [t("sales_retail"), "sales_h_rt"]].map(([h, k]) => el("th", {}, h, el("div", { class: "muted small th-sub" }, t(k)))))),
           el("tbody", {}, ...weeks.map((w, k) => w ? el("tr", {},
             el("td", {}, el("b", {}, t("sales_wk_n", { n: k })), " ", el("span", { class: "muted small" }, w.label)),
-            el("td", { "data-l": "Hanteo" }, el("div", { class: "cv" }, ...(w.ht != null ? [n(w.ht), w.htRank ? el("small", { class: "muted" }, ` #${w.htRank}`) : null] : (k === curWk && (wkSum[k] || 0) > 0 ? [n(wkSum[k]), el("small", { class: "muted" }, ` · ${t("sales_counting")}`), el("div", { class: "muted small wk-date" }, t("sales_days_in", { d: (wkDays[k] || []).join("·") }))] : [el("span", { class: "muted small" }, k === curWk ? t("sales_counting") : "–")])))),
-            cell("Circle", w.ci, w.ciRank, w.ciVers, w.ciOut, w.ciCut, "sales_out_cut", "sales_out", k >= curWk - 1 ? t("sales_soon") : "–", w.ciDate),
-            cell(t("sales_retail"), w.rt, w.rtRank, w.rtVers, w.rtOut, w.rtCut, "sales_out50_cut", "sales_out50", k >= curWk - 1 ? t("sales_soon") : "–", w.rtDate)) : null).filter(Boolean))),
+            el("td", { "data-l": "Hanteo" }, el("div", { class: "cv" }, ...(w.ht != null ? [n(w.ht), w.htRank ? el("small", { class: "muted" }, ` #${w.htRank}`) : null] : (k === curWk && (wkSum[k] || 0) > 0 ? [n(wkSum[k]), el("div", { class: "muted small" }, `${t("sales_counting")} · ${t("sales_only", { d: (wkDays[k] || []).join("·") })}`)] : [el("span", { class: "muted small" }, k === curWk ? t("sales_counting") : "–")])))),
+            cell("Circle", w.ci, w.ciRank, w.ciVers, w.ciOut, w.ciCut, "sales_out_cut", "sales_out", k >= curWk - 1 ? t("sales_soon") : "–"),
+            cell(t("sales_retail"), w.rt, w.rtRank, w.rtVers, w.rtOut, w.rtCut, "sales_out50_cut", "sales_out50", k >= curWk - 1 ? t("sales_soon") : "–")) : null).filter(Boolean))),
         hd.length ? el("details", { class: "sales-firstweek" }, el("summary", { class: "small" }, t("sales_first_days")),
           el("div", { class: "sales-bars", role: "img", "aria-label": hd.map((x) => `${x.date.slice(5)} ${n(x.n)}${x.rank ? ` #${x.rank}` : ""}`).join(", ") },
             ...hd.map((x) => el("div", { class: "sb", title: `${x.date.slice(5).replace("-", "/")} · ${n(x.n)}` },
@@ -1673,7 +1676,8 @@ if ("serviceWorker" in navigator) {
               el("span", { class: "sb-d" }, x.date.slice(5).replace("-", "/")),
               x.rank ? el("span", { class: "sb-r" }, `#${x.rank}`) : null))),
           el("p", { class: "muted small" }, t("sales_days_src"), " ", hs.post ? ext(hs.post, "@koreansales_twt ↗") : null)) : null,
-        el("p", { class: "muted small" }, t("sales_reg_note"), " · ", t("sales_wk_note"), " · ", t("sales_src")),
+        el("details", { class: "sales-basis" }, el("summary", { class: "small" }, t("sales_basis")),
+          el("ul", { class: "muted small" }, ...["sales_b1", "sales_b2", "sales_b3", "sales_b4"].map((k) => el("li", {}, t(k))))),
         hs.week_url ? ext(hs.week_url, `Hanteo ${t("sales_wk_n", { n: 1 })} ↗`) : null,
         ext("https://www.hanteochart.com/ko/charts/album/weekly", "Hanteo Chart ↗"),
         ext("https://circlechart.kr/page_chart/album.circle?nationGbn=T&serviceGbn=ALL&termGbn=week", "Circle Chart ↗")));

@@ -231,7 +231,7 @@
     if (q.get("mode") === "rank") left.innerHTML = `<div class="kicker">💿 써클차트 주간 앨범 · ${esc(q.get("wk"))}</div>
       <div class="it-pos">${esc(q.get("rank"))}<span style="font-size:70px;margin-left:6px">위</span></div>
       <div class="it-t">${esc(q.get("title"))}</div>
-      <div class="it-cc"><span style="padding:9px 18px">주간 ${(+q.get("ws")).toLocaleString("ko-KR")}장</span><span style="padding:9px 18px">누적 ${(+q.get("cum")).toLocaleString("ko-KR")}장</span></div>`;
+      <div class="it-cc"><span style="padding:9px 18px">주간 출고 ${(+q.get("ws")).toLocaleString("ko-KR")}장</span><span style="padding:9px 18px">누적 ${(+q.get("cum")).toLocaleString("ko-KR")}장</span></div>`;
     else left.innerHTML = `<div class="kicker">💿 써클차트 누적 판매량</div>
       <div class="it-pos">${esc(q.get("man"))}<span style="font-size:64px;margin-left:6px">만 장 돌파</span></div>
       <div class="it-t">${esc(q.get("title"))}</div>
@@ -241,7 +241,7 @@
     const art = document.createElement("img"); art.className = "it-art"; art.src = q.get("art") || ""; document.body.append(art);
     const n = +q.get("sales");
     const term = q.get("term") === "monthly" ? "월간" : q.get("term") === "weekly" ? "주간" : "일간";
-    left.innerHTML = `<div class="kicker">💿 한터차트 ${term} 앨범 · ${esc(q.get("date"))}</div>
+    left.innerHTML = `<div class="kicker">💿 한터차트 ${term} 앨범 · ${esc(q.get("date"))}${q.get("term") === "monthly" ? "" : " 집계"}</div>
       <div class="it-pos">${esc(q.get("rank"))}<span style="font-size:70px;margin-left:6px">위</span></div>
       <div class="it-t">${esc(q.get("title"))}</div>
       ${n >= 500 ? `<div class="it-cc"><span style="padding:9px 18px">💿 ${q.get("term") === "monthly" ? esc(q.get("date")) : "하루"} ${n.toLocaleString("ko-KR")}장</span></div>` : ""}`;
