@@ -45,6 +45,7 @@ A2O SOUL 팬 정보 사이트. 운영자 1명(가을)이 Claude와 함께 만든
 - 트윗은 X 가중치 280자 이내(`webpush.x_weight`).
 - 트윗 초안 해시태그 기본: `#A2OSOUL #A2O_SOUL #에이투오소울 #에투소` (280자 넘으면 그때만 줄이기).
 - 팬에게 나가는 사과·정정 문구만 ~입니다체 (평소 알림·트윗 문구는 지금처럼 ~요체).
+- 小红书(샤오홍슈, 계정 SOUL Tracker): `tools/make_xhs.py`가 이번 주 일정(월~일, KST+베이징 시간)·판매량(트윗과 같은 기준) 중국어 카드(1080×1440)+글을 site/img/xhs/에 만듦 → tweet.html 📕 탭에서 복사해 운영자가 직접 올림(원创声明 끄기, 외부 링크 넣지 않기). 제목 20자 이내.
 - 사이트 업데이트 공지 초안을 쓸 때는 항상 공지 이미지(1200×675, 바뀐 화면 캡처 포함)도 같이 만들어 보내기.
 - 사이트 업데이트 공지를 쓰면 `info.yml` `site_news` 맨 위에도 추가(date·title·body·url, go=바로 가기 주소, image=공지 이미지 site/img/news/, detail=[제목, 설명] 목록, 번역은 translations.yml) → '🆕 업데이트' 탭, 누르면 상세 창.
 - 생일·MV 조회수 돌파 트윗엔 이미지(site/img/tw/, `tools/make_tw_cards.py`로 미리 만듦). 항상 최신 컨셉 포토(멤버 프로필 사진) — 프로필 사진이나 tw_card.html이 바뀌면 Actions가 알아서 다시 만듦.
