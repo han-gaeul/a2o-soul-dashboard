@@ -1613,6 +1613,8 @@ if ("serviceWorker" in navigator) {
       const cum = (hs.first_week || hs.total || 0) + hw.reduce((a, x) => a + x.sales, 0) + after.reduce((a, x) => a + x.sales, 0);
       const yest = hdy.at(-1);
       const mon = (iso) => `${+iso.slice(5, 7)}/${+iso.slice(8)}~`;
+      const md = (ms) => { const d = new Date(ms); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+      const rng = (iso, off = 0) => { const a = new Date(`${iso}T00:00:00Z`).getTime() + off * 86400000; return `${md(a)}~${md(a + 6 * 86400000)}`; };  // 7일 범위 'M/D~M/D'
       const weeks = [];  // 주차: 1주차 = 발매 주
       const rel = new Date(`${sl.release}T00:00:00Z`);
       const wkOf = (iso) => Math.floor((new Date(`${iso}T00:00:00Z`) - rel) / (7 * 86400000)) + 1;
@@ -1621,18 +1623,18 @@ if ("serviceWorker" in navigator) {
       for (const x of sl.circle || []) {
         const [y, w] = x.week.split("-").map(Number); const j4 = new Date(Date.UTC(y, 0, 4));
         const m0 = new Date(j4.getTime() + ((w - 1) * 7 - ((j4.getUTCDay() + 6) % 7)) * 86400000).toISOString().slice(0, 10);
-        const k = wkOf(m0); weeks[k] = { ...(weeks[k] || { label: mon(m0) }), ...(x.out ? { ciOut: true, ciCut: x.cut } : { ci: x.sales, ciRank: x.rank, ciVers: x.versions || [] }) };
+        const k = wkOf(m0); weeks[k] = { ...(weeks[k] || { label: mon(m0) }), ciDate: rng(m0, -1), ...(x.out ? { ciOut: true, ciCut: x.cut } : { ci: x.sales, ciRank: x.rank, ciVers: x.versions || [] }) };  // 써클 주 = 일~토
       }
       for (const x of sl.retail || []) {  // 리테일 주는 일요일 시작 → 다음 날(월)로 주차 맞춤
         const k = wkOf(new Date(new Date(`${x.start}T00:00:00Z`).getTime() + 86400000).toISOString().slice(0, 10));
-        weeks[k] = { ...(weeks[k] || { label: mon(x.start) }), ...(x.out ? { rtOut: true, rtCut: x.cut } : { rt: x.sales, rtRank: x.rank, rtVers: x.versions || [] }) };
+        weeks[k] = { ...(weeks[k] || { label: mon(x.start) }), rtDate: rng(x.start), ...(x.out ? { rtOut: true, rtCut: x.cut } : { rt: x.sales, rtRank: x.rank, rtVers: x.versions || [] }) };
       }
       const curWk = wkOf(new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10));
       const wkSum = {};  // 주간 집계 전 주차: 한터 일간 합계 (100위 안인 날만)
       for (const x of after) wkSum[wkOf(x.date)] = (wkSum[wkOf(x.date)] || 0) + x.sales;
       // 주차 날짜는 한터 기준(발매 주 월요일부터 7일씩) — 리테일(일요일 시작) 날짜가 섞이지 않게
-      for (let k = 1; k <= curWk; k++) weeks[k] = { ...(weeks[k] || {}), label: mon(new Date(rel.getTime() + (k - 1) * 7 * 86400000).toISOString().slice(0, 10)) };
-      const cell = (lab, v, rank, vers, out, cut, kCut, kOut, empty) => el("td", { "data-l": lab }, el("div", { class: "cv" }, ...(v != null
+      for (let k = 1; k <= curWk; k++) weeks[k] = { ...(weeks[k] || {}), label: rng(new Date(rel.getTime() + (k - 1) * 7 * 86400000).toISOString().slice(0, 10)) };  // 한터 주 = 월~일
+      const cell = (lab, v, rank, vers, out, cut, kCut, kOut, empty, date) => el("td", { "data-l": lab }, el("div", { class: "cv" }, ...(date && (v != null || out) ? [el("div", { class: "muted small wk-date" }, date)] : []), ...(v != null
         ? [n(v), vers && vers.length > 1 ? null : (rank ? el("small", { class: "muted" }, ` #${rank}`) : null),
            ...(vers && vers.length > 1 ? vers.map((x) => el("div", { class: "muted small ver" }, el("i", {}, x.name.replace(/^.*?\((.+)\)$/, "$1")), " ", el("span", { class: "nw" }, `${n(x.sales)} #${x.rank}`))) : [])]
         : [el("span", { class: "muted small" }, out ? (cut ? t(kCut, { n: n(cut) }) : t(kOut)) : empty)])));
@@ -1644,12 +1646,12 @@ if ("serviceWorker" in navigator) {
             const cw = (sl.circle || []).filter((x) => x.sales), cc = cw.reduce((a, x) => a + x.sales, 0);
             if (!cc) return null;
             const [y, w] = cw.at(-1).week.split("-").map(Number), j4 = new Date(Date.UTC(y, 0, 4));
-            const sun = new Date(j4.getTime() + ((w - 1) * 7 - ((j4.getUTCDay() + 6) % 7) + 6) * 86400000);
+            const sun = new Date(j4.getTime() + ((w - 1) * 7 - ((j4.getUTCDay() + 6) % 7) + 5) * 86400000);  // 써클 주는 토요일에 끝남
             return el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_circle_cum")), el("b", {}, n(cc)),
               el("small", { class: "muted" }, `Circle · ~${sun.getUTCMonth() + 1}/${sun.getUTCDate()}`));
           })(),
           hs.first_week ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_first")), el("b", {}, n(hs.first_week)), el("small", { class: "muted" }, `${mon(sl.release)} 7${t("sales_days")}${hs.week_rank ? ` · ${t("sales_wk_rank", { n: hs.week_rank })}` : ""}`)) : null,
-          hw.length ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, `${t("sales_ht_weekly")} · ${t("sales_last_week")}`), el("b", {}, n(hw.at(-1).sales)), el("small", { class: "muted" }, `${mon(hw.at(-1).start)} · #${hw.at(-1).rank}`)) : null,
+          hw.length ? el("div", { class: "now-tile" }, el("span", { class: "muted small" }, `${t("sales_ht_weekly")} · ${t("sales_last_week")}`), el("b", {}, n(hw.at(-1).sales)), el("small", { class: "muted" }, `${rng(hw.at(-1).start)} · #${hw.at(-1).rank}`)) : null,
           (sl.hanteo_monthly || []).length ? (() => {  // 한터 월간 (지난달) — 일간·주간과 헷갈리지 않게 '월간' 표시
             const m = sl.hanteo_monthly.at(-1), mn = new Date(`${m.month}-01T00:00:00Z`).toLocaleDateString(locale, { month: "short", timeZone: "UTC" });
             return el("div", { class: "now-tile" }, el("span", { class: "muted small" }, t("sales_month")), el("b", {}, n(m.sales)), el("small", { class: "muted" }, `${mn} · #${m.rank}`));
@@ -1660,8 +1662,8 @@ if ("serviceWorker" in navigator) {
           el("tbody", {}, ...weeks.map((w, k) => w ? el("tr", {},
             el("td", {}, el("b", {}, t("sales_wk_n", { n: k })), " ", el("span", { class: "muted small" }, w.label)),
             el("td", { "data-l": "Hanteo" }, el("div", { class: "cv" }, ...(w.ht != null ? [n(w.ht), w.htRank ? el("small", { class: "muted" }, ` #${w.htRank}`) : null] : (k === curWk && (wkSum[k] || 0) > 0 ? [n(wkSum[k]), el("small", { class: "muted" }, ` · ${t("sales_counting")}`)] : [el("span", { class: "muted small" }, k === curWk ? t("sales_counting") : "–")])))),
-            cell("Circle", w.ci, w.ciRank, w.ciVers, w.ciOut, w.ciCut, "sales_out_cut", "sales_out", k >= curWk - 1 ? t("sales_soon") : "–"),
-            cell(t("sales_retail"), w.rt, w.rtRank, w.rtVers, w.rtOut, w.rtCut, "sales_out50_cut", "sales_out50", k >= curWk - 1 ? t("sales_soon") : "–")) : null).filter(Boolean))),
+            cell("Circle", w.ci, w.ciRank, w.ciVers, w.ciOut, w.ciCut, "sales_out_cut", "sales_out", k >= curWk - 1 ? t("sales_soon") : "–", w.ciDate),
+            cell(t("sales_retail"), w.rt, w.rtRank, w.rtVers, w.rtOut, w.rtCut, "sales_out50_cut", "sales_out50", k >= curWk - 1 ? t("sales_soon") : "–", w.rtDate)) : null).filter(Boolean))),
         hd.length ? el("details", { class: "sales-firstweek" }, el("summary", { class: "small" }, t("sales_first_days")),
           el("div", { class: "sales-bars", role: "img", "aria-label": hd.map((x) => `${x.date.slice(5)} ${n(x.n)}${x.rank ? ` #${x.rank}` : ""}`).join(", ") },
             ...hd.map((x) => el("div", { class: "sb", title: `${x.date.slice(5).replace("-", "/")} · ${n(x.n)}` },
@@ -1670,7 +1672,7 @@ if ("serviceWorker" in navigator) {
               el("span", { class: "sb-d" }, x.date.slice(5).replace("-", "/")),
               x.rank ? el("span", { class: "sb-r" }, `#${x.rank}`) : null))),
           el("p", { class: "muted small" }, t("sales_days_src"), " ", hs.post ? ext(hs.post, "@koreansales_twt ↗") : null)) : null,
-        el("p", { class: "muted small" }, t("sales_src")),
+        el("p", { class: "muted small" }, t("sales_wk_note"), " · ", t("sales_src")),
         hs.week_url ? ext(hs.week_url, `Hanteo ${t("sales_wk_n", { n: 1 })} ↗`) : null,
         ext("https://www.hanteochart.com/ko/charts/album/weekly", "Hanteo Chart ↗"),
         ext("https://circlechart.kr/page_chart/album.circle?nationGbn=T&serviceGbn=ALL&termGbn=week", "Circle Chart ↗")));
