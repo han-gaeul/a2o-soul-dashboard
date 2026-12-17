@@ -84,6 +84,12 @@
   .tw .vtabs button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   body[data-v="draft"] #kpis, body[data-v="draft"] .st-g { display: none !important; }
   body[data-v="data"] #msg, body[data-v="data"] #warn, body[data-v="data"] #list, body[data-v="data"] #vtips { display: none !important; }
+  body[data-v="xhs"] #msg, body[data-v="xhs"] #warn, body[data-v="xhs"] #list, body[data-v="xhs"] #vtips, body[data-v="xhs"] #kpis, body[data-v="xhs"] .st-g, body[data-v="xhs"] .rng { display: none !important; }
+  body:not([data-v="xhs"]) #xhs { display: none; }
+  .xhs-it { display: grid; grid-template-columns: 150px 1fr; gap: 14px; background: var(--card); border-radius: 14px; padding: 12px; }
+  .xhs-it img { width: 150px; border-radius: 10px; }
+  .xhs-it pre { white-space: pre-wrap; font: inherit; font-size: 13px; margin: 6px 0; max-height: 160px; overflow: auto; background: var(--chip); padding: 8px; border-radius: 8px; }
+  .xhs-it .row { display: flex; gap: 6px; flex-wrap: wrap; }
   .vt-f { display: grid; grid-template-columns: 70px 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
   .vt-f input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; min-width: 0; }
   .vt-h { font-weight: 700; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -278,7 +284,7 @@
     </div>
   </div>
 
-  <nav class="vtabs" id="vtabs" hidden role="tablist"><button type="button" data-v="draft" aria-pressed="true">✍️ 초안</button><button type="button" data-v="data" aria-pressed="false">📊 데이터</button></nav>
+  <nav class="vtabs" id="vtabs" hidden role="tablist"><button type="button" data-v="draft" aria-pressed="true">✍️ 초안</button><button type="button" data-v="data" aria-pressed="false">📊 데이터</button><button type="button" data-v="xhs" aria-pressed="false">📕 小红书</button></nav>
 
   <!-- 로그인 전: 비밀번호만 -->
   <form class="panel" id="login">
@@ -343,6 +349,7 @@
   <div id="warn"></div>
   <div id="vtips" style="display:grid;gap:12px;margin-bottom:12px" hidden></div>
   <div id="list" style="display:grid;gap:12px"></div>
+  <div id="xhs" style="display:grid;gap:12px"><p class="muted small">小红书(샤오홍슈)용 중국어 카드·글 — 이미지 받고 제목·본문 복사해서 creator.rednote.com에서 직접 올리기 (원创声明은 끄기)</p><div id="xhsList" style="display:grid;gap:12px"></div></div>
 </main>
 <aside class="rules-side"><details class="rules" open>
     <summary>📋 자동으로 하는 일</summary>
@@ -513,10 +520,31 @@
   };
   const diff = (a, b, unit) => (b == null ? "" : `어제보다 ${a - b >= 0 ? "+" : ""}${Number(a - b).toLocaleString()}${unit}`);
   document.addEventListener("click", (e) => { if (e.target.id === "ccDlg") e.target.close(); });
+  // 📕 小红书 초안: 수집이 만든 site/img/xhs/xhs.json (카드 이미지 + 중국어 제목·본문)
+  const loadXhs = () => fetch(`img/xhs/xhs.json?t=${Date.now()}`).then((r) => (r.ok ? r.json() : [])).then((items) => {
+    const box = $("xhsList"); box.textContent = "";
+    if (!items.length) { box.textContent = "아직 없어요 (월요일 이번 주 일정 · 판매량 기록이 생기면 만들어져요)"; return; }
+    for (const x of items) {
+      const it = document.createElement("div"); it.className = "xhs-it";
+      const img = document.createElement("img"); img.src = `img/xhs/${x.image}`; img.alt = x.title; img.loading = "lazy";
+      const r = document.createElement("div");
+      const h = document.createElement("b"); h.textContent = x.title;
+      const at = document.createElement("small"); at.className = "muted"; at.textContent = ` · ${String(x.at || "").replace("T", " ").slice(5, 16)}`;
+      const pre = document.createElement("pre"); pre.textContent = x.body;
+      const row = document.createElement("div"); row.className = "row";
+      const btn = (label, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "ghost"; b.textContent = label; b.onclick = fn; return b; };
+      const copy = (t, b) => navigator.clipboard.writeText(t).then(() => { const o = b.textContent; b.textContent = "복사됨 ✓"; setTimeout(() => { b.textContent = o; }, 1200); });
+      const tb = btn("제목 복사", () => copy(x.title, tb)), bb = btn("본문 복사", () => copy(x.body, bb));
+      const dl = document.createElement("a"); dl.className = "ghost"; dl.href = `img/xhs/${x.image}`; dl.download = x.image; dl.textContent = "이미지 받기";
+      row.append(tb, bb, dl);
+      r.append(h, at, pre, row); it.append(img, r); box.append(it);
+    }
+  }).catch(() => { $("xhsList").textContent = "불러오지 못했어요"; });
   // 초안 / 데이터 탭 (마지막에 본 탭 기억)
   const setView = (v) => {
     document.body.dataset.v = v;
     if (v === "data") loadEvents();
+    if (v === "xhs") loadXhs();
     document.querySelectorAll("#vtabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
     try { localStorage.setItem("tw_view", v); } catch (_) { /* 무시 */ }
   };
@@ -526,7 +554,7 @@
   $("daySel").onchange = () => { $("stLoading").hidden = false; $("stLoading").textContent = "📊 숫자 불러오는 중…"; document.body.classList.add("st-wait"); DAY = $("daySel").value; const hs = $("dvHour").querySelector("select"); if (hs) delete hs.dataset.touched; subStats(); };
   setRng(RNG);
   $("weekImg").onclick = () => weekImg();
-  setView((() => { try { return localStorage.getItem("tw_view") === "data" ? "data" : "draft"; } catch (_) { return "draft"; } })());  // 모달 바깥 누르면 닫기
+  setView((() => { try { const v = localStorage.getItem("tw_view"); return v === "data" || v === "xhs" ? v : "draft"; } catch (_) { return "draft"; } })());  // 모달 바깥 누르면 닫기
   // 제목 옆 ⓘ: 마우스 올리거나 누르면 설명
   const tip = (id, text) => {
     const b = $(id).querySelector("b"); b.querySelector(".tip")?.remove();

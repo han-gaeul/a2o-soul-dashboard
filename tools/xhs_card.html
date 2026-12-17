@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1440px; overflow: hidden; font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", sans-serif; }
+  body { background: linear-gradient(160deg, #6c4cf5 0%, #8a3fd9 100%); color: #fff; position: relative; }
+  .top { position: absolute; left: 70px; right: 70px; top: 60px; }
+  .k { font-size: 40px; font-weight: 700; color: #e4dbff; }
+  .h { font-size: 96px; font-weight: 900; line-height: 1.1; margin-top: 10px; }
+  .sub { font-size: 40px; font-weight: 700; margin-top: 14px; color: #fff; }
+  .list { position: absolute; left: 60px; right: 60px; top: 370px; display: grid; gap: 12px; }
+  .row { background: #fff; color: #2b1c7a; border-radius: 34px; padding: 14px 28px; display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: center; box-shadow: 0 10px 30px rgba(30,10,90,.25); }
+  .d { font-size: 38px; font-weight: 900; color: #6c4cf5; line-height: 1.15; }
+  .d small { display: block; font-size: 26px; font-weight: 700; color: #8a7bc0; }
+  .t { font-size: 34px; font-weight: 800; line-height: 1.22; }
+  .t small { display: block; font-size: 25px; font-weight: 600; color: #7a6aa8; margin-top: 6px; }
+  .big { position: absolute; left: 70px; right: 70px; top: 420px; text-align: center; }
+  .rank { font-size: 300px; font-weight: 900; line-height: 1; }
+  .rank span { font-size: 120px; margin-left: 10px; }
+  .album { font-size: 80px; font-weight: 900; margin-top: 30px; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 50px; }
+  .pill { background: #fff; color: #2b1c7a; font-size: 40px; font-weight: 800; padding: 18px 34px; border-radius: 999px; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 60px; text-align: center; font-size: 32px; font-weight: 700; color: #e4dbff; }
+  .foot b { color: #ffd84d; }
+</style></head><body>
+<div class="top"><div class="k" id="k"></div><div class="h" id="h"></div><div class="sub" id="sub"></div></div>
+<div id="main"></div>
+<div class="foot">粉丝自制非官方资讯站 · <b>SOUL Tracker</b></div>
+<script>
+  const q = JSON.parse(decodeURIComponent(location.hash.slice(1) || "{}"));
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  document.getElementById("k").textContent = q.kicker || "";
+  document.getElementById("h").textContent = q.head || "";
+  document.getElementById("sub").textContent = q.sub || "";
+  const m = document.getElementById("main");
+  if (q.rows) {
+    m.className = "list";
+    document.querySelector(".foot").style.display = "none";
+    document.getElementById("k").textContent = "SOUL Tracker · 粉丝自制非官方";
+    m.innerHTML = q.rows.slice(0, 8).map((r) => `<div class="row"><div class="d">${esc(r.d)}<small>${esc(r.w || "")}</small></div><div class="t">${esc(r.t)}${r.s ? `<small>${esc(r.s)}</small>` : ""}</div></div>`).join("");
+  } else {
+    m.className = "big";
+    m.innerHTML = `<div class="rank">${q.unit ? "" : '<span style="margin:0 10px 0 0">第</span>'}${esc(q.rank)}<span>${esc(q.unit || "名")}</span></div><div class="album">${esc(q.album || "")}</div>
+      <div class="pills">${(q.pills || []).map((p) => `<span class="pill">${esc(p)}</span>`).join("")}</div>`;
+  }
+</script></body></html>
