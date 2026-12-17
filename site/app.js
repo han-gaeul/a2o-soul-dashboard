@@ -2722,12 +2722,12 @@ if ("serviceWorker" in navigator) {
     sections.push(el("div", { class: "pf-src" }, t("source"),
       ext(`https://namu.wiki/w/${encodeURIComponent(`${m.ko}(A2O SOUL)`)}`, "namu.wiki")));
     // 맨 위 탭: 프로필 / 영상 / 사진·글 / 포카 — 한 번에 한 묶음만 보여서 창이 짧게 (있는 묶음만)
-    const GRP = { events: "info", tmi: "info", more: "info", fancams: "vid", official: "vid", media: "vid", predebut: "vid", reels: "vid",
+    const GRP = { events: "ev", tmi: "info", more: "info", fancams: "vid", official: "vid", media: "vid", predebut: "vid", reels: "vid",
       photos: "pic", press: "pic", ig: "pic", pc: "pc" };
     const grpOf = (sec) => GRP[(sec.id || "").replace(/^dlg-/, "")] || "info";
-    const cntOf = { info: 0, vid: m.fancams.length + myOff.length + myExt.length + m.predebut.length + myReel.length,
+    const cntOf = { info: 0, ev: myEv.length, vid: m.fancams.length + myOff.length + myExt.length + m.predebut.length + myReel.length,
       pic: myPh.length + myPress.length + (m.ig_mentions || []).length, pc: myPc.length };
-    const TABS = [["info", "👤", t("mem_tab_info")], ["vid", "🎥", t("mem_tab_vid")], ["pic", "📸", t("mem_tab_pic")], ["pc", "🃏", t("mem_tab_pc")]]
+    const TABS = [["info", "👤", t("mem_tab_info")], ["ev", "🎂", t("mem_tab_ev")], ["vid", "🎥", t("mem_tab_vid")], ["pic", "📸", t("mem_tab_pic")], ["pc", "🃏", t("mem_tab_pc")]]
       .filter(([k]) => k === "info" || cntOf[k]);
     let curTab = focus && GRP[focus] ? GRP[focus] : "info";
     const tabBtns = TABS.map(([k, ico, lab]) => {
