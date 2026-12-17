@@ -3457,6 +3457,47 @@ if ("serviceWorker" in navigator) {
       window.__affWide = wide;
       return el("div", {}, el("div", { class: "wi-act" }, kb, save, xb), msg);
     };
+    // 📲 기록 옮기기 — 이 기기 localStorage를 코드로 (브라우저 ↔ 앱은 저장 공간이 따로라). 서버 안 거침.
+    // 기기에 묶인 것(로그인 토큰·푸시 구독·방문 통계)은 빼고 옮김
+    const MV_SKIP = /^(gtoken|dv_day|dv_first|vh_last|lk_last|no_stat|dev|nativeTok|pushTopics|fanMig|ev_.*)$/;
+    const b64 = { enc: (u8) => { let s = ""; u8.forEach((c) => { s += String.fromCharCode(c); }); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); },
+      dec: (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)) };
+    const pipe = async (u8, T) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new T("deflate-raw"))).arrayBuffer());
+    const mvExport = async () => {
+      const o = {};
+      for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!MV_SKIP.test(k)) o[k] = localStorage.getItem(k); }
+      const raw = new TextEncoder().encode(JSON.stringify(o));
+      return window.CompressionStream ? "A2O2." + b64.enc(await pipe(raw, CompressionStream)) : "A2O1." + b64.enc(raw);
+    };
+    const mvImport = async (code) => {
+      const m = /^A2O([12])\.([A-Za-z0-9_-]+)$/.exec(code.replace(/\s+/g, ""));
+      if (!m) throw 0;
+      let u8 = b64.dec(m[2]);
+      if (m[1] === "2") u8 = await pipe(u8, DecompressionStream);
+      const o = JSON.parse(new TextDecoder().decode(u8));
+      if (!o || typeof o !== "object") throw 0;
+      Object.entries(o).forEach(([k, v]) => { if (!MV_SKIP.test(k) && typeof v === "string") localStorage.setItem(k, v); });
+    };
+    const affMove = () => {
+      const msg = el("p", { class: "muted small", role: "status" });
+      const ex = el("button", { type: "button", class: "install" }, t("mv_export"));
+      ex.onclick = async () => {
+        try { const c = await mvExport(); await navigator.clipboard.writeText(c); msg.textContent = t("mv_copied"); if (window.__stEv) window.__stEv("aff.move_out"); }
+        catch (_) { msg.textContent = ""; ta.hidden = false; ta.value = await mvExport().catch(() => ""); ta.select(); }  // 복사 막힌 곳: 직접 복사하게
+      };
+      const ta = el("textarea", { class: "mv-ta", rows: 3, placeholder: t("mv_ph"), hidden: true });
+      let armed = false;
+      const ap = el("button", { type: "button", class: "install", hidden: true }, t("mv_apply"));
+      const im = el("button", { type: "button", class: "install" }, t("mv_import"));
+      im.onclick = () => { ta.hidden = false; ap.hidden = false; ta.value = ""; ta.focus(); armed = false; msg.textContent = ""; };
+      ap.onclick = async () => {
+        if (!armed) { armed = true; msg.textContent = t("mv_warn"); return; }
+        try { await mvImport(ta.value); if (window.__stEv) window.__stEv("aff.move_in"); location.reload(); }
+        catch (_) { armed = false; msg.textContent = t("mv_bad"); }
+      };
+      return el("details", { class: "aff-move" }, el("summary", {}, t("mv_title")), el("p", { class: "muted small" }, t("mv_desc")),
+        el("div", { class: "wi-act" }, ex, im), ta, ap, msg);
+    };
     const card = el("button", { type: "button", class: "card aff-card", id: "affCard" });
     const draw = () => {
       const r = calc(), p = r.next ? ((r.score - r.cur) / (r.next - r.cur)) * 100 : 100;
@@ -3484,7 +3525,8 @@ if ("serviceWorker" in navigator) {
         top.length ? el("div", { class: "aff-mem" }, ...top.map(([m, n]) => el("div", { class: `aff-mrow${m === bias ? " on" : ""}` }, el("span", {}, m), bar((n / mx) * 100), el("span", { class: "muted small" }, fmt(n)))))
           : el("p", { class: "muted small" }, t("aff_mem_none")),
         el("p", { class: "note small" }, t("aff_note")),
-        affShare(r, top));
+        affShare(r, top),
+        affMove());
       dlg.showModal();
     });
     draw();
