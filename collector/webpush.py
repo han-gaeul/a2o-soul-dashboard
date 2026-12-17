@@ -112,7 +112,7 @@ def spike_check(api, priv, state):
     t = j.get("today") or {}
     refs = sorted(((k[4:], v) for k, v in t.items() if k.startswith("ref:")), key=lambda x: -x[1])[:2]
     ccs = sorted(((k[3:], v) for k, v in t.items() if k.startswith("cc:")), key=lambda x: -x[1])[:2]
-    rn = {"direct": "직접", "x": "X", "instagram": "인스타", "ig": "인스타(링크)", "kakao": "카톡", "google": "구글", "naver": "네이버", "youtube": "유튜브", "weibo": "웨이보", "other": "그 밖"}
+    rn = {"direct": "직접", "x": "X", "instagram": "인스타", "ig": "인스타(링크)", "kakao": "카톡", "google": "구글", "naver": "네이버", "youtube": "유튜브", "weibo": "웨이보", "xhs": "샤오홍슈", "other": "그 밖"}
     body = f"{j['hour']}시대 {now}대 (지난 7일 평균 {avg:.0f}대)\n오늘 들어온 곳: " + " · ".join(f"{rn.get(k, k)} {v}" for k, v in refs) + " / 나라: " + " · ".join(f"{k} {v}" for k, v in ccs)
     alert_admin(api, priv, "📈 평소보다 많이 들어오는 중", body, tag="spike")
     print(f"[급증] 알림: {body}")
