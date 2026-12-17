@@ -771,8 +771,12 @@ if ("serviceWorker" in navigator) {
     const goal = (data.mvs || []).filter((v) => v.forecast && v.forecast.target > v.views)
       .map((v) => ({ v, left: v.forecast.target - v.views })).sort((a, b) => a.left - b.left)[0];
     const song = goal ? (((goal.v.title || "").match(/['‘’]([^'‘’]+)['‘’]/) || [])[1] || "MV") + (/INFINITE/i.test(goal.v.title) ? " INFINITE" : "") : "";
+    // 최애 이름은 눌러서 그 멤버 창 (줄 전체는 응원 탭 현황으로)
+    const memLink = (m) => { const a = el("span", { class: "tn-mem", role: "link", tabindex: "0" }, m.name);
+      a.onclick = (e) => { e.stopPropagation(); openMember(m); }; a.onkeydown = (e) => { if (e.key === "Enter") a.onclick(e); }; return a; };
     box.replaceChildren(el("span", { class: "ts-h" }, `📈 ${t("tn_h")}`),
-      el("span", { class: "ts-list" }, ...items.map(([k, v]) => el("span", { class: "tn-i" }, `${k} `, el("b", {}, `+${compact.format(v)}`)))),
+      el("span", { class: "ts-list" }, ...items.map(([k, v], i) => el("span", { class: "tn-i" },
+        ...(me && i === 0 ? ["⭐ ", memLink(me), ` ${t("cat.fancam")} `] : [`${k} `]), el("b", {}, `+${compact.format(v)}`)))),
       el("span", { class: "ts-go" }, "›"),
       goal ? el("span", { class: "tn-goal" }, `🎯 ${t("tn_goal", { s: song, t: compact.format(goal.v.forecast.target), n: compact.format(goal.left) })}`) : null);
     box.hidden = !items.length && !goal;

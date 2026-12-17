@@ -1921,3 +1921,6 @@ button.news-item:hover { background: var(--chip); }
 /* SOUL Tracker 앱(iOS·Android) 안: 화면이 상태바 아래까지 깔리니 위쪽 여백을 상태바만큼 (휴대폰 .wrap 여백보다 뒤에 둬야 이김) */
 html.native-app .wrap { padding-top: max(12px, env(safe-area-inset-top)); }
 html.native-app .tabs { top: env(safe-area-inset-top, 0); }
+/* 📈 어제보다 줄의 최애 이름 — 눌러서 멤버 창 */
+.tn-mem { font-weight: 800; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; cursor: pointer; }
+.tn-mem:hover { color: var(--accent, #6c4cf5); }
