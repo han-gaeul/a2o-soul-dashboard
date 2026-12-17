@@ -1132,11 +1132,15 @@ FAN_KIND = {  # support.yml kind → 나라말 (없으면 '팬 이벤트')
 }
 FAN_HOUR = 10  # KST
 FAN_PRE_KINDS = ("생일카페", "컵홀더")  # 이런 건 일주일 전 저녁에도 미리 한 번 (갈 계획 세우게)
+# + 하루만 하는 것(시작=끝, 광고 등)도 종류 상관없이 미리 한 번 — 당일만 알리면 놓치기 쉬움
 FAN_PRE_DAYS = 7
 FAN_PRE_HOUR = 20  # KST
 FAN_PRE = {"ko": "⏰ D-{n} · {d}부터 {who}{kind}", "en": "⏰ D-{n} · {who}{kind} from {d}", "ja": "⏰ D-{n} · {d}から {who}{kind}", "zh": "⏰ D-{n} · {d} 开始：{who}{kind}",
            "es": "⏰ D-{n} · {who}{kind} desde {d}", "id": "⏰ D-{n} · {who}{kind} mulai {d}", "th": "⏰ D-{n} · {who}{kind} เริ่ม {d}", "pt": "⏰ D-{n} · {who}{kind} a partir de {d}",
-           "fil": "⏰ D-{n} · {who}{kind} simula {d}", "vi": "⏰ D-{n} · {who}{kind} từ {d}"}
+           "fil": "⏰ D-{n} · {who}{kind} simula {d}", "vi": "⏰ D-{n}
+FAN_PRE_ONE = {"ko": "⏰ D-{n} · {d} 하루만 {who}{kind}", "en": "⏰ D-{n} · {who}{kind} on {d} only", "ja": "⏰ D-{n} · {d} 1日だけ {who}{kind}", "zh": "⏰ D-{n} · 仅 {d} 一天：{who}{kind}",
+               "es": "⏰ D-{n} · {who}{kind} solo el {d}", "id": "⏰ D-{n} · {who}{kind} hanya {d}", "th": "⏰ D-{n} · {who}{kind} วันที่ {d} วันเดียว", "pt": "⏰ D-{n} · {who}{kind} só em {d}",
+               "fil": "⏰ D-{n} · {who}{kind} sa {d} lang", "vi": "⏰ D-{n} · {who}{kind} chỉ ngày {d}"} · {who}{kind} từ {d}"}
 
 
 def fan_check(dash, push, priv, state, now, site):
@@ -1153,7 +1157,7 @@ def fan_check(dash, push, priv, state, now, site):
     todo = [(x, False) for x in items if key(x) not in sent_keys] if now.hour >= FAN_HOUR else []
     # 생일카페·컵홀더: 일주일 전 저녁 8시 이후 미리 한 번 더
     if now.hour >= FAN_PRE_HOUR:
-        todo += [(x, True) for x in allx if tomorrow <= str(x.get("start", ""))[:10] <= pre_day and (x.get("kind") or "") in FAN_PRE_KINDS
+        todo += [(x, True) for x in allx if tomorrow <= str(x.get("start", ""))[:10] <= pre_day and ((x.get("kind") or "") in FAN_PRE_KINDS or str(x.get("start", ""))[:10] == str(x.get("end", ""))[:10])
                  and "pre|" + key(x) not in sent_keys]
     if not todo:
         return state
@@ -1182,7 +1186,8 @@ def fan_check(dash, push, priv, state, now, site):
             if pre:
                 st0 = str(x.get("start"))[:10]
                 left = (datetime.strptime(st0, "%Y-%m-%d").date() - now.date()).days
-                tt = (FAN_PRE.get(lang) or FAN_PRE["en"]).replace("{d}", st0[5:10].replace("-", ".")).replace("{n}", str(left))
+                P = FAN_PRE_ONE if st0 == str(x.get("end", ""))[:10] else FAN_PRE
+                tt = (P.get(lang) or P["en"]).replace("{d}", st0[5:10].replace("-", ".")).replace("{n}", str(left))
             kind = x.get("kind") or ""
             kind = kind if lang == "ko" else (FAN_KIND.get(kind, {}).get(lang) or FAN_KIND.get(kind, {}).get("en") or "fan event")
             who = ((ko.get(mem, mem) if lang == "ko" else mem) + " ") if mem else ""
