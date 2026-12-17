@@ -2643,6 +2643,17 @@ if ("serviceWorker" in navigator) {
     const CAM_ROWS = [[["cam", t("mem_cam_cam"), (v) => camKind(v) === "cam"], ["face", t("mem_cam_face"), (v) => camKind(v) === "face"]],
       camShows.map((sh) => [sh, tc(sh), (v) => showOf(v) === sh])];
     const sections = [profile(m)];
+    // 🎂 이 멤버 생일카페·광고 (support.yml, 끝나지 않은 것) — 프로필 바로 아래
+    const myEv = (data.supports || []).filter((x) => x.member === m.name && (x.end || x.start) >= todayKst);
+    if (myEv.length) {
+      const dd = (v) => v.slice(5, 10).replace("-", ".");
+      sections.push(el("section", { class: "dlg-sec", id: "dlg-events" }, el("h3", { class: "mem-h" }, `🎂 ${t("mem_events")}`),
+        ...myEv.map((x) => el("div", { class: "support" },
+          el("div", {}, el("span", { class: `chip ${x.start <= todayKst ? "chip-on" : ""}` }, tc(x.kind) || "-"), " ", el("b", {}, tc(x.title))),
+          el("div", { class: "muted" }, x.end && x.end !== x.start ? `${dd(x.start)} ~ ${dd(x.end)}` : dd(x.start),
+            x.place ? ` · ${x.place}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
+          x.url ? ext(x.url, "↗") : null))));
+    }
     // TMI·여담 (members.yml notes + 매체 프로필 카드) — 프로필에서 따로 떼어 한 칸으로
     const tmiN = m.notes.length;
     if (tmiN) {
