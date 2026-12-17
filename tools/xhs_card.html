@@ -24,7 +24,7 @@
 </style></head><body>
 <div class="top"><div class="k" id="k"></div><div class="h" id="h"></div><div class="sub" id="sub"></div></div>
 <div id="main"></div>
-<div class="foot">粉丝自制非官方资讯站 · <b>SOUL Tracker</b></div>
+<div class="foot">A2O SOUL 粉丝整理 · 非官方</div>
 <script>
   const q = JSON.parse(decodeURIComponent(location.hash.slice(1) || "{}"));
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -35,7 +35,7 @@
   if (q.rows) {
     m.className = "list";
     document.querySelector(".foot").style.display = "none";
-    document.getElementById("k").textContent = "SOUL Tracker · 粉丝自制非官方";
+    document.getElementById("k").textContent = "A2O SOUL · 粉丝整理";
     m.innerHTML = q.rows.slice(0, 8).map((r) => `<div class="row"><div class="d">${esc(r.d)}<small>${esc(r.w || "")}</small></div><div class="t">${esc(r.t)}${r.s ? `<small>${esc(r.s)}</small>` : ""}</div></div>`).join("");
   } else {
     m.className = "big";
