@@ -221,8 +221,7 @@ def candidates(dash, site, now):
     """지금 보낼 만한 알림 후보 [(key, topic, kind, data)]."""
     tr = dash.get("tr") or {}
     out = []
-    if now.replace(hour=11, minute=30, second=0, microsecond=0) <= now < now.replace(hour=12, minute=0, second=0, microsecond=0):  # 점심 알림 (하루 한 번)
-        out.append((f"lunch|{now:%Y-%m-%d}", "lunch", "lunch", {"url": site + "menu.html", "no_draft": True}))
+    # 점심 알림(lunch)은 뺌 — 문식당 앱이 폰 안에서 11:30 알림 (사이트 알림 목록에서도 없앰)
     for x in dash.get("notice_posts") or []:  # 새 공지 (최근 6시간 안)
         if x.get("at") and now - _kst(x["at"]) < timedelta(hours=6):
             out.append((f"np|{x['url']}", "notice", "notice", {"body": _first_line(x["text"]), "url": site + "#notice", "tr": {}}))
