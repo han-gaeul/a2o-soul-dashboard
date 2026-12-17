@@ -4738,8 +4738,8 @@ if ("serviceWorker" in navigator) {
       const nativeToken = () => new Promise((ok, no) => {  // 앱 푸시 기기 토큰 받기
         const hs = [];
         const done = (f, v) => { hs.forEach((h) => h && h.remove && h.remove()); f(v); };
-        PN.addListener("registration", (x) => done(ok, x.value)).then((h) => hs.push(h));
-        PN.addListener("registrationError", (e) => done(no, e)).then((h) => hs.push(h));
+        Promise.resolve(PN.addListener("registration", (x) => done(ok, x.value))).then((h) => hs.push(h));  // 앱 버전에 따라 Promise가 아니라 핸들을 바로 줌
+        Promise.resolve(PN.addListener("registrationError", (e) => done(no, e))).then((h) => hs.push(h));
         PN.register().catch((e) => done(no, e));
         setTimeout(() => done(no, new Error("timeout")), 20000);
       });
