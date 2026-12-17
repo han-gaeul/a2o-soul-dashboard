@@ -33,7 +33,7 @@
     <tr><td>기기 ID</td><td>커뮤니티 신고·차단, 하루 글 수 제한</td><td>브라우저에 만든 무작위 번호를 해시로만 저장</td></tr>
     <tr><td>닉네임·글·댓글·사진</td><td>커뮤니티에 직접 올린 내용</td><td>글을 지우면 함께 삭제</td></tr>
     <tr><td>익명 글 비밀번호</td><td>익명 글을 지울 때 확인</td><td>해시로만 저장</td></tr>
-    <tr><td>알림 구독 정보</td><td>앱 알림을 켰을 때 — 브라우저가 주는 알림 주소, 고른 알림 종류·언어</td><td>알림을 끄면 삭제</td></tr>
+    <tr><td>알림 구독 정보</td><td>알림을 켰을 때 — 브라우저가 주는 알림 주소(앱은 Apple·Google 앱 알림 토큰), 고른 알림 종류·언어·최애</td><td>알림을 끄면 삭제</td></tr>
     <tr><td>의견·제보 폼의 X 아이디·이메일</td><td>연락 수단을 고른 경우에만 — 제보 확인·답장, X 아이디는 반영된 정보 옆 "제보 @아이디" 표시</td><td>Google 설문지에만 저장, 연락 외에는 쓰지 않음</td></tr>
     <tr><td>최애·언어·본 영상 등 설정</td><td>사이트 편의 기능</td><td>내 브라우저에만 저장 (사이트 언어는 아래 기기 수 셀 때 언어별 합계로만 셈)</td></tr>
   </table>
@@ -47,13 +47,13 @@
     <li>알림 구독: 알림을 끄거나 브라우저에서 구독이 만료될 때까지</li>
   </ul>
 
-  <p><b>문식당 iOS 앱</b>은 사이트의 문식당 화면을 그대로 띄우는 앱이라 위와 같은 정보만 다룹니다. 점심 알림은 서버를 거치지 않고 폰 안에서 예약되며(로컬 알림), 앱이 따로 모으는 정보는 없습니다.</p>
+  <p><b>SOUL Tracker 앱(iOS·Android)</b>은 사이트를 그대로 띄우는 앱이라 위와 같은 정보만 다루고, 앱 알림을 켜면 알림 토큰을 위 알림 구독 정보로 저장합니다. <b>문식당 앱(iOS·Android)</b>은 사이트의 문식당 화면을 그대로 띄우는 앱이라 위와 같은 정보만 다룹니다. 점심 알림은 서버를 거치지 않고 폰 안에서 예약되며(로컬 알림), 앱이 따로 모으는 정보는 없습니다.</p>
 
   <h2>3. 처리 위탁</h2>
   <p>사이트는 GitHub Pages, 데이터·알림·커뮤니티는 Cloudflare(Workers·D1·KV)에서 운영됩니다. 구글 로그인은 Google Identity Services를 사용합니다.</p>
 
   <h2>4. 요청·문의</h2>
-  <p>내 글 삭제, 차단 해제, 정보 삭제 요청은 <a href="https://docs.google.com/forms/d/e/1FAIpQLSf6AiaTcOE6EUweWYeOUyMpUUgS6CGLwwYTEDbbgDCgIt8xyg/viewform" target="_blank" rel="noopener">의견·제보 폼</a>으로 보내 주세요. 사진·이미지는 권리자가 요청하면 바로 내립니다.</p>
+  <p>계정·데이터 삭제 방법은 <a href="delete.html">삭제 요청 안내</a>에 있습니다. 내 글 삭제, 차단 해제, 정보 삭제 요청은 <a href="https://docs.google.com/forms/d/e/1FAIpQLSf6AiaTcOE6EUweWYeOUyMpUUgS6CGLwwYTEDbbgDCgIt8xyg/viewform" target="_blank" rel="noopener">의견·제보 폼</a>으로 보내 주세요. 사진·이미지는 권리자가 요청하면 바로 내립니다.</p>
 
   <hr>
 
@@ -64,15 +64,16 @@
     <li><b>Google sign-in (community):</b> we store only a hashed form of your Google account ID. Your email is checked once to see if you're an admin and is not stored.</li>
     <li><b>Device ID:</b> a random ID made in your browser, stored only as a hash, used for reports, bans and daily post limits.</li>
     <li><b>Posts, comments, photos and nicknames</b> you submit are stored until you or the admin delete them. Anonymous post passwords are stored hashed.</li>
-    <li><b>Push alerts:</b> the endpoint your browser provides, plus your chosen topics and language — deleted when you turn alerts off.</li>
+    <li><b>Push alerts:</b> the endpoint your browser provides (or the Apple/Google push token in the apps), plus your chosen topics and language — deleted when you turn alerts off.</li>
     <li><b>Feedback form:</b> your X handle or email only if you choose a contact method — used just to follow up (an X handle may be shown as “Tip by @handle”). Kept in Google Forms and never used for anything else.</li>
     <li><b>Preferences</b> (bias, language, watched videos) stay in your browser only.</li>
     <li>To count devices, the site sends a once-a-day "visited" ping (plus whether it's a first visit mobile/PC/tablet, the operating system type (iOS, Android, Windows, etc. — name only), and whether it was opened as the home-screen app, a browser or an in-app browser, the site language, how many days since your first visit, and where you came from — only the site name like X or a search engine, never the full address; opening a tab also sends a once-a-day "opened" ping per tab, and likewise once a day per kind: arriving from a push alert (topic only), clicking an outside link (site name only), or using a menu-page feature; the hour of the visit is counted only as an hourly total; country is counted only as a daily total from Cloudflare's country code). No ID or IP is sent or stored — only daily totals. The first-visit date stays in your browser (localStorage).</li>
     <li>We do <b>not</b> store IP addresses. Anonymous posting uses Cloudflare Turnstile to check you're human.</li>
     <li>Ban records from reports last 30 days.</li>
-    <li><b>Moon Sikdang iOS app:</b> it shows the site's Moon Sikdang page, so it handles only the information above. Lunch reminders are scheduled on your phone (local notifications) without our server, and the app collects nothing else.</li>
+    <li><b>SOUL Tracker app (iOS/Android):</b> shows this site, so it handles only the information above; turning on alerts stores its push token as an alert subscription.</li>
+    <li><b>Moon Sikdang app (iOS/Android):</b> it shows the site's Moon Sikdang page, so it handles only the information above. Lunch reminders are scheduled on your phone (local notifications) without our server, and the app collects nothing else.</li>
     <li>Hosting: GitHub Pages and Cloudflare (Workers, D1, KV). Sign-in: Google Identity Services.</li>
-    <li>Requests (delete my posts or data, unban): use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSf6AiaTcOE6EUweWYeOUyMpUUgS6CGLwwYTEDbbgDCgIt8xyg/viewform" target="_blank" rel="noopener">feedback form</a>.</li>
+    <li>How to delete your account data: see <a href="delete.html">deletion request</a>. Requests (delete my posts or data, unban): use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSf6AiaTcOE6EUweWYeOUyMpUUgS6CGLwwYTEDbbgDCgIt8xyg/viewform" target="_blank" rel="noopener">feedback form</a>.</li>
   </ul>
   <p><a href="./">← SOUL Tracker</a></p>
 </main>
