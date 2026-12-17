@@ -2643,11 +2643,11 @@ if ("serviceWorker" in navigator) {
     const CAM_ROWS = [[["cam", t("mem_cam_cam"), (v) => camKind(v) === "cam"], ["face", t("mem_cam_face"), (v) => camKind(v) === "face"]],
       camShows.map((sh) => [sh, tc(sh), (v) => showOf(v) === sh])];
     const sections = [profile(m)];
-    // 🎂 이 멤버 생일카페·광고 (support.yml, 끝나지 않은 것) — 프로필 바로 아래
+    // 🎂 이 멤버 생일카페·광고 (support.yml, 끝나지 않은 것) — 프로필 탭 맨 위 (날짜가 정해진 소식이라)
     const myEv = (data.supports || []).filter((x) => x.member === m.name && (x.end || x.start) >= todayKst);
     if (myEv.length) {
       const dd = (v) => v.slice(5, 10).replace("-", ".");
-      sections.push(el("section", { class: "dlg-sec", id: "dlg-events" }, el("h3", { class: "mem-h" }, `🎂 ${t("mem_events")}`),
+      sections.unshift(el("section", { class: "dlg-sec", id: "dlg-events" }, el("h3", { class: "mem-h" }, `🎂 ${t("mem_events")}`),
         ...myEv.map((x) => el("div", { class: "support" },
           el("div", {}, el("span", { class: `chip ${x.start <= todayKst ? "chip-on" : ""}` }, tc(x.kind) || "-"), " ", el("b", {}, tc(x.title))),
           el("div", { class: "muted" }, x.end && x.end !== x.start ? `${dd(x.start)} ~ ${dd(x.end)}` : dd(x.start),
@@ -2721,21 +2721,32 @@ if ("serviceWorker" in navigator) {
     }
     sections.push(el("div", { class: "pf-src" }, t("source"),
       ext(`https://namu.wiki/w/${encodeURIComponent(`${m.ko}(A2O SOUL)`)}`, "namu.wiki")));
-    // 맨 위 바로가기 (있는 것만, 누르면 그 칸으로)
-    const jumps = [["tmi", "💬", t("tmi_title"), tmiN], ["fancams", "🎥", t("fancams_n", { n: m.fancams.length }), m.fancams.length], ["official", "💜", t("mem_official_n", { n: myOff.length }), myOff.length],
-      ["media", "📺", t("mem_media_n", { n: myExt.length }), myExt.length], ["predebut", "🌱", t("predebut_n", { n: m.predebut.length }), m.predebut.length],
-      ["photos", "📸", t("mem_photos_n", { n: myPh.length }), myPh.length], ["reels", "🎬", t("mem_reels_n", { n: myReel.length }), myReel.length],
-      ["press", "📰", t("mem_press_n", { n: myPress.length }), myPress.length], ["pc", "🃏", `${t("photocards")} ${myPc.length}`, myPc.length],
-      ["ig", "📷", t("ig_mentions", { n: (m.ig_mentions || []).length }), (m.ig_mentions || []).length]].filter((x) => x[3]);
-    if (jumps.length >= 2) sections.unshift(el("nav", { class: "mem-jump" }, ...jumps.map(([k, ico, lab]) => {
-      const b = el("button", { type: "button" }, `${ico} ${lab}`);
-      b.addEventListener("click", () => $(`dlg-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    // 맨 위 탭: 프로필 / 영상 / 사진·글 / 포카 — 한 번에 한 묶음만 보여서 창이 짧게 (있는 묶음만)
+    const GRP = { events: "info", tmi: "info", more: "info", fancams: "vid", official: "vid", media: "vid", predebut: "vid", reels: "vid",
+      photos: "pic", press: "pic", ig: "pic", pc: "pc" };
+    const grpOf = (sec) => GRP[(sec.id || "").replace(/^dlg-/, "")] || "info";
+    const cntOf = { info: 0, vid: m.fancams.length + myOff.length + myExt.length + m.predebut.length + myReel.length,
+      pic: myPh.length + myPress.length + (m.ig_mentions || []).length, pc: myPc.length };
+    const TABS = [["info", "👤", t("mem_tab_info")], ["vid", "🎥", t("mem_tab_vid")], ["pic", "📸", t("mem_tab_pic")], ["pc", "🃏", t("mem_tab_pc")]]
+      .filter(([k]) => k === "info" || cntOf[k]);
+    let curTab = focus && GRP[focus] ? GRP[focus] : "info";
+    const tabBtns = TABS.map(([k, ico, lab]) => {
+      const b = el("button", { type: "button", role: "tab" }, `${ico} ${lab}`, cntOf[k] ? el("span", { class: "mt-n" }, ` ${fmt(cntOf[k])}`) : null);
+      b.addEventListener("click", () => { curTab = k; paintTabs(); dlg.scrollTop = 0; ev("act:memtab." + k); });
       return b;
-    })));
+    });
+    const paintTabs = () => {
+      tabBtns.forEach((b, i) => { const on = TABS[i][0] === curTab; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
+      sections.forEach((sec) => { if (sec !== tabNav) sec.hidden = grpOf(sec) !== curTab; });
+    };
+    const tabNav = el("nav", { class: "mem-tabs", role: "tablist" }, ...tabBtns);
+    if (TABS.length >= 2) { sections.unshift(tabNav); paintTabs(); }
     $("dlgBody").replaceChildren(...sections);
     if (route()[0] !== "member" || route()[1] !== m.name) history.replaceState(null, "", `#member/${encodeURIComponent(m.name)}`);
     dlg.showModal();
     dlg.scrollTop = 0;
+    const dh = $("dlgTitle").closest(".dlg-head");  // 탭이 창 제목 바로 아래에 붙게
+    if (dh) dlg.style.setProperty("--dlg-head-h", `${dh.offsetHeight}px`);
     if (focus) $(`dlg-${focus}`)?.scrollIntoView();
   }
 

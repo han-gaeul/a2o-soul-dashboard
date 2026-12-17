@@ -1613,3 +1613,8 @@ window.shareIcons = (root) => {
   const V = {"ko": "생일카페·광고", "en": "Birthday cafes & ads", "ja": "誕生日カフェ・広告", "zh": "生日咖啡·应援广告", "es": "Cafés de cumpleaños y anuncios", "id": "Kafe ulang tahun & iklan", "th": "คาเฟ่วันเกิดและโฆษณา", "pt": "Cafés de aniversário e anúncios", "fil": "Birthday cafe at ads", "vi": "Cà phê sinh nhật & quảng cáo"};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].mem_events = v;
 })();
+// 👤 멤버 창 탭
+(() => {
+  const V = {"ko": ["프로필", "영상", "사진·글", "포카"], "en": ["Profile", "Videos", "Photos & posts", "Photocards"], "ja": ["プロフィール", "動画", "写真・投稿", "トレカ"], "zh": ["资料", "视频", "照片·帖子", "小卡"], "es": ["Perfil", "Videos", "Fotos y posts", "Photocards"], "id": ["Profil", "Video", "Foto & postingan", "Photocard"], "th": ["โปรไฟล์", "วิดีโอ", "รูปและโพสต์", "โฟโต้การ์ด"], "pt": ["Perfil", "Vídeos", "Fotos e posts", "Photocards"], "fil": ["Profile", "Videos", "Photos at posts", "Photocards"], "vi": ["Hồ sơ", "Video", "Ảnh & bài đăng", "Photocard"]};
+  for (const [l, [a, b, c, d]] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], { mem_tab_info: a, mem_tab_vid: b, mem_tab_pic: c, mem_tab_pc: d });
+})();

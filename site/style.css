@@ -1921,3 +1921,12 @@ button.news-item:hover { background: var(--chip); }
 /* SOUL Tracker 앱(iOS·Android) 안: 화면이 상태바 아래까지 깔리니 위쪽 여백을 상태바만큼 (휴대폰 .wrap 여백보다 뒤에 둬야 이김) */
 html.native-app .wrap { padding-top: max(12px, env(safe-area-inset-top)); }
 html.native-app .tabs { top: env(safe-area-inset-top, 0); }
+/* 멤버 창 탭 (프로필 / 영상 / 사진·글 / 포카) — 창 제목 아래 붙어 있게 */
+.mem-tabs { position: sticky; top: var(--dlg-head-h, 64px); z-index: 2; display: flex; gap: 6px; margin: 0 -4px 12px; padding: 8px 4px; background: var(--card);
+  border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.mem-tabs::-webkit-scrollbar { display: none; }
+.mem-tabs button { flex: 0 0 auto; font: inherit; font-size: 14px; font-weight: 700; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--muted); cursor: pointer; white-space: nowrap; }
+.mem-tabs button.on { background: var(--accent, #6c4cf5); border-color: transparent; color: #fff; }
+.mem-tabs .mt-n { font-weight: 600; opacity: .75; font-size: 12px; }
+@media (max-width: 480px) { .mem-tabs { gap: 4px; } .mem-tabs button { font-size: 13px; padding: 6px 10px; } .mem-tabs .mt-n { font-size: 11px; } }
