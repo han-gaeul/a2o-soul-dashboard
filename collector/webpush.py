@@ -3,7 +3,7 @@
 VAPID_PRIVATE_KEY   VAPID 비밀키(base64url, `npx web-push generate-vapid-keys`의 Private Key) — GitHub Secrets
 targets.yml push.api / push.vapid_public — 구독 저장 Worker 주소, 공개키
 
-주제(topic): notice 새 공지·사녹 신청·차트 진입·급상승 / vote 투표 마감 3시간 전·음방 1위 후보 / show 음방·라이브 1시간 전 / video 새 MV·무대 영상·조회수 돌파 / birthday 멤버 생일 (그날 0시부터) / pc 새 포토카드 (최애 있으면 최애 카드만 바로, 없으면 저녁 7시 모아서)
+주제(topic): notice 새 공지·사녹 신청·차트 진입·급상승 / vote 투표 마감 3시간 전·음방 1위 후보 / show 음방·라이브 1시간 전 / video 새 MV·무대 영상·조회수 돌파 / birthday 멤버 생일 (그날 0시부터) / pc 새 포토카드 (최애 있으면 최애 카드만 바로, 없으면 저녁 7시 모아서) / fan 팬 이벤트·광고 시작 (멤버 항목은 그 멤버 최애 + 최애 없음)
 처음 실행할 땐 지금 있는 것들을 '보낸 것'으로만 기록하고 보내지 않음 (구독 첫날 알림 폭탄 방지)
 """
 import base64
@@ -1112,12 +1112,82 @@ def pc_check(dash, push, priv, state, now, site):
     return state
 
 
+# 팬 이벤트·광고 알림 (fan 주제) — support.yml 항목이 시작하는 날 오전 10시 이후 한 번
+#   멤버 항목: 그 멤버가 최애인 사람 + 최애를 안 고른 사람 / 단체 항목: 모두
+FAN_MSG = {
+    "ko": ("📍 오늘부터 {who}{kind}", "{title}"),
+    "en": ("📍 Starts today: {who}{kind}", "{title}"),
+    "ja": ("📍 今日から {who}{kind}", "{title}"),
+    "zh": ("📍 今天开始：{who}{kind}", "{title}"),
+    "es": ("📍 Desde hoy: {who}{kind}", "{title}"),
+    "id": ("📍 Mulai hari ini: {who}{kind}", "{title}"),
+    "th": ("📍 เริ่มวันนี้: {who}{kind}", "{title}"),
+    "pt": ("📍 A partir de hoje: {who}{kind}", "{title}"),
+    "fil": ("📍 Simula ngayon: {who}{kind}", "{title}"),
+    "vi": ("📍 Bắt đầu hôm nay: {who}{kind}", "{title}"),
+}
+FAN_KIND = {  # support.yml kind → 나라말 (없으면 '팬 이벤트')
+    "생일카페": {"en": "birthday cafe", "ja": "誕生日カフェ", "zh": "生日咖啡", "es": "café de cumpleaños", "id": "kafe ulang tahun", "th": "คาเฟ่วันเกิด", "pt": "café de aniversário", "fil": "birthday cafe", "vi": "cà phê sinh nhật"},
+    "광고": {"en": "ad", "ja": "広告", "zh": "应援广告", "es": "anuncio", "id": "iklan", "th": "โฆษณา", "pt": "anúncio", "fil": "ad", "vi": "quảng cáo"},
+    "서포트": {"en": "fan support", "ja": "サポート", "zh": "应援", "es": "apoyo de fans", "id": "dukungan fans", "th": "ซัพพอร์ต", "pt": "apoio dos fãs", "fil": "fan support", "vi": "hỗ trợ của fan"},
+}
+FAN_HOUR = 10  # KST
+
+
+def fan_check(dash, push, priv, state, now, site):
+    today = now.strftime("%Y-%m-%d")
+    items = [x for x in dash.get("supports") or [] if str(x.get("start", ""))[:10] <= today <= str(x.get("end", ""))[:10]]
+    key = lambda x: f"{str(x.get('start'))[:10]}|{x.get('member', '')}|{x.get('title', '')}"[:120]
+    if "fan_sent" not in state:  # 처음: 이미 시작한 건 보낸 것으로만
+        state["fan_sent"] = [key(x) for x in items if str(x.get("start"))[:10] < today]
+        print(f"[팬 이벤트 알림] 처음 실행 — 이미 시작한 {len(state['fan_sent'])}건은 보낸 것으로 기록")
+    sent_keys = set(state["fan_sent"])
+    todo = [x for x in items if key(x) not in sent_keys]
+    if not todo or now.hour < FAN_HOUR:
+        return state
+    state["fan_sent"] = (state["fan_sent"] + [key(x) for x in todo])[-300:]
+    if not (priv and push.get("api")):
+        return state
+    try:
+        subs = requests.get(push["api"].rstrip("/") + "/subs", headers={"Authorization": f"Bearer {_admin_token(priv)}"}, timeout=20)
+        subs.raise_for_status()
+        subs = subs.json()
+    except Exception as e:  # noqa: BLE001
+        print(f"[팬 이벤트 알림] 구독 목록 실패: {type(e).__name__}")
+        return state
+    ko = {m.get("name"): m.get("ko") or m.get("name") for m in dash.get("members") or []}
+    sent = 0
+    for x in todo:
+        mem = x.get("member") or ""
+        for s in subs:
+            if "fan" not in (s.get("topics") or []):
+                continue
+            bias = s.get("bias") or ""
+            if mem and bias and bias != mem:  # 다른 멤버가 최애인 사람은 빼기
+                continue
+            lang = s.get("lang") or "en"
+            tt, tb = FAN_MSG.get(lang) or FAN_MSG["en"]
+            kind = x.get("kind") or ""
+            kind = kind if lang == "ko" else (FAN_KIND.get(kind, {}).get(lang) or FAN_KIND.get(kind, {}).get("en") or "fan event")
+            who = ((ko.get(mem, mem) if lang == "ko" else mem) + " ") if mem else ""
+            end = str(x.get("end"))[5:10].replace("-", ".")
+            body = " · ".join(v for v in [x.get("title") or "", x.get("place") or "", f"~{end}"] if v)
+            if _send(s, {"title": tt.format(who=who, kind=kind), "body": body[:180], "url": f"{site}?src=push_fan#supports", "tag": "fan|" + key(x)[:50]}, priv, 12 * 3600) == "ok":
+                sent += 1
+    print(f"[팬 이벤트 알림] {len(todo)}건 · 보냄 {sent}")
+    return state
+
+
 def run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
     state = _run(dash, cfg, state, site)
     try:
         state = pc_check(dash, cfg.get("push") or {}, os.environ.get("VAPID_PRIVATE_KEY"), state, datetime.now(KST), site)
     except Exception as e:  # noqa: BLE001
         print(f"[포카 알림] 실패: {type(e).__name__} {e}")
+    try:
+        state = fan_check(dash, cfg.get("push") or {}, os.environ.get("VAPID_PRIVATE_KEY"), state, datetime.now(KST), site)
+    except Exception as e:  # noqa: BLE001
+        print(f"[팬 이벤트 알림] 실패: {type(e).__name__} {e}")
     try:
         posted_alert(cfg.get("push") or {}, os.environ.get("VAPID_PRIVATE_KEY"))
     except Exception as e:  # noqa: BLE001
