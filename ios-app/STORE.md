@@ -63,3 +63,19 @@ This is an unofficial, non-commercial fan-made app.
 
 ## 수출 규정 (Export Compliance)
 - Info.plist에 ITSAppUsesNonExemptEncryption = NO 넣어 둠 → 묻지 않음
+
+---
+
+# 문식당 — Google Play Console 입력 내용 (초안)
+
+- 앱 이름 (30자): 문식당
+- 패키지: com.a2osoultracker.moonsikdang (첫 AAB 업로드 때 고정)
+- 기본 언어: 한국어 · 앱 · 무료
+- 카테고리: 식음료
+- 짧은 설명 (80자): 오늘 뭐 먹지? 식권 뽑기·메뉴 월드컵·룰렛으로 메뉴 정하는 메뉴 자판기
+- 자세한 설명: 위 App Store '설명' 그대로
+- 그래픽 이미지 (1024×500): store/play_feature.png
+- 휴대전화 스크린샷: store/play_01~04.png (Play는 세로:가로 2:1 이하라 양옆을 채움)
+- 개인정보처리방침: https://a2osoul-tracker.com/privacy.html
+- 광고: 없음 · 대상 연령: 13세 이상 · 데이터 수집: 없음(로그인 없음, 알림은 기기 안 예약)
+- 빌드: Actions → moonsikdang-android → Run workflow (upload 체크) → 아티팩트의 .aab
