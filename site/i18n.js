@@ -1608,3 +1608,8 @@ window.shareIcons = (root) => {
   const V = {"ko": "📍 팬 이벤트·광고 (시작하는 날 · 생일카페는 일주일 전에도 · 최애를 고르면 최애 것만)", "en": "📍 Fan events & ads (the day a birthday cafe or ad starts · only your bias's if you picked one)", "ja": "📍 ファンイベント・広告（誕生日カフェや広告の初日・推しを選ぶと推しのものだけ）", "zh": "📍 粉丝活动·应援广告（生日咖啡、广告开始当天 · 选了本命只推本命的）", "es": "📍 Eventos y anuncios de fans (el día que empiezan · solo de tu bias si elegiste uno)", "id": "📍 Event & iklan fans (hari dimulainya · hanya bias kamu jika sudah dipilih)", "th": "📍 อีเวนต์และโฆษณาจากแฟน (วันที่เริ่ม · เลือกเมนแล้วจะแจ้งแค่ของเมน)", "pt": "📍 Eventos e anúncios de fãs (no dia em que começam · só do seu bias se escolheu um)", "fil": "📍 Fan events at ads (sa araw ng simula · bias mo lang kung may pinili ka)", "vi": "📍 Sự kiện & quảng cáo của fan (ngày bắt đầu · chỉ của bias nếu bạn đã chọn)"};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].push_t_fan = v;
 })();
+// 🎂 멤버 창 — 이 멤버 생일카페·광고
+(() => {
+  const V = {"ko": "생일카페·광고", "en": "Birthday cafes & ads", "ja": "誕生日カフェ・広告", "zh": "生日咖啡·应援广告", "es": "Cafés de cumpleaños y anuncios", "id": "Kafe ulang tahun & iklan", "th": "คาเฟ่วันเกิดและโฆษณา", "pt": "Cafés de aniversário e anúncios", "fil": "Birthday cafe at ads", "vi": "Cà phê sinh nhật & quảng cáo"};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].mem_events = v;
+})();
