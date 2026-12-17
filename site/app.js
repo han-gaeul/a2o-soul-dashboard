@@ -278,7 +278,7 @@ if ("serviceWorker" in navigator) {
   let firstShow = true;  // 처음 열 때 자동으로 뜨는 한눈에 탭은 '본 탭'으로 안 셈 (주소에 #탭이 있으면 셈)
   const drawers = {};
   // 공유 링크: #member/MOON → 멤버 탭, #ep/날짜/방송 → 영상 탭, #cmp/날짜/방송/A/B → 직캠 탭
-  const ROUTE_TAB = { member: "members", pc: "members", ep: "videos", cmp: "videos", fancams: "videos", shops: "cheer", post: "community", vote: "cheer", collab: "cheer", mv: "videos", radio: "cheer", shows: "cheer" };  // 직캠 탭은 영상 탭으로 합침
+  const ROUTE_TAB = { member: "members", pc: "members", supports: "cheer", ep: "videos", cmp: "videos", fancams: "videos", shops: "cheer", post: "community", vote: "cheer", collab: "cheer", mv: "videos", radio: "cheer", shows: "cheer" };  // 직캠 탭은 영상 탭으로 합침
   const route = () => decodeURIComponent(location.hash.slice(1)).split("/");
   function showTab() {
     const [head] = route();
@@ -295,7 +295,7 @@ if ("serviceWorker" in navigator) {
     if (!(firstShow && !location.hash)) tabHit(cur);
     firstShow = false;
     if (head === "shops") setTimeout(() => $("shopHome")?.scrollIntoView({ behavior: "smooth" }), 80);  // 한눈에 '음반 구매처' 링크 → 응원 탭
-    const SEC = { pc: "pcSec", vote: "votesSec", collab: "collabSec", mv: "mvSec", radio: "radioSec", shows: "showSchedSec" };  // 예전 탭 주소 → 합친 탭의 그 칸으로
+    const SEC = { pc: "pcSec", supports: "supportsSec", vote: "votesSec", collab: "collabSec", mv: "mvSec", radio: "radioSec", shows: "showSchedSec" };  // 예전 탭 주소 → 합친 탭의 그 칸으로
     if (SEC[head]) setTimeout(() => $(SEC[head])?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     if (cur === "play") {  // 놀이터 탭: 처음 열 때 play.html 불러옴 (#play/typing → 그 게임) · #play/like = 나와 닮은 멤버 찾기(이 페이지 안)
       const f = $("playFrame"), like = route()[1] === "like", g = like ? "" : route().slice(1, 3).filter(Boolean).map(encodeURIComponent).join("/");  // #play/typing/member_ko_b → 그 게임·모드
@@ -4652,7 +4652,7 @@ if ("serviceWorker" in navigator) {
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     if (cfg.api && cfg.vapid_public && (supported || ios)) {
-      const TOPICS = ["notice", "vote", "show", "video", "birthday", "pc", "lunch"];  // lunch: 오늘 뭐 먹지찬 점심 알림 · pc: 새 포토카드 (최애 있으면 최애 카드만) — 둘 다 기본은 꺼짐
+      const TOPICS = ["notice", "vote", "show", "video", "birthday", "fan", "pc", "lunch"];  // lunch: 오늘 뭐 먹지찬 점심 알림 · pc: 새 포토카드 (최애 있으면 최애 카드만) — 둘 다 기본은 꺼짐
       const dlg = $("pushDlg"), btn = $("pushBtn");
       const keyBytes = (b64) => Uint8Array.from(atob(b64.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64.length + 3) % 4)), (c) => c.charCodeAt(0));
       const getSub = async () => (PN ? (pref.get("nativeTok", "") ? { native: pref.get("nativeTok", "") } : null)
@@ -4745,10 +4745,22 @@ if ("serviceWorker" in navigator) {
         $("pushBody").replaceChildren(...body);
       };
       btn.onclick = () => { render(); dlg.showModal(); };
+      // 새 알림 주제 '팬 이벤트·광고'(fan)는 이미 알림을 켠 사람에게도 한 번 켜 줌 (설정에서 끌 수 있음)
+      setTimeout(async () => {
+        const topics = pref.get("pushTopics", null);
+        if (!Array.isArray(topics) || pref.get("fanMig", false)) return;
+        pref.set("fanMig", true);
+        if (topics.includes("fan")) return;
+        topics.push("fan"); pref.set("pushTopics", topics);
+        const s = await getSub().catch(() => null);
+        if (!s) return;
+        fetch(cfg.api.replace(/\/$/, "") + "/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...subBody(s), topics, lang: LANG, bias: pref.get("bias", "") }) }).catch(() => {});
+      }, 3000);
       // 최애를 바꾸면 구독에도 알려 줌 (포카 알림을 새 최애 카드로) — 포카 알림을 켠 구독만
       window.pushResync = async () => {
         const topics = pref.get("pushTopics", null);
-        if (!Array.isArray(topics) || !topics.includes("pc")) return;
+        if (!Array.isArray(topics) || !(topics.includes("pc") || topics.includes("fan"))) return;
         const s = await getSub().catch(() => null);
         if (!s) return;
         fetch(cfg.api.replace(/\/$/, "") + "/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
