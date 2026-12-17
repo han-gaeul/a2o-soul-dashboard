@@ -1132,20 +1132,31 @@ FAN_KIND = {  # support.yml kind → 나라말 (없으면 '팬 이벤트')
     "서포트": {"en": "fan support", "ja": "サポート", "zh": "应援", "es": "apoyo de fans", "id": "dukungan fans", "th": "ซัพพอร์ต", "pt": "apoio dos fãs", "fil": "fan support", "vi": "hỗ trợ của fan"},
 }
 FAN_HOUR = 10  # KST
+FAN_PRE_KINDS = ("생일카페", "컵홀더")  # 이런 건 전날 저녁에도 미리 한 번
+FAN_PRE_HOUR = 20  # KST, 전날
+FAN_PRE = {"ko": "⏰ 내일부터 {who}{kind}", "en": "⏰ Starts tomorrow: {who}{kind}", "ja": "⏰ 明日から {who}{kind}", "zh": "⏰ 明天开始：{who}{kind}",
+           "es": "⏰ Empieza mañana: {who}{kind}", "id": "⏰ Mulai besok: {who}{kind}", "th": "⏰ เริ่มพรุ่งนี้: {who}{kind}", "pt": "⏰ Começa amanhã: {who}{kind}",
+           "fil": "⏰ Simula bukas: {who}{kind}", "vi": "⏰ Bắt đầu ngày mai: {who}{kind}"}
 
 
 def fan_check(dash, push, priv, state, now, site):
     today = now.strftime("%Y-%m-%d")
-    items = [x for x in dash.get("supports") or [] if str(x.get("start", ""))[:10] <= today <= str(x.get("end", ""))[:10]]
+    tomorrow = (now + timedelta(days=1)).strftime("%Y-%m-%d")
+    allx = dash.get("supports") or []
+    items = [x for x in allx if str(x.get("start", ""))[:10] <= today <= str(x.get("end", ""))[:10]]
     key = lambda x: f"{str(x.get('start'))[:10]}|{x.get('member', '')}|{x.get('title', '')}"[:120]
     if "fan_sent" not in state:  # 처음: 이미 시작한 건 보낸 것으로만
         state["fan_sent"] = [key(x) for x in items if str(x.get("start"))[:10] < today]
         print(f"[팬 이벤트 알림] 처음 실행 — 이미 시작한 {len(state['fan_sent'])}건은 보낸 것으로 기록")
     sent_keys = set(state["fan_sent"])
-    todo = [x for x in items if key(x) not in sent_keys]
-    if not todo or now.hour < FAN_HOUR:
+    todo = [(x, False) for x in items if key(x) not in sent_keys] if now.hour >= FAN_HOUR else []
+    # 생일카페·컵홀더: 전날 저녁 8시 이후 '내일부터' 한 번 더
+    if now.hour >= FAN_PRE_HOUR:
+        todo += [(x, True) for x in allx if str(x.get("start", ""))[:10] == tomorrow and (x.get("kind") or "") in FAN_PRE_KINDS
+                 and "pre|" + key(x) not in sent_keys]
+    if not todo:
         return state
-    state["fan_sent"] = (state["fan_sent"] + [key(x) for x in todo])[-300:]
+    state["fan_sent"] = (state["fan_sent"] + [("pre|" if pre else "") + key(x) for x, pre in todo])[-300:]
     if not (priv and push.get("api")):
         return state
     try:
@@ -1157,7 +1168,7 @@ def fan_check(dash, push, priv, state, now, site):
         return state
     ko = {m.get("name"): m.get("ko") or m.get("name") for m in dash.get("members") or []}
     sent = 0
-    for x in todo:
+    for x, pre in todo:
         mem = x.get("member") or ""
         for s in subs:
             if "fan" not in (s.get("topics") or []):
@@ -1167,12 +1178,14 @@ def fan_check(dash, push, priv, state, now, site):
                 continue
             lang = s.get("lang") or "en"
             tt, tb = FAN_MSG.get(lang) or FAN_MSG["en"]
+            if pre:
+                tt = FAN_PRE.get(lang) or FAN_PRE["en"]
             kind = x.get("kind") or ""
             kind = kind if lang == "ko" else (FAN_KIND.get(kind, {}).get(lang) or FAN_KIND.get(kind, {}).get("en") or "fan event")
             who = ((ko.get(mem, mem) if lang == "ko" else mem) + " ") if mem else ""
             end = str(x.get("end"))[5:10].replace("-", ".")
             body = " · ".join(v for v in [x.get("title") or "", x.get("place") or "", f"~{end}"] if v)
-            if _send(s, {"title": tt.format(who=who, kind=kind), "body": body[:180], "url": f"{site}?src=push_fan#supports", "tag": "fan|" + key(x)[:50]}, priv, 12 * 3600) == "ok":
+            if _send(s, {"title": tt.format(who=who, kind=kind), "body": body[:180], "url": f"{site}?src=push_fan#supports", "tag": ("fanpre|" if pre else "fan|") + key(x)[:50]}, priv, 12 * 3600) == "ok":
                 sent += 1
     print(f"[팬 이벤트 알림] {len(todo)}건 · 보냄 {sent}")
     return state
