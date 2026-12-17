@@ -706,7 +706,7 @@ def tweet_text(kind, data):
         wk = f"{int(f_[5:7])}/{int(f_[8:10])}~{int(t_[5:7])}/{int(t_[8:10])}"
         if not data.get("milestone", True):  # 순위만 (누적 돌파 아님)
             return (f"💿 {data['album']} 써클차트 주간 앨범 {data['rank']}위 ({wk})\n"
-                    f"주간 {data['week_sales']:,}장 · 누적 {data['cum']:,}장\n\n{TAGS} #SUPERSTAR")
+                    f"주간 {data['week_sales']:,}장 · 누적 {data['cum']:,}장 (출고량 기준)\n\n{TAGS} #SUPERSTAR")
         return (f"💿 {data['album']} 써클차트 누적 판매량 {data['man']}만 장 돌파\n"
                 f"누적 {data['cum']:,}장 · {wk} 주간 {data['week_sales']:,}장" + (f" ({data['rank']}위)" if data.get("rank") else "")
                 + f"\n\n{TAGS} #SUPERSTAR")
@@ -717,9 +717,9 @@ def tweet_text(kind, data):
             if data.get("sales", 0) >= 500:
                 line += f"\n{int(d_[5:7])}월 한 달 {data['sales']:,}장 판매"
         else:
-            line = f"💿 {data['album']} 한터차트 일간 앨범 {data['rank']}위 ({int(d_[5:7])}/{int(d_[8:10])})"
+            line = f"💿 {data['album']} 한터차트 일간 앨범 {data['rank']}위 ({int(d_[5:7])}/{int(d_[8:10])} 집계)"
             if data.get("sales", 0) >= 500:
-                line += f"\n하루 {data['sales']:,}장 판매"
+                line += f"\n하루 {data['sales']:,}장 (판매처 등록 기준)"
         return line + f"\n\n{TAGS} #SUPERSTAR"
     if kind == "weekly":  # 주간 요약 — 한국어, 링크 없음 (숫자는 카드에도)
         def man(n):

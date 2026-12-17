@@ -1934,3 +1934,7 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
 .aff-move summary { cursor: pointer; font-weight: 700; font-size: 14px; }
 .aff-move .mv-ta { width: 100%; box-sizing: border-box; margin: 8px 0; font: 16px/1.4 ui-monospace, monospace; border-radius: 10px; padding: 8px; border: 1px solid var(--line, #ddd); }
 .sales-weeks .wk-date { font-size: 11px; opacity: .8; }
+.sales-weeks .th-sub { font-weight: 400; font-size: 11px; margin-top: 2px; }
+.sales-basis { margin-top: 8px; }
+.sales-basis summary { cursor: pointer; color: var(--muted); }
+.sales-basis ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
