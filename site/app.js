@@ -4716,7 +4716,7 @@ if ("serviceWorker" in navigator) {
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     if (cfg.api && cfg.vapid_public && (supported || ios)) {
-      const TOPICS = ["notice", "vote", "show", "video", "birthday", "fan", "pc", "lunch"];  // lunch: 오늘 뭐 먹지찬 점심 알림 · pc: 새 포토카드 (최애 있으면 최애 카드만) — 둘 다 기본은 꺼짐
+      const TOPICS = ["notice", "vote", "show", "video", "birthday", "fan", "pc"];  // pc: 새 포토카드 (최애 있으면 최애 카드만) — 기본은 꺼짐 · 점심 알림(lunch)은 뺌 → 문식당 앱이 폰 안에서 알림
       const dlg = $("pushDlg"), btn = $("pushBtn");
       const keyBytes = (b64) => Uint8Array.from(atob(b64.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64.length + 3) % 4)), (c) => c.charCodeAt(0));
       const getSub = async () => (PN ? (pref.get("nativeTok", "") ? { native: pref.get("nativeTok", "") } : null)
@@ -4758,7 +4758,7 @@ if ("serviceWorker" in navigator) {
           b.onclick = () => { dlg.close(); window.shareIcons && window.shareIcons($("installHelp")); $("installHelp").showModal(); };
           body.push(b);
         } else {
-          const chosen = new Set(pref.get("pushTopics", TOPICS.filter((k) => k !== "lunch" && k !== "pc")));
+          const chosen = new Set(pref.get("pushTopics", TOPICS.filter((k) => k !== "pc")));
           body.push(el("p", { class: "muted small" }, t("push_desc")));
           body.push(el("div", { class: "push-topics" }, ...TOPICS.map((k) => {
             const cb = el("input", { type: "checkbox", value: k, ...(chosen.has(k) ? { checked: "" } : {}) });
@@ -5275,4 +5275,23 @@ if ("serviceWorker" in navigator) {
   };
   showTab();
   openRoute();
+})();
+
+// 📱 SOUL Tracker 앱 안에서 문식당 링크 → 문식당 앱(moonsikdang://)이 있으면 열고, 없으면 스토어(출시 전이면 웹 문식당 그대로)
+(() => {
+  const C = window.Capacitor;
+  if (!(C && C.isNativePlatform && C.isNativePlatform())) return;
+  const IOS = C.getPlatform && C.getPlatform() === "ios";
+  const STORE = IOS ? "" /* App Store 출시 후: https://apps.apple.com/app/id앱번호 */ : "https://play.google.com/store/apps/details?id=com.a2osoultracker.moonsikdang";
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="menu.html"]');
+    if (!a) return;
+    e.preventDefault();
+    const web = a.href;
+    let left = false;
+    const off = () => { if (document.hidden) left = true; };
+    document.addEventListener("visibilitychange", off);
+    location.href = "moonsikdang://open";
+    setTimeout(() => { document.removeEventListener("visibilitychange", off); if (!left && !document.hidden) location.href = STORE || web; }, 1200);
+  }, true);
 })();
