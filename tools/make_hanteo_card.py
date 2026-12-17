@@ -23,7 +23,7 @@ def wanted():
     m = sales.hanteo_monthly_highlight()
     if m:
         out.append(m)
-    c = sales.circle_highlight()  # 써클 누적 10만 단위 돌파
+    c = sales.circle_highlight()  # 써클 주간 10위 안 또는 누적 10만 단위 돌파
     if c:
         out.append({**c, "term": "circle"})
     return [x for x in out if not (OUT / x["card"]).exists()]
@@ -54,7 +54,7 @@ def main():
         for h in todo:
             if h["term"] == "circle":
                 f_, t_ = h["from"], h["to"]
-                q = {"kind": "circle", "man": h["man"], "cum": h["cum"], "ws": h["week_sales"], "rank": h.get("rank") or "", "title": h["album"], "art": art,
+                q = {"kind": "circle", "mode": "ms" if h.get("milestone", True) else "rank", "man": h["man"], "cum": h["cum"], "ws": h["week_sales"], "rank": h.get("rank") or "", "title": h["album"], "art": art,
                      "wk": f"{int(f_[5:7])}/{int(f_[8:10])}~{int(t_[5:7])}/{int(t_[8:10])}"}
                 pg.goto((R / "tools" / "tw_card.html").as_uri() + "?" + urlencode(q))
                 pg.wait_for_timeout(1800)
