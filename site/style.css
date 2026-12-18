@@ -1952,3 +1952,7 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
 .sync-box .install { justify-self: start; }
 .sync-box .push-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .sync-box .push-actions .more { margin: 0; }
+
+/* 친밀도 공유 버튼 — 한 줄에 셋 */
+.wi-act.aff-act { display: flex; flex-wrap: nowrap; gap: 8px; }
+.wi-act.aff-act > * { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 8px; justify-content: center; font-size: 14px; white-space: nowrap; border-radius: 999px; }
