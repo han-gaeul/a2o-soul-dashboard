@@ -768,7 +768,7 @@ def tweet_text(kind, data):
             en = f"🔴 {show_en} is LIVE now — watch A2O SOUL!"
         url = data["url"]
         site_cheer = "https://a2osoul-tracker.com/#cheer"
-        links = [f"📺 생방송 {url}", f"💜 응원법·투표 {site_cheer}"]  # 방송 보기 + 사이트(응원법·투표) 링크 둘 다
+        links = [f"📺 생방송 보기 {url}"]  # 생방송 중엔 방송 보는 링크만 (응원법 링크 X — 운영자 요청)
         if not url or url.rstrip("/") == site_url.rstrip("/"):  # 생방송 링크를 모르면 (예: ENA TV) 사이트 링크만
             links = [f"💜 응원법·투표 {site_cheer}"]
     elif kind == "itunes":  # iTunes 전 세계 차트 — 해외 팬 대상이라 영어 먼저, 나라별 순위(높은 순 6개), 한국어 한 줄
