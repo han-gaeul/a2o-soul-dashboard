@@ -1939,6 +1939,10 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
 .sales-basis summary { cursor: pointer; color: var(--muted); }
 .sales-basis ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
 
-/* 🎂 생카·광고 공지 사진 */
-.sup-imgs { display: flex; gap: 6px; margin: 8px 0 4px; overflow-x: auto; }
-.sup-imgs img { height: 120px; width: auto; max-width: 160px; object-fit: cover; border-radius: 10px; display: block; background: var(--line, #eee); }
+/* 🎂 생카·광고 공지 사진 — 글씨 왼쪽, 사진 오른쪽 */
+.support.has-img { display: grid; grid-template-columns: minmax(0, 1fr) 84px; column-gap: 12px; align-items: start; }
+.support.has-img > * { grid-column: 1; }
+.support.has-img > .sup-th { grid-column: 2; grid-row: 1 / span 4; }
+.sup-th { position: relative; display: block; width: 84px; height: 112px; border-radius: 10px; overflow: hidden; background: var(--line, #eee); }
+.sup-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sup-n { position: absolute; right: 4px; bottom: 4px; padding: 1px 6px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.55); }
