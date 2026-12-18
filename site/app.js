@@ -2609,8 +2609,9 @@ if ("serviceWorker" in navigator) {
     };
     paintStar();
     star.addEventListener("click", () => { setBias(bias === m.name ? "" : m.name); paintStar(); });
-    $("dlgTitle").replaceChildren(avatar(m, "avatar dlg-avatar"), el("span", {}, m.name),
-      m.ko ? el("span", { class: "dlg-ko" }, m.ko) : null, star,
+    // 이름·한글 이름·생일 D-day는 한 묶음 — 좁으면 D-day가 아랫줄로 내려가 버튼과 안 겹침
+    $("dlgTitle").replaceChildren(avatar(m, "avatar dlg-avatar"), el("span", { class: "dlg-nm" }, el("span", {}, m.name),
+      m.ko ? el("span", { class: "dlg-ko" }, m.ko) : null), star,
       shareBtn(() => share(`member/${m.name}`, `A2O SOUL ${m.name}`)));
     // 생일 D-day는 이름 옆 작은 표시로
     if (/^\d{2}-\d{2}$/.test(m.birthday || "")) {

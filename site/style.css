@@ -1957,11 +1957,17 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
 .wi-act.aff-act { display: flex; flex-wrap: nowrap; gap: 8px; }
 .wi-act.aff-act > * { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 8px; justify-content: center; font-size: 14px; white-space: nowrap; border-radius: 999px; }
 
-/* 멤버 창 머리 — 좁은 화면에서 공유 버튼이 닫기 버튼 밑으로 숨던 것: 한글 이름 숨기고 간격 줄임 */
+/* 멤버 창 머리 — 이름·한글 이름·D-day 묶음(.dlg-nm)은 줄바꿈 가능, 좁으면 D-day가 아랫줄로. 공유·닫기 버튼과 간격 */
+#dlgTitle .dlg-nm { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 2px; min-width: 0; flex: 0 1 auto; }
+#dlgTitle .dlg-nm > span { white-space: nowrap; }
 @media (max-width: 480px) {
-  #dlgTitle { gap: 8px; }
-  #dlgTitle .dlg-ko { display: none; }
-  #dlgTitle .share-btn { margin-right: 4px; }
+  .dlg-head { gap: 10px; }
+  #dlgTitle { gap: 6px; flex: 1 1 auto; }
+  #dlgTitle .dlg-nm { column-gap: 6px; }
+  #dlgTitle .avatar, #dlgTitle .dlg-avatar { width: 40px !important; height: 40px !important; min-width: 40px; }
+  #dlgTitle .dlg-bd { font-size: 12px; padding: 2px 7px; }
+  #dlgTitle .bias-btn, #dlgTitle .share-btn { width: 32px; height: 32px; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  #dlgTitle .bias-btn { margin-left: auto; }
 }
 /* 앱(아이폰)에서 팝업 위가 상태 표시줄(시계) 밑으로 잘리던 것 — 안전 영역 안에서만 */
 @supports (padding: env(safe-area-inset-top)) {
