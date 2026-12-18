@@ -3490,7 +3490,10 @@ if ("serviceWorker" in navigator) {
         } }) : null;
       window.__affDraw = draw;  // 미리보기 확인용
       window.__affWide = wide;
-      return el("div", {}, el("div", { class: "wi-act" }, kb, save, xb), msg);
+      kb && (kb.textContent = `💬 ${t("aff_sh_kakao")}`);  // 한 줄에 셋이 들어가게 짧게
+      save.textContent = `📤 ${t("aff_sh_save")}`;
+      xb.textContent = `𝕏 ${t("aff_sh_x")}`;
+      return el("div", {}, el("div", { class: "wi-act aff-act" }, kb, save, xb), msg);
     };
     // 📲 기록 옮기기 — 이 기기 localStorage를 코드로 (브라우저 ↔ 앱은 저장 공간이 따로라). 서버 안 거침.
     // 기기에 묶인 것(로그인 토큰·푸시 구독·방문 통계)은 빼고 옮김
@@ -3559,7 +3562,9 @@ if ("serviceWorker" in navigator) {
         el("h3", { class: "sub-h" }, t("aff_mem")),
         top.length ? el("div", { class: "aff-mem" }, ...top.map(([m, n]) => el("div", { class: `aff-mrow${m === bias ? " on" : ""}` }, el("span", {}, m), bar((n / mx) * 100), el("span", { class: "muted small" }, fmt(n)))))
           : el("p", { class: "muted small" }, t("aff_mem_none")),
-        el("p", { class: "note small" }, t("aff_note")),
+        // 기록 안내 — 동기화를 켰으면 '다른 기기와 맞춰져요', 쓸 수 있는데 안 켰으면 켜는 곳 안내, 못 쓰면(예전 앱) 원래 문구
+        el("p", { class: "note small" }, window.SYNC && (!IS_APP || window.Capacitor?.Plugins?.SocialLogin) && (data.push || {}).google_client_id
+          ? t(window.SYNC.on() && GAUTH.get() ? "aff_note_sync" : "aff_note_local") : t("aff_note")),
         affShare(r, top),
         affMove());
       dlg.showModal();
