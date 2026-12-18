@@ -1956,3 +1956,17 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
 /* 친밀도 공유 버튼 — 한 줄에 셋 */
 .wi-act.aff-act { display: flex; flex-wrap: nowrap; gap: 8px; }
 .wi-act.aff-act > * { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 8px; justify-content: center; font-size: 14px; white-space: nowrap; border-radius: 999px; }
+
+/* 멤버 창 머리 — 좁은 화면에서 공유 버튼이 닫기 버튼 밑으로 숨던 것: 한글 이름 숨기고 간격 줄임 */
+@media (max-width: 480px) {
+  #dlgTitle { gap: 8px; }
+  #dlgTitle .dlg-ko { display: none; }
+  #dlgTitle .share-btn { margin-right: 4px; }
+}
+/* 앱(아이폰)에서 팝업 위가 상태 표시줄(시계) 밑으로 잘리던 것 — 안전 영역 안에서만 */
+@supports (padding: env(safe-area-inset-top)) {
+  dialog { max-height: calc(100dvh - 64px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  dialog[open]:not(.dlg-full) { translate: 0 calc((env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) / 2); }
+  dialog.dlg-full { height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  dialog.dlg-full[open] { translate: 0 calc((env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) / 2); }
+}
