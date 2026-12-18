@@ -765,7 +765,7 @@ def tweet_text(kind, data):
             en = f"⏰ {show_en} starts soon ({data['t']} KST)"
         else:
             title, body = f"🔴 지금 {show} 생방송 중!", "A2O SOUL 무대 같이 봐요 💜"
-            en = f"🔴 {show_en} is LIVE now — watch A2O SOUL!"
+            en = ""  # 생방송 중 글은 영어 줄 없이 (운영자 요청)
         url = data["url"]
         site_cheer = "https://a2osoul-tracker.com/#cheer"
         links = [f"📺 생방송 보기 {url}"]  # 생방송 중엔 방송 보는 링크만 (응원법 링크 X — 운영자 요청)
