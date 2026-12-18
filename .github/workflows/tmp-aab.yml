@@ -1,0 +1,17 @@
+name: tmp-fetch
+on:
+  push:
+    branches: [tmp-aab]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out
+          while read id; do [ -n "$id" ] && curl -sfL -A "Mozilla/5.0" -o "out/$id.jpg" "https://pbs.twimg.com/media/$id?format=jpg&name=orig" || echo "fail $id"; done < tmpfetch/ids.txt
+          ls -la out
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan fetched && git rm -rqf --cached . && git add -f out && git commit -qm fetch && git push -qf origin HEAD:tmp-aab-out
