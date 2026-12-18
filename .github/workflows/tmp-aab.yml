@@ -11,7 +11,14 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p out
-          while read id; do [ -n "$id" ] && curl -sfL -A "Mozilla/5.0" -o "out/$id.jpg" "https://pbs.twimg.com/media/$id?format=jpg&name=orig" || echo "fail $id"; done < tmpfetch/ids.txt
+          while read id; do
+            [ -z "$id" ] && continue
+            case "$id" in
+              1040*) for u in "https://sns-img-qc.xhscdn.com/$id?imageView2/2/w/2160/format/jpg" "https://ci.xiaohongshu.com/$id?imageView2/2/w/2160/format/jpg" "https://sns-img-bd.xhscdn.com/$id"; do
+                       curl -sfL -A "Mozilla/5.0" -e "https://www.xiaohongshu.com/" -o "out/$id.jpg" "$u" && [ -s "out/$id.jpg" ] && { echo "ok $u"; break; }; done ;;
+              *) curl -sfL -A "Mozilla/5.0" -o "out/$id.jpg" "https://pbs.twimg.com/media/$id?format=jpg&name=orig" || echo "fail $id" ;;
+            esac
+          done < tmpfetch/ids.txt
           ls -la out
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git checkout --orphan fetched && git rm -rqf --cached . && git add -f out && git commit -qm fetch && git push -qf origin HEAD:tmp-aab-out
