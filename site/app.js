@@ -2153,6 +2153,18 @@ if ("serviceWorker" in navigator) {
     }
   }
   // 🌏 팬 이벤트·서포트 (support.yml) — 국내·해외(country: 나라 코드) 같이, 나라별로 거르기 + 제보하기
+  // 생카·광고 공지 사진 (support_img.json — X 공지 글 사진) — 작게 최대 3장, 누르면 원본
+  const supThumbs = (x) => {
+    const imgs = (x.images || []).slice(0, 3);
+    if (!imgs.length) return null;
+    const sz = (u, n) => (/pbs\.twimg\.com\/media\//.test(u) ? `${u.split("?")[0]}?name=${n}` : u);
+    return el("div", { class: "sup-imgs" }, ...imgs.map((u) => {
+      const im = el("img", { src: sz(u, "small"), alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+      const a = el("a", { href: sz(u, "orig"), target: "_blank", rel: "noopener" }, im);
+      im.addEventListener("error", () => a.remove());
+      return a;
+    }));
+  };
   const supports = data.supports || [];
   {
     const flag = (cc) => (/^[A-Z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "");
@@ -2174,7 +2186,7 @@ if ("serviceWorker" in navigator) {
             el("b", {}, [x.member, tc(x.title)].filter(Boolean).join(" "))),
           el("div", { class: "muted" }, x.end && x.end !== x.start ? `${x.start.slice(5).replace("-", ".")} ~ ${x.end.slice(5).replace("-", ".")}` : x.start.slice(5).replace("-", "."),
             x.place ? ` · ${x.place}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
-          x.url ? ext(x.url, "↗") : null);
+          supThumbs(x), x.url ? ext(x.url, "↗") : null);
       }) : [empty(t("no_supports"))]));
     };
     draw();
@@ -2664,7 +2676,7 @@ if ("serviceWorker" in navigator) {
           el("div", {}, el("span", { class: `chip ${x.start <= todayKst ? "chip-on" : ""}` }, tc(x.kind) || "-"), " ", el("b", {}, tc(x.title))),
           el("div", { class: "muted" }, x.end && x.end !== x.start ? `${dd(x.start)} ~ ${dd(x.end)}` : dd(x.start),
             x.place ? ` · ${x.place}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
-          x.url ? ext(x.url, "↗") : null))));
+          supThumbs(x), x.url ? ext(x.url, "↗") : null))));
     }
     // TMI·여담 (members.yml notes + 매체 프로필 카드) — 프로필에서 따로 떼어 한 칸으로
     const tmiN = m.notes.length;

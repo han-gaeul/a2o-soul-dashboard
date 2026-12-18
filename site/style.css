@@ -1938,3 +1938,7 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
 .sales-basis { margin-top: 8px; }
 .sales-basis summary { cursor: pointer; color: var(--muted); }
 .sales-basis ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
+
+/* 🎂 생카·광고 공지 사진 */
+.sup-imgs { display: flex; gap: 6px; margin: 8px 0 4px; overflow-x: auto; }
+.sup-imgs img { height: 120px; width: auto; max-width: 160px; object-fit: cover; border-radius: 10px; display: block; background: var(--line, #eee); }
