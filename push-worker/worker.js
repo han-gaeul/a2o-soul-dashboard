@@ -181,10 +181,33 @@ async function googleUser(env, idToken) {
   return { uid: await sha((env.BOARD_SALT || "a2o") + "g:" + t.sub),
     admin: (env.ADMIN_EMAILS || "").split(",").map((x) => x.trim().toLowerCase()).includes(String(t.email || "").toLowerCase()) };
 }
+// Apple 로그인 (iOS 앱) — Apple ID 토큰(JWT, RS256)을 Apple 공개키로 확인. 사용자 번호는 구글과 따로 ("a:" + sub)
+const APPLE_AUDS = ["com.a2osoultracker.tracker"];
+let appleKeys = null, appleKeysAt = 0;
+async function appleUser(env, idToken) {
+  try {
+    const [h64, p64, s64x] = String(idToken).split(".");
+    if (!s64x) return null;
+    const head = JSON.parse(uns64(h64)), t = JSON.parse(uns64(p64));
+    if (head.alg !== "RS256" || t.iss !== "https://appleid.apple.com" || !APPLE_AUDS.includes(t.aud) || Number(t.exp) * 1000 <= Date.now()) return null;
+    if (!appleKeys || Date.now() - appleKeysAt > 36e5) {
+      const r = await fetch("https://appleid.apple.com/auth/keys");
+      if (!r.ok) return null;
+      appleKeys = (await r.json()).keys || []; appleKeysAt = Date.now();
+    }
+    const jwk = appleKeys.find((k) => k.kid === head.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const sig = Uint8Array.from(uns64(s64x), (c) => c.charCodeAt(0));
+    if (!await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sig, enc.encode(`${h64}.${p64}`))) return null;
+    return { uid: await sha((env.BOARD_SALT || "a2o") + "a:" + t.sub), admin: false };
+  } catch (_) { return null; }
+}
+const anyUser = async (env, tok) => (await googleUser(env, tok)) || appleUser(env, tok);
 async function sessIssue(req, env) {
   const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
   if (!env.BOARD_SALT || !m) return json(req, { error: "session" }, 400);  // 서명 키 없으면 발급 안 함 (사이트는 구글 토큰으로 계속 동작)
-  const u = await googleUser(env, m[1]);
+  const u = await anyUser(env, m[1]);
   if (!u) return json(req, { error: "login" }, 401);
   const exp = Date.now() + SESS_DAYS * 864e5;
   const body = s64(JSON.stringify({ u: u.uid, a: u.admin ? 1 : 0, e: exp }));
@@ -203,7 +226,7 @@ async function who(req, env) {
   const m = (req.headers.get("Authorization") || "").match(/^Bearer (.+)$/);
   let uid = null, admin = false;
   if (m) {
-    const u = m[1].startsWith("s1.") ? await sessCheck(env, m[1]) : await googleUser(env, m[1]);
+    const u = m[1].startsWith("s1.") ? await sessCheck(env, m[1]) : await anyUser(env, m[1]);
     if (u) ({ uid, admin } = u);
   }
   const keys = [uid && `u:${uid}`, `d:${dev}`].filter(Boolean);
