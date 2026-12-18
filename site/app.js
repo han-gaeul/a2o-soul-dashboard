@@ -2503,6 +2503,19 @@ if ("serviceWorker" in navigator) {
   const gLogin = () => {
     const GID = (data.push || {}).google_client_id || "";
     if (!GID) return;
+    // 앱(웹뷰)은 구글이 웹 로그인을 막아서 앱 안 구글 로그인(@capgo/capacitor-social-login)으로 ID 토큰을 받음 — 새 앱 빌드부터
+    const SL = IS_APP && window.Capacitor?.Plugins?.SocialLogin;
+    if (SL) {
+      (async () => {
+        try {
+          await SL.initialize({ google: { webClientId: GID, iOSClientId: "978000846144-slgtah2gqj9l0kl20155cgvhfojbbqqu.apps.googleusercontent.com", iOSServerClientId: GID, mode: "online", skipAuthOnlyAuthorizationAfterSignIn: true } });  // ID 토큰만 필요 — 안드로이드 추가 권한 단계 건너뜀
+          const r = await SL.login({ provider: "google", options: {} });
+          const tok = r?.result?.idToken;
+          if (tok) GAUTH.save(tok);
+        } catch (e) { console.log("[앱 구글 로그인]", e && (e.message || e)); }
+      })();
+      return;
+    }
     const go = () => { google.accounts.id.initialize({ client_id: GID, callback: (r) => GAUTH.save(r.credential) }); google.accounts.id.prompt(); };
     if (window.google?.accounts) return go();
     const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.onload = go; document.head.append(sc);
@@ -4505,7 +4518,7 @@ if ("serviceWorker" in navigator) {
       try { localStorage.setItem("lang", l); } catch (_) { /* 무시 */ }
       location.reload();
     }))));
-    // ☁️ 기록 동기화 (sync.js) — 구글 로그인 + 켜기. 켠 기기끼리 친밀도·체크·설정을 맞춤. 앱(웹뷰)은 구글 로그인이 막혀서 아직 숨김
+    // ☁️ 기록 동기화 (sync.js) — 구글 로그인 + 켜기. 켠 기기끼리 친밀도·체크·설정을 맞춤. 앱은 앱 안 구글 로그인이 들어간 빌드에서만 보임
     const syncPanel = () => {
       const S = window.SYNC, msg = el("p", { class: "muted small", role: "status" });
       const when = () => (S.last() ? t("sync_last", { t: new Date(S.last()).toLocaleString(LANG, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) }) : "");
@@ -4556,7 +4569,7 @@ if ("serviceWorker" in navigator) {
         row("📅", t("calendar"), () => { go("notice"); setTimeout(() => $("calendarSec")?.scrollIntoView({ behavior: "smooth" }), 80); }),
         row("🎨", t("hs_title"), () => { more.close(); openHomeStyle(); }),
         row("🌐", t("more_lang"), langs, window.I18N[LANG].lang),
-        ...(window.SYNC && !IS_APP && (data.push || {}).google_client_id ? [row("☁️", t("sync_title"), syncPanel, window.SYNC.on() && GAUTH.get() ? "ON" : "")] : []),
+        ...(window.SYNC && (!IS_APP || window.Capacitor?.Plugins?.SocialLogin) && (data.push || {}).google_client_id ? [row("☁️", t("sync_title"), syncPanel, window.SYNC.on() && GAUTH.get() ? "ON" : "")] : []),
         ...(!$("installBtn").hidden ? [row("📱", t("install"), () => { more.close(); $("installBtn").click(); })] : []),
         ...(IS_APP ? [] : [row("☕", t("donate_title"), () => { more.close(); openDonate(); })])));  // 앱에선 외부 결제 후원 링크 금지(스토어 정책) → 숨김
     home();

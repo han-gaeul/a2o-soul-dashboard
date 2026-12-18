@@ -54,6 +54,7 @@ A2O SOUL 팬 정보 사이트. 운영자 1명(가을)이 Claude와 함께 만든
 - 같은 채널·같은 무대의 멤버별 직캠·페이스캠이 2개 이상이면 한 글로 묶음(`#멤버: 링크`, 5명씩). 방송사 공식 계정(kpop_sbs 등 targets.yml x_media)이 같은 영상 링크로 묶음 글을 올리면 그걸 자동 리트윗, 마지막 영상 30분 뒤까지 안 올리면 우리 글 업로드. 직캠 1개짜리도 새 영상처럼 30분 예약(그사이 묶음이 되거나 공식 글 나오면 취소).
 
 ## 기록 동기화
+- 앱 구글 로그인: tracker-app에 @capgo/capacitor-social-login (웹뷰는 구글이 웹 로그인 막음). 같은 GCP 프로젝트(978000846144)에 Web·Android(SHA-1 3개: Play 서명 62:08…, 업로드 CD:63…, 이전 서명 5F:4C…)·iOS(…slgtah2g…) 클라이언트. app.js gLogin이 앱이면 SocialLogin으로 ID 토큰 → GAUTH.save. 워커는 aud로 웹·iOS 클라이언트 둘 다 받음.
 - `site/sync.js`: 더보기 → ☁️ 기록 동기화(구글 로그인 + 켜기). localStorage 키마다 바뀐 시각(_syncAt) → 최근 것 우선, seen·aff(days·votes)·aff_play는 합침. 기기 전용 키(gtoken·푸시·통계·pc_have 등)는 SKIP. 워커 `/sync`(D1 usync, POST {d,at} 저장 · {del:1} 삭제). 새 localStorage 키가 쌓이는 기록이면 sync.js MERGE에 추가.
 
 ## 멤버 정보 (members.yml)
