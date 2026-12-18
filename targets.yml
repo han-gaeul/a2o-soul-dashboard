@@ -253,6 +253,8 @@ x_media:
   - { handle: showkpop_live, name: SHOW K-POP (아리랑) }
   - { handle: _THE_IDOL, name: THE IDOL }   # 직캠 채널 X
   - { handle: KBSKpop, name: KBS Kpop }
+  - { handle: KBSWorldTV, name: KBS WORLD TV }   # 해외 생중계 안내 (가요대축제 등)
+  - { handle: KBSJAPAN, name: KBS World (일본) }   # 일본 생중계 안내 — 생방송 글이면 우리 글 대신 리트윗
   - { handle: DazedKorea, name: Dazed Korea }
   - { handle: ellekorea, name: ELLE Korea }
   - { handle: wkorea, name: W Korea }
