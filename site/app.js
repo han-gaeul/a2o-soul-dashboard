@@ -3608,7 +3608,7 @@ if ("serviceWorker" in navigator) {
       for (const x of news) { const d = String(x.date); if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(x); }
       // 소식을 누르면 상세 창 (설명·사진·바로 가기·공지 글)
       const open = (x) => {
-        $("newsDlgBody").replaceChildren(
+        $("newsDlgBody").replaceChildren(...[  // replaceChildren은 null을 'null' 글자로 넣어서 빈 칸은 걸러 냄
           el("div", { class: "muted small" }, String(x.date).replace(/-/g, ".")),
           el("h2", { class: "nd-title" }, tc(x.title)),
           x.body ? el("p", { class: "nd-body" }, tc(x.body)) : null,
@@ -3616,7 +3616,7 @@ if ("serviceWorker" in navigator) {
           ...(x.detail || []).map(([h, p]) => el("div", { class: "nd-sec" }, el("b", {}, tc(h)), el("p", {}, tc(p)))),
           el("div", { class: "nd-acts" },
             x.go ? Object.assign(el("a", { class: "install", href: x.go }, `${t("news_go")} ›`), { onclick: () => $("newsDialog").close() }) : null,
-            x.url ? ext(x.url, t("news_post"), " ↗") : null));
+            x.url ? ext(x.url, t("news_post"), " ↗") : null)].filter(Boolean));
         $("newsDialog").showModal();
       };
       $("news").replaceChildren(...[...byDay].map(([d, xs]) => el("li", {},
