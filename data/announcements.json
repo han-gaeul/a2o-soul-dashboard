@@ -5695,6 +5695,13 @@
    "permalink": "https://x.com/JumpUp_ent/status/2132037819229176166",
    "timestamp": "2026-12-13T09:00:02.000Z",
    "vendor": "Jumpup"
+  },
+  "xv:2133804455225065485": {
+   "caption": "[🎁] A2O SOUL DEBUT ALBUM [SUPERSTAR] 럭키드로우 안내\n\n[ 온라인 ]\n📅 12/19(토) 10:30 ~ 12/25(금) 23:59 (KST)\n🚚 10/19(월) 이후 순차 발송\n📍 위드뮤 온라인몰\n\n[ 오프라인 ]\n📅 12/19(토) 10:30 ~ 12/25(금) 22:00 (KST)\n🕘 월 - 금: 11:00 ~ 22:00 / 토 - 일: 10:30 ~ 22:00\n📍 위드뮤 AK PLAZA 홍대점 (@Withmuu_HD)\n\n🎁 EVENT 🎁\n- LUCKY DRAW EVENT\n- SPECIAL GIFT\n\n자세한 사항은 공지 이미지를 통해 확인해 주세요! \n\n#A2OSOUL #에이투오소울 #SUPERSTAR",
+   "pc_only": true,
+   "permalink": "https://x.com/Withmuu_twt/status/2133804455225065485",
+   "timestamp": "2026-12-18T06:00:00.000Z",
+   "vendor": "Withmuu"
   }
  },
  "rules_version": 14,
@@ -5715,12 +5722,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-18T15:11+09:00",
-  "slow_at": "2026-12-18T14:50+09:00",
+  "at": "2026-12-18T15:21+09:00",
+  "slow_at": "2026-12-18T15:21+09:00",
   "usage_at": "2026-12-18T13:51+09:00"
  },
  "x_media": {
-  "at": "2026-12-18T14:50+09:00",
+  "at": "2026-12-18T15:21+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -5837,17 +5844,17 @@
   "since_id": "2132698039722574035"
  },
  "x_official_votes": {
-  "at": "2026-12-18T12:21+09:00",
+  "at": "2026-12-18T15:21+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 3,
+   "read": 2,
    "verified": [
-    "HallyuVTs:blue",
-    "a2osoulvote:blue"
+    "picnic_kr:blue",
+    "wushuhui0627:blue"
    ]
   },
-  "since_id": "2133759797086626273",
+  "since_id": "2133809634121052516",
   "v": 2
  },
  "x_show_photos": {
@@ -6360,7 +6367,7 @@
   "since_id": "2133407929219072215"
  },
  "x_vendors": {
-  "since_id": "2132037819229176166",
+  "since_id": "2133804455225065485",
   "since_id_pc": "2123657597698072762"
  },
  "x_vote_tl": {
