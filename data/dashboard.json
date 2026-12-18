@@ -6227,6 +6227,21 @@
     "url": "https://www.sbs.co.kr/live/S01"
    },
    {
+    "label": "KBS2",
+    "show": "가요대축제",
+    "url": "https://onair.kbs.co.kr/index.html?sname=onair&stype=live&ch_code=12"
+   },
+   {
+    "label": "SBS",
+    "show": "가요대전",
+    "url": "https://www.sbs.co.kr/live/S01"
+   },
+   {
+    "label": "MBC",
+    "show": "가요대제전",
+    "url": "https://onair.imbc.com/"
+   },
+   {
     "label": "ENA K-POP 유튜브",
     "show": "케이팝업 차트쇼",
     "url": "https://www.youtube.com/@ENAKPOP/streams",
