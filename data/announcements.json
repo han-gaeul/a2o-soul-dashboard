@@ -17,7 +17,7 @@
  ],
  "bday_tags": {},
  "ig_media": {
-  "at": "2026-12-18T22:01+09:00",
+  "at": "2026-12-18T22:31+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -2323,6 +2323,16 @@
    "items": [],
    "permalink": "https://x.com/A2O_SOUL/status/2133880739100041224",
    "timestamp": "2026-12-18T11:03:08.000Z"
+  },
+  "x:2133917703857471902": {
+   "caption": "[📸] \n2026.12.18\nKBS2 가요대축제\n\n#A2O #A2OSOUL\n#2026KBS가요대축제 https://x.com/A2O_SOUL/status/2133917703857471902/photo/1",
+   "excerpt": "[📸] \n2026.12.18\nKBS2 가요대축제\n\n#A2O #A2OSOUL\n#2026KBS가요대축제 https://x.com/A2O_SOUL/status/2133917703857471902/photo/1",
+   "images": [
+    "https://pbs.twimg.com/media/HZ0ymoaaoAEdErw.jpg"
+   ],
+   "items": [],
+   "permalink": "https://x.com/A2O_SOUL/status/2133917703857471902",
+   "timestamp": "2026-12-18T13:30:01.000Z"
   },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
@@ -5765,7 +5775,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2133880739100041224"
+   "since_id": "2133917703857471902"
   }
  },
  "x_fans": {
@@ -5779,7 +5789,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-18T22:20+09:00",
+  "at": "2026-12-18T22:31+09:00",
   "slow_at": "2026-12-18T22:20+09:00",
   "usage_at": "2026-12-18T19:51+09:00"
  },
@@ -6467,7 +6477,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-18T22:01+09:00",
+  "at": "2026-12-18T22:31+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
@@ -6492,7 +6502,7 @@
    "id": "2999130457",
    "since_id": "2128657226495865243"
   },
-  "since": "2133906463248781750",
+  "since": "2133916589577977869",
   "twt_my1pick": {
    "id": "1139074639374704641",
    "since_id": "2128414902549364861"
