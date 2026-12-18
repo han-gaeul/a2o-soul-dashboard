@@ -207,8 +207,11 @@ def load_fan_files(cfg):
             if kind:
                 cfg["chart_moves"].append({"song": song, "service": service, "rank": cur["rank"], "prev": p_rank, "at": cur["at"], "kind": kind})
     cfg["supports"] = []
+    simg = load_json("support_img.json", {})
     for x in read_yml("support.yml").get("supports") or []:
-        cfg["supports"].append({**{k: str(v) for k, v in x.items() if v is not None},
+        m_ = re.search(r"(?:x|twitter)\.com/[^/]+/status/(\d+)", str(x.get("url") or ""))
+        imgs = [str(x["image"])] if x.get("image") else (simg.get(m_.group(1)) or [] if m_ else [])  # image: 로 직접 지정하면 그걸, 아니면 공지 글 사진
+        cfg["supports"].append({**{k: str(v) for k, v in x.items() if v is not None and k != "image"}, "images": imgs[:4],
                                 "start": _dt(x.get("start"), "support.yml start"),
                                 "end": _dt(x.get("end") or x.get("start"), "support.yml end")})
     tr = read_yml("translations.yml") or {}
@@ -2136,6 +2139,23 @@ def collect(cfg, rescan=False):
                     st["since_id"] = max(mine, key=lambda p: int(p["tweet_id"]))["tweet_id"]
             if got_t is not None:
                 print(f"[공지] X 팬 정보·총공팀 새 글 {len(got_t)}개")
+        # 🎂 생카·광고(support.yml) 공지 글 사진 — 글마다 처음 한 번만 받아 둠 (support_img.json, 사진 없는 글도 [] 로 기록해 다시 안 읽음)
+        if x_slow:
+            simg = load_json("support_img.json", {})
+            want = []
+            for x in read_yml("support.yml").get("supports") or []:
+                m_ = re.search(r"(?:x|twitter)\.com/[^/]+/status/(\d+)", str(x.get("url") or ""))
+                if m_ and m_.group(1) not in simg and str(x.get("end") or x.get("start") or "") >= today:
+                    want.append(m_.group(1))
+            if want:
+                try:
+                    got_i = xposts.tweet_images(sorted(set(want))[:100])
+                    for k in set(want):
+                        simg[k] = got_i.get(k, [])
+                    save_json("support_img.json", simg)
+                    print(f"[생카·광고 사진] {len(want)}개 글 · 사진 있는 글 {sum(1 for k in want if simg.get(k))}개")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[생카·광고 사진] 실패: {e}")
     elif cfg["x"]:
         print("[공지] X_BEARER_TOKEN 없음 — X 건너뜀")
     save_json("announcements.json", store)
