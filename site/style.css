@@ -1946,3 +1946,9 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
 .sup-th { position: relative; display: block; width: 84px; height: 112px; border-radius: 10px; overflow: hidden; background: var(--line, #eee); }
 .sup-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sup-n { position: absolute; right: 4px; bottom: 4px; padding: 1px 6px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.55); }
+/* ☁️ 기록 동기화 (더보기) */
+.sync-box { padding: 4px 6px 8px; display: grid; gap: 10px; }
+.sync-box p { margin: 0; }
+.sync-box .install { justify-self: start; }
+.sync-box .push-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.sync-box .push-actions .more { margin: 0; }
