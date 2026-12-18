@@ -802,7 +802,15 @@
     $("fdMapUrl").placeholder = t("fd_map_ph");
     const loginBox = () => {
       const box = $("fdLoginBox");
-      if (gtok()) { box.replaceChildren(mk("p", "fd-msg", "✓ " + t("fd_logged"))); return; }
+      if (gtok()) {
+        // 로그인한 사람: 로그아웃 · 계정·데이터 삭제 안내(delete.html) — 앱 안에서도 바로 찾을 수 있게
+        const out = mk("button", "fd-link", t("fd_logout")); out.type = "button";
+        out.onclick = () => { GAUTH.clear(); loginBox(); load(); };
+        const del = mk("a", "fd-link", t("fd_del_acct")); del.href = "delete.html";
+        const p = mk("p", "fd-msg", "✓ " + t("fd_logged") + " · ");
+        p.append(out, " · ", del);
+        box.replaceChildren(p); return;
+      }
       const b = mk("button", "fd-login", "G  " + t("fd_login")); b.type = "button";
       b.onclick = async () => {
         let GID = "";

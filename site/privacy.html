@@ -29,7 +29,8 @@
   <table>
     <tr><th>무엇을</th><th>언제·왜</th><th>어떻게 보관</th></tr>
     <tr><td>구글 계정 고유 번호</td><td>커뮤니티에 구글로 로그인할 때 — 내 글 확인·수정, 신고·차단</td><td>알아볼 수 없게 바꾼 값(해시)만 저장</td></tr>
-    <tr><td>기록 동기화 데이터</td><td>더보기 → ☁️ 기록 동기화를 켠 경우에만 — 이 기기에 저장된 사이트 기록(친밀도·본 영상·찜·체크한 투표·설정)과 바뀐 시각, 구글 계정(해시)에 묶어 보관</td><td>동기화를 끄면 삭제</td></tr>
+    <tr><td>Apple 계정 고유 번호</td><td>iOS 앱에서 Apple로 로그인할 때 — 구글 로그인과 같은 용도 (이름·이메일은 받지 않음)</td><td>알아볼 수 없게 바꾼 값(해시)만 저장</td></tr>
+    <tr><td>기록 동기화 데이터</td><td>더보기 → ☁️ 기록 동기화를 켠 경우에만 — 이 기기에 저장된 사이트 기록(친밀도·본 영상·찜·체크한 투표·설정)과 바뀐 시각, 로그인한 계정(해시)에 묶어 보관</td><td>동기화를 끄면 삭제</td></tr>
     <tr><td>구글 계정 이메일</td><td>로그인할 때 관리자인지 확인하는 데만</td><td>저장하지 않음</td></tr>
     <tr><td>기기 ID</td><td>커뮤니티 신고·차단, 하루 글 수 제한</td><td>브라우저에 만든 무작위 번호를 해시로만 저장</td></tr>
     <tr><td>닉네임·글·댓글·사진</td><td>커뮤니티에 직접 올린 내용</td><td>글을 지우면 함께 삭제</td></tr>
@@ -51,7 +52,7 @@
   <p><b>SOUL Tracker 앱(iOS·Android)</b>은 사이트를 그대로 띄우는 앱이라 위와 같은 정보만 다루고, 앱 알림을 켜면 알림 토큰을 위 알림 구독 정보로 저장합니다. <b>문식당 앱(iOS·Android)</b>은 사이트의 문식당 화면을 그대로 띄우는 앱이라 위와 같은 정보만 다룹니다. 점심 알림은 서버를 거치지 않고 폰 안에서 예약되며(로컬 알림), 앱이 따로 모으는 정보는 없습니다.</p>
 
   <h2>3. 처리 위탁</h2>
-  <p>사이트는 GitHub Pages, 데이터·알림·커뮤니티는 Cloudflare(Workers·D1·KV)에서 운영됩니다. 구글 로그인은 Google Identity Services를 사용합니다.</p>
+  <p>사이트는 GitHub Pages, 데이터·알림·커뮤니티는 Cloudflare(Workers·D1·KV)에서 운영됩니다. 구글 로그인은 Google Identity Services, iOS 앱의 Apple 로그인은 Sign in with Apple을 사용합니다.</p>
 
   <h2>4. 요청·문의</h2>
   <p>계정·데이터 삭제 방법은 <a href="delete.html">삭제 요청 안내</a>에 있습니다. 내 글 삭제, 차단 해제, 정보 삭제 요청은 <a href="https://docs.google.com/forms/d/e/1FAIpQLSf6AiaTcOE6EUweWYeOUyMpUUgS6CGLwwYTEDbbgDCgIt8xyg/viewform" target="_blank" rel="noopener">의견·제보 폼</a>으로 보내 주세요. 사진·이미지는 권리자가 요청하면 바로 내립니다.</p>
@@ -63,9 +64,10 @@
   <p>SOUL Tracker is an unofficial fan-made site for A2O SOUL. We handle only what the site needs to work, and never sell it or use it for ads.</p>
   <ul>
     <li><b>Google sign-in (community):</b> we store only a hashed form of your Google account ID. Your email is checked once to see if you're an admin and is not stored.</li>
+    <li><b>Sign in with Apple (iOS app):</b> used the same way as Google sign-in. We store only a hashed form of your Apple account ID and don't request your name or email.</li>
     <li><b>Device ID:</b> a random ID made in your browser, stored only as a hash, used for reports, bans and daily post limits.</li>
     <li><b>Posts, comments, photos and nicknames</b> you submit are stored until you or the admin delete them. Anonymous post passwords are stored hashed.</li>
-    <li><b>Record sync:</b> only if you turn on More → ☁️ Sync my records — the site records saved on your device (affinity, watched videos, favorites, checked votes, settings) and when they changed, tied to your hashed Google ID. Deleted when you turn sync off.</li>
+    <li><b>Record sync:</b> only if you turn on More → ☁️ Sync my records — the site records saved on your device (affinity, watched videos, favorites, checked votes, settings) and when they changed, tied to your hashed account ID. Deleted when you turn sync off.</li>
     <li><b>Push alerts:</b> the endpoint your browser provides (or the Apple/Google push token in the apps), plus your chosen topics and language — deleted when you turn alerts off.</li>
     <li><b>Feedback form:</b> your X handle or email only if you choose a contact method — used just to follow up (an X handle may be shown as “Tip by @handle”). Kept in Google Forms and never used for anything else.</li>
     <li><b>Preferences</b> (bias, language, watched videos) stay in your browser only.</li>
@@ -74,7 +76,7 @@
     <li>Ban records from reports last 30 days.</li>
     <li><b>SOUL Tracker app (iOS/Android):</b> shows this site, so it handles only the information above; turning on alerts stores its push token as an alert subscription.</li>
     <li><b>Moon Sikdang app (iOS/Android):</b> it shows the site's Moon Sikdang page, so it handles only the information above. Lunch reminders are scheduled on your phone (local notifications) without our server, and the app collects nothing else.</li>
-    <li>Hosting: GitHub Pages and Cloudflare (Workers, D1, KV). Sign-in: Google Identity Services.</li>
+    <li>Hosting: GitHub Pages and Cloudflare (Workers, D1, KV). Sign-in: Google Identity Services and Sign in with Apple (iOS app).</li>
     <li>How to delete your account data: see <a href="delete.html">deletion request</a>. Requests (delete my posts or data, unban): use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSf6AiaTcOE6EUweWYeOUyMpUUgS6CGLwwYTEDbbgDCgIt8xyg/viewform" target="_blank" rel="noopener">feedback form</a>.</li>
   </ul>
   <p><a href="./">← SOUL Tracker</a></p>

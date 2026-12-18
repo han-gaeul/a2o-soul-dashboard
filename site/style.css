@@ -1986,3 +1986,12 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
   dialog.dlg-full { height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
   dialog.dlg-full[open] { translate: 0 calc((env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) / 2); }
 }
+
+/* 앱 로그인 고르기 (iOS: Apple · 구글) */
+dialog.login-pick { width: min(320px, calc(100vw - 32px)); padding: 20px; border: 0; border-radius: 16px; background: var(--card); color: var(--text); text-align: center; }
+dialog.login-pick::backdrop { background: rgba(0, 0, 0, .45); }
+dialog.login-pick h3 { margin: 0 0 14px; font-size: 17px; }
+dialog.login-pick button.lp-apple, dialog.login-pick button.lp-google { display: block; width: 100%; padding: 12px; margin: 0 0 8px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+dialog.login-pick .lp-apple { background: #000; color: #fff; border: 1px solid #000; }
+dialog.login-pick .lp-google { background: #fff; color: #1f1f1f; border: 1px solid #c7c7c7; }
+dialog.login-pick .linkbtn { margin-top: 4px; }
