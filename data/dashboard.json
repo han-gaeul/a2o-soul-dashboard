@@ -16015,6 +16015,13 @@
   },
   {
    "label": "Jumpup 2차 (Fansign)",
+   "member": "LUCIEN",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%202%EC%B0%A8%20%28Fansign%29_LUCIEN.webp",
+   "version": "팬사인·영통",
+   "w": 272
+  },
+  {
+   "label": "Jumpup 2차 (Fansign)",
    "member": "SEE-ONE",
    "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%202%EC%B0%A8%20%28Fansign%29_SEE-ONE.webp",
    "version": "팬사인·영통",
@@ -16022,10 +16029,31 @@
   },
   {
    "label": "Jumpup 2차 (Fansign)",
+   "member": "ALURE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%202%EC%B0%A8%20%28Fansign%29_ALURE.webp",
+   "version": "팬사인·영통",
+   "w": 272
+  },
+  {
+   "label": "Jumpup 2차 (Fansign)",
+   "member": "TAI",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%202%EC%B0%A8%20%28Fansign%29_TAI.webp",
+   "version": "팬사인·영통",
+   "w": 272
+  },
+  {
+   "label": "Jumpup 2차 (Fansign)",
    "member": "SONO",
    "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%202%EC%B0%A8%20%28Fansign%29_SONO.webp",
    "version": "팬사인·영통",
    "w": 116
+  },
+  {
+   "label": "Jumpup 2차 (Fansign)",
+   "member": "ZAI",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%202%EC%B0%A8%20%28Fansign%29_ZAI.webp",
+   "version": "팬사인·영통",
+   "w": 272
   },
   {
    "label": "Jumpup 2차 (Fansign)",
