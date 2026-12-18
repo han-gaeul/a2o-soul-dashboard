@@ -2609,16 +2609,17 @@ if ("serviceWorker" in navigator) {
     };
     paintStar();
     star.addEventListener("click", () => { setBias(bias === m.name ? "" : m.name); paintStar(); });
-    $("dlgTitle").replaceChildren(avatar(m, "avatar dlg-avatar"), el("span", {}, m.name),
-      m.ko ? el("span", { class: "dlg-ko" }, m.ko) : null, star,
-      shareBtn(() => share(`member/${m.name}`, `A2O SOUL ${m.name}`)));
+    // 이름·한글 이름·생일 D-day는 한 묶음 — 좁으면 D-day가 아랫줄로 내려가 버튼과 안 겹침
+    // 머리는 이름·한글 이름·D-day·★·✕ 한 줄만 — 공유는 프로필 탭 맨 아래로 (좁은 폰에서 닫기 버튼과 겹쳐서)
+    $("dlgTitle").replaceChildren(avatar(m, "avatar dlg-avatar"), el("span", { class: "dlg-nm" }, el("span", {}, m.name),
+      m.ko ? el("span", { class: "dlg-ko" }, m.ko) : null), star);
     // 생일 D-day는 이름 옆 작은 표시로
     if (/^\d{2}-\d{2}$/.test(m.birthday || "")) {
       const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
       const y = +today.slice(0, 4);
       let dd = Math.round((Date.parse(`${y}-${m.birthday}`) - Date.parse(today)) / 864e5);
       if (dd < 0) dd = Math.round((Date.parse(`${y + 1}-${m.birthday}`) - Date.parse(today)) / 864e5);
-      $("dlgTitle").querySelector(".dlg-ko")?.after(el("span", { class: "dlg-bd", title: bdayText(m) }, dd === 0 ? "🎂 D-DAY" : `🎂 D-${dd}`));
+      $("dlgTitle").querySelector(".dlg-ko")?.after(el("span", { class: "dlg-bd", title: bdayText(m) }, el("span", { class: "bd-ic" }, "🎂 "), dd === 0 ? "D-DAY" : `D-${dd}`));
     }
     const PAGE_M = 8;  // 칸마다 처음엔 8개, '더 보기'로 8개씩
     const head = (ico, text) => el("h3", { class: "mem-h" }, `${ico} ${text}`);
@@ -2762,6 +2763,8 @@ if ("serviceWorker" in navigator) {
     sections.push(el("div", { class: "pf-src" }, t("source"),
       ext(`https://namu.wiki/w/${encodeURIComponent(`${m.ko}(A2O SOUL)`)}`, "namu.wiki")));
     // 맨 위 탭: 프로필 / 영상 / 사진·글 / 포카 — 한 번에 한 묶음만 보여서 창이 짧게 (있는 묶음만)
+    // 공유 버튼 — 프로필 탭 맨 아래 (id 없는 칸은 프로필 탭으로 감)
+    sections.push(el("section", { class: "dlg-sec dlg-share-row" }, shareBtn(() => share(`member/${m.name}`, `A2O SOUL ${m.name}`))));
     const GRP = { events: "ev", tmi: "info", more: "info", fancams: "vid", official: "vid", media: "vid", predebut: "vid", reels: "vid",
       photos: "pic", press: "pic", ig: "pic", pc: "pc" };
     const grpOf = (sec) => GRP[(sec.id || "").replace(/^dlg-/, "")] || "info";
