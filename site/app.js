@@ -1,4 +1,9 @@
 // ---------- 언어 ----------
+// DOM에 null·undefined·false를 넣으면 'null' 글자가 찍힘 → 빈 칸은 그냥 건너뛰게 (조건부로 만든 칸이 많아서 한 곳에서 막음)
+for (const k of ["replaceChildren", "append", "prepend"]) {
+  const f = Element.prototype[k];
+  Element.prototype[k] = function (...a) { return f.apply(this, a.filter((x) => x != null && x !== false)); };
+}
 const LANGS = ["ko", "en", "ja", "zh", "es", "id", "th", "pt", "fil", "vi"];
 const LOCALES = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", es: "es-ES", id: "id-ID", th: "th-TH", pt: "pt-BR" };
 // 기기별 설정(최애·본 영상) — 막혀 있어도 사이트는 그대로 동작
