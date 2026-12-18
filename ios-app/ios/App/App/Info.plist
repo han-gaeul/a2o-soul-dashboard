@@ -51,6 +51,12 @@
 				<string>moonsikdang</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.978000846144-ch5ou61h6gtld0bah2c9pmms502u3c5r</string>
+			</array>
+		</dict>
 	</array>
 </dict>
 </plist>

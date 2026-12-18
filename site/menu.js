@@ -22,6 +22,8 @@
     return s;
   };
   const DI = { ko: 0, en: 1, ja: 2, zh: 3 }[LANG] ?? 1;
+  // iOS 앱은 Apple 로그인도 있어서 '구글'만 말하지 않음
+  const LG = (k) => (window.Capacitor?.isNativePlatform?.() && window.Capacitor.getPlatform?.() === "ios" ? k + "_any" : k);
 
   const D = {};  // 한국어 이름 → [ko, en, ja, zh]
   const dish = (s) => s.split(";").map((x) => { const a = x.split("|").map((y) => y.trim()); D[a[0]] = a; return a[0]; });
@@ -561,7 +563,7 @@
       const r = await fetch(API + path, { method: body ? "POST" : "GET", body: body ? JSON.stringify(body) : undefined,
         headers: { "Content-Type": "application/json", "X-Device": dev, ...(tok ? { Authorization: "Bearer " + tok } : {}) } });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error === "login" ? t("fd_need_login") : j.error || String(r.status));
+      if (!r.ok) throw new Error(j.error === "login" ? t(LG("fd_need_login")) : j.error || String(r.status));
       return j;
     };
     let items = [], me = { login: false, admin: false }, scope = "kr", shown = 8, fKind = "", fArea = "";
@@ -807,15 +809,20 @@
         const out = mk("button", "fd-link", t("fd_logout")); out.type = "button";
         out.onclick = () => { GAUTH.clear(); loginBox(); load(); };
         const del = mk("a", "fd-link", t("fd_del_acct")); del.href = "delete.html";
-        const p = mk("p", "fd-msg", "✓ " + t("fd_logged") + " · ");
+        const p = mk("p", "fd-msg", "✓ " + t(LG("fd_logged")) + " · ");
         p.append(out, " · ", del);
         box.replaceChildren(p); return;
       }
-      const b = mk("button", "fd-login", "G  " + t("fd_login")); b.type = "button";
+      const b = mk("button", "fd-login", (LG("fd_login") === "fd_login" ? "G  " : "") + t(LG("fd_login"))); b.type = "button";
       b.onclick = async () => {
         let GID = "";
         try { GID = ((await (await fetch("data/dashboard.json")).json()).push || {}).google_client_id || ""; } catch (_) { /* 무시 */ }
         if (!GID) { $("fdErr").textContent = t("fd_fail"); return; }
+        // 앱: 앱 안 로그인 (iOS는 Apple·구글 고르기) — 로그인되면 'gtoken'
+        const done = () => { window.removeEventListener("gtoken", done); loginBox(); load(); };
+        window.addEventListener("gtoken", done);
+        if (GAUTH.appLogin(GID, t)) return;
+        window.removeEventListener("gtoken", done);
         const go = () => { google.accounts.id.initialize({ client_id: GID, callback: async (r) => { await GAUTH.save(r.credential); loginBox(); load(); } }); google.accounts.id.prompt(); };
         if (window.google && window.google.accounts) return go();
         const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.onload = go; document.head.append(sc);
@@ -914,7 +921,7 @@
     $("fdCancel").onclick = () => dlg.close();
     $("fdForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!gtok()) { $("fdErr").textContent = t("fd_need_login"); return; }
+      if (!gtok()) { $("fdErr").textContent = t(LG("fd_need_login")); return; }
       const menu = menuKey(sel.value.trim());
       const body = { name: $("fdName").value.trim(), area: $("fdArea").value.trim(), addr: $("fdAddr").value.trim(), lat: fLL[0], lng: fLL[1], scope: fscope, menu, kind: fkind, map: $("fdMapUrl").value.trim(), note: $("fdNote").value.trim(), visit_src: $("fdVisit").value.trim() };
       if (!body.name || !body.area || !body.menu || !body.map) { $("fdErr").textContent = t("fd_need"); return; }

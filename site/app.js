@@ -2508,42 +2508,7 @@ if ("serviceWorker" in navigator) {
   const gLogin = () => {
     const GID = (data.push || {}).google_client_id || "";
     if (!GID) return;
-    // 앱(웹뷰)은 구글이 웹 로그인을 막아서 앱 안 구글 로그인(@capgo/capacitor-social-login)으로 ID 토큰을 받음 — 새 앱 빌드부터
-    const SL = IS_APP && window.Capacitor?.Plugins?.SocialLogin;
-    if (SL) {
-      const viaGoogle = async () => {
-        try {
-          await SL.initialize({ google: { webClientId: GID, iOSClientId: "978000846144-slgtah2gqj9l0kl20155cgvhfojbbqqu.apps.googleusercontent.com", iOSServerClientId: GID, mode: "online", skipAuthOnlyAuthorizationAfterSignIn: true } });  // ID 토큰만 필요 — 안드로이드 추가 권한 단계 건너뜀
-          const r = await SL.login({ provider: "google", options: {} });
-          const tok = r?.result?.idToken;
-          if (tok) GAUTH.save(tok);
-        } catch (e) { console.log("[앱 구글 로그인]", e && (e.message || e)); }
-      };
-      // iOS: Apple 로그인도 같이 (앱 심사 4.8 — 구글 로그인을 쓰면 Apple 로그인도 동등하게) — Apple 로그인이 들어간 새 앱 빌드부터
-      const viaApple = async () => {
-        try {
-          const r = await SL.login({ provider: "apple", options: { scopes: [] } });
-          const tok = r?.result?.idToken;
-          if (tok) GAUTH.save(tok);
-        } catch (e) { console.log("[앱 Apple 로그인]", e && (e.message || e)); }
-      };
-      if (window.Capacitor.getPlatform?.() !== "ios") return void viaGoogle();
-      return void (async () => {
-      // Apple 로그인을 켠 빌드에서만 고르는 창 — 예전 빌드는 Apple 준비가 실패하니 바로 구글
-      try { await SL.initialize({ apple: { clientId: "com.a2osoultracker.tracker" } }); } catch (_) { return viaGoogle(); }
-      const pick = el("dialog", { class: "login-pick" });
-      const close = () => { pick.close(); pick.remove(); };
-      const apple = el("button", { type: "button", class: "lp-apple" }, "\uF8FF  " + t("login_apple"));
-      const goog = el("button", { type: "button", class: "lp-google" }, "G  " + t("login_google"));
-      const cancel = el("button", { type: "button", class: "linkbtn" }, t("login_cancel"));
-      apple.onclick = () => { close(); viaApple(); };
-      goog.onclick = () => { close(); viaGoogle(); };
-      cancel.onclick = close;
-      pick.append(el("h3", {}, t("login_pick")), apple, goog, cancel);
-      pick.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
-      document.body.append(pick); pick.showModal();
-      })();
-    }
+    if (GAUTH.appLogin(GID, t)) return;  // 앱: 앱 안 로그인 (iOS는 Apple·구글 고르기) — gauth.js
     const go = () => { google.accounts.id.initialize({ client_id: GID, callback: (r) => GAUTH.save(r.credential) }); google.accounts.id.prompt(); };
     if (window.google?.accounts) return go();
     const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.onload = go; document.head.append(sc);

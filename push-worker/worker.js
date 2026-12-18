@@ -176,13 +176,13 @@ async function googleUser(env, idToken) {
   if (!r.ok) return null;
   const t = await r.json();
   // 웹 클라이언트 + 앱(iOS 구글 로그인) 클라이언트 — 앱은 보통 웹 클라이언트로 발급되지만 iOS는 iOS 클라이언트로 올 수도 있어 같이 받음
-  const AUDS = [env.GOOGLE_CLIENT_ID, "978000846144-slgtah2gqj9l0kl20155cgvhfojbbqqu.apps.googleusercontent.com", ...String(env.GOOGLE_APP_CLIENT_IDS || "").split(",").map((x) => x.trim()).filter(Boolean)];
+  const AUDS = [env.GOOGLE_CLIENT_ID, "978000846144-slgtah2gqj9l0kl20155cgvhfojbbqqu.apps.googleusercontent.com", "978000846144-ch5ou61h6gtld0bah2c9pmms502u3c5r.apps.googleusercontent.com", ...String(env.GOOGLE_APP_CLIENT_IDS || "").split(",").map((x) => x.trim()).filter(Boolean)];
   if (!(AUDS.includes(t.aud) && Number(t.exp) * 1000 > Date.now() && t.email_verified !== "false")) return null;
   return { uid: await sha((env.BOARD_SALT || "a2o") + "g:" + t.sub),
     admin: (env.ADMIN_EMAILS || "").split(",").map((x) => x.trim().toLowerCase()).includes(String(t.email || "").toLowerCase()) };
 }
 // Apple 로그인 (iOS 앱) — Apple ID 토큰(JWT, RS256)을 Apple 공개키로 확인. 사용자 번호는 구글과 따로 ("a:" + sub)
-const APPLE_AUDS = ["com.a2osoultracker.tracker"];
+const APPLE_AUDS = ["com.a2osoultracker.tracker", "com.a2osoultracker.moonsikdang"];
 let appleKeys = null, appleKeysAt = 0;
 async function appleUser(env, idToken) {
   try {
