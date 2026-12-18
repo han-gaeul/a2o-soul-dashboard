@@ -1957,17 +1957,27 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
 .wi-act.aff-act { display: flex; flex-wrap: nowrap; gap: 8px; }
 .wi-act.aff-act > * { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 8px; justify-content: center; font-size: 14px; white-space: nowrap; border-radius: 999px; }
 
-/* 멤버 창 머리 — 이름·한글 이름·D-day 묶음(.dlg-nm)은 줄바꿈 가능, 좁으면 D-day가 아랫줄로. 공유·닫기 버튼과 간격 */
-#dlgTitle .dlg-nm { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 2px; min-width: 0; flex: 0 1 auto; }
+/* 멤버 창 머리 — 이름·한글 이름·D-day·★·✕ 한 줄 (공유는 프로필 탭 아래 .dlg-share-row) */
+#dlgTitle .dlg-nm { display: flex; align-items: center; column-gap: 8px; min-width: 0; }
 #dlgTitle .dlg-nm > span { white-space: nowrap; }
+.dlg-share-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+.dlg-share-row .share-l { display: inline !important; }
 @media (max-width: 480px) {
   .dlg-head { gap: 10px; }
-  #dlgTitle { gap: 6px; flex: 1 1 auto; }
-  #dlgTitle .dlg-nm { column-gap: 6px; }
+  #dlgTitle { gap: 8px; flex: 1 1 auto; font-size: 20px; }
   #dlgTitle .avatar, #dlgTitle .dlg-avatar { width: 40px !important; height: 40px !important; min-width: 40px; }
+  #dlgTitle .dlg-nm { flex: 0 1 auto; }
+  #dlgTitle .dlg-nm { column-gap: 6px; }
   #dlgTitle .dlg-bd { font-size: 12px; padding: 2px 7px; }
-  #dlgTitle .bias-btn, #dlgTitle .share-btn { width: 32px; height: 32px; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-  #dlgTitle .bias-btn { margin-left: auto; }
+  #dlgTitle .bias-btn { margin-left: auto; margin-right: 0; }
+  #dlgTitle .bd-ic { display: none; }  /* 폰에선 D-day만 (🎂 빼서 자리 확보) */
+}
+@media (max-width: 380px) {  /* 갤럭시 등 좁은 폰 */
+  #dlgTitle { gap: 6px; font-size: 18px; }
+  #dlgTitle .avatar, #dlgTitle .dlg-avatar { width: 36px !important; height: 36px !important; min-width: 36px; }
+  #dlgTitle .dlg-nm { column-gap: 5px; }
+  #dlgTitle .dlg-ko { font-size: 13px; }
+  #dlgTitle .dlg-bd { font-size: 11px; padding: 2px 5px; }
 }
 /* 앱(아이폰)에서 팝업 위가 상태 표시줄(시계) 밑으로 잘리던 것 — 안전 영역 안에서만 */
 @supports (padding: env(safe-area-inset-top)) {
