@@ -8,9 +8,23 @@
   },
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#0e0e14"
+    "backgroundColor": "#0e0e14",
+    "appendUserAgent": "MoonSikdang"
   },
   "plugins": {
-    "LocalNotifications": { "iconColor": "#6c4cf5" }
+    "LocalNotifications": {
+      "iconColor": "#6c4cf5"
+    },
+    "SocialLogin": {
+      "providers": {
+        "google": true,
+        "facebook": false,
+        "apple": true,
+        "twitter": false
+      }
+    }
+  },
+  "android": {
+    "appendUserAgent": "MoonSikdang"
   }
 }

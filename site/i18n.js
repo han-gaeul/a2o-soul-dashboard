@@ -843,7 +843,8 @@ window.I18N = {
 // 문식당 맛집: 로그아웃 · 계정 삭제 링크 (앱 심사 5.1.1(v))
 (() => {
   const V = {"ko": ["로그아웃", "계정·데이터 삭제"], "en": ["Sign out", "Delete account & data"], "ja": ["ログアウト", "アカウント・データの削除"], "zh": ["退出登录", "删除账号和数据"], "es": ["Cerrar sesión", "Eliminar cuenta y datos"], "id": ["Keluar", "Hapus akun & data"], "th": ["ออกจากระบบ", "ลบบัญชีและข้อมูล"], "pt": ["Sair", "Excluir conta e dados"], "fil": ["Mag-sign out", "Burahin ang account at data"], "vi": ["Đăng xuất", "Xóa tài khoản và dữ liệu"]};
-  for (const [l, a] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], { fd_logout: a[0], fd_del_acct: a[1] });
+  const X = {"ko": ["로그인하고 추천하기", "로그인됨", "로그인이 필요해요"], "en": ["Sign in to recommend", "Signed in", "You need to sign in"], "ja": ["ログインしておすすめ", "ログイン中", "ログインが必要です"], "zh": ["登录后推荐", "已登录", "需要登录"], "es": ["Inicia sesión para recomendar", "Sesión iniciada", "Necesitas iniciar sesión"], "id": ["Masuk untuk merekomendasikan", "Sudah masuk", "Perlu masuk"], "th": ["เข้าสู่ระบบเพื่อแนะนำ", "เข้าสู่ระบบแล้ว", "ต้องเข้าสู่ระบบ"], "pt": ["Entre para indicar", "Conectado", "É preciso entrar"], "fil": ["Mag-sign in para mag-recommend", "Naka-sign in", "Kailangang mag-sign in"], "vi": ["Đăng nhập để gợi ý", "Đã đăng nhập", "Cần đăng nhập"]};  // iOS 앱 (Apple 로그인도 있음)
+  for (const [l, a] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], { fd_logout: a[0], fd_del_acct: a[1], fd_login_any: X[l][0], fd_logged_any: X[l][1], fd_need_login_any: X[l][2] });
 })();
 
 // 오늘 뭐 먹지찬: 팬 추천 맛집
