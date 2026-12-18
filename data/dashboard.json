@@ -14549,6 +14549,13 @@
   },
   {
    "label": "KakaoTalk",
+   "member": "SORA",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_SORA.webp",
+   "version": "예판 특전",
+   "w": 272
+  },
+  {
+   "label": "KakaoTalk",
    "member": "SEOHA",
    "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_SEOHA.webp",
    "version": "예판 특전",
@@ -14563,6 +14570,13 @@
   },
   {
    "label": "KakaoTalk",
+   "member": "GAKU",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_GAKU.webp",
+   "version": "예판 특전",
+   "w": 272
+  },
+  {
+   "label": "KakaoTalk",
    "member": "JUNE",
    "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_JUNE.webp",
    "version": "예판 특전",
@@ -14574,6 +14588,13 @@
    "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_HANSUNG.webp",
    "version": "예판 특전",
    "w": 156
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "LUCIEN",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_LUCIEN.webp",
+   "version": "예판 특전",
+   "w": 272
   },
   {
    "label": "KakaoTalk",
@@ -14595,6 +14616,27 @@
    "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_TAI.webp",
    "version": "예판 특전",
    "w": 156
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "SONO",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_SONO.webp",
+   "version": "예판 특전",
+   "w": 272
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "ZAI",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_ZAI.webp",
+   "version": "예판 특전",
+   "w": 272
+  },
+  {
+   "label": "KakaoTalk",
+   "member": "AYDEN",
+   "src": "img/photocards/%EC%98%88%ED%8C%90%20%ED%8A%B9%EC%A0%84_KakaoTalk_AYDEN.webp",
+   "version": "예판 특전",
+   "w": 272
   },
   {
    "label": "KakaoTalk",
