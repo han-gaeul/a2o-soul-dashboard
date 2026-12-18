@@ -175,7 +175,9 @@ async function googleUser(env, idToken) {
   const r = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
   if (!r.ok) return null;
   const t = await r.json();
-  if (!(t.aud === env.GOOGLE_CLIENT_ID && Number(t.exp) * 1000 > Date.now() && t.email_verified !== "false")) return null;
+  // 웹 클라이언트 + 앱(iOS 구글 로그인) 클라이언트 — 앱은 보통 웹 클라이언트로 발급되지만 iOS는 iOS 클라이언트로 올 수도 있어 같이 받음
+  const AUDS = [env.GOOGLE_CLIENT_ID, "978000846144-slgtah2gqj9l0kl20155cgvhfojbbqqu.apps.googleusercontent.com", ...String(env.GOOGLE_APP_CLIENT_IDS || "").split(",").map((x) => x.trim()).filter(Boolean)];
+  if (!(AUDS.includes(t.aud) && Number(t.exp) * 1000 > Date.now() && t.email_verified !== "false")) return null;
   return { uid: await sha((env.BOARD_SALT || "a2o") + "g:" + t.sub),
     admin: (env.ADMIN_EMAILS || "").split(",").map((x) => x.trim().toLowerCase()).includes(String(t.email || "").toLowerCase()) };
 }
@@ -378,6 +380,31 @@ async function myPhotocards(req, env) {
   }
   const r = await env.DB.prepare("SELECT data, at FROM pcs WHERE uid = ?").bind(me.uid).first();
   return json(req, { ids: r ? JSON.parse(r.data) : [], at: r ? r.at : 0 });
+}
+
+// ☁️ 기록 동기화 (site/sync.js) — 구글 로그인 + '동기화 켜기'한 기기의 기록(localStorage)을 계정별로 하나 보관.
+// 합치기는 사이트가 함(받기 → 합치기 → 올리기). 여기선 그대로 저장만. 크기 제한 300KB.
+async function syncStore(req, env) {
+  if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
+  const me = await who(req, env);
+  if (!me.uid) return json(req, { error: "login" }, 401);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS usync (uid TEXT PRIMARY KEY, data TEXT, at INTEGER)").run();
+  if (req.method === "POST") {  // {d, at} 저장 · {del: 1} 지우기 (CORS가 GET·POST만)
+    const txt = await req.text();
+    if (txt.length > 300000) return json(req, { error: "too big" }, 413);
+    let b; try { b = JSON.parse(txt); } catch (_) { return json(req, { error: "bad" }, 400); }
+    if (b && b.del) {  // 동기화 끄면서 서버 기록 지우기
+      await env.DB.prepare("DELETE FROM usync WHERE uid = ?").bind(me.uid).run();
+      return json(req, { ok: true });
+    }
+    if (!b || typeof b.d !== "object" || typeof b.at !== "object") return json(req, { error: "bad" }, 400);
+    const at = Date.now();
+    await env.DB.prepare("INSERT INTO usync (uid, data, at) VALUES (?, ?, ?) ON CONFLICT(uid) DO UPDATE SET data = excluded.data, at = excluded.at")
+      .bind(me.uid, JSON.stringify({ d: b.d, at: b.at }), at).run();
+    return json(req, { ok: true, at });
+  }
+  const r = await env.DB.prepare("SELECT data, at FROM usync WHERE uid = ?").bind(me.uid).first();
+  return json(req, r ? { ...JSON.parse(r.data), saved: r.at } : { d: {}, at: {}, saved: 0 });
 }
 
 // 회원 포카 등록 — 구글 로그인한 사람이 사진·버전·판매처·멤버를 올리고, 다른 회원 3명이 '맞아요'를 누르면 확인 완료
@@ -1613,6 +1640,7 @@ export default {
     if (url.pathname === "/yt-hook") return youtubeHook(req, env);
     if (url.pathname === "/auth/google" && req.method === "POST") return sessIssue(req, env);
     if (url.pathname === "/pc/mine") return myPhotocards(req, env);
+    if (url.pathname === "/sync") return syncStore(req, env);
     if (url.pathname.startsWith("/pc/")) return pcSubmissions(req, env, url);  // 회원 포카 등록·확인
     // 건의함 확인 대기 목록 (수집기가 관리자 토큰으로 10분마다 확인 → 관리자 기기 알림)
     if (url.pathname === "/board/held") {
