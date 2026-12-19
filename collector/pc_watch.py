@@ -198,7 +198,7 @@ def diary_check(state):
     st = state.setdefault("diary", {"since_id": DIARY_SINCE})
     uid = st.get("uid") or xposts.user_id(DIARY)
     st["uid"] = uid
-    posts = xposts.fetch_posts(uid, DIARY, since_id=st.get("since_id"), first_limit=5, exclude="replies,retweets")
+    posts = xposts.fetch_posts(uid, DIARY, since_id=st.get("since_id"), first_limit=5, exclude="retweets")  # 스캔을 자기 글 타래(답글)로도 올려서 답글 포함 — 아래 스캔 문구 필터로 거름
     if posts:
         st["since_id"] = max(posts, key=lambda p: int(p["id"].split(":")[-1]))["id"].split(":")[-1]
     posts = [p for p in posts if p.get("images") and re.search(r"scan|스캔|photocard|포카", p.get("caption") or "", re.I)]
