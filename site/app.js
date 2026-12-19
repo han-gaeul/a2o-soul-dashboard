@@ -2518,12 +2518,16 @@ if ("serviceWorker" in navigator) {
     const KEY = "pc_have", API = ((data.push || {}).api || "").replace(/\/$/, "");
     let have = new Set();
     try { have = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (_) {}
+    // 분류가 바뀐 카드: 예전 id → 새 id (체크해 둔 것 안 잃게)
+    const MOVE = [["예판 특전|KakaoTalk|", "럭키드로우|KakaoTalk|"]];
+    const mv = (set) => { let n = 0; [...set].forEach((k) => MOVE.forEach(([a, b]) => { if (k.startsWith(a)) { set.delete(k); set.add(b + k.slice(a.length)); n++; } })); return n; };
     const S = { on: false, filter: "", synced: false, fns: [] };
     S.id = (x) => `${x.version}|${x.label}|${x.member}`;
     S.has = (x) => have.has(S.id(x));
     S.size = () => have.size;
     S.emit = () => S.fns.forEach((f) => f());
     const local = () => { try { localStorage.setItem(KEY, JSON.stringify([...have])); } catch (_) {} };
+    if (mv(have)) local();
     const call = (opts = {}) => fetch(API + "/pc/mine", { ...opts, headers: { "Content-Type": "application/json", Authorization: `Bearer ${gtok()}` } })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
     let timer;
@@ -2533,10 +2537,10 @@ if ("serviceWorker" in navigator) {
       if (!gtok() || !API) return;
       try {
         const r = await call();
-        const before = have.size, server = new Set(r.ids || []);
+        const before = have.size, server = new Set(r.ids || []), moved = mv(server);
         server.forEach((k) => have.add(k));
         local();
-        if (have.size !== server.size) push();
+        if (have.size !== server.size || moved) push();
         S.synced = true;
         if (have.size !== before || !S.didPull) S.emit();
         S.didPull = true;

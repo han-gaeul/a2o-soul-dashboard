@@ -1080,15 +1080,20 @@
     const PER_DAY = 3, PER_PACK = 3;
     const kday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
     let col = store.get("gc_col", {}), filt = null, pack = [];
+    // 분류가 바뀐 카드: 예전 파일 이름 → 새 이름 (뽑은 기록·내 포카 체크 안 잃게)
+    const MOVE = [["예판 특전|KakaoTalk|", "럭키드로우|KakaoTalk|", "예판 특전_KakaoTalk_", "럭키드로우_KakaoTalk_"]];
+    MOVE.forEach(([, , a, b]) => { const ea = encodeURIComponent(a), eb = encodeURIComponent(b);
+      Object.keys(col).forEach((k) => { if (k.includes(ea)) { col[k.replace(ea, eb)] = (col[k.replace(ea, eb)] || 0) + col[k]; delete col[k]; store.set("gc_col", col); } }); });
+    const mvId = (k) => { for (const [a, b] of MOVE) if (k.startsWith(a)) return b + k.slice(a.length); return k; };
     // 실제로 가진 카드 = 사이트 '내 포카'에 체크한 것 (이 기기 pc_have + 로그인했으면 서버 /pc/mine) — 💜로 같이 보여 줌, 뽑기 기록과는 따로
     const pid = (x) => `${x.version}|${x.label}|${x.member}`;
-    let own = new Set(store.get("pc_have", []));
+    let own = new Set(store.get("pc_have", []).map(mvId));
     const loadOwn = async () => {
       const tok = window.GAUTH ? window.GAUTH.get() : "";
       if (!tok) return;
       try {
         const r = await fetch("https://push.a2osoul-tracker.com/pc/mine", { headers: { Authorization: "Bearer " + tok } });
-        if (r.ok) { const j = await r.json(); (j.ids || []).forEach((k) => own.add(k)); drawBook(); }
+        if (r.ok) { const j = await r.json(); (j.ids || []).forEach((k) => own.add(mvId(k))); drawBook(); }
       } catch (_) { /* 이 기기 것만 */ }
     };
     const left = () => { const u = store.get("gc_day", {}); return u.d === kday() ? Math.max(0, PER_DAY - u.n) : PER_DAY; };
