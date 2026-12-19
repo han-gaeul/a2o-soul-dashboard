@@ -5818,6 +5818,13 @@
    "permalink": "https://x.com/Withmuu_twt/status/2133819083632337159",
    "timestamp": "2026-12-18T06:58:08.000Z",
    "vendor": "Withmuu"
+  },
+  "xv:2134098892379844775": {
+   "caption": "[🎁] A2O SOUL DEBUT ALBUM [SUPERSTAR] 럭키드로우 오픈 안내\n\nA2OSOUL 럭키드로우가 오픈되었습니다!🩷\n\n🔗KR https://link.withmuu.com/kfKF6i\n🔗CN https://link.withmuu.com/ohjGNR\n🔗JP https://link.withmuu.com/VoC8JZ\n🔗GLOBAL https://link.withmuu.com/Qf5Cz0\n\n지금 #위드뮤 에서 확인해 주세요! \n\n#A2OSOUL #에이투오소울 #SUPERSTAR",
+   "pc_only": true,
+   "permalink": "https://x.com/Withmuu_twt/status/2134098892379844775",
+   "timestamp": "2026-12-19T01:30:00.000Z",
+   "vendor": "Withmuu"
   }
  },
  "rules_version": 14,
@@ -5838,12 +5845,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-19T10:20+09:00",
-  "slow_at": "2026-12-19T10:01+09:00",
+  "at": "2026-12-19T10:30+09:00",
+  "slow_at": "2026-12-19T10:30+09:00",
   "usage_at": "2026-12-19T08:10+09:00"
  },
  "x_media": {
-  "at": "2026-12-19T10:01+09:00",
+  "at": "2026-12-19T10:30+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -6502,7 +6509,7 @@
   "since_id": "2133745335759691827"
  },
  "x_vendors": {
-  "since_id": "2133819083632337159",
+  "since_id": "2134098892379844775",
   "since_id_pc": "2123657597698072762"
  },
  "x_vote_tl": {
