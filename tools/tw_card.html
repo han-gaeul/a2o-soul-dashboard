@@ -216,14 +216,14 @@
     const rows = (q.get("rows") || "").split(";").filter(Boolean).map((r) => r.split("|"));
     const hot = Math.max(...rows.map((r) => +r[4]));
     const art = document.createElement("img"); art.className = "sp-art"; art.src = q.get("art") || ""; document.body.append(art);
-    const pt = +q.get("pct");
+    const pt = +q.get("pct"), ms = q.get("ms") === "1";  // ms=1: 누적 돌파 글 — 전날 대비 증감은 숨김
     left.innerHTML = `<div class="kicker">🎧 Spotify Daily Streams · ${esc(q.get("date"))}</div>
-      <div class="sp-big">+${n(q.get("total"))}<span class="sp-pct">${pc(pt)}</span></div>
-      <div class="sub" style="font-size:24px;color:#5b4f7a">${rows.length} tracks total · ${sg(+q.get("chg"))} vs. day before</div>`;
+      <div class="sp-big">+${n(q.get("total"))}${ms ? "" : `<span class="sp-pct">${pc(pt)}</span>`}</div>
+      <div class="sub" style="font-size:24px;color:#5b4f7a">${rows.length} tracks total${ms ? "" : ` · ${sg(+q.get("chg"))} vs. day before`}</div>`;
     const tb = document.createElement("table"); tb.className = "sp-tb";
-    tb.innerHTML = `<tr><th>TRACK</th><th>TOTAL</th><th>DAILY</th><th>CHANGE</th><th>%</th></tr>` + rows.map((r) =>
-      `<tr class="${+r[4] === hot && rows.length > 1 ? "hot" : ""}"><td>${esc(r[0])}</td><td>${n(r[1])}</td><td class="d">+${n(r[2])}</td>
-       <td class="${+r[3] >= 0 ? "up" : "dn"}">${sg(+r[3])}</td><td>${pc(+r[4])}</td></tr>`).join("");
+    tb.innerHTML = `<tr><th>TRACK</th><th>TOTAL</th><th>DAILY</th>${ms ? "" : "<th>CHANGE</th><th>%</th>"}</tr>` + rows.map((r) =>
+      `<tr class="${!ms && +r[4] === hot && rows.length > 1 ? "hot" : ""}"><td>${esc(r[0])}</td><td>${n(r[1])}</td><td class="d">+${n(r[2])}</td>
+       ${ms ? "" : `<td class="${+r[3] >= 0 ? "up" : "dn"}">${sg(+r[3])}</td><td>${pc(+r[4])}</td>`}</tr>`).join("");
     document.body.append(tb);
     document.querySelector(".foot").style.bottom = "16px";
   } else if (kind === "circle") {  // ?kind=circle&man=22&cum=220181&wk=11/30~12/6&ws=57614&rank=6&title=SUPERSTAR&art=…  (써클 누적 돌파)
