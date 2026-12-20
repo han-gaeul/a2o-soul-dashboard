@@ -4766,17 +4766,18 @@
    "url": "https://x.com/JumpUp_ent/status/2131267740719550539"
   },
   {
-   "date": "2026-12-25",
-   "title": "SBS 가요대전 출연",
-   "type": "음방"
-  },
-  {
    "auto": true,
    "date": "2026-12-25",
    "time": null,
    "title": "2026 SBS 가요대전 30th 생방송 참여",
    "type": "방송",
    "url": "https://artist.mnetplus.world/main/stg/a2osoul/contents/6b20f1f5e3d0e775b3036bfa"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "17:30",
+   "title": "SBS 가요대전 출연",
+   "type": "음방"
   },
   {
    "date": "2026-12-31",
