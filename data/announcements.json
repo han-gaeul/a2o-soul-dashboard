@@ -5902,12 +5902,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-20T15:20+09:00",
-  "slow_at": "2026-12-20T15:00+09:00",
+  "at": "2026-12-20T15:31+09:00",
+  "slow_at": "2026-12-20T15:31+09:00",
   "usage_at": "2026-12-20T14:40+09:00"
  },
  "x_media": {
-  "at": "2026-12-20T04:00+09:00",
+  "at": "2026-12-20T15:31+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -6039,12 +6039,39 @@
     "permalink": "https://x.com/KBSJAPAN/status/2133517561878724661",
     "timestamp": "2026-12-17T11:00:00.000Z",
     "video": false
+   },
+   "2134483942304788482": {
+    "author": "showkpop_live",
+    "author_name": "SHOW K-POP",
+    "caption": "[BEHIND PHOTO] SHOW K-POP EP.9 l 261214\n\n#SHOWKPOP #쇼케이팝\n#A2O #A2OSOUL @A2O_SOUL\n#서하 #한성 #에이든\n#SEOHA #HANSUNG #AYDEN https://x.com/showkpop_live/status/2134483942304788482/photo/1",
+    "images": [
+     "https://pbs.twimg.com/media/HZ6DEDVaQAEZvHk.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDWaoAEqAfW.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDcbQAApyZ2.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDUa8AAsOQr.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDbbQAEN4qq.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDUagAAlpyL.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDWaMAAv061.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDhbQAA9G9O.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDUbQAAceUK.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDjbwAERETS.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDcbcAEoA7B.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDWaoAAt8RX.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDUaEAACGfy.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDiaoAEH0RT.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDVbIAALfeu.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDkbYAAcvnx.jpg",
+     "https://pbs.twimg.com/media/HZ6DEDdasAEczhV.jpg"
+    ],
+    "permalink": "https://x.com/showkpop_live/status/2134483942304788482",
+    "timestamp": "2026-12-20T03:00:03.000Z",
+    "video": false
    }
   },
-  "since_id": "2133517561878724661"
+  "since_id": "2134483942304788482"
  },
  "x_official_votes": {
-  "at": "2026-12-20T15:20+09:00",
+  "at": "2026-12-20T15:31+09:00",
   "deep": 1,
   "last": {
    "official": [],
@@ -6594,7 +6621,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-20T15:20+09:00",
+  "at": "2026-12-20T15:31+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
