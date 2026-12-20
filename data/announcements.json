@@ -5386,6 +5386,28 @@
    "permalink": "https://x.com/muniverse_io/status/2134076253145879026",
    "timestamp": "2026-12-19T00:00:02.000Z"
   },
+  "xo:2134484090044998015": {
+   "caption": "[복주머니 리뷰요정 투표 실시간 랭킹]\n\n📊 오후 12시 기준 중간 랭킹 공개!\n1위) #에이투오소울 (#A2OSOUL)\n2위) #키빗업 (#KEYVITUP)\n3위) #피원하모니 (#P1Harmony)\n\n내 최애 싸인복주머니 증정 이벤트 마지막 기회!🎁\n지금 바로 투표하세요💚\n🗳️ https://go.bigc.im/3Xwc7ve\n\n복주머니 EP.09 복습하기 🎬\n🔗https://youtu.be/dgE4hGcecSk?si=s5v413ZSsVQO6WNT\n\n#더케이팝 #THEKPOP #빅크 #BIGC #복주머니 #LUCKY_POUCH\n@theshow_offcl @THEKPOP\n\n— 빅크 초이스 | BIGC CHOICE",
+   "excerpt": "[복주머니 리뷰요정 투표 실시간 랭킹]\n\n📊 오후 12시 기준 중간 랭킹 공개!\n1위) #에이투오소울 (#A2OSOUL)\n2위) #키빗업 (#KEYVITUP)\n3위) #피원하모니 (#P1Harmony)\n\n내 최애 싸인복주머니 증정 이벤트 마지막 기회!",
+   "items": [
+    {
+     "app": "빅크(BIGC)",
+     "confidence": 0.6,
+     "date": null,
+     "end": null,
+     "end_date": null,
+     "kind": "vote",
+     "place": null,
+     "show": "더쇼",
+     "start": null,
+     "time": null,
+     "title": "더쇼 투표",
+     "url": "https://go.bigc.im/3Xwc7ve"
+    }
+   ],
+   "permalink": "https://x.com/BIGCChoice/status/2134484090044998015",
+   "timestamp": "2026-12-20T03:00:38.000Z"
+  },
   "xv:2119672177347981651": {
    "caption": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아트리움\n\n[ONLINE] 뮤직아트 온라인몰\n🛒온라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 23:59 (KST)\n\n[OFFLINE] 영풍문고 스타필드수원점 내 음반매장\n🛒오프라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 21:00 (KST)\n\n🌠응모자 전원 미공개 셀카 포토카드 15종 중 1종 랜덤 증정\n\n🔗https://t.co/I1sj0S6DOk",
    "excerpt": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아",
@@ -5880,7 +5902,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-20T15:00+09:00",
+  "at": "2026-12-20T15:10+09:00",
   "slow_at": "2026-12-20T15:00+09:00",
   "usage_at": "2026-12-20T14:40+09:00"
  },
@@ -6022,23 +6044,27 @@
   "since_id": "2133517561878724661"
  },
  "x_official_votes": {
-  "at": "2026-12-20T04:00+09:00",
+  "at": "2026-12-20T15:10+09:00",
   "deep": 1,
   "last": {
-   "official": [],
-   "read": 6,
+   "official": [
+    "BIGCChoice"
+   ],
+   "read": 8,
    "verified": [
-    "ToEtherealOrbit:blue",
+    "BIGCChoice:blue",
+    "HallyuVTs:blue",
     "a2osoulstation:blue",
     "a2osoulvote:blue",
-    "starvibe2015:blue"
+    "ishkpopvotes:blue",
+    "picnic_kr:blue"
    ]
   },
-  "since_id": "2134329120410722582",
+  "since_id": "2134484170219180177",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-20T04:00+09:00",
+  "at": "2026-12-20T15:10+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -6174,7 +6200,7 @@
   "since_id": "2133816493905449460"
  },
  "x_stores": {
-  "at": "2026-12-19T22:10+09:00",
+  "at": "2026-12-20T15:10+09:00",
   "candidates": {},
   "seen": {
    "ksendy_official": {
@@ -6577,7 +6603,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-20T15:00+09:00",
+  "at": "2026-12-20T15:10+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
@@ -6602,7 +6628,7 @@
    "id": "2999130457",
    "since_id": "2128657226495865243"
   },
-  "since": "2134302744529793170",
+  "since": "2134531744720400436",
   "twt_my1pick": {
    "id": "1139074639374704641",
    "since_id": "2128414902549364861"
