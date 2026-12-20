@@ -4766,6 +4766,30 @@
    "url": "https://x.com/JumpUp_ent/status/2131267740719550539"
   },
   {
+   "credit": "@a2osoulstation",
+   "date": "2026-12-20",
+   "short": "투표",
+   "time": "23:00",
+   "title": "디어워즈 결선 단체 투표 1차 (키윙 · 베스트 라이징 스타)",
+   "type": "행사"
+  },
+  {
+   "credit": "@a2osoulstation",
+   "date": "2026-12-21",
+   "short": "투표",
+   "time": "23:00",
+   "title": "디어워즈 결선 단체 투표 2차 (키윙 · 베스트 라이징 스타)",
+   "type": "행사"
+  },
+  {
+   "credit": "@a2osoulstation",
+   "date": "2026-12-22",
+   "short": "투표",
+   "time": "15:00",
+   "title": "디어워즈 결선 단체 투표 마지막 (키윙 · 16:00 마감)",
+   "type": "행사"
+  },
+  {
    "auto": true,
    "date": "2026-12-25",
    "time": null,
@@ -35407,6 +35431,16 @@
    "source": "https://x.com/Hanteo_HMAs/status/2132361322750980549",
    "start": "2026-12-31 11:00",
    "title": "HMA 2026 신인상 2차 투표 (60% 반영)"
+  },
+  {
+   "app": "키윙(KIWING)",
+   "end": "2026-12-22 16:00",
+   "in_app": true,
+   "note": "본선 상위 5팀 결선 · 100% 팬 투표 · 단체 투표(A2OSOULSTATION) 12/20·12/21 23:00, 12/22 15:00",
+   "show": "디어워즈",
+   "start": "2026-12-09 11:00",
+   "title": "2027 D AWARDS 베스트 라이징 스타(남자) 결선",
+   "url": "https://www.koreadaily.com/article/20261209161143577"
   },
   {
    "app": "빅크(BIGC)",
