@@ -32,6 +32,7 @@ def main():
     it = R / "data" / "itunes.json"
     art = (json.loads(it.read_text(encoding="utf-8")).get("artwork") if it.exists() else "") or ""
     q = {"kind": "spotify", "date": h["label"], "art": art, "total": h["total"], "chg": h["chg"], "pct": f"{h['pct']:.2f}",
+         **({"ms": "1"} if "ms" in h["reasons"] else {}),  # 누적 돌파 글은 전날 대비 증감(빨간 −) 숨김
          "rows": ";".join(f"{r['song']}|{r['total']}|{r['daily']}|{r['chg']}|{r['pct']:.2f}" for r in h["rows"])}
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
