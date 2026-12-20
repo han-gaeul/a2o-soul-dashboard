@@ -25,6 +25,9 @@ events:
   - { date: 2026-12-06, time: "14:00", type: 행사, title: 카운팅스타 영상통화 팬사인회, short: 영통, url: "https://m.weibo.cn/status/5369868712939760" }  # 웨이보 공지 옮김 (CST 13:00 = KST 14:00, 응모 11/27~11/29)  # 운영자 제보 — 시간·공지 링크 확인되면 채우기
   - { date: 2026-11-24, time: "10:00", type: 행사, title: "올리브영 홍대놀이터점 팝업 (~11/30 23:00) · 럭키드로우·친필 사인 추첨", short: 팝업, url: "https://x.com/mnetplusmerch/status/2123249922237739012" }
   # 해외 팬 스밍 (A2OSOULSTATION 제공) — 팬 주최(credit)라 알림·트윗 없음, 일정에만 (다른 팬덤과 함께하는 건 아래 collabs:로)
+  - { date: 2026-12-20, time: "23:00", type: 행사, title: "디어워즈 결선 단체 투표 1차 (키윙 · 베스트 라이징 스타)", short: 투표, credit: "@a2osoulstation" }
+  - { date: 2026-12-21, time: "23:00", type: 행사, title: "디어워즈 결선 단체 투표 2차 (키윙 · 베스트 라이징 스타)", short: 투표, credit: "@a2osoulstation" }
+  - { date: 2026-12-22, time: "15:00", type: 행사, title: "디어워즈 결선 단체 투표 마지막 (키윙 · 16:00 마감)", short: 투표, credit: "@a2osoulstation" }
   - { date: 2026-11-20, time: "19:00", type: 행사, title: "Dancing in the Dark MV 단체 스밍 (~23:00) · 목표 450만 뷰 #DancingInTheDark4M5", short: 스밍, url: "https://youtu.be/JPJokqIoIJI", credit: "@a2osoulstation" }
   - { date: 2026-11-23, time: "19:30", type: 행사, title: 스테이션헤드 합동 스밍 2부 (A2O SOUL 스테이션), short: 스밍, url: "https://www.stationhead.com/a2osoulstation", credit: "@a2osoulstation" }
   - { date: 2026-11-29, time: "19:00", type: 행사, title: "Dancing in the Dark MV 단체 스밍 (~23:00) · 목표 550만 뷰", short: 스밍, url: "https://youtu.be/JPJokqIoIJI", credit: "@a2osoulstation" }
