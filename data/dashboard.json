@@ -22222,7 +22222,11 @@
   {
    "end": "2027-01-03",
    "host": "@SeohAria_CN (SEOHA CHINA BAR)",
-   "images": [],
+   "images": [
+    "https://pbs.twimg.com/media/HaCOzztbwAAOplg.jpg",
+    "https://pbs.twimg.com/media/HaCOzztbcAAsc3s.jpg",
+    "https://pbs.twimg.com/media/HaCOzzwakAAam36.jpg"
+   ],
    "kind": "광고",
    "member": "SEOHA",
    "place": "인천공항 T1역 지하 4층 승강장 에스컬레이터 옆",
