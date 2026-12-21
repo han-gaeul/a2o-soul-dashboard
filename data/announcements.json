@@ -6017,7 +6017,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-21T16:00+09:00",
+  "at": "2026-12-21T16:11+09:00",
   "slow_at": "2026-12-21T15:51+09:00",
   "usage_at": "2026-12-21T15:00+09:00"
  },
@@ -6674,14 +6674,8 @@
   "since_id": "2134863269211132012"
  },
  "x_vendor_discover": {
-  "at": "2026-12-20T16:01+09:00",
+  "at": "2026-12-21T16:11+09:00",
   "candidates": {
-   "xv:2129785623557120368": {
-    "author": "BBBBBCys",
-    "caption": "⚠️VIDEO CALL EVENT/OFFLINE FANSIGN⚠️\nWe can help you buy albums for apply\n\n#MINHO #EXO_KASE #DOKYUNGSOO #NCTDREAM #NCTWISH #MARKLEE #RIIZE #ATEEZ #IVE #ENHYPEN #TWS #NMIXX #SUNGHANBIN #TXT #ALPHADRIVEONE #AND2BLE #LNGSHOT #KickFlip #NFlying #ARTMS #idntt #EVNNE #NEXZ #A2OSOUL #oftheblue #tripleS #US",
-    "permalink": "https://x.com/BBBBBCys/status/2129785623557120368",
-    "timestamp": "2026-12-07T03:50:36.000Z"
-   },
    "xv:2130235230439223712": {
     "author": "a2oanalysis",
     "caption": "lmao Ayden gave an (indirect) shoutout to RIIZE at the fansign event while the staff was not looking 😂\n \nFan: What song have u been listening to recently?\n \n0:32\nAyden: (Turns around to confirm that the staff is not watching him) I’ve been listening to Insomnia by RIIZE seniors! \n\n#A2OSOUL #에이든 #AYD",
@@ -6717,9 +6711,15 @@
     "caption": "ดีล🇰🇷/ไม่พร้อมส่ง (not my pc)\n\nmnet plus fansign event set 15 ใบ\n= 3,405฿\n\n♡ รวมส่งเกา+กลับไทย✈️\n♡ ค่าส่งในไทย45/63\n❌ไม่รับมัดจำ/จอง❌\nสอบถามเพิ่มเติม dm ได้เลยค่ะ\n#ตลาดนัดA2OSOUL \n#ตลาดนัดA2O https://x.com/dealwithmena_03/status/2133938916063584374/photo/1",
     "permalink": "https://x.com/dealwithmena_03/status/2133938916063584374",
     "timestamp": "2026-12-18T14:54:18.000Z"
+   },
+   "xv:2134701794051994011": {
+    "author": "seosonoona",
+    "caption": "op shared photos of Sono taken during a fansign event this December🫶\n\ncr.https://xhslink.com/o/6cR0ytDNZY2\n#SONO #소노 #A2OSOUL #에이투오소울 https://x.com/seosonoona/status/2134701794051994011/photo/1",
+    "permalink": "https://x.com/seosonoona/status/2134701794051994011",
+    "timestamp": "2026-12-20T17:25:43.000Z"
    }
   },
-  "since_id": "2134495424988012740"
+  "since_id": "2134868357602218252"
  },
  "x_vendors": {
   "since_id": "2134098892379844775",
