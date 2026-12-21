@@ -2,7 +2,7 @@
 
 - 유튜브: oEmbed로 확인 (삭제·비공개면 404). 무료, 정확.
 - X·인스타·스레드·틱톡: 로그인 없이 보면 지워진 글도 정상처럼 응답해서 확인 불가 → 건너뜀.
-- 나머지: 응답 코드. 404·410 = 깨짐, 5xx·접속 실패 = 접속 안 됨(두 번 시도). 403·429 등 봇 차단은 판단 보류(정상 취급).
+- 나머지: 응답 코드. 404·410 = 깨짐, 5xx·접속 실패 = 접속 안 됨(두 번 시도, 2주 연속일 때만 알림 — 해외 IP 막는 국내 사이트 때문). 403·429 등 봇 차단은 판단 보류(정상 취급).
 결과는 collect.py write_health가 '수집 점검' 이슈에 '깨진 링크'로 넣음. 지난주에 없던 깨진 링크가 생기면 관리자 기기로 푸시.
 """
 import json
@@ -92,13 +92,17 @@ def main():
     for k in rows:
         rows[k].sort(key=lambda x: x["where"][0])
     prev = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {}
+    # 접속 실패는 해외(Actions) IP를 막는 국내 사이트일 수 있어서, 2주 연속일 때만 이슈·알림에 올림
+    streak = {x["url"]: x.get("weeks", 1) for x in prev.get("down") or []}
+    for x in rows["down"]:
+        x["weeks"] = streak.get(x["url"], 0) + 1
     out = {"checked": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "total": len(found),
            "skipped": sum(1 for st, _ in res.values() if st == "skip"), **rows}
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(f"[링크] {len(found)}개 중 깨짐 {len(rows['broken'])} · 접속 안 됨 {len(rows['down'])} · 건너뜀 {out['skipped']}")
 
-    old = {x["url"] for k in ("broken", "down") for x in prev.get(k) or []}
-    new = [x for k in ("broken", "down") for x in rows[k] if x["url"] not in old]
+    old = {x["url"] for x in prev.get("broken") or []} | {x["url"] for x in prev.get("down") or [] if x.get("weeks", 1) >= 2}
+    new = [x for x in rows["broken"] + [d for d in rows["down"] if d["weeks"] >= 2] if x["url"] not in old]
     priv = os.environ.get("VAPID_PRIVATE_KEY")
     if new and priv:
         sys.path.insert(0, str(Path(__file__).resolve().parent))

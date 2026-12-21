@@ -2360,7 +2360,7 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
     try:  # 깨진 외부 링크 (주 1회 collector/linkcheck.py → data/links.json)
         lk = json.loads((DATA / "links.json").read_text("utf-8"))
         rows = [f"- `{', '.join(x['where'])}` {x['url']} — {x['why']}" for x in lk.get("broken") or []]
-        rows += [f"- `{', '.join(x['where'])}` {x['url']} — 접속 안 됨({x['why']})" for x in lk.get("down") or []]
+        rows += [f"- `{', '.join(x['where'])}` {x['url']} — {x['weeks']}주째 접속 안 됨({x['why']})" for x in lk.get("down") or [] if x.get("weeks", 1) >= 2]
         if rows:
             secs.append(("깨진 링크", f"{lk.get('checked', '')} 점검 · 주소를 고치거나 지난 항목이면 빼기 (X·인스타 링크는 확인 안 함)", rows))
     except Exception:  # noqa: BLE001
