@@ -22133,14 +22133,40 @@
   },
   {
    "end": "2027-01-01",
-   "host": "@Joy080101 (서하네집)",
+   "host": "@TAISIRIUSB",
    "images": [],
+   "kind": "광고",
+   "member": "TAI",
+   "place": "킨텍스역 3·4번 출구 인근",
+   "start": "2026-12-23",
+   "title": "타이 연말 서포트 · 가요대전 지하철 LED 『REWIND』",
+   "url": "https://x.com/TAISIRIUSB/status/2134810925643255925"
+  },
+  {
+   "end": "2027-01-01",
+   "host": "@Joy080101 (서하네집)",
+   "images": [
+    "https://pbs.twimg.com/media/HaB_Ts2aIAAK7cB.jpg",
+    "https://pbs.twimg.com/media/HaB_XmGagAAbVO0.jpg"
+   ],
    "kind": "광고",
    "member": "SEOHA",
    "place": "홍대입구역 2호선 대합실 (8·9번 출구 방향) ↔ 공항철도 환승 통로 4번 패널",
    "start": "2026-12-26",
    "title": "서하 생일 광고 · 홍대입구역 전광판 (20초 · 하루 100회)",
    "url": "https://x.com/Joy080101/status/2134846271869599874"
+  },
+  {
+   "country": "CN",
+   "end": "2027-01-01",
+   "host": "@starlitseohavn",
+   "images": [],
+   "kind": "광고",
+   "member": "SEOHA",
+   "place": "信阳百花园 (중국 허난성 신양)",
+   "start": "2027-01-01",
+   "title": "서하 생일 광고 · 중국 허난 신양 바이화위안 야외 LED (10:00~12:00, 15:30~20:00 · 15초 하루 300회)",
+   "url": "https://x.com/starlitseohavn/status/2133810493177618726"
   },
   {
    "credit": "@seohafan1",
@@ -35515,6 +35541,14 @@
    "source": "https://x.com/Hanteo_HMAs/status/2132361322750980549",
    "start": "2026-12-31 11:00",
    "title": "HMA 2026 신인상 2차 투표 (60% 반영)"
+  },
+  {
+   "app": "스타바이브(StarVibe)",
+   "end": "2026-12-27 23:59",
+   "note": "1위 보상 서울 지하철 기둥 광고 14일",
+   "start": "2026-12-20 00:00",
+   "title": "2026 연말 K-POP 스테이지 킹 (자이·제트 후보)",
+   "url": "https://x.com/starvibe2015/status/2134315440730230988"
   },
   {
    "app": "키윙(KIWING)",
