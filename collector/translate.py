@@ -94,6 +94,8 @@ UI_PROMPT = """You translate short Korean UI phrases for an unofficial K-pop fan
 (fan events, birthday cafes, subway/LED ads, votes, music shows). Translate each phrase into: {langs}.
 Keep unchanged: member stage names in Latin letters (MOON, ZET, SORA, TEO, TAI, SEOHA, ZAI, LUCIEN, GAKU, SEE-ONE, JUNE, HANSUNG, ALURE, SONO, AYDEN),
 @handles, #hashtags, URLs, numbers, dates/times, brand/app/show names already in Latin letters, and text inside 『』 or quotes.
+Korean member names become their stage names: 문/문지찬=MOON, 소라=SORA, 서하=SEOHA, 테오=TEO, 가쿠=GAKU, 준=JUNE, 한성=HANSUNG,
+루시엔=LUCIEN, 시원=SEE-ONE, 알루어=ALURE, 타이=TAI, 소노=SONO, 자이=ZAI, 에이든=AYDEN, 제트=ZET. 더쇼=THE SHOW, 에투소/에이투오소울=A2O SOUL.
 Korean place names: romanize (e.g. 홍대입구역 -> Hongik Univ. Station) and keep the meaning short. Keep the same punctuation like · and ().
 Answer ONLY with a JSON object keyed by the phrase number, no other text:
 {{"1": {{"en": "...", "ja": "...", "zh": "...", "es": "...", "id": "...", "th": "...", "pt": "..."}}, "2": {{...}}}}
