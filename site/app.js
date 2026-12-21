@@ -2203,7 +2203,7 @@ if ("serviceWorker" in navigator) {
           el("div", {}, el("span", { class: `chip ${running ? "chip-on" : ""}` }, tc(x.kind) || "-"), x.country ? ` ${flag(x.country)} ` : " ",
             el("b", {}, [x.member, tc(x.title)].filter(Boolean).join(" "))),
           el("div", { class: "muted" }, x.end && x.end !== x.start ? `${x.start.slice(5).replace("-", ".")} ~ ${x.end.slice(5).replace("-", ".")}` : x.start.slice(5).replace("-", "."),
-            x.place ? ` · ${x.place}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
+            x.place ? ` · ${tc(x.place)}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
           supThumbs(x), x.url ? ext(x.url, "↗") : null);
       }) : [empty(t("no_supports"))]));
     };
@@ -2699,7 +2699,7 @@ if ("serviceWorker" in navigator) {
         ...myEv.map((x) => el("div", { class: `support${(x.images || []).length ? " has-img" : ""}` },
           el("div", {}, el("span", { class: `chip ${x.start <= todayKst ? "chip-on" : ""}` }, tc(x.kind) || "-"), " ", el("b", {}, tc(x.title))),
           el("div", { class: "muted" }, x.end && x.end !== x.start ? `${dd(x.start)} ~ ${dd(x.end)}` : dd(x.start),
-            x.place ? ` · ${x.place}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
+            x.place ? ` · ${tc(x.place)}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
           supThumbs(x), x.url ? ext(x.url, "↗") : null))));
     }
     // TMI·여담 (members.yml notes + 매체 프로필 카드) — 프로필에서 따로 떼어 한 칸으로
