@@ -87,10 +87,14 @@ self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   const url = new URL(e.notification.data?.url || "./", self.registration.scope).href;
   e.waitUntil((async () => {
+    // PUSH_NAV_V1 (12/21): 열린 사이트 창이 있으면 그 창에 주소를 보내 새로고침 없이 그 화면으로 (주소의 ?src가 달라도 같은 창)
+    const same = new URL(url).origin === self.location.origin;
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const w of wins) {
-      if (w.url.split("#")[0] === url.split("#")[0] && "focus" in w) { await w.navigate(url).catch(() => {}); return w.focus(); }
+      if (same && new URL(w.url).origin === self.location.origin && "focus" in w) { w.postMessage({ pushNav: url }); return w.focus(); }
     }
+    // 새 창: iOS 홈 화면 앱은 시작 화면으로 열리기도 해서 주소를 잠깐 남겨 둠 (페이지가 열리면 읽고 지움)
+    if (same) await caches.open("push-nav").then((c) => c.put("/__push_nav", new Response(JSON.stringify({ url, at: Date.now() })))).catch(() => {});
     return self.clients.openWindow(url);
   })());
 });
