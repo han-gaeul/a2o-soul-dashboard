@@ -19,6 +19,23 @@
 supports:
   - kind: 광고
     member: SEOHA
+    title: "서하 생일 광고 · 중국 허난 신양 바이화위안 야외 LED (10:00~12:00, 15:30~20:00 · 15초 하루 300회)"
+    start: 2027-01-01
+    end: 2027-01-01
+    place: 信阳百花园 (중국 허난성 신양)
+    host: "@starlitseohavn"
+    url: https://x.com/starlitseohavn/status/2133810493177618726
+    country: CN
+  - kind: 광고
+    member: TAI
+    title: "타이 연말 서포트 · 가요대전 지하철 LED 『REWIND』"
+    start: 2026-12-23
+    end: 2027-01-01
+    place: 킨텍스역 3·4번 출구 인근
+    host: "@TAISIRIUSB"
+    url: https://x.com/TAISIRIUSB/status/2134810925643255925
+  - kind: 광고
+    member: SEOHA
     title: "서하 생일 광고 · 홍대입구역 전광판 (20초 · 하루 100회)"
     start: 2026-12-26
     end: 2027-01-01

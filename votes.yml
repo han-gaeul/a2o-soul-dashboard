@@ -90,6 +90,12 @@ votes:
     url: https://sports.khan.co.kr/en/article/202611171532017/
     in_app: true
     credit: "@a2osoulstation"
+  - app: 스타바이브(StarVibe)
+    title: "2026 연말 K-POP 스테이지 킹 (자이·제트 후보)"
+    start: "2026-12-20 00:00"
+    end: "2026-12-27 23:59"   # 기간만 공지(시각 없음) — 앱에서 확인
+    note: 1위 보상 서울 지하철 기둥 광고 14일
+    url: https://x.com/starvibe2015/status/2134315440730230988
   - show: 디어워즈
     app: 키윙(KIWING)
     title: "2027 D AWARDS 베스트 라이징 스타(남자) 결선"

@@ -2139,6 +2139,24 @@ def collect(cfg, rescan=False):
                     st["since_id"] = max(mine, key=lambda p: int(p["tweet_id"]))["tweet_id"]
             if got_t is not None:
                 print(f"[공지] X 팬 정보·총공팀 새 글 {len(got_t)}개")
+        # 🎂 생카·광고·서포트 글 찾기 — 팬 계정을 몰라도 키워드 검색으로 (3시간마다, 한 번에 최대 20개만 읽음)
+        #   찾은 글은 팬 계정 글처럼 '자동 수집 확인 필요' 이슈로만 (support.yml엔 확인 후 손으로)
+        sup = store.setdefault("x_support", {})
+        if x_slow and (not sup.get("at") or now - datetime.fromisoformat(sup["at"]) >= timedelta(hours=3)):
+            q_ = ("(A2OSOUL OR A2O_SOUL OR 에이투오소울 OR 에투소) "
+                  "(전광판 OR 지하철 OR 생일카페 OR 생카 OR 컵홀더 OR LED OR subway OR \"birthday cafe\" OR cupholder) "
+                  "has:images -is:retweet -is:reply")
+            try:
+                got_s = xposts.search_posts(q_, since_id=sup.get("since_id"), max_results=20, media=True)
+                sup["at"] = now.isoformat(timespec="minutes")
+                if got_s:
+                    sup["since_id"] = max(got_s, key=lambda p: int(p["tweet_id"]))["tweet_id"]
+                    sposts = [dict(xp, id="xs:" + xp["tweet_id"]) for xp in got_s if xp["author"].lower() not in fans_l]
+                    if sposts:
+                        announce.run(sposts, store, today, kst_datetime, fan_extract, limit)
+                print(f"[생카·광고 찾기] 새 글 {len(got_s)}개")
+            except Exception as e:  # noqa: BLE001
+                print(f"[생카·광고 찾기] 실패: {e}")
         # 🎂 생카·광고(support.yml) 공지 글 사진 — 글마다 처음 한 번만 받아 둠 (support_img.json, 사진 없는 글도 [] 로 기록해 다시 안 읽음)
         if x_slow:
             simg = load_json("support_img.json", {})
