@@ -1060,7 +1060,7 @@ def build_timeline(cfg, videos, episodes, subs=()):
     # 음방 1위: 공식 공지에서 자동 (같은 날·같은 음방은 하나)
     wins = set()
     for pid, post in (load_json("announcements.json", {}).get("posts") or {}).items():
-        if pid.startswith(("xf:", "xv:", "xo:")):  # 팬 계정·판매처·음방 공식 글은 기록에 안 넣음
+        if pid.startswith(("xf:", "xv:", "xo:", "xs:")):  # 팬 계정·판매처·음방 공식 글·생카/광고 검색 글(WIN_FIX_V1: 투표 앱 리워드 글이 1위로 잡혔음)은 기록에 안 넣음
             continue
         for i in post.get("items", []):
             if i.get("kind") == "win" and i.get("date") and (i["date"], i.get("show")) not in wins:
