@@ -1,0 +1,24 @@
+name: tmp-diary-test
+on:
+  push:
+    branches: [tmp-diary-test]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          cd collector && python - <<'P'
+          import translate, pathlib, json, tempfile
+          d = pathlib.Path(tempfile.mkdtemp())
+          (d/"tr_ui_todo.json").write_text((pathlib.Path("../data/tr_ui_todo.json")).read_text())
+          translate.ui_run(d)
+          a = json.loads((d/"tr_ui_auto.json").read_text())
+          print("got", len(a))
+          for k, v in list(a.items())[:3]: print(k, "=>", v.get("zh"))
+          P
