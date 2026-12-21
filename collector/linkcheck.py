@@ -60,7 +60,7 @@ def check(u):
         return "skip", "X·인스타 등은 확인 불가"
     for attempt in range(2):
         try:
-            if any(h == s or h.endswith("." + s) for s in YT):
+            if any(h == s or h.endswith("." + s) for s in YT) and re.search(r"youtu\.be/|watch\?|/shorts/|/live/[\w-]{6}", u):  # 영상만 (채널 주소는 일반 확인)
                 r = requests.get("https://www.youtube.com/oembed?format=json&url=" + quote(u, safe=""), headers=UA, timeout=20)
                 if r.status_code in (400, 404):
                     return "broken", "영상 삭제·비공개"
