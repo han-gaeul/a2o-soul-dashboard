@@ -196,9 +196,10 @@ def diary_check(state):
     import unicodedata
     import numpy as np
     st = state.setdefault("diary", {"since_id": DIARY_SINCE})
-    uid = st.get("uid") or xposts.user_id(DIARY)
-    st["uid"] = uid
-    posts = xposts.fetch_posts(uid, DIARY, since_id=st.get("since_id"), first_limit=5, exclude="retweets")  # 스캔을 자기 글 타래(답글)로도 올려서 답글 포함 — 아래 스캔 문구 필터로 거름
+    # 글 전체가 아니라 '스캔 글'만 검색으로 받음 — X는 받아 온 글 수만큼 과금이라 인사·답글 같은 다른 글은 안 읽음
+    #   (타래 답글로 올린 스캔도 검색에 걸림, 새 글 없으면 빈 요청 1건만)
+    posts = xposts.search_posts(f"from:{DIARY} has:images (스캔 OR scan OR photocard OR 포카) -is:retweet",
+                                since_id=st.get("since_id"), max_results=10, media=True)
     if posts:
         st["since_id"] = max(posts, key=lambda p: int(p["id"].split(":")[-1]))["id"].split(":")[-1]
     posts = [p for p in posts if p.get("images") and re.search(r"scan|스캔|photocard|포카", p.get("caption") or "", re.I)]
@@ -257,11 +258,8 @@ def main(backfill=False):
         STATE.write_text(json.dumps(state, indent=1))
         print(f"[포카] 처음 실행 — 기준점만 기록 ({len(posts)}개 글)")
         return
-    # @a2osoudiary2 자동 확인은 끔 (X 읽기 비용) — 새 스캔은 운영자가 링크를 주면 손으로 반영
-    DIARY_AUTO = False
     try:
-        if DIARY_AUTO:
-            diary_check(state)
+        diary_check(state)
     except Exception as e:  # noqa: BLE001
         print(f"[포카·diary] 실패: {type(e).__name__} {e}")
     found = []
