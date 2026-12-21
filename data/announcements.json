@@ -6017,12 +6017,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-21T15:40+09:00",
-  "slow_at": "2026-12-21T15:20+09:00",
+  "at": "2026-12-21T15:51+09:00",
+  "slow_at": "2026-12-21T15:51+09:00",
   "usage_at": "2026-12-21T15:00+09:00"
  },
  "x_media": {
-  "at": "2026-12-21T15:20+09:00",
+  "at": "2026-12-21T15:51+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -6186,21 +6186,24 @@
   "since_id": "2134483942304788482"
  },
  "x_official_votes": {
-  "at": "2026-12-21T12:50+09:00",
+  "at": "2026-12-21T15:51+09:00",
   "deep": 1,
   "last": {
-   "official": [],
+   "official": [
+    "BIGCChoice"
+   ],
    "read": 3,
    "verified": [
-    "a2osoulvote:blue",
-    "kiwing_official:blue"
+    "BIGCChoice:blue",
+    "MubeatOfficial:blue",
+    "picnic_kr:blue"
    ]
   },
-  "since_id": "2134846624237260880",
+  "since_id": "2134901773726785724",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-21T12:50+09:00",
+  "at": "2026-12-21T15:51+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -6333,10 +6336,10 @@
     "timestamp": "2026-11-29T05:40:00.000Z"
    }
   },
-  "since_id": "2133816493905449460"
+  "since_id": "2134875543904662012"
  },
  "x_stores": {
-  "at": "2026-12-21T09:50+09:00",
+  "at": "2026-12-21T15:51+09:00",
   "candidates": {},
   "seen": {
    "ksendy_official": {
@@ -6348,7 +6351,7 @@
     "url": "https://x.com/musicngallery/status/2120852632063635604"
    }
   },
-  "since_id": "2134235423501361533",
+  "since_id": "2134897586180116827",
   "v": 2
  },
  "x_stream": {
