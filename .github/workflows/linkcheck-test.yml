@@ -1,0 +1,14 @@
+# 임시: 링크 점검 시험 실행 (머지 전 삭제)
+name: Link check test
+on:
+  push:
+    branches: [linkcheck]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - run: python collector/linkcheck.py && cat data/links.json

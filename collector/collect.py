@@ -2357,6 +2357,14 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
             secs.append(("새 판매처 영통·팬싸 공지 후보", "목록에 없는 계정 — 진짜 판매처면 `targets.yml` x_vendors에 추가, 일정은 `schedule.yml` fansign add", rows))
     except Exception:  # noqa: BLE001
         pass
+    try:  # 깨진 외부 링크 (주 1회 collector/linkcheck.py → data/links.json)
+        lk = json.loads((DATA / "links.json").read_text("utf-8"))
+        rows = [f"- `{', '.join(x['where'])}` {x['url']} — {x['why']}" for x in lk.get("broken") or []]
+        rows += [f"- `{', '.join(x['where'])}` {x['url']} — 접속 안 됨({x['why']})" for x in lk.get("down") or []]
+        if rows:
+            secs.append(("깨진 링크", f"{lk.get('checked', '')} 점검 · 주소를 고치거나 지난 항목이면 빼기 (X·인스타 링크는 확인 안 함)", rows))
+    except Exception:  # noqa: BLE001
+        pass
     if cfg.get("_fs_unpaired"):
         secs.append(("팬싸 짝이 안 맞는 날", "대면·영통은 항상 같이 열려요 — 빠진 쪽 공지를 찾아 `schedule.yml` fansign add에 넣기", cfg["_fs_unpaired"]))
     path = DATA / "health.md"
