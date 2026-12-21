@@ -89,31 +89,39 @@ def run(data_dir):
 # TR_AUTO_V1 (12/21): 사이트 문구(서포트·투표 제목·장소 등) 중 translations.yml에 번역이 없는 것 → data/tr_ui_auto.json
 UI_LANGS = {"en": "English", "ja": "Japanese", "zh": "Simplified Chinese", "es": "Spanish", "id": "Indonesian",
             "th": "Thai", "pt": "Brazilian Portuguese"}
-UI_PER_RUN = 60  # 한 번에 번역할 문구 수 (20개씩 묶어 요청)
+UI_PER_RUN = 60  # 한 번에 번역할 문구 수 (10개씩 묶어 요청)
 UI_PROMPT = """You translate short Korean UI phrases for an unofficial K-pop fan site about the group A2O SOUL
 (fan events, birthday cafes, subway/LED ads, votes, music shows). Translate each phrase into: {langs}.
 Keep unchanged: member stage names in Latin letters (MOON, ZET, SORA, TEO, TAI, SEOHA, ZAI, LUCIEN, GAKU, SEE-ONE, JUNE, HANSUNG, ALURE, SONO, AYDEN),
 @handles, #hashtags, URLs, numbers, dates/times, brand/app/show names already in Latin letters, and text inside 『』 or quotes.
+Korean member names become their stage names: 문/문지찬=MOON, 소라=SORA, 서하=SEOHA, 테오=TEO, 가쿠=GAKU, 준=JUNE, 한성=HANSUNG,
+루시엔=LUCIEN, 시원=SEE-ONE, 알루어=ALURE, 타이=TAI, 소노=SONO, 자이=ZAI, 에이든=AYDEN, 제트=ZET. 더쇼=THE SHOW, 에투소/에이투오소울=A2O SOUL.
 Korean place names: romanize (e.g. 홍대입구역 -> Hongik Univ. Station) and keep the meaning short. Keep the same punctuation like · and ().
-Answer ONLY with a JSON object: {{"<original phrase exactly>": {{"en": "...", "ja": "...", ...}}, ...}}
+Answer ONLY with a JSON object keyed by the phrase number, no other text:
+{{"1": {{"en": "...", "ja": "...", "zh": "...", "es": "...", "id": "...", "th": "...", "pt": "..."}}, "2": {{...}}}}
 
 Phrases:
 {items}"""
 
 
 def _ui_batch(items):
+    # TR_AUTO_V2 (12/21): 원문을 키로 쓰면 따옴표·특수문자 때문에 JSON이 깨져서(JSONDecodeError) 번호로 받음
+    listing = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(items))
     body = {"model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"), "max_tokens": 8000,
-            "messages": [{"role": "user", "content": UI_PROMPT.format(langs=", ".join(f"{k} ({v})" for k, v in UI_LANGS.items()),
-                                                                     items=json.dumps(items, ensure_ascii=False, indent=0))}]}
+            "messages": [{"role": "user", "content": UI_PROMPT.format(langs=", ".join(f"{k} ({v})" for k, v in UI_LANGS.items()), items=listing)}]}
     r = requests.post(API, json=body, timeout=120, headers={
         "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"})
     r.raise_for_status()
     out = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
     m = re.search(r"\{.*\}", out, re.S)
-    obj = json.loads(m.group(0)) if m else {}
+    try:
+        obj = json.loads(m.group(0)) if m else {}
+    except json.JSONDecodeError:
+        print(f"[문구 번역] JSON 아님: {out[:160]!r}")
+        return {}
     res = {}
-    for k in items:
-        v = obj.get(k)
+    for i, k in enumerate(items):
+        v = obj.get(str(i + 1))
         if isinstance(v, dict):
             got = {l: str(v[l]).strip()[:300] for l in UI_LANGS if isinstance(v.get(l), str) and v[l].strip()}
             if len(got) >= 6:
@@ -135,12 +143,12 @@ def ui_run(data_dir):
     if not need or not os.environ.get("ANTHROPIC_API_KEY"):
         return
     done = 0
-    for i in range(0, len(need), 20):
+    for i in range(0, len(need), 10):  # 10개씩 (한 묶음이 실패해도 다음 묶음은 계속)
         try:
-            got = _ui_batch(need[i:i + 20])
+            got = _ui_batch(need[i:i + 10])
         except Exception as e:  # noqa: BLE001
             print(f"[문구 번역] 실패: {type(e).__name__}")
-            break
+            continue
         auto.update(got)
         done += len(got)
     auto_p.write_text(json.dumps(auto, ensure_ascii=False, indent=0), encoding="utf-8")
