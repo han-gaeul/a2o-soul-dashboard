@@ -1,0 +1,39 @@
+# 사이트 데이터(YAML)에 걸린 외부 링크 주 1회 점검 → data/links.json → '수집 점검' 이슈에 '깨진 링크'로 뜸
+name: Link check
+
+on:
+  schedule:
+    - cron: "17 1 * * 1"   # 매주 월요일 10:17 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: linkcheck
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Check links
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}   # 새로 깨진 링크가 있으면 관리자 기기로 푸시
+        run: python collector/linkcheck.py
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data/links.json)" ]; then
+            git add data/links.json
+            git commit -m "링크 점검 기록"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          fi
