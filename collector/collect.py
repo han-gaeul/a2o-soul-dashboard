@@ -2144,11 +2144,12 @@ def collect(cfg, rescan=False):
         sup = store.setdefault("x_support", {})
         if x_slow and (not sup.get("at") or now - datetime.fromisoformat(sup["at"]) >= timedelta(hours=3)):
             # SUPPORT_SEARCH_V2 (12/21): 해외(중국·일본·동남아) 생카·광고도 — 중국어·일본어·영어 키워드 추가
+            # SUPPORT_SEARCH_V4 (12/21): 거리 포스터 서포트(인니 블록M 등)도 — poster·포스터·海报·ポスター
             # SUPPORT_SEARCH_V3 (12/21): 투표앱 리워드 광고(빅크 초이스 CM보드·OOH 등)도 — 광고·리워드·OOH·CM보드 추가
             q_ = ("(A2OSOUL OR A2O_SOUL OR 에이투오소울 OR 에투소) "
                   "(전광판 OR 지하철 OR 생일카페 OR 생카 OR 컵홀더 OR LED OR subway OR \"birthday cafe\" OR cupholder "
                   "OR billboard OR \"cafe event\" OR 生咖 OR 生日咖啡 OR 大屏 OR 地铁 OR 灯箱 OR 誕生日カフェ OR センイルカフェ OR 広告 "
-                  "OR 광고 OR 리워드 OR OOH OR CM보드) "
+                  "OR 광고 OR 리워드 OR OOH OR CM보드 OR poster OR 포스터 OR 海报 OR ポスター) "
                   "(has:images OR from:BIGCChoice OR from:THEKPOP OR from:picnic_kr OR from:idolchamp_twt OR from:STARPLAY_kr) "
                   "-is:retweet -is:reply")  # 투표앱 공지는 사진 없이 올라오기도 해서 앱 계정은 사진 없어도
             try:
