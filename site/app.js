@@ -222,6 +222,21 @@ if ("serviceWorker" in navigator) {
     } catch (_) { /* 무시 */ }
   }
   { const sp = new URLSearchParams(location.search).get("src") || ""; if (/^push_[a-z]{2,12}$/.test(sp)) ev("push:" + sp.slice(5)); }
+  // PUSH_NAV_V1 (12/21): 알림을 누르면 그 알림 화면으로 — 이미 열린 화면(앱·홈 화면 앱)에서도 새로고침 없이 주소만 바꾸고 탭·칸 이동
+  //   같은 사이트 주소면 history만 바꾸고 hashchange로 이동(탭·멤버 카드·칸), 다른 사이트(유튜브 라이브 등)면 그 주소로
+  window.__pushGo = (u) => {
+    try {
+      const x = new URL(u, location.href);
+      if (!/^https?:$/.test(x.protocol)) return;
+      if (x.origin !== location.origin || x.pathname !== location.pathname) { location.href = x.href; return; }
+      const sp = x.searchParams.get("src") || "";
+      if (/^push_[a-z]{2,12}$/.test(sp)) ev("push:" + sp.slice(5));
+      document.querySelectorAll("dialog[open]").forEach((d) => d.close());  // 열려 있던 창은 닫고
+      window.scrollTo(0, 0);  // 맨 위에서 시작 (칸 주소면 hashchange가 그 칸으로 내려감)
+      history.replaceState(null, "", x.pathname + x.search + x.hash);
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    } catch (_) { /* 무시 */ }
+  };
   // 통계용 짧은 이름: 영문·숫자만 (멤버 이름 등), 한글 제목은 짧은 해시 (트윗 페이지에서 data로 다시 이름 찾음)
   const stSlug = (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
   const stHash = (x) => { let h = 5381; for (const c of String(x)) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
@@ -4816,7 +4831,7 @@ if ("serviceWorker" in navigator) {
         // 알림을 누르면 그 페이지로
         PN.addListener("pushNotificationActionPerformed", (a) => {
           const u = a && a.notification && a.notification.data && a.notification.data.url;
-          if (u && /^https:\/\/a2osoul-tracker\.com\//.test(u)) location.href = u;
+          if (u && /^https?:\/\//.test(u)) window.__pushGo(u);  // PUSH_NAV_V1: 새로고침 없이 그 화면으로 (다른 사이트면 그 주소)
         });
         // 토큰이 바뀌면 다시 등록 (앱 재설치·OS 갱신)
         if (pref.get("nativeTok", "")) nativeToken().then((tok) => {
@@ -4892,6 +4907,17 @@ if ("serviceWorker" in navigator) {
         $("pushBody").replaceChildren(...body);
       };
       btn.onclick = () => { render(); dlg.showModal(); };
+      // PUSH_NAV_V1: 웹 푸시 — 열린 창이면 서비스 워커가 보낸 주소로 이동, 새로 연 창이 시작 화면이면 서비스 워커가 남긴 주소(2분 안)로 이동
+      if (!PN && "serviceWorker" in navigator) {
+        navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.pushNav) window.__pushGo(e.data.pushNav); });
+        if (window.caches) caches.open("push-nav").then(async (c) => {
+          const r = await c.match("/__push_nav");
+          if (!r) return;
+          await c.delete("/__push_nav");
+          const j = await r.json().catch(() => null);
+          if (j && j.url && Date.now() - (j.at || 0) < 120000 && j.url !== location.href) window.__pushGo(j.url);
+        }).catch(() => {});
+      }
       // 새 알림 주제 '팬 이벤트·광고'(fan)는 이미 알림을 켠 사람에게도 한 번 켜 줌 (설정에서 끌 수 있음)
       setTimeout(async () => {
         const topics = pref.get("pushTopics", null);
