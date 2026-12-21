@@ -257,8 +257,11 @@ def main(backfill=False):
         STATE.write_text(json.dumps(state, indent=1))
         print(f"[포카] 처음 실행 — 기준점만 기록 ({len(posts)}개 글)")
         return
+    # @a2osoudiary2 자동 확인은 끔 (X 읽기 비용) — 새 스캔은 운영자가 링크를 주면 손으로 반영
+    DIARY_AUTO = False
     try:
-        diary_check(state)
+        if DIARY_AUTO:
+            diary_check(state)
     except Exception as e:  # noqa: BLE001
         print(f"[포카·diary] 실패: {type(e).__name__} {e}")
     found = []
