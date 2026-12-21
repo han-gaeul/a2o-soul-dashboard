@@ -18,6 +18,14 @@
 #   kind 예: 생일카페 · 서포트 · 광고 · 컵홀더 · 스트리밍 파티 · 상영회 · 기타
 supports:
   - kind: 광고
+    member: TAI
+    title: "타이 연말 서포트 · 가요대전 지하철 LED 『REWIND』"
+    start: 2026-12-23
+    end: 2027-01-01
+    place: 킨텍스역 3·4번 출구 인근
+    host: "@TAISIRIUSB"
+    url: https://x.com/TAISIRIUSB/status/2134810925643255925
+  - kind: 광고
     member: SEOHA
     title: "서하 생일 광고 · 홍대입구역 전광판 (20초 · 하루 100회)"
     start: 2026-12-26
