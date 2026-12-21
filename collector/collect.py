@@ -2159,6 +2159,20 @@ def collect(cfg, rescan=False):
                     sposts = [dict(xp, id="xs:" + xp["tweet_id"]) for xp in got_s if xp["author"].lower() not in fans_l]
                     if sposts:
                         announce.run(sposts, store, today, kst_datetime, fan_extract, limit)
+                        # SUPPORT_PUSH_V1 (12/21): 새 생카·광고 글이 잡히면 관리자 기기로 푸시 (support.yml에 이미 있는 글은 빼고)
+                        have = (ROOT / "support.yml").read_text(encoding="utf-8")
+                        fresh = [xp for xp in sposts if xp["tweet_id"] not in have]
+                        priv = os.environ.get("VAPID_PRIVATE_KEY")
+                        if fresh and priv:
+                            try:
+                                import webpush
+                                who = ", ".join("@" + xp["author"] for xp in fresh[:3]) + (f" 외 {len(fresh) - 3}" if len(fresh) > 3 else "")
+                                first = (fresh[0].get("caption") or "").strip().replace("\n", " ")[:80]
+                                webpush.alert_admin("https://push.a2osoul-tracker.com", priv, f"📍 새 생카·광고 글 {len(fresh)}개",
+                                                    f"{who} — {first}", tag="support-find",
+                                                    url=fresh[0].get("permalink") or "https://github.com/han-gaeul/a2o-soul-dashboard/issues")
+                            except Exception as e:  # noqa: BLE001
+                                print(f"[생카·광고 찾기] 관리자 알림 실패: {type(e).__name__}")
                 print(f"[생카·광고 찾기] 새 글 {len(got_s)}개")
             except Exception as e:  # noqa: BLE001
                 print(f"[생카·광고 찾기] 실패: {e}")
