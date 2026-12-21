@@ -17,6 +17,15 @@
 #     country: TH         # 선택 — 해외 팬 이벤트면 나라 코드 2글자 (국기·나라 거르기로 나옴, 없으면 한국)
 #   kind 예: 생일카페 · 서포트 · 광고 · 컵홀더 · 스트리밍 파티 · 상영회 · 기타
 supports:
+  - kind: 생일카페
+    member: ZAI
+    title: "자이 생일카페 · 상하이 (10:00~19:00, 14:30 케이크 커팅)"
+    start: 2027-01-03
+    end: 2027-01-03
+    place: 상하이 황푸구 옌안둥루 447-451 · 청우완미
+    host: "@Sunnykivi (ZAI_LightBringer)"
+    url: https://x.com/Sunnykivi/status/2134892220318900657
+    country: CN
   - kind: 광고
     member: SEOHA
     title: "서하 생일 광고 · 중국 허난 신양 바이화위안 야외 LED (10:00~12:00, 15:30~20:00 · 15초 하루 300회)"
