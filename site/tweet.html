@@ -670,7 +670,7 @@
     for (const r of s.history || []) row(r.d).sub = r.n;
     const xd = (s.x && s.x.days) || {};
     const WPd = { post: 0.015, link: 0.2, rt: 0.015, me: 0.01, media: 0 };
-    for (const [d, t] of Object.entries(xd)) row(d).x = (t.req != null ? t.req : (t.reads || 0) + (t.inc || 0)) * 0.005 + (t.users || 0) * 0.01
+    for (const [d, t] of Object.entries(xd)) row(d).x = (t.reads || 0) * 0.005 + (t.users || 0) * 0.01
       + Object.entries(t.w || {}).reduce((a, [m, n]) => a + (WPd[m] || 0) * n, 0);
     const days = Object.values(by).sort((a, b) => (a.d < b.d ? 1 : -1)), n = (x) => (x == null ? "–" : Number(x).toLocaleString());
     const WD = "일월화수목금토", lab = (d) => `${+d.slice(5, 7)}/${+d.slice(8)} (${WD[new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8))).getUTCDay()]})`;
@@ -742,12 +742,12 @@
       else { st.className = "trend note"; st.textContent = "오늘부터 날짜별로 기록해요"; }
       $("subs").hidden = $("subsSep").hidden = false;
       if (s.x && s.x.days) {  // X 사용량 추정: 글 읽기 $0.005 · 사용자 조회 $0.01 (하루 같은 글 중복 읽기는 실제론 안 셈 → 실제보다 조금 많게 나옴)
-        // 비용 = 요청 수 기준 (X 콘솔 'Read'는 요청 횟수와 맞고 실제 청구도 그 기준 — 12/3 콘솔 1,591 ≈ 요청 수, /2/usage/tweets 글 수는 242)
-        //   요청 수 기록이 없는 12/3 이전은 받은 글 수로만 계산돼 실제보다 적음 → (추정)
+        // 비용 = 받아 온 글 수 기준 (X 요금표: 글 읽기는 '돌려준 글 1개당' $0.005, 요청 수가 아님)
+        //   12/20 확인: 요청 288회($1.4)인데 실제 충전은 하루 $12쯤 = 받은 글 2,442개 × $0.005. 딸려 온 사진·사용자 정보는 청구 안 되는 걸로 보임
         const XD = {};
         const days = [...new Set([...Object.keys(s.x.days), ...Object.keys(XD)])].sort(), today = DAY && (s.x.days[DAY] || XD[DAY] != null) ? DAY : days[days.length - 1];
         for (const k of days) s.x.days[k] ||= { reads: 0, users: 0 };
-        const rdOf = (k) => { const d = s.x.days[k]; return d.req != null ? d.req : d.reads + (d.inc || 0); };
+        const rdOf = (k) => s.x.days[k].reads || 0;
         // 쓰기(워커가 12/5부터 기록): 글 $0.015 · 링크 글 $0.20 · 리트윗 $0.015(User Interaction: Create) · 내 계정 조회 $0.01 · 사진은 요금표에 없음
         const WP = { post: 0.015, link: 0.2, rt: 0.015, me: 0.01, media: 0 }, WN = { post: "글", link: "링크 글", rt: "리트윗", me: "계정 조회", media: "사진" };
         const rdUsd = (k) => rdOf(k) * 0.005 + (s.x.days[k].users || 0) * 0.01;
@@ -760,7 +760,7 @@
         else {
           const wl = Object.entries(t.w || {}).filter(([, n]) => n).map(([m, n]) => `${WN[m] || m} ${n}개 $${((WP[m] || 0) * n).toFixed(2)}`).join(" · ");
           setStat("xuse", "ok", "🐦", `X ${TL} 비용 약 $${usdK(today).toFixed(2)}`,
-            `읽기 요청 ${rdOf(today).toLocaleString()}회 $${rdUsd(today).toFixed(2)}${t.req != null ? "" : " (요청 수 기록 전이라 실제보다 적음)"}${wl ? ` · ${wl}` : " · 올린 글 없음"}\n최근 7일 약 $${week.toFixed(2)}${days.slice(-7).some((k) => !s.x.days[k].w) ? " · 글·리트윗 비용은 12/5 워커 배포 후부터 포함" : ""}`);
+            `읽은 글 ${rdOf(today).toLocaleString()}개 $${rdUsd(today).toFixed(2)}${t.req != null ? ` (요청 ${t.req.toLocaleString()}회)` : ""}${wl ? ` · ${wl}` : " · 올린 글 없음"}\n최근 7일 약 $${week.toFixed(2)}${days.slice(-7).some((k) => !s.x.days[k].w) ? " · 글·리트윗 비용은 12/5 워커 배포 후부터 포함" : ""}`);
         }
         if (!s.x.err_at) bars($("xuse").querySelector(".trend"), days.slice(-7).map((k) => ({ d: k, v: usdK(k) })), (x) => `$${x.toFixed(1)}`);
         $("xuse").hidden = $("xuseSep").hidden = false;

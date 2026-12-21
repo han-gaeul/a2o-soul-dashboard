@@ -86,9 +86,14 @@ jobs:
           git add collector/pc_state.json collector/pc_auto.json 2>/dev/null || git add collector/pc_state.json
           if ! git diff --cached --quiet; then
             git commit -q -m "포카 확인 기준점 갱신"
-            git stash push -u -q -- site/img/photocards || true
-            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+            # 남은 변경(카드 사진·pc_manual.json·보고서 등)을 전부 잠깐 치워 둬야 pull --rebase가 됨
+            #   (12/18~21: diary 스캔이 바꾼 pc_manual.json이 안 치워져 pull이 매번 실패 → 기준점이 main에 안 남아
+            #    3시간마다 같은 글 300개씩 다시 읽음, 하루 $10 넘게 샘)
+            git stash push -u -q || true
+            SAVED=0
+            for i in 1 2 3; do git pull --rebase -q && git push -q && { SAVED=1; break; }; sleep 5; done
             git stash pop -q || true
+            if [ "$SAVED" != 1 ]; then echo "::error::포카 확인 기준점을 main에 저장 못 함 — 다음 실행이 같은 글을 다시 읽어 X 비용이 늘어요"; FAIL=1; fi
           fi
           # 2) 새 카드 사진만 PR로 (사람이 보고 머지)
           if [ -n "$(git status --porcelain site/img/photocards)" ]; then
@@ -106,3 +111,5 @@ jobs:
             NUM=$(gh issue list --state open --search "in:title 포카 후보" --json number --jq '.[0].number')
             [ -n "$NUM" ] && gh issue comment "$NUM" --body-file pc_report.md
           fi
+          # 기준점 저장 실패는 실행 실패로 표시 (조용히 넘어가면 비용이 새는 걸 모름)
+          if [ "${FAIL:-0}" = 1 ]; then exit 1; fi
