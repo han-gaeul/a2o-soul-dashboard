@@ -60,6 +60,8 @@
     o[d] = Math.min((o[d] || 0) + 1, 10);
     store.set("aff_play", Object.fromEntries(Object.entries(o).sort().slice(-400)));
     try { if (window.top !== window && window.top.__affPing) window.top.__affPing(got); } catch (_) { /* 따로 열린 놀이터 */ }
+    // PLAY_NUDGE_V1 (12/21): 게임 한 판 끝내면 사이트의 '🔔 알림 받을래요?' 바 (이미 구독·7일 안에 거절·이번 방문에 한 번 띄웠으면 안 뜸 — app.js pushNudge가 판단)
+    try { if (window.top !== window && window.top.pushNudge) setTimeout(() => window.top.pushNudge("play"), 1500); } catch (_) { /* 따로 열린 놀이터 */ }
   };
   const ev = (k) => {
     try {
@@ -1106,6 +1108,23 @@
       $("gcOpen").disabled = !n;
       $("gcProg").textContent = t("gc_prog", { n: have, m: all.length });
       $("gcBar").style.width = (all.length ? (have / all.length) * 100 : 0) + "%";
+      drawSets();
+    };
+    // GC_SET_V1 (12/21): 판매처·버전별 세트(보통 15장) 진행도 — 전체 544장은 너무 멀어서 가까운 목표를 보여 줌
+    const setKey = (p) => `${p.version}|${p.label}`;
+    const sets = () => {
+      const m = {};
+      cards().forEach((p) => { (m[setKey(p)] = m[setKey(p)] || { name: p.label || p.version, all: 0, got: 0 }).all++; if (col[p.src]) m[setKey(p)].got++; });
+      return Object.entries(m).filter(([, v]) => v.all >= 5).map(([k, v]) => ({ k, ...v }));
+    };
+    const drawSets = () => {
+      const ss = sets(), done = ss.filter((x) => x.got >= x.all).length;
+      const near = ss.filter((x) => x.got && x.got < x.all).sort((a, b) => b.got / b.all - a.got / a.all || b.got - a.got).slice(0, 3);
+      const box = $("gcSets");
+      if (!box) return;
+      box.hidden = !near.length && !done;
+      box.replaceChildren(el("div", { class: "gc-sets-h" }, el("b", {}, t("gc_sets")), done ? el("span", {}, t("gc_sets_done", { n: done })) : null),
+        ...near.map((x) => el("div", { class: "gc-set" }, el("span", { class: "nm" }, x.name), el("span", { class: "bar" }, el("i", { style: `width:${(x.got / x.all) * 100}%` })), el("span", { class: "n" }, `${x.got}/${x.all}`))));
     };
     const drawBook = () => {
       const all = cards(), ms = members();
@@ -1129,6 +1148,7 @@
       pack = Array.from({ length: PER_PACK }, () => all[Math.floor(Math.random() * all.length)]);
       await Promise.all(pack.map((c) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = c.src; })));
       const isNew = pack.map((c) => !col[c.src]);
+      const wasDone = new Set(sets().filter((x) => x.got >= x.all).map((x) => x.k));
       pack.forEach((c) => { col[c.src] = (col[c.src] || 0) + 1; });
       store.set("gc_col", col);
       ev("act:play.gacha_open"); affPlay();
@@ -1141,6 +1161,8 @@
         $("gcActs").hidden = false; $("gcAll").hidden = true; drawTop(); drawBook();
         const nNew = isNew.filter(Boolean).length;
         $("gcMsg").textContent = nNew ? t("gc_new_n", { n: nNew }) : t("gc_dup");
+        const fin = sets().filter((x) => x.got >= x.all && !wasDone.has(x.k));  // 이번 팩으로 다 모은 세트
+        if (fin.length) { $("gcMsg").textContent += " " + fin.map((x) => t("gc_set_done", { s: x.name })).join(" "); ev("act:play.gc_set_done"); }
       };
       const row = pack.map((c, i) => {
         const b = el("button", { type: "button", class: "mt-card gc-card", "aria-label": "?" },

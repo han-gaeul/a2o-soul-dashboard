@@ -199,6 +199,13 @@
   .gc-c img, .gc-c > span:first-child { width: 100%; aspect-ratio: 55/85; border-radius: 9px; object-fit: cover; background: var(--chip); }
   .gc-c.lock > span:first-child { display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--muted); border: 2px dashed var(--line); background: none; }
   .gc-c small { font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+  .gc-sets { display: grid; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--chip); }
+  .gc-sets[hidden] { display: none; }
+  .gc-sets-h { display: flex; justify-content: space-between; font-size: 13px; } .gc-sets-h span { color: var(--muted); font-weight: 700; }
+  .gc-set { display: grid; grid-template-columns: minmax(0, 1fr) 90px 42px; gap: 8px; align-items: center; font-size: 12.5px; }
+  .gc-set .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gc-set .bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; } .gc-set .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .gc-set .n { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
   .gc-info { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--chip); font-size: 13px; color: var(--muted); }
   .gc-own { position: absolute; top: 3px; left: 4px; font-size: 14px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
   .gc-x { position: absolute; top: 4px; right: 4px; font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 99px; background: rgba(0, 0, 0, .6); color: #fff; }
@@ -330,6 +337,7 @@
       <div class="gc-prog"><span id="gcProg"></span><span id="gcLeft"></span></div>
       <div class="ty-bar"><span id="gcBar" style="width:0%"></span></div>
     </div>
+    <div class="gc-sets" id="gcSets" hidden></div>
     <div class="gc-stage">
       <div class="gc-pack" id="gcPack"><div class="gc-album">A2O<br>SOUL<small>PHOTOCARD</small></div><button type="button" class="go" id="gcOpen" data-pl="gc_open">앨범 까기</button></div>
       <div class="gc-row" id="gcRow" hidden></div>
