@@ -97,35 +97,35 @@ Keep unchanged: member stage names in Latin letters (MOON, ZET, SORA, TEO, TAI, 
 Korean member names become their stage names: 문/문지찬=MOON, 소라=SORA, 서하=SEOHA, 테오=TEO, 가쿠=GAKU, 준=JUNE, 한성=HANSUNG,
 루시엔=LUCIEN, 시원=SEE-ONE, 알루어=ALURE, 타이=TAI, 소노=SONO, 자이=ZAI, 에이든=AYDEN, 제트=ZET. 더쇼=THE SHOW, 에투소/에이투오소울=A2O SOUL.
 Korean place names: romanize (e.g. 홍대입구역 -> Hongik Univ. Station) and keep the meaning short. Keep the same punctuation like · and ().
-Answer ONLY with a JSON object keyed by the phrase number, no other text:
-{{"1": {{"en": "...", "ja": "...", "zh": "...", "es": "...", "id": "...", "th": "...", "pt": "..."}}, "2": {{...}}}}
+Call the save tool with one entry per phrase (n = the phrase number).
 
 Phrases:
 {items}"""
 
 
 def _ui_batch(items):
-    # TR_AUTO_V2 (12/21): 원문을 키로 쓰면 따옴표·특수문자 때문에 JSON이 깨져서(JSONDecodeError) 번호로 받음
+    # TR_AUTO_V3 (12/21): 글로 받은 JSON이 가끔 깨져서(따옴표 등) 도구 호출(tool_use)로 받음 — 응답이 항상 올바른 JSON
     listing = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(items))
-    body = {"model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"), "max_tokens": 8000,
+    props = {"n": {"type": "integer"}, **{l: {"type": "string"} for l in UI_LANGS}}
+    tool = {"name": "save", "description": "Save the translations, one entry per numbered phrase.",
+            "input_schema": {"type": "object", "properties": {"items": {"type": "array", "items": {
+                "type": "object", "properties": props, "required": ["n", *UI_LANGS]}}}, "required": ["items"]}}
+    body = {"model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"), "max_tokens": 8000, "tools": [tool],
+            "tool_choice": {"type": "tool", "name": "save"},
             "messages": [{"role": "user", "content": UI_PROMPT.format(langs=", ".join(f"{k} ({v})" for k, v in UI_LANGS.items()), items=listing)}]}
     r = requests.post(API, json=body, timeout=120, headers={
         "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"})
     r.raise_for_status()
-    out = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
-    m = re.search(r"\{.*\}", out, re.S)
-    try:
-        obj = json.loads(m.group(0)) if m else {}
-    except json.JSONDecodeError:
-        print(f"[문구 번역] JSON 아님: {out[:160]!r}")
-        return {}
+    got = next((b.get("input") or {} for b in r.json().get("content", []) if b.get("type") == "tool_use"), {})
     res = {}
-    for i, k in enumerate(items):
-        v = obj.get(str(i + 1))
-        if isinstance(v, dict):
-            got = {l: str(v[l]).strip()[:300] for l in UI_LANGS if isinstance(v.get(l), str) and v[l].strip()}
-            if len(got) >= 6:
-                res[k] = got
+    for x in got.get("items") or []:
+        try:
+            k = items[int(x.get("n")) - 1]
+        except (TypeError, ValueError, IndexError):
+            continue
+        tr = {l: str(x[l]).strip()[:300] for l in UI_LANGS if isinstance(x.get(l), str) and x[l].strip()}
+        if len(tr) >= 6:
+            res[k] = tr
     return res
 
 
