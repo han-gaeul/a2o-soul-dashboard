@@ -51,7 +51,19 @@ def enabled():
     return bool(os.environ.get("X_BEARER_TOKEN"))
 
 
+# X_CAP_V1 (12/21): 한 번 실행에서 읽는 글 수 한도 — 넘으면 그 실행의 X 읽기를 멈추고 관리자에게 알림
+#   (12/18~21 포카 확인이 같은 글을 3시간마다 300~600개씩 다시 읽어 하루 $9 샌 일 재발 방지. 평소 한 번 실행은 수십 개)
+RUN_CAP = int(os.environ.get("X_RUN_CAP") or 150)
+
+
+class XCapReached(RuntimeError):
+    pass
+
+
 def _get(path, params=None, tag=None):
+    if USAGE["reads"] >= RUN_CAP and not path.startswith("/users/by/"):
+        USAGE["capped"] = USAGE.get("capped", 0) + 1
+        raise XCapReached(f"X 읽기 한도({RUN_CAP}개) 넘음 — 이번 실행은 X 읽기 멈춤")
     r = requests.get(f"{API}{path}", params=params, timeout=30,
                      headers={"Authorization": f"Bearer {os.environ['X_BEARER_TOKEN']}"})
     if r.status_code == 402:
@@ -87,6 +99,10 @@ def _report():
         r = requests.post(api + "/tweet/xstat", json={**USAGE, "inc": sum(INC.values()), "daily": DAILY}, timeout=15,
                           headers={"Authorization": f"Bearer {webpush._admin_token(priv)}"})
         r.raise_for_status()
+        if USAGE.get("capped"):  # X_CAP_V1: 한도 넘음 → 어디서 많이 읽었는지 같이 알림
+            top = " · ".join(f"{k.split(' ')[0]} {n}" for k, n in BY.most_common(2))
+            webpush.alert_admin(api, priv, f"⚠️ X 한 번에 {USAGE['reads']}개 읽음 — 멈춤",
+                                f"한도 {RUN_CAP}개를 넘어 이번 실행의 X 읽기를 멈췄어요. 많이 읽은 곳: {top}", tag="x-cap")
         if r.json().get("alert"):  # 오늘 처음 402 → 관리자에게 알림
             webpush.alert_admin(api, priv, "⚠️ X 크레딧 부족", "수집·자동 글이 멈췄어요 — console.x.com에서 충전해 주세요")
         print(f"[X] 사용량 기록: 글 {USAGE['reads']} · 사용자 조회 {USAGE['users']}" + (f" · 402 {USAGE['err402']}" if USAGE["err402"] else ""))
