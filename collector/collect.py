@@ -216,6 +216,11 @@ def load_fan_files(cfg):
                                 "end": _dt(x.get("end") or x.get("start"), "support.yml end")})
     tr = read_yml("translations.yml") or {}
     cfg["tr"] = {str(k): {str(l): str(x) for l, x in (v or {}).items() if x} for k, v in tr.items() if isinstance(v, dict)}
+    # TR_AUTO_V1 (12/21): translations.yml에 없는 문구(서포트·투표 등)는 수집 때 Claude가 번역해 둔 data/tr_ui_auto.json으로 채움
+    #   (translations.yml이 우선 — 사람이 고친 번역은 그대로, 빠진 언어만 자동 번역으로)
+    for k, v in load_json("tr_ui_auto.json", {}).items():
+        if isinstance(v, dict):
+            cfg["tr"][k] = {**{l: str(x) for l, x in v.items() if x}, **cfg["tr"].get(k, {})}
     howto = read_yml("howto.yml")
     keep = ("show", "when", "pre", "live", "prevote", "note", "url")
     cfg["howto"] = {"checked": str(howto.get("checked") or ""),
@@ -2306,7 +2311,9 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
     texts += [c["note"] for c in cfg["guide"]["course"]]
     texts += [c.get(k, "") for c in cfg.get("collabs") or [] for k in ("title", "with", "note")]
     texts += [x for st in cfg["guide"]["steps"] for x in (st["title"], st["desc"])] + [x for f in cfg["guide"]["faq"] for x in (f["q"], f["a"])]
+    texts += [str(x.get(k) or "") for x in cfg.get("supports") or [] for k in ("kind", "title", "place")]  # TR_AUTO_V1: 서포트도 점검
     missing = sorted({x for x in texts if x and re.search(r"[가-힣]", x) and set(tr.get(x, {})) < {"en", "ja", "zh", "es", "id", "th", "pt"}})
+    save_json("tr_ui_todo.json", missing)  # TR_AUTO_V1: 다음 수집 때 자동 번역할 목록 (translate.ui_run)
     if missing:
         secs.append(("번역이 없는 문구", "`translations.yml`에 원문 그대로 추가 (en·ja·zh·es·id·th)", [f"- {x}" for x in missing]))
     # 오프라인 매장 후보: 'A2O SOUL 입고' 글을 올린, 목록에 없는 계정
@@ -2840,6 +2847,10 @@ def main():
             translate.run(DATA)
         except Exception as e:  # noqa: BLE001
             print(f"[번역] 건너뜀: {type(e).__name__} {e}")
+        try:  # TR_AUTO_V1: 사이트 문구 중 번역 없는 것 (서포트·투표 제목 등) — 다음 빌드부터 화면에 나옴
+            translate.ui_run(DATA)
+        except Exception as e:  # noqa: BLE001
+            print(f"[문구 번역] 건너뜀: {type(e).__name__} {e}")
     if not args.build:  # 매시간 수집 때만 (배포용 --build에선 안 보냄)
         try:
             import webpush
