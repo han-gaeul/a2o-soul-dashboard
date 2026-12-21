@@ -58,6 +58,20 @@ supports:
     host: "@THEKPOP"
     url: https://x.com/THEKPOP/status/2127296573575147615
   - kind: 광고
+    title: "빅크 초이스 Cheer Up! 2단계 리워드 · 합정역 CM보드 (15일간)"
+    start: 2026-12-23
+    end: 2027-01-06
+    place: 합정역 CM보드
+    host: "@BIGCChoice"
+    url: https://x.com/BIGCChoice/status/2134941947542327388
+  - kind: 광고
+    title: "빅크 초이스 Cheer Up! 3단계 리워드 · 명동 쇼핑스트리트 OOH (1일)"
+    start: 2026-12-23
+    end: 2026-12-23
+    place: 명동 쇼핑스트리트
+    host: "@BIGCChoice"
+    url: https://x.com/BIGCChoice/status/2134941947542327388
+  - kind: 광고
     member: ZET
     title: 피크닠 48주차 위클리 핔차트 우승 광고 (12월 중 송출, 10:00~22:00)
     start: 2026-12-09
