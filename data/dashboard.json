@@ -4808,6 +4808,15 @@
   {
    "credit": "@a2osoulstation",
    "date": "2026-12-21",
+   "short": "스밍",
+   "time": "20:00",
+   "title": "SUPERSTAR 단체 스밍 (~23:00) · 목표 1,000만 뷰 #SuperstarRoadTo10M",
+   "type": "행사",
+   "url": "https://youtu.be/D8CYC5P6Z8Y"
+  },
+  {
+   "credit": "@a2osoulstation",
+   "date": "2026-12-21",
    "short": "투표",
    "time": "23:00",
    "title": "디어워즈 결선 단체 투표 2차 (키윙 · 베스트 라이징 스타)",
@@ -4820,6 +4829,24 @@
    "time": "15:00",
    "title": "디어워즈 결선 단체 투표 마지막 (키윙 · 16:00 마감)",
    "type": "행사"
+  },
+  {
+   "credit": "@a2osoulstation",
+   "date": "2026-12-22",
+   "short": "스밍",
+   "time": "20:00",
+   "title": "SUPERSTAR 단체 스밍 (~23:00) · 목표 1,000만 뷰 #SuperstarRoadTo10M",
+   "type": "행사",
+   "url": "https://youtu.be/D8CYC5P6Z8Y"
+  },
+  {
+   "credit": "@a2osoulstation",
+   "date": "2026-12-24",
+   "short": "스밍",
+   "time": "20:00",
+   "title": "SUPERSTAR 단체 스밍 (~23:00) · 목표 1,000만 뷰 #SuperstarRoadTo10M",
+   "type": "행사",
+   "url": "https://youtu.be/D8CYC5P6Z8Y"
   },
   {
    "auto": true,
