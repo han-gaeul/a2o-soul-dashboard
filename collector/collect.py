@@ -2143,8 +2143,10 @@ def collect(cfg, rescan=False):
         #   찾은 글은 팬 계정 글처럼 '자동 수집 확인 필요' 이슈로만 (support.yml엔 확인 후 손으로)
         sup = store.setdefault("x_support", {})
         if x_slow and (not sup.get("at") or now - datetime.fromisoformat(sup["at"]) >= timedelta(hours=3)):
+            # SUPPORT_SEARCH_V2 (12/21): 해외(중국·일본·동남아) 생카·광고도 — 중국어·일본어·영어 키워드 추가
             q_ = ("(A2OSOUL OR A2O_SOUL OR 에이투오소울 OR 에투소) "
-                  "(전광판 OR 지하철 OR 생일카페 OR 생카 OR 컵홀더 OR LED OR subway OR \"birthday cafe\" OR cupholder) "
+                  "(전광판 OR 지하철 OR 생일카페 OR 생카 OR 컵홀더 OR LED OR subway OR \"birthday cafe\" OR cupholder "
+                  "OR billboard OR \"cafe event\" OR 生咖 OR 生日咖啡 OR 大屏 OR 地铁 OR 灯箱 OR 誕生日カフェ OR センイルカフェ OR 広告) "
                   "has:images -is:retweet -is:reply")
             try:
                 got_s = xposts.search_posts(q_, since_id=sup.get("since_id"), max_results=20, media=True)
