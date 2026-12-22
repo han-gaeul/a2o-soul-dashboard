@@ -1,0 +1,19 @@
+name: tmp-ig-preview
+on:
+  push:
+    branches: [tmp/ig-preview]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tmp_ig
+          curl -sSL -A "Mozilla/5.0" -o tmp_ig/0.jpg "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/911030697_17911986984596393_99235018187758049_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Ocr4ISmBiaMQ7kNvwEEjnKF&_nc_oc=AdqKfJ4Ft4FSGTiVr77gkuCbz5KJ9oJAxEvPcENDOFCyVLOQ20W7tA9GTlnQj8zpwKM&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=1o3xdIO6NowQc-ExSuw2yw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQXi15pLXUBy2DrnjBnlc9vEqb3u_Dm0U5zy2PM__er5ew&oe=6B301BBC"
+          curl -sSL -A "Mozilla/5.0" -o tmp_ig/3.jpg "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/910381344_17911987053596393_6177395738790443184_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ylac2PfhFgkQ7kNvwEXolAh&_nc_oc=Adq_GMIObJNqFX8eCdzlNTUV8nt1wi0gB8_rgT2JwylVLhWvPJ3_d7XGHjAo7XLI958&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=1o3xdIO6NowQc-ExSuw2yw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUgo-oXb0f-4feUqc_MZoSnuA9IH97s7s5x3WVpFzH9sA&oe=6B304BF4"
+          curl -sSL -A "Mozilla/5.0" -o tmp_ig/4.jpg "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/913499802_17911987071596393_4625535848574363106_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=sE14qanM9cIQ7kNvwGhncbs&_nc_oc=AdoqOBYNazyDym8bh17MDL1mjeq6Y2IJHEHOYBhLbsPp6E8EGtybLrb0W-roxFWg6qA&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=1o3xdIO6NowQc-ExSuw2yw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUk75fpIYKnQZXNIgW3TnXr4VKy7SsWBZV8E34o76msyw&oe=6B301D6C"
+          ls -la tmp_ig
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add tmp_ig && git commit -m "tmp: ig images" && git push
