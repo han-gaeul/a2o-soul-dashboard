@@ -303,7 +303,8 @@
   .w-fl { position: absolute; z-index: 0; width: calc(var(--u) * var(--z)); height: calc(var(--u) * var(--z)); border-radius: 50%; background: #fff; opacity: .9; animation: stSnow 7s linear infinite; }
   @keyframes stSnow { 0% { transform: translateY(calc(var(--u) * -50)); opacity: 0; } 20%, 80% { opacity: .9; } 100% { transform: translate(calc(var(--u) * 10), calc(var(--u) * 60)); opacity: 0; } }
   .fart { display: block; aspect-ratio: 126 / 102; width: 100%; object-fit: contain; }
-  .st-in .fart { position: static; } .st-fd .got:has(.fart) { width: calc(var(--u) * var(--s)); filter: none; }
+  .st-in .fart { position: static; } .st-fd span:has(.fart) { width: calc(var(--u) * var(--s)); filter: none; }
+  .nm-art i { display: inline-block; width: 34px; vertical-align: middle; margin-right: 6px; }
   .st-sim i:has(.fart) { width: 48px; } .wc-pick i:has(.fart) { width: 72px; } #mvWc .wc-pick i:has(.fart) { width: 96px; }
   .st-credit { margin: 6px 0 0; text-align: center; font-size: 11px; color: var(--muted); }
   @keyframes stSway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2deg); } }

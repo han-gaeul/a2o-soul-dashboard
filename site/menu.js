@@ -65,10 +65,9 @@
   const SOUP = new Set(["김치찌개", "된장찌개", "순두부찌개", "부대찌개", "갈비탕", "육개장", "칼국수", "순댓국", "콩나물국밥", "감자탕", "닭볶음탕", "짬뽕", "울면", "마라탕", "라멘", "우동", "쌀국수", "똠얌꿍", "샤브샤브", "잔치국수", "라면", "컵라면", "스키야키"]);
   TAGS.t_soup = SOUP;
   // 메뉴 그림: 맞는 이모지가 있는 메뉴만 (없는 한식은 그림 없이 — 사진·아이콘은 나중에)
-  // 크레용 음식 그림 (FOOD_ART_V1 12/22): img/moon/food/<영어 이름>.webp — 아직 안 그린 메뉴는 이모지
-  const ART = new Set(["bibimbap", "bokkeumbap", "bossam", "cheese-rabokki", "gimbap", "jajangmyeon", "jjamppong", "jjolmyeon", "jokbal", "kimchi-bokkeumbap", "naengmyeon", "rabokki", "sundae", "suyuk", "tangsuyuk", "tonkatsu", "tteokbokki", "tteokbokki-twigim-set"]);
-  const artOf = (m) => { const k = D[m] && D[m][1].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); return k && ART.has(k) ? `img/moon/food/${k}.webp` : ""; };
-  const picIn = (el, m) => { const a = artOf(m); if (!a) { el.textContent = EMO[m] || "🍽️"; return el; } const g = new Image(); g.src = a; g.alt = ""; g.className = "fart"; el.replaceChildren(g); return el; };
+  // 크레용 음식 그림 (FOOD_ART_V1 12/22): img/moon/food/<영어 이름>.webp — D에 메뉴를 새로 넣으면 그림도 같이 (직접 적은 메뉴는 이모지·기본 접시)
+  const artOf = (m) => { const k = D[m] && D[m][1].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); return k ? `img/moon/food/${k}.webp` : ""; };
+  const picIn = (el, m) => { const a = artOf(m); if (!a) { el.textContent = EMO[m] || "🍽️"; return el; } const g = new Image(); g.src = a; g.alt = ""; g.className = "fart"; g.onerror = () => { el.textContent = EMO[m] || "🍽️"; }; el.replaceChildren(g); return el; };
   const EMO = {"김치찌개": "🍲", "된장찌개": "🍲", "순두부찌개": "🍲", "제육볶음": "🥘", "부대찌개": "🍲", "갈비탕": "🍲", "육개장": "🍲", "칼국수": "🍜", "불고기 백반": "🍱", "순댓국": "🍲", "콩나물국밥": "🍲", "수제비": "🍲", "삼겹살": "🥓", "닭갈비": "🥘", "감자탕": "🍲", "곱창": "🥘", "찜닭": "🍗", "닭볶음탕": "🍲", "라면": "🍜", "닭발": "🍗", "편의점 야식 세트": "🏪", "마파두부밥": "🍛", "잡채밥": "🍛", "울면": "🍜", "마라탕": "🍲", "마라샹궈": "🥘", "양꼬치": "🍢", "군만두": "🥟", "라멘": "🍜", "규동": "🍚", "오야코동": "🍚", "우동": "🍜", "소바": "🍜", "카레라이스": "🍛", "텐동": "🍤", "초밥": "🍣", "회덮밥": "🍚", "야키토리": "🍢", "스키야키": "🍲", "크림 파스타": "🍝", "토마토 파스타": "🍝", "햄버거": "🍔", "샌드위치": "🥪", "리조또": "🍚", "오므라이스": "🍳", "스테이크": "🥩", "피자": "🍕", "치킨": "🍗", "만두": "🥟", "잔치국수": "🍜", "컵라면": "🍜", "쌀국수": "🍜", "팟타이": "🍝", "카오팟": "🍛", "분짜": "🍜", "나시고랭": "🍛", "반미": "🥖", "똠얌꿍": "🍲", "푸팟퐁커리": "🦀", "월남쌈": "🥗", "포케": "🥗", "샐러드": "🥗", "편의점 도시락": "🍱", "컵밥": "🍚", "유부초밥": "🍣", "샤브샤브": "🍲", "해물찜": "🦐", "두바이 초콜릿": "🍫", "망고 말랭이": "🥭", "타코": "🌮", "부리또": "🌯", "부리또볼": "🥗", "퀘사디아": "🌮", "나초": "🌮", "버터치킨 커리": "🍛", "시금치 커리": "🍛", "비리야니": "🍛", "탄두리 치킨": "🍗", "커리와 난": "🍛"};
   const NO_MAP = new Set(["편의점 야식 세트", "편의점 도시락", "컵밥", "컵라면", "라면"]);  // 식당에서 안 파는 것
   const dn = (k) => (D[k] || [k])[DI] || k;
@@ -248,7 +247,8 @@
       for (let i = 0; i < 18; i++) { const f = document.createElement("i"), z = 2 + Math.random() * 4; f.className = "w-fl"; f.style.cssText = `left:${Math.random() * 100}%;top:${16 + Math.random() * 58}%;--z:${z};animation-delay:-${(Math.random() * 7).toFixed(1)}s`; box.append(f); }
     }
     $("stSign").classList.toggle("lat", !["ko", "ja", "zh"].includes(LANG));
-    food.replaceChildren(sp("🍜", "idle", { x: 62, y: 192, s: 82, r: "-10deg" }), sp("🍚", "idle", { x: 150, y: 214, s: 72, r: "8deg" }));
+    food.replaceChildren(picIn(sp("", "idle", { x: 60, y: 190, s: 98 }), "김치찌개"), picIn(sp("", "idle", { x: 148, y: 218, s: 84 }), "떡볶이"));
+    const ROLL = ["라멘", "피자", "초밥", "타코", "치킨", "카레라이스"]; ROLL.forEach((m) => { new Image().src = artOf(m); });
     let busy = false, lastSay = "";
     // 사장님 한마디: 메뉴·날씨에 맞는 말 + 아무 메뉴에나 어울리는 말 중에서 (바로 앞에 한 말은 피함)
     const word = (m) => {
@@ -302,7 +302,7 @@
       const fin = () => { const [m, c] = rnd([...seen]); last = m; show(m, t("mn_cat_" + c), rnd(t("mn_notes"))); buzz(true); };
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fin();
       box.classList.add("roll"); say(t("st_roll"));
-      food.replaceChildren(...["🍜", "🍕", "🍣", "🌮", "🍗", "🍛"].map((e, i) => sp(e, "spin", { x: 92, y: 206, s: 46, i })));
+      food.replaceChildren(...ROLL.map((m, i) => picIn(sp("", "spin", { x: 92, y: 206, s: 58, i }), m)));
       let n = 0; const tk = setInterval(() => { buzz(false); if (++n >= 6) { clearInterval(tk); fin(); } }, 200);
     };
     go.onclick = any;
@@ -1022,13 +1022,14 @@
 
     // 오늘의 팬 픽 — 기기당 하루 5개, 로그인 없이
     let picks = { top: [], mine: [] };
+    const nameEl = (m) => { const s = mk("span", "nm-art"); if (artOf(m)) s.append(picIn(mk("i"), m)); s.append((!artOf(m) && EMO[m] ? EMO[m] + " " : "") + menuName(m)); return s; };
     const pkBtn = $("pkBtn");
     const renderPk = () => {
       const top = picks.top || [];
       const max = Math.max(1, ...top.map((x) => x.n));
       const pkLi = (x) => {
         const li = mk("li"); const bar = mk("span", "bar"); const fill = mk("i"); fill.style.width = (100 * x.n / max) + "%"; bar.append(fill);
-        li.append(mk("span", "", (EMO[x.menu] ? EMO[x.menu] + " " : "") + menuName(x.menu)), mk("span", "sub", t("pk_count", { n: x.n })), bar);
+        li.append(nameEl(x.menu), mk("span", "sub", t("pk_count", { n: x.n })), bar);
         return li;
       };
       $("pkList").replaceChildren(...top.slice(0, 5).map(pkLi));  // 카드엔 5개만, 나머지는 더보기 모달
@@ -1064,7 +1065,7 @@
       const max = Math.max(1, ...mo.top.map((x) => x.n));
       $("moList").replaceChildren(...mo.top.map((x) => {
         const li = mk("li"); const bar = mk("span", "bar"); const fill = mk("i"); fill.style.width = (100 * x.n / max) + "%"; bar.append(fill);
-        li.append(mk("span", "", (EMO[x.menu] ? EMO[x.menu] + " " : "") + menuName(x.menu)), mk("span", "sub", t("mo_count", { n: x.n })), bar);
+        li.append(nameEl(x.menu), mk("span", "sub", t("mo_count", { n: x.n })), bar);
         return li;
       }));
       $("moMsg").textContent = mo.top.length ? t("mo_total", { p: mo.people, n: mo.total }) : t("mo_empty");
@@ -1084,6 +1085,7 @@
       g.textAlign = "center"; g.fillStyle = "#5534d6"; g.font = `700 40px ${F}`; g.fillText(t("mn_title"), W / 2, 130);
       g.fillStyle = "#16161d"; g.font = `800 68px ${F}`; g.fillText(t("mo_title", { m: monthName(mo.month) }), W / 2, 220);
       g.fillStyle = "#6b6b7b"; g.font = `500 34px ${F}`; g.fillText(t("mo_sub"), W / 2, 280);
+      const arts = await Promise.all(mo.top.map((r) => new Promise((ok) => { const a = artOf(r.menu); if (!a) return ok(null); const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = a; })));
       const x = 90, w = W - 180, max = Math.max(1, ...mo.top.map((r) => r.n));
       mo.top.forEach((r, i) => {
         const y = 340 + i * 160, h = 136;
@@ -1091,7 +1093,7 @@
         g.fillStyle = i === 0 ? "#fffbe9" : "#fffdf6"; g.beginPath(); g.roundRect(x, y, w, h, 24); g.fill(); g.restore();
         g.fillStyle = "#ece7fb"; g.beginPath(); g.roundRect(x + 200, y + h - 30, (w - 240) * r.n / max, 12, 6); g.fill();
         g.textAlign = "center"; g.fillStyle = i === 0 ? "#d8352a" : "#5534d6"; g.font = `800 56px ${F}`; g.fillText(String(i + 1), x + 60, y + 86);
-        g.font = `72px ${F}`; g.fillText(EMO[r.menu] || "🍴", x + 145, y + 92);
+        if (arts[i]) g.drawImage(arts[i], x + 95, y + 22, 104, 104 * arts[i].naturalHeight / arts[i].naturalWidth); else { g.font = `72px ${F}`; g.fillText(EMO[r.menu] || "🍴", x + 145, y + 92); }
         g.textAlign = "left"; g.fillStyle = "#16161d";
         let size = 52; g.font = `800 ${size}px ${F}`; const nm = menuName(r.menu);
         while (g.measureText(nm).width > w - 420 && size > 30) { size -= 4; g.font = `800 ${size}px ${F}`; }
@@ -1176,12 +1178,15 @@
         const mid = (a0 + a1) / 2, flip = Math.cos(mid) < 0;  // 왼쪽 절반은 글자가 뒤집히지 않게
         g.save(); g.translate(W / 2, W / 2); g.rotate(flip ? mid + Math.PI : mid); g.textAlign = flip ? "left" : "right"; g.fillStyle = "#2a2240";
         let fs = 30; g.font = `700 ${fs}px Pretendard Variable, Pretendard, sans-serif`;
-        const txt = (EMO[rlItems[i]] ? EMO[rlItems[i]] + " " : "") + label(rlItems[i]);
-        while (g.measureText(txt).width > R - 50 && fs > 16) { fs -= 2; g.font = `700 ${fs}px Pretendard Variable, Pretendard, sans-serif`; }
-        g.fillText(txt, flip ? -(R - 18) : R - 18, fs / 3); g.restore();
+        const im = rlArt(rlItems[i]), txt = label(rlItems[i]), pw = im ? 62 : 0;
+        while (g.measureText(txt).width > R - 50 - pw && fs > 16) { fs -= 2; g.font = `700 ${fs}px Pretendard Variable, Pretendard, sans-serif`; }
+        if (im) g.drawImage(im, flip ? -(R - 12) : R - 12 - 56, -23, 56, 46);
+        g.fillText(txt, flip ? -(R - 18 - pw) : R - 18 - pw, fs / 3); g.restore();
       }
       g.fillStyle = "#ffffff"; g.beginPath(); g.arc(W / 2, W / 2, 34, 0, Math.PI * 2); g.fill();
     }
+    const rlArts = {};
+    function rlArt(m) { const a = artOf(m); if (!a) return null; if (!rlArts[m]) { const g = rlArts[m] = new Image(); g.onload = () => { if (!spinning) drawWheel(rlRot); }; g.src = a; } return rlArts[m].naturalWidth ? rlArts[m] : null; }
     const rlRender = () => {
       $("rlChips").replaceChildren(...rlItems.map((x, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label(x) + " ✕"; b.onclick = () => { rlItems.splice(i, 1); rlSave(); }; return b; }));
       drawWheel(rlRot);
@@ -1222,7 +1227,7 @@
       return j;
     };
     const nm = (w) => { if (w === "ALL") return t("lg_all"); const m = MEMBERS.find((x) => x.n === w); return m ? mname(m) : w; };
-    const label = (x) => `${nm(x.who)} · ${(EMO[x.menu] ? EMO[x.menu] + " " : "")}${D[x.menu] ? dn(x.menu) : x.menu}`;
+    const label = (x) => `${nm(x.who)} · ${D[x.menu] ? dn(x.menu) : x.menu}`;
     let base = [];
     try { base = await (await fetch("menu-log.json", { cache: "no-cache" })).json(); } catch (_) { /* 없어도 제보는 보임 */ }
     const draw = (tips) => {
@@ -1231,7 +1236,8 @@
       $("lgList").replaceChildren(...all.sort((a, b) => (a.date < b.date ? 1 : -1)).map((x) => {
         const li = document.createElement("li");
         const d = document.createElement("span"); d.className = "d"; d.textContent = x.date.slice(5).replace("-", "/");
-        const body = document.createElement("span"); body.textContent = label(x);
+        const body = document.createElement("span"); body.className = "nm-art"; body.append(nm(x.who) + " · ");
+        if (artOf(x.menu)) body.append(picIn(document.createElement("i"), x.menu)); body.append(D[x.menu] ? dn(x.menu) : x.menu);
         const k = document.createElement("span"); k.className = "k"; k.textContent = t(x.kind === "ate" ? "lg_ate" : "lg_pick"); body.append(k);
         const a = document.createElement("a"); a.textContent = t("fd_src"); a.target = "_blank"; a.rel = "noopener nofollow"; if (/^https:\/\//.test(x.src || "")) a.href = x.src;
         li.append(d, body, a); return li;
