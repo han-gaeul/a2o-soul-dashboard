@@ -2168,6 +2168,11 @@ def collect(cfg, rescan=False):
                         # SUPPORT_PUSH_V1 (12/21): 새 생카·광고 글이 잡히면 관리자 기기로 푸시 (support.yml에 이미 있는 글은 빼고)
                         have = (ROOT / "support.yml").read_text(encoding="utf-8")
                         fresh = [xp for xp in sposts if xp["tweet_id"] not in have]
+                        # SUPPORT_PUSH_V2 (12/22): 찾은 글을 트윗 초안 페이지에 보여 줌 — 알림에 X 주소를 바로 걸면 아이폰 홈 화면 앱에서 아무것도 안 나옴
+                        if fresh:
+                            old = [r for r in load_json("support_new.json", []) if r["id"] not in have and r["id"] not in {f["tweet_id"] for f in fresh}]
+                            save_json("support_new.json", ([{"id": f["tweet_id"], "author": f["author"], "text": (f.get("caption") or "")[:600],
+                                                             "at": f.get("timestamp"), "url": f.get("permalink")} for f in fresh] + old)[:12])
                         priv = os.environ.get("VAPID_PRIVATE_KEY")
                         if fresh and priv:
                             try:
@@ -2176,7 +2181,7 @@ def collect(cfg, rescan=False):
                                 first = (fresh[0].get("caption") or "").strip().replace("\n", " ")[:80]
                                 webpush.alert_admin("https://push.a2osoul-tracker.com", priv, f"📍 새 생카·광고 글 {len(fresh)}개",
                                                     f"{who} — {first}", tag="support-find",
-                                                    url=fresh[0].get("permalink") or "https://github.com/han-gaeul/a2o-soul-dashboard/issues")
+                                                    url="https://a2osoul-tracker.com/tweet.html#support")
                             except Exception as e:  # noqa: BLE001
                                 print(f"[생카·광고 찾기] 관리자 알림 실패: {type(e).__name__}")
                 print(f"[생카·광고 찾기] 새 글 {len(got_s)}개")
