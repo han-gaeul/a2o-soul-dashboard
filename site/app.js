@@ -1240,7 +1240,7 @@ if ("serviceWorker" in navigator) {
       const list = sorted.filter(f);
       // 전체 보기: 음방 투표 / 어워즈·기타 두 묶음으로
       const isShow = (v) => SHOW_RX.test(`${v.show} ${v.title}`);
-      const parts = gk ? [["", list]] : [[`📺 ${t("vote_f_show")}`, list.filter(isShow)], [`🏆 ${t("vote_f_app")}`, list.filter((v) => !isShow(v))]];
+      const parts = gk ? [["", list]] : [[`📺 ${t("vote_f_show")}`, list.filter(isShow)], [`🗳 ${t("vote_f_app")}`, list.filter((v) => !isShow(v))]];
       $("votes").replaceChildren(...parts.filter(([, l]) => l.length).flatMap(([h, l]) => [
         ...(h ? [el("h3", { class: "vt-group" }, `${h} `, el("span", { class: "muted small" }, String(l.length)))] : []),
         ...l.map(voteRow)]));
