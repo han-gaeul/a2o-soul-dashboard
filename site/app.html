@@ -18,7 +18,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: #f4f0ff; color: #16161d; font: 16px/1.55 "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
   main { max-width: 520px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 40px; display: grid; gap: 14px; }
-  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; } .top a { color: #6b6b7b; text-decoration: none; }
+  .top { display: flex; justify-content: flex-end; align-items: center; gap: 8px; font-size: 14px; }
   select { font: inherit; font-size: 14px; padding: 6px 8px; border-radius: 10px; border: 1px solid #ddd1fb; background: #fff; color: inherit; }
   h1 { font-size: 24px; line-height: 1.3; margin: 4px 0 0; } .sub { margin: 0; color: #6b6b7b; }
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #e8e0ff; border-radius: 14px; padding: 4px; }
@@ -33,7 +33,7 @@
 </head>
 <body>
 <main>
-  <div class="top"><a href="./">← SOUL Tracker</a><select id="lg" aria-label="Language"></select></div>
+  <div class="top"><select id="lg" aria-label="Language"></select></div>
   <div><h1 id="h"></h1><p class="sub" id="s"></p></div>
   <div class="seg" id="os"><button type="button" data-os="ios">🍎 iPhone</button><button type="button" data-os="and">🤖 Android</button></div>
   <p class="tip" id="tip"></p>
@@ -46,6 +46,7 @@
     { n: "SOUL Tracker", d: "d1", ic: "icons/icon-192.png", tf: "r3zK7gSf", g: "a2osoul-tracker-testers", p: "com.a2osoultracker.tracker" },
     { n: "문식당 MoonSikdang", d: "d2", ic: "icons/mn-192.png", tf: "38sFVAua", g: "a2osoul-moonsikdang-testers", p: "com.a2osoultracker.moonsikdang" },
   ];
+  if (new URLSearchParams(location.search).get("a") === "moon") APPS.reverse();  // 문식당 화면에서 왔으면 문식당 먼저
   const NM = { ko: "한국어", en: "English", ja: "日本語", zh: "中文", es: "Español", id: "Indonesia", th: "ไทย", pt: "Português", fil: "Filipino", vi: "Tiếng Việt" };
   const T = {
     ko: { h: "📱 앱 테스터를 모집해요", s: "정식 출시 전에 먼저 써 보고 의견을 들려주세요", d1: "음방 · 투표 · 스밍 · 새 영상 소식", d2: "오늘 뭐 먹지? 메뉴 뽑기", i1: "TestFlight 설치", i2: "앱 받기", ti: "TestFlight는 Apple의 무료 테스트 앱이에요. 이미 있으면 2번만 누르세요.", a1: "그룹 참여", a2: "테스터 되기", ta: "Google 계정으로 로그인한 뒤 순서대로 눌러 주세요. 2번까지 하면 그 화면에서 앱을 받을 수 있어요.", f: "비공식 팬메이드 앱이에요" },
