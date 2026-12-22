@@ -1,5 +1,5 @@
 """한터 일간 앨범 차트 트윗 이미지 → site/img/tw/hanteo_<날짜>.jpg (tools/tw_card.html ?kind=hanteo)
-- 일간: 크게 오른 날만 (sales.hanteo_highlight: 30위 안 또는 하루 500장 이상) / 월간: 지난달 차트 발행 뒤 한 번 (hanteo_m_YYYY-MM.jpg) / 써클 누적 10만 단위 돌파(circle_YYYY-WW.jpg) → 트윗에 붙음 (webpush hanteo·circle)
+- 일간: 크게 오른 날만 (sales.hanteo_highlight: HANTEO_TOP위 안 또는 하루 500장 이상) / 주간: HANTEO_TOP위 안 (hanteo_w_월요일.jpg) / 월간: 지난달 차트 발행 뒤 한 번 (hanteo_m_YYYY-MM.jpg) / 써클 누적 10만 단위 돌파(circle_YYYY-WW.jpg) → 트윗에 붙음 (webpush hanteo·circle)
 사용: python tools/make_hanteo_card.py [--check]   (Playwright) — update.yml Chart card 단계
 """
 import json
@@ -15,11 +15,14 @@ import sales  # noqa: E402
 
 
 def wanted():
-    """만들 카드: 일간(30위 안·500장 이상, 이틀 안) + 월간(지난달 차트, 이번 달 안)"""
+    """만들 카드: 일간(HANTEO_TOP위 안·500장 이상, 이틀 안) + 주간 + 월간(지난달 차트, 이번 달 안)"""
     out = []
     h = sales.hanteo_highlight()
     if h and (datetime.now().date() - datetime.strptime(h["date"], "%Y-%m-%d").date()).days <= 2:
         out.append(h)
+    w = sales.hanteo_weekly_highlight()
+    if w:
+        out.append(w)
     m = sales.hanteo_monthly_highlight()
     if m:
         out.append(m)
@@ -40,6 +43,9 @@ def main():
     for f in OUT.glob("hanteo_*.jpg"):  # 사흘 넘은 일간 카드 정리 (월간은 40일)
         if f.stem.startswith("hanteo_m_"):
             if f.stem[9:] < (datetime.now() - timedelta(days=70)).strftime("%Y-%m"):
+                f.unlink()
+        elif f.stem.startswith("hanteo_w_"):  # 주간은 3주
+            if f.stem[9:] < (datetime.now() - timedelta(days=21)).strftime("%Y-%m-%d"):
                 f.unlink()
         elif f.stem[7:] < (datetime.now() - timedelta(days=3)).strftime("%Y-%m-%d"):
             f.unlink()
@@ -62,7 +68,8 @@ def main():
                 print("circle card", h["card"])
                 continue
             d_ = h["date"]
-            q = {"kind": "hanteo", "term": h["term"], "date": f"{int(d_[5:7])}월" if h["term"] == "monthly" else f"{int(d_[5:7])}/{int(d_[8:10])}",
+            md = lambda s: f"{int(s[5:7])}/{int(s[8:10])}"
+            q = {"kind": "hanteo", "term": h["term"], "date": f"{int(d_[5:7])}월" if h["term"] == "monthly" else f"{md(d_)}~{md(h['end'])}" if h["term"] == "weekly" else md(d_),
                  "title": h["album"], "rank": h["rank"], "sales": h["sales"], "art": art}
             pg.goto((R / "tools" / "tw_card.html").as_uri() + "?" + urlencode(q))
             pg.wait_for_timeout(1800)

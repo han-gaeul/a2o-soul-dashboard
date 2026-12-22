@@ -257,7 +257,7 @@
     left.innerHTML = `<div class="kicker">💿 한터차트 ${term} 앨범 · ${esc(q.get("date"))}${q.get("term") === "monthly" ? "" : " 집계"}</div>
       <div class="it-pos">${esc(q.get("rank"))}<span style="font-size:70px;margin-left:6px">위</span></div>
       <div class="it-t">${esc(q.get("title"))}</div>
-      ${n >= 500 ? `<div class="it-cc"><span style="padding:9px 18px">💿 ${q.get("term") === "monthly" ? esc(q.get("date")) : "하루"} ${n.toLocaleString("ko-KR")}장</span></div>` : ""}`;
+      ${n >= 500 ? `<div class="it-cc"><span style="padding:9px 18px">💿 ${q.get("term") === "monthly" ? esc(q.get("date")) : q.get("term") === "weekly" ? "한 주" : "하루"} ${n.toLocaleString("ko-KR")}장</span></div>` : ""}`;
   } else if (kind === "itunes") {  // ?kind=itunes&chart=Album&date=12/8&title=SUPERSTAR&pos=117&mv=▲60&art=…&cc=ID:2,TH:23
     const cc = (q.get("cc") || "").split(",").filter(Boolean).map((x) => x.split(":"));
     const art = document.createElement("img"); art.className = "it-art"; art.src = q.get("art") || ""; document.body.append(art);
