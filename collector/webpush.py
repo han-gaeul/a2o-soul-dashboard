@@ -95,6 +95,15 @@ def alert_admin(api, priv, title, body, tag="x-credit", url="https://a2osoul-tra
                 print(f"[X] 관리자 알림 실패: {type(e).__name__}")
 
 
+def alert_later(api, priv, title, body, **kw):
+    """배포가 끝난 뒤 보낼 관리자 알림 — Actions에서는 임시 파일에 적어 두고 after_deploy.py가 보냄. 그 밖에서는 바로 보냄."""
+    tmp = os.environ.get("RUNNER_TEMP")
+    if not tmp:
+        return alert_admin(api, priv, title, body, **kw)
+    with open(os.path.join(tmp, "admin_alerts.jsonl"), "a", encoding="utf-8") as f:
+        f.write(json.dumps({"api": api, "title": title, "body": body, **kw}, ensure_ascii=False) + "\n")
+
+
 def spike_check(api, priv, state):
     """평소보다 3배 넘게 들어오면 관리자 기기로 알림 (같은 시각엔 한 번만). state: push_state.json"""
     try:

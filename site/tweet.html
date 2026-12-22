@@ -1239,6 +1239,7 @@
   if ($("key").value) { $("login").hidden = true; msg("불러오는 중…"); load(); }
   // SUPPORT_PUSH_V2 (12/22): 새로 찾은 생카·광고 글 — 최근 7일, '확인했어요'를 누른 글은 이 기기에서 숨김
   const supSeen = () => { try { return JSON.parse(store.get("sup_seen") || "[]"); } catch (_) { return []; } };
+  let supTry = 0, supT = 0;
   const loadSup = async (jump) => {
     const all = await fetch(`data/support_new.json?t=${Date.now()}`).then((r) => (r.ok ? r.json() : [])).catch(() => []);
     const seen = supSeen(), box = $("support");
@@ -1262,6 +1263,10 @@
       r.append(a, c, k); d.append(t, b, r); return d;
     }));
     if (jump) { document.querySelector('#vtabs [data-v="draft"]')?.click(); box.scrollIntoView({ block: "start" }); }
+    // 알림이 페이지보다 먼저 온 경우: 3분 동안 20초마다 다시 찾아봄
+    if (jump) supTry = 9;
+    clearTimeout(supT);
+    if (!xs.length && supTry > 0) { hint.textContent = "방금 온 알림이면 아직 올라오는 중일 수 있어요. 잠시 뒤 저절로 나와요…"; supTry--; supT = setTimeout(() => loadSup(), 20000); box.hidden = false; }
   };
   loadSup(location.hash === "#support");
   // 알림을 누르면: 열려 있던 앱이면 서비스 워커가 보낸 주소로, 새로 열렸으면 남겨 둔 주소(2분 안)로 이동 (app.js PUSH_NAV_V1과 같게)
