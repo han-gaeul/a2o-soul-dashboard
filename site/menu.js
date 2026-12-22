@@ -65,6 +65,10 @@
   const SOUP = new Set(["김치찌개", "된장찌개", "순두부찌개", "부대찌개", "갈비탕", "육개장", "칼국수", "순댓국", "콩나물국밥", "감자탕", "닭볶음탕", "짬뽕", "울면", "마라탕", "라멘", "우동", "쌀국수", "똠얌꿍", "샤브샤브", "잔치국수", "라면", "컵라면", "스키야키"]);
   TAGS.t_soup = SOUP;
   // 메뉴 그림: 맞는 이모지가 있는 메뉴만 (없는 한식은 그림 없이 — 사진·아이콘은 나중에)
+  // 크레용 음식 그림 (FOOD_ART_V1 12/22): img/moon/food/<영어 이름>.webp — 아직 안 그린 메뉴는 이모지
+  const ART = new Set(["bibimbap", "bokkeumbap", "bossam", "cheese-rabokki", "gimbap", "jajangmyeon", "jjamppong", "jjolmyeon", "jokbal", "kimchi-bokkeumbap", "naengmyeon", "rabokki", "sundae", "suyuk", "tangsuyuk", "tonkatsu", "tteokbokki", "tteokbokki-twigim-set"]);
+  const artOf = (m) => { const k = D[m] && D[m][1].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); return k && ART.has(k) ? `img/moon/food/${k}.webp` : ""; };
+  const picIn = (el, m) => { const a = artOf(m); if (!a) { el.textContent = EMO[m] || "🍽️"; return el; } const g = new Image(); g.src = a; g.alt = ""; g.className = "fart"; el.replaceChildren(g); return el; };
   const EMO = {"김치찌개": "🍲", "된장찌개": "🍲", "순두부찌개": "🍲", "제육볶음": "🥘", "부대찌개": "🍲", "갈비탕": "🍲", "육개장": "🍲", "칼국수": "🍜", "불고기 백반": "🍱", "순댓국": "🍲", "콩나물국밥": "🍲", "수제비": "🍲", "삼겹살": "🥓", "닭갈비": "🥘", "감자탕": "🍲", "곱창": "🥘", "찜닭": "🍗", "닭볶음탕": "🍲", "라면": "🍜", "닭발": "🍗", "편의점 야식 세트": "🏪", "마파두부밥": "🍛", "잡채밥": "🍛", "울면": "🍜", "마라탕": "🍲", "마라샹궈": "🥘", "양꼬치": "🍢", "군만두": "🥟", "라멘": "🍜", "규동": "🍚", "오야코동": "🍚", "우동": "🍜", "소바": "🍜", "카레라이스": "🍛", "텐동": "🍤", "초밥": "🍣", "회덮밥": "🍚", "야키토리": "🍢", "스키야키": "🍲", "크림 파스타": "🍝", "토마토 파스타": "🍝", "햄버거": "🍔", "샌드위치": "🥪", "리조또": "🍚", "오므라이스": "🍳", "스테이크": "🥩", "피자": "🍕", "치킨": "🍗", "만두": "🥟", "잔치국수": "🍜", "컵라면": "🍜", "쌀국수": "🍜", "팟타이": "🍝", "카오팟": "🍛", "분짜": "🍜", "나시고랭": "🍛", "반미": "🥖", "똠얌꿍": "🍲", "푸팟퐁커리": "🦀", "월남쌈": "🥗", "포케": "🥗", "샐러드": "🥗", "편의점 도시락": "🍱", "컵밥": "🍚", "유부초밥": "🍣", "샤브샤브": "🍲", "해물찜": "🦐", "두바이 초콜릿": "🍫", "망고 말랭이": "🥭", "타코": "🌮", "부리또": "🌯", "부리또볼": "🥗", "퀘사디아": "🌮", "나초": "🌮", "버터치킨 커리": "🍛", "시금치 커리": "🍛", "비리야니": "🍛", "탄두리 치킨": "🍗", "커리와 난": "🍛"};
   const NO_MAP = new Set(["편의점 야식 세트", "편의점 도시락", "컵밥", "컵라면", "라면"]);  // 식당에서 안 파는 것
   const dn = (k) => (D[k] || [k])[DI] || k;
@@ -124,14 +128,16 @@
       return ts && now - ts < 3 * 864e5;
     }).map((h) => h.m));
   };
+  // 뺀 메뉴 (STALL_V2): 이 기기에서 '이 메뉴는 빼기'를 누른 것 — 뽑기·월드컵·룰렛 채우기·비슷한 메뉴에 안 나옴
+  let ban = store.get("mn_ban", []); if (!Array.isArray(ban)) ban = [];
   const pool = (cats, homeOf) => {
-    const out = [], rc = recent();
+    const out = [], rc = new Set([...recent(), ...ban]);
     cats.forEach((c) => items(c).forEach((it) => {
       if (it[0] === last || rc.has(it[0])) return;
       const w = weight(it) * (homeOf && homeOf.includes(c) ? 3 : 1);
       for (let i = 0; i < w; i++) out.push(it);
     }));
-    if (!out.length && rc.size) { const keep = skip; skip = false; const all = pool(cats, homeOf); skip = keep; return all; }
+    if (!out.length && rc.size && (skip || ban.length)) { const keep = skip, kb = ban; if (skip) skip = false; else ban = []; const all = pool(cats, homeOf); skip = keep; ban = kb; return all; }  // 다 빠지면: 최근 메뉴부터 되살리고, 그래도 없으면 뺀 메뉴까지
     return out;
   };
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
@@ -163,7 +169,7 @@
     $("mnMenu").textContent = dn(menu);
     onShow();
     const pic = $("mnPic");
-    pic.textContent = EMO[menu] || ""; pic.hidden = !EMO[menu];
+    picIn(pic, menu); pic.hidden = !EMO[menu] && !artOf(menu);
     $("mnCat").textContent = label;
     $("mnNote").textContent = note;
     const mp = $("mnMap");
@@ -232,19 +238,67 @@
     const sp = (e, cls, o) => { const s = document.createElement("span"); s.textContent = e; s.className = cls; for (const [k, v] of Object.entries(o)) s.style.setProperty("--" + k, v); return s; };
     const say = (x) => { bub.textContent = x; bub.classList.toggle("long", [...x].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e80 ? 2 : 1), 0) > 20); };
     if (BOSS === "cat") { box.classList.add("cat-only"); $("stBoss").src = "img/moon/cat.webp"; $("stCredit").hidden = true; }
+    // 겨울 꾸미기 (WINTER_V1 12/22, 한국 날짜): 12/1~25 크리스마스 · 12/26~2월 말 붕어빵 포차 · 3월부터 원래대로
+    const md = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date()).slice(5), win = md >= "12-01" && md <= "12-25" ? "xmas" : md >= "12-26" || md < "03-01" ? "winter" : "";
+    if (win) {
+      const im = (f, cls) => { const g = new Image(); g.src = `img/moon/${f}.webp`; g.alt = ""; g.className = cls; box.append(g); };
+      box.classList.add("win"); if (BOSS !== "cat") $("stBoss").src = `img/moon/chef_${win}.webp`;
+      im("snow_" + win, "w-snow"); im(win === "xmas" ? "tree" : "bungeo", "w-left " + win);
+      for (let i = 1; i <= 4; i++) im("duck", "w-dk d" + i);  // 지찬이가 좋아하는 눈오리
+      for (let i = 0; i < 18; i++) { const f = document.createElement("i"), z = 2 + Math.random() * 4; f.className = "w-fl"; f.style.cssText = `left:${Math.random() * 100}%;top:${16 + Math.random() * 58}%;--z:${z};animation-delay:-${(Math.random() * 7).toFixed(1)}s`; box.append(f); }
+    }
     $("stSign").classList.toggle("lat", !["ko", "ja", "zh"].includes(LANG));
     food.replaceChildren(sp("🍜", "idle", { x: 62, y: 192, s: 82, r: "-10deg" }), sp("🍚", "idle", { x: 150, y: 214, s: 72, r: "8deg" }));
-    let busy = false;
+    let busy = false, lastSay = "";
+    // 사장님 한마디: 메뉴·날씨에 맞는 말 + 아무 메뉴에나 어울리는 말 중에서 (바로 앞에 한 말은 피함)
+    const word = (m) => {
+      const ks = ["st_how", "st_l1", "st_l2", "st_l3", "st_l4"];
+      if (TAGS.t_spicy.has(m)) ks.push("st_spicy", "st_spicy");
+      if (TAGS.t_noodle.has(m)) ks.push("st_noodle", "st_noodle");
+      if (SOUP.has(m) && WX && WX.kind === "rain") ks.push("st_rain", "st_rain", "st_rain"); else if (SOUP.has(m) && COLD) ks.push("st_cold", "st_cold");
+      if (HOT() && COOL.has(m)) ks.push("st_hot", "st_hot");
+      const c = ks.filter((k) => k !== lastSay); lastSay = rnd(c); return t(lastSay, { f: dn(m) });
+    };
+    // 비슷한 메뉴: 같은 종류 +2, 같은 '이런 거'(면·국물·밥·고기·매운 거)마다 +2, 같은 그림 +1, 이름 끝 두 글자(찌개·볶음밥·파스타…) 같으면 +4
+    const catOf = (m) => Object.keys(MENU).filter((c) => { const x = MENU[c]; return [...x.both, ...(x.dinner || []), ...(x.night || [])].includes(m); });
+    const everything = () => [...new Set(Object.values(MENU).flatMap((x) => [...x.both, ...(x.dinner || []), ...(x.night || [])]))];
+    const similar = (m) => {
+      const mc = catOf(m), tg = Object.values(TAGS).filter((s) => s.has(m));
+      return everything().filter((x) => x !== m && !ban.includes(x)).map((x) => [x, (catOf(x).some((c) => mc.includes(c)) ? 2 : 0) + tg.filter((s) => s.has(x)).length * 2 + (EMO[m] && EMO[x] === EMO[m] ? 1 : 0) + (x.slice(-2) === m.slice(-2) ? 4 : 0) + Math.random() * .9])
+        .sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0]);
+    };
+    const more = (m) => {
+      $("stMore").hidden = false; $("stBan").hidden = !D[m] || ban.includes(m) || !catOf(m).length;
+      $("stSim").replaceChildren(...(catOf(m).length ? similar(m) : []).map((x) => {
+        const b = document.createElement("button"), i = document.createElement("i"); b.type = "button"; picIn(i, x); b.append(i, dn(x));
+        b.onclick = () => { window.__mnEv && window.__mnEv("act:similar"); last = x; show(x, t("mn_cat_" + catOf(x)[0]), rnd(t("mn_notes"))); }; return b;
+      }));
+      if (!catOf(m).length) $("stMore").hidden = true;  // 룰렛에 직접 넣은 메뉴
+    };
+    const drawBan = () => {
+      $("stOut").hidden = !ban.length;
+      $("stOutL").replaceChildren(...ban.map((x) => { const b = document.createElement("button"); b.type = "button"; b.textContent = dn(x) + " ✕"; b.onclick = () => { ban = ban.filter((y) => y !== x); store.set("mn_ban", ban); drawBan(); }; return b; }));
+    };
+    drawBan();
+    $("stBan").onclick = () => {
+      const m = cur && cur.menu; if (!m || ban.includes(m)) return;
+      window.__mnEv && window.__mnEv("act:ban"); ban = [...ban, m]; store.set("mn_ban", ban); drawBan(); say(t("st_banned", { f: dn(m) }));
+      const b = $("stBan"); b.textContent = t("st_undo"); const old = b.onclick;
+      b.onclick = () => { ban = ban.filter((y) => y !== m); store.set("mn_ban", ban); drawBan(); b.textContent = t("st_ban"); b.onclick = old; say(word(m)); };
+      resetBan = () => { b.textContent = t("st_ban"); b.onclick = old; resetBan = () => {}; };
+    };
+    let resetBan = () => {};
     const result = (menu) => {
       box.classList.remove("roll"); busy = false; go.disabled = false;
-      food.replaceChildren(sp(EMO[menu] || "🍽️", "got", { x: 88, y: 204, s: 130, r: "-8deg" }), sp("✨", "tw", { x: 28, y: 134, s: 34 }), sp("✨", "tw", { x: 172, y: 152, s: 26 }));
-      say(t("st_how", { f: dn(menu) })); go.textContent = t("st_again");
+      food.replaceChildren(picIn(sp("", "got", artOf(menu) ? { x: 90, y: 196, s: 150 } : { x: 88, y: 204, s: 130, r: "-8deg" }), menu), sp("✨", "tw", { x: 28, y: 134, s: 34 }), sp("✨", "tw", { x: 172, y: 152, s: 26 }));
+      resetBan(); say(word(menu)); more(menu); go.textContent = t("st_again");
       document.body.classList.remove("st-wait");
     };
     const any = () => {
       if (busy) return; busy = true; go.disabled = true; shakeAsk();
       const seen = new Map();
-      for (const [c, m] of Object.entries(MENU)) for (const x of [...m.both, ...(m.dinner || []), ...(m.night || [])]) if (!seen.has(x) && x !== last) seen.set(x, c);
+      for (const [c, m] of Object.entries(MENU)) for (const x of [...m.both, ...(m.dinner || []), ...(m.night || [])]) if (!seen.has(x) && x !== last && !ban.includes(x)) seen.set(x, c);
+      if (!seen.size) for (const x of MENU.kr.both) seen.set(x, "kr");  // 다 뺐을 때
       const fin = () => { const [m, c] = rnd([...seen]); last = m; show(m, t("mn_cat_" + c), rnd(t("mn_notes"))); buzz(true); };
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fin();
       box.classList.add("roll"); say(t("st_roll"));
@@ -258,7 +312,7 @@
     const who = mname(mb);
     let menu, c, note;
     if (mb.fav && Math.random() < 0.5) {
-      const f = mb.fav.filter((x) => x[0] !== last);
+      const f = mb.fav.filter((x) => x[0] !== last && !ban.includes(x[0]));
       const [fm, fc, key] = rnd(f.length ? f : mb.fav);
       menu = fm; c = fc; note = t(key, { m: who, f: dn(fm) });
     } else {
@@ -292,8 +346,9 @@
     g.textAlign = "left"; g.fillText($("mnNo").textContent, x + 50, y + 80);
     g.textAlign = "right"; g.fillText($("mnMealT").textContent, x + w - 50, y + 80);
     g.textAlign = "center";
-    const up = EMO[cur.menu] ? 0 : 90;  // 그림이 없으면 이름을 위로
-    if (EMO[cur.menu]) { g.font = `150px ${F}`; g.fillText(EMO[cur.menu], W / 2, y + 260); }
+    const art = $("mnPic").querySelector("img"), up = (art && art.naturalWidth) || EMO[cur.menu] ? 0 : 90;  // 그림이 없으면 이름을 위로
+    if (art && art.naturalWidth) g.drawImage(art, W / 2 - 130, y + 92, 260, 260 * art.naturalHeight / art.naturalWidth);
+    else if (EMO[cur.menu]) { g.font = `150px ${F}`; g.fillText(EMO[cur.menu], W / 2, y + 260); }
     g.fillStyle = "#16161d";
     const name = dn(cur.menu);
     let size = 120; g.font = `800 ${size}px ${F}`;
@@ -1081,7 +1136,7 @@
 
     // 메뉴 월드컵: 16강(후보가 모자라면 8강)
     let wcLeft = [], wcNext = [], wcSize = 16;
-    const wcBtn = (el, [x]) => { const i = document.createElement("i"); i.textContent = EMO[x] || "🍽️"; i.setAttribute("aria-hidden", "true"); const sp = document.createElement("span"); sp.textContent = dn(x); el.replaceChildren(i, sp); };
+    const wcBtn = (el, [x]) => { const i = document.createElement("i"); picIn(i, x); i.setAttribute("aria-hidden", "true"); const sp = document.createElement("span"); sp.textContent = dn(x); el.replaceChildren(i, sp); };
     const wcRender = () => {
       if (wcLeft.length < 2) {
         if (wcNext.length === 1) {
