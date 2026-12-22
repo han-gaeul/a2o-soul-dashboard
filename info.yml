@@ -55,7 +55,7 @@ wins:
       image: "https://pbs.twimg.com/media/HWaKAPjaAAASLtT.jpg?name=large", image_post: "https://x.com/A2O_SOUL/status/2118538863505522863",
       tags: "#A2OSOUL1stWin #DancingInTheDark1stWin", og: img/og/win-20261117.png }
   - { date: 2026-11-23, show: SHOW K-POP SHOW STAGE, ep: 5, url: "https://x.com/KJ_TaeLixfanboy/status/2125000310154580416",
-      tags: "#A2OSOUL2ndWin #DancingintheDark2ndWin", speech: true }   # 아리랑TV SHOW K-POP EP.05(11/16) SHOW STAGE 팬 투표 1위 — 소감 영상(팬 계정). @showkpop_live 공식 발표 글 나오면 url 바꾸기
+      tags: "#A2OSOUL2ndWin #DancingintheDark2ndWin", speech: true }   # 아리랑TV SHOW K-POP EP.05(11/16) SHOW STAGE 1위 = 음방 1위 (운영자 확인 12/22, 투표 결과로 분류하지 말 것) — 소감 영상(팬 계정). @showkpop_live 공식 발표 글 나오면 url 바꾸기
   - { date: 2026-11-24, show: 케이팝업 차트쇼, ep: 26, url: "https://x.com/ena_kpopupshow/status/2125171608671400083",
       image: "https://pbs.twimg.com/amplify_video_thumb/2125171555735162881/img/l_2qNYL8hkwuv57U.jpg", image_post: "https://x.com/ena_kpopupshow/status/2125171608671400083",
       tags: "#A2OSOUL3rdWin #DancingintheDark3rdWin", speech: true, og: img/og/win-20261124.png }   # ENA K-POP UP BEST MUSIC — 공식 계정이 3rd Win으로 셈
