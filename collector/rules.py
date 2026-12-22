@@ -150,6 +150,16 @@ def _item(kind, title, d, tm, conf, url=None):
 # ---------- 음방 1위 ----------
 WIN = re.compile(r"(?<![\d.])1\s?위|1st\s?WIN|FIRST\s?WIN|\bNo\.?\s?1\b|🏆", re.I)
 NOT_WIN = re.compile(r"후보|NOMINEE|투표|VOT|사전|D-\d|리워드|REWARD|광고|초이스|CHOICE|결산|달성|Cheer\s?Up", re.I)  # WIN_FIX_V1: 투표 앱 리워드·결산 글 제외
+WIN_SKIP_SRC = ("xf:", "xv:", "xo:", "xs:")  # 팬 계정·판매처·음방/투표 앱 공식 글·생카/광고 검색 글
+
+
+def win_post_ok(pid, caption):
+    """WIN_FIX_V2: 음방 1위로 기록해도 되는 글인지 — A2O SOUL 공식 글(인스타·@A2O_SOUL)만, 지금 규칙으로 다시 판단.
+    예전에 저장된 항목도 여기서 다시 걸러서 투표 결과·리워드 글이 '1위'로 남지 않게 (12/21 빅크 리워드 글이 달력에 '더쇼 1위'로 뜸)"""
+    if str(pid).startswith(WIN_SKIP_SRC):
+        return False
+    c = caption or ""
+    return bool(WIN.search(c)) and not NOT_WIN.search(c)
 
 # ---------- 음방 1위 후보 ----------
 # 방송 당일 글에서 '실시간 투표 후보' · '이번 주 1위 후보' · '1위 후보에 올' 등 (사전투표 안내는 출연자 전원이라 제외)

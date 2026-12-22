@@ -1065,7 +1065,7 @@ def build_timeline(cfg, videos, episodes, subs=()):
     # 음방 1위: 공식 공지에서 자동 (같은 날·같은 음방은 하나)
     wins = set()
     for pid, post in (load_json("announcements.json", {}).get("posts") or {}).items():
-        if pid.startswith(("xf:", "xv:", "xo:", "xs:")):  # 팬 계정·판매처·음방 공식 글·생카/광고 검색 글(WIN_FIX_V1: 투표 앱 리워드 글이 1위로 잡혔음)은 기록에 안 넣음
+        if not rules.win_post_ok(pid, post.get("caption")):  # 공식 글만, 지금 규칙으로 다시 (WIN_FIX_V2 — 투표 결과·리워드 글은 1위 아님)
             continue
         for i in post.get("items", []):
             if i.get("kind") == "win" and i.get("date") and (i["date"], i.get("show")) not in wins:
@@ -1244,6 +1244,8 @@ def auto_items(today):
                                   "url": i.get("url") or post.get("permalink"), "source": post.get("permalink"), "auto": True})
                 continue
             if i["kind"] == "nominee":  # 1위 후보는 이번 주 음방 표시·알림으로만 (nominees())
+                continue
+            if i["kind"] == "win" and not rules.win_post_ok(pid, post.get("caption")):  # WIN_FIX_V2: 음방 1위는 공식 글만 — 투표 결과·리워드 글이 달력에 '1위'로 뜨지 않게
                 continue
             past_from = (date.fromisoformat(today) - timedelta(days=PAST_DAYS)).isoformat()
             if i.get("date") and i["date"] >= past_from and (i["date"], i["title"]) not in seen_ev:
