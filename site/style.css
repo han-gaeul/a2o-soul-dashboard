@@ -1068,6 +1068,7 @@ h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 .td-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--chip); color: var(--text); text-decoration: none; }
 .td-row.hot { background: #ffe4ec; }
 .td-row.hot .td-tx small { color: #c81e43; font-weight: 700; }
+@media (prefers-color-scheme: dark) { .td-row.hot:not(.done) { background: #45202f; } .td-row.hot:not(.done) .td-tx small { color: #ff9db3; } }
 .td-ico { font-size: 20px; width: 28px; text-align: center; }
 .td-tx { flex: 1; min-width: 0; display: grid; }
 .td-tx b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
