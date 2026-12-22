@@ -2169,7 +2169,12 @@ def collect(cfg, rescan=False):
                         announce.run(sposts, store, today, kst_datetime, fan_extract, limit)
                         # SUPPORT_PUSH_V1 (12/21): 새 생카·광고 글이 잡히면 관리자 기기로 푸시 (support.yml에 이미 있는 글은 빼고)
                         have = (ROOT / "support.yml").read_text(encoding="utf-8")
-                        fresh = [xp for xp in sposts if xp["tweet_id"] not in have]
+                        fresh, texts = [], set()  # 같은 계정이 똑같은 글을 연달아 올린 건 하나만
+                        for xp in sposts:
+                            tk = (xp["author"].lower(), re.sub(r"https?://\S+|\s+", "", xp.get("caption") or "")[:300])
+                            if xp["tweet_id"] not in have and tk not in texts:
+                                texts.add(tk)
+                                fresh.append(xp)
                         # SUPPORT_PUSH_V2 (12/22): 찾은 글을 트윗 초안 페이지에 보여 줌 — 알림에 X 주소를 바로 걸면 아이폰 홈 화면 앱에서 아무것도 안 나옴
                         if fresh:
                             old = [r for r in load_json("support_new.json", []) if r["id"] not in have and r["id"] not in {f["tweet_id"] for f in fresh}]
@@ -2181,7 +2186,8 @@ def collect(cfg, rescan=False):
                                 import webpush
                                 who = ", ".join("@" + xp["author"] for xp in fresh[:3]) + (f" 외 {len(fresh) - 3}" if len(fresh) > 3 else "")
                                 first = (fresh[0].get("caption") or "").strip().replace("\n", " ")[:80]
-                                webpush.alert_admin("https://push.a2osoul-tracker.com", priv, f"📍 새 생카·광고 글 {len(fresh)}개",
+                                # SUPPORT_PUSH_V3 (12/22): 페이지가 올라간 뒤에 알림 (먼저 보내면 눌렀을 때 아직 글이 없음) — update.yml 배포 다음 단계 collector/after_deploy.py
+                                webpush.alert_later("https://push.a2osoul-tracker.com", priv, f"📍 새 생카·광고 글 {len(fresh)}개",
                                                     f"{who} — {first}", tag="support-find",
                                                     url="https://a2osoul-tracker.com/tweet.html#support")
                             except Exception as e:  # noqa: BLE001

@@ -218,3 +218,9 @@ jobs:
       - id: deploy_retry
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      # 새 페이지가 올라간 다음에 보내야 하는 관리자 알림 (새 생카·광고 글)
+      - name: Alerts after deploy
+        if: always() && github.event_name != 'push'
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: python collector/after_deploy.py
