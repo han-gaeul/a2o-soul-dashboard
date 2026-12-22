@@ -578,17 +578,22 @@
   };
 
   // 알림 구독자 수 (나만 보는 곳 — 공개 사이트·레포엔 안 나옴)
-  const TOPIC = { show: "음방", notice: "공지", vote: "투표", video: "영상", birthday: "생일", lunch: "문식당 점심", tweet: "초안" };
+  const TOPIC = { show: "음방", notice: "공지", vote: "투표", video: "영상", birthday: "생일", lunch: "문식당 점심", tweet: "초안", fan: "팬 이벤트·광고", pc: "포카" };
   const LANGN = { ko: "한국어", en: "영어", ja: "일본어", zh: "중국어", es: "스페인어", id: "인니어", th: "태국어", pt: "포르투갈어", fil: "필리핀어", vi: "베트남어" };
   // 지난번 숫자를 먼저 바로 보여 주고(저장해 둔 것), 새 숫자가 오면 바꿈
-  const subStats = async () => {
+  // D1_SAVE_V1 (12/22): 통계 한 번에 기록 전체를 여러 번 훑어서, 켜 두기만 해도 하루 무료 읽기 한도(D1)를 다 씀 → 자동으로는 15분에 한 번만 (↻·날짜 고르기는 바로)
+  const STATS_EVERY = 15 * 60000; let statsAt = 0;
+  const subStats = async (auto = false) => {
+    if (auto && Date.now() - statsAt < STATS_EVERY) return;
+    statsAt = Date.now();
     // 지난 숫자를 먼저 보여 주면 중간에 바뀌어서 헷갈림 → 새 숫자가 올 때까지 '불러오는 중'만
     try {
       const s = await call("/tweet/stats", DAY ? { day: DAY } : {});
       if (!DAY) store.set("tw_stats", JSON.stringify(s));
       showStats(s);
-      $("stLoading").hidden = true; document.body.classList.remove("st-wait");
-    } catch (_) { $("stLoading").textContent = "📊 숫자를 못 불러왔어요 — 새로고침해 주세요"; }
+      $("stLoading").hidden = !!s.devices; document.body.classList.remove("st-wait");
+      if (!s.devices) $("stLoading").textContent = "📊 기기 통계를 못 불러왔어요 — 보통 하루 읽기 한도를 다 쓴 때예요. 매일 오전 9시에 풀려요";
+    } catch (_) { statsAt = 0; $("stLoading").textContent = "📊 숫자를 못 불러왔어요 — 새로고침해 주세요"; }
   };
   // 최근 7일 막대 (rows: [{d:'2026-11-23', v:123}], fmt: 숫자 표시)
   const bars = (box, rows, fmt) => {
@@ -1096,10 +1101,10 @@
       }).map((d) => { d.className = "card"; return d; }));
     } catch (_) {}
   };
-  const load = async () => {
+  const load = async (auto = false) => {
     if (!api || !$("key").value) return;
     const statsOn = store.get("tw_key") === $("key").value;
-    if (statsOn) subStats();  // 비밀번호 맞는 걸 아는 경우 목록이랑 같이 불러오기
+    if (statsOn) subStats(auto === true);  // 비밀번호 맞는 걸 아는 경우 목록이랑 같이 불러오기
     if (statsOn) loadVoteTips();
     try {
       const j = await call("/tweet/list", {});
@@ -1292,7 +1297,7 @@
   // 다른 기기(폰↔PC)에서 올리거나 버린 게 바로 반영되게: 이 탭으로 돌아올 때 + 보고 있는 동안 1분마다 다시 불러오기
   //   고치고 있는 초안이 있으면(글을 바꿨거나 입력 중) 덮어쓰지 않게 건너뜀
   const editing = () => [...document.querySelectorAll("textarea")].some((t) => t === document.activeElement || t.value !== t.dataset.orig);
-  const refresh = () => { if (document.visibilityState === "visible" && $("login").hidden && !editing()) load(); };
+  const refresh = () => { if (document.visibilityState === "visible" && $("login").hidden && !editing()) load(true); };
   document.addEventListener("visibilitychange", refresh);
   window.addEventListener("focus", refresh);
   setInterval(refresh, 60000);
