@@ -20,6 +20,15 @@ votes:
     url: https://go.bigc.im/4DdNjsn
     note: 1위 리워드 더쇼 수상 기념 TV 광고 · 도쿄 신주쿠 유니카비전 3면 광고(1일)
     source: https://x.com/BIGCChoice/status/2134944469711757441
+  - show: SHOW K-POP
+    app: 뮤빗(MUBEAT)
+    title: "SHOW K-POP 2026 연말결산 투표 (19팀 후보)"
+    start: "2026-12-24 12:00"
+    end: "2026-12-31 23:59"
+    url: https://info.mubeat.tv/board/626/?language=ko
+    note: "1위 보상 SHOW K-POP 트로피·뮤빗 홈 광고 · 투표 수 제한 없음 · 뮤빗 SHOW K-POP 투표권은 올해까지만 쓸 수 있어요 — 남은 투표권 다 쓰기"
+    source: https://x.com/MubeatOfficial/status/2135269110850158926
+    in_app: true
   - show: 한터뮤직어워즈
     app: 후즈팬(WHOSFAN)
     title: "HMA 2026 신인상 1차 투표 (40% 반영)"
