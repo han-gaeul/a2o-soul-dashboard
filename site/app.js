@@ -982,6 +982,9 @@ if ("serviceWorker" in navigator) {
   };
   const appLetter = (app) => ((String(app).match(/\(([A-Za-z])/) || [])[1] || String(app).trim()[0] || "?").toUpperCase();
   const SHOW_RX = /더쇼|THE SHOW|쇼챔|엠카|M COUNTDOWN|뮤직뱅크|뮤뱅|음악중심|음중|인기가요|SHOW K-POP|케이팝업/i;
+  // VOTE_SPLIT_V1: 방송사 앱 투표라도 결산·연말·팬 초이스·어워즈는 음방 1위와 상관없는 투표라 '어워즈·기타'로
+  const NOT_SHOW_VOTE = /결산|연말|팬\s?초이스|fan\s?choice|year[- ]?end|어워즈|awards?\b|시상식/i;
+  const isShowVote = (v) => SHOW_RX.test(`${v.show} ${v.title}`) && !NOT_SHOW_VOTE.test(`${v.title} ${v.note || ""}`);
   // 투표 앱 스토어 링크 (info.yml vote_apps) — 아이폰은 App Store, 그 밖엔 Google Play (설치돼 있으면 '열기')
   const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const appStore = (app) => {
@@ -1225,8 +1228,8 @@ if ("serviceWorker" in navigator) {
     const groups = [["", t("ev_all"), () => true],
       ["open", t("vote_now"), (v) => Date.now() >= kstDate(v.start)],
       ["soon", t("vote_soon"), (v) => Date.now() < kstDate(v.start)],
-      ["show", t("vote_f_show"), (v) => SHOW_RX.test(`${v.show} ${v.title}`)],
-      ["app", t("vote_f_app"), (v) => !SHOW_RX.test(`${v.show} ${v.title}`)]]
+      ["show", t("vote_f_show"), isShowVote],
+      ["app", t("vote_f_app"), (v) => !isShowVote(v)]]
       .map(([k, label, f]) => [k, label, f, sorted.filter(f).length]).filter(([k, , , n]) => !k || (n && n < sorted.length));
     let gk = "";
     const seg = el("div", { class: "filter-row era-row vt-seg" });
@@ -1239,7 +1242,7 @@ if ("serviceWorker" in navigator) {
       const f = groups.find((g) => g[0] === gk)[2];
       const list = sorted.filter(f);
       // 전체 보기: 음방 투표 / 어워즈·기타 두 묶음으로
-      const isShow = (v) => SHOW_RX.test(`${v.show} ${v.title}`);
+      const isShow = isShowVote;
       const parts = gk ? [["", list]] : [[`📺 ${t("vote_f_show")}`, list.filter(isShow)], [`🗳 ${t("vote_f_app")}`, list.filter((v) => !isShow(v))]];
       $("votes").replaceChildren(...parts.filter(([, l]) => l.length).flatMap(([h, l]) => [
         ...(h ? [el("h3", { class: "vt-group" }, `${h} `, el("span", { class: "muted small" }, String(l.length)))] : []),
@@ -1447,7 +1450,7 @@ if ("serviceWorker" in navigator) {
       const todayWd = (new Date(`${todayKst}T00:00:00Z`).getUTCDay() + 6) % 7; // 월=0 (kstDate는 UTC로 전날이 돼서 요일이 하루 밀림)
       const wdName = (i) => new Date(Date.UTC(2026, 10, 16 + i)).toLocaleDateString(LOCALES[LANG] || "en", { weekday: "short", timeZone: "UTC" });
       const nowStr = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date());
-      const live = (show) => (data.votes || []).some((x) => x.show === show && (x.start || x.end) <= nowStr && nowStr <= x.end);
+      const live = (show) => (data.votes || []).some((x) => x.show === show && isShowVote(x) && (x.start || x.end) <= nowStr && nowStr <= x.end);
       const pick = voting.find((v) => v.wd >= todayWd) || voting[0];
       const detail = el("div", { class: "wk-detail" });
       const showDetail = (v) => {
