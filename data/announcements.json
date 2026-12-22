@@ -20,7 +20,7 @@
  ],
  "bday_tags": {},
  "ig_media": {
-  "at": "2026-12-22T15:30+09:00",
+  "at": "2026-12-22T16:00+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -6166,12 +6166,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-22T15:51+09:00",
-  "slow_at": "2026-12-22T15:30+09:00",
+  "at": "2026-12-22T16:00+09:00",
+  "slow_at": "2026-12-22T16:00+09:00",
   "usage_at": "2026-12-22T15:40+09:00"
  },
  "x_media": {
-  "at": "2026-12-22T15:30+09:00",
+  "at": "2026-12-22T16:00+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -6341,9 +6341,22 @@
     "permalink": "https://x.com/StudioK_twt/status/2134937921647984935",
     "timestamp": "2026-12-21T09:04:00.000Z",
     "video": false
+   },
+   "2135267130996306242": {
+    "author": "imbcenews",
+    "author_name": "iMBC연예",
+    "caption": "유노윤호·트와이스 나연, MBC '2027 쇼! 음악중심 in JAPAN' MC 확정\n#유노윤호 #트와이스 #나연 #2027쇼음악중심 #음악중심 #iMBC연예\n\nMBC는 '2027 쇼! 음악중심 in JAPAN'을 진행할 MC로 유노윤호와 나연을 확정했다. 각기 다른 매력과 무대 경험을 갖춘 두 사람이 어떤 호흡을 보여줄지 관심이 쏠린다.\n\n이번 행사에는 신예 그룹부터 글로벌 팬덤을 보유한 인기 아티스트까지 폭넓은 출연진이 참여한다. 현재까지 공개된 명단에는 A2O LITE(에이투오라이트), A2O SOUL(에이투오소울), ALPHA DRIVE ONE(알파드라이브원), AND2BLE(앤더블), CORTIS(코르티스), NCT JNJM(엔시티 제노제민), NEXZ(넥스지), NiziU(니쥬), NMIXX(엔믹스), oftheblue(오브더블루), TUIDE(튜이드), TWS(투어스), WayV(웨이션브이), 나연(TWICE), 아일릿(ILLIT), 에반(EVAN), 유노윤호 등이 포함됐다.\n\n🔗https://enews.imbc.com/M/Detail/528984",
+    "images": [
+     "https://pbs.twimg.com/media/HaH97bWa0AAbxc-.jpg",
+     "https://pbs.twimg.com/media/HaH-EUiakAED5S_.jpg",
+     "https://pbs.twimg.com/media/HaH-FIaaoAAxc0Z.png"
+    ],
+    "permalink": "https://x.com/imbcenews/status/2135267130996306242",
+    "timestamp": "2026-12-22T06:52:10.000Z",
+    "video": false
    }
   },
-  "since_id": "2134937921647984935"
+  "since_id": "2135267130996306242"
  },
  "x_official_votes": {
   "at": "2026-12-22T13:11+09:00",
@@ -6523,6 +6536,13 @@
   "A2OSOUL_STREAM": {
    "id": "2122910820325847040",
    "posts": [
+    {
+     "caption": "투표 3시 59분 마감이에요!\n3시 55분에 골드키위 미리 사두시고, 3시 58분에 투표 시작해주세요",
+     "images": [],
+     "permalink": "https://x.com/A2OSOUL_STREAM/status/2135264378999959954",
+     "timestamp": "2026-12-22T06:41:13.000Z",
+     "tweet_id": "2135264378999959954"
+    },
     {
      "caption": "📢 디어워즈 투표 안내 🍈🥝\n\n여러분!! 내일 디어워즈 투표 마감이 오후 3시까지인 거 다들 알고 계시죠?!\n\n⏰ 오후 2시 50분\n골드 키위 미리 구매해 두기!!\n\n⏰ 오후 2시 58분\n다 같이 와다다다닥 투표 달리기!! 🏃‍♀️💨\n\n마감 직전에 힘을 모아서 최대한 많은 투표를 넣어봅시다!!\n골드 키위 미리 준비해 주시고, 시간 맞춰서 꼭 참여 부탁드려요!!\n\n우리 소울이들 마지막까지 파이팅!! 💗🔥\n마지막까지 투표 놓치지 말기!!",
      "images": [],
@@ -6819,16 +6839,9 @@
      "permalink": "https://x.com/A2OSOUL_STREAM/status/2126231804021731683",
      "timestamp": "2026-11-27T08:29:00.000Z",
      "tweet_id": "2126231804021731683"
-    },
-    {
-     "caption": "🌝DANCING IN THE DARK🕺\n▶️Melon 스밍/다운로드총공 안내🔄\n📆2026.11.27. 15:00-16:00\n(음원점수 반영-스밍40%/다운60%)\n\nhttps://muzip.link/V4DxIT\n(플레이리스트 공유)",
-     "images": [],
-     "permalink": "https://x.com/A2OSOUL_STREAM/status/2126194055377731731",
-     "timestamp": "2026-11-27T05:59:00.000Z",
-     "tweet_id": "2126194055377731731"
     }
    ],
-   "since_id": "2134931483987194177"
+   "since_id": "2135264378999959954"
   }
  },
  "x_support": {
@@ -6836,7 +6849,7 @@
   "since_id": "2135028859917467971"
  },
  "x_tl": {
-  "since_id": "2134931483987194177"
+  "since_id": "2135264378999959954"
  },
  "x_vendor_discover": {
   "at": "2026-12-21T16:11+09:00",
@@ -6911,7 +6924,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-22T15:30+09:00",
+  "at": "2026-12-22T16:00+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
@@ -6936,7 +6949,7 @@
    "id": "2999130457",
    "since_id": "2128657226495865243"
   },
-  "since": "2135261651477909734",
+  "since": "2135269355206390136",
   "twt_my1pick": {
    "id": "1139074639374704641",
    "since_id": "2128414902549364861"
