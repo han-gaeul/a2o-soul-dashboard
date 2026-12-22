@@ -2446,6 +2446,13 @@
    "permalink": "https://x.com/A2O_SOUL/status/2135299320077533251",
    "timestamp": "2026-12-22T09:00:04.000Z"
   },
+  "x:2135301818725097732": {
+   "caption": "A2O SOUL 'Dancing in the Dark' Drone View | 2026 KBS 가요대축제 (Practice Ver.)\n\n🔗 https://youtu.be/G8UQyVa_oYw \n\n#A2O #A2OSOUL #Dancing_in_the_Dark\n#SUPERSTAR #ZalphaPop",
+   "excerpt": "A2O SOUL 'Dancing in the Dark' Drone View | 2026 KBS 가요대축제 (Practice Ver.)\n\n🔗 https://youtu.be/G8UQyVa_oYw \n\n#A2O #A2OSOUL #Dancing_in_the_D",
+   "items": [],
+   "permalink": "https://x.com/A2O_SOUL/status/2135301818725097732",
+   "timestamp": "2026-12-22T09:10:00.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -6254,7 +6261,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2135299320077533251"
+   "since_id": "2135301818725097732"
   }
  },
  "x_fans": {
@@ -6268,7 +6275,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-22T18:03+09:00",
+  "at": "2026-12-22T18:10+09:00",
   "slow_at": "2026-12-22T18:00+09:00",
   "usage_at": "2026-12-22T15:40+09:00"
  },
@@ -6461,14 +6468,16 @@
   "since_id": "2135267130996306242"
  },
  "x_official_votes": {
-  "at": "2026-12-22T18:00+09:00",
+  "at": "2026-12-22T18:10+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 0,
-   "verified": []
+   "read": 1,
+   "verified": [
+    "a2osoulstation:blue"
+   ]
   },
-  "since_id": "2135276599691952211",
+  "since_id": "2135299836694172158",
   "v": 2
  },
  "x_show_photos": {
@@ -7034,7 +7043,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-22T18:00+09:00",
+  "at": "2026-12-22T18:10+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
