@@ -157,6 +157,7 @@
   }
   function show(menu, label, note, save = true) {
     cur = { menu, label, note };
+    if (save) stall.result(menu);
     $("mnNo").textContent = "No. " + String(no).padStart(4, "0");
     $("mnMealT").textContent = t("mn_ticket", { m: t("mn_meal_" + meal) });
     $("mnMenu").textContent = dn(menu);
@@ -211,8 +212,8 @@
     const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
     if (lastAcc) {
       const d = Math.abs(a.x - lastAcc.x) + Math.abs(a.y - lastAcc.y) + Math.abs(a.z - lastAcc.z);
-      const vis = !$("mvVend").hidden && document.body.dataset.mt !== "fan" && document.body.dataset.mt !== "food" && !document.querySelector("dialog[open]");
-      if (d > 28 && vis && Date.now() - shakeAt > 1500) { shakeAt = Date.now(); window.__mnEv && window.__mnEv("act:shake"); pick(); }
+      const vis = $("mvWc").hidden && $("mvRl").hidden && document.body.dataset.mt !== "fan" && document.body.dataset.mt !== "food" && !document.querySelector("dialog[open]");
+      if (d > 28 && vis && Date.now() - shakeAt > 1500) { shakeAt = Date.now(); window.__mnEv && window.__mnEv("act:shake"); $("mvVend").hidden ? stall.any() : pick(); }
     }
     lastAcc = { x: a.x, y: a.y, z: a.z };
   };
@@ -224,6 +225,35 @@
     } else shakeStart();
   }
   if ("DeviceMotionEvent" in window && typeof DeviceMotionEvent.requestPermission !== "function" && matchMedia("(pointer: coarse)").matches) shakeStart();
+  // ---------- 포장마차 (STALL_V1, 12/22): 아무거나 뽑기 = 시간대·날씨·종류 안 따지고 전체 메뉴에서 똑같은 확률로 ----------
+  const BOSS = "chef";  // 사장님 그림: "chef"(지찬이가 그린 캐릭터) · "cat"(고양이만 — 앱 심사 등에서 문제 되면 이걸로)
+  const stall = (() => {
+    const box = $("stBox"), food = $("stFood"), bub = $("stBub"), go = $("stGo");
+    const sp = (e, cls, o) => { const s = document.createElement("span"); s.textContent = e; s.className = cls; for (const [k, v] of Object.entries(o)) s.style.setProperty("--" + k, v); return s; };
+    const say = (x) => { bub.textContent = x; bub.classList.toggle("long", [...x].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e80 ? 2 : 1), 0) > 20); };
+    if (BOSS === "cat") { box.classList.add("cat-only"); $("stBoss").src = "img/moon/cat.webp"; $("stCredit").hidden = true; }
+    $("stSign").classList.toggle("lat", !["ko", "ja", "zh"].includes(LANG));
+    food.replaceChildren(sp("🍜", "idle", { x: 62, y: 192, s: 82, r: "-10deg" }), sp("🍚", "idle", { x: 150, y: 214, s: 72, r: "8deg" }));
+    let busy = false;
+    const result = (menu) => {
+      box.classList.remove("roll"); busy = false; go.disabled = false;
+      food.replaceChildren(sp(EMO[menu] || "🍽️", "got", { x: 88, y: 204, s: 130, r: "-8deg" }), sp("✨", "tw", { x: 28, y: 134, s: 34 }), sp("✨", "tw", { x: 172, y: 152, s: 26 }));
+      say(t("st_how", { f: dn(menu) })); go.textContent = t("st_again");
+      document.body.classList.remove("st-wait");
+    };
+    const any = () => {
+      if (busy) return; busy = true; go.disabled = true; shakeAsk();
+      const seen = new Map();
+      for (const [c, m] of Object.entries(MENU)) for (const x of [...m.both, ...(m.dinner || []), ...(m.night || [])]) if (!seen.has(x) && x !== last) seen.set(x, c);
+      const fin = () => { const [m, c] = rnd([...seen]); last = m; show(m, t("mn_cat_" + c), rnd(t("mn_notes"))); buzz(true); };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fin();
+      box.classList.add("roll"); say(t("st_roll"));
+      food.replaceChildren(...["🍜", "🍕", "🍣", "🌮", "🍗", "🍛"].map((e, i) => sp(e, "spin", { x: 92, y: 206, s: 46, i })));
+      let n = 0; const tk = setInterval(() => { buzz(false); if (++n >= 6) { clearInterval(tk); fin(); } }, 200);
+    };
+    go.onclick = any;
+    return { any, result };
+  })();
   function askMember(mb) {
     const who = mname(mb);
     let menu, c, note;
@@ -455,7 +485,7 @@
     const a = e.target.closest && e.target.closest("a[href]");
     if (a) { try { const u = new URL(a.href, location.href); if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) ev("out:" + outKey(a, u)); } catch (_) { /* 무시 */ } }
     const id = e.target.closest && e.target.closest("button")?.id;  // 먹지찬 기능 누른 기기 수
-    const ACT = { mnSkip: "skip", mnGo: "vend", wcStart: "wc", rlSpin: "roulette", mnSave: "save", mnX: "share_x", pkBtn: "pick", moBtn: "month", fdAdd: "food_add", lgAdd: "tip" };
+    const ACT = { stGo: "any", mnSkip: "skip", mnGo: "vend", wcStart: "wc", rlSpin: "roulette", mnSave: "save", mnX: "share_x", pkBtn: "pick", moBtn: "month", fdAdd: "food_add", lgAdd: "tip" };
     if (id && ACT[id]) ev("act:" + ACT[id]);
   }, true);
   // 많이 보는 탭: 먹지찬 페이지도 하루 한 번 '열었어요' (날짜별 합계만)
@@ -1036,12 +1066,12 @@
   // ---------- 모드: 식권 뽑기 / 메뉴 월드컵 / 룰렛 ----------
   {
     const modes = { vend: "mvVend", wc: "mvWc", rl: "mvRl" };
-    let mode = store.get("mn_mode", "vend"); if (!modes[mode]) mode = "vend";
+    let mode = "";  // 처음엔 다 접혀 있음 — 같은 버튼을 다시 누르면 접힘
     const setMode = (m) => {
-      mode = m; store.set("mn_mode", m);
-      for (const [k, id] of Object.entries(modes)) $(id).hidden = k !== m;
-      document.querySelectorAll("#mnMode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === m));
-      if (m === "rl") drawWheel(rlRot);
+      mode = m === mode ? "" : m;
+      for (const [k, id] of Object.entries(modes)) $(id).hidden = k !== mode;
+      document.querySelectorAll("#mnMode button").forEach((b) => b.setAttribute("aria-expanded", b.dataset.mode === mode));
+      if (mode === "rl") drawWheel(rlRot);
     };
     document.querySelectorAll("#mnMode button").forEach((b) => { b.onclick = () => setMode(b.dataset.mode); });
     const uniq = (cats) => { const seen = new Set(), out = []; for (const [x, c] of pool(cats).sort(() => Math.random() - .5)) if (!seen.has(x)) { seen.add(x); out.push([x, c]); } return out; };
@@ -1120,7 +1150,6 @@
       requestAnimationFrame(step);
     };
     rlRender();
-    setMode(mode);
   }
 
   // ---------- 지찬이·멤버들 메뉴 기록 (menu-log.json + 운영자가 확인한 팬 제보) ----------
