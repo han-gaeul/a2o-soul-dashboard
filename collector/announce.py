@@ -91,12 +91,24 @@ def run(media, store, today, kst_of, extract=None, limit=15):
         posted = kst_of(m.get("timestamp"))
         try:
             items = extract(m["caption"], posted, today)
+            # 일정·투표 후보인데 본문에 날짜가 없으면 첨부 사진 글자(OCR, 무료)를 읽어 다시 뽑기 — 기간이 사진에만 있는 공지
+            imgs = [u for u in (m.get("images") or []) if isinstance(u, str)][:4]
+            if imgs and items and "[이미지]" not in m["caption"] and not any(
+                    i.get(k) for i in items for k in ("date", "start", "end", "end_date")):
+                import ocr
+                txt = ocr.read_images(imgs)
+                if txt:
+                    m = {**m, "caption": f"{m['caption']}\n\n[이미지]\n{txt}"}
+                    items = extract(m["caption"], posted, today)
+                    print(f"[OCR] {m.get('permalink')} — 날짜가 없어 사진 글자 {len(txt.splitlines())}줄 읽음")
         except Exception as e:  # noqa: BLE001
             print(f"[공지] {m['id']} 추출 실패: {type(e).__name__} {e}")
             continue
         processed[m["id"]] = {"timestamp": m.get("timestamp"), "permalink": m.get("permalink"),
-                              "excerpt": (m.get("caption") or "")[:140], "caption": (m.get("caption") or "")[:1500],
+                              "excerpt": (m.get("caption") or "")[:140], "caption": (m.get("caption") or "")[:2500],
                               "items": [i for i in items if i["title"]]}
+        if imgs:
+            processed[m["id"]]["images"] = imgs  # 점검 때 원문 사진 확인용 (X가 이미 준 주소만 — 추가 요청 없음)
         print(f"[공지] {m['id']} {posted} 항목 {len(items)}개: " + ", ".join(i["title"] for i in items))
     for m in media:  # 캡션 없는 게시물도 처리한 걸로 기록해 매번 다시 보지 않게
         processed.setdefault(m["id"], {"timestamp": m.get("timestamp"), "permalink": m.get("permalink"), "excerpt": "", "items": []})
