@@ -305,9 +305,11 @@ if ("serviceWorker" in navigator) {
   // 공유 링크: #member/MOON → 멤버 탭, #ep/날짜/방송 → 영상 탭, #cmp/날짜/방송/A/B → 직캠 탭
   const ROUTE_TAB = { member: "members", pc: "members", supports: "cheer", ep: "videos", cmp: "videos", fancams: "videos", shops: "cheer", post: "community", vote: "cheer", collab: "cheer", mv: "videos", radio: "cheer", shows: "cheer" };  // 직캠 탭은 영상 탭으로 합침
   const route = () => decodeURIComponent(location.hash.slice(1)).split("/");
+  let noticeSeen = () => {};  // 공지 글이 있으면 아래에서 채움
   function showTab() {
     const [head] = route();
     const cur = tabs.includes(head) ? head : ROUTE_TAB[head] || "overview";
+    if (cur === "notice") noticeSeen();
     document.querySelectorAll("[data-tab]").forEach((s) => (s.hidden = s.dataset.tab !== cur));
     document.body.dataset.cur = cur;
     document.querySelectorAll("#tabbar a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === `#${cur}` || !!(a.dataset.more && a.dataset.more.split(",").includes(cur))));
@@ -1938,7 +1940,10 @@ if ("serviceWorker" in navigator) {
   if (nposts.length) {
     let kind = "";
     const kinds = ["prerec", "place", "notice", "release", "schedule"].filter((k) => nposts.some((x) => x.kind === k));
-    const fresh = nposts.filter((x) => ageHours(kstDate(x.at).toISOString()) <= 24).length;
+    // NOTICE_DOT_V2 (12/22): 24시간 안에 올라온 공지 중 아직 안 본 것만 셈 — 공지 탭을 열면 본 것으로 (이 기기에만)
+    const seenAt = pref.get("noticeSeen", ""), newest = nposts.map((x) => x.at).sort().pop();
+    const fresh = nposts.filter((x) => x.at > seenAt && ageHours(kstDate(x.at).toISOString()) <= 24).length;
+    noticeSeen = () => { pref.set("noticeSeen", newest); document.querySelectorAll("#noticeTab .tab-dot, #tabMore .tab-dot, #moreDlg .tab-dot").forEach((x) => x.remove()); };
     if (fresh) $("noticeTab").append(el("span", { class: "tab-dot", "aria-label": t("notice_new", { n: fresh }) }, String(fresh)));
     let draw = () => {
       $("noticeKinds").replaceChildren(...["", ...kinds].map((k) => {
@@ -4536,7 +4541,7 @@ if ("serviceWorker" in navigator) {
     const item = (ico, label, fn) => { const b = el("button", { type: "button", class: "more-item" }, el("span", { class: "mi-ico" }, ico), el("span", {}, label)); b.onclick = fn; return b; };
     // 설정 줄: 아이콘 · 이름 · (오른쪽 값) ›
     const row = (ico, label, fn, val) => { const b = el("button", { type: "button", class: "more-row" }, el("span", { class: "mi-ico" }, ico), el("span", { class: "mr-l" }, label), val ? el("span", { class: "mr-v" }, val) : null, el("span", { class: "mr-go", "aria-hidden": "true" }, "›")); b.onclick = fn; return b; };
-    const fresh = $("noticeTab").querySelector(".tab-dot");
+    const fresh = $("noticeTab").querySelector(".tab-dot"), freshNow = () => $("noticeTab").querySelector(".tab-dot");
     const langs = () => $("moreList").replaceChildren(el("div", { class: "more-rows" }, ...LANGS.map((l) => row(l === LANG ? "✓" : "", window.I18N[l].lang, () => {
       try { localStorage.setItem("lang", l); } catch (_) { /* 무시 */ }
       location.reload();
@@ -4580,10 +4585,11 @@ if ("serviceWorker" in navigator) {
         el("div", { class: "sync-box" }, ...body, msg));
     };
     // 메뉴(아래 탭바에 없는 화면) 3칸 + 설정·기타 줄 목록
+    const noticeItem = () => { const b = item("📢", t("tab.notice"), () => go("notice")), d = freshNow(); if (d) b.append(d.cloneNode(true)); return b; };  // 더보기 숫자가 어디서 온 건지
     const home = () => $("moreList").replaceChildren(
       el("h3", { class: "more-h" }, t("more_h_menu")),
       el("div", { class: "more-grid" },
-        item("📢", t("tab.notice"), () => go("notice")),
+        noticeItem(),
         item("🔰", t("tab.guide"), () => go("guide")),
         item("🎮", t("tab.play"), () => go("play")),
         item("🆕", t("tab.news"), () => go("news"))),  // 투표·콜라보(응원 탭)·MV(영상 탭)는 아래 탭에 있어서 뺌
