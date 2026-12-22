@@ -119,7 +119,6 @@
   .mn .map i { font-style: normal; }
   .mn .share { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .mn .share button { font: inherit; font-weight: 700; padding: 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
-  .mn .share #mnX { background: #000; color: #fff; border-color: #000; }
   .mn .msg { margin: -8px 0 0; font-size: 13px; color: var(--muted); min-height: 1.2em; text-align: center; }
   .mn .ask { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
   .mn .ask button { font: inherit; text-align: left; background: var(--card); color: var(--text); border: 1px dashed var(--line); border-radius: 10px; padding: 9px 11px; cursor: pointer; min-width: 0; }
@@ -294,6 +293,11 @@
   .mn .st-sim button { font: inherit; font-size: 12px; font-weight: 700; line-height: 1.25; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 10px 4px; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; overflow-wrap: anywhere; word-break: keep-all; }
   .st-sim i { font-style: normal; font-size: 30px; line-height: 1.1; }
   .st-out { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; } .st-out[hidden] { display: none; }
+  /* SLIM_V1 (12/22): 지인 피드백으로 기능 줄이기 — 숨기기만 함. 되살리려면 그 요소에서 slim 클래스만 빼면 됨 (최근 3일 빼기는 menu.js skip도) */
+  .slim { display: none !important; }
+  .mn .modes.one, .mn .share.one { grid-template-columns: 1fr; }
+  .mn .mo-link { display: block; width: auto; margin: 8px 0 0 auto; padding: 4px 0; border: 0; background: none; color: var(--muted); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 960px) { .mn-row3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
   /* WINTER_V1: 겨울 꾸미기 — 눈 쌓인 지붕·트리/붕어빵·눈오리·눈송이 */
   .w-snow { left: 0; top: 0; width: 100%; z-index: 3; }
   .w-left.xmas { left: calc(var(--u) * 8); bottom: calc(var(--u) * 88); width: calc(var(--u) * 80); z-index: 3; } .w-left.winter { left: calc(var(--u) * 4); bottom: calc(var(--u) * 86); width: calc(var(--u) * 92); z-index: 3; }
@@ -319,7 +323,7 @@
   .mn .machine .slot { display: none; } .mn .ticket { margin-top: 0; }
   .mn { grid-template-columns: minmax(0, 1fr); } .ticket .menu { overflow-wrap: anywhere; } .ticket .menu:lang(en) { font-size: clamp(26px, 8vw, 46px); }
   .mn #mnCtx { margin: 0; }
-  @media (max-width: 959px) { body.st-wait .mn-res { display: none; } }
+  @media (max-width: 959px) { body.st-wait .mn-res { display: none; } .mn .ticket { display: none; } }  /* 폰: 뽑은 메뉴가 포차 그림에 크게 나와서 식권은 안 보임 (공유 이미지에는 들어감) */
   @media (min-width: 960px) { .mn-ctl { grid-template-rows: auto auto auto; } .mn > header.sr { display: block !important; } #mvVend:not([hidden]), #mvWc:not([hidden]) { min-height: 0; } }
 </style>
 </head>
@@ -355,10 +359,10 @@
     <div class="st-more-h"><b data-mn="st_sim">비슷한 메뉴</b><button type="button" class="st-ban" id="stBan" data-mn="st_ban">이 메뉴는 빼기</button></div>
     <div class="st-sim" id="stSim"></div>
   </section>
-  <div class="seg three modes" id="mnMode">
+  <div class="seg three modes one" id="mnMode">
     <button type="button" data-mode="vend" aria-expanded="false" data-mn="st_pick">🎛 골라서 뽑기</button>
-    <button type="button" data-mode="wc" aria-expanded="false" data-mn="st_wc">🏆 월드컵</button>
-    <button type="button" data-mode="rl" aria-expanded="false" data-mn="st_rl">🎡 룰렛</button>
+    <button type="button" class="slim" data-mode="wc" aria-expanded="false" data-mn="st_wc">🏆 월드컵</button>
+    <button type="button" class="slim" data-mode="rl" aria-expanded="false" data-mn="st_rl">🎡 룰렛</button>
   </div>
 
   <section class="card machine" id="mvVend" hidden>
@@ -379,7 +383,7 @@
       <div class="lbl" data-mn="mn_theme">이런 거</div>
       <div class="chips" id="mnTags"></div>
     </div>
-    <div class="chips mn-opts"><button type="button" id="mnSkip" aria-pressed="false" data-mn="mn_skip">🙅 최근 3일 뽑은 메뉴 빼기</button></div>
+    <div class="chips mn-opts slim"><button type="button" id="mnSkip" aria-pressed="false" data-mn="mn_skip">🙅 최근 3일 뽑은 메뉴 빼기</button></div>
     <div class="st-out" id="stOut" hidden><span class="muted" data-mn="st_out">뺀 메뉴 (누르면 다시 나와요)</span><span class="chips" id="stOutL"></span></div>
     <button type="button" class="go" id="mnGo" data-mn="mn_go">식권 뽑기</button>
     <p class="muted mn-shake" id="mnShake" hidden data-mn="mn_shake">📳 폰을 흔들어도 뽑혀요</p>
@@ -415,9 +419,9 @@
     <div class="note" id="mnNote"></div>
   </article>
   <a class="map" id="mnMap" href="#" target="_blank" rel="noopener"><i aria-hidden="true">📍</i> <span data-mn="mn_map">근처에서 찾기</span></a>
-  <div class="share">
-    <button type="button" id="mnSave" data-mn="mn_save">이미지 저장</button>
-    <button type="button" id="mnX" data-mn="mn_x">𝕏에 올리기</button>
+  <div class="share one">
+    <button type="button" class="slim" id="mnSave" data-mn="mn_save">이미지 저장</button>
+    <button type="button" id="mnX" data-mn="st_share">📤 공유하기</button>
   </div>
   <button type="button" class="pk-btn" id="pkBtn" data-mn="pk_btn">🙋 지찬이한테 이거 추천</button>
   <p class="msg" id="mnMsg" role="status"></p>
@@ -428,7 +432,7 @@
     <div class="lbl" data-mn="pk_title">오늘 팬들이 추천한 메뉴</div>
     <ol class="pk-list" id="pkList"></ol>
     <p class="fd-msg" id="pkMsg" data-mn="fd_loading">불러오는 중…</p>
-    <button type="button" class="fd-more" id="moBtn" data-mn="mo_btn">📊 월간 결산</button>
+    <button type="button" class="fd-more mo-link" id="moBtn" data-mn="mo_btn">📊 월간 결산</button>
     <div class="mo" id="moBox" hidden>
       <div class="seg two" id="moSeg"><button type="button" data-o="0" aria-pressed="true" data-mn="mo_this">이번 달</button><button type="button" data-o="1" aria-pressed="false" data-mn="mo_last">지난 달</button></div>
       <p class="mo-t" id="moT"></p>
@@ -437,7 +441,7 @@
       <div class="share" id="moShare"><button type="button" id="moSave" data-mn="mo_save">이미지 저장</button><button type="button" id="moX" data-mn="mo_share">𝕏 공유</button></div>
     </div>
   </section>
-  <section>
+  <section class="slim">
     <div class="lbl" data-mn="mn_ask">멤버한테 물어보기</div>
     <div class="ask" id="mnAsk"></div>
   </section>

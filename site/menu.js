@@ -118,7 +118,7 @@
     * (HOT() && COOL.has(x) ? 3 : 1)
     * (meal === "night" && (MENU[c].night || []).includes(x) ? 3 : 1);
   // 최근 3일 뽑은 메뉴 빼기 (켰을 때만, 다 빠지면 그냥 전체에서)
-  let skip = store.get("mn_skip", false);
+  let skip = false;  // SLIM_V1: 최근 3일 빼기 버튼을 숨겨서 늘 끔 (되살리면 store.get("mn_skip", false))
   const recent = () => {
     if (!skip) return new Set();
     const now = Date.now(), y = new Date().getFullYear();
@@ -203,6 +203,7 @@
   function pick() {
     const p = pool(cat === "any" ? Object.keys(MENU) : [cat]);
     const go = $("mnGo"); if (go.disabled) return; go.disabled = true;
+    if (matchMedia("(max-width: 959px)").matches) $("stBox").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });  // 폰: 결과는 포차 그림에 나옴
     shakeAsk();
     const finish = () => {
       const [m, c] = rnd(p); last = m;
