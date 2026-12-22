@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f0ff">
+<title>앱 테스터 · SOUL Tracker</title>
+<meta name="description" content="SOUL Tracker·문식당 앱 테스터 참여 안내 (iPhone·Android)">
+<meta property="og:title" content="📱 SOUL Tracker · 문식당 앱 테스터">
+<meta property="og:description" content="iPhone · Android — Unofficial A2O SOUL fan apps">
+<meta property="og:image" content="https://a2osoul-tracker.com/icons/icon-512.png">
+<link rel="canonical" href="https://a2osoul-tracker.com/app">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+  /* APP_PAGE_V1 (12/22): 트위터 소개에 거는 앱 테스터 안내 — 링크를 바꿀 땐 아래 APPS만 고치면 됨 */
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f0ff; color: #16161d; font: 16px/1.55 "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 520px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 40px; display: grid; gap: 14px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; } .top a { color: #6b6b7b; text-decoration: none; }
+  select { font: inherit; font-size: 14px; padding: 6px 8px; border-radius: 10px; border: 1px solid #ddd1fb; background: #fff; color: inherit; }
+  h1 { font-size: 24px; line-height: 1.3; margin: 4px 0 0; } .sub { margin: 0; color: #6b6b7b; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #e8e0ff; border-radius: 14px; padding: 4px; }
+  .seg button { font: inherit; font-weight: 700; padding: 10px; border: 0; border-radius: 11px; background: none; color: #6b6b7b; cursor: pointer; } .seg button[aria-pressed="true"] { background: #fff; color: #16161d; }
+  .card { background: #fff; border: 1px solid #ddd1fb; border-radius: 20px; padding: 16px; display: grid; gap: 12px; }
+  .hd { display: flex; gap: 12px; align-items: center; } .hd img { width: 56px; height: 56px; border-radius: 13px; } .hd b { display: block; font-size: 18px; } .hd span { font-size: 14px; color: #6b6b7b; }
+  .st { display: grid; grid-template-columns: 26px 1fr; gap: 8px 10px; align-items: center; }
+  .st i { font-style: normal; font-weight: 800; font-size: 13px; width: 26px; height: 26px; border-radius: 50%; background: #e8e0ff; color: #5534d6; display: grid; place-items: center; }
+  .st a { display: block; text-align: center; text-decoration: none; font-weight: 700; padding: 12px; border-radius: 13px; background: #6c4cf5; color: #fff; } .st a.sub2 { background: #fff; color: #5534d6; border: 1px solid #c9b8fa; }
+  .tip { margin: 0; font-size: 14px; color: #6b6b7b; } .ft { text-align: center; font-size: 12px; color: #6b6b7b; margin: 6px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="./">← SOUL Tracker</a><select id="lg" aria-label="Language"></select></div>
+  <div><h1 id="h"></h1><p class="sub" id="s"></p></div>
+  <div class="seg" id="os"><button type="button" data-os="ios">🍎 iPhone</button><button type="button" data-os="and">🤖 Android</button></div>
+  <p class="tip" id="tip"></p>
+  <div id="list" style="display:grid;gap:14px"></div>
+  <p class="ft" id="ft"></p>
+</main>
+<script>
+(() => {
+  const APPS = [
+    { n: "SOUL Tracker", d: "d1", ic: "icons/icon-192.png", tf: "r3zK7gSf", g: "a2osoul-tracker-testers", p: "com.a2osoultracker.tracker" },
+    { n: "문식당 MoonSikdang", d: "d2", ic: "icons/mn-192.png", tf: "38sFVAua", g: "a2osoul-moonsikdang-testers", p: "com.a2osoultracker.moonsikdang" },
+  ];
+  const NM = { ko: "한국어", en: "English", ja: "日本語", zh: "中文", es: "Español", id: "Indonesia", th: "ไทย", pt: "Português", fil: "Filipino", vi: "Tiếng Việt" };
+  const T = {
+    ko: { h: "📱 앱 테스터를 모집해요", s: "정식 출시 전에 먼저 써 보고 의견을 들려주세요", d1: "음방 · 투표 · 스밍 · 새 영상 소식", d2: "오늘 뭐 먹지? 메뉴 뽑기", i1: "TestFlight 설치", i2: "앱 받기", ti: "TestFlight는 Apple의 무료 테스트 앱이에요. 이미 있으면 2번만 누르세요.", a1: "그룹 참여", a2: "테스터 되기", ta: "Google 계정으로 로그인한 뒤 순서대로 눌러 주세요. 2번까지 하면 그 화면에서 앱을 받을 수 있어요.", f: "비공식 팬메이드 앱이에요" },
+    en: { h: "📱 App testers wanted", s: "Try the apps before launch and tell us what you think", d1: "Music shows · votes · streaming · new videos", d2: "What should I eat today? Menu picker", i1: "Install TestFlight", i2: "Get the app", ti: "TestFlight is Apple's free testing app. Already have it? Just tap 2.", a1: "Join the group", a2: "Become a tester", ta: "Sign in to your Google account, then tap in order. After step 2 you can download the app from that page.", f: "Unofficial fan-made apps" },
+    ja: { h: "📱 アプリのテスター募集", s: "公開前に使って、感想を聞かせてください", d1: "音楽番組 · 投票 · ストリーミング · 新着動画", d2: "今日なに食べる？メニュー選び", i1: "TestFlightをインストール", i2: "アプリを入手", ti: "TestFlightはAppleの無料テストアプリです。すでにある方は2だけ押してください。", a1: "グループに参加", a2: "テスターになる", ta: "Googleアカウントにログインしてから順番に押してください。2まで終わると、その画面からアプリをダウンロードできます。", f: "非公式のファンメイドアプリです" },
+    zh: { h: "📱 招募 App 测试员", s: "在正式上线前抢先体验，告诉我们你的想法", d1: "音乐节目 · 投票 · 刷音源 · 新视频", d2: "今天吃什么？抽菜单", i1: "安装 TestFlight", i2: "获取 App", ti: "TestFlight 是 Apple 的免费测试应用。已经安装的话，直接点 2。", a1: "加入群组", a2: "成为测试员", ta: "请先登录 Google 账号，再按顺序点击。完成第 2 步后，可在该页面下载 App。", f: "非官方粉丝自制 App" },
+    es: { h: "📱 Buscamos testers", s: "Prueba las apps antes del lanzamiento y cuéntanos qué te parecen", d1: "Programas musicales · votos · streaming · videos nuevos", d2: "¿Qué como hoy? Elige un menú", i1: "Instalar TestFlight", i2: "Obtener la app", ti: "TestFlight es la app gratuita de pruebas de Apple. Si ya la tienes, toca solo el 2.", a1: "Unirse al grupo", a2: "Ser tester", ta: "Inicia sesión en tu cuenta de Google y toca en orden. Tras el paso 2 podrás descargar la app desde esa página.", f: "Apps no oficiales hechas por fans" },
+    id: { h: "📱 Dicari penguji aplikasi", s: "Coba aplikasinya sebelum rilis dan beri tahu pendapatmu", d1: "Acara musik · voting · streaming · video baru", d2: "Makan apa hari ini? Pilih menu", i1: "Instal TestFlight", i2: "Dapatkan aplikasi", ti: "TestFlight adalah aplikasi uji gratis dari Apple. Sudah punya? Langsung ketuk nomor 2.", a1: "Gabung grup", a2: "Jadi penguji", ta: "Masuk ke akun Google, lalu ketuk sesuai urutan. Setelah langkah 2, aplikasi bisa diunduh dari halaman itu.", f: "Aplikasi tidak resmi buatan fans" },
+    th: { h: "📱 รับสมัครผู้ทดสอบแอป", s: "ลองใช้ก่อนเปิดตัวแล้วบอกความเห็นกับเรา", d1: "รายการเพลง · โหวต · สตรีม · วิดีโอใหม่", d2: "วันนี้กินอะไรดี? สุ่มเมนู", i1: "ติดตั้ง TestFlight", i2: "รับแอป", ti: "TestFlight เป็นแอปทดสอบฟรีของ Apple ถ้ามีแล้วกดข้อ 2 ได้เลย", a1: "เข้าร่วมกลุ่ม", a2: "เป็นผู้ทดสอบ", ta: "ล็อกอินบัญชี Google แล้วกดตามลำดับ หลังทำข้อ 2 จะดาวน์โหลดแอปได้จากหน้านั้น", f: "แอปไม่เป็นทางการที่แฟนคลับทำ" },
+    pt: { h: "📱 Procuramos testadores", s: "Teste os apps antes do lançamento e conte o que achou", d1: "Programas musicais · votações · streaming · vídeos novos", d2: "O que comer hoje? Sorteio de cardápio", i1: "Instalar o TestFlight", i2: "Baixar o app", ti: "O TestFlight é o app gratuito de testes da Apple. Já tem? Toque só no 2.", a1: "Entrar no grupo", a2: "Ser testador", ta: "Entre na sua conta Google e toque na ordem. Depois do passo 2, o app pode ser baixado nessa página.", f: "Apps não oficiais feitos por fãs" },
+    fil: { h: "📱 Naghahanap ng app testers", s: "Subukan ang apps bago ang launch at sabihin ang opinyon mo", d1: "Music shows · voting · streaming · bagong videos", d2: "Ano ang kakainin ngayon? Menu picker", i1: "I-install ang TestFlight", i2: "Kunin ang app", ti: "Libreng testing app ng Apple ang TestFlight. Kung mayroon ka na, 2 na lang ang pindutin.", a1: "Sumali sa grupo", a2: "Maging tester", ta: "Mag-sign in sa Google account, saka pindutin ayon sa pagkakasunod. Pagkatapos ng step 2, mada-download ang app sa page na iyon.", f: "Unofficial na apps na gawa ng fan" },
+    vi: { h: "📱 Tuyển người thử ứng dụng", s: "Dùng thử trước khi ra mắt và cho chúng mình biết ý kiến nhé", d1: "Show âm nhạc · bình chọn · streaming · video mới", d2: "Hôm nay ăn gì? Chọn món ngẫu nhiên", i1: "Cài TestFlight", i2: "Tải ứng dụng", ti: "TestFlight là ứng dụng thử nghiệm miễn phí của Apple. Có rồi thì chỉ cần nhấn số 2.", a1: "Tham gia nhóm", a2: "Trở thành người thử nghiệm", ta: "Đăng nhập tài khoản Google rồi nhấn theo thứ tự. Sau bước 2, bạn có thể tải ứng dụng ngay tại trang đó.", f: "Ứng dụng không chính thức do fan làm" },
+  };
+  const $ = (id) => document.getElementById(id);
+  const norm = (l) => { l = String(l || "").toLowerCase().split("-")[0]; return l === "tl" ? "fil" : l === "in" ? "id" : T[l] ? l : ""; };
+  let saved = ""; try { saved = localStorage.getItem("lang") || ""; } catch (_) { /* 무시 */ }
+  let L = norm(new URLSearchParams(location.search).get("lang")) || norm(saved) || norm(navigator.language) || "en";
+  let os = /android/i.test(navigator.userAgent) ? "and" : "ios";
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+  const link = (x, u, c) => { const a = el("a", c, x); a.href = u; a.target = "_blank"; a.rel = "noopener"; return a; };
+  const draw = () => {
+    const t = T[L]; document.documentElement.lang = L;
+    $("h").textContent = t.h; $("s").textContent = t.s; $("ft").textContent = t.f; $("tip").textContent = os === "ios" ? t.ti : t.ta;
+    document.querySelectorAll("#os button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.os === os));
+    $("list").replaceChildren(...APPS.map((a) => {
+      const c = el("section", "card"), h = el("div", "hd"), im = el("img"), tx = el("div"), s = el("div", "st"); im.src = a.ic; im.alt = "";
+      tx.append(el("b", "", a.n), el("span", "", t[a.d])); h.append(im, tx);
+      const b = os === "ios" ? [link(t.i1, "https://apps.apple.com/app/testflight/id899247664", "sub2"), link(t.i2, "https://testflight.apple.com/join/" + a.tf)]
+        : [link(t.a1, "https://groups.google.com/g/" + a.g, "sub2"), link(t.a2, "https://play.google.com/apps/testing/" + a.p)];
+      b.forEach((x, i) => s.append(el("i", "", String(i + 1)), x)); c.append(h, s); return c;
+    }));
+  };
+  for (const [k, v] of Object.entries(NM)) { const o = el("option", "", v); o.value = k; $("lg").append(o); }
+  $("lg").value = L; $("lg").onchange = () => { L = $("lg").value; draw(); };
+  document.querySelectorAll("#os button").forEach((b) => { b.onclick = () => { os = b.dataset.os; draw(); }; });
+  draw();
+})();
+</script>
+</body>
+</html>
