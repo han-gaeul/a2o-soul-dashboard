@@ -380,7 +380,7 @@ def candidates(dash, site, now):
             wk = None
         if wk and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / wk["card"]).exists():
             out.append((f"wk|{wk['to']}", "notice", "weekly", {**wk, "url": site, "auto": True, "draft_only": True}))
-    # 한터 일간 앨범 차트 — 크게 오른 날만 (30위 안·하루 500장 이상), 카드가 만들어진 뒤 자동 (링크 없음, 알림 없음)
+    # 한터 일간 앨범 차트 — 크게 오른 날만 (sales.HANTEO_TOP위 안·하루 500장 이상), 카드가 만들어진 뒤 자동 (링크 없음, 알림 없음)
     try:
         import sales as _sl
         hth = _sl.hanteo_highlight()
@@ -395,6 +395,12 @@ def candidates(dash, site, now):
         ch = None
     if ch and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / ch["card"]).exists():
         out.append((f"cc|{ch['week']}", "notice", "circle", {**ch, "url": site + "#cheer", "auto": True, "draft_only": True}))
+    try:  # 한터 주간 — 월요일에 나온 지난주 순위가 sales.HANTEO_TOP위 안이면 한 번 (HANTEO_TOP_V1)
+        htw = _sl.hanteo_weekly_highlight()
+    except Exception:  # noqa: BLE001
+        htw = None
+    if htw and (Path(__file__).resolve().parent.parent / "site" / "img" / "tw" / htw["card"]).exists():
+        out.append((f"htw|{htw['date']}", "notice", "hanteo", {**htw, "url": site + "#cheer", "auto": True, "draft_only": True}))
     try:  # 한터 월간 — 지난달 차트가 나온 달에 한 번
         htm = _sl.hanteo_monthly_highlight()
     except Exception:  # noqa: BLE001
@@ -716,6 +722,13 @@ def tweet_text(kind, data):
             line = f"💿 {data['album']} 한터차트 월간 앨범 {data['rank']}위 ({int(d_[5:7])}월)"
             if data.get("sales", 0) >= 500:
                 line += f"\n{int(d_[5:7])}월 한 달 {data['sales']:,}장 판매"
+        elif data.get("term") == "weekly":
+            e_ = data["end"]
+            line = f"💿 {data['album']} 한터차트 주간 앨범 {data['rank']}위 ({int(d_[5:7])}/{int(d_[8:10])}~{int(e_[5:7])}/{int(e_[8:10])} 집계)"
+            if data.get("sales"):
+                line += f"\n한 주 {data['sales']:,}장"
+                if data.get("prev", 0) > data["rank"]:
+                    line += f" · 전주 {data['prev']}위에서 {data['prev'] - data['rank']}계단 상승"
         else:
             line = f"💿 {data['album']} 한터차트 일간 앨범 {data['rank']}위 ({int(d_[5:7])}/{int(d_[8:10])} 집계)"
             if data.get("sales", 0) >= 500:

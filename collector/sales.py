@@ -326,8 +326,28 @@ def hanteo_monthly_highlight():
             "card": f"hanteo_m_{k}.jpg"}
 
 
+HANTEO_TOP = 15  # HANTEO_TOP_V1 (12/22): 한터 일간·주간 앨범 이 순위 안이면 트윗 (일간은 30위였는데 22위까지 올라가서 좁힘)
+
+
+def hanteo_weekly_highlight():
+    """한터 주간 앨범 차트 — 월요일에 나온 지난주 순위가 HANTEO_TOP위 안이면 한 번 트윗 (발표한 그 주 목요일까지)
+    12/14~20(6위)은 직접 올려서 12/21 주부터"""
+    d = load()
+    _, hw_ = resolve_hanteo(d.get("hanteo_chart") or {})
+    if not hw_:
+        return None
+    k = max(hw_)
+    v = hw_[k]
+    end = datetime.strptime(v["end"], "%Y-%m-%d").date()
+    if k < "2026-12-21" or not v.get("rank") or v["rank"] > HANTEO_TOP or not 1 <= (datetime.now(KST).date() - end).days <= 4:
+        return None
+    prev = hw_.get((datetime.strptime(k, "%Y-%m-%d") - timedelta(days=7)).strftime("%Y-%m-%d")) or {}
+    return {"term": "weekly", "date": k, "end": v["end"], "rank": v["rank"], "prev": prev.get("rank") or 0, "sales": v.get("sales") or 0,
+            "album": d.get("album") or ALBUM, "card": f"hanteo_w_{k}.jpg"}
+
+
 def hanteo_highlight():
-    """한터 일간 앨범 차트 — 크게 오른 날만 트윗 (30위 안 또는 하루 500장 이상, 초동 주 이후). 아니면 None"""
+    """한터 일간 앨범 차트 — 크게 오른 날만 트윗 (HANTEO_TOP위 안 또는 하루 500장 이상, 초동 주 이후). 아니면 None"""
     d = load()
     hd_, _ = resolve_hanteo(d.get("hanteo_chart") or {})
     first_end = (RELEASE + timedelta(days=6)).isoformat()
@@ -336,7 +356,7 @@ def hanteo_highlight():
         return None
     k = ks[-1]
     v = hd_[k]
-    if not (v["rank"] <= 30 or (v.get("sales") or 0) >= 500):
+    if not (v["rank"] <= HANTEO_TOP or (v.get("sales") or 0) >= 500):
         return None
     return {"term": "daily", "date": k, "rank": v["rank"], "sales": v.get("sales") or 0, "album": d.get("album") or ALBUM, "card": f"hanteo_{k}.jpg"}
 

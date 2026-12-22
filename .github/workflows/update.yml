@@ -146,7 +146,7 @@ jobs:
             python tools/make_spotify_card.py  # Spotify 곡별 하루 재생 카드 (크게 오른 날 트윗에)
             python tools/make_weekly_card.py   # 주간 요약 카드 (일요일 20시 이후 한 번)
             python tools/make_og.py            # 링크 미리보기 이미지 (멤버·주제 페이지, 내용 바뀐 것만)
-            python tools/make_hanteo_card.py   # 한터 일간 카드 (30위 안·500장 이상인 날)
+            python tools/make_hanteo_card.py   # 한터 일간·주간·월간 카드 (15위 안)
             python tools/make_xhs.py           # 小红书(샤오홍슈) 중국어 카드·글 (이번 주 일정 · 판매량) → tweet.html 📕 탭
             if [ "$(python tools/make_tw_cards.py --check)" = "1" ]; then python tools/make_tw_cards.py; fi  # 생일·MV 돌파 카드: 프로필 사진·카드 디자인 바뀌면 다시
           fi
