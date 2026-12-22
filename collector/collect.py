@@ -224,7 +224,8 @@ def load_fan_files(cfg):
     howto = read_yml("howto.yml")
     keep = ("show", "when", "pre", "live", "prevote", "note", "url")
     cfg["howto"] = {"checked": str(howto.get("checked") or ""),
-                    "voting": [{k: str(v[k]) for k in keep if v.get(k)} for v in howto.get("voting") or [] if v.get("show")],
+                    "voting": [{**{k: str(v[k]) for k in keep if v.get(k)}, **({"no_air": [str(x) for x in v["no_air"]]} if v.get("no_air") else {})}
+                               for v in howto.get("voting") or [] if v.get("show")],
                     "streaming": [{"title": str(s["title"]), "steps": [str(x) for x in s.get("steps") or []],
                                    **({"global": True} if s.get("global") else {})}
                                   for s in howto.get("streaming") or [] if s.get("title")],

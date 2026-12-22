@@ -1187,15 +1187,21 @@ if ("serviceWorker" in navigator) {
       const open = votes.filter((x) => { const e = +kstDate(x.end.includes(" ") ? x.end : `${x.end} 23:59`);
         return `${x.show} ${x.title}`.includes(show) && !/애프터|after/i.test(x.title) && Date.now() < e && e <= airAt && e > airAt - 6 * 864e5; });
       const state = date < todayKst ? "past" : date === todayKst ? "today" : "next";
-      return { d, date, time, show, v, live, on, nom, open, state };
+      const off = (v.no_air || []).includes(date);  // 결방 (howto.yml no_air)
+      return { d, date, time, show, v, live, on, nom, open: off ? [] : open, state, off };
     }).filter(Boolean).sort((a, b) => a.d - b.d);
-    if (rows.length) {
+    // OFFAIR_V1 (12/22): 활동기에만 보임 — 이번 주·다음 주에 매주 하는 음방(결방 빼고) 출연이 있거나, 1위 후보·열린 음방 투표가 있을 때. 연말 특집만 있으면 숨김
+    const active = rows.some((r) => (r.on && !r.off) || r.nom || r.open.length)
+      || (data.events || []).some((e) => e.type === "음방" && e.date > ymd(6) && e.date <= ymd(13) && (data.howto?.voting || []).some((v) => String(e.title).includes(v.show) && !(v.no_air || []).includes(e.date)));
+    if (rows.length && active) {
       // 접어 두기 (투표 칸이 너무 길어서) — 제목 줄에 오늘 음방만 보여 줌
       const td = rows.find((r) => r.state === "today");
       const box = el("details", { class: "wk" },
         el("summary", { class: "wk-head" }, el("b", {}, t("wk_title")), el("span", { class: "muted small" }, `${ymd(0).slice(5).replace("-", ".")} ~ ${ymd(6).slice(5).replace("-", ".")}`),
-          td ? el("span", { class: "chip chip-on" }, `${t("wk_today")} ${tc(td.show)}${td.time ? ` ${td.time}` : ""}`) : null),
-        ...rows.map((r) => el("div", { class: `wk-row ${r.state}` },
+          td && !td.off ? el("span", { class: "chip chip-on" }, `${t("wk_today")} ${tc(td.show)}${td.time ? ` ${td.time}` : ""}`) : null),
+        ...rows.map((r) => r.off ? el("div", { class: "wk-row past" },
+          el("div", { class: "wk-day" }, el("b", {}, fmtDay.format(new Date(`${r.date}T00:00:00Z`))), el("span", {}, r.date.slice(5).replace("-", "."))),
+          el("div", { class: "wk-body" }, el("div", {}, el("b", {}, tc(r.show)), " ", el("span", { class: "chip" }, t("wk_off"))))) : el("div", { class: `wk-row ${r.state}` },
           el("div", { class: "wk-day" }, el("b", {}, fmtDay.format(new Date(`${r.date}T00:00:00Z`))), el("span", {}, r.date.slice(5).replace("-", "."))),
           el("div", { class: "wk-body" },
             el("div", {}, el("b", {}, tc(r.show)), r.time ? el("span", { class: "muted small" }, ` ${r.time}`) : null,
