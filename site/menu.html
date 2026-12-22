@@ -21,6 +21,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gaegu@5/700.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css">
 <style>
   :root { --ticket: #fffdf6; --stamp: #d8352a; }
@@ -258,33 +259,86 @@
   .pk-dlg .dlg-head { padding: 16px 20px 8px; background: var(--card); }
   .pk-dlg .pk-list { margin: 0; padding: 4px 20px 20px; }
   .mn-inst .mn-inapp { margin: 0 16px; padding: 10px 12px; border-radius: 10px; background: var(--chip); font-size: 13px; }
+  /* STALL_V1 (12/22): 첫 화면 포장마차 — 지찬이 그림 사장님(img/moon/chef.webp) + 크레용 고양이. --u = 그림 좌표 1칸 (전체 폭 358칸) */
+  @media (prefers-color-scheme: light) { :root { --bg: #f4f0ff; --chip: #e9e1ff; --line: #ddd1fb; } }
+  .mn-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; }
+  .mn-top .hd-acts { margin-left: auto; justify-content: flex-end; gap: 6px; } .mn-top .lunch-bell { margin: 0; }
+  .mn .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+  .mn > header .lunch-msg:empty { display: none; }
+  .stall { container-type: inline-size; width: 100%; max-width: 440px; margin: 0 auto; }
+  .st-in { --u: 1px; position: relative; height: calc(var(--u) * 440); background: #ddd0ff; border-radius: 24px; overflow: hidden; color: #45395f; user-select: none; -webkit-user-select: none; }
+  @supports (width: 1cqw) { .st-in { --u: calc(100cqw / 358); } }
+  .st-in img { position: absolute; display: block; pointer-events: none; }
+  .st-aw { left: 0; top: 0; width: 100%; z-index: 3; } .st-ct { left: 0; bottom: 0; width: 100%; z-index: 2; }
+  .st-cat { left: calc(var(--u) * 12); bottom: calc(var(--u) * 88); width: calc(var(--u) * 92); z-index: 3; }
+  .st-boss { left: calc(var(--u) * 150); top: calc(var(--u) * 155); width: calc(var(--u) * 204); z-index: 1; transform-origin: 50% 92%; animation: stSway 3.2s ease-in-out infinite; }
+  .st-in.cat-only .st-boss { left: calc(var(--u) * 172); top: calc(var(--u) * 196); width: calc(var(--u) * 180); z-index: 3; } .st-in.cat-only .st-cat { display: none; }
+  .st-sign, .st-bub { position: absolute; z-index: 4; font-family: Gaegu, "Pretendard Variable", Pretendard, system-ui, sans-serif; font-weight: 700; background: #fffdfa; border: calc(var(--u) * 3) solid #45395f; }
+  .st-sign { left: 50%; top: calc(var(--u) * 6); transform: translateX(-50%) rotate(-2deg); font-size: calc(var(--u) * 29); line-height: 1; padding: calc(var(--u) * 6) calc(var(--u) * 18) calc(var(--u) * 7); border-radius: calc(var(--u) * 15); white-space: nowrap; }
+  .st-sign.lat { font-size: calc(var(--u) * 24); }
+  .st-bub { right: calc(var(--u) * 16); bottom: calc(var(--u) * 309); max-width: calc(var(--u) * 326); font-size: calc(var(--u) * 27); line-height: 1.12; padding: calc(var(--u) * 7) calc(var(--u) * 17) calc(var(--u) * 9); border-radius: calc(var(--u) * 19); text-align: center; word-break: keep-all; overflow-wrap: anywhere; min-width: calc(var(--u) * 130); }
+  .st-bub.long { font-size: calc(var(--u) * 21); }
+  .st-bub::after { content: ""; position: absolute; right: calc(var(--u) * 82); bottom: calc(var(--u) * -9); width: calc(var(--u) * 12); height: calc(var(--u) * 12); background: #fffdfa; border: solid #45395f; border-width: 0 calc(var(--u) * 3) calc(var(--u) * 3) 0; transform: rotate(45deg); }
+  .st-fd span { position: absolute; z-index: 1; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); font-size: calc(var(--u) * var(--s)); line-height: 1; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff); }
+  .st-fd .idle { animation: stBob 2.4s ease-in-out infinite; } .st-fd .idle + .idle { animation-delay: -1.2s; }
+  .st-fd .spin { filter: none; animation: stSpin 1.1s linear infinite; animation-delay: calc(var(--i) * -.183s); }
+  .st-fd .got { animation: stPop .45s cubic-bezier(.3, 1.6, .5, 1); } .st-fd .tw { animation: stBob 1.6s ease-in-out infinite; }
+  .st-in.roll .st-boss { animation: stShake .28s ease-in-out infinite alternate; }
+  .mn .st-go { position: absolute; z-index: 5; left: calc(var(--u) * 24); right: calc(var(--u) * 24); bottom: calc(var(--u) * 14); font: inherit; font-size: calc(var(--u) * 19); font-weight: 800; line-height: 1.2; min-height: calc(var(--u) * 56); border: 0; border-radius: calc(var(--u) * 18); background: #6c4cf5; color: #fff; cursor: pointer; }
+  .mn .st-go:active { transform: translateY(2px); }
+  .st-credit { margin: 6px 0 0; text-align: center; font-size: 11px; color: var(--muted); }
+  @keyframes stSway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2deg); } }
+  @keyframes stShake { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  @keyframes stBob { 0%, 100% { margin-top: 0; } 50% { margin-top: calc(var(--u) * -7); } }
+  @keyframes stPop { from { transform: translate(-50%, -50%) scale(.2) rotate(-40deg); } to { transform: translate(-50%, -50%) rotate(var(--r, 0deg)); } }
+  @keyframes stSpin { from { transform: translate(-50%, -50%) rotate(0deg) translateX(calc(var(--u) * 58)) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(calc(var(--u) * 58)) rotate(-360deg); } }
+  @media (prefers-reduced-motion: reduce) { .st-in *, .st-in.roll .st-boss { animation: none !important; } }
+  .mn .modes { background: none; padding: 0; gap: 8px; }
+  .mn .modes button { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 4px; font-size: 14px; font-weight: 700; line-height: 1.25; box-shadow: none; }
+  .mn .modes button[aria-expanded="true"] { border-color: var(--accent); background: var(--chip); color: var(--chip-fg); }
+  .mn .machine .slot { display: none; } .mn .ticket { margin-top: 0; }
+  .mn { grid-template-columns: minmax(0, 1fr); } .ticket .menu { overflow-wrap: anywhere; } .ticket .menu:lang(en) { font-size: clamp(26px, 8vw, 46px); }
+  .mn #mnCtx { margin: 0; }
+  @media (max-width: 959px) { body.st-wait .mn-res { display: none; } }
+  @media (min-width: 960px) { .mn-ctl { grid-template-rows: auto auto auto; } .mn > header.sr { display: block !important; } #mvVend:not([hidden]), #mvWc:not([hidden]) { min-height: 0; } }
 </style>
 </head>
-<body>
+<body class="st-wait">
 <main class="mn">
-  <a class="mn-back" id="mnBack" href="./#members" data-mn="mn_back">← SOUL Tracker</a>
-  <header style="display:block;margin:0">
-    <h1 data-mn="mn_title">문식당</h1>
-    <p class="sub" data-mn="mn_sub">오늘도 점메추 지옥에 빠진 지찬이를 위한 메뉴 자판기</p>
-    <p class="free">✓ <span data-mn="mn_free">누구나 자유롭게 써도 돼요</span></p>
+  <div class="mn-top">
+    <a class="mn-back" id="mnBack" href="./#members" data-mn="mn_back">← SOUL Tracker</a>
     <div class="hd-acts">
       <button type="button" class="lunch-bell" id="mnBell" hidden aria-pressed="false"></button>
       <button type="button" class="lunch-bell" id="mnInstall" hidden data-mn="mn_install">📲 앱으로 추가</button>
     </div>
-    <p class="lunch-msg" id="mnBellMsg" role="status" hidden></p>
-    <div class="ctx" id="mnCtx"></div>
+  </div>
+  <p class="lunch-msg" id="mnBellMsg" role="status" hidden style="margin:0"></p>
+  <header class="sr">
+    <h1 data-mn="mn_title">문식당</h1>
+    <p class="sub" data-mn="mn_sub">오늘도 점메추 지옥에 빠진 지찬이를 위한 메뉴 자판기</p>
   </header>
 
   <nav class="mn-tabs" id="mnTabs" role="tablist"><button type="button" data-mt="vend" aria-pressed="true" data-mn="mt_vend">🍱 뽑기</button><button type="button" data-mt="fan" aria-pressed="false" data-mn="mt_fan">🙋 추천</button><button type="button" data-mt="food" aria-pressed="false" data-mn="mt_food">📍 맛집</button></nav>
 
   <div class="mn-hero" data-mt="vend"><div class="mn-ctl">
-  <div class="seg three modes" id="mnMode" role="tablist">
-    <button type="button" data-mode="vend" aria-pressed="true" data-mn="md_vend">식권 뽑기</button>
-    <button type="button" data-mode="wc" aria-pressed="false" data-mn="md_wc">메뉴 월드컵</button>
-    <button type="button" data-mode="rl" aria-pressed="false" data-mn="md_rl">룰렛</button>
+  <section class="stall" aria-label="문식당"><div class="st-in" id="stBox">
+    <img class="st-aw" src="img/moon/awning.webp" alt="">
+    <div class="st-sign" id="stSign" data-mn="mn_title">문식당</div>
+    <div class="st-bub" id="stBub" role="status" data-mn="st_ask">오늘 뭐 먹지?</div>
+    <img class="st-boss" id="stBoss" src="img/moon/chef.webp" alt="">
+    <div class="st-fd" id="stFood" aria-hidden="true"></div>
+    <img class="st-ct" src="img/moon/counter.webp" alt="">
+    <img class="st-cat" src="img/moon/cat.webp" alt="">
+    <button type="button" class="st-go" id="stGo" data-mn="st_go">🎲 아무거나 뽑기</button>
+  </div><p class="st-credit" id="stCredit" data-mn="st_credit">사장님 그림: 지찬(MOON)</p></section>
+  <div class="seg three modes" id="mnMode">
+    <button type="button" data-mode="vend" aria-expanded="false" data-mn="st_pick">🎛 골라서 뽑기</button>
+    <button type="button" data-mode="wc" aria-expanded="false" data-mn="st_wc">🏆 월드컵</button>
+    <button type="button" data-mode="rl" aria-expanded="false" data-mn="st_rl">🎡 룰렛</button>
   </div>
 
-  <section class="card machine" id="mvVend">
+  <section class="card machine" id="mvVend" hidden>
+    <div class="ctx" id="mnCtx"></div>
     <div>
       <div class="lbl" data-mn="mn_when">언제</div>
       <div class="seg" id="mnMeal">
