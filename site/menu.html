@@ -25,7 +25,6 @@
 <link rel="stylesheet" href="style.css">
 <style>
   :root { --ticket: #fffdf6; --stamp: #d8352a; }
-  @media (prefers-color-scheme: dark) { :root { --ticket: #22222c; --stamp: #ff6b5e; } }
   .mn-hero, .mn-ctl, .mn-res, .mn-row3, .mn-row4, .mn-fd, .mn-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
   .mn-row3 > section { margin: 0; }
   /* 폰: 탭 3개 (뽑기 · 팬 픽 · 맛집) — 넓은 화면에선 탭 없이 전부 */
@@ -197,7 +196,6 @@
   .fd-dlg .share { margin-top: 4px; }
   .mn .fd-dlg .share .fd-submit { background: var(--accent-bg); color: #fff; border-color: var(--accent-bg); }
   .fd-login { font: inherit; font-weight: 700; padding: 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; width: 100%; }
-  @media (prefers-color-scheme: dark) { .fd-list .badge { color: #ffd36b; background: #3a2c12; } }
   .mn .modes { margin-top: -4px; }
   .mv-intro { margin: 0; font-size: 14px; color: var(--muted); }
   .wc-round { font-size: 13px; font-weight: 700; color: var(--chip-fg); text-align: center; margin-bottom: 8px; }
@@ -260,7 +258,9 @@
   .pk-dlg .pk-list { margin: 0; padding: 4px 20px 20px; }
   .mn-inst .mn-inapp { margin: 0 16px; padding: 10px 12px; border-radius: 10px; background: var(--chip); font-size: 13px; }
   /* STALL_V1 (12/22): 첫 화면 포장마차 — 지찬이 그림 사장님(img/moon/chef.webp) + 크레용 고양이. --u = 그림 좌표 1칸 (전체 폭 358칸) */
-  @media (prefers-color-scheme: light) { :root { --bg: #f4f0ff; --chip: #e9e1ff; --line: #ddd1fb; } }
+  /* LIGHT_V1 (12/22): 문식당은 폰이 다크모드여도 항상 밝은 라벤더 (style.css의 다크 색을 여기서 덮음) */
+  :root { color-scheme: light; --bg: #f4f0ff; --card: #ffffff; --text: #16161d; --muted: #6b6b7b; --line: #ddd1fb; --accent: #6c4cf5; --up: #0b7a3b;
+    --chip: #e9e1ff; --chip-fg: #5534d6; --hot: #c81e43; --hot-bg: #d61f45; --accent-bg: #6c4cf5; }
   .mn-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; }
   .mn-top .hd-acts { margin-left: auto; justify-content: flex-end; gap: 6px; } .mn-top .lunch-bell { margin: 0; }
   .mn .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }

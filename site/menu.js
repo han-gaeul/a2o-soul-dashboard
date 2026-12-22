@@ -344,6 +344,8 @@
 
   // iOS 앱(문식당, Capacitor)으로 열렸는지 — 앱에선 '앱으로 추가' 숨기고 점심 알림은 폰 안에서 예약(로컬 알림)
   const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  // LIGHT_V1 (12/22): 화면이 항상 밝으니 문식당 앱의 상태바 글씨(시계·배터리)도 항상 어둡게 — 다크모드 폰에서 흰 글씨가 묻히지 않게
+  if (NATIVE && /MoonSikdang/.test(navigator.userAgent)) { try { window.Capacitor.Plugins?.SystemBars?.setStyle({ style: "LIGHT" })?.catch?.(() => {}); } catch (_) { /* 예전 앱 */ } }
   if (NATIVE) document.querySelector('meta[name="viewport"]')?.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover");  // 앱에선 확대 고정
   // 화면 문구
   document.title = t("mn_title") + " · SOUL Tracker";
