@@ -2421,6 +2421,24 @@
    "permalink": "https://x.com/A2O_SOUL/status/2134936917007548780",
    "timestamp": "2026-12-21T09:00:00.000Z"
   },
+  "x:2135249966868435353": {
+   "caption": "[🔔]\n261230 2026 MBC 가요대제전 사전녹화 참여\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/surveys/6b2a0dc403c964150a0cff07\n\n#A2O #A2OSOUL",
+   "excerpt": "[🔔]\n261230 2026 MBC 가요대제전 사전녹화 참여\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/surveys/6b2a0dc403c964150a0cff07\n\n#A2O #A2OSOUL",
+   "items": [
+    {
+     "confidence": 0.9,
+     "date": "2026-12-30",
+     "end_date": null,
+     "kind": "prerec",
+     "place": "MBC",
+     "time": null,
+     "title": "2026 MBC 가요대제전 사전녹화 참여",
+     "url": "https://artist.mnetplus.world/main/stg/a2osoul/surveys/6b2a0dc403c964150a0cff07"
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2135249966868435353",
+   "timestamp": "2026-12-22T05:43:57.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -6120,7 +6138,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2134936917007548780"
+   "since_id": "2135249966868435353"
   }
  },
  "x_fans": {
@@ -6134,7 +6152,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-22T14:40+09:00",
+  "at": "2026-12-22T14:50+09:00",
   "slow_at": "2026-12-22T14:30+09:00",
   "usage_at": "2026-12-22T12:31+09:00"
  },
