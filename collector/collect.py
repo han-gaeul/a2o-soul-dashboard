@@ -1488,6 +1488,7 @@ def collect(cfg, rescan=False):
     found = youtube.fetch_videos(sorted(ids))
     for vid, d in found.items():
         reg = registry["videos"].setdefault(vid, {})
+        reg.pop("gone", None)  # 다시 공개되면 사이트에 다시 보이게
         reg.update({k: d[k] for k in ("title", "published_at", "channel_id", "channel_title", "duration_s",
                                       "live_status", "scheduled_start")})
         prev = record(f"yt:{vid}", "views", d["views"])
@@ -1507,6 +1508,8 @@ def collect(cfg, rescan=False):
                 events.append(f"🎉 {label} 조회수 {kr_num(m)} 돌파!\n{url}")
     for vid in sorted(ids - set(found)):
         print(f"[YT] 영상을 찾을 수 없음(비공개/삭제?): {vid}")
+        if vid in registry["videos"]:  # 사이트에서 숨김 (build: 기록도 하루 넘게 멈춘 경우만)
+            registry["videos"][vid].setdefault("gone", now.date().isoformat())
 
     # 인스타
     if instagram.enabled():
@@ -2551,6 +2554,9 @@ def build(cfg):
         ov = overrides.get(vid, {})
         if ov.get("active") is False or "title" not in reg:
             continue
+        if reg.get("gone") and (points(f"yt:{vid}", "views") or [("",)])[-1][0] < (
+                datetime.now(KST).date() - timedelta(days=1)).isoformat():
+            continue  # 비공개·삭제된 영상 (유튜브에서 못 찾고 조회수 기록도 멈춤)
         if vid not in overrides and reg.get("channel_id") not in tracked and not discovered_ok(cfg, reg):
             continue  # 등록 채널 영상 + 자동 찾기로 찾은 방송사 라디오·예능·출근길 영상만
         if vid not in overrides and (other_group_only(reg["title"]) or other_trainee_only(cfg, reg["title"])):
