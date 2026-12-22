@@ -6166,7 +6166,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-22T16:00+09:00",
+  "at": "2026-12-22T16:11+09:00",
   "slow_at": "2026-12-22T16:00+09:00",
   "usage_at": "2026-12-22T15:40+09:00"
  },
@@ -6359,23 +6359,26 @@
   "since_id": "2135267130996306242"
  },
  "x_official_votes": {
-  "at": "2026-12-22T13:11+09:00",
+  "at": "2026-12-22T16:11+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 6,
+   "read": 15,
    "verified": [
     "HallyuVTs:blue",
+    "MubeatOfficial:blue",
     "Shimjangi9:blue",
+    "a2osoulstation:blue",
     "a2osoulvote:blue",
-    "kiwing_official:blue"
+    "a2osoulzip:blue",
+    "desirenoo:blue"
    ]
   },
-  "since_id": "2135220353047875882",
+  "since_id": "2135269677748367382",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-22T15:11+09:00",
+  "at": "2026-12-22T16:11+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -6512,12 +6515,25 @@
     ],
     "permalink": "https://x.com/kpop_sbs/status/2126914049346609469",
     "timestamp": "2026-11-29T05:40:00.000Z"
+   },
+   "2135267130996306242": {
+    "author": "imbcenews",
+    "author_name": "iMBC연예",
+    "caption": "유노윤호·트와이스 나연, MBC '2027 쇼! 음악중심 in JAPAN' MC 확정\n#유노윤호 #트와이스 #나연 #2027쇼음악중심 #음악중심 #iMBC연예\n\nMBC는 '2027 쇼! 음악중심 in JAPAN'을 진행할 MC로 유노윤호와 나연을 확정했다. 각기 다른 매력과 무대 경험을 갖춘 두 사람이 어떤 호흡을 보여줄지 관심이 쏠린다.\n\n이번 행사에는 신예 그룹부터 글로벌 팬덤을 보유한 인기 아티스트까지 폭넓은 출연진이 참여한다. 현재까지 공개된 명단에는 A2O LITE(에이투오라이트), A2O SOUL(에이투오소울), ALPHA DRIVE ONE(알파드라이브원), AND2BLE(앤더블), CORTIS(코르티스), NCT JNJM(엔시티 제노제민), NEXZ(넥스지), NiziU(니쥬), NMIXX(엔믹스), oftheblue(오브더블루), TUIDE(튜이드), TWS(투어스), WayV(웨이션브이), 나연(TWICE), 아일릿(ILLIT), 에반(EVAN), 유노윤호 등이 포함됐다.\n\n🔗https://enews.imbc.com/M/Detail/528984",
+    "full": true,
+    "images": [
+     "https://pbs.twimg.com/media/HaH97bWa0AAbxc-.jpg",
+     "https://pbs.twimg.com/media/HaH-EUiakAED5S_.jpg",
+     "https://pbs.twimg.com/media/HaH-FIaaoAAxc0Z.png"
+    ],
+    "permalink": "https://x.com/imbcenews/status/2135267130996306242",
+    "timestamp": "2026-12-22T06:52:10.000Z"
    }
   },
-  "since_id": "2134944469711757441"
+  "since_id": "2135269638271574126"
  },
  "x_stores": {
-  "at": "2026-12-22T10:01+09:00",
+  "at": "2026-12-22T16:11+09:00",
   "candidates": {},
   "seen": {
    "ksendy_official": {
@@ -6529,7 +6545,7 @@
     "url": "https://x.com/musicngallery/status/2120852632063635604"
    }
   },
-  "since_id": "2134897586180116827",
+  "since_id": "2135256051737850070",
   "v": 2
  },
  "x_stream": {
@@ -6852,20 +6868,8 @@
   "since_id": "2135264378999959954"
  },
  "x_vendor_discover": {
-  "at": "2026-12-21T16:11+09:00",
+  "at": "2026-12-22T16:11+09:00",
   "candidates": {
-   "xv:2130235230439223712": {
-    "author": "a2oanalysis",
-    "caption": "lmao Ayden gave an (indirect) shoutout to RIIZE at the fansign event while the staff was not looking 😂\n \nFan: What song have u been listening to recently?\n \n0:32\nAyden: (Turns around to confirm that the staff is not watching him) I’ve been listening to Insomnia by RIIZE seniors! \n\n#A2OSOUL #에이든 #AYD",
-    "permalink": "https://x.com/a2oanalysis/status/2130235230439223712",
-    "timestamp": "2026-12-08T09:37:11.000Z"
-   },
-   "xv:2130235334785134853": {
-    "author": "a2oanalysis",
-    "caption": "lmao Ayden gave an (indirect) shoutout to RIIZE at the fansign event while the staff was not looking 😂\n \nFan: What song have u been listening to recently?\n \n0:29\nAyden: (Turns around to confirm that the staff is not watching him) I’ve been listening to Insomnia by RIIZE seniors! \n\n#A2OSOUL #에이든 #AYD",
-    "permalink": "https://x.com/a2oanalysis/status/2130235334785134853",
-    "timestamp": "2026-12-08T09:37:36.000Z"
-   },
    "xv:2130705052964983223": {
     "author": "ktngxx",
     "caption": "มีใครเคยได้ไซน์ VIDEO CALL EVENT\nไหมคะ ปกติเขาให้คุยกี่นาที แล้วได้คุยแบบไหนหรอคะ\nถ้าใครเคยรบกวน Dm มาบอกเขาหน่อยนะคับบ พึ่งได้ไซน์ครั้งแรก🙇‍♀️\n\n#ตลาดนัดA2OSOUL #ตลาดนัดA2O",
@@ -6895,9 +6899,21 @@
     "caption": "op shared photos of Sono taken during a fansign event this December🫶\n\ncr.https://xhslink.com/o/6cR0ytDNZY2\n#SONO #소노 #A2OSOUL #에이투오소울 https://x.com/seosonoona/status/2134701794051994011/photo/1",
     "permalink": "https://x.com/seosonoona/status/2134701794051994011",
     "timestamp": "2026-12-20T17:25:43.000Z"
+   },
+   "xv:2135010914730737880": {
+    "author": "dealwithmena_03",
+    "caption": "ดีล🇰🇷/ไม่พร้อมส่ง (not my pc)\n\nmnet plus fansign event set 15 ใบ\n= 3,105฿\n\n♡ รวมส่งเกา+กลับไทย✈️\n♡ ค่าส่งในไทย45/63\n❌ไม่รับมัดจำ/จอง❌\nสอบถามเพิ่มเติม dm ได้เลยค่ะ\n#ตลาดนัดA2OSOUL \n#ตลาดนัดA2O https://x.com/dealwithmena_03/status/2135010914730737880/photo/1",
+    "permalink": "https://x.com/dealwithmena_03/status/2135010914730737880",
+    "timestamp": "2026-12-21T13:54:03.000Z"
+   },
+   "xv:2135012389196279916": {
+    "author": "dealwithmena_03",
+    "caption": "ดีล🇰🇷/ไม่พร้อมส่ง (not my pc)\n\nmnet plus fansign event\n0.5=290฿\n0.8=380฿\n1.5=590฿\n2.0=740฿\n3.0=1,040฿\n\n♡ รวมส่งเกา+กลับไทย✈️\n♡ ค่าส่งในไทย45/63\n❌ไม่รับมัดจำ/จอง❌\nสอบถามเพิ่มเติม dm ได้เลยค่ะ\n#ตลาดนัดA2OSOUL \n#ตลาดนัดA2O https://x.com/dealwithmena_03/status/2135012389196279916/photo/1",
+    "permalink": "https://x.com/dealwithmena_03/status/2135012389196279916",
+    "timestamp": "2026-12-21T13:59:54.000Z"
    }
   },
-  "since_id": "2134868357602218252"
+  "since_id": "2135240769103606093"
  },
  "x_vendors": {
   "since_id": "2134098892379844775",
