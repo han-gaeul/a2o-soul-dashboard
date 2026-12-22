@@ -1,3 +1,18 @@
+// BOT_STAT_V1 (12/22): 검색 로봇·자동 접속은 방문 통계에서 뺌 (모든 화면이 이 파일을 먼저 읽어서 여기 둠)
+//   window.__BOT = 로봇 이름("googlebot" 등) 또는 "" — 로봇이면 이름만 act:bot.이름 으로 날짜별 횟수를 셈 (사람 기기 정보는 안 보냄)
+window.__botOf = (ua, webdriver) => {
+  const m = ua.replace(/cubot/ig, "").match(/([a-z][a-z0-9_-]*(?:bot|crawler|spider)\b|googleother|google-inspectiontool|mediapartners-google|bingpreview|facebookexternalhit|meta-externalagent|slurp|yeti\/|headlesschrome|chrome-lighthouse|chatgpt-user|claude-user|perplexity-user)/i);
+  if (m) return m[1].toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24);
+  if (webdriver) return "webdriver";
+  // 운영체제 이름이 아예 없는 접속: 사람 기기(하모니OS·게임기·TV)가 아니면 자동 접속으로 보고, 이름을 알 수 있게 흔한 부분을 뺀 나머지만 남김
+  if (/Windows|Macintosh|Mac OS|iPhone|iPad|iPod|Android|Linux|CrOS|X11|Harmony|PlayStation|Xbox|Nintendo|Tizen|Web0S|MicroMessenger|Mobile/i.test(ua)) return "";
+  const rest = ua.replace(/Mozilla\/\S+|AppleWebKit\/\S+|KHTML, like Gecko|(Chrome|Safari|Gecko|Firefox|Version|Edg)\/\S+|compatible|https?:\S+/ig, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 20);
+  return "x." + (rest || "noname");
+};
+window.__BOT = window.__botOf(navigator.userAgent || "", navigator.webdriver);
+if (window.__BOT && window.top === window && /a2osoul-tracker\.com$/.test(location.hostname)) {
+  try { fetch("https://push.a2osoul-tracker.com/ev", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ k: "act:bot." + window.__BOT }), keepalive: true }).catch(() => {}); } catch (_) { /* 무시 */ }
+}
 // 화면 문구 번역. 데이터(영상 제목, 멤버 프로필 내용)는 원문 그대로 표시돼요.
 // {n}, {d} 같은 자리표시자는 app.js에서 값으로 바뀌어요.
 window.I18N = {
