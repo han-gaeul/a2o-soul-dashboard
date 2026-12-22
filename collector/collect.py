@@ -822,6 +822,16 @@ FANCAM_POST = re.compile(r"직캠|FANCAM|FAN\s?CAM|풀캠|FULL\s?CAM|페이스�
 MEDIA_WORD = re.compile(r"뉴스|news|연예|enews|entertain|\bent\b|방송|broadcast|\btv\b|매거진|magazine|잡지|일보|신문|times|herald|press|media|미디어|디스패치|dispatch|스포츠|sports|기자|reporter|편집부|channel|채널", re.I)
 MEDIA_FAN = re.compile(r"fan|팬|cut|컷|base|vote|투표|proxy|대리|양도|wts|nct|stan|덕", re.I)
 X_AUTO_VERIFIED = False  # 목록에 없는 인증 계정 자동 찾기 검색 (X 비용 커서 꺼 둠)
+# 생카·광고 검색에 걸린 투표 독려 글 (예: 무빗 연말 투표 '1위 광고' 리워드, '전광판 말고 이걸 투표하자' 글) — 투표앱 공식 계정의 리워드 광고 공지는 그대로
+SUPPORT_VOTE = re.compile(r"투표|\bvot(?:e|es|ing)\b|投票|打投|(?<!放)投(?!放|资|稿)", re.I)
+SUPPORT_VOTE_OK = {"bigcchoice", "thekpop", "picnic_kr", "idolchamp_twt", "starplay_kr"}
+
+
+def not_support(author, text):
+    """생카·광고 글이 아니라 투표 독려 글이면 True (트윗 초안 페이지 '새 생카·광고 글'·알림에서 뺌)."""
+    return (author or "").lower() not in SUPPORT_VOTE_OK and bool(SUPPORT_VOTE.search(re.sub(r"https?://\S+", "", text or "")))
+
+
 A2O_MENTION = re.compile(r"A2O[\s_]?SOUL|A2OSOUL|에이투오\s?소울|에이투오소울|@a2o\.soul\b", re.I)  # @a2o.soul = 공식 인스타 태그
 
 
@@ -2151,6 +2161,9 @@ def collect(cfg, rescan=False):
                 print(f"[공지] X 팬 정보·총공팀 새 글 {len(got_t)}개")
         # 🎂 생카·광고·서포트 글 찾기 — 팬 계정을 몰라도 키워드 검색으로 (3시간마다, 한 번에 최대 20개만 읽음)
         #   찾은 글은 팬 계정 글처럼 '자동 수집 확인 필요' 이슈로만 (support.yml엔 확인 후 손으로)
+        sn_ = load_json("support_new.json", [])  # 예전에 들어간 투표 독려 글 치우기
+        if any(not_support(r.get("author"), r.get("text")) for r in sn_):
+            save_json("support_new.json", [r for r in sn_ if not not_support(r.get("author"), r.get("text"))])
         sup = store.setdefault("x_support", {})
         if x_slow and (not sup.get("at") or now - datetime.fromisoformat(sup["at"]) >= timedelta(hours=3)):
             # SUPPORT_SEARCH_V2 (12/21): 해외(중국·일본·동남아) 생카·광고도 — 중국어·일본어·영어 키워드 추가
@@ -2175,12 +2188,15 @@ def collect(cfg, rescan=False):
                         fresh, texts = [], set()  # 같은 계정이 똑같은 글을 연달아 올린 건 하나만
                         for xp in sposts:
                             tk = (xp["author"].lower(), re.sub(r"https?://\S+|\s+", "", xp.get("caption") or "")[:300])
+                            if not_support(xp["author"], xp.get("caption")):
+                                continue  # 투표 독려 글(리워드 전광판 언급 등)은 생카·광고 아님 — 투표 후보로는 위 announce.run에서 그대로
                             if xp["tweet_id"] not in have and tk not in texts:
                                 texts.add(tk)
                                 fresh.append(xp)
                         # SUPPORT_PUSH_V2 (12/22): 찾은 글을 트윗 초안 페이지에 보여 줌 — 알림에 X 주소를 바로 걸면 아이폰 홈 화면 앱에서 아무것도 안 나옴
                         if fresh:
-                            old = [r for r in load_json("support_new.json", []) if r["id"] not in have and r["id"] not in {f["tweet_id"] for f in fresh}]
+                            old = [r for r in load_json("support_new.json", []) if r["id"] not in have and r["id"] not in {f["tweet_id"] for f in fresh}
+                                   and not not_support(r.get("author"), r.get("text"))]
                             save_json("support_new.json", ([{"id": f["tweet_id"], "author": f["author"], "text": (f.get("caption") or "")[:600],
                                                              "at": f.get("timestamp"), "url": f.get("permalink")} for f in fresh] + old)[:12])
                         priv = os.environ.get("VAPID_PRIVATE_KEY")
