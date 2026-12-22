@@ -540,6 +540,8 @@
     return (pre + h).slice(0, 40);
   };
   { const sp = new URLSearchParams(location.search).get("src") || ""; if (/^push_[a-z]{2,12}$/.test(sp)) ev("push:" + sp.slice(5)); }
+  // APP_STAT_V1 (12/22): 진짜 앱(스토어·TestFlight)으로 연 기기 — 트래커/문식당, 아이폰/안드로이드별로 하루 한 번 (홈 화면 추가는 아님)
+  { const C = window.Capacitor; if (C && C.isNativePlatform && C.isNativePlatform()) ev(`act:app.${/MoonSikdang/.test(navigator.userAgent) ? "moon" : "trk"}_${C.getPlatform && C.getPlatform() === "ios" ? "ios" : "android"}`); }
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]");
     if (a) { try { const u = new URL(a.href, location.href); if (/^https?:$/.test(u.protocol) && u.hostname !== location.hostname) ev("out:" + outKey(a, u)); } catch (_) { /* 무시 */ } }

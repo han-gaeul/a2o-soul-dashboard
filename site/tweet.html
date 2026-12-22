@@ -317,6 +317,7 @@
     <div class="stat" id="dvAge" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
     </div></div>
     <div class="st-g"><h3 class="st-h">🔗 어디서 와서 뭘 보나</h3><div class="st-c">
+    <div class="stat" id="dvApp" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="dvRef" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
     <div class="stat" id="gscQ" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
         <div class="stat" id="dvTab" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table><div class="hrs"></div></span><span></span></div>
@@ -341,7 +342,7 @@
     <div class="stat" id="plGacha" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="plSquish" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     </div></div>
-    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvBiasSep"></i><i id="dvLikeSep"></i><i id="dvMemSep"></i><i id="dvCamSep"></i><i id="dvVoteSep"></i><i id="dvShareSep"></i><i id="dvCheerSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i><i id="plGameSep"></i><i id="plModeSep"></i><i id="plShareSep"></i><i id="plShareImgSep"></i><i id="plRankSep"></i><i id="plGachaSep"></i><i id="plSquishSep"></i></div>
+    <div hidden><i id="subsSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvBiasSep"></i><i id="dvLikeSep"></i><i id="dvMemSep"></i><i id="dvCamSep"></i><i id="dvVoteSep"></i><i id="dvShareSep"></i><i id="dvCheerSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvAppSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i><i id="plGameSep"></i><i id="plModeSep"></i><i id="plShareSep"></i><i id="plShareImgSep"></i><i id="plRankSep"></i><i id="plGachaSep"></i><i id="plSquishSep"></i></div>
   </section>
 
   <dialog class="cc-dlg" id="ccDlg"><div class="cc-dlg-h"><h3></h3><button type="button" class="ghost" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="cc-dlg-b"><table class="cc-t"></table></div></dialog>
@@ -875,7 +876,7 @@
           const sumT = perDev ? today.active : rows.reduce((x, r) => x + r[1], 0), pc = (v) => (sumT ? ` (${Math.round((v / sumT) * 100)}%)` : "");
           setStat(id, "", icon, title, note);
           // 이 항목 기록이 기간 시작보다 늦게 시작했으면 머리줄에 실제 시작일 (예: 30일(12/2~)) — 7일·30일·전체가 같아 보이는 이유
-          const kf = (pre.startsWith("act:play.") ? "2026-12-15" : pre.includes(".") ? "2026-12-12" : (s.devices.key_from || {})[pre]) || "", kd2 = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
+          const kf = (pre === "act:app." ? "2026-12-22" : pre.startsWith("act:play.") ? "2026-12-15" : pre.includes(".") ? "2026-12-12" : (s.devices.key_from || {})[pre]) || "", kd2 = (d) => new Date(Date.now() + 9 * 3600e3 - d * 864e5).toISOString().slice(0, 10);
           const rs = RNG === "7" ? kd2(6) : RNG === "30" ? kd2(29) : s.devices.all_from || "";
           const RLx = kf && kf > rs ? `${RNG_L[RNG]}(${+kf.slice(5, 7)}/${+kf.slice(8)}~)` : RL;
           const tr = (cells, tag) => el2("tr", cells.map((x) => el2(tag, x)));
@@ -897,7 +898,7 @@
           }
           $(id).hidden = $(id + "Sep").hidden = false;
         };
-        const REFN = { direct: "직접·북마크", x: "X", instagram: "인스타", kakao: "카톡", google: "구글", naver: "네이버", daum: "다음", youtube: "유튜브", threads: "스레드", ios: "문식당 iOS 앱", facebook: "페이스북", weibo: "웨이보", wechat: "위챗", baidu: "바이두", yahoo: "야후", daum: "다음", douban: "더우반(豆瓣)", xhs: "샤오홍슈(小红书)", dcinside: "디시인사이드", bing: "빙", other: "그 밖의 사이트", ig: "인스타(링크)", xbot: "트래커 X 글", share: "공유 링크", like: "닮은 멤버 결과 공유", x_tracker: "X @A2OSOUL_Tracker 프로필", x_me: "X @dieoana2o 프로필", ig_tracker: "인스타 트래커 계정", ig_me: "인스타 a2osoulmoon", postype: "포스타입", app: "홈 화면 앱", unknown: "알 수 없음(예전 화면)" };
+        const REFN = { direct: "직접·북마크", x: "X", instagram: "인스타", kakao: "카톡", google: "구글", naver: "네이버", daum: "다음", youtube: "유튜브", threads: "스레드", ios: "문식당 앱", facebook: "페이스북", weibo: "웨이보", wechat: "위챗", baidu: "바이두", yahoo: "야후", daum: "다음", douban: "더우반(豆瓣)", xhs: "샤오홍슈(小红书)", dcinside: "디시인사이드", bing: "빙", other: "그 밖의 사이트", ig: "인스타(링크)", xbot: "트래커 X 글", share: "공유 링크", like: "닮은 멤버 결과 공유", x_tracker: "X @A2OSOUL_Tracker 프로필", x_me: "X @dieoana2o 프로필", ig_tracker: "인스타 트래커 계정", ig_me: "인스타 a2osoulmoon", postype: "포스타입", app: "홈 화면 앱", unknown: "알 수 없음(예전 화면)" };
         // '_mn'으로 끝나면 먹지찬 페이지로 바로 온 링크 (예: ?src=ig_me_mn)
         const PUSHN = { show: "음방·라이브", notice: "공지", vote: "투표", video: "새 영상", birthday: "생일", lunch: "식사(문식당)" };
         const refName = (k) => (k.startsWith("push_") ? `🔔 알림 · ${PUSHN[k.slice(5)] || k.slice(5)}` : k.endsWith("_mn") ? `${REFN[k.slice(0, -3)] || k.slice(0, -3)} → 문식당` : REFN[k] || k);
@@ -914,6 +915,8 @@
         // 바깥 링크 이름: 'mnmap.' = 먹지찬 근처에서 찾기, 'food.' = 팬 맛집 지도 링크
         const outName = (k) => { const nm = (h) => OUTN[h] || h; return k.startsWith("mnmap.") ? `📍 근처에서 찾기 · ${nm(k.slice(6))}` : k.startsWith("food.") ? `🍽 팬 맛집 지도 · ${nm(k.slice(5))}` : nm(k); };
         tbl("dvOut", "🖱", "많이 누른 바깥 링크", "사이트에서 눌러 나간 곳 (사이트 이름만, 기기 수)", "out:", new Proxy({}, { get: (_, k) => (typeof k === "string" ? outName(k) : undefined) }));
+        tbl("dvApp", "📱", "앱 사용자", "스토어·TestFlight로 받은 진짜 앱을 연 기기 수 (홈 화면에 추가한 것은 빼고, 12/22부터 셈)", "act:app.",
+          { trk_ios: "SOUL Tracker · 아이폰", trk_android: "SOUL Tracker · 안드로이드", moon_ios: "문식당 · 아이폰", moon_android: "문식당 · 안드로이드" });
         tbl("dvAct", "🍱", "문식당 기능", "그 기능을 쓴 기기 수", "act:",
           { any: "아무거나 뽑기", similar: "비슷한 메뉴 누름", ban: "이 메뉴는 빼기", vend: "골라서 뽑기(식권)", wc: "월드컵 시작", wc_done: "월드컵 끝까지", roulette: "룰렛", save: "이미지 저장", share_x: "공유하기 (12/22 전엔 X 공유)", pick: "지찬이한테 추천", month: "월간 결산", food_add: "맛집 추천 열기", tip: "메뉴 제보 열기", install: "앱으로 추가", skip: "최근 메뉴 빼기 누름", shake: "흔들어서 뽑기", alarm: "식사 알림 창(앱)", alarm_dinner: "저녁 알림 켬(앱)" });
         tbl("dvBias", "⭐", "최애 고른 기기", "그날 들어온 기기 중 그 멤버를 최애로 고른 기기 수 (12/12부터 셈)", "act:bias.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase().replace(/-/g, " ") : undefined) }));
