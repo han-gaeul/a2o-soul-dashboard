@@ -222,6 +222,8 @@ if ("serviceWorker" in navigator) {
     } catch (_) { /* 무시 */ }
   }
   { const sp = new URLSearchParams(location.search).get("src") || ""; if (/^push_[a-z]{2,12}$/.test(sp)) ev("push:" + sp.slice(5)); }
+  // APP_STAT_V1 (12/22): 진짜 앱(스토어·TestFlight)으로 연 기기 — 트래커/문식당, 아이폰/안드로이드별로 하루 한 번 (홈 화면 추가는 아님)
+  { const C = window.Capacitor; if (C && C.isNativePlatform && C.isNativePlatform()) ev(`act:app.${/MoonSikdang/.test(navigator.userAgent) ? "moon" : "trk"}_${C.getPlatform && C.getPlatform() === "ios" ? "ios" : "android"}`); }
   // PUSH_NAV_V1 (12/21): 알림을 누르면 그 알림 화면으로 — 이미 열린 화면(앱·홈 화면 앱)에서도 새로고침 없이 주소만 바꾸고 탭·칸 이동
   //   같은 사이트 주소면 history만 바꾸고 hashchange로 이동(탭·멤버 카드·칸), 다른 사이트(유튜브 라이브 등)면 그 주소로
   window.__pushGo = (u) => {
