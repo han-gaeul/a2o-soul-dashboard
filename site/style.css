@@ -4,9 +4,9 @@
   --chip-fg: #5534d6; --hot: #c81e43; --hot-bg: #d61f45; --accent-bg: #6c4cf5;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0e0e14; --card: #17171f; --text: #ececf3; --muted: #9a9aab;
-          --line: #2a2a36; --accent: #a08bff; --up: #3ddc84; --chip: #262040;
-          --chip-fg: #a08bff; --hot: #ff6b85; --hot-bg: #d61f45; --accent-bg: #6c4cf5; }
+  :root { color-scheme: dark; --bg: #101017; --card: #1c1c27; --text: #f3f3f8; --muted: #b6b6c6;
+          --line: #363646; --accent: #b3a1ff; --up: #4be392; --chip: #2f2852; --soft: #28233f;
+          --chip-fg: #c0b1ff; --hot: #ff8299; --hot-bg: #d61f45; --accent-bg: #6c4cf5; }  /* DARK_V2 (12/22): 카드와 바탕 구분, 회색 글씨 밝게 */
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
@@ -1996,3 +1996,15 @@ dialog.login-pick button.lp-apple, dialog.login-pick button.lp-google { display:
 dialog.login-pick .lp-apple { background: #000; color: #fff; border: 1px solid #000; }
 dialog.login-pick .lp-google { background: #fff; color: #1f1f1f; border: 1px solid #c7c7c7; }
 dialog.login-pick .linkbtn { margin-top: 4px; }
+/* DARK_V2 (12/22): 다크모드에서 밝은 색이 그대로 남아 있던 곳 */
+@media (prefers-color-scheme: dark) {
+  .dd-row b { color: var(--accent); }
+  .ts-past { opacity: .75; } .wk-row.past { opacity: .75; }
+  .wkc-appear { background: #45202f; color: #ff9db3; } .wk-nom { background: #3a2f0b; color: #ffd98a; }
+  .cal-ev.ev-fan, .chip.ev-fan { background: #4a1f35; color: #ffb3d3; } .cal-ev.ev-vote, .chip.ev-vote { background: #22395e; color: #b5d2ff; }
+  .cal-ev.ev-event, .chip.ev-event { background: #1d4030; color: #a5ecc0; } .cal-ev.ev-anniv, .chip.ev-anniv { background: #463514; color: #ffd488; }
+  .ap-open .ap-chip { background: #174428; color: #6ee79a; } .ap-today .ap-chip { background: #45202f; color: #ff9db3; }
+  .mem-tabs button.on, .pc-mine button.on, .pc.have::after { background: var(--accent-bg); }
+  .lk-tips b { color: var(--accent); }
+  .np-kind.k-place { background: #a85f00; } .np-kind.k-prerec { background: #026fa8; }
+}
