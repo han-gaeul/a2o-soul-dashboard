@@ -915,7 +915,7 @@
         const outName = (k) => { const nm = (h) => OUTN[h] || h; return k.startsWith("mnmap.") ? `📍 근처에서 찾기 · ${nm(k.slice(6))}` : k.startsWith("food.") ? `🍽 팬 맛집 지도 · ${nm(k.slice(5))}` : nm(k); };
         tbl("dvOut", "🖱", "많이 누른 바깥 링크", "사이트에서 눌러 나간 곳 (사이트 이름만, 기기 수)", "out:", new Proxy({}, { get: (_, k) => (typeof k === "string" ? outName(k) : undefined) }));
         tbl("dvAct", "🍱", "문식당 기능", "그 기능을 쓴 기기 수", "act:",
-          { any: "아무거나 뽑기", vend: "골라서 뽑기(식권)", wc: "월드컵 시작", wc_done: "월드컵 끝까지", roulette: "룰렛", save: "이미지 저장", share_x: "X 공유", pick: "지찬이한테 추천", month: "월간 결산", food_add: "맛집 추천 열기", tip: "메뉴 제보 열기", install: "앱으로 추가", skip: "최근 메뉴 빼기 누름", shake: "흔들어서 뽑기", alarm: "식사 알림 창(앱)", alarm_dinner: "저녁 알림 켬(앱)" });
+          { any: "아무거나 뽑기", similar: "비슷한 메뉴 누름", ban: "이 메뉴는 빼기", vend: "골라서 뽑기(식권)", wc: "월드컵 시작", wc_done: "월드컵 끝까지", roulette: "룰렛", save: "이미지 저장", share_x: "X 공유", pick: "지찬이한테 추천", month: "월간 결산", food_add: "맛집 추천 열기", tip: "메뉴 제보 열기", install: "앱으로 추가", skip: "최근 메뉴 빼기 누름", shake: "흔들어서 뽑기", alarm: "식사 알림 창(앱)", alarm_dinner: "저녁 알림 켬(앱)" });
         tbl("dvBias", "⭐", "최애 고른 기기", "그날 들어온 기기 중 그 멤버를 최애로 고른 기기 수 (12/12부터 셈)", "act:bias.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase().replace(/-/g, " ") : undefined) }));
         tbl("dvLike", "🪞", "닮은 멤버 결과", "닮은 멤버 테스트에서 그 멤버가 나온 기기 수 (12/12부터 셈)", "act:like.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase().replace(/-/g, " ") : undefined) }));
         tbl("dvMem", "👥", "멤버 페이지 본 기기", "멤버 카드(페이지)를 연 기기 수 (12/12부터 셈)", "act:mem.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase().replace(/-/g, " ") : undefined) }));
