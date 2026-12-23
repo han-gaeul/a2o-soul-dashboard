@@ -2349,7 +2349,8 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
     vg = cfg["howto"].get("vote_guide") or {}
     texts += [str((vg.get("now") or {}).get("title") or "")] + [str(x) for x in (vg.get("now") or {}).get("steps") or []]
     for g in vg.get("apps") or []:
-        texts += [str(g.get(k) or "") for k in ("use", "expire", "cost", "tip")] + [str(x) for x in g.get("get") or []]
+        texts += [str(g.get(k) or "") for k in ("use", "tip")] + [str(x) for x in g.get("max") or []]  # VOTE_GUIDE_V2 그림 카드
+        texts += [str(x) for r in (g.get("earn") or []) + (g.get("vote") or []) for x in r[1:]] + [str(x) for r in g.get("exp") or [] for x in r]
     for v in cfg["howto"]["voting"]:
         texts += [v.get(k, "") for k in ("when", "pre", "live", "note")]
     rd = cfg["howto"].get("radio") or {}
