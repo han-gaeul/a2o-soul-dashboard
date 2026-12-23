@@ -2093,3 +2093,5 @@ img.vt-lg { object-fit: cover; background: #fff; }
   .vg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 }
 .vr .vt-lg { width: 32px; height: 32px; border-radius: 8px; } .vg-apps .vt-lg { width: 26px; height: 26px; border-radius: 7px; } .vg-h .vt-lg { width: 44px; height: 44px; border-radius: 11px; }
+/* TOP_SAFE_V1 (12/23): 앱(아이폰)에서 스크롤한 내용이 시계·배터리와 겹쳐 보이지 않게 위쪽을 바탕색으로 가림 */
+@media (max-width: 1099px) { body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 15; pointer-events: none; } }
