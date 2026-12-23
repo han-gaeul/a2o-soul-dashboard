@@ -1283,6 +1283,23 @@ if ("serviceWorker" in navigator) {
     $("voteHome").remove();
   }
 
+  // 🏆 HMA 신인상 공식 합산 순위 (HMA_RANK_V1) — 바로 위·우리·바로 아래 팀만, 우리와의 차이
+  const H = data.hma || {};
+  if (H.rank && $("hmaRank")) {
+    const nth = (n) => (LANG === "ko" ? `${n}위` : `#${n}`), top = Math.max(...H.rows.map((r) => r.rate));
+    $("hmaRank").replaceChildren(
+      el("div", { class: "hma-h" }, el("b", {}, `🏆 ${tc("HMA 신인상 공식 합산 순위")}`), el("small", {}, `${LANG === "ko" ? `${H.round}차` : `Round ${H.round}`} · ${H.as_of.slice(5).replace("-", "/")} KST`)),
+      el("div", { class: "hma-rows" }, ...H.rows.map((r) => {
+        const gap = r.rate - H.rate, bar = el("i");
+        bar.style.width = `${Math.max(3, (r.rate / top) * 100)}%`;
+        return el("div", { class: r.me ? "me" : "" }, el("span", { class: "n" }, nth(r.rank)), el("span", { class: "nm" }, LANG === "ko" ? r.name : r.en || r.name),
+          el("span", { class: "bar", "aria-hidden": "true" }, bar), el("b", {}, `${r.rate.toFixed(2)}%`),
+          el("small", {}, r.me ? "" : `${gap > 0 ? "+" : "−"}${Math.abs(gap).toFixed(2)}%p`));
+      })),
+      el("p", { class: "small muted" }, tc("후즈팬·엠넷플러스·쿠궁 득표율을 합친 순위예요. 10분마다 바뀌어요")), Object.assign(ext(H.url, `${tc("공식 전체 순위")} ↗`), { className: "hma-go" }));
+    $("hmaRank").hidden = false;
+  }
+
   // 📮 빠진 투표 제보 → 트윗 페이지에서 운영자 확인(✅) → 투표 목록에 (collector/vote_tips.py)
   if ((data.push || {}).api && $("votesSec")) {
     const API = data.push.api.replace(/\/$/, "");

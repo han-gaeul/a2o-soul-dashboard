@@ -6624,3 +6624,29 @@
   id: "Setelah memilih menu, cari terdekat, bagikan, dan rekomendasikan ke Jichan muncul sebaris di bawahnya"
   th: "เมื่อสุ่มเมนูแล้ว ปุ่มหาใกล้ฉัน แชร์ และแนะนำให้จีชานจะอยู่แถวเดียวด้านล่าง"
   pt: "Depois de sortear um prato, buscar por perto, compartilhar e recomendar ao Jichan aparecem em uma linha logo abaixo"
+
+# HMA_RANK_V1
+"HMA 신인상 공식 합산 순위":
+  en: "HMA Rookie: official combined ranking"
+  ja: "HMA新人賞 公式合算順位"
+  zh: "HMA新人奖 官方合计排名"
+  es: "HMA Rookie: ranking oficial combinado"
+  id: "HMA Rookie: peringkat gabungan resmi"
+  th: "HMA รุกกี้: อันดับรวมอย่างเป็นทางการ"
+  pt: "HMA Rookie: ranking oficial combinado"
+"후즈팬·엠넷플러스·쿠궁 득표율을 합친 순위예요. 10분마다 바뀌어요":
+  en: "Combines vote shares from Whosfan, Mnet Plus and coogoong. Updates every 10 minutes"
+  ja: "Whosfan・Mnet Plus・coogoongの得票率を合わせた順位です。10分ごとに更新"
+  zh: "由Whosfan、Mnet Plus、coogoong的得票率合计而成，每10分钟更新"
+  es: "Combina el porcentaje de votos de Whosfan, Mnet Plus y coogoong. Se actualiza cada 10 minutos"
+  id: "Gabungan persentase vote Whosfan, Mnet Plus, dan coogoong. Diperbarui tiap 10 menit"
+  th: "รวมสัดส่วนโหวตจาก Whosfan, Mnet Plus และ coogoong อัปเดตทุก 10 นาที"
+  pt: "Combina a porcentagem de votos do Whosfan, Mnet Plus e coogoong. Atualiza a cada 10 minutos"
+"공식 전체 순위":
+  en: "Full official ranking"
+  ja: "公式の全順位"
+  zh: "官方完整排名"
+  es: "Ranking oficial completo"
+  id: "Peringkat resmi lengkap"
+  th: "อันดับทั้งหมดอย่างเป็นทางการ"
+  pt: "Ranking oficial completo"
