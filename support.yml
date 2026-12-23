@@ -171,12 +171,6 @@ supports:
     place: 인천공항 T1역 지하 4층 승강장 에스컬레이터 옆
     host: "@SeohAria_CN (SEOHA CHINA BAR)"
     url: https://x.com/SeohAria_CN/status/2134863269211132012
-  - kind: 서포트
-    title: THE K-POP 글로벌 TV 서포트 (100% 달성 시 7일·200% 달성 시 14일 송출)
-    start: 2026-11-30
-    end: 2026-12-29
-    host: "@THEKPOP"
-    url: https://x.com/THEKPOP/status/2127296573575147615
   - kind: 광고
     title: "빅크 초이스 Cheer Up! 2단계 리워드 · 합정역 CM보드 (15일간)"
     start: 2026-12-23
@@ -200,7 +194,7 @@ supports:
     host: "@picnic_kr"
     design: "@Johnf9f0b"
     url: https://x.com/picnic_kr/status/2134835938039615879
-    image: img/sup/picnic48-zet.webp   # 영상 속 광고 장면
+    image: img/sup/picnic48-zet-2.webp   # 영상 속 광고 장면
   - kind: 광고
     member: TAI
     title: 피크닠 49주차 위클리 핔차트 우승 광고 (12월 중 송출, 10:00~22:00)
@@ -210,7 +204,7 @@ supports:
     host: "@picnic_kr"
     design: "@tailstales11"
     url: https://x.com/picnic_kr/status/2133851142652092898   # 12/18 시안 공지 (정확한 송출 날짜는 아직)
-    image: img/sup/picnic49-tai.webp   # 영상 속 광고 장면
+    image: img/sup/picnic49-tai-2.webp   # 영상 속 광고 장면
   - kind: 생일카페
     member: SEOHA
     title: "서하 생일카페 XIX: METONIC (12:00~19:00)"

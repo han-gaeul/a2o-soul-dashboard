@@ -12,6 +12,14 @@
 #     url: https://...
 #     credit: "@아이디"   # 선택 — 팬 제보로 넣었으면 '제보 @아이디'로 표시
 votes:
+  - show: 더 케이팝
+    app: 더 케이팝(THE K-POP)
+    title: "글로벌 TV 광고 서포트 모금"
+    start: "2026-11-30 16:00"
+    end: "2026-12-29 16:00"
+    url: https://thekpop.kr/votes/552
+    note: 참여율 100%면 7일, 200%면 14일 TV 송출 · 못 채우면 로열젬만 돌려받고 프리젬은 사라져요
+    source: https://x.com/THEKPOP/status/2127296573575147615
   - show: 더쇼
     app: 빅크(BIGC)
     title: "2026 더쇼 결산 팬 초이스 대상"

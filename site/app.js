@@ -1257,7 +1257,7 @@ if ("serviceWorker" in navigator) {
       const parts = gk ? [["", list]] : [[`📺 ${t("vote_f_show")}`, list.filter(isShow)], [`🗳 ${t("vote_f_app")}`, list.filter((v) => !isShow(v))]];
       $("votes").replaceChildren(...parts.filter(([, l]) => l.length).flatMap(([h, l]) => [
         ...(h ? [el("h3", { class: "vt-group" }, `${h} `, el("span", { class: "muted small" }, String(l.length)))] : []),
-        ...l.map(voteRow)]));
+        ...l.map((v) => voteRow(v))]));  // map(voteRow)로 넘기면 순번이 lite로 들어가 둘째부터 설명이 사라짐
     };
     if (groups.length > 2) $("votes").before(seg);
     drawVotes();
