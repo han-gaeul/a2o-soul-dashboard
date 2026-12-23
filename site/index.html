@@ -176,6 +176,7 @@
     </section>
     <section class="card" id="votesSec">
       <h2>🗳 <span data-i18n="votes">투표</span> <span class="muted small" id="votesCount"></span></h2>
+      <button type="button" class="vg-top" id="vgTop" hidden></button>
       <div class="vt-grid" id="votes"></div>
     </section>
     <section class="card" id="voteGuideSec" hidden>
@@ -395,6 +396,7 @@
   </div>
 
   <div data-tab="guide" hidden>
+    <a class="card guide-link" id="vgFromGuide" href="#vote" hidden></a>
     <section class="card" id="tourSec">
       <h2 data-i18n="tour">사이트 사용법</h2>
       <ol class="tour-list" id="tourList"></ol>

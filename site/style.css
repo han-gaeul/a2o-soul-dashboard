@@ -2055,6 +2055,9 @@ dialog.login-pick .linkbtn { margin-top: 4px; }
 .vg-link { display: block; font-size: 12px; padding: 0; }
 .vg-chk { margin: 10px 0 0; }
 :lang(ko) .vg-card { word-break: keep-all; }
+.vg-top { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 14px; padding: 12px 14px; border: 0; border-radius: 12px; background: var(--chip); color: var(--text); font: 700 15px/1.3 inherit; font-family: inherit; text-align: left; cursor: pointer; }
+.guide-link .gl-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; } .guide-link .gl-tx b { font-size: 15px; } .guide-link .gl-tx small { font-size: 12px; color: var(--muted); } .guide-link .gl-ico { font-size: 22px; } .guide-link .gl-go { color: var(--accent); font-weight: 800; }
+.vg-top[hidden] { display: none; } .vg-top small { color: var(--muted); font-weight: 500; font-size: 12px; } .vg-top b { margin-left: auto; color: var(--accent); font-size: 20px; line-height: 1; }
 .vg-hd { display: block; font-size: 14px; margin: 16px 0 8px; }
 .vg-max { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr); align-items: center; gap: 4px 6px; text-align: center; background: linear-gradient(120deg, #6c4cf5, #9a4be8); color: #fff; border-radius: 14px; padding: 14px 12px; }
 .vg-max b { font-size: 15px; line-height: 1.25; } .vg-max .vg-win b { font-size: 20px; } .vg-ar { font-size: 20px; } .vg-max small { grid-column: 1 / -1; font-size: 12px; }
