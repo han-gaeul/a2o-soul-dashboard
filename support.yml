@@ -19,15 +19,33 @@
 #   kind 예: 생일카페 · 서포트 · 광고 · 나눔 · 컵홀더 · 스트리밍 파티 · 상영회 · 기타
 supports:
   - kind: 광고
+    member: SEOHA
+    title: "서하 생일 광고 · 홍대입구역 공항철도 환승 통로 1번 화면 (20초 · 하루 50회)"
+    start: 2026-12-28
+    end: 2027-01-03
+    place: 홍대입구역 공항철도 환승 통로 1번 화면
+    host: "@SeohAria_CN (SEOHA CHINA BAR)"
+    url: https://x.com/SeohAria_CN/status/2135587337161879561
+    image: https://pbs.twimg.com/media/HaMhSoPbsAACKlz.jpg
+  - kind: 서포트
+    member: SEOHA
+    title: "서하 생일 서포트 · MBC 공연장 거리 깃발 (30세트 60면)"
+    start: 2026-12-31
+    end: 2026-12-31
+    place: MBC 공연장 외부 거리 (공지 글의 보라색·노란색 선 구간)
+    host: "@SeohAria_CN (CHINA SEOHA FANS)"
+    url: https://x.com/SeohAria_CN/status/2134238651437756874
+    image: https://pbs.twimg.com/media/HZ5WvB7a4AAybcW.jpg
+  - kind: 광고
     member: MOON
-    title: "문 데뷔 한 달 축하 광고 · 합정역"
+    title: "문 데뷔 한 달 축하 광고 · 합정역 CM보드 (빅크 투표 1위 보상 · 팬 제작 디자인)"
     start: 2026-12-23      # 운영자가 직접 본 날 (12/23) — 시작·종료일 공지는 못 찾음
     end: 2026-12-31        # 임시 (화면엔 안 나옴). 종료일 확인되면 고치고 open_end 지우기
     open_end: true         # 종료일 모름 → '12.23 ~'로만 표시
     place: 서울 지하철 합정역
     host: "@MOONLitNeverlan & Fans"   # 광고 맨 위에 적힌 이름
-    url: https://x.com/MOONLitNeverlan
-    image: https://pbs.twimg.com/amplify_video_thumb/2135572936149073920/img/lIv0k8Lg-uMtoBlj.jpg
+    url: https://x.com/MOONLitNeverlan/status/2131230006626205875
+    image: https://pbs.twimg.com/media/HZOmnU6bEAA3o1o.jpg
   - kind: 나눔
     member: MOON
     title: "문 응원 키트 나눔 · SBS 가요대전 현장 (오후 1~2시 이후 · 선착순 1인 1개 · 팔로우+인증 2가지)"

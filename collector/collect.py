@@ -2186,10 +2186,11 @@ def collect(cfg, rescan=False):
                     sposts = [dict(xp, id="xs:" + xp["tweet_id"]) for xp in got_s if xp["author"].lower() not in fans_l]
                     if sposts:
                         announce.run(sposts, store, today, kst_datetime, fan_extract, limit)
+                    if got_s:
                         # SUPPORT_PUSH_V1 (12/21): 새 생카·광고 글이 잡히면 관리자 기기로 푸시 (support.yml에 이미 있는 글은 빼고)
                         have = (ROOT / "support.yml").read_text(encoding="utf-8")
                         fresh, texts = [], set()  # 같은 계정이 똑같은 글을 연달아 올린 건 하나만
-                        for xp in sposts:
+                        for xp in got_s:  # SUPPORT_PUSH_V4 (12/23): 팬 정보 계정(x_fans) 글도 — 서하 China Bar 새 광고가 알림에서 빠졌음 (이미 읽은 글이라 추가 비용 없음)
                             tk = (xp["author"].lower(), re.sub(r"https?://\S+|\s+", "", xp.get("caption") or "")[:300])
                             if not_support(xp["author"], xp.get("caption")):
                                 continue  # 투표 독려 글(리워드 전광판 언급 등)은 생카·광고 아님 — 투표 후보로는 위 announce.run에서 그대로
