@@ -295,5 +295,545 @@
 "id": "Dukungan akhir tahun TAI · LED di mal Hohhot kampung halaman 『REWIND』 Part 3 (waktu setempat 10:00~20:00)",
 "th": "ซัพพอร์ตปลายปีของ TAI · จอ LED ที่ห้างสรรพสินค้าในบ้านเกิดฮูฮอต 『REWIND』 Part 3 (เวลาท้องถิ่น 10:00~20:00)",
 "pt": "Apoio de fim de ano do TAI · LED em shopping de Hohhot, sua cidade natal, 『REWIND』 Parte 3 (horário local 10:00~20:00)"
+},
+"100표마다 보너스 별사탕 1개": {
+"en": "1 bonus star candy every 100 votes",
+"ja": "100票ごとにボーナス星キャンディ1個",
+"zh": "每100票获得1颗星星糖奖励",
+"es": "1 caramelo estrella de bonificación cada 100 votos",
+"id": "1 permen bintang bonus setiap 100 suara",
+"th": "ลูกอมดาวโบนัส 1 เม็ดทุกๆ 100 โหวต",
+"pt": "1 doce estrela bônus a cada 100 votos"
+},
+"1표 = 사탕 1개 · 하루 제한 없음": {
+"en": "1 vote = 1 candy · No daily limit",
+"ja": "1票 = キャンディ1個 · 1日の制限なし",
+"zh": "1票 = 1颗糖果 · 每日无限制",
+"es": "1 voto = 1 caramelo · Sin límite diario",
+"id": "1 suara = 1 permen · Tanpa batas harian",
+"th": "1 โหวต = ลูกอม 1 เม็ด · ไม่จำกัดต่อวัน",
+"pt": "1 voto = 1 doce · Sem limite diário"
+},
+"1표 = 투표권 1장 · 투표 수 제한 없음": {
+"en": "1 vote = 1 voting ticket · No limit on number of votes",
+"ja": "1票 = 投票券1枚 · 投票数制限なし",
+"zh": "1票 = 1张投票券 · 投票次数不限",
+"es": "1 voto = 1 boleto de votación · Sin límite de votos",
+"id": "1 suara = 1 tiket voting · Tidak ada batas jumlah suara",
+"th": "1 โหวต = บัตรโหวต 1 ใบ · ไม่จำกัดจำนวนโหวต",
+"pt": "1 voto = 1 ingresso de votação · Sem limite de votos"
+},
+"1표 = 팬포인트 30개 · 하루 10표까지": {
+"en": "1 vote = 30 fan points · Up to 10 votes per day",
+"ja": "1票 = ファンポイント30個 · 1日10票まで",
+"zh": "1票 = 30个粉丝积分 · 每日最多10票",
+"es": "1 voto = 30 puntos de fan · Hasta 10 votos al día",
+"id": "1 suara = 30 poin fan · Maksimal 10 suara per hari",
+"th": "1 โหวต = แฟนพอยท์ 30 แต้ม · สูงสุด 10 โหวตต่อวัน",
+"pt": "1 voto = 30 pontos de fã · Até 10 votos por dia"
+},
+"HMA(한터뮤직어워즈)": {
+"en": "HMA (Hanter Music Awards)",
+"ja": "HMA(ハンターミュージックアワーズ)",
+"zh": "HMA（Hanter音乐大奖）",
+"es": "HMA (Hanter Music Awards)",
+"id": "HMA (Hanter Music Awards)",
+"th": "HMA (Hanter Music Awards)",
+"pt": "HMA (Hanter Music Awards)"
+},
+"HMA는 광고 1개 = 1표만큼 포인트 (하루 25개)": {
+"en": "HMA: 1 ad = points equal to 1 vote (up to 25 per day)",
+"ja": "HMA：広告1回 = 投票1票分のポイント（1日25回まで）",
+"zh": "HMA：1次广告 = 相当于1票的积分（每日最多25次）",
+"es": "HMA: 1 anuncio = puntos equivalentes a 1 voto (25 al día)",
+"id": "HMA: 1 iklan = poin setara 1 suara (maks. 25 per hari)",
+"th": "HMA: ดู 1 โฆษณา = แต้มเท่ากับ 1 โหวต (วันละ 25 ครั้ง)",
+"pt": "HMA: 1 anúncio = pontos equivalentes a 1 voto (até 25 por dia)"
+},
+"광고 1개 = 광고 루미 5개 (하루 20개)": {
+"en": "1 ad = 5 Lumi ad items (up to 20 per day)",
+"ja": "広告1回 = 広告ルミ5個（1日20回まで）",
+"zh": "1次广告 = 5个广告Lumi（每日最多20次）",
+"es": "1 anuncio = 5 Lumi de anuncio (20 al día)",
+"id": "1 iklan = 5 Lumi iklan (maks. 20 per hari)",
+"th": "1 โฆษณา = Lumi โฆษณา 5 ชิ้น (วันละ 20 ครั้ง)",
+"pt": "1 anúncio = 5 Lumi de anúncio (até 20 por dia)"
+},
+"광고 1개 = 그린키위 10개 (하루 20개)": {
+"en": "1 ad = 10 Green Kiwi (up to 20 per day)",
+"ja": "広告1回 = グリーンキウイ10個（1日20回まで）",
+"zh": "1次广告 = 10个青奇异果（每日最多20次）",
+"es": "1 anuncio = 10 Green Kiwi (20 al día)",
+"id": "1 iklan = 10 Green Kiwi (maks. 20 per hari)",
+"th": "1 โฆษณา = Green Kiwi 10 ลูก (วันละ 20 ครั้ง)",
+"pt": "1 anúncio = 10 Green Kiwi (até 20 por dia)"
+},
+"광고 1개 = 루비 1개 (하루 25개)": {
+"en": "1 ad = 1 ruby (up to 25 per day)",
+"ja": "広告1回 = ルビー1個（1日25回まで）",
+"zh": "1次广告 = 1颗红宝石（每日最多25次）",
+"es": "1 anuncio = 1 rubí (25 al día)",
+"id": "1 iklan = 1 ruby (maks. 25 per hari)",
+"th": "1 โฆษณา = รูบี้ 1 เม็ด (วันละ 25 ครั้ง)",
+"pt": "1 anúncio = 1 rubi (até 25 por dia)"
+},
+"광고 1개 = 솜사탕 1개 (광고 칸 3개, 칸마다 1시간에 10개, 하루 120개까지)": {
+"en": "1 ad = 1 cotton candy (3 ad slots, 10 per slot per hour, up to 120 per day)",
+"ja": "広告1回 = わたあめ1個（広告枠3つ、枠ごとに1時間10個、1日120個まで）",
+"zh": "1次广告 = 1个棉花糖（3个广告位，每个广告位每小时10个，每日最多120个）",
+"es": "1 anuncio = 1 algodón de azúcar (3 espacios de anuncio, 10 por espacio cada hora, hasta 120 al día)",
+"id": "1 iklan = 1 permen kapas (3 slot iklan, 10 per slot setiap jam, maks. 120 per hari)",
+"th": "1 โฆษณา = สำลีหวาน 1 ชิ้น (3 ช่องโฆษณา ช่องละ 10 ต่อชั่วโมง สูงสุด 120 ต่อวัน)",
+"pt": "1 anúncio = 1 algodão doce (3 espaços de anúncio, 10 por espaço a cada hora, até 120 por dia)"
+},
+"광고 1개 = 투표권 1장 (1시간에 30개, 하루 제한 없음)": {
+"en": "1 ad = 1 vote ticket (30 per hour, no daily limit)",
+"ja": "広告1回 = 投票券1枚（1時間に30回、1日の上限なし）",
+"zh": "观看1次广告 = 投票券1张（每小时30次，每日无上限）",
+"es": "1 anuncio = 1 boleto de voto (30 por hora, sin límite diario)",
+"id": "1 iklan = 1 tiket vote (30 per jam, tanpa batas harian)",
+"th": "โฆษณา 1 ชิ้น = บัตรโหวต 1 ใบ (30 ครั้งต่อชั่วโมง ไม่จำกัดต่อวัน)",
+"pt": "1 anúncio = 1 ingresso de voto (30 por hora, sem limite diário)"
+},
+"광고 1개 = 팬포인트 6개 (하루 30개)": {
+"en": "1 ad = 6 fan points (30 per day)",
+"ja": "広告1回 = ファンポイント6pt（1日30回）",
+"zh": "观看1次广告 = 粉丝积分6点（每天30次）",
+"es": "1 anuncio = 6 puntos de fan (30 al día)",
+"id": "1 iklan = 6 poin fan (30 per hari)",
+"th": "โฆษณา 1 ชิ้น = แต้มแฟน 6 แต้ม (วันละ 30 ครั้ง)",
+"pt": "1 anúncio = 6 pontos de fã (30 por dia)"
+},
+"광고 1개 = 프리젬 3개 (10분에 3개, 앱에서만)": {
+"en": "1 ad = 3 Prejem (3 per 10 minutes, app only)",
+"ja": "広告1回 = プリジェム3個（10分に3個、アプリのみ）",
+"zh": "观看1次广告 = 3个Prejem（每10分钟3个，仅限App）",
+"es": "1 anuncio = 3 Prejem (3 cada 10 minutos, solo en la app)",
+"id": "1 iklan = 3 Prejem (3 per 10 menit, hanya di aplikasi)",
+"th": "โฆษณา 1 ชิ้น = Prejem 3 ชิ้น (3 ชิ้นทุก 10 นาที เฉพาะในแอป)",
+"pt": "1 anúncio = 3 Prejem (3 a cada 10 minutos, somente no app)"
+},
+"광고 1개 = 하트 20개 (하루 30개, 600하트)": {
+"en": "1 ad = 20 hearts (30 per day, 600 hearts)",
+"ja": "広告1回 = ハート20個（1日30回、600ハート）",
+"zh": "观看1次广告 = 20颗心（每天30次，共600颗心）",
+"es": "1 anuncio = 20 corazones (30 al día, 600 corazones)",
+"id": "1 iklan = 20 hati (30 per hari, 600 hati)",
+"th": "โฆษณา 1 ชิ้น = หัวใจ 20 ดวง (วันละ 30 ครั้ง, 600 หัวใจ)",
+"pt": "1 anúncio = 20 corações (30 por dia, 600 corações)"
+},
+"광고 1개 = 하트비트 3개 (하루 80개, 240하트비트)": {
+"en": "1 ad = 3 heartbeats (80 per day, 240 heartbeats)",
+"ja": "広告1回 = ハートビート3個（1日80回、240ハートビート）",
+"zh": "观看1次广告 = 3个心跳（每天80次，共240个心跳）",
+"es": "1 anuncio = 3 latidos (80 al día, 240 latidos)",
+"id": "1 iklan = 3 heartbeat (80 per hari, 240 heartbeat)",
+"th": "โฆษณา 1 ชิ้น = ฮาร์ตบีท 3 ดวง (วันละ 80 ครั้ง, 240 ฮาร์ตบีท)",
+"pt": "1 anúncio = 3 batimentos (80 por dia, 240 batimentos)"
+},
+"광고 · 룰렛 · 미니게임 (루비 챔심)": {
+"en": "Ads · Roulette · Mini game (Ruby Charm)",
+"ja": "広告 · ルーレット · ミニゲーム（ルビーチャーム）",
+"zh": "广告 · 转盘 · 迷你游戏（Ruby Charm）",
+"es": "Anuncios · Ruleta · Minijuego (Ruby Charm)",
+"id": "Iklan · Roulette · Mini game (Ruby Charm)",
+"th": "โฆษณา · รูเล็ต · มินิเกม (Ruby Charm)",
+"pt": "Anúncios · Roleta · Minijogo (Ruby Charm)"
+},
+"광고 칸 3개를 번갈아 보면 10분 대기를 줄일 수 있어요": {
+"en": "Watch the 3 ad slots in turn to cut the 10-minute wait",
+"ja": "広告枠3つを交互に見ると、10分の待ち時間を短縮できます",
+"zh": "轮流观看3个广告位，可以缩短10分钟的等待时间",
+"es": "Mira los 3 espacios de anuncios por turnos para reducir la espera de 10 minutos",
+"id": "Tonton 3 slot iklan secara bergantian untuk mengurangi waktu tunggu 10 menit",
+"th": "ดูช่องโฆษณา 3 ช่องสลับกันเพื่อลดเวลารอ 10 นาทีได้",
+"pt": "Assista aos 3 espaços de anúncio alternadamente para reduzir a espera de 10 minutos"
+},
+"광고 하루 30개": {
+"en": "Ads, 30 per day",
+"ja": "広告 1日30回",
+"zh": "广告 每天30次",
+"es": "Anuncios, 30 al día",
+"id": "Iklan, 30 per hari",
+"th": "โฆษณา วันละ 30 ครั้ง",
+"pt": "Anúncios, 30 por dia"
+},
+"광고를 하루에 몇 번이든 볼 수 있어서 가장 많이 모을 수 있는 앱이에요": {
+"en": "This is the app where you can collect the most, since you can watch ads as many times as you like in a day",
+"ja": "1日に何回でも広告を見られるので、もっとも多く集められるアプリです",
+"zh": "一天可以无限次观看广告，是能收集最多的应用",
+"es": "Es la app donde más puedes reunir, ya que puedes ver anuncios tantas veces como quieras en un día",
+"id": "Ini aplikasi yang paling banyak bisa dikumpulkan karena iklan bisa ditonton berapa kali pun dalam sehari",
+"th": "นี่คือแอปที่สะสมได้มากที่สุด เพราะดูโฆษณาได้กี่ครั้งก็ได้ในหนึ่งวัน",
+"pt": "Este é o app em que dá para juntar mais, já que você pode assistir a anúncios quantas vezes quiser no dia"
+},
+"그린키위 먼저 쓰고 골드키위는 큰 투표 마감 때까지 아껴 두기. 4일 넘게 안 돌보면 레벨 게이지가 0이 돼요": {
+"en": "Use the Green Kiwi first and save the Gold Kiwi until the big vote deadline. If you don't take care of it for more than 4 days, the level gauge drops to 0.",
+"ja": "グリーンキウイを先に使い、ゴールドキウイは大きな投票の締め切りまで温存しましょう。4日以上お世話をしないとレベルゲージが0になります",
+"zh": "先使用绿色猕猴桃，把金色猕猴桃留到大型投票截止前。超过4天不照顾，等级条会变为0",
+"es": "Usa primero el Kiwi Verde y guarda el Kiwi Dorado hasta la fecha límite de la gran votación. Si no lo cuidas por más de 4 días, el medidor de nivel vuelve a 0",
+"id": "Gunakan Kiwi Hijau dulu dan simpan Kiwi Emas sampai batas akhir vote besar. Jika tidak dirawat lebih dari 4 hari, level gauge menjadi 0",
+"th": "ใช้กีวีเขียวก่อน และเก็บกีวีทองไว้จนถึงวันปิดโหวตใหญ่ ถ้าไม่ดูแลเกิน 4 วัน แถบเลเวลจะกลับเป็น 0",
+"pt": "Use primeiro o Kiwi Verde e guarde o Kiwi Dourado até o prazo da grande votação. Se ficar mais de 4 dias sem cuidar, o medidor de nível zera"
+},
+"그린키위는 매달 15일·말일, 골드키위는 1년": {
+"en": "Green Kiwi: on the 15th and last day of each month; Gold Kiwi: once a year",
+"ja": "グリーンキウイは毎月15日・月末、ゴールドキウイは1年に1回",
+"zh": "绿色猕猴桃每月15日·月末发放，金色猕猴桃每年1次",
+"es": "Kiwi verde: el día 15 y el último día de cada mes; kiwi dorado: 1 vez al año",
+"id": "Kiwi Hijau setiap tanggal 15 dan akhir bulan, Kiwi Emas setahun sekali",
+"th": "กีวีเขียวได้ทุกวันที่ 15 และวันสิ้นเดือน, กีวีทองได้ปีละครั้ง",
+"pt": "Kiwi Verde: dia 15 e último dia de cada mês; Kiwi Dourado: 1 vez por ano"
+},
+"더쇼 · 연말 결산 · 테마 투표": {
+"en": "THE SHOW · Year-End Wrap-Up · Theme Vote",
+"ja": "THE SHOW · 年末総括 · テーマ投票",
+"zh": "THE SHOW · 年终总结 · 主题投票",
+"es": "THE SHOW · Resumen de fin de año · Votación temática",
+"id": "THE SHOW · Ringkasan Akhir Tahun · Voting Tema",
+"th": "THE SHOW · สรุปปลายปี · โหวตธีม",
+"pt": "THE SHOW · Retrospectiva de Fim de Ano · Votação Temática"
+},
+"더쇼는 사전투표에 다 쓰지 말고 생방송 투표용으로 남겨 두기": {
+"en": "Don't use up THE SHOW pre-votes; save them for the live broadcast voting",
+"ja": "THE SHOWの事前投票を使い切らず、生放送の投票用に残しておこう",
+"zh": "THE SHOW的预投票不要全部用完，留到直播投票时使用",
+"es": "No gastes todos los votos previos de THE SHOW; guárdalos para la votación en vivo",
+"id": "Jangan habiskan semua pre-vote THE SHOW; simpan untuk voting siaran langsung",
+"th": "อย่าใช้โหวตล่วงหน้าของ THE SHOW ให้หมด เก็บไว้โหวตตอนถ่ายทอดสด",
+"pt": "Não use todos os votos antecipados do THE SHOW; guarde-os para a votação ao vivo"
+},
+"디어워즈 1표 = 키위 1개": {
+"en": "Dear Awards: 1 vote = 1 Kiwi",
+"ja": "ディアアワーズ 1票 = キウイ1個",
+"zh": "Dear Awards 1票 = 1个猕猴桃",
+"es": "Dear Awards: 1 voto = 1 kiwi",
+"id": "Dear Awards: 1 suara = 1 Kiwi",
+"th": "Dear Awards: 1 โหวต = 1 กีวี",
+"pt": "Dear Awards: 1 voto = 1 Kiwi"
+},
+"디어워즈 · 키윙 레이스": {
+"en": "Dear Awards · Kiwing Race",
+"ja": "ディアアワーズ · キウイングレース",
+"zh": "Dear Awards · Kiwing 竞赛",
+"es": "Dear Awards · Carrera de Kiwing",
+"id": "Dear Awards · Kiwing Race",
+"th": "Dear Awards · การแข่งขัน Kiwing",
+"pt": "Dear Awards · Corrida do Kiwing"
+},
+"랜덤박스 하루 5번": {
+"en": "Random Box: 5 times a day",
+"ja": "ランダムボックス 1日5回",
+"zh": "随机盒子每天5次",
+"es": "Caja aleatoria: 5 veces al día",
+"id": "Random Box 5 kali sehari",
+"th": "กล่องสุ่มวันละ 5 ครั้ง",
+"pt": "Caixa Aleatória: 5 vezes por dia"
+},
+"루비 15~90일 (받은 방법마다 달라요)": {
+"en": "Ruby: 15–90 days (depends on how you received it)",
+"ja": "ルビー 15～90日（受け取り方法によって異なります）",
+"zh": "红宝石：15~90天（根据获得方式不同）",
+"es": "Rubí: 15–90 días (varía según cómo lo recibiste)",
+"id": "Ruby: 15–90 hari (berbeda tergantung cara mendapatkannya)",
+"th": "Ruby: 15–90 วัน (ขึ้นอยู่กับวิธีที่ได้รับ)",
+"pt": "Rubi: 15–90 dias (varia de acordo com a forma como foi recebido)"
+},
+"루비 뽑기 하루 20번 (10분마다)": {
+"en": "Ruby draw: 20 times a day (every 10 minutes)",
+"ja": "ルビーくじ 1日20回（10分ごと）",
+"zh": "红宝石抽取每天20次（每10分钟一次）",
+"es": "Sorteo de Rubí: 20 veces al día (cada 10 minutos)",
+"id": "Undian Ruby 20 kali sehari (setiap 10 menit)",
+"th": "สุ่ม Ruby วันละ 20 ครั้ง (ทุก 10 นาที)",
+"pt": "Sorteio de Rubi: 20 vezes por dia (a cada 10 minutos)"
+},
+"룰렛": {
+"en": "Roulette",
+"ja": "ルーレット",
+"zh": "转盘",
+"es": "Ruleta",
+"id": "Roulette",
+"th": "วงล้อสุ่ม",
+"pt": "Roleta"
+},
+"매일 출석 (타임 챔심)": {
+"en": "Daily Attendance (Time Chamsim)",
+"ja": "毎日出席（タイムチャムシム）",
+"zh": "每日签到（Time Chamsim）",
+"es": "Asistencia diaria (Time Chamsim)",
+"id": "Absensi Harian (Time Chamsim)",
+"th": "เช็คอินประจำวัน (Time Chamsim)",
+"pt": "Presença Diária (Time Chamsim)"
+},
+"매일 출석 (한 달 20일 채우면 블루잼 800개)": {
+"en": "Daily attendance (reach 20 days in a month for 800 Blue Jam)",
+"ja": "毎日出席（1ヶ月に20日達成でブルージャム800個）",
+"zh": "每日签到（一个月签到满20天可获得蓝色果酱800个）",
+"es": "Asistencia diaria (completa 20 días en un mes para obtener 800 Blue Jam)",
+"id": "Absen harian (capai 20 hari dalam sebulan untuk 800 Blue Jam)",
+"th": "เช็กอินรายวัน (เช็กอินให้ครบ 20 วันในหนึ่งเดือนเพื่อรับ Blue Jam 800 ชิ้น)",
+"pt": "Presença diária (complete 20 dias em um mês para ganhar 800 Blue Jam)"
+},
+"매일 출석 체크": {
+"en": "Daily attendance check",
+"ja": "毎日出席チェック",
+"zh": "每日签到检查",
+"es": "Verificación de asistencia diaria",
+"id": "Cek absen harian",
+"th": "เช็กอินรายวัน",
+"pt": "Check-in diário"
+},
+"무료 루미 30일, 광고 루미 60일": {
+"en": "Free Lumi 30 days, ad Lumi 60 days",
+"ja": "無料ルミ30日、広告ルミ60日",
+"zh": "免费Lumi 30天，广告Lumi 60天",
+"es": "Lumi gratis 30 días, Lumi por anuncio 60 días",
+"id": "Lumi gratis 30 hari, Lumi iklan 60 hari",
+"th": "Lumi ฟรี 30 วัน, Lumi จากโฆษณา 60 วัน",
+"pt": "Lumi grátis 30 dias, Lumi por anúncio 60 dias"
+},
+"무료 룰렛 하루 1번": {
+"en": "Free roulette once a day",
+"ja": "無料ルーレット 1日1回",
+"zh": "免费转盘每天1次",
+"es": "Ruleta gratis una vez al día",
+"id": "Roulette gratis sekali sehari",
+"th": "วงล้อฟรีวันละ 1 ครั้ง",
+"pt": "Roleta grátis uma vez por dia"
+},
+"물주기·털깎기 하루 3번씩 (레벨업하면 그린키위 100개)": {
+"en": "Water & groom 3 times a day each (level up for 100 Green Kiwi)",
+"ja": "水やり・毛刈り 1日3回ずつ（レベルアップでグリーンキウイ100個）",
+"zh": "浇水·剪毛每天各3次（升级可获得绿色猕猴桃100个）",
+"es": "Regar y esquilar 3 veces al día cada uno (sube de nivel para 100 Green Kiwi)",
+"id": "Siram & cukur 3 kali sehari masing-masing (naik level untuk 100 Green Kiwi)",
+"th": "รดน้ำ·ตัดขน วันละ 3 ครั้งต่อรายการ (เลเวลอัปรับ Green Kiwi 100 ชิ้น)",
+"pt": "Regar·tosar 3 vezes por dia cada (suba de nível para ganhar 100 Green Kiwi)"
+},
+"뮤직뱅크 1표 = 하트 50개, HMA 1표 = 하트 60개 · 한 번에 500표까지, 10분 뒤 또 가능": {
+"en": "Music Bank 1 vote = 50 hearts, HMA 1 vote = 60 hearts · up to 500 votes at a time, available again after 10 minutes",
+"ja": "Music Bank 1票 = ハート50個、HMA 1票 = ハート60個 · 一度に500票まで、10分後に再び可能",
+"zh": "Music Bank 1票 = 50颗心，HMA 1票 = 60颗心 · 每次最多500票，10分钟后可再次投票",
+"es": "Music Bank 1 voto = 50 corazones, HMA 1 voto = 60 corazones · hasta 500 votos a la vez, disponible de nuevo tras 10 minutos",
+"id": "Music Bank 1 suara = 50 hati, HMA 1 suara = 60 hati · hingga 500 suara sekali, bisa lagi setelah 10 menit",
+"th": "Music Bank 1 โหวต = 50 หัวใจ, HMA 1 โหวต = 60 หัวใจ · ได้สูงสุด 500 โหวตต่อครั้ง โหวตใหม่ได้หลัง 10 นาที",
+"pt": "Music Bank 1 voto = 50 corações, HMA 1 voto = 60 corações · até 500 votos por vez, disponível de novo após 10 minutos"
+},
+"뮤직뱅크 · HMA": {
+"en": "Music Bank · HMA",
+"ja": "Music Bank · HMA",
+"zh": "Music Bank · HMA",
+"es": "Music Bank · HMA",
+"id": "Music Bank · HMA",
+"th": "Music Bank · HMA",
+"pt": "Music Bank · HMA"
+},
+"미션": {
+"en": "Missions",
+"ja": "ミッション",
+"zh": "任务",
+"es": "Misiones",
+"id": "Misi",
+"th": "ภารกิจ",
+"pt": "Missões"
+},
+"미션 = 골드키위": {
+"en": "Mission = Golden Kiwi",
+"ja": "ミッション = ゴールドキウイ",
+"zh": "任务 = 金色猕猴桃",
+"es": "Misión = Golden Kiwi",
+"id": "Misi = Golden Kiwi",
+"th": "ภารกิจ = Golden Kiwi",
+"pt": "Missão = Golden Kiwi"
+},
+"미션 = 보너스 별사탕": {
+"en": "Mission = bonus star candy",
+"ja": "ミッション = ボーナス星飴",
+"zh": "任务 = 奖励星星糖",
+"es": "Misión = caramelo estrella de bonificación",
+"id": "Misi = permen bintang bonus",
+"th": "ภารกิจ = ลูกอมดาวโบนัส",
+"pt": "Missão = doce estrela bônus"
+},
+"블루잼은 매달 15일·말일": {
+"en": "Bluejam is given on the 15th and the last day of each month",
+"ja": "ブルージャムは毎月15日・月末に付与",
+"zh": "蓝果酱每月15日·月末发放",
+"es": "Blujam se entrega el día 15 y el último día de cada mes",
+"id": "Bluejam diberikan setiap tanggal 15 dan akhir bulan",
+"th": "Bluejam จะได้รับในวันที่ 15 และวันสุดท้ายของทุกเดือน",
+"pt": "Bluejam é dado no dia 15 e no último dia de cada mês"
+},
+"블루잼은 사라지는 날과 타임어택 시간에 쓰기": {
+"en": "Use Bluejam on the day it expires and during Time Attack hours",
+"ja": "消滅する日とタイムアタック時間にブルージャムを使用",
+"zh": "在即将过期的那天和限时挑战时间使用蓝果酱",
+"es": "Usa Blujam el día que expira y durante el horario de Time Attack",
+"id": "Gunakan Bluejam pada hari kedaluwarsanya dan saat jam Time Attack",
+"th": "ใช้ Bluejam ในวันที่หมดอายุและในช่วงเวลา Time Attack",
+"pt": "Use o Bluejam no dia em que expira e durante os horários do Time Attack"
+},
+"빅크 X 팔로우 프리젬 40개 (한 번)": {
+"en": "BIC X Follow Freegel 40 (once)",
+"ja": "BIC X フォロー フリージェル 40個（1回のみ）",
+"zh": "BIC X 关注 Freegel 40个（仅一次）",
+"es": "BIC X Seguir Freegel 40 (una vez)",
+"id": "BIC X Ikuti Freegel 40 (sekali)",
+"th": "BIC X ติดตาม Freegel 40 ชิ้น (ครั้งเดียว)",
+"pt": "BIC X Seguir Freegel 40 (uma vez)"
+},
+"사전투표 1표 = 광고 루미 5개 · 생방송 1표 = 광고 루미 50개, 최대 5표": {
+"en": "Pre-vote 1 vote = 5 Ad Lumi · Live 1 vote = 50 Ad Lumi, up to 5 votes",
+"ja": "事前投票1票 = 広告ルミ5個 · 生配信1票 = 広告ルミ50個、最大5票",
+"zh": "预投票1票 = 广告流明5个 · 直播1票 = 广告流明50个，最多5票",
+"es": "1 voto en preventa = 5 Ad Lumi · 1 voto en directo = 50 Ad Lumi, máximo 5 votos",
+"id": "1 suara pra-voting = 5 Ad Lumi · 1 suara siaran langsung = 50 Ad Lumi, maks. 5 suara",
+"th": "โหวตล่วงหน้า 1 โหวต = Ad Lumi 5 ชิ้น · ไลฟ์ 1 โหวต = Ad Lumi 50 ชิ้น สูงสุด 5 โหวต",
+"pt": "1 voto na pré-votação = 5 Ad Lumi · 1 voto ao vivo = 50 Ad Lumi, máximo de 5 votos"
+},
+"사전투표 1표 = 하트비트 3개, 제한 없음 · 생방송 1표 = 하트비트 30개, 최대 5표": {
+"en": "Pre-vote 1 vote = 3 Heartbeat, unlimited · Live 1 vote = 30 Heartbeat, up to 5 votes",
+"ja": "事前投票1票 = ハートビート3個、制限なし · 生配信1票 = ハートビート30個、最大5票",
+"zh": "预投票1票 = 心跳3个，不限次数 · 直播1票 = 心跳30个，最多5票",
+"es": "1 voto en preventa = 3 Heartbeat, sin límite · 1 voto en directo = 30 Heartbeat, máximo 5 votos",
+"id": "1 suara pra-voting = 3 Heartbeat, tanpa batas · 1 suara siaran langsung = 30 Heartbeat, maks. 5 suara",
+"th": "โหวตล่วงหน้า 1 โหวต = Heartbeat 3 ชิ้น ไม่จำกัด · ไลฟ์ 1 โหวต = Heartbeat 30 ชิ้น สูงสุด 5 โหวต",
+"pt": "1 voto na pré-votação = 3 Heartbeat, sem limite · 1 voto ao vivo = 30 Heartbeat, máximo de 5 votos"
+},
+"생방송 1표 = 루비 50개, 최대 5표 · 핫스테이지 1표 = 루비 30개": {
+"en": "Live 1 vote = 50 Ruby, up to 5 votes · Hot Stage 1 vote = 30 Ruby",
+"ja": "生配信1票 = ルビー50個、最大5票 · ホットステージ1票 = ルビー30個",
+"zh": "直播1票 = 红宝石50个，最多5票 · 热门舞台1票 = 红宝石30个",
+"es": "1 voto en directo = 50 Ruby, máximo 5 votos · 1 voto en Hot Stage = 30 Ruby",
+"id": "1 suara siaran langsung = 50 Ruby, maks. 5 suara · 1 suara Hot Stage = 30 Ruby",
+"th": "ไลฟ์ 1 โหวต = Ruby 50 ชิ้น สูงสุด 5 โหวต · Hot Stage 1 โหวต = Ruby 30 ชิ้น",
+"pt": "1 voto ao vivo = 50 Ruby, máximo de 5 votos · 1 voto no Hot Stage = 30 Ruby"
+},
+"생방송용 광고 루미 250개를 남겨 두기": {
+"en": "Keep 250 Ad Lumi aside for the live broadcast",
+"ja": "生配信用の広告ルミを250個残しておく",
+"zh": "为直播保留250个广告流明",
+"es": "Guarda 250 Ad Lumi para el directo",
+"id": "Simpan 250 Ad Lumi untuk siaran langsung",
+"th": "เก็บ Ad Lumi 250 ชิ้นไว้สำหรับไลฟ์",
+"pt": "Guarde 250 Ad Lumi para a transmissão ao vivo"
+},
+"생방송용 루비 250개는 항상 남겨 두기": {
+"en": "Always keep 250 Ruby aside for the live broadcast",
+"ja": "生配信用のルビーは常に250個残しておく",
+"zh": "始终保留250个红宝石用于直播",
+"es": "Guarda siempre 250 Ruby para el directo",
+"id": "Selalu simpan 250 Ruby untuk siaran langsung",
+"th": "เก็บ Ruby 250 ชิ้นไว้เสมอสำหรับไลฟ์",
+"pt": "Guarde sempre 250 Ruby para a transmissão ao vivo"
+},
+"생방송용 하트비트 150개를 먼저 남겨 두고 나머지를 사전투표에": {
+"en": "Keep 150 Heartbeat aside first for the live broadcast, and use the rest for pre-voting",
+"ja": "生配信用のハートビートを先に150個残し、残りを事前投票に使用",
+"zh": "先保留150个心跳用于直播，其余用于预投票",
+"es": "Guarda primero 150 Heartbeat para el directo y usa el resto en la preventa",
+"id": "Simpan dulu 150 Heartbeat untuk siaran langsung, sisanya untuk pra-voting",
+"th": "เก็บ Heartbeat 150 ชิ้นไว้ก่อนสำหรับไลฟ์ แล้วใช้ที่เหลือโหวตล่วงหน้า",
+"pt": "Guarde primeiro 150 Heartbeat para a transmissão ao vivo e use o restante na pré-votação"
+},
+"솜사탕은 그날 밤 12시, 보너스 별사탕은 다음 달 15일": {
+"en": "Cotton candy is due at midnight that day, bonus star candy on the 15th of next month",
+"ja": "わたがしは当日深夜0時、ボーナス星キャンディは翌月15日",
+"zh": "棉花糖当晚12点发放，奖励星星糖在次月15日",
+"es": "El algodón de azúcar llega a medianoche ese día; el caramelo estrella extra, el día 15 del mes siguiente",
+"id": "Permen kapas diberikan pukul 12 malam hari itu, permen bintang bonus tanggal 15 bulan depan",
+"th": "ลูกอมปุยนุ่นจะได้รับเที่ยงคืนของวันนั้น ลูกอมดาวโบนัสจะได้รับวันที่ 15 ของเดือนถัดไป",
+"pt": "O algodão doce é entregue à meia-noite daquele dia; o doce de estrela bônus, no dia 15 do mês seguinte"
+},
+"솜사탕은 매일 사라지니 그날 모은 건 그날 다 쓰기. 한 기기에 계정 3개까지만 (넘으면 정지)": {
+"en": "Cotton candy disappears every day, so use everything you collect that day. Up to 3 accounts per device (going over will result in suspension)",
+"ja": "綿あめは毎日消えるので、その日に集めたものはその日のうちに使い切ってください。1台の端末につきアカウントは3つまで（超えると停止されます）",
+"zh": "棉花糖每天都会消失，所以当天收集的都要当天用完。每台设备最多3个账号（超出将被停止使用）",
+"es": "Los algodones de azúcar desaparecen cada día, así que usa todo lo que juntes ese mismo día. Máximo 3 cuentas por dispositivo (si te pasas, se suspenderá la cuenta)",
+"id": "Permen kapas hilang setiap hari, jadi gunakan semua yang terkumpul hari itu juga. Maksimal 3 akun per perangkat (jika melebihi, akan diblokir)",
+"th": "สำลีน้ำตาลจะหายไปทุกวัน จึงควรใช้ให้หมดภายในวันที่รวบรวมมา มีได้สูงสุด 3 บัญชีต่ออุปกรณ์ (หากเกินจะถูกระงับ)",
+"pt": "O algodão-doce desaparece todos os dias, então use tudo o que juntar no mesmo dia. Máximo de 3 contas por dispositivo (ultrapassar resultará em suspensão)"
+},
+"스타 5개 = 루비 챔심 1개": {
+"en": "5 Stars = 1 Ruby Champ Sim",
+"ja": "スター5個 = ルビーのチャムシム1個",
+"zh": "5颗星星 = 1个红宝石Champ SIM",
+"es": "5 estrellas = 1 Ruby Champ Sim",
+"id": "5 Bintang = 1 Ruby Champ Sim",
+"th": "5 ดาว = Ruby Champ Sim 1 ชิ้น",
+"pt": "5 Estrelas = 1 Ruby Champ Sim"
+},
+"스타바이브 어워즈 · 테마 투표": {
+"en": "STAR VIBE AWARDS · Theme Vote",
+"ja": "STAR VIBE AWARDS · テーマ投票",
+"zh": "STAR VIBE AWARDS · 主题投票",
+"es": "STAR VIBE AWARDS · Votación temática",
+"id": "STAR VIBE AWARDS · Voting Tema",
+"th": "STAR VIBE AWARDS · โหวตตามธีม",
+"pt": "STAR VIBE AWARDS · Votação de Tema"
+},
+"앱 설치 없이 웹에서 구글·라인 로그인으로 바로 투표할 수 있어요": {
+"en": "You can vote right away on the web by logging in with Google or LINE, no app installation needed",
+"ja": "アプリをインストールしなくても、ウェブでGoogleまたはLINEでログインしてすぐに投票できます",
+"zh": "无需安装应用，在网页上用Google或LINE登录即可直接投票",
+"es": "Puedes votar directamente en la web iniciando sesión con Google o LINE, sin instalar ninguna app",
+"id": "Kamu bisa langsung memberikan suara di web dengan login menggunakan Google atau LINE, tanpa perlu instal aplikasi",
+"th": "โหวตได้ทันทีบนเว็บโดยล็อกอินด้วย Google หรือ LINE ไม่ต้องติดตั้งแอป",
+"pt": "Você pode votar direto pela web fazendo login com Google ou LINE, sem precisar instalar o aplicativo"
+},
+"엠카 투표는 다음 날로 안 넘어가니 투표 기간엔 매일 하기": {
+"en": "M Countdown votes don't carry over to the next day, so vote every day during the voting period",
+"ja": "M COUNTDOWNの投票は翌日に持ち越しされないので、投票期間中は毎日投票してください",
+"zh": "M Countdown的投票不会累积到第二天，所以投票期间每天都要投",
+"es": "Los votos de M Countdown no se acumulan al día siguiente, así que vota todos los días durante el período de votación",
+"id": "Suara M Countdown tidak berlaku untuk hari berikutnya, jadi vote setiap hari selama periode voting",
+"th": "โหวต M Countdown จะไม่ยกไปวันถัดไป ดังนั้นควรโหวตทุกวันในช่วงเวลาโหวต",
+"pt": "Os votos do M Countdown não passam para o dia seguinte, então vote todos os dias durante o período de votação"
+},
+"엠카 투표는 모을 필요 없이 무료": {
+"en": "M Countdown votes are free and don't need to be collected",
+"ja": "M COUNTDOWNの投票は無料で、集める必要はありません",
+"zh": "M Countdown投票免费，无需收集",
+"es": "Los votos de M Countdown son gratuitos y no necesitas juntarlos",
+"id": "Suara M Countdown gratis dan tidak perlu dikumpulkan",
+"th": "โหวต M Countdown ฟรี ไม่ต้องสะสม",
+"pt": "Os votos do M Countdown são gratuitos e não precisam ser acumulados"
+},
+"엠카는 하루 5표 · HMA는 제한 없음": {
+"en": "M Countdown: 5 votes per day · HMA: unlimited",
+"ja": "M COUNTDOWNは1日5票 · HMAは制限なし",
+"zh": "M Countdown每天5票 · HMA无限制",
+"es": "M Countdown: 5 votos al día · HMA: sin límite",
+"id": "M Countdown: 5 suara per hari · HMA: tanpa batas",
+"th": "M Countdown: วันละ 5 โหวต · HMA: ไม่จำกัด",
+"pt": "M Countdown: 5 votos por dia · HMA: sem limite"
+},
+"엠카운트다운 · HMA": {
+"en": "M Countdown · HMA",
+"ja": "M COUNTDOWN · HMA",
+"zh": "M Countdown · HMA",
+"es": "M Countdown · HMA",
+"id": "M Countdown · HMA",
+"th": "M Countdown · HMA",
+"pt": "M Countdown · HMA"
+},
+"연말 K-POP 스테이지 킹 1표 = 스타 10개 또는 젬 10개": {
+"en": "Year-End K-POP Stage King: 1 vote = 10 Stars or 10 Gems",
+"ja": "年末K-POPステージキング：1票 = スター10個またはジェム10個",
+"zh": "年末K-POP舞台之王：1票 = 10颗星星或10颗宝石",
+"es": "Rey del Escenario K-POP de Fin de Año: 1 voto = 10 estrellas o 10 gemas",
+"id": "Year-End K-POP Stage King: 1 suara = 10 Bintang atau 10 Gem",
+"th": "Year-End K-POP Stage King: 1 โหวต = 10 ดาว หรือ 10 เจม",
+"pt": "Rei do Palco K-POP de Fim de Ano: 1 voto = 10 Estrelas ou 10 Gemas"
+},
+"월~금 5일 매일 10표를 하려면 팬포인트 1,500개가 필요해요": {
+"en": "To vote 10 times a day for 5 days (Mon–Fri), you need 1,500 fan points",
+"ja": "月～金の5日間、毎日10票投票するには、ファンポイントが1,500個必要です",
+"zh": "要在周一至周五的5天里每天投10票，需要1,500个粉丝积分",
+"es": "Para votar 10 veces al día durante 5 días (lunes a viernes), necesitas 1.500 puntos de fan",
+"id": "Untuk memberikan 10 suara setiap hari selama 5 hari (Senin–Jumat), kamu butuh 1.500 fan point",
+"th": "หากต้องการโหวตวันละ 10 ครั้งเป็นเวลา 5 วัน (จันทร์–ศุกร์) คุณต้องมี 1,500 แต้มแฟน",
+"pt": "Para votar 10 vezes por dia durante 5 dias (seg–sex), você precisa de 1.500 pontos de fã"
 }
 }
