@@ -6576,6 +6576,27 @@
   ],
   "site_news": [
    {
+    "body": "에투소 생일카페·광고·팬 이벤트를 응원 탭 한곳에서 보고, 나라·종류·멤버별로 고를 수 있어요",
+    "date": "2026-12-23",
+    "detail": [
+     [
+      "📍 언제·어디서",
+      "날짜·장소·주최와 포스터가 나오고, 누르면 공지 글이 열려요"
+     ],
+     [
+      "🔎 골라 보기",
+      "나라·종류·멤버를 같이 고를 수 있어요 (예: 중국 + 생일카페)"
+     ],
+     [
+      "🌏 해외 이벤트",
+      "태국·중국·인도네시아 이벤트도 있어요 — 우리 나라 이벤트는 맨 아래에서 제보해 주세요"
+     ]
+    ],
+    "go": "#supports",
+    "image": "img/news/2026-12-23.webp",
+    "title": "🎂 생카·광고·팬 이벤트 모아 보기"
+   },
+   {
     "body": "알림에서 '새 포토카드'를 켜면 최애 카드가 들어올 때 바로, 최애가 없으면 그날 들어온 카드를 저녁 7시에 모아서 알려 줘요",
     "date": "2026-12-16",
     "detail": [
@@ -24252,6 +24273,15 @@
    "th": "แจกของ",
    "zh": "无料分享"
   },
+  "나라·종류·멤버를 같이 고를 수 있어요 (예: 중국 + 생일카페)": {
+   "en": "Combine country, type and member (e.g. China + birthday café)",
+   "es": "Combina país, tipo y miembro (p. ej., China + café de cumpleaños)",
+   "id": "Gabungkan negara, jenis, dan member (mis. Tiongkok + kafe ulang tahun)",
+   "ja": "国・種類・メンバーを組み合わせて選べます (例: 中国 + 誕生日カフェ)",
+   "pt": "Combine país, tipo e membro (ex.: China + café de aniversário)",
+   "th": "เลือกประเทศ ประเภท และเมมเบอร์พร้อมกันได้ (เช่น จีน + คาเฟ่วันเกิด)",
+   "zh": "可同时选择国家、类型和成员 (例: 中国 + 生日咖啡)"
+  },
   "나와 닮은 멤버 찾기가 멤버 탭에서 놀이터 탭으로 옮겨졌어요": {
    "en": "'Which member are you like?' moved from the Members tab to the Play tab",
    "es": "'¿A qué miembro te pareces?' pasó de Miembros a Juegos",
@@ -24261,6 +24291,15 @@
    "pt": "'Com qual membro você parece?' foi da aba Membros para Jogos",
    "th": "'เราเหมือนเมมเบอร์คนไหน' ย้ายจากแท็บเมมเบอร์ไปแท็บเล่นเกม",
    "zh": "「找找和我像的成员」从成员页移到了游乐场页"
+  },
+  "날짜·장소·주최와 포스터가 나오고, 누르면 공지 글이 열려요": {
+   "en": "Shows the date, place, host and poster; tap to open the notice",
+   "es": "Muestra fecha, lugar, organizador y póster; toca para abrir el aviso",
+   "id": "Menampilkan tanggal, tempat, penyelenggara, dan poster; ketuk untuk membuka pengumuman",
+   "ja": "日付・場所・主催とポスターが表示され、タップすると告知投稿が開きます",
+   "pt": "Mostra data, local, organizador e pôster; toque para abrir o aviso",
+   "th": "แสดงวันที่ สถานที่ ผู้จัด และโปสเตอร์ แตะเพื่อเปิดโพสต์ประกาศ",
+   "zh": "显示日期、地点、主办和海报,点击可打开公告帖"
   },
   "내 상황과 연결해서 진심을 담아 쓰기 (출근길·시험 기간·오늘 있었던 일 등) — 같은 문구 복붙은 피하기": {
    "en": "Write sincerely and tie it to your own life (commute, exams, something from today) — avoid copy-pasting the same text",
@@ -26158,6 +26197,15 @@
    "th": "เพลย์ลิสต์สตรีม 1 ชั่วโมงของ A2O SOUL",
    "zh": "A2O SOUL 1小时打榜歌单"
   },
+  "에투소 생일카페·광고·팬 이벤트를 응원 탭 한곳에서 보고, 나라·종류·멤버별로 고를 수 있어요": {
+   "en": "See A2O SOUL birthday cafés, ads and fan events together in the Support tab, and filter by country, type or member",
+   "es": "Mira cafés de cumpleaños, anuncios y eventos de fans de A2O SOUL en la pestaña de apoyo y filtra por país, tipo o miembro",
+   "id": "Lihat kafe ulang tahun, iklan, dan event fans A2O SOUL di tab Dukungan, lalu pilih per negara, jenis, atau member",
+   "ja": "A2O SOULの誕生日カフェ・広告・ファンイベントを応援タブでまとめて見られ、国・種類・メンバー別に選べます",
+   "pt": "Veja cafés de aniversário, anúncios e eventos de fãs do A2O SOUL na aba de apoio e filtre por país, tipo ou membro",
+   "th": "ดูคาเฟ่วันเกิด โฆษณา และอีเวนต์แฟนคลับของ A2O SOUL ได้ในแท็บซัพพอร์ต เลือกตามประเทศ ประเภท หรือเมมเบอร์ได้",
+   "zh": "在应援页一处查看A2O SOUL的生日咖啡、应援广告和粉丝活动,并可按国家、类型、成员筛选"
+  },
   "에투소 스밍 리스트": {
    "en": "A2O SOUL streaming playlist",
    "es": "Playlist de streaming de A2O SOUL",
@@ -27541,6 +27589,15 @@
    "th": "แสดงซิทคอม 'บ้านสราญแลนด์' (2018) ช่อง One31",
    "zh": "出演泰国One31情景喜剧《Ban Saran Land》（2018）"
   },
+  "태국·중국·인도네시아 이벤트도 있어요 — 우리 나라 이벤트는 맨 아래에서 제보해 주세요": {
+   "en": "Includes events in Thailand, China and Indonesia. Send us events in your country from the bottom of the section",
+   "es": "Incluye eventos en Tailandia, China e Indonesia. Envíanos los de tu país al final de la sección",
+   "id": "Ada event di Thailand, Tiongkok, dan Indonesia. Kirim event di negaramu lewat bagian paling bawah",
+   "ja": "タイ・中国・インドネシアのイベントもあります。あなたの国のイベントは一番下から教えてください",
+   "pt": "Inclui eventos na Tailândia, China e Indonésia. Envie os do seu país no fim da seção",
+   "th": "มีอีเวนต์ในไทย จีน และอินโดนีเซียด้วย แจ้งอีเวนต์ในประเทศของคุณได้ที่ด้านล่างสุด",
+   "zh": "也有泰国、中国、印度尼西亚的活动。你所在国家的活动可在最下方投稿"
+  },
   "태국어 더빙 아역 성우 — 디즈니 '엔칸토' 안토니오, '피노키오'(2022) 피노키오 등": {
    "en": "Child voice actor for Thai dubs — Antonio in Disney's 'Encanto', Pinocchio in 'Pinocchio' (2022) and more",
    "es": "Actor de doblaje infantil en tailandés — Antonio en 'Encanto' de Disney, Pinocho en 'Pinocho' (2022) y más",
@@ -28207,6 +28264,15 @@
    "th": "🆕 แท็บอัปเดต",
    "zh": "🆕 更新页"
   },
+  "🌏 해외 이벤트": {
+   "en": "🌏 Events abroad",
+   "es": "🌏 Eventos en otros países",
+   "id": "🌏 Event luar negeri",
+   "ja": "🌏 海外イベント",
+   "pt": "🌏 Eventos no exterior",
+   "th": "🌏 อีเวนต์ต่างประเทศ",
+   "zh": "🌏 海外活动"
+  },
   "🌟 새로운 시대를 열어갈 주역! K-POP의 새로운 아이콘은? 투표 OPEN!": {
    "en": "🌟 The leaders of a new era! Who is K-POP's new icon? Voting OPEN!",
    "es": "🌟 ¡Los protagonistas de una nueva era! ¿Quién es el nuevo ícono del K-POP? ¡Votación ABIERTA!",
@@ -28236,6 +28302,15 @@
    "pt": "🍱 O que o Jichan come hoje",
    "th": "🍱 วันนี้จีชานกินอะไรดี",
    "zh": "🍱 今天吃什么"
+  },
+  "🎂 생카·광고·팬 이벤트 모아 보기": {
+   "en": "🎂 Birthday cafés, ads & fan events in one place",
+   "es": "🎂 Cafés de cumpleaños, anuncios y eventos de fans en un solo lugar",
+   "id": "🎂 Kafe ulang tahun, iklan & event fans di satu tempat",
+   "ja": "🎂 誕生日カフェ・広告・ファンイベントまとめ",
+   "pt": "🎂 Cafés de aniversário, anúncios e eventos de fãs num só lugar",
+   "th": "🎂 รวมคาเฟ่วันเกิด โฆษณา และอีเวนต์แฟนคลับ",
+   "zh": "🎂 生日咖啡·应援广告·粉丝活动一览"
   },
   "🎉 레벨업 알림": {
    "en": "🎉 Level-up alert",
@@ -28406,6 +28481,15 @@
    "th": "📊 วิธีนับคะแนน",
    "zh": "📊 积分规则"
   },
+  "📍 언제·어디서": {
+   "en": "📍 When & where",
+   "es": "📍 Cuándo y dónde",
+   "id": "📍 Kapan & di mana",
+   "ja": "📍 いつ・どこで",
+   "pt": "📍 Quando e onde",
+   "th": "📍 เมื่อไหร่ ที่ไหน",
+   "zh": "📍 时间·地点"
+  },
   "📢 설문 반영 업데이트": {
    "en": "📢 Update from your survey answers",
    "es": "📢 Actualización según la encuesta",
@@ -28464,6 +28548,15 @@
    "pt": "📻 Rádio",
    "th": "📻 วิทยุ",
    "zh": "📻 电台"
+  },
+  "🔎 골라 보기": {
+   "en": "🔎 Filter",
+   "es": "🔎 Filtrar",
+   "id": "🔎 Pilih",
+   "ja": "🔎 選んで見る",
+   "pt": "🔎 Filtrar",
+   "th": "🔎 เลือกดู",
+   "zh": "🔎 筛选"
   },
   "🔔 켜는 법": {
    "en": "🔔 How to turn on",
