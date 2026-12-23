@@ -5681,155 +5681,615 @@
    "apps": [
     {
      "app": "후즈팬",
-     "cost": "1표 = 투표권 1장 · 투표 수 제한 없음",
-     "get": [
-      "매일 출석 체크",
-      "광고 1개 = 투표권 1장 (1시간에 30개, 하루 제한 없음)",
-      "미션"
+     "earn": [
+      [
+       "📅",
+       "출석",
+       "매일",
+       ""
+      ],
+      [
+       "📺",
+       "광고 1개",
+       "투표권 1장",
+       "1시간에 30개"
+      ],
+      [
+       "🎯",
+       "미션",
+       "추가 투표권",
+       ""
+      ]
+     ],
+     "max": [
+      "광고 1개",
+      "1표",
+      "1시간에 30개까지, 하루 제한 없음"
      ],
      "tip": "광고를 하루에 몇 번이든 볼 수 있어서 가장 많이 모을 수 있는 앱이에요",
-     "use": "HMA(한터뮤직어워즈)"
+     "use": "HMA(한터뮤직어워즈)",
+     "vote": [
+      [
+       "🎟",
+       "투표권 1장",
+       "1표",
+       "제한 없음"
+      ]
+     ]
     },
     {
      "app": "엠넷플러스",
-     "cost": "엠카는 하루 5표 · HMA는 제한 없음",
-     "get": [
-      "엠카 투표는 모을 필요 없이 무료",
-      "HMA는 광고 1개 = 1표만큼 포인트 (하루 25개)",
-      "매일 출석 체크"
+     "earn": [
+      [
+       "🆓",
+       "엠카 투표",
+       "무료",
+       "모을 필요 없음"
+      ],
+      [
+       "📺",
+       "광고 1개",
+       "HMA 1표",
+       "하루 25개"
+      ],
+      [
+       "📅",
+       "출석",
+       "매일",
+       ""
+      ]
+     ],
+     "max": [
+      "하루 광고 25개",
+      "HMA 25표",
+      ""
      ],
      "tip": "엠카 투표는 다음 날로 안 넘어가니 투표 기간엔 매일 하기",
-     "use": "엠카운트다운 · HMA"
+     "use": "엠카운트다운 · HMA",
+     "vote": [
+      [
+       "🎤",
+       "엠카운트다운",
+       "하루 5표",
+       "다음 날로 안 넘어감"
+      ],
+      [
+       "🏆",
+       "HMA",
+       "제한 없음",
+       ""
+      ]
+     ]
     },
     {
      "app": "쿠궁",
-     "cost": "뮤직뱅크 1표 = 하트 50개, HMA 1표 = 하트 60개 · 한 번에 500표까지, 10분 뒤 또 가능",
-     "expire": "출석·광고·룰렛 하트 30일, 미션 하트 60일",
-     "get": [
-      "출석 하루 하트 10개 (7일·15일·한 달 채우면 보너스)",
-      "광고 1개 = 하트 20개 (하루 30개, 600하트)",
-      "무료 룰렛 하루 1번",
-      "미션"
+     "earn": [
+      [
+       "📅",
+       "출석",
+       "하트 10개",
+       "하루"
+      ],
+      [
+       "📺",
+       "광고 1개",
+       "하트 20개",
+       "하루 30개"
+      ],
+      [
+       "🎡",
+       "무료 룰렛",
+       "하루 1번",
+       ""
+      ],
+      [
+       "🎯",
+       "미션",
+       "추가 하트",
+       ""
+      ]
+     ],
+     "exp": [
+      [
+       "출석·광고·룰렛 하트",
+       "30일"
+      ],
+      [
+       "미션 하트",
+       "60일"
+      ]
+     ],
+     "max": [
+      "하루 광고 30개",
+      "HMA 10표",
+      "하트 600개"
      ],
      "tip": "광고 칸 3개를 번갈아 보면 10분 대기를 줄일 수 있어요",
-     "use": "뮤직뱅크 · HMA"
+     "use": "뮤직뱅크 · HMA",
+     "vote": [
+      [
+       "🏆",
+       "하트 60개",
+       "HMA 1표",
+       "한 번에 500표까지"
+      ],
+      [
+       "🎤",
+       "하트 50개",
+       "뮤직뱅크 1표",
+       ""
+      ]
+     ]
     },
     {
      "app": "빅크",
-     "cost": "테마 투표 1표 = 로열젬 1개 또는 프리젬 20개 · 더쇼 사전투표 1표 = 로열젬 20개 또는 프리젬 400개",
-     "expire": "프리젬 약 1개월",
-     "get": [
-      "출석 하루 프리젬 20개",
-      "광고 1개 = 프리젬 3개 (10분에 3개, 앱에서만)",
-      "미션",
-      "빅크 X 팔로우 프리젬 40개 (한 번)"
+     "earn": [
+      [
+       "📅",
+       "출석",
+       "프리젬 20개",
+       "하루"
+      ],
+      [
+       "📺",
+       "광고 1개",
+       "프리젬 3개",
+       "10분에 3개"
+      ],
+      [
+       "🐦",
+       "X 팔로우",
+       "프리젬 40개",
+       "한 번만"
+      ],
+      [
+       "🎯",
+       "미션",
+       "추가 프리젬",
+       ""
+      ]
+     ],
+     "exp": [
+      [
+       "프리젬",
+       "약 1개월"
+      ]
+     ],
+     "max": [
+      "출석 하루",
+      "테마 투표 1표",
+      "프리젬 20개"
      ],
      "tip": "더쇼는 사전투표에 다 쓰지 말고 생방송 투표용으로 남겨 두기",
-     "use": "더쇼 · 연말 결산 · 테마 투표"
+     "use": "더쇼 · 연말 결산 · 테마 투표",
+     "vote": [
+      [
+       "🗳",
+       "프리젬 20개",
+       "테마 투표 1표",
+       "또는 로열젬 1개"
+      ],
+      [
+       "🎤",
+       "프리젬 400개",
+       "더쇼 사전투표 1표",
+       "또는 로열젬 20개"
+      ]
+     ]
     },
     {
      "app": "뮤빗",
-     "cost": "사전투표 1표 = 하트비트 3개, 제한 없음 · 생방송 1표 = 하트비트 30개, 최대 5표",
-     "expire": "하트비트 90일 · 생방송 투표권은 바꾼 뒤 30일",
-     "get": [
-      "광고 1개 = 하트비트 3개 (하루 80개, 240하트비트)",
-      "퀴즈 · 미션"
+     "earn": [
+      [
+       "📺",
+       "광고 1개",
+       "하트비트 3개",
+       "하루 80개"
+      ],
+      [
+       "🎯",
+       "퀴즈 · 미션",
+       "추가 하트비트",
+       ""
+      ]
+     ],
+     "exp": [
+      [
+       "하트비트",
+       "90일"
+      ],
+      [
+       "생방송 투표권",
+       "바꾼 뒤 30일"
+      ]
+     ],
+     "max": [
+      "하루 광고 80개",
+      "사전투표 80표",
+      "하트비트 240개"
      ],
      "tip": "생방송용 하트비트 150개를 먼저 남겨 두고 나머지를 사전투표에",
-     "use": "음악중심 · SHOW K-POP"
+     "use": "음악중심 · SHOW K-POP",
+     "vote": [
+      [
+       "🎤",
+       "하트비트 3개",
+       "사전투표 1표",
+       "제한 없음"
+      ],
+      [
+       "🔴",
+       "하트비트 30개",
+       "생방송 1표",
+       "최대 5표"
+      ]
+     ]
     },
     {
      "app": "뮤니버스",
-     "cost": "사전투표 1표 = 광고 루미 5개 · 생방송 1표 = 광고 루미 50개, 최대 5표",
-     "expire": "무료 루미 30일, 광고 루미 60일",
-     "get": [
-      "출석 하루 무료 루미 100개",
-      "광고 1개 = 광고 루미 5개 (하루 20개)",
-      "미션"
+     "earn": [
+      [
+       "📅",
+       "출석",
+       "무료 루미 100개",
+       "하루"
+      ],
+      [
+       "📺",
+       "광고 1개",
+       "광고 루미 5개",
+       "하루 20개"
+      ],
+      [
+       "🎯",
+       "미션",
+       "추가 루미",
+       ""
+      ]
+     ],
+     "exp": [
+      [
+       "무료 루미",
+       "30일"
+      ],
+      [
+       "광고 루미",
+       "60일"
+      ]
+     ],
+     "max": [
+      "하루 광고 20개",
+      "사전투표 20표",
+      "광고 루미 100개"
      ],
      "tip": "생방송용 광고 루미 250개를 남겨 두기",
-     "use": "음악중심 · SHOW K-POP"
+     "use": "음악중심 · SHOW K-POP",
+     "vote": [
+      [
+       "🎤",
+       "광고 루미 5개",
+       "사전투표 1표",
+       ""
+      ],
+      [
+       "🔴",
+       "광고 루미 50개",
+       "생방송 1표",
+       "최대 5표"
+      ]
+     ]
     },
     {
      "app": "하이어",
-     "cost": "생방송 1표 = 루비 50개, 최대 5표 · 핫스테이지 1표 = 루비 30개",
-     "expire": "루비 15~90일 (받은 방법마다 달라요)",
-     "get": [
-      "출석 · 미션",
-      "광고 1개 = 루비 1개 (하루 25개)",
-      "루비 뽑기 하루 20번 (10분마다)"
+     "earn": [
+      [
+       "📺",
+       "광고 1개",
+       "루비 1개",
+       "하루 25개"
+      ],
+      [
+       "🎰",
+       "루비 뽑기",
+       "하루 20번",
+       "10분마다"
+      ],
+      [
+       "📅",
+       "출석 · 미션",
+       "추가 루비",
+       ""
+      ]
+     ],
+     "exp": [
+      [
+       "루비",
+       "15~90일"
+      ]
+     ],
+     "max": [
+      "광고만 10일",
+      "생방송 5표",
+      "루비 250개"
      ],
      "tip": "생방송용 루비 250개는 항상 남겨 두기",
-     "use": "인기가요 생방송 · 핫스테이지 · 엔딩요정"
+     "use": "인기가요 생방송 · 핫스테이지 · 엔딩요정",
+     "vote": [
+      [
+       "🔴",
+       "루비 50개",
+       "생방송 1표",
+       "최대 5표"
+      ],
+      [
+       "🗳",
+       "루비 30개",
+       "핫스테이지 1표",
+       ""
+      ]
+     ]
     },
     {
      "app": "LiNC",
-     "cost": "1표 = 팬포인트 30개 · 하루 10표까지",
-     "expire": "팬포인트 180일",
-     "get": [
-      "출석 하루 팬포인트 10개",
-      "광고 1개 = 팬포인트 6개 (하루 30개)",
-      "룰렛",
-      "틴(TIN) 앱에 같은 계정으로 로그인하면 광고 20개 더"
+     "earn": [
+      [
+       "📅",
+       "출석",
+       "팬포인트 10개",
+       "하루"
+      ],
+      [
+       "📺",
+       "광고 1개",
+       "팬포인트 6개",
+       "하루 30개"
+      ],
+      [
+       "➕",
+       "틴(TIN) 앱 로그인",
+       "광고 20개 더",
+       "같은 계정"
+      ],
+      [
+       "🎡",
+       "룰렛",
+       "추가 팬포인트",
+       ""
+      ]
+     ],
+     "exp": [
+      [
+       "팬포인트",
+       "180일"
+      ]
+     ],
+     "max": [
+      "하루 출석 + 광고 30개",
+      "사전투표 6표",
+      "팬포인트 190개"
      ],
      "tip": "월~금 5일 매일 10표를 하려면 팬포인트 1,500개가 필요해요",
-     "use": "인기가요 사전투표"
+     "use": "인기가요 사전투표",
+     "vote": [
+      [
+       "🎤",
+       "팬포인트 30개",
+       "1표",
+       "하루 10표까지"
+      ]
+     ]
     },
     {
      "app": "아이돌챔프",
-     "cost": "투표권 1장 = 루비 챔심 1개 또는 타임 챔심 5개 · 투표 수 제한 없음",
-     "expire": "타임 챔심은 그달 말일, 루비 챔심은 90일",
-     "get": [
-      "매일 출석 (타임 챔심)",
-      "광고 · 룰렛 · 미니게임 (루비 챔심)",
-      "스타 5개 = 루비 챔심 1개"
+     "earn": [
+      [
+       "📅",
+       "출석",
+       "타임 챔심",
+       "매일"
+      ],
+      [
+       "📺",
+       "광고 · 룰렛 · 게임",
+       "루비 챔심",
+       ""
+      ],
+      [
+       "⭐",
+       "스타 5개",
+       "루비 챔심 1개",
+       ""
+      ]
+     ],
+     "exp": [
+      [
+       "타임 챔심",
+       "그달 말일"
+      ],
+      [
+       "루비 챔심",
+       "90일"
+      ]
      ],
      "tip": "타임 챔심은 월말에 사라지니 먼저 쓰고, 루비 챔심은 사전투표 때 모아서",
-     "use": "쇼챔피언"
+     "use": "쇼챔피언",
+     "vote": [
+      [
+       "💎",
+       "루비 챔심 1개",
+       "투표권 1장",
+       "제한 없음"
+      ],
+      [
+       "⏰",
+       "타임 챔심 5개",
+       "투표권 1장",
+       "제한 없음"
+      ]
+     ]
     },
     {
      "app": "스타바이브",
-     "cost": "연말 K-POP 스테이지 킹 1표 = 스타 10개 또는 젬 10개",
-     "get": [
-      "출석 체크만 하면 돼요 (7일 연속이면 7일째 스타 200개)"
+     "earn": [
+      [
+       "📅",
+       "출석",
+       "스타",
+       "매일"
+      ]
+     ],
+     "max": [
+      "7일 연속 출석",
+      "20표",
+      "7일째 스타 200개"
      ],
      "tip": "앱 설치 없이 웹에서 구글·라인 로그인으로 바로 투표할 수 있어요",
      "url": "https://www.starvibe.fun/pickzone",
-     "use": "스타바이브 어워즈 · 테마 투표"
+     "use": "스타바이브 어워즈 · 테마 투표",
+     "vote": [
+      [
+       "👑",
+       "스타 10개",
+       "스테이지 킹 1표",
+       "또는 젬 10개"
+      ]
+     ]
     },
     {
      "app": "피크닠",
-     "cost": "1표 = 사탕 1개 · 하루 제한 없음",
-     "expire": "솜사탕은 그날 밤 12시, 보너스 별사탕은 다음 달 15일",
-     "get": [
-      "광고 1개 = 솜사탕 1개 (광고 칸 3개, 칸마다 1시간에 10개, 하루 120개까지)",
-      "미션 = 보너스 별사탕",
-      "100표마다 보너스 별사탕 1개"
+     "earn": [
+      [
+       "📺",
+       "광고 1개",
+       "솜사탕 1개",
+       "칸마다 1시간에 10개"
+      ],
+      [
+       "🎯",
+       "미션",
+       "보너스 별사탕",
+       ""
+      ],
+      [
+       "🎁",
+       "100표마다",
+       "보너스 별사탕 1개",
+       ""
+      ]
+     ],
+     "exp": [
+      [
+       "솜사탕",
+       "그날 밤 12시"
+      ],
+      [
+       "보너스 별사탕",
+       "다음 달 15일"
+      ]
+     ],
+     "max": [
+      "하루 광고 120개",
+      "120표",
+      "솜사탕 120개"
      ],
      "tip": "솜사탕은 매일 사라지니 그날 모은 건 그날 다 쓰기. 한 기기에 계정 3개까지만 (넘으면 정지)",
-     "use": "위클리 핔차트 · 생일 투표 · 이미지 투표"
+     "use": "위클리 핔차트 · 생일 투표 · 이미지 투표",
+     "vote": [
+      [
+       "🍬",
+       "사탕 1개",
+       "1표",
+       "제한 없음"
+      ]
+     ]
     },
     {
      "app": "키윙",
-     "cost": "디어워즈 1표 = 키위 1개",
-     "expire": "그린키위는 매달 15일·말일, 골드키위는 1년",
-     "get": [
-      "출석 체크",
-      "물주기·털깎기 하루 3번씩 (레벨업하면 그린키위 100개)",
-      "광고 1개 = 그린키위 10개 (하루 20개)",
-      "미션 = 골드키위"
+     "earn": [
+      [
+       "📅",
+       "출석",
+       "매일",
+       ""
+      ],
+      [
+       "📺",
+       "광고 1개",
+       "그린키위 10개",
+       "하루 20개"
+      ],
+      [
+       "💧",
+       "물주기 · 털깎기",
+       "하루 3번씩",
+       "레벨업 = 그린키위 100개"
+      ],
+      [
+       "🎯",
+       "미션",
+       "골드키위",
+       ""
+      ]
+     ],
+     "exp": [
+      [
+       "그린키위",
+       "매달 15일·말일"
+      ],
+      [
+       "골드키위",
+       "1년"
+      ]
+     ],
+     "max": [
+      "하루 광고 20개",
+      "디어워즈 200표",
+      "그린키위 200개"
      ],
      "tip": "그린키위 먼저 쓰고 골드키위는 큰 투표 마감 때까지 아껴 두기. 4일 넘게 안 돌보면 레벨 게이지가 0이 돼요",
-     "use": "디어워즈 · 키윙 레이스"
+     "use": "디어워즈 · 키윙 레이스",
+     "vote": [
+      [
+       "🥝",
+       "키위 1개",
+       "디어워즈 1표",
+       ""
+      ]
+     ]
     },
     {
      "app": "유픽",
-     "expire": "블루잼은 매달 15일·말일",
-     "get": [
-      "매일 출석 (한 달 20일 채우면 블루잼 800개)",
-      "광고 하루 30개",
-      "랜덤박스 하루 5번",
-      "퀘스트 (한 달 50번 채우면 블루잼 1,000개)"
+     "earn": [
+      [
+       "📅",
+       "출석 20일",
+       "블루잼 800개",
+       "한 달"
+      ],
+      [
+       "🎯",
+       "퀘스트 50번",
+       "블루잼 1,000개",
+       "한 달"
+      ],
+      [
+       "📺",
+       "광고",
+       "하루 30개",
+       ""
+      ],
+      [
+       "📦",
+       "랜덤박스",
+       "하루 5번",
+       ""
+      ]
+     ],
+     "exp": [
+      [
+       "블루잼",
+       "매달 15일·말일"
+      ]
      ],
      "tip": "블루잼은 사라지는 날과 타임어택 시간에 쓰기",
      "use": "이달의 픽 · 테마 투표"
@@ -22555,7 +23015,9 @@
    "credit": "@SouLite1012",
    "end": "2027-03-31",
    "host": "laLa_hs (샤오홍슈)",
-   "images": [],
+   "images": [
+    "https://pbs.twimg.com/media/HaM5AM1bkAE077V.jpg"
+   ],
    "kind": "네컷",
    "member": "HANSUNG",
    "open_end": "True",
@@ -23191,14 +23653,41 @@
    "th": "โหวตจากแฟน 100% · 5 อันดับแรกจาก 18 ทีมชายเข้ารอบชิง (9/12–22/12) · กรีนกีวีหมดอายุ 29/11 — ใช้ก่อนวันนั้น",
    "zh": "100% 粉丝投票 · 男子 18 组中前 5 名进入决赛（12/9～12/22）· 绿色奇异果 11/29 过期 — 请在此之前使用"
   },
+  "100표마다": {
+   "en": "Every 100 votes",
+   "es": "Cada 100 votos",
+   "id": "Tiap 100 vote",
+   "ja": "100票ごと",
+   "pt": "A cada 100 votos",
+   "th": "ทุก 100 โหวต",
+   "zh": "每100票"
+  },
   "100표마다 보너스 별사탕 1개": {
-   "en": "1 Bonus Star Candy per 100 votes",
+   "en": "1 bonus star candy every 100 votes",
    "es": "1 caramelo estrella de bonificación cada 100 votos",
    "id": "1 permen bintang bonus setiap 100 suara",
    "ja": "100票ごとにボーナス星キャンディ1個",
    "pt": "1 doce estrela bônus a cada 100 votos",
    "th": "ลูกอมดาวโบนัส 1 เม็ดทุกๆ 100 โหวต",
    "zh": "每100票获得1颗星星糖奖励"
+  },
+  "10분마다": {
+   "en": "Every 10 min",
+   "es": "Cada 10 min",
+   "id": "Tiap 10 menit",
+   "ja": "10分ごと",
+   "pt": "A cada 10 min",
+   "th": "ทุก 10 นาที",
+   "zh": "每10分钟"
+  },
+  "10분에 3개": {
+   "en": "3 per 10 min",
+   "es": "3 cada 10 min",
+   "id": "3 per 10 menit",
+   "ja": "10分に3本",
+   "pt": "3 a cada 10 min",
+   "th": "3 ตัวต่อ 10 นาที",
+   "zh": "每10分钟3个"
   },
   "11/22 13시 중간 랭킹 1위 자이 · 2위 테오": {
    "en": "Nov 22, 1 PM interim ranking: #1 ZAI · #2 TEO",
@@ -23236,6 +23725,24 @@
    "th": "ตั้งแต่ 31 ธ.ค. (รอบ 2, 60%): ทุ่มโหวตที่เก็บไว้",
    "zh": "12/31起 (第2轮 60%)：集中使用留下的票"
   },
+  "120표": {
+   "en": "120 votes",
+   "es": "120 votos",
+   "id": "120 vote",
+   "ja": "120票",
+   "pt": "120 votos",
+   "th": "120 โหวต",
+   "zh": "120票"
+  },
+  "15~90일": {
+   "en": "15–90 days",
+   "es": "15–90 días",
+   "id": "15–90 hari",
+   "ja": "15–90日",
+   "pt": "15–90 dias",
+   "th": "15–90 วัน",
+   "zh": "15–90天"
+  },
   "15명 군무를 한눈에 — 퍼포먼스 비디오": {
    "en": "See all 15 dancing together — performance video",
    "es": "Los 15 bailando juntos — video de performance",
@@ -23263,6 +23770,15 @@
    "th": "เด็กหนุ่มทั้ง 15 คนมาจาก SOULITE ดาวที่มีทุกอย่างพร้อมสรรพ",
    "zh": "15位少年来自应有尽有的星球SOULITE。"
   },
+  "180일": {
+   "en": "180 days",
+   "es": "180 días",
+   "id": "180 hari",
+   "ja": "180日",
+   "pt": "180 dias",
+   "th": "180 วัน",
+   "zh": "180天"
+  },
   "19:30 2부는 A2O SOUL 스테이션에서 (일정 탭)": {
    "en": "Part 2 at 19:30 is on the A2O SOUL station (see Schedule)",
    "es": "La parte 2 a las 19:30 es en la estación de A2O SOUL (ver agenda)",
@@ -23271,6 +23787,15 @@
    "pt": "A parte 2 às 19:30 é na estação do A2O SOUL (veja a agenda)",
    "th": "ช่วงที่ 2 เวลา 19:30 ที่สถานี A2O SOUL (ดูตารางงาน)",
    "zh": "19:30 第2场在 A2O SOUL 电台（见日程）"
+  },
+  "1년": {
+   "en": "1 year",
+   "es": "1 año",
+   "id": "1 tahun",
+   "ja": "1年",
+   "pt": "1 ano",
+   "th": "1 ปี",
+   "zh": "1年"
   },
   "1단계 더케이팝 서포트·2단계 합정역 CM보드 달성 · 지금 3단계 명동 쇼핑스트리트 광고 도전 중": {
    "en": "Stage 1 THE K-POP support & stage 2 Hapjeong Station CM board reached · now going for stage 3, a Myeongdong shopping street billboard",
@@ -23291,6 +23816,24 @@
    "th": "เพลย์ลิสต์ 1 ชม.: หลัง Dancing in the Dark แต่ละครั้ง ใส่เพลงอื่น 2 เพลง (B-side ใน EP 1 + เพลงศิลปินอื่น 1)",
    "vi": "Playlist 1 giờ: sau mỗi lần Dancing in the Dark, thêm 2 bài khác (1 B-side trong EP + 1 bài của nghệ sĩ khác)",
    "zh": "1 小时歌单：每首 Dancing in the Dark 之后放 2 首不同的歌（1 首收录曲 + 1 首其他歌手的歌）"
+  },
+  "1시간에 30개": {
+   "en": "30 an hour",
+   "es": "30 por hora",
+   "id": "30 per jam",
+   "ja": "1時間30本",
+   "pt": "30 por hora",
+   "th": "ชั่วโมงละ 30",
+   "zh": "每小时30个"
+  },
+  "1시간에 30개까지, 하루 제한 없음": {
+   "en": "Up to 30 an hour, no daily limit",
+   "es": "Hasta 30 por hora, sin límite diario",
+   "id": "Maks. 30 per jam, tanpa batas harian",
+   "ja": "1時間30本まで、1日の制限なし",
+   "pt": "Até 30 por hora, sem limite diário",
+   "th": "ชั่วโมงละไม่เกิน 30 ไม่จำกัดต่อวัน",
+   "zh": "每小时最多30个，每天不限"
   },
   "1위 리워드 더쇼 수상 기념 TV 광고 · 도쿄 신주쿠 유니카비전 3면 광고(1일)": {
    "en": "No. 1 Reward THE SHOW Win Commemorative TV Ad · Shinjuku, Tokyo Unicavision 3-Side Ad (1 day)",
@@ -23341,8 +23884,17 @@
    "th": "ผู้เข้าชิงอันดับ 1 — เพลงที่ชิงอันดับ 1 ประจำสัปดาห์ของรายการเพลง (โหวตมีผลต่อคะแนน)",
    "zh": "一位候补 — 打歌节目当周争夺一位的歌曲（投票计入分数）"
   },
+  "1표": {
+   "en": "1 vote",
+   "es": "1 voto",
+   "id": "1 vote",
+   "ja": "1票",
+   "pt": "1 voto",
+   "th": "1 โหวต",
+   "zh": "1票"
+  },
   "1표 = 사탕 1개 · 하루 제한 없음": {
-   "en": "1 vote = 1 candy · no daily limit",
+   "en": "1 vote = 1 candy · No daily limit",
    "es": "1 voto = 1 caramelo · Sin límite diario",
    "id": "1 suara = 1 permen · Tanpa batas harian",
    "ja": "1票 = キャンディ1個 · 1日の制限なし",
@@ -23351,7 +23903,7 @@
    "zh": "1票 = 1颗糖果 · 每日无限制"
   },
   "1표 = 투표권 1장 · 투표 수 제한 없음": {
-   "en": "1 vote = 1 ticket · unlimited votes",
+   "en": "1 vote = 1 voting ticket · No limit on number of votes",
    "es": "1 voto = 1 boleto de votación · Sin límite de votos",
    "id": "1 suara = 1 tiket voting · Tidak ada batas jumlah suara",
    "ja": "1票 = 投票券1枚 · 投票数制限なし",
@@ -23360,7 +23912,7 @@
    "zh": "1票 = 1张投票券 · 投票次数不限"
   },
   "1표 = 팬포인트 30개 · 하루 10표까지": {
-   "en": "1 vote = 30 Fan Points · up to 10 votes a day",
+   "en": "1 vote = 30 fan points · Up to 10 votes per day",
    "es": "1 voto = 30 puntos de fan · Hasta 10 votos al día",
    "id": "1 suara = 30 poin fan · Maksimal 10 suara per hari",
    "ja": "1票 = ファンポイント30個 · 1日10票まで",
@@ -23429,6 +23981,24 @@
    "th": "คาเฟ่วันเกิด SEE-ONE 2027 (สถานที่จะประกาศเร็วๆ นี้)",
    "zh": "2027 SEE-ONE 生日咖啡厅（地点即将公开）"
   },
+  "20표": {
+   "en": "20 votes",
+   "es": "20 votos",
+   "id": "20 vote",
+   "ja": "20票",
+   "pt": "20 votos",
+   "th": "20 โหวต",
+   "zh": "20票"
+  },
+  "30일": {
+   "en": "30 days",
+   "es": "30 días",
+   "id": "30 hari",
+   "ja": "30日",
+   "pt": "30 dias",
+   "th": "30 วัน",
+   "zh": "30天"
+  },
   "404회 1위 후보 · 사전투표(~11/16 10:00) 중간 집계 1위 · 생방송 중 빅크 앱 실시간 투표 배너로": {
    "en": "Ep. 404 1st place nominee · #1 in the mid-point pre-vote ranking (until 11/16 10:00) · vote via the live banner in the BIGC app during the broadcast",
    "es": "Ep. 404 nominado al 1.er lugar · 1.º en el conteo parcial de la prevotación (hasta 11/16 10:00) · vota en el banner en vivo de BIGC durante la emisión",
@@ -23448,6 +24018,42 @@
    "th": "ดูที่ความละเอียด 480p ขึ้นไป และล็อกอินบัญชีไว้",
    "vi": "Xem ở chất lượng 480p trở lên và đăng nhập tài khoản",
    "zh": "用 480p 以上画质、登录账号观看"
+  },
+  "60일": {
+   "en": "60 days",
+   "es": "60 días",
+   "id": "60 hari",
+   "ja": "60日",
+   "pt": "60 dias",
+   "th": "60 วัน",
+   "zh": "60天"
+  },
+  "7일 연속 출석": {
+   "en": "7 days in a row",
+   "es": "7 días seguidos",
+   "id": "Absen 7 hari berturut",
+   "ja": "7日連続出席",
+   "pt": "7 dias seguidos",
+   "th": "เช็กอินติดกัน 7 วัน",
+   "zh": "连续签到7天"
+  },
+  "7일째 스타 200개": {
+   "en": "200 Stars on day 7",
+   "es": "200 Stars el día 7",
+   "id": "200 Stars di hari ke-7",
+   "ja": "7日目にStars 200個",
+   "pt": "200 Stars no 7º dia",
+   "th": "200 Stars ในวันที่ 7",
+   "zh": "第7天200个Stars"
+  },
+  "90일": {
+   "en": "90 days",
+   "es": "90 días",
+   "id": "90 hari",
+   "ja": "90日",
+   "pt": "90 dias",
+   "th": "90 วัน",
+   "zh": "90天"
   },
   "A2O Rookies HTB '쥔린(JUNLIN)' (2025.2~)": {
    "en": "A2O Rookies HTB as 'JUNLIN' (Feb 2025–)",
@@ -23702,6 +24308,33 @@
    "th": "แฟนไซน์ Fanplee",
    "zh": "Fanplee 签售会"
   },
+  "HMA": {
+   "en": "HMA",
+   "es": "HMA",
+   "id": "HMA",
+   "ja": "HMA",
+   "pt": "HMA",
+   "th": "HMA",
+   "zh": "HMA"
+  },
+  "HMA 10표": {
+   "en": "HMA 10 votes",
+   "es": "HMA 10 votos",
+   "id": "HMA 10 vote",
+   "ja": "HMA 10票",
+   "pt": "HMA 10 votos",
+   "th": "HMA 10 โหวต",
+   "zh": "HMA 10票"
+  },
+  "HMA 1표": {
+   "en": "HMA 1 vote",
+   "es": "HMA 1 voto",
+   "id": "HMA 1 vote",
+   "ja": "HMA 1票",
+   "pt": "HMA 1 voto",
+   "th": "HMA 1 โหวต",
+   "zh": "HMA 1票"
+  },
   "HMA 2026 신인상 1차 투표 (40% 반영)": {
    "en": "HMA 2026 Rookie of the Year · Round 1 vote (40%)",
    "es": "HMA 2026 Novato del Año · 1.ª ronda (40 %)",
@@ -23722,6 +24355,15 @@
    "th": "HMA 2026 รางวัลศิลปินหน้าใหม่ · โหวตรอบสุดท้าย (60%)",
    "zh": "HMA 2026 新人奖 第二轮投票（占60%）"
   },
+  "HMA 25표": {
+   "en": "HMA 25 votes",
+   "es": "HMA 25 votos",
+   "id": "HMA 25 vote",
+   "ja": "HMA 25票",
+   "pt": "HMA 25 votos",
+   "th": "HMA 25 โหวต",
+   "zh": "HMA 25票"
+  },
   "HMA 신인상 지금 전략": {
    "en": "HMA Rookie of the Year: current strategy",
    "es": "HMA Rookie: estrategia actual",
@@ -23741,7 +24383,7 @@
    "zh": "HMA（Hanter音乐大奖）"
   },
   "HMA는 광고 1개 = 1표만큼 포인트 (하루 25개)": {
-   "en": "HMA: 1 ad = points for 1 vote (25 ads a day)",
+   "en": "HMA: 1 ad = points equal to 1 vote (up to 25 per day)",
    "es": "HMA: 1 anuncio = puntos equivalentes a 1 voto (25 al día)",
    "id": "HMA: 1 iklan = poin setara 1 suara (maks. 25 per hari)",
    "ja": "HMA：広告1回 = 投票1票分のポイント（1日25回まで）",
@@ -24357,6 +24999,15 @@
    "th": "X API (โพสต์·รีทวีตอัตโนมัติ)",
    "zh": "X API（自动发帖·转发）"
   },
+  "X 팔로우": {
+   "en": "Follow on X",
+   "es": "Seguir en X",
+   "id": "Follow di X",
+   "ja": "Xをフォロー",
+   "pt": "Seguir no X",
+   "th": "ติดตามใน X",
+   "zh": "关注X"
+  },
   "☕ 운영 후원 안내": {
    "en": "☕ Supporting the site",
    "es": "☕ Apoyo al sitio",
@@ -24461,6 +25112,15 @@
    "pt": "Não repita o mesmo MV sem parar — intercale outros vídeos (apresentações, fancams)",
    "th": "อย่าวน MV เดิมซ้ำๆ — สลับกับคลิปอื่น (เวที, แฟนแคม)",
    "zh": "不要只循环同一MV，中间穿插其他视频（舞台·直拍）"
+  },
+  "같은 계정": {
+   "en": "Same account",
+   "es": "Misma cuenta",
+   "id": "Akun yang sama",
+   "ja": "同じアカウント",
+   "pt": "Mesma conta",
+   "th": "บัญชีเดียวกัน",
+   "zh": "同一账号"
   },
   "같은 계정으로 여러 기기에서 동시에 재생하지 않기": {
    "en": "Don't play on multiple devices with the same account at the same time",
@@ -24613,6 +25273,15 @@
    "vi": "Nghe hết mỗi bài, không bỏ qua hay tua, âm lượng trên 50% (hoặc dùng tai nghe)",
    "zh": "每首歌完整播放，不要跳过或拖动进度，音量 50% 以上（或戴耳机）"
   },
+  "골드키위": {
+   "en": "Gold Kiwis",
+   "es": "Gold Kiwis",
+   "id": "Gold Kiwis",
+   "ja": "Gold Kiwis",
+   "pt": "Gold Kiwis",
+   "th": "Gold Kiwis",
+   "zh": "Gold Kiwis"
+  },
   "골라서 뽑기 → 🥗 가볍게를 누르면 샐러드·포케 같은 가벼운 메뉴만 나와요": {
    "en": "Open the filters and tap 🥗 Light to draw only light dishes like salads and poke",
    "es": "Abre los filtros y toca 🥗 para que salgan solo platos ligeros como ensaladas y poke",
@@ -24695,8 +25364,17 @@
    "th": "โฆษณา",
    "zh": "广告应援"
   },
+  "광고 1개": {
+   "en": "1 ad",
+   "es": "1 anuncio",
+   "id": "1 iklan",
+   "ja": "広告1本",
+   "pt": "1 anúncio",
+   "th": "โฆษณา 1 ตัว",
+   "zh": "1个广告"
+  },
   "광고 1개 = 광고 루미 5개 (하루 20개)": {
-   "en": "1 ad = 5 Ad Lumy (20 ads a day)",
+   "en": "1 ad = 5 Lumi ad items (up to 20 per day)",
    "es": "1 anuncio = 5 Lumi de anuncio (20 al día)",
    "id": "1 iklan = 5 Lumi iklan (maks. 20 per hari)",
    "ja": "広告1回 = 広告ルミ5個（1日20回まで）",
@@ -24705,7 +25383,7 @@
    "zh": "1次广告 = 5个广告Lumi（每日最多20次）"
   },
   "광고 1개 = 그린키위 10개 (하루 20개)": {
-   "en": "1 ad = 10 Green Kiwis (20 ads a day)",
+   "en": "1 ad = 10 Green Kiwi (up to 20 per day)",
    "es": "1 anuncio = 10 Green Kiwi (20 al día)",
    "id": "1 iklan = 10 Green Kiwi (maks. 20 per hari)",
    "ja": "広告1回 = グリーンキウイ10個（1日20回まで）",
@@ -24714,7 +25392,7 @@
    "zh": "1次广告 = 10个青奇异果（每日最多20次）"
   },
   "광고 1개 = 루비 1개 (하루 25개)": {
-   "en": "1 ad = 1 Ruby (25 ads a day)",
+   "en": "1 ad = 1 ruby (up to 25 per day)",
    "es": "1 anuncio = 1 rubí (25 al día)",
    "id": "1 iklan = 1 ruby (maks. 25 per hari)",
    "ja": "広告1回 = ルビー1個（1日25回まで）",
@@ -24723,7 +25401,7 @@
    "zh": "1次广告 = 1颗红宝石（每日最多25次）"
   },
   "광고 1개 = 솜사탕 1개 (광고 칸 3개, 칸마다 1시간에 10개, 하루 120개까지)": {
-   "en": "1 ad = 1 Cotton Candy (3 ad slots, 10 per slot per hour, up to 120 a day)",
+   "en": "1 ad = 1 cotton candy (3 ad slots, 10 per slot per hour, up to 120 per day)",
    "es": "1 anuncio = 1 algodón de azúcar (3 espacios de anuncio, 10 por espacio cada hora, hasta 120 al día)",
    "id": "1 iklan = 1 permen kapas (3 slot iklan, 10 per slot setiap jam, maks. 120 per hari)",
    "ja": "広告1回 = わたあめ1個（広告枠3つ、枠ごとに1時間10個、1日120個まで）",
@@ -24732,7 +25410,7 @@
    "zh": "1次广告 = 1个棉花糖（3个广告位，每个广告位每小时10个，每日最多120个）"
   },
   "광고 1개 = 투표권 1장 (1시간에 30개, 하루 제한 없음)": {
-   "en": "1 ad = 1 voting ticket (30 per hour, no daily limit)",
+   "en": "1 ad = 1 vote ticket (30 per hour, no daily limit)",
    "es": "1 anuncio = 1 boleto de voto (30 por hora, sin límite diario)",
    "id": "1 iklan = 1 tiket vote (30 per jam, tanpa batas harian)",
    "ja": "広告1回 = 投票券1枚（1時間に30回、1日の上限なし）",
@@ -24741,7 +25419,7 @@
    "zh": "观看1次广告 = 投票券1张（每小时30次，每日无上限）"
   },
   "광고 1개 = 팬포인트 6개 (하루 30개)": {
-   "en": "1 ad = 6 Fan Points (30 ads a day)",
+   "en": "1 ad = 6 fan points (30 per day)",
    "es": "1 anuncio = 6 puntos de fan (30 al día)",
    "id": "1 iklan = 6 poin fan (30 per hari)",
    "ja": "広告1回 = ファンポイント6pt（1日30回）",
@@ -24750,7 +25428,7 @@
    "zh": "观看1次广告 = 粉丝积分6点（每天30次）"
   },
   "광고 1개 = 프리젬 3개 (10분에 3개, 앱에서만)": {
-   "en": "1 ad = 3 Free Gems (3 ads per 10 min, app only)",
+   "en": "1 ad = 3 Prejem (3 per 10 minutes, app only)",
    "es": "1 anuncio = 3 Prejem (3 cada 10 minutos, solo en la app)",
    "id": "1 iklan = 3 Prejem (3 per 10 menit, hanya di aplikasi)",
    "ja": "広告1回 = プリジェム3個（10分に3個、アプリのみ）",
@@ -24759,7 +25437,7 @@
    "zh": "观看1次广告 = 3个Prejem（每10分钟3个，仅限App）"
   },
   "광고 1개 = 하트 20개 (하루 30개, 600하트)": {
-   "en": "1 ad = 20 hearts (30 ads a day, 600 hearts)",
+   "en": "1 ad = 20 hearts (30 per day, 600 hearts)",
    "es": "1 anuncio = 20 corazones (30 al día, 600 corazones)",
    "id": "1 iklan = 20 hati (30 per hari, 600 hati)",
    "ja": "広告1回 = ハート20個（1日30回、600ハート）",
@@ -24768,7 +25446,7 @@
    "zh": "观看1次广告 = 20颗心（每天30次，共600颗心）"
   },
   "광고 1개 = 하트비트 3개 (하루 80개, 240하트비트)": {
-   "en": "1 ad = 3 Heart Beats (80 ads a day, 240 total)",
+   "en": "1 ad = 3 heartbeats (80 per day, 240 heartbeats)",
    "es": "1 anuncio = 3 latidos (80 al día, 240 latidos)",
    "id": "1 iklan = 3 heartbeat (80 per hari, 240 heartbeat)",
    "ja": "広告1回 = ハートビート3個（1日80回、240ハートビート）",
@@ -24776,14 +25454,68 @@
    "th": "โฆษณา 1 ชิ้น = ฮาร์ตบีท 3 ดวง (วันละ 80 ครั้ง, 240 ฮาร์ตบีท)",
    "zh": "观看1次广告 = 3个心跳（每天80次，共240个心跳）"
   },
+  "광고 20개 더": {
+   "en": "+20 ads",
+   "es": "+20 anuncios",
+   "id": "+20 iklan",
+   "ja": "広告+20本",
+   "pt": "+20 anúncios",
+   "th": "โฆษณา +20",
+   "zh": "广告+20个"
+  },
+  "광고 · 룰렛 · 게임": {
+   "en": "Ads · roulette · games",
+   "es": "Anuncios · ruleta · juegos",
+   "id": "Iklan · roulette · gim",
+   "ja": "広告・ルーレット・ゲーム",
+   "pt": "Anúncios · roleta · jogos",
+   "th": "โฆษณา · วงล้อ · เกม",
+   "zh": "广告·转盘·游戏"
+  },
   "광고 · 룰렛 · 미니게임 (루비 챔심)": {
-   "en": "Ads · roulette · mini games (Ruby Chamsim)",
+   "en": "Ads · Roulette · Mini game (Ruby Charm)",
    "es": "Anuncios · Ruleta · Minijuego (Ruby Charm)",
    "id": "Iklan · Roulette · Mini game (Ruby Charm)",
    "ja": "広告 · ルーレット · ミニゲーム（ルビーチャーム）",
    "pt": "Anúncios · Roleta · Minijogo (Ruby Charm)",
    "th": "โฆษณา · รูเล็ต · มินิเกม (Ruby Charm)",
    "zh": "广告 · 转盘 · 迷你游戏（Ruby Charm）"
+  },
+  "광고 루미": {
+   "en": "Ad Lumy",
+   "es": "Ad Lumy",
+   "id": "Ad Lumy",
+   "ja": "Ad Lumy",
+   "pt": "Ad Lumy",
+   "th": "Ad Lumy",
+   "zh": "Ad Lumy"
+  },
+  "광고 루미 100개": {
+   "en": "100 Ad Lumy",
+   "es": "100 Ad Lumy",
+   "id": "100 Ad Lumy",
+   "ja": "Ad Lumy 100個",
+   "pt": "100 Ad Lumy",
+   "th": "Ad Lumy 100",
+   "zh": "100个Ad Lumy"
+  },
+  "광고 루미 50개": {
+   "en": "50 Ad Lumy",
+   "es": "50 Ad Lumy",
+   "id": "50 Ad Lumy",
+   "ja": "Ad Lumy 50個",
+   "pt": "50 Ad Lumy",
+   "th": "Ad Lumy 50",
+   "zh": "50个Ad Lumy"
+  },
+  "광고 루미 5개": {
+   "en": "5 Ad Lumy",
+   "es": "5 Ad Lumy",
+   "id": "5 Ad Lumy",
+   "ja": "Ad Lumy 5個",
+   "pt": "5 Ad Lumy",
+   "th": "Ad Lumy 5",
+   "zh": "5个Ad Lumy"
   },
   "광고 칸 3개를 번갈아 보면 10분 대기를 줄일 수 있어요": {
    "en": "Rotate between the 3 ad slots to cut the 10-minute wait",
@@ -24795,7 +25527,7 @@
    "zh": "轮流观看3个广告位，可以缩短10分钟的等待时间"
   },
   "광고 하루 30개": {
-   "en": "30 ads a day",
+   "en": "Ads, 30 per day",
    "es": "Anuncios, 30 al día",
    "id": "Iklan, 30 per hari",
    "ja": "広告 1日30回",
@@ -24811,6 +25543,15 @@
    "pt": "Este é o app em que dá para juntar mais, já que você pode assistir a anúncios quantas vezes quiser no dia",
    "th": "นี่คือแอปที่สะสมได้มากที่สุด เพราะดูโฆษณาได้กี่ครั้งก็ได้ในหนึ่งวัน",
    "zh": "一天可以无限次观看广告，是能收集最多的应用"
+  },
+  "광고만 10일": {
+   "en": "10 days of ads only",
+   "es": "10 días solo de anuncios",
+   "id": "10 hari iklan saja",
+   "ja": "広告だけで10日",
+   "pt": "10 dias só de anúncios",
+   "th": "ดูโฆษณาอย่างเดียว 10 วัน",
+   "zh": "只看广告10天"
   },
   "교보문고 안 음반 매장 · 전국": {
    "en": "Inside Kyobo Book Centre · nationwide",
@@ -24898,6 +25639,15 @@
    "th": "สรุปการ์ดใหม่ของวันครั้งเดียวตอน 19:00 KST",
    "zh": "每天19点（KST）汇总当天新卡通知一次"
   },
+  "그날 밤 12시": {
+   "en": "Midnight KST",
+   "es": "Medianoche KST",
+   "id": "Tengah malam KST",
+   "ja": "その日の24時(韓国時間)",
+   "pt": "Meia-noite KST",
+   "th": "เที่ยงคืน KST",
+   "zh": "当天24点(韩国时间)"
+  },
   "그냥 좋아서": {
    "en": "Just because I love it",
    "es": "Simplemente me encanta",
@@ -24907,6 +25657,15 @@
    "th": "ชอบเฉยๆ",
    "zh": "就是喜欢"
   },
+  "그달 말일": {
+   "en": "End of the month",
+   "es": "Fin de mes",
+   "id": "Akhir bulan",
+   "ja": "その月の末日",
+   "pt": "Fim do mês",
+   "th": "สิ้นเดือนนั้น",
+   "zh": "当月最后一天"
+  },
   "그런데도 무언가 비어 있다고 느낀 이들은, 사람을 살아 있게 하는 감정과 에너지 — 기쁨·사랑·설렘·열정, 곧 '소울(SOUL)'을 찾아 지구로 떠나요.": {
    "en": "Still feeling something missing, they set off for Earth to find the emotions and energy that make people feel alive — joy, love, excitement and passion: 'SOUL'.",
    "es": "Aun así sentían que algo faltaba, así que viajan a la Tierra en busca de las emociones y la energía que hacen sentir vivas a las personas —alegría, amor, emoción y pasión—: el 'SOUL'.",
@@ -24915,6 +25674,33 @@
    "pt": "Mesmo assim sentindo que algo faltava, eles partem para a Terra em busca das emoções e da energia que fazem as pessoas se sentirem vivas — alegria, amor, empolgação e paixão: a 'SOUL'.",
    "th": "แต่ก็ยังรู้สึกว่าขาดบางอย่าง พวกเขาจึงออกเดินทางมายังโลกเพื่อตามหาอารมณ์และพลังที่ทำให้คนรู้สึกมีชีวิต — ความสุข ความรัก ความตื่นเต้น และความหลงใหล นั่นคือ 'SOUL'",
    "zh": "即便如此仍觉得缺了点什么的他们，为了寻找让人鲜活的情感与能量——喜悦、爱、心动、热情，也就是“SOUL”，出发前往地球。"
+  },
+  "그린키위": {
+   "en": "Green Kiwis",
+   "es": "Green Kiwis",
+   "id": "Green Kiwis",
+   "ja": "Green Kiwis",
+   "pt": "Green Kiwis",
+   "th": "Green Kiwis",
+   "zh": "Green Kiwis"
+  },
+  "그린키위 10개": {
+   "en": "10 Green Kiwis",
+   "es": "10 Green Kiwis",
+   "id": "10 Green Kiwis",
+   "ja": "Green Kiwis 10個",
+   "pt": "10 Green Kiwis",
+   "th": "Green Kiwis 10",
+   "zh": "10个Green Kiwis"
+  },
+  "그린키위 200개": {
+   "en": "200 Green Kiwis",
+   "es": "200 Green Kiwis",
+   "id": "200 Green Kiwis",
+   "ja": "Green Kiwis 200個",
+   "pt": "200 Green Kiwis",
+   "th": "Green Kiwis 200",
+   "zh": "200个Green Kiwis"
   },
   "그린키위 먼저 쓰고 골드키위는 큰 투표 마감 때까지 아껴 두기. 4일 넘게 안 돌보면 레벨 게이지가 0이 돼요": {
    "en": "Use Green Kiwis first and save Gold Kiwis for the end of big votes. The level gauge resets after 4 days without care",
@@ -24926,7 +25712,7 @@
    "zh": "先使用绿色猕猴桃，把金色猕猴桃留到大型投票截止前。超过4天不照顾，等级条会变为0"
   },
   "그린키위는 매달 15일·말일, 골드키위는 1년": {
-   "en": "Green Kiwis: the 15th and last day of each month, Gold Kiwis: 1 year",
+   "en": "Green Kiwi: on the 15th and last day of each month; Gold Kiwi: once a year",
    "es": "Kiwi verde: el día 15 y el último día de cada mes; kiwi dorado: 1 vez al año",
    "id": "Kiwi Hijau setiap tanggal 15 dan akhir bulan, Kiwi Emas setahun sekali",
    "ja": "グリーンキウイは毎月15日・月末、ゴールドキウイは1年に1回",
@@ -25070,6 +25856,24 @@
    "th": "ชนะการแข่งขันเต้นหลายรายการ",
    "zh": "多次获得舞蹈比赛奖项"
   },
+  "다음 날로 안 넘어감": {
+   "en": "Doesn't carry over",
+   "es": "No se acumulan",
+   "id": "Tidak bisa disimpan",
+   "ja": "翌日に持ち越し不可",
+   "pt": "Não acumula",
+   "th": "ไม่ทบไปวันถัดไป",
+   "zh": "不能留到第二天"
+  },
+  "다음 달 15일": {
+   "en": "15th of next month",
+   "es": "Día 15 del mes siguiente",
+   "id": "Tgl 15 bulan depan",
+   "ja": "翌月15日",
+   "pt": "Dia 15 do mês seguinte",
+   "th": "วันที่ 15 เดือนถัดไป",
+   "zh": "下个月15日"
+  },
   "담기 전에 재생목록을 비우고, 설정에서 '중복 곡 허용'을 켜 두기": {
    "en": "Before adding, clear your play queue and turn on 'allow duplicate songs' in settings",
    "es": "Antes de añadir, vacía la cola y activa 'permitir canciones duplicadas' en ajustes",
@@ -25204,6 +26008,15 @@
    "pt": "THE SHOW · Retrospectiva de Fim de Ano · Votação Temática",
    "th": "THE SHOW · สรุปปลายปี · โหวตธีม",
    "zh": "THE SHOW · 年终总结 · 主题投票"
+  },
+  "더쇼 사전투표 1표": {
+   "en": "1 THE SHOW pre-vote",
+   "es": "1 prevoto THE SHOW",
+   "id": "1 pre-vote THE SHOW",
+   "ja": "THE SHOW 事前投票 1票",
+   "pt": "1 pré-voto THE SHOW",
+   "th": "พรีโหวต THE SHOW 1",
+   "zh": "THE SHOW 预投票 1票"
   },
   "더쇼는 사전투표에 다 쓰지 말고 생방송 투표용으로 남겨 두기": {
    "en": "For THE SHOW, don't spend it all on the pre-vote. Keep some for the live vote",
@@ -25343,14 +26156,32 @@
    "vi": "D AWARDS",
    "zh": "D AWARDS"
   },
+  "디어워즈 1표": {
+   "en": "D AWARDS 1 vote",
+   "es": "D AWARDS 1 voto",
+   "id": "D AWARDS 1 vote",
+   "ja": "D AWARDS 1票",
+   "pt": "D AWARDS 1 voto",
+   "th": "D AWARDS 1 โหวต",
+   "zh": "D AWARDS 1票"
+  },
   "디어워즈 1표 = 키위 1개": {
-   "en": "D AWARDS: 1 vote = 1 kiwi",
+   "en": "Dear Awards: 1 vote = 1 Kiwi",
    "es": "Dear Awards: 1 voto = 1 kiwi",
    "id": "Dear Awards: 1 suara = 1 Kiwi",
    "ja": "ディアアワーズ 1票 = キウイ1個",
    "pt": "Dear Awards: 1 voto = 1 Kiwi",
    "th": "Dear Awards: 1 โหวต = 1 กีวี",
    "zh": "Dear Awards 1票 = 1个猕猴桃"
+  },
+  "디어워즈 200표": {
+   "en": "D AWARDS 200 votes",
+   "es": "D AWARDS 200 votos",
+   "id": "D AWARDS 200 vote",
+   "ja": "D AWARDS 200票",
+   "pt": "D AWARDS 200 votos",
+   "th": "D AWARDS 200 โหวต",
+   "zh": "D AWARDS 200票"
   },
   "디어워즈 · 키윙 레이스": {
    "en": "D AWARDS · Kiwing Race",
@@ -25369,6 +26200,33 @@
    "pt": "Design",
    "th": "ออกแบบ",
    "zh": "设计"
+  },
+  "또는 로열젬 1개": {
+   "en": "or 1 Royal Gem",
+   "es": "o 1 Royal Gem",
+   "id": "atau 1 Royal Gem",
+   "ja": "またはRoyal Gems 1個",
+   "pt": "ou 1 Royal Gem",
+   "th": "หรือ Royal Gems 1",
+   "zh": "或1个Royal Gems"
+  },
+  "또는 로열젬 20개": {
+   "en": "or 20 Royal Gems",
+   "es": "o 20 Royal Gems",
+   "id": "atau 20 Royal Gems",
+   "ja": "またはRoyal Gems 20個",
+   "pt": "ou 20 Royal Gems",
+   "th": "หรือ Royal Gems 20",
+   "zh": "或20个Royal Gems"
+  },
+  "또는 젬 10개": {
+   "en": "or 10 Gems",
+   "es": "o 10 Gems",
+   "id": "atau 10 Gems",
+   "ja": "またはGems 10個",
+   "pt": "ou 10 Gems",
+   "th": "หรือ Gems 10",
+   "zh": "或10个Gems"
   },
   "라디오": {
    "en": "Radio",
@@ -25406,8 +26264,17 @@
    "th": "Ver. สุ่ม",
    "zh": "随机 Ver."
   },
+  "랜덤박스": {
+   "en": "Random box",
+   "es": "Caja sorpresa",
+   "id": "Kotak acak",
+   "ja": "ランダムボックス",
+   "pt": "Caixa surpresa",
+   "th": "กล่องสุ่ม",
+   "zh": "随机盒子"
+  },
   "랜덤박스 하루 5번": {
-   "en": "Random box 5 times a day",
+   "en": "Random Box: 5 times a day",
    "es": "Caja aleatoria: 5 veces al día",
    "id": "Random Box 5 kali sehari",
    "ja": "ランダムボックス 1日5回",
@@ -25432,6 +26299,15 @@
    "pt": "Lucky draw",
    "th": "ลัคกี้ดรอว์",
    "zh": "幸运抽奖"
+  },
+  "레벨업 = 그린키위 100개": {
+   "en": "Level up = 100 Green Kiwis",
+   "es": "Subir de nivel = 100 Green Kiwis",
+   "id": "Naik level = 100 Green Kiwis",
+   "ja": "レベルアップ = Green Kiwis 100個",
+   "pt": "Subir de nível = 100 Green Kiwis",
+   "th": "เลเวลอัป = Green Kiwis 100",
+   "zh": "升级 = 100个Green Kiwis"
   },
   "레벨이 오르면 화면 아래에 알림이 떠요 — 놀이터 게임을 끝내도 +5점 알림": {
    "en": "A pop-up appears at the bottom when you level up — finishing a playground game shows +5 too",
@@ -25461,8 +26337,17 @@
    "th": "ล็อกอินแล้วดู MV จนจบ",
    "zh": "登录状态下完整观看MV"
   },
+  "루비": {
+   "en": "Rubies",
+   "es": "Rubies",
+   "id": "Rubies",
+   "ja": "Rubies",
+   "pt": "Rubies",
+   "th": "Rubies",
+   "zh": "Rubies"
+  },
   "루비 15~90일 (받은 방법마다 달라요)": {
-   "en": "Rubies: 15–90 days (depends on how you got them)",
+   "en": "Ruby: 15–90 days (depends on how you received it)",
    "es": "Rubí: 15–90 días (varía según cómo lo recibiste)",
    "id": "Ruby: 15–90 hari (berbeda tergantung cara mendapatkannya)",
    "ja": "ルビー 15～90日（受け取り方法によって異なります）",
@@ -25470,14 +26355,77 @@
    "th": "Ruby: 15–90 วัน (ขึ้นอยู่กับวิธีที่ได้รับ)",
    "zh": "红宝石：15~90天（根据获得方式不同）"
   },
+  "루비 1개": {
+   "en": "1 Ruby",
+   "es": "1 Ruby",
+   "id": "1 Ruby",
+   "ja": "Rubies 1個",
+   "pt": "1 Ruby",
+   "th": "Rubies 1",
+   "zh": "1个Rubies"
+  },
+  "루비 250개": {
+   "en": "250 Rubies",
+   "es": "250 Rubies",
+   "id": "250 Rubies",
+   "ja": "Rubies 250個",
+   "pt": "250 Rubies",
+   "th": "Rubies 250",
+   "zh": "250个Rubies"
+  },
+  "루비 30개": {
+   "en": "30 Rubies",
+   "es": "30 Rubies",
+   "id": "30 Rubies",
+   "ja": "Rubies 30個",
+   "pt": "30 Rubies",
+   "th": "Rubies 30",
+   "zh": "30个Rubies"
+  },
+  "루비 50개": {
+   "en": "50 Rubies",
+   "es": "50 Rubies",
+   "id": "50 Rubies",
+   "ja": "Rubies 50個",
+   "pt": "50 Rubies",
+   "th": "Rubies 50",
+   "zh": "50个Rubies"
+  },
+  "루비 뽑기": {
+   "en": "Ruby draw",
+   "es": "Sorteo de Rubies",
+   "id": "Undian Ruby",
+   "ja": "Ruby抽選",
+   "pt": "Sorteio de Ruby",
+   "th": "สุ่ม Ruby",
+   "zh": "抽Ruby"
+  },
   "루비 뽑기 하루 20번 (10분마다)": {
-   "en": "Ruby draw 20 times a day (every 10 min)",
+   "en": "Ruby draw: 20 times a day (every 10 minutes)",
    "es": "Sorteo de Rubí: 20 veces al día (cada 10 minutos)",
    "id": "Undian Ruby 20 kali sehari (setiap 10 menit)",
    "ja": "ルビーくじ 1日20回（10分ごと）",
    "pt": "Sorteio de Rubi: 20 vezes por dia (a cada 10 minutos)",
    "th": "สุ่ม Ruby วันละ 20 ครั้ง (ทุก 10 นาที)",
    "zh": "红宝石抽取每天20次（每10分钟一次）"
+  },
+  "루비 챔심": {
+   "en": "Ruby Chamsim",
+   "es": "Ruby Chamsim",
+   "id": "Ruby Chamsim",
+   "ja": "Ruby Chamsim",
+   "pt": "Ruby Chamsim",
+   "th": "Ruby Chamsim",
+   "zh": "Ruby Chamsim"
+  },
+  "루비 챔심 1개": {
+   "en": "1 Ruby Chamsim",
+   "es": "1 Ruby Chamsim",
+   "id": "1 Ruby Chamsim",
+   "ja": "Ruby Chamsim 1個",
+   "pt": "1 Ruby Chamsim",
+   "th": "Ruby Chamsim 1",
+   "zh": "1个Ruby Chamsim"
   },
   "루키즈·LTB·HTB — 데뷔 전 연습생 시절 이름 (A2O Rookies)": {
    "en": "Rookies · LTB · HTB — names from the pre-debut trainee days (A2O Rookies)",
@@ -25494,7 +26442,7 @@
    "id": "Roulette",
    "ja": "ルーレット",
    "pt": "Roleta",
-   "th": "วงล้อสุ่ม",
+   "th": "วงล้อ",
    "zh": "转盘"
   },
   "리더, 보컬, 비주얼 센터": {
@@ -25571,6 +26519,15 @@
    "th": "MY1PICK",
    "zh": "MY1PICK"
   },
+  "매달 15일·말일": {
+   "en": "15th & last day of month",
+   "es": "Días 15 y último del mes",
+   "id": "Tgl 15 & akhir bulan",
+   "ja": "毎月15日・末日",
+   "pt": "Dias 15 e último do mês",
+   "th": "วันที่ 15 และสิ้นเดือน",
+   "zh": "每月15日和最后一天"
+  },
   "매력 포인트는 '동굴 보이스' 저음": {
    "en": "His charm point is his deep 'cave voice'",
    "es": "Su encanto: su voz grave tipo 'cueva'",
@@ -25580,8 +26537,17 @@
    "th": "จุดเด่นคือเสียงทุ้มต่ำแบบ 'เสียงถ้ำ'",
    "zh": "魅力点是“洞穴音”低音"
   },
+  "매일": {
+   "en": "Daily",
+   "es": "A diario",
+   "id": "Setiap hari",
+   "ja": "毎日",
+   "pt": "Todo dia",
+   "th": "ทุกวัน",
+   "zh": "每天"
+  },
   "매일 출석 (타임 챔심)": {
-   "en": "Daily check-in (Time Chamsim)",
+   "en": "Daily Attendance (Time Chamsim)",
    "es": "Asistencia diaria (Time Chamsim)",
    "id": "Absensi Harian (Time Chamsim)",
    "ja": "毎日出席（タイムチャムシム）",
@@ -25590,7 +26556,7 @@
    "zh": "每日签到（Time Chamsim）"
   },
   "매일 출석 (한 달 20일 채우면 블루잼 800개)": {
-   "en": "Daily check-in (20 days in a month = 800 Blue Jam)",
+   "en": "Daily attendance (reach 20 days in a month for 800 Blue Jam)",
    "es": "Asistencia diaria (completa 20 días en un mes para obtener 800 Blue Jam)",
    "id": "Absen harian (capai 20 hari dalam sebulan untuk 800 Blue Jam)",
    "ja": "毎日出席（1ヶ月に20日達成でブルージャム800個）",
@@ -25599,7 +26565,7 @@
    "zh": "每日签到（一个月签到满20天可获得蓝色果酱800个）"
   },
   "매일 출석 체크": {
-   "en": "Daily check-in",
+   "en": "Daily attendance check",
    "es": "Verificación de asistencia diaria",
    "id": "Cek absen harian",
    "ja": "毎日出席チェック",
@@ -25774,6 +26740,15 @@
    "th": "ถ้าเจอคำที่ไม่รู้ล่ะ?",
    "zh": "看到不懂的词怎么办？"
   },
+  "모을 필요 없음": {
+   "en": "Nothing to collect",
+   "es": "Nada que juntar",
+   "id": "Tak perlu dikumpulkan",
+   "ja": "集める必要なし",
+   "pt": "Nada para juntar",
+   "th": "ไม่ต้องสะสม",
+   "zh": "无需收集"
+  },
   "목 18:00 · Mnet": {
    "en": "Thu 18:00 · Mnet",
    "es": "Jue 18:00 · Mnet",
@@ -25794,8 +26769,35 @@
    "vi": "Mục tiêu: MV Dancing in the Dark — 1 triệu view trong 24 giờ đầu · 2,5 triệu trong tuần đầu · 100K lượt thích",
    "zh": "目标：Dancing in the Dark MV 首 24 小时 100 万播放 · 首周 250 万 · 点赞 10 万"
   },
+  "무료": {
+   "en": "Free",
+   "es": "Gratis",
+   "id": "Gratis",
+   "ja": "無料",
+   "pt": "Grátis",
+   "th": "ฟรี",
+   "zh": "免费"
+  },
+  "무료 루미": {
+   "en": "Free Lumy",
+   "es": "Free Lumy",
+   "id": "Free Lumy",
+   "ja": "Free Lumy",
+   "pt": "Free Lumy",
+   "th": "Free Lumy",
+   "zh": "Free Lumy"
+  },
+  "무료 루미 100개": {
+   "en": "100 Free Lumy",
+   "es": "100 Free Lumy",
+   "id": "100 Free Lumy",
+   "ja": "Free Lumy 100個",
+   "pt": "100 Free Lumy",
+   "th": "Free Lumy 100",
+   "zh": "100个Free Lumy"
+  },
   "무료 루미 30일, 광고 루미 60일": {
-   "en": "Free Lumy: 30 days, Ad Lumy: 60 days",
+   "en": "Free Lumi 30 days, ad Lumi 60 days",
    "es": "Lumi gratis 30 días, Lumi por anuncio 60 días",
    "id": "Lumi gratis 30 hari, Lumi iklan 60 hari",
    "ja": "無料ルミ30日、広告ルミ60日",
@@ -25803,8 +26805,17 @@
    "th": "Lumi ฟรี 30 วัน, Lumi จากโฆษณา 60 วัน",
    "zh": "免费Lumi 30天，广告Lumi 60天"
   },
+  "무료 룰렛": {
+   "en": "Free roulette",
+   "es": "Ruleta gratis",
+   "id": "Roulette gratis",
+   "ja": "無料ルーレット",
+   "pt": "Roleta grátis",
+   "th": "วงล้อฟรี",
+   "zh": "免费转盘"
+  },
   "무료 룰렛 하루 1번": {
-   "en": "1 free roulette spin a day",
+   "en": "Free roulette once a day",
    "es": "Ruleta gratis una vez al día",
    "id": "Roulette gratis sekali sehari",
    "ja": "無料ルーレット 1日1回",
@@ -25866,8 +26877,17 @@
    "th": "ข้อความ (มีค่าใช้จ่าย เบอร์เกาหลี): ส่งไปที่เบอร์ที่ดีเจแจ้งระหว่างออกอากาศ — เช่น SBS Power FM #1077 · KBS Cool FM #8910 · MBC FM4U #8000 · CBS Music FM #9390 (สั้น ₩50, ยาว/รูป ₩100)",
    "zh": "短信（收费·韩国手机）：发到直播中DJ公布的号码 — 例）SBS Power FM #1077 · KBS Cool FM #8910 · MBC FM4U #8000 · CBS 音乐FM #9390（短信50韩元，长信·图片100韩元）"
   },
+  "물주기 · 털깎기": {
+   "en": "Water · shear",
+   "es": "Regar · esquilar",
+   "id": "Siram · cukur",
+   "ja": "水やり・毛刈り",
+   "pt": "Regar · tosquiar",
+   "th": "รดน้ำ · ตัดขน",
+   "zh": "浇水·剪毛"
+  },
   "물주기·털깎기 하루 3번씩 (레벨업하면 그린키위 100개)": {
-   "en": "Watering and shearing 3 times a day each (level up = 100 Green Kiwis)",
+   "en": "Water & groom 3 times a day each (level up for 100 Green Kiwi)",
    "es": "Regar y esquilar 3 veces al día cada uno (sube de nivel para 100 Green Kiwi)",
    "id": "Siram & cukur 3 kali sehari masing-masing (naik level untuk 100 Green Kiwi)",
    "ja": "水やり・毛刈り 1日3回ずつ（レベルアップでグリーンキウイ100個）",
@@ -25951,8 +26971,17 @@
    "th": "Music Bank",
    "zh": "音乐银行"
   },
+  "뮤직뱅크 1표": {
+   "en": "Music Bank 1 vote",
+   "es": "Music Bank 1 voto",
+   "id": "Music Bank 1 vote",
+   "ja": "Music Bank 1票",
+   "pt": "Music Bank 1 voto",
+   "th": "Music Bank 1 โหวต",
+   "zh": "Music Bank 1票"
+  },
   "뮤직뱅크 1표 = 하트 50개, HMA 1표 = 하트 60개 · 한 번에 500표까지, 10분 뒤 또 가능": {
-   "en": "Music Bank 1 vote = 50 hearts, HMA 1 vote = 60 hearts · up to 500 votes at once, again after 10 minutes",
+   "en": "Music Bank 1 vote = 50 hearts, HMA 1 vote = 60 hearts · up to 500 votes at a time, available again after 10 minutes",
    "es": "Music Bank 1 voto = 50 corazones, HMA 1 voto = 60 corazones · hasta 500 votos a la vez, disponible de nuevo tras 10 minutos",
    "id": "Music Bank 1 suara = 50 hati, HMA 1 suara = 60 hati · hingga 500 suara sekali, bisa lagi setelah 10 menit",
    "ja": "Music Bank 1票 = ハート50個、HMA 1票 = ハート60個 · 一度に500票まで、10分後に再び可能",
@@ -26015,7 +27044,7 @@
    "zh": "任务"
   },
   "미션 = 골드키위": {
-   "en": "Missions = Gold Kiwis",
+   "en": "Mission = Golden Kiwi",
    "es": "Misión = Golden Kiwi",
    "id": "Misi = Golden Kiwi",
    "ja": "ミッション = ゴールドキウイ",
@@ -26024,13 +27053,31 @@
    "zh": "任务 = 金色猕猴桃"
   },
   "미션 = 보너스 별사탕": {
-   "en": "Missions = Bonus Star Candy",
+   "en": "Mission = bonus star candy",
    "es": "Misión = caramelo estrella de bonificación",
    "id": "Misi = permen bintang bonus",
    "ja": "ミッション = ボーナス星飴",
    "pt": "Missão = doce estrela bônus",
    "th": "ภารกิจ = ลูกอมดาวโบนัส",
    "zh": "任务 = 奖励星星糖"
+  },
+  "미션 하트": {
+   "en": "Mission Hearts",
+   "es": "Hearts de misiones",
+   "id": "Hearts misi",
+   "ja": "ミッションのHearts",
+   "pt": "Hearts de missões",
+   "th": "Hearts ภารกิจ",
+   "zh": "任务Hearts"
+  },
+  "바꾼 뒤 30일": {
+   "en": "30 days after exchange",
+   "es": "30 días tras canjear",
+   "id": "30 hari setelah ditukar",
+   "ja": "交換後30日",
+   "pt": "30 dias após a troca",
+   "th": "30 วันหลังแลก",
+   "zh": "兑换后30天"
   },
   "발라드를 좋아함 (최애곡 EXO 'For Life')": {
    "en": "Loves ballads (favorite song: EXO 'For Life')",
@@ -26108,6 +27155,24 @@
    "th": "โหวตเบสต์สเตจ",
    "zh": "最佳舞台投票"
   },
+  "보너스 별사탕": {
+   "en": "Bonus Star Candy",
+   "es": "Bonus Star Candy",
+   "id": "Bonus Star Candy",
+   "ja": "Bonus Star Candy",
+   "pt": "Bonus Star Candy",
+   "th": "Bonus Star Candy",
+   "zh": "Bonus Star Candy"
+  },
+  "보너스 별사탕 1개": {
+   "en": "1 Bonus Star Candy",
+   "es": "1 Bonus Star Candy",
+   "id": "1 Bonus Star Candy",
+   "ja": "Bonus Star Candy 1個",
+   "pt": "1 Bonus Star Candy",
+   "th": "Bonus Star Candy 1",
+   "zh": "1个Bonus Star Candy"
+  },
   "보컬": {
    "en": "Vocal",
    "es": "Voz",
@@ -26164,8 +27229,35 @@
    "th": "ผู้ชนะประเภทได้ป้ายโฆษณาบนจอ COEX Media Tower",
    "zh": "组别第一名可获COEX媒体塔大屏广告"
   },
+  "블루잼": {
+   "en": "Blue Jam",
+   "es": "Blue Jam",
+   "id": "Blue Jam",
+   "ja": "Blue Jam",
+   "pt": "Blue Jam",
+   "th": "Blue Jam",
+   "zh": "Blue Jam"
+  },
+  "블루잼 1,000개": {
+   "en": "1,000 Blue Jam",
+   "es": "1,000 Blue Jam",
+   "id": "1,000 Blue Jam",
+   "ja": "Blue Jam 1,000個",
+   "pt": "1,000 Blue Jam",
+   "th": "Blue Jam 1,000",
+   "zh": "1,000个Blue Jam"
+  },
+  "블루잼 800개": {
+   "en": "800 Blue Jam",
+   "es": "800 Blue Jam",
+   "id": "800 Blue Jam",
+   "ja": "Blue Jam 800個",
+   "pt": "800 Blue Jam",
+   "th": "Blue Jam 800",
+   "zh": "800个Blue Jam"
+  },
   "블루잼은 매달 15일·말일": {
-   "en": "Blue Jam: the 15th and last day of each month",
+   "en": "Bluejam is given on the 15th and the last day of each month",
    "es": "Blujam se entrega el día 15 y el último día de cada mes",
    "id": "Bluejam diberikan setiap tanggal 15 dan akhir bulan",
    "ja": "ブルージャムは毎月15日・月末に付与",
@@ -26228,7 +27320,7 @@
    "zh": "BIGC"
   },
   "빅크 X 팔로우 프리젬 40개 (한 번)": {
-   "en": "Follow BIGC on X: 40 Free Gems (once)",
+   "en": "BIC X Follow Freegel 40 (once)",
    "es": "BIC X Seguir Freegel 40 (una vez)",
    "id": "BIC X Ikuti Freegel 40 (sekali)",
    "ja": "BIC X フォロー フリージェル 40個（1回のみ）",
@@ -26346,8 +27438,17 @@
    "th": "โหวตล่วงหน้า (EP. 1316)",
    "zh": "预投票（第1316期）"
   },
+  "사전투표 1표": {
+   "en": "1 pre-vote",
+   "es": "1 prevoto",
+   "id": "1 pre-vote",
+   "ja": "事前投票 1票",
+   "pt": "1 pré-voto",
+   "th": "พรีโหวต 1",
+   "zh": "预投票 1票"
+  },
   "사전투표 1표 = 광고 루미 5개 · 생방송 1표 = 광고 루미 50개, 최대 5표": {
-   "en": "Pre-vote: 5 Ad Lumy · live vote: 50 Ad Lumy, max 5 votes",
+   "en": "Pre-vote 1 vote = 5 Ad Lumi · Live 1 vote = 50 Ad Lumi, up to 5 votes",
    "es": "1 voto en preventa = 5 Ad Lumi · 1 voto en directo = 50 Ad Lumi, máximo 5 votos",
    "id": "1 suara pra-voting = 5 Ad Lumi · 1 suara siaran langsung = 50 Ad Lumi, maks. 5 suara",
    "ja": "事前投票1票 = 広告ルミ5個 · 生配信1票 = 広告ルミ50個、最大5票",
@@ -26356,13 +27457,40 @@
    "zh": "预投票1票 = 广告流明5个 · 直播1票 = 广告流明50个，最多5票"
   },
   "사전투표 1표 = 하트비트 3개, 제한 없음 · 생방송 1표 = 하트비트 30개, 최대 5표": {
-   "en": "Pre-vote: 3 Heart Beats, unlimited · live vote: 30 Heart Beats, max 5 votes",
+   "en": "Pre-vote 1 vote = 3 Heartbeat, unlimited · Live 1 vote = 30 Heartbeat, up to 5 votes",
    "es": "1 voto en preventa = 3 Heartbeat, sin límite · 1 voto en directo = 30 Heartbeat, máximo 5 votos",
    "id": "1 suara pra-voting = 3 Heartbeat, tanpa batas · 1 suara siaran langsung = 30 Heartbeat, maks. 5 suara",
    "ja": "事前投票1票 = ハートビート3個、制限なし · 生配信1票 = ハートビート30個、最大5票",
    "pt": "1 voto na pré-votação = 3 Heartbeat, sem limite · 1 voto ao vivo = 30 Heartbeat, máximo de 5 votos",
    "th": "โหวตล่วงหน้า 1 โหวต = Heartbeat 3 ชิ้น ไม่จำกัด · ไลฟ์ 1 โหวต = Heartbeat 30 ชิ้น สูงสุด 5 โหวต",
    "zh": "预投票1票 = 心跳3个，不限次数 · 直播1票 = 心跳30个，最多5票"
+  },
+  "사전투표 20표": {
+   "en": "20 pre-votes",
+   "es": "20 prevotos",
+   "id": "20 pre-vote",
+   "ja": "事前投票 20票",
+   "pt": "20 pré-votos",
+   "th": "พรีโหวต 20",
+   "zh": "预投票 20票"
+  },
+  "사전투표 6표": {
+   "en": "6 pre-votes",
+   "es": "6 prevotos",
+   "id": "6 pre-vote",
+   "ja": "事前投票 6票",
+   "pt": "6 pré-votos",
+   "th": "พรีโหวต 6",
+   "zh": "预投票 6票"
+  },
+  "사전투표 80표": {
+   "en": "80 pre-votes",
+   "es": "80 prevotos",
+   "id": "80 pre-vote",
+   "ja": "事前投票 80票",
+   "pt": "80 pré-votos",
+   "th": "พรีโหวต 80",
+   "zh": "预投票 80票"
   },
   "사전투표는 마감 · 생방송 중 빅크 앱 실시간 투표 배너로 (팬 계정 @A2OSOULBASE 기준)": {
    "en": "Pre-vote closed · vote via the live banner in the BIGC app during the broadcast (per fan account @A2OSOULBASE)",
@@ -26381,6 +27509,15 @@
    "pt": "Adora fotografar — tem um celular antigo só para fotos retrô",
    "th": "ชอบถ่ายรูป มีมือถือรุ่นเก่าไว้ถ่ายฟีลเรโทรโดยเฉพาะ",
    "zh": "喜欢拍照，专门用旧手机拍复古感照片"
+  },
+  "사탕 1개": {
+   "en": "1 Candy",
+   "es": "1 Candy",
+   "id": "1 Candy",
+   "ja": "Candy 1個",
+   "pt": "1 Candy",
+   "th": "Candy 1",
+   "zh": "1个Candy"
   },
   "상영회": {
    "en": "Screening",
@@ -26409,14 +27546,32 @@
    "th": "โหวตและประกาศพรีเรคใหม่จะขึ้นที่เว็บอัตโนมัติ เพิ่มไว้ที่หน้าจอโฮมแล้วเข้ามาเช็กบ่อยๆ",
    "zh": "新的投票和预录公告会自动更新到网站。把网站添加到主屏幕，常来看看"
   },
+  "생방송 1표": {
+   "en": "1 live vote",
+   "es": "1 voto en vivo",
+   "id": "1 live vote",
+   "ja": "生放送投票 1票",
+   "pt": "1 voto ao vivo",
+   "th": "โหวตสด 1",
+   "zh": "直播投票 1票"
+  },
   "생방송 1표 = 루비 50개, 최대 5표 · 핫스테이지 1표 = 루비 30개": {
-   "en": "Live vote: 50 Rubies, max 5 votes · Hot Stage: 30 Rubies per vote",
+   "en": "Live 1 vote = 50 Ruby, up to 5 votes · Hot Stage 1 vote = 30 Ruby",
    "es": "1 voto en directo = 50 Ruby, máximo 5 votos · 1 voto en Hot Stage = 30 Ruby",
    "id": "1 suara siaran langsung = 50 Ruby, maks. 5 suara · 1 suara Hot Stage = 30 Ruby",
    "ja": "生配信1票 = ルビー50個、最大5票 · ホットステージ1票 = ルビー30個",
    "pt": "1 voto ao vivo = 50 Ruby, máximo de 5 votos · 1 voto no Hot Stage = 30 Ruby",
    "th": "ไลฟ์ 1 โหวต = Ruby 50 ชิ้น สูงสุด 5 โหวต · Hot Stage 1 โหวต = Ruby 30 ชิ้น",
    "zh": "直播1票 = 红宝石50个，最多5票 · 热门舞台1票 = 红宝石30个"
+  },
+  "생방송 5표": {
+   "en": "5 live votes",
+   "es": "5 votos en vivo",
+   "id": "5 live vote",
+   "ja": "生放送投票 5票",
+   "pt": "5 votos ao vivo",
+   "th": "โหวตสด 5",
+   "zh": "直播投票 5票"
   },
   "생방송 중 앱 실시간 투표 배너": {
    "en": "Live voting banner in the app during the broadcast",
@@ -26444,6 +27599,15 @@
    "pt": "Votação ao vivo (indicado ao 1º lugar)",
    "th": "โหวตสด (ผู้เข้าชิงอันดับ 1)",
    "zh": "直播投票（一位候选）"
+  },
+  "생방송 투표권": {
+   "en": "Live vote tickets",
+   "es": "Tiques de voto en vivo",
+   "id": "Tiket live vote",
+   "ja": "生放送投票券",
+   "pt": "Tíquetes de voto ao vivo",
+   "th": "ตั๋วโหวตสด",
+   "zh": "直播投票券"
   },
   "생방송 투표는 계정당 최대 5표": {
    "en": "Live voting: up to 5 votes per account",
@@ -26864,8 +28028,35 @@
    "th": "คลิปโซโล 'Palette' Zal-Dance (มิ.ย. 2025)",
    "zh": "个人《Palette》Zal-Dance视频（2025.6）"
   },
+  "솜사탕": {
+   "en": "Cotton Candy",
+   "es": "Cotton Candy",
+   "id": "Cotton Candy",
+   "ja": "Cotton Candy",
+   "pt": "Cotton Candy",
+   "th": "Cotton Candy",
+   "zh": "Cotton Candy"
+  },
+  "솜사탕 120개": {
+   "en": "120 Cotton Candy",
+   "es": "120 Cotton Candy",
+   "id": "120 Cotton Candy",
+   "ja": "Cotton Candy 120個",
+   "pt": "120 Cotton Candy",
+   "th": "Cotton Candy 120",
+   "zh": "120个Cotton Candy"
+  },
+  "솜사탕 1개": {
+   "en": "1 Cotton Candy",
+   "es": "1 Cotton Candy",
+   "id": "1 Cotton Candy",
+   "ja": "Cotton Candy 1個",
+   "pt": "1 Cotton Candy",
+   "th": "Cotton Candy 1",
+   "zh": "1个Cotton Candy"
+  },
   "솜사탕은 그날 밤 12시, 보너스 별사탕은 다음 달 15일": {
-   "en": "Cotton Candy: midnight KST the same day, Bonus Star Candy: the 15th of the next month",
+   "en": "Cotton candy is due at midnight that day, bonus star candy on the 15th of next month",
    "es": "El algodón de azúcar llega a medianoche ese día; el caramelo estrella extra, el día 15 del mes siguiente",
    "id": "Permen kapas diberikan pukul 12 malam hari itu, permen bintang bonus tanggal 15 bulan depan",
    "ja": "わたがしは当日深夜0時、ボーナス星キャンディは翌月15日",
@@ -26947,8 +28138,35 @@
    "th": "แนะนำตัวว่าเป็น 'ออลราวด์เดอร์สีทอง'",
    "zh": "自称“黄金全能型”"
   },
+  "스타": {
+   "en": "Stars",
+   "es": "Stars",
+   "id": "Stars",
+   "ja": "Stars",
+   "pt": "Stars",
+   "th": "Stars",
+   "zh": "Stars"
+  },
+  "스타 10개": {
+   "en": "10 Stars",
+   "es": "10 Stars",
+   "id": "10 Stars",
+   "ja": "Stars 10個",
+   "pt": "10 Stars",
+   "th": "Stars 10",
+   "zh": "10个Stars"
+  },
+  "스타 5개": {
+   "en": "5 Stars",
+   "es": "5 Stars",
+   "id": "5 Stars",
+   "ja": "Stars 5個",
+   "pt": "5 Stars",
+   "th": "Stars 5",
+   "zh": "5个Stars"
+  },
   "스타 5개 = 루비 챔심 1개": {
-   "en": "5 Stars = 1 Ruby Chamsim",
+   "en": "5 Stars = 1 Ruby Champ Sim",
    "es": "5 estrellas = 1 Ruby Champ Sim",
    "id": "5 Bintang = 1 Ruby Champ Sim",
    "ja": "スター5個 = ルビーのチャムシム1個",
@@ -27042,6 +28260,15 @@
    "th": "ปาร์ตี้สตรีมร่วม Stationhead ช่วงที่ 2 (A2O SOUL Station)",
    "vi": "Tiệc streaming chung trên Stationhead phần 2 (A2O SOUL Station)",
    "zh": "Stationhead 联合打榜 第2部分（A2O SOUL Station）"
+  },
+  "스테이지 킹 1표": {
+   "en": "Stage King 1 vote",
+   "es": "Stage King 1 voto",
+   "id": "Stage King 1 vote",
+   "ja": "Stage King 1票",
+   "pt": "Stage King 1 voto",
+   "th": "Stage King 1 โหวต",
+   "zh": "Stage King 1票"
   },
   "스트리밍 이용권으로 로그인한 상태에서, 음소거·볼륨 0 말고 작게라도 소리 켜기": {
    "en": "Log in with a streaming pass, and keep the sound on (not muted or at 0), even if quiet",
@@ -27416,6 +28643,15 @@
    "vi": "Tải app Stationhead (App Store / Play Store) hoặc vào stationhead.com — đăng ký bằng số điện thoại, email hoặc Google",
    "zh": "在 App Store / Play 商店下载 Stationhead，或用 stationhead.com — 用手机号、邮箱或谷歌注册"
   },
+  "약 1개월": {
+   "en": "About 1 month",
+   "es": "Aprox. 1 mes",
+   "id": "Sekitar 1 bulan",
+   "ja": "約1か月",
+   "pt": "Cerca de 1 mês",
+   "th": "ประมาณ 1 เดือน",
+   "zh": "约1个月"
+  },
   "에이든 가요대전 응원 · 3.5톤 LED 응원 트럭 (10:00~18:00)": {
    "en": "AYDEN Gayo Daejeon support · 3.5-ton LED truck (10:00–18:00)",
    "es": "Apoyo a AYDEN en Gayo Daejeon · camión LED de 3,5 t (10:00–18:00)",
@@ -27497,6 +28733,15 @@
    "th": "Mnet Plus",
    "zh": "Mnet Plus"
   },
+  "엠카 투표": {
+   "en": "M COUNTDOWN vote",
+   "es": "Voto M COUNTDOWN",
+   "id": "Voting M COUNTDOWN",
+   "ja": "M COUNTDOWN投票",
+   "pt": "Voto M COUNTDOWN",
+   "th": "โหวต M COUNTDOWN",
+   "zh": "M COUNTDOWN投票"
+  },
   "엠카 투표는 다음 날로 안 넘어가니 투표 기간엔 매일 하기": {
    "en": "M COUNTDOWN votes don't carry over, so vote every day during the voting period",
    "es": "Los votos de M Countdown no se acumulan al día siguiente, así que vota todos los días durante el período de votación",
@@ -27507,7 +28752,7 @@
    "zh": "M Countdown的投票不会累积到第二天，所以投票期间每天都要投"
   },
   "엠카 투표는 모을 필요 없이 무료": {
-   "en": "M COUNTDOWN votes are free, nothing to collect",
+   "en": "M Countdown votes are free and don't need to be collected",
    "es": "Los votos de M Countdown son gratuitos y no necesitas juntarlos",
    "id": "Suara M Countdown gratis dan tidak perlu dikumpulkan",
    "ja": "M COUNTDOWNの投票は無料で、集める必要はありません",
@@ -27516,7 +28761,7 @@
    "zh": "M Countdown投票免费，无需收集"
   },
   "엠카는 하루 5표 · HMA는 제한 없음": {
-   "en": "M COUNTDOWN: 5 votes a day · HMA: unlimited",
+   "en": "M Countdown: 5 votes per day · HMA: unlimited",
    "es": "M Countdown: 5 votos al día · HMA: sin límite",
    "id": "M Countdown: 5 suara per hari · HMA: tanpa batas",
    "ja": "M COUNTDOWNは1日5票 · HMAは制限なし",
@@ -28468,6 +29713,15 @@
    "th": "มาจากสตูดิโอเต้นเดียวกับ ZET ฝึกด้วยกันราว 4 ปี",
    "zh": "与ZET出身同一舞蹈工作室，一起练习约4年"
   },
+  "제한 없음": {
+   "en": "Unlimited",
+   "es": "Sin límite",
+   "id": "Tanpa batas",
+   "ja": "制限なし",
+   "pt": "Sem limite",
+   "th": "ไม่จำกัด",
+   "zh": "不限次数"
+  },
   "좋아요·댓글·공유도 함께": {
    "en": "Like, comment and share too",
    "es": "Dale me gusta, comenta y comparte",
@@ -28698,6 +29952,15 @@
    "th": "ตั้งวงดนตรีตอนประถมและปล่อยซิงเกิล",
    "zh": "小学时组过乐队并发行单曲"
   },
+  "최대 5표": {
+   "en": "Max 5 votes",
+   "es": "Máx. 5 votos",
+   "id": "Maks. 5 vote",
+   "ja": "最大5票",
+   "pt": "Máx. 5 votos",
+   "th": "สูงสุด 5 โหวต",
+   "zh": "最多5票"
+  },
   "최애 멤버 카드가 새로 들어오면 바로 알려 줘요": {
    "en": "We'll tell you right away when a new card of your bias is added",
    "es": "Te avisamos al instante cuando se agregue una carta nueva de tu bias",
@@ -28716,6 +29979,69 @@
    "pt": "Escolha seu bias",
    "th": "เลือกเมนของคุณ",
    "zh": "选出本命"
+  },
+  "추가 루미": {
+   "en": "Extra Lumy",
+   "es": "Lumy extra",
+   "id": "Lumy ekstra",
+   "ja": "追加のLumy",
+   "pt": "Lumy extras",
+   "th": "Lumy เพิ่ม",
+   "zh": "额外Lumy"
+  },
+  "추가 루비": {
+   "en": "Extra Rubies",
+   "es": "Rubies extra",
+   "id": "Rubies ekstra",
+   "ja": "追加のRubies",
+   "pt": "Rubies extras",
+   "th": "Rubies เพิ่ม",
+   "zh": "额外Rubies"
+  },
+  "추가 투표권": {
+   "en": "Extra tickets",
+   "es": "Tiques extra",
+   "id": "Tiket ekstra",
+   "ja": "追加の投票券",
+   "pt": "Tíquetes extras",
+   "th": "ตั๋วโหวตเพิ่ม",
+   "zh": "额外投票券"
+  },
+  "추가 팬포인트": {
+   "en": "Extra Fan Points",
+   "es": "Fan Points extra",
+   "id": "Fan Points ekstra",
+   "ja": "追加のFan Points",
+   "pt": "Fan Points extras",
+   "th": "Fan Points เพิ่ม",
+   "zh": "额外Fan Points"
+  },
+  "추가 프리젬": {
+   "en": "Extra Free Gems",
+   "es": "Free Gems extra",
+   "id": "Free Gems ekstra",
+   "ja": "追加のFree Gems",
+   "pt": "Free Gems extras",
+   "th": "Free Gems เพิ่ม",
+   "zh": "额外Free Gems"
+  },
+  "추가 하트": {
+   "en": "Extra Hearts",
+   "es": "Hearts extra",
+   "id": "Hearts ekstra",
+   "ja": "追加のHearts",
+   "pt": "Hearts extras",
+   "th": "Hearts เพิ่ม",
+   "zh": "额外Hearts"
+  },
+  "추가 하트비트": {
+   "en": "Extra Heart Beats",
+   "es": "Heart Beats extra",
+   "id": "Heart Beats ekstra",
+   "ja": "追加のHeart Beats",
+   "pt": "Heart Beats extras",
+   "th": "Heart Beats เพิ่ม",
+   "zh": "额外Heart Beats"
   },
   "축구·농구를 좋아하는 운동파": {
    "en": "Sporty — loves soccer and basketball",
@@ -28744,17 +30070,35 @@
    "th": "เดินทางไป-กลับงาน",
    "zh": "上下班路透"
   },
+  "출석": {
+   "en": "Check-in",
+   "es": "Entrada diaria",
+   "id": "Absen",
+   "ja": "出席",
+   "pt": "Check-in",
+   "th": "เช็กอิน",
+   "zh": "签到"
+  },
+  "출석 20일": {
+   "en": "20 check-ins",
+   "es": "20 días de entrada",
+   "id": "Absen 20 hari",
+   "ja": "出席20日",
+   "pt": "20 check-ins",
+   "th": "เช็กอิน 20 วัน",
+   "zh": "签到20天"
+  },
   "출석 · 미션": {
    "en": "Check-in · missions",
-   "es": "Asistencia · Misiones",
-   "id": "Absensi · Misi",
-   "ja": "出席 · ミッション",
-   "pt": "Presença · Missões",
-   "th": "เช็คอิน · ภารกิจ",
-   "zh": "签到 · 任务"
+   "es": "Entrada · misiones",
+   "id": "Absen · misi",
+   "ja": "出席・ミッション",
+   "pt": "Check-in · missões",
+   "th": "เช็กอิน · ภารกิจ",
+   "zh": "签到·任务"
   },
   "출석 체크": {
-   "en": "Check-in",
+   "en": "Check In",
    "es": "Registrar asistencia",
    "id": "Cek Absensi",
    "ja": "出席チェック",
@@ -28763,7 +30107,7 @@
    "zh": "签到"
   },
   "출석 체크만 하면 돼요 (7일 연속이면 7일째 스타 200개)": {
-   "en": "Just check in daily (7 days in a row: 200 Stars on day 7)",
+   "en": "Just check in to get it done (7 days in a row gives 200 stars on day 7)",
    "es": "Solo regístrate para completarlo (7 días seguidos = 200 estrellas el día 7)",
    "id": "Cukup cek absensi saja (7 hari berturut-turut = 200 bintang di hari ke-7)",
    "ja": "出席チェックするだけでOK（7日連続なら7日目にスター200個）",
@@ -28771,8 +30115,17 @@
    "th": "แค่เช็คอินก็พอ (ต่อเนื่อง 7 วัน รับ 200 ดาวในวันที่ 7)",
    "zh": "只需签到即可（连续7天，第7天可获得200颗星星）"
   },
+  "출석 하루": {
+   "en": "1 day's check-in",
+   "es": "1 día de entrada",
+   "id": "Absen 1 hari",
+   "ja": "出席1日",
+   "pt": "1 dia de check-in",
+   "th": "เช็กอิน 1 วัน",
+   "zh": "签到1天"
+  },
   "출석 하루 무료 루미 100개": {
-   "en": "Check-in: 100 Free Lumy a day",
+   "en": "Check in for a day to get 100 free Lumi",
    "es": "Asiste un día y obtén 100 Lumi gratis",
    "id": "Absen sehari dapat 100 Lumi gratis",
    "ja": "1日出席で無料ルミ100個",
@@ -28781,7 +30134,7 @@
    "zh": "签到一天即可获得100免费Lumi"
   },
   "출석 하루 팬포인트 10개": {
-   "en": "Check-in: 10 Fan Points a day",
+   "en": "Check in for a day to get 10 fan points",
    "es": "Asiste un día y obtén 10 puntos de fan",
    "id": "Absen sehari dapat 10 poin fan",
    "ja": "1日出席でファンポイント10pt",
@@ -28790,7 +30143,7 @@
    "zh": "签到一天可获得10个粉丝积分"
   },
   "출석 하루 프리젬 20개": {
-   "en": "Check-in: 20 Free Gems a day",
+   "en": "Daily attendance: 20 Freejem",
    "es": "Asistencia diaria: 20 Freejem",
    "id": "Absensi harian: 20 Freejem",
    "ja": "毎日出席 プリジェム 20個",
@@ -28799,7 +30152,7 @@
    "zh": "每日签到 免费宝石 20个"
   },
   "출석 하루 하트 10개 (7일·15일·한 달 채우면 보너스)": {
-   "en": "Check-in: 10 hearts a day (bonus at 7 days, 15 days and a full month)",
+   "en": "Daily attendance: 10 hearts (bonus when you reach 7 days, 15 days, or a full month)",
    "es": "Asistencia diaria: 10 corazones (bonificación al completar 7 días, 15 días o un mes)",
    "id": "Absensi harian: 10 hati (bonus saat mencapai 7 hari, 15 hari, atau sebulan penuh)",
    "ja": "毎日出席 ハート 10個（7日・15日・1か月達成でボーナス）",
@@ -28807,8 +30160,17 @@
    "th": "เช็กอินรายวัน: หัวใจ 10 ดวง (รับโบนัสเมื่อครบ 7 วัน, 15 วัน หรือ 1 เดือน)",
    "zh": "每日签到 心心 10个（累计7天、15天或满一个月可获得奖励）"
   },
+  "출석·광고·룰렛 하트": {
+   "en": "Check-in, ad, roulette Hearts",
+   "es": "Hearts de entrada, anuncios y ruleta",
+   "id": "Hearts absen, iklan, roulette",
+   "ja": "出席・広告・ルーレットのHearts",
+   "pt": "Hearts de check-in, anúncio e roleta",
+   "th": "Hearts เช็กอิน/โฆษณา/วงล้อ",
+   "zh": "签到/广告/转盘Hearts"
+  },
   "출석·광고·룰렛 하트 30일, 미션 하트 60일": {
-   "en": "Check-in, ad and roulette hearts: 30 days; mission hearts: 60 days",
+   "en": "Attendance, ads, roulette hearts: 30 days; mission hearts: 60 days",
    "es": "Corazones de asistencia, anuncios y ruleta: 30 días; corazones de misiones: 60 días",
    "id": "Hati absensi, iklan, dan roulette: 30 hari; hati misi: 60 hari",
    "ja": "出席・広告・ルーレットのハート 30日、ミッションのハート 60日",
@@ -28862,6 +30224,15 @@
    "pt": "Transferência KakaoPay · sem taxas",
    "th": "โอนผ่าน KakaoPay · ไม่มีค่าธรรมเนียม",
    "zh": "KakaoPay 转账 · 无手续费"
+  },
+  "칸마다 1시간에 10개": {
+   "en": "10 an hour per slot",
+   "es": "10 por hora por espacio",
+   "id": "10 per jam per slot",
+   "ja": "枠ごとに1時間10本",
+   "pt": "10 por hora por espaço",
+   "th": "ช่องละ 10 ต่อชั่วโมง",
+   "zh": "每栏每小时10个"
   },
   "컵홀더": {
    "en": "Cupsleeve",
@@ -29084,7 +30455,7 @@
    "zh": "COOGOONG 就是改名后的 FANCAST · 1 票 = 50 颗心"
   },
   "퀘스트 (한 달 50번 채우면 블루잼 1,000개)": {
-   "en": "Quests (50 in a month = 1,000 Blue Jam)",
+   "en": "Quests (complete 50 in a month to get 1,000 Blue Jam)",
    "es": "Misiones (completa 50 en un mes para obtener 1.000 Blue Jam)",
    "id": "Quest (selesaikan 50 dalam sebulan untuk mendapat 1.000 Blue Jam)",
    "ja": "クエスト（1か月に50回達成で ブルージャム 1,000個）",
@@ -29092,14 +30463,32 @@
    "th": "ภารกิจ (ทำให้ครบ 50 ครั้งในหนึ่งเดือนเพื่อรับ Blue Jam 1,000 ชิ้น)",
    "zh": "任务（一个月完成50次可获得蓝色果酱 1,000个）"
   },
+  "퀘스트 50번": {
+   "en": "50 quests",
+   "es": "50 misiones",
+   "id": "50 quest",
+   "ja": "クエスト50回",
+   "pt": "50 missões",
+   "th": "เควสต์ 50 ครั้ง",
+   "zh": "50次任务"
+  },
   "퀴즈 · 미션": {
    "en": "Quizzes · missions",
-   "es": "Quiz · Misiones",
-   "id": "Kuis · Misi",
-   "ja": "クイズ · ミッション",
-   "pt": "Quiz · Missões",
+   "es": "Quizzes · misiones",
+   "id": "Kuis · misi",
+   "ja": "クイズ・ミッション",
+   "pt": "Quizzes · missões",
    "th": "ควิซ · ภารกิจ",
-   "zh": "问答 · 任务"
+   "zh": "答题·任务"
+  },
+  "키위 1개": {
+   "en": "1 Kiwi",
+   "es": "1 Kiwi",
+   "id": "1 Kiwi",
+   "ja": "Kiwis 1個",
+   "pt": "1 Kiwi",
+   "th": "Kiwis 1",
+   "zh": "1个Kiwis"
   },
   "키윙": {
    "en": "KIWING",
@@ -29175,8 +30564,26 @@
    "th": "เพลงไตเติลหรือบีไซด์ก็ได้ — ในวิทยุ เพลงบีไซด์อาจได้ผลดีกว่า Dancing in the Dark",
    "zh": "主打曲·收录曲都可以 — 电台听众可能对收录曲反应比Dancing in the Dark更好"
   },
+  "타임 챔심": {
+   "en": "Time Chamsim",
+   "es": "Time Chamsim",
+   "id": "Time Chamsim",
+   "ja": "Time Chamsim",
+   "pt": "Time Chamsim",
+   "th": "Time Chamsim",
+   "zh": "Time Chamsim"
+  },
+  "타임 챔심 5개": {
+   "en": "5 Time Chamsim",
+   "es": "5 Time Chamsim",
+   "id": "5 Time Chamsim",
+   "ja": "Time Chamsim 5個",
+   "pt": "5 Time Chamsim",
+   "th": "Time Chamsim 5",
+   "zh": "5个Time Chamsim"
+  },
   "타임 챔심은 그달 말일, 루비 챔심은 90일": {
-   "en": "Time Chamsim: end of the month, Ruby Chamsim: 90 days",
+   "en": "Time Champ Sim expires at the end of the month; Ruby Champ Sim lasts 90 days",
    "es": "Los Time Champ Sim vencen a fin de mes; los Ruby Champ Sim duran 90 días",
    "id": "Time Champ Sim berakhir di akhir bulan; Ruby Champ Sim berlaku 90 hari",
    "ja": "タイムチャムシムは当月末まで、ルビーチャムシムは90日間有効",
@@ -29231,8 +30638,17 @@
    "th": "นักพากย์เด็กพากย์ไทย — อันโตนิโอใน 'Encanto' ของดิสนีย์, พินอคคิโอใน 'Pinocchio' (2022) และอื่นๆ",
    "zh": "泰语配音童星——迪士尼《魔法满屋》安东尼奥、《木偶奇遇记》（2022）匹诺曹等"
   },
+  "테마 투표 1표": {
+   "en": "1 theme vote",
+   "es": "1 voto temático",
+   "id": "1 voting tema",
+   "ja": "テーマ投票 1票",
+   "pt": "1 voto temático",
+   "th": "โหวตธีม 1",
+   "zh": "主题投票 1票"
+  },
   "테마 투표 1표 = 로열젬 1개 또는 프리젬 20개 · 더쇼 사전투표 1표 = 로열젬 20개 또는 프리젬 400개": {
-   "en": "Theme vote: 1 Royal Gem or 20 Free Gems · THE SHOW pre-vote: 20 Royal Gems or 400 Free Gems",
+   "en": "Theme vote: 1 vote = 1 Royal Jem or 20 Freejem · THE SHOW pre-vote: 1 vote = 20 Royal Jem or 400 Freejem",
    "es": "Votación temática: 1 voto = 1 Royal Jem o 20 Freejem · Prevotación de THE SHOW: 1 voto = 20 Royal Jem o 400 Freejem",
    "id": "Voting tema: 1 suara = 1 Royal Jem atau 20 Freejem · Pra-voting THE SHOW: 1 suara = 20 Royal Jem atau 400 Freejem",
    "ja": "テーマ投票 1票 = ロイヤルジェム1個またはプリジェム20個 · THE SHOW 事前投票 1票 = ロイヤルジェム20個またはプリジェム400個",
@@ -29322,8 +30738,17 @@
    "th": "โหวตเยอะมาก ต้องทำทั้งหมดไหม?",
    "zh": "投票太多了，都要投吗？"
   },
+  "투표권 1장": {
+   "en": "1 ticket",
+   "es": "1 tique",
+   "id": "1 tiket",
+   "ja": "投票券1枚",
+   "pt": "1 tíquete",
+   "th": "ตั๋วโหวต 1 ใบ",
+   "zh": "1张投票券"
+  },
   "투표권 1장 = 루비 챔심 1개 또는 타임 챔심 5개 · 투표 수 제한 없음": {
-   "en": "1 ticket = 1 Ruby Chamsim or 5 Time Chamsim · unlimited votes",
+   "en": "Vote ticket: 1 ticket = 1 Ruby Champ Sim or 5 Time Champ Sim · No limit on votes",
    "es": "1 boleto de voto = 1 Ruby Champ Sim o 5 Time Champ Sim · Sin límite de votos",
    "id": "1 tiket voting = 1 Ruby Champ Sim atau 5 Time Champ Sim · Jumlah voting tidak terbatas",
    "ja": "投票券1枚 = ルビーチャムシム1個またはタイムチャムシム5個 · 投票数に制限なし",
@@ -29367,8 +30792,17 @@
    "th": "ทีเซอร์·เทรลเลอร์",
    "zh": "预告·预告片"
   },
+  "틴(TIN) 앱 로그인": {
+   "en": "Log in to TIN app",
+   "es": "Entrar en la app TIN",
+   "id": "Login aplikasi TIN",
+   "ja": "TINアプリにログイン",
+   "pt": "Entrar no app TIN",
+   "th": "ล็อกอินแอป TIN",
+   "zh": "登录TIN App"
+  },
   "틴(TIN) 앱에 같은 계정으로 로그인하면 광고 20개 더": {
-   "en": "Log in to the TIN app with the same account for 20 more ads",
+   "en": "Log in to the TIN app with the same account to get 20 more ads",
    "es": "Inicia sesión en la app TIN con la misma cuenta para obtener 20 anuncios más",
    "id": "Login ke aplikasi TIN dengan akun yang sama untuk mendapat 20 iklan tambahan",
    "ja": "TIN アプリに同じアカウントでログインすると広告が20回追加",
@@ -29520,14 +30954,59 @@
    "th": "FANCAST",
    "zh": "FANCAST"
   },
+  "팬포인트": {
+   "en": "Fan Points",
+   "es": "Fan Points",
+   "id": "Fan Points",
+   "ja": "Fan Points",
+   "pt": "Fan Points",
+   "th": "Fan Points",
+   "zh": "Fan Points"
+  },
+  "팬포인트 10개": {
+   "en": "10 Fan Points",
+   "es": "10 Fan Points",
+   "id": "10 Fan Points",
+   "ja": "Fan Points 10個",
+   "pt": "10 Fan Points",
+   "th": "Fan Points 10",
+   "zh": "10个Fan Points"
+  },
   "팬포인트 180일": {
-   "en": "Fan Points: 180 days",
+   "en": "Fan Point 180 days",
    "es": "Puntos de fan 180 días",
    "id": "Poin Fan 180 hari",
    "ja": "ファンポイント 180日",
    "pt": "Pontos de fã 180 dias",
    "th": "แต้มแฟน 180 วัน",
    "zh": "粉丝积分 180天"
+  },
+  "팬포인트 190개": {
+   "en": "190 Fan Points",
+   "es": "190 Fan Points",
+   "id": "190 Fan Points",
+   "ja": "Fan Points 190個",
+   "pt": "190 Fan Points",
+   "th": "Fan Points 190",
+   "zh": "190个Fan Points"
+  },
+  "팬포인트 30개": {
+   "en": "30 Fan Points",
+   "es": "30 Fan Points",
+   "id": "30 Fan Points",
+   "ja": "Fan Points 30個",
+   "pt": "30 Fan Points",
+   "th": "Fan Points 30",
+   "zh": "30个Fan Points"
+  },
+  "팬포인트 6개": {
+   "en": "6 Fan Points",
+   "es": "6 Fan Points",
+   "id": "6 Fan Points",
+   "ja": "Fan Points 6個",
+   "pt": "6 Fan Points",
+   "th": "Fan Points 6",
+   "zh": "6个Fan Points"
   },
   "팬플리": {
    "en": "Fanplee",
@@ -29583,8 +31062,53 @@
    "th": "การแสดงบนเวทีที่ใช้สีหน้าและท่าทางได้ดี",
    "zh": "善用表情与手势的舞台表现"
   },
+  "프리젬": {
+   "en": "Free Gems",
+   "es": "Free Gems",
+   "id": "Free Gems",
+   "ja": "Free Gems",
+   "pt": "Free Gems",
+   "th": "Free Gems",
+   "zh": "Free Gems"
+  },
+  "프리젬 20개": {
+   "en": "20 Free Gems",
+   "es": "20 Free Gems",
+   "id": "20 Free Gems",
+   "ja": "Free Gems 20個",
+   "pt": "20 Free Gems",
+   "th": "Free Gems 20",
+   "zh": "20个Free Gems"
+  },
+  "프리젬 3개": {
+   "en": "3 Free Gems",
+   "es": "3 Free Gems",
+   "id": "3 Free Gems",
+   "ja": "Free Gems 3個",
+   "pt": "3 Free Gems",
+   "th": "Free Gems 3",
+   "zh": "3个Free Gems"
+  },
+  "프리젬 400개": {
+   "en": "400 Free Gems",
+   "es": "400 Free Gems",
+   "id": "400 Free Gems",
+   "ja": "Free Gems 400個",
+   "pt": "400 Free Gems",
+   "th": "Free Gems 400",
+   "zh": "400个Free Gems"
+  },
+  "프리젬 40개": {
+   "en": "40 Free Gems",
+   "es": "40 Free Gems",
+   "id": "40 Free Gems",
+   "ja": "Free Gems 40個",
+   "pt": "40 Free Gems",
+   "th": "Free Gems 40",
+   "zh": "40个Free Gems"
+  },
   "프리젬 약 1개월": {
-   "en": "Free Gems: about 1 month",
+   "en": "Premium about 1 month",
    "es": "Premium aprox. 1 mes",
    "id": "Premium sekitar 1 bulan",
    "ja": "プレミアム 約1ヶ月",
@@ -29655,6 +31179,159 @@
    "th": "โฆษณาผู้ชนะ Weekly Pick Chart ของ Picnic สัปดาห์ที่ 49 (ออกอากาศในเดือนธันวาคม, 10:00~22:00)",
    "zh": "Picnic 第49周 周榜 Pick 冠军广告 (12月期间播放, 10:00~22:00)"
   },
+  "하루": {
+   "en": "per day",
+   "es": "al día",
+   "id": "per hari",
+   "ja": "1日",
+   "pt": "por dia",
+   "th": "ต่อวัน",
+   "zh": "每天"
+  },
+  "하루 10표까지": {
+   "en": "Up to 10 votes a day",
+   "es": "Hasta 10 votos al día",
+   "id": "Maks. 10 vote per hari",
+   "ja": "1日10票まで",
+   "pt": "Até 10 votos por dia",
+   "th": "ไม่เกิน 10 โหวตต่อวัน",
+   "zh": "每天最多10票"
+  },
+  "하루 1번": {
+   "en": "Once a day",
+   "es": "1 vez al día",
+   "id": "1x sehari",
+   "ja": "1日1回",
+   "pt": "1 vez ao dia",
+   "th": "วันละ 1 ครั้ง",
+   "zh": "每天1次"
+  },
+  "하루 20개": {
+   "en": "20 a day",
+   "es": "20 al día",
+   "id": "20 per hari",
+   "ja": "1日20本",
+   "pt": "20 por dia",
+   "th": "วันละ 20",
+   "zh": "每天20个"
+  },
+  "하루 20번": {
+   "en": "20 times a day",
+   "es": "20 veces al día",
+   "id": "20x sehari",
+   "ja": "1日20回",
+   "pt": "20 vezes ao dia",
+   "th": "วันละ 20 ครั้ง",
+   "zh": "每天20次"
+  },
+  "하루 25개": {
+   "en": "25 a day",
+   "es": "25 al día",
+   "id": "25 per hari",
+   "ja": "1日25本",
+   "pt": "25 por dia",
+   "th": "วันละ 25",
+   "zh": "每天25个"
+  },
+  "하루 30개": {
+   "en": "30 a day",
+   "es": "30 al día",
+   "id": "30 per hari",
+   "ja": "1日30本",
+   "pt": "30 por dia",
+   "th": "วันละ 30",
+   "zh": "每天30个"
+  },
+  "하루 3번씩": {
+   "en": "3 times a day each",
+   "es": "3 veces al día cada una",
+   "id": "Masing-masing 3x sehari",
+   "ja": "1日3回ずつ",
+   "pt": "3 vezes ao dia cada",
+   "th": "อย่างละ 3 ครั้งต่อวัน",
+   "zh": "每天各3次"
+  },
+  "하루 5번": {
+   "en": "5 times a day",
+   "es": "5 veces al día",
+   "id": "5x sehari",
+   "ja": "1日5回",
+   "pt": "5 vezes ao dia",
+   "th": "วันละ 5 ครั้ง",
+   "zh": "每天5次"
+  },
+  "하루 5표": {
+   "en": "5 votes a day",
+   "es": "5 votos al día",
+   "id": "5 vote per hari",
+   "ja": "1日5票",
+   "pt": "5 votos por dia",
+   "th": "5 โหวตต่อวัน",
+   "zh": "每天5票"
+  },
+  "하루 80개": {
+   "en": "80 a day",
+   "es": "80 al día",
+   "id": "80 per hari",
+   "ja": "1日80本",
+   "pt": "80 por dia",
+   "th": "วันละ 80",
+   "zh": "每天80个"
+  },
+  "하루 광고 120개": {
+   "en": "120 ads a day",
+   "es": "120 anuncios al día",
+   "id": "120 iklan per hari",
+   "ja": "1日 広告120本",
+   "pt": "120 anúncios por dia",
+   "th": "โฆษณาวันละ 120",
+   "zh": "每天120个广告"
+  },
+  "하루 광고 20개": {
+   "en": "20 ads a day",
+   "es": "20 anuncios al día",
+   "id": "20 iklan per hari",
+   "ja": "1日 広告20本",
+   "pt": "20 anúncios por dia",
+   "th": "โฆษณาวันละ 20",
+   "zh": "每天20个广告"
+  },
+  "하루 광고 25개": {
+   "en": "25 ads a day",
+   "es": "25 anuncios al día",
+   "id": "25 iklan per hari",
+   "ja": "1日 広告25本",
+   "pt": "25 anúncios por dia",
+   "th": "โฆษณาวันละ 25",
+   "zh": "每天25个广告"
+  },
+  "하루 광고 30개": {
+   "en": "30 ads a day",
+   "es": "30 anuncios al día",
+   "id": "30 iklan per hari",
+   "ja": "1日 広告30本",
+   "pt": "30 anúncios por dia",
+   "th": "โฆษณาวันละ 30",
+   "zh": "每天30个广告"
+  },
+  "하루 광고 80개": {
+   "en": "80 ads a day",
+   "es": "80 anuncios al día",
+   "id": "80 iklan per hari",
+   "ja": "1日 広告80本",
+   "pt": "80 anúncios por dia",
+   "th": "โฆษณาวันละ 80",
+   "zh": "每天80个广告"
+  },
+  "하루 출석 + 광고 30개": {
+   "en": "1 day: check-in + 30 ads",
+   "es": "1 día: entrada + 30 anuncios",
+   "id": "1 hari: absen + 30 iklan",
+   "ja": "1日: 出席+広告30本",
+   "pt": "1 dia: check-in + 30 anúncios",
+   "th": "1 วัน: เช็กอิน + โฆษณา 30",
+   "zh": "一天: 签到+30个广告"
+  },
   "하이어": {
    "en": "HIGHER",
    "es": "HIGHER",
@@ -29673,8 +31350,89 @@
    "th": "HIGHER",
    "zh": "HIGHER"
   },
+  "하트 10개": {
+   "en": "10 Hearts",
+   "es": "10 Hearts",
+   "id": "10 Hearts",
+   "ja": "Hearts 10個",
+   "pt": "10 Hearts",
+   "th": "Hearts 10",
+   "zh": "10个Hearts"
+  },
+  "하트 20개": {
+   "en": "20 Hearts",
+   "es": "20 Hearts",
+   "id": "20 Hearts",
+   "ja": "Hearts 20個",
+   "pt": "20 Hearts",
+   "th": "Hearts 20",
+   "zh": "20个Hearts"
+  },
+  "하트 50개": {
+   "en": "50 Hearts",
+   "es": "50 Hearts",
+   "id": "50 Hearts",
+   "ja": "Hearts 50個",
+   "pt": "50 Hearts",
+   "th": "Hearts 50",
+   "zh": "50个Hearts"
+  },
+  "하트 600개": {
+   "en": "600 Hearts",
+   "es": "600 Hearts",
+   "id": "600 Hearts",
+   "ja": "Hearts 600個",
+   "pt": "600 Hearts",
+   "th": "Hearts 600",
+   "zh": "600个Hearts"
+  },
+  "하트 60개": {
+   "en": "60 Hearts",
+   "es": "60 Hearts",
+   "id": "60 Hearts",
+   "ja": "Hearts 60個",
+   "pt": "60 Hearts",
+   "th": "Hearts 60",
+   "zh": "60个Hearts"
+  },
+  "하트비트": {
+   "en": "Heart Beats",
+   "es": "Heart Beats",
+   "id": "Heart Beats",
+   "ja": "Heart Beats",
+   "pt": "Heart Beats",
+   "th": "Heart Beats",
+   "zh": "Heart Beats"
+  },
+  "하트비트 240개": {
+   "en": "240 Heart Beats",
+   "es": "240 Heart Beats",
+   "id": "240 Heart Beats",
+   "ja": "Heart Beats 240個",
+   "pt": "240 Heart Beats",
+   "th": "Heart Beats 240",
+   "zh": "240个Heart Beats"
+  },
+  "하트비트 30개": {
+   "en": "30 Heart Beats",
+   "es": "30 Heart Beats",
+   "id": "30 Heart Beats",
+   "ja": "Heart Beats 30個",
+   "pt": "30 Heart Beats",
+   "th": "Heart Beats 30",
+   "zh": "30个Heart Beats"
+  },
+  "하트비트 3개": {
+   "en": "3 Heart Beats",
+   "es": "3 Heart Beats",
+   "id": "3 Heart Beats",
+   "ja": "Heart Beats 3個",
+   "pt": "3 Heart Beats",
+   "th": "Heart Beats 3",
+   "zh": "3个Heart Beats"
+  },
   "하트비트 90일 · 생방송 투표권은 바꾼 뒤 30일": {
-   "en": "Heart Beats: 90 days · live vote tickets: 30 days after exchange",
+   "en": "Heartbeat 90 days · Live vote ticket can be changed, then 30 days",
    "es": "Heartbeat 90 días · El boleto de voto en vivo se puede cambiar, luego 30 días",
    "id": "Heartbeat 90 hari · Tiket vote live bisa diubah, lalu 30 hari",
    "ja": "ハートビート 90日 · 生放送投票券は変更後30日",
@@ -29713,6 +31471,15 @@
    "th": "ใช้เพลย์ลิสต์ที่สลับกับเพลงอื่น แทนการวนเพลงเดียว (ดูเพลย์ลิสต์สตรีมในแท็บซัพพอร์ต)",
    "zh": "比起单曲循环，用混合其他歌曲的歌单（参考应援页的打榜歌单）"
   },
+  "한 달": {
+   "en": "per month",
+   "es": "al mes",
+   "id": "per bulan",
+   "ja": "1か月",
+   "pt": "por mês",
+   "th": "ต่อเดือน",
+   "zh": "每月"
+  },
   "한 바퀴 약 1시간 리스트예요. 아래 버튼으로 한 번에 담고 전체 반복으로 계속 틀어 주세요.": {
    "en": "One loop is about 1 hour. Add it all at once with the buttons below and keep it on repeat.",
    "es": "Una vuelta dura cerca de 1 hora. Añádela de una vez con los botones y déjala en repetición.",
@@ -29723,6 +31490,24 @@
    "th": "ลิสต์วนหนึ่งรอบประมาณ 1 ชั่วโมง กดปุ่มด้านล่างเพื่อเพิ่มทีเดียว แล้วเปิดวนทั้งหมด",
    "vi": "Một vòng khoảng 1 tiếng. Thêm tất cả một lần bằng nút bên dưới và bật lặp lại.",
    "zh": "一轮约 1 小时的歌单。用下面的按钮一次添加，开全部循环一直播放。"
+  },
+  "한 번만": {
+   "en": "One time",
+   "es": "Una vez",
+   "id": "Sekali saja",
+   "ja": "1回だけ",
+   "pt": "Uma vez",
+   "th": "ครั้งเดียว",
+   "zh": "仅一次"
+  },
+  "한 번에 500표까지": {
+   "en": "Up to 500 at once",
+   "es": "Hasta 500 a la vez",
+   "id": "Maks. 500 sekaligus",
+   "ja": "一度に500票まで",
+   "pt": "Até 500 de uma vez",
+   "th": "ครั้งละไม่เกิน 500",
+   "zh": "一次最多500票"
   },
   "한 시간에 한 번쯤 재생목록을 바꾸거나 곡을 직접 넘겨서 활동 중임을 보여 주기": {
    "en": "About once an hour, switch playlists or skip a track manually so you're not flagged as a bot",
@@ -29828,6 +31613,15 @@
    "pt": "Votação Hot Stage (After)",
    "th": "โหวตฮอตสเตจ (After)",
    "zh": "热门舞台投票（After）"
+  },
+  "핫스테이지 1표": {
+   "en": "Hot Stage 1 vote",
+   "es": "Hot Stage 1 voto",
+   "id": "Hot Stage 1 vote",
+   "ja": "Hot Stage 1票",
+   "pt": "Hot Stage 1 voto",
+   "th": "Hot Stage 1 โหวต",
+   "zh": "Hot Stage 1票"
   },
   "핫트랙스": {
    "en": "HOTTRACKS",
