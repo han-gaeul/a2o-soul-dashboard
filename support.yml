@@ -40,9 +40,9 @@ supports:
     member: MOON
     title: "문 데뷔 한 달 축하 광고 · 합정역 CM보드 (빅크 투표 1위 보상 · 팬 제작 디자인)"
     start: 2026-12-23      # 운영자가 직접 본 날 (12/23) — 시작·종료일 공지는 못 찾음
-    end: 2026-12-31        # 임시 (화면엔 안 나옴). 종료일 확인되면 고치고 open_end 지우기
+    end: 2027-01-06        # 임시 (화면엔 안 나옴) — 같은 자리 다른 광고가 약 2주씩이라 그만큼만. @BIGCChoice가 "#문 광고가 진행중입니다 ~날짜" 글 올리면 그 날짜로. 종료일 확인되면 고치고 open_end 지우기
     open_end: true         # 종료일 모름 → '12.23 ~'로만 표시
-    place: 서울 지하철 합정역
+    place: 합정역 1번 CM보드
     host: "@MOONLitNeverlan & Fans"   # 광고 맨 위에 적힌 이름
     url: https://x.com/MOONLitNeverlan/status/2131230006626205875
     image: https://pbs.twimg.com/media/HZOmnU6bEAA3o1o.jpg
