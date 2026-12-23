@@ -1303,6 +1303,14 @@ if ("serviceWorker" in navigator) {
     openGuide = (app) => { const g = guideOf(app); if (g) show(g, true); };
     show(apps[0]);
     $("voteGuideSec").hidden = false;
+    // 가이드가 투표 목록 아래라 찾기 어려워서 (VOTE_GUIDE_V3 12/23): 투표 제목 바로 아래 버튼 + 가이드 탭 맨 위 링크
+    const toGuide = () => $("voteGuideSec").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("vgTop").replaceChildren(el("span", {}, `📱 ${tc("투표권 모으는 법")}`), el("small", {}, tc("앱별 투표 가이드")), el("b", { "aria-hidden": "true" }, "›"));
+    $("vgTop").onclick = toGuide; $("vgTop").hidden = false;
+    const gl = $("vgFromGuide");
+    gl.replaceChildren(el("span", { class: "gl-ico", "aria-hidden": "true" }, "📱"), el("span", { class: "gl-tx" }, el("b", {}, tc("앱별 투표 가이드")), el("small", {}, `${tc("투표권 모으는 법")} · ${nm(apps[0])}, ${nm(apps[1])}, ${nm(apps[2])} +${apps.length - 3}`)), el("span", { class: "gl-go", "aria-hidden": "true" }, "→"));
+    gl.onclick = (e) => { e.preventDefault(); location.hash = "#cheer"; setTimeout(toGuide, 150); };
+    gl.hidden = false;
   }
 
   // 📮 빠진 투표 제보 → 트윗 페이지에서 운영자 확인(✅) → 투표 목록에 (collector/vote_tips.py)
