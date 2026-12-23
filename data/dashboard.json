@@ -7580,77 +7580,99 @@
   "vote_apps": [
    {
     "android": "https://play.google.com/store/apps/details?id=im.bigc.lively",
+    "icon": "img/apps/bigc.webp",
     "ios": "https://apps.apple.com/app/id1575835045",
     "name": "빅크"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=Higher%20%ED%95%98%EC%9D%B4%EC%96%B4",
+    "icon": "img/apps/higher.webp",
     "ios": "https://apps.apple.com/app/id1672001935",
     "name": "하이어"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=UPICK%20%EC%9C%A0%ED%94%BD",
+    "icon": "img/apps/upick.webp",
     "ios": "https://apps.apple.com/app/id6443780271",
     "name": "유픽"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=IDOLCHAMP",
+    "icon": "img/apps/idolchamp.webp",
     "ios": "https://apps.apple.com/app/id1185735018",
     "name": "아이돌챔프"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=Mnet%20Plus",
+    "icon": "img/apps/mnetplus.webp",
     "ios": "https://apps.apple.com/app/id6443405421",
     "name": "엠넷플러스"
    },
    {
     "android": "https://play.google.com/store/apps/details?id=com.contentsmadang.fancast",
+    "icon": "img/apps/coogoong.webp",
     "ios": "https://apps.apple.com/app/id1641638840",
     "name": "쿠궁"
    },
    {
     "android": "https://play.google.com/store/apps/details?id=com.contentsmadang.fancast",
+    "icon": "img/apps/coogoong.webp",
     "ios": "https://apps.apple.com/app/id1641638840",
     "name": "팬캐스트"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=KIWING%20%ED%82%A4%EC%9C%99",
+    "icon": "img/apps/kiwing.webp",
     "ios": "https://apps.apple.com/app/id6749723550",
     "name": "키윙"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=WHOSFAN%20%ED%9B%84%EC%A6%88%ED%8C%AC",
+    "icon": "img/apps/whosfan.webp",
+    "ios": "https://apps.apple.com/app/id1473903262",
     "name": "후즈팬"
    },
    {
     "android": "https://play.google.com/store/apps/details?id=com.tnk.muniverse",
+    "icon": "img/apps/muniverse.webp",
     "ios": "https://apps.apple.com/app/id6749677921",
     "name": "뮤니버스"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=Mubeat",
+    "icon": "img/apps/mubeat.webp",
     "ios": "https://apps.apple.com/app/id1320789688",
     "name": "뮤빗"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=LiNC%20%EB%A7%81%ED%81%AC",
+    "icon": "img/apps/linc.webp",
     "ios": "https://apps.apple.com/app/id6467824343",
     "name": "LiNC"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=%ED%94%BC%ED%81%AC%EB%8B%A0%20PICNIC",
+    "icon": "img/apps/picnic.webp",
     "ios": "https://apps.apple.com/app/id6504887262",
     "name": "피크닠"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=K%ED%83%91%EC%8A%A4%ED%83%80%20KTOPSTAR",
+    "icon": "img/apps/ktopstar.webp",
     "ios": "https://apps.apple.com/app/id6503354936",
     "name": "케이탑스타"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=%EB%A7%88%EC%9D%B4%EC%9B%90%ED%94%BD%20my1pick",
+    "icon": "img/apps/my1pick.webp",
     "ios": "https://apps.apple.com/app/id1496135213",
     "name": "마이원픽"
+   },
+   {
+    "android": "https://play.google.com/store/search?c=apps&q=THE%20K-POP%20%EB%8D%94%20%EC%BC%80%EC%9D%B4%ED%8C%9D",
+    "icon": "img/apps/thekpop.webp",
+    "ios": "https://apps.apple.com/app/id1488881715",
+    "name": "더 케이팝"
    }
   ],
   "wins": [
@@ -24015,7 +24037,13 @@
    "zh": "2026 年末 K-POP 舞台之王（ZAI·ZET 提名）"
   },
   "2026년 11월 9일부터 지니 스트리밍이 미국 빌보드 차트에도 들어가요": {
-   "en": "Since Nov 9, 2026, Genie streams feed the US Billboard charts"
+   "en": "Since Nov 9, 2026, Genie streams feed the US Billboard charts",
+   "es": "A partir del 9 de noviembre de 2026, el streaming de Genie también contará para las listas de Billboard de EE. UU.",
+   "id": "Mulai 9 November 2026, streaming Genie juga akan masuk ke tangga lagu Billboard AS",
+   "ja": "2026年11月9日から、Genieのストリーミングも米国ビルボードチャートに反映されます",
+   "pt": "A partir de 9 de novembro de 2026, o streaming no Genie também contará para as paradas Billboard dos EUA",
+   "th": "ตั้งแต่วันที่ 9 พฤศจิกายน 2026 การสตรีมบน Genie จะนับรวมในชาร์ต Billboard ของสหรัฐฯ ด้วย",
+   "zh": "从2026年11月9日起，Genie流媒体也将计入美国Billboard榜单"
   },
   "2026년 12월 예상": {
    "en": "Dec 2026, est.",
@@ -24894,10 +24922,22 @@
    "zh": "Spotify 每日播放"
   },
   "Spotify·Apple Music 연결": {
-   "en": "Connect Spotify or Apple Music"
+   "en": "Connect Spotify or Apple Music",
+   "es": "Conectar Spotify · Apple Music",
+   "id": "Hubungkan Spotify · Apple Music",
+   "ja": "Spotify · Apple Music を連携",
+   "pt": "Conectar Spotify · Apple Music",
+   "th": "เชื่อมต่อ Spotify · Apple Music",
+   "zh": "连接 Spotify · Apple Music"
   },
   "Stationhead 함께 듣기": {
-   "en": "Stationhead listening parties"
+   "en": "Stationhead listening parties",
+   "es": "Escuchar juntos en Stationhead",
+   "id": "Dengarkan bersama di Stationhead",
+   "ja": "Stationheadで一緒に聴く",
+   "pt": "Ouça junto no Stationhead",
+   "th": "ฟังด้วยกันบน Stationhead",
+   "zh": "在 Stationhead 上一起听"
   },
   "Stationhead에서 Spotify·Apple Music 연결하고 참여해요": {
    "en": "Join on Stationhead with Spotify or Apple Music connected",
@@ -24927,7 +24967,13 @@
    "zh": "出身URIZIP KPOP ACADEMY"
   },
   "VPN·계정 여러 개 금지": {
-   "en": "No VPN or multiple accounts"
+   "en": "No VPN or multiple accounts",
+   "es": "Prohibido VPN · varias cuentas",
+   "id": "Dilarang VPN · banyak akun",
+   "ja": "VPN・複数アカウントは禁止",
+   "pt": "Proibido VPN · várias contas",
+   "th": "ห้ามใช้ VPN · บัญชีหลายบัญชี",
+   "zh": "禁止使用VPN·多个账号"
   },
   "Withmuu 영상통화 팬사인회": {
    "en": "Withmuu video call fansign",
@@ -24977,7 +25023,13 @@
    "zh": "关注X"
   },
   "a2osoulstation 찾기": {
-   "en": "Find a2osoulstation"
+   "en": "Find a2osoulstation",
+   "es": "Buscar a2osoulstation",
+   "id": "Cari a2osoulstation",
+   "ja": "a2osoulstation を探す",
+   "pt": "Procure por a2osoulstation",
+   "th": "ค้นหา a2osoulstation",
+   "zh": "查找 a2osoulstation"
   },
   "☕ 운영 후원 안내": {
    "en": "☕ Supporting the site",
@@ -25076,7 +25128,13 @@
    "zh": "GAKU 歌谣大战应援 · KINTEX路灯道旗 (70面)"
   },
   "같은 MV만 연속으로 반복하지 않기. 무대·직캠을 섞으면 좋아요": {
-   "en": "Don't loop the same MV. Mix in stages and fancams"
+   "en": "Don't loop the same MV. Mix in stages and fancams",
+   "es": "No repitas solo el mismo MV seguido. Mezclar escenarios y fancams es mejor",
+   "id": "Jangan memutar MV yang sama terus-menerus. Campurkan panggung dan fancam akan lebih baik",
+   "ja": "同じMVだけを続けて繰り返さないでください。ステージやファンカムを混ぜるのがおすすめです",
+   "pt": "Não repita só o mesmo MV em sequência. Misturar palcos e fancams é melhor",
+   "th": "อย่าเปิด MV เดิมซ้ำติดกัน ควรผสมการแสดงสดและแฟนแคมด้วยจะดีกว่า",
+   "zh": "不要连续重复播放同一个MV，混搭舞台和直拍会更好"
   },
   "같은 계정": {
    "en": "Same account",
@@ -25088,13 +25146,31 @@
    "zh": "同一账号"
   },
   "같은 계정을 여러 기기에서 동시에 틀지 않기": {
-   "en": "Don't play the same account on several devices at once"
+   "en": "Don't play the same account on several devices at once",
+   "es": "No reproduzcas la misma cuenta en varios dispositivos al mismo tiempo",
+   "id": "Jangan memutar akun yang sama di beberapa perangkat sekaligus",
+   "ja": "同じアカウントを複数の端末で同時に再生しないでください",
+   "pt": "Não reproduza a mesma conta em vários dispositivos ao mesmo tempo",
+   "th": "อย่าเล่นบัญชีเดียวกันบนหลายอุปกรณ์พร้อมกัน",
+   "zh": "请勿在多台设备上同时播放同一账号"
   },
   "갤럭시: 멜론이 멈출 때": {
-   "en": "Galaxy: if Melon stops"
+   "en": "Galaxy: if Melon stops",
+   "es": "Galaxy: cuando Melon se detiene",
+   "id": "Galaxy: saat Melon berhenti",
+   "ja": "Galaxy：Melonが止まるとき",
+   "pt": "Galaxy: quando o Melon para",
+   "th": "Galaxy: เมื่อ Melon หยุดทำงาน",
+   "zh": "Galaxy：Melon 停止时"
   },
   "갤럭시: 여러 앱 동시에": {
-   "en": "Galaxy: play several apps"
+   "en": "Galaxy: play several apps",
+   "es": "Galaxy: varias aplicaciones a la vez",
+   "id": "Galaxy: beberapa aplikasi sekaligus",
+   "ja": "Galaxy：複数のアプリを同時に使用中",
+   "pt": "Galaxy: vários apps ao mesmo tempo",
+   "th": "Galaxy: หลายแอปพร้อมกัน",
+   "zh": "Galaxy：同时运行多个应用"
   },
   "결과 카드를 카카오톡·X·이미지로 공유할 수 있어요": {
    "en": "Share your result card via KakaoTalk, X or as an image",
@@ -25125,7 +25201,13 @@
    "zh": "京畿少年少女合唱团成员"
   },
   "계정 하나, 기기 하나": {
-   "en": "One account, one device"
+   "en": "One account, one device",
+   "es": "Una cuenta, un dispositivo",
+   "id": "Satu akun, satu perangkat",
+   "ja": "アカウント1つ、端末1つ",
+   "pt": "Uma conta, um dispositivo",
+   "th": "หนึ่งบัญชี หนึ่งอุปกรณ์",
+   "zh": "一个账号，一台设备"
   },
   "고양 일산 킨텍스": {
    "en": "KINTEX, Ilsan, Goyang",
@@ -25509,7 +25591,13 @@
    "zh": "韩国账户·银行卡"
   },
   "국내 음방 점수는 멜론 같은 국내 사이트 기준이라, 해외 차트와 기록에 도움이 돼요": {
-   "en": "Korean music shows use Korean sites, so this helps global charts and records"
+   "en": "Korean music shows use Korean sites, so this helps global charts and records",
+   "es": "Las puntuaciones de los programas musicales nacionales se basan en sitios coreanos como Melon, así que no ayudan con los gráficos y récords internacionales.",
+   "id": "Skor acara musik dalam negeri dihitung berdasarkan situs Korea seperti Melon, jadi tidak membantu chart dan rekor luar negeri.",
+   "ja": "国内音楽番組のスコアは、Melonなどの国内サイト基準のため、海外チャートや記録には反映されません。",
+   "pt": "As pontuações de programas musicais nacionais são baseadas em sites coreanos como o Melon, então não ajudam nas paradas e recordes internacionais.",
+   "th": "คะแนนรายการเพลงในประเทศคำนวณจากเว็บไซต์เกาหลีอย่าง Melon จึงไม่ช่วยในชาร์ตและสถิติต่างประเทศ",
+   "zh": "国内音乐节目的分数以Melon等国内网站为准，因此无法计入海外榜单和记录。"
   },
   "국내 음원": {
    "en": "Korean sites",
@@ -25677,7 +25765,13 @@
    "zh": "其他"
   },
   "끝까지 보기": {
-   "en": "Watch to the end"
+   "en": "Watch to the end",
+   "es": "Ver hasta el final",
+   "id": "Tonton sampai habis",
+   "ja": "最後まで見る",
+   "pt": "Assistir até o fim",
+   "th": "ดูจนจบ",
+   "zh": "看到最后"
   },
   "나눔": {
    "en": "Giveaway",
@@ -25717,7 +25811,13 @@
    "zh": "显示日期、地点、主办和海报,点击可打开公告帖"
   },
   "내려받은 구매곡은 지우기": {
-   "en": "Remove purchased downloads"
+   "en": "Remove purchased downloads",
+   "es": "Borrar las canciones compradas descargadas",
+   "id": "Hapus lagu yang dibeli setelah diunduh",
+   "ja": "ダウンロードした購入曲を削除",
+   "pt": "Excluir as músicas compradas que foram baixadas",
+   "th": "ลบเพลงที่ซื้อและดาวน์โหลดแล้ว",
+   "zh": "删除已下载的购买歌曲"
   },
   "네. 사이트는 오른쪽 위에서 언어를 바꿀 수 있고, 투표 앱 대부분은 구글·애플 계정으로 해외에서도 가입돼요.": {
    "en": "No. You can change the site language at the top right, and most voting apps let you sign up from abroad with Google or Apple.",
@@ -25765,7 +25865,13 @@
    "zh": "打开通知"
   },
   "다른 곡 섞기": {
-   "en": "Mix in other songs"
+   "en": "Mix in other songs",
+   "es": "Mezclar con otras canciones",
+   "id": "Campur dengan lagu lain",
+   "ja": "他の曲も混ぜる",
+   "pt": "Misturar com outras músicas",
+   "th": "สลับกับเพลงอื่น",
+   "zh": "混入其他歌曲"
   },
   "다수 댄스 대회 수상": {
    "en": "Won multiple dance competitions",
@@ -26231,7 +26337,13 @@
    "zh": "传奇舞台投票 · 结果在下期音乐中心公布"
   },
   "로그인하고 보기": {
-   "en": "Watch while logged in"
+   "en": "Watch while logged in",
+   "es": "Inicia sesión para ver",
+   "id": "Masuk untuk menonton",
+   "ja": "ログインして見る",
+   "pt": "Faça login para assistir",
+   "th": "เข้าสู่ระบบเพื่อดู",
+   "zh": "登录后观看"
   },
   "루비": {
    "en": "Rubies",
@@ -26947,7 +27059,13 @@
    "zh": "兑换后30天"
   },
   "받은 계정으로 로그인해서 재생해야 집계돼요": {
-   "en": "It counts only when played on the account that received it"
+   "en": "It counts only when played on the account that received it",
+   "es": "Para que se cuente, debes iniciar sesión con la cuenta recibida y reproducir.",
+   "id": "Harus masuk dengan akun yang diberikan dan memutarnya agar dihitung.",
+   "ja": "発行されたアカウントでログインして再生しないと集計されません。",
+   "pt": "Você precisa fazer login com a conta recebida e reproduzir para que seja contabilizado.",
+   "th": "ต้องเข้าสู่ระบบด้วยบัญชีที่ได้รับและเล่นจึงจะนับ",
+   "zh": "必须使用发放的账号登录并播放，才会被计入统计。"
   },
   "발라드를 좋아함 (최애곡 EXO 'For Life')": {
    "en": "Loves ballads (favorite song: EXO 'For Life')",
@@ -26997,10 +27115,22 @@
    "zh": "打歌"
   },
   "방송 중(ON AIR)일 때 'Start listening' 누르기": {
-   "en": "Tap 'Start listening' when it's ON AIR"
+   "en": "Tap 'Start listening' when it's ON AIR",
+   "es": "Pulsa 'Start listening' durante la emisión (ON AIR)",
+   "id": "Tekan 'Start listening' saat siaran (ON AIR)",
+   "ja": "放送中(ON AIR)に'Start listening'を押す",
+   "pt": "Clique em 'Start listening' durante a transmissão (ON AIR)",
+   "th": "กด 'Start listening' ขณะออกอากาศ (ON AIR)",
+   "zh": "直播中(ON AIR)时点击'Start listening'"
   },
   "방송이 시작되면 알려 줘요": {
-   "en": "You'll be told when a show starts"
+   "en": "You'll be told when a show starts",
+   "es": "Te avisaremos cuando comience la transmisión.",
+   "id": "Kami akan memberi tahu saat siaran dimulai.",
+   "ja": "放送が始まったらお知らせします。",
+   "pt": "Avisaremos quando a transmissão começar.",
+   "th": "เราจะแจ้งให้ทราบเมื่อการออกอากาศเริ่มต้น",
+   "zh": "直播开始时会通知你。"
   },
   "벅스 실시간": {
    "en": "Bugs Realtime",
@@ -27266,7 +27396,13 @@
    "zh": "中间穿插当前榜单靠前的歌 — 只连续播放同一歌手可能被判定为异常播放而被过滤"
   },
   "사이에 다른 영상 2~3개": {
-   "en": "2–3 other videos in between"
+   "en": "2–3 other videos in between",
+   "es": "2-3 otros videos en medio",
+   "id": "2–3 video lain di antaranya",
+   "ja": "間に他の動画を2～3本",
+   "pt": "2 a 3 outros vídeos no meio",
+   "th": "มีวิดีโออื่นคั่น 2–3 รายการ",
+   "zh": "中间穿插2~3个其他视频"
   },
   "사이트 서버 (GitHub·Cloudflare)": {
    "en": "Site hosting (GitHub·Cloudflare)",
@@ -27388,7 +27524,13 @@
    "zh": "1个Candy"
   },
   "삼성 갤럭시 스토어에서 '사운드 어시스턴트' 설치 → 멀티 사운드에 음원 앱 추가": {
-   "en": "Get Sound Assistant from the Galaxy Store and add your music apps to MultiSound"
+   "en": "Get Sound Assistant from the Galaxy Store and add your music apps to MultiSound",
+   "es": "Instala 'Sound Assistant' desde Samsung Galaxy Store → añade la app de música a Multi Sound",
+   "id": "Instal 'Sound Assistant' dari Samsung Galaxy Store → tambahkan aplikasi musik ke Multi Sound",
+   "ja": "Samsung Galaxy Storeから'サウンド アシスタント'をインストール → マルチサウンドに音楽アプリを追加",
+   "pt": "Instale o 'Sound Assistant' na Samsung Galaxy Store → adicione o app de música ao Multi Sound",
+   "th": "ติดตั้ง 'Sound Assistant' จาก Samsung Galaxy Store → เพิ่มแอปเพลงใน Multi Sound",
+   "zh": "从三星 Galaxy Store 安装'Sound Assistant' → 在多重声音中添加音乐应用"
   },
   "상영회": {
    "en": "Screening",
@@ -27492,7 +27634,13 @@
    "zh": "直播投票每个账号最多 5 票 · TIN 应用积分需与 LiNC 使用同一账号"
   },
   "생방송 투표는 방송 시간에만 열려요": {
-   "en": "Live votes open only during the broadcast"
+   "en": "Live votes open only during the broadcast",
+   "es": "Las votaciones en directo solo están abiertas durante la emisión",
+   "id": "Voting siaran langsung hanya dibuka selama siaran",
+   "ja": "生放送の投票は放送時間中のみ受付中です",
+   "pt": "As votações ao vivo só ficam abertas durante a transmissão",
+   "th": "การโหวตระหว่างไลฟ์สดจะเปิดเฉพาะช่วงที่ออกอากาศเท่านั้น",
+   "zh": "直播投票仅在直播期间开放"
   },
   "생방송용 광고 루미 250개를 남겨 두기": {
    "en": "Keep 250 Ad Lumy for the live vote",
@@ -27765,7 +27913,13 @@
    "zh": "先行单曲·出道主打"
   },
   "선물받은 지니 이용권": {
-   "en": "Gifted Genie pass"
+   "en": "Gifted Genie pass",
+   "es": "Pase de Genie regalado",
+   "id": "Voucher Genie hadiah",
+   "ja": "プレゼントされたジニ利用券",
+   "pt": "Passe Genie recebido de presente",
+   "th": "สิทธิ์ใช้งาน Genie ที่ได้รับเป็นของขวัญ",
+   "zh": "收到的 Genie 使用券"
   },
   "선착 특전 포토카드": {
    "en": "First-come photocard",
@@ -27777,7 +27931,13 @@
    "zh": "先到先得小卡"
   },
   "설정 → 애플리케이션 → 멜론 → 배터리 → '제한 없음'": {
-   "en": "Settings → Apps → Melon → Battery → Unrestricted"
+   "en": "Settings → Apps → Melon → Battery → Unrestricted",
+   "es": "Ajustes → Aplicaciones → Melon → Batería → 'Sin restricciones'",
+   "id": "Pengaturan → Aplikasi → Melon → Baterai → 'Tidak dibatasi'",
+   "ja": "設定 → アプリケーション → Melon → バッテリー → '制限なし'",
+   "pt": "Configurações → Aplicativos → Melon → Bateria → 'Sem restrições'",
+   "th": "การตั้งค่า → แอปพลิเคชัน → Melon → แบตเตอรี่ → 'ไม่จำกัด'",
+   "zh": "设置 → 应用程序 → Melon → 电池 → '不受限制'"
   },
   "세계청년대회 특집 콘서트 〈THE WAY : 함께 걷는 길〉 출연 (여의도 KBS홀)": {
    "en": "World Youth Day special concert “THE WAY” (KBS Hall, Yeouido)",
@@ -27846,13 +28006,31 @@
    "zh": "SORA 团扇·拍照道具抽奖 · 2名 (关注+转发 · 12/25公布 · 仅限韩国地址，运费自付)"
   },
   "소리 켜기": {
-   "en": "Keep the sound on"
+   "en": "Keep the sound on",
+   "es": "Activar sonido",
+   "id": "Nyalakan suara",
+   "ja": "音をオンにする",
+   "pt": "Ativar som",
+   "th": "เปิดเสียง",
+   "zh": "开启声音"
   },
   "소리는 기기 볼륨으로 줄이기": {
-   "en": "Lower your device volume instead"
+   "en": "Lower your device volume instead",
+   "es": "Para bajar el sonido, usa el volumen del dispositivo",
+   "id": "Untuk mengecilkan suara, gunakan volume perangkat",
+   "ja": "音量を下げるには機器の音量で調整",
+   "pt": "Para diminuir o som, use o volume do dispositivo",
+   "th": "หากต้องการลดเสียง ให้ใช้ปุ่มปรับระดับเสียงของอุปกรณ์",
+   "zh": "如需降低声音，请使用设备音量"
   },
   "소리를 줄일 땐 유튜브 말고 휴대폰·컴퓨터 볼륨으로": {
-   "en": "Lower your device volume instead of the player's"
+   "en": "Lower your device volume instead of the player's",
+   "es": "Para bajar el sonido, usa el volumen del teléfono o la computadora, no el de YouTube",
+   "id": "Untuk mengecilkan suara, gunakan volume ponsel atau komputer, bukan YouTube",
+   "ja": "音量を下げるときはYouTubeではなくスマホ・PCの音量で調整してください",
+   "pt": "Para diminuir o som, use o volume do celular ou do computador, e não o do YouTube",
+   "th": "เมื่อต้องการลดเสียง ให้ใช้ระดับเสียงของโทรศัพท์หรือคอมพิวเตอร์ ไม่ใช่ของ YouTube",
+   "zh": "降低声音时请使用手机或电脑音量，而不是 YouTube 的音量"
   },
   "소울메이트로 동갑 멤버 소라를 꼽음": {
    "en": "Calls same-age member SORA his soulmate",
@@ -27974,7 +28152,13 @@
    "zh": "周三 · MBC M"
   },
   "수록곡 1곡과 다른 가수 곡 1곡을 사이에 넣기": {
-   "en": "Add one B-side and one song by another artist"
+   "en": "Add one B-side and one song by another artist",
+   "es": "Intercalar 1 canción del álbum y 1 canción de otro artista entre ellas",
+   "id": "Selipkan 1 lagu dari album dan 1 lagu dari artis lain di antaranya",
+   "ja": "収録曲1曲と他のアーティストの曲1曲を間に入れる",
+   "pt": "Coloque 1 faixa do álbum e 1 música de outro artista entre elas",
+   "th": "แทรกเพลงในอัลบั้ม 1 เพลงและเพลงของศิลปินอื่น 1 เพลงไว้ตรงกลาง",
+   "zh": "在收录曲之间插入1首其他歌手的歌曲"
   },
   "수록곡 5곡을 모두 넣기 — 앨범 전곡 이용자 수가 앨범 순위·음방 음원 점수에 도움": {
    "en": "Include all 5 album tracks — listeners across the whole album help album rankings and music show digital scores",
@@ -28154,7 +28338,13 @@
    "zh": "用流媒体会员登录，不要静音或音量0，小声也要开着"
   },
   "스트리밍 이용권이 있는 계정으로 재생해야 집계돼요": {
-   "en": "Plays count only on accounts with a streaming pass"
+   "en": "Plays count only on accounts with a streaming pass",
+   "es": "Solo se contabilizan las reproducciones desde una cuenta con suscripción de streaming",
+   "id": "Streaming hanya dihitung jika diputar dari akun yang memiliki langganan streaming",
+   "ja": "ストリーミング利用券のあるアカウントで再生しないと集計されません",
+   "pt": "As reproduções só são contabilizadas se forem feitas em uma conta com assinatura de streaming",
+   "th": "การสตรีมจะนับก็ต่อเมื่อเล่นจากบัญชีที่มีสิทธิ์สตรีมมิงเท่านั้น",
+   "zh": "只有使用带流媒体订阅的账户播放才会被计入"
   },
   "스트리밍 파티": {
    "en": "Streaming party",
@@ -28166,7 +28356,13 @@
    "zh": "打榜派对"
   },
   "시간은 모두 한국 시간": {
-   "en": "All times are KST"
+   "en": "All times are KST",
+   "es": "Todos los horarios son en hora de Corea",
+   "id": "Semua waktu dalam waktu Korea",
+   "ja": "時間はすべて韓国時間です",
+   "pt": "Todos os horários são no horário da Coreia",
+   "th": "เวลาทั้งหมดเป็นเวลาเกาหลี",
+   "zh": "所有时间均为韩国时间"
   },
   "시원시원한 큰 춤선": {
    "en": "Big, bold dance lines",
@@ -28333,13 +28529,31 @@
    "zh": "IDOLPLUS"
   },
   "아이튠즈로 산 파일 말고 스트리밍으로 듣기": {
-   "en": "Stream the song instead of playing the iTunes file"
+   "en": "Stream the song instead of playing the iTunes file",
+   "es": "Escucha en streaming en lugar de archivos comprados en iTunes",
+   "id": "Dengarkan lewat streaming, bukan file yang dibeli di iTunes",
+   "ja": "iTunesで購入したファイルではなくストリーミングで聴く",
+   "pt": "Ouça por streaming em vez de arquivos comprados no iTunes",
+   "th": "ฟังผ่านสตรีมมิงแทนไฟล์ที่ซื้อจาก iTunes",
+   "zh": "请通过流媒体收听，而非 iTunes 购买的文件"
   },
   "아이폰: 벅스 다운로드는 웹에서": {
-   "en": "iPhone: buy Bugs downloads on the web"
+   "en": "iPhone: buy Bugs downloads on the web",
+   "es": "iPhone: descarga de Bugs desde la web",
+   "id": "iPhone: Unduh Bugs lewat web",
+   "ja": "iPhone：バグスのダウンロードはウェブから",
+   "pt": "iPhone: baixe pelo Bugs na web",
+   "th": "iPhone: ดาวน์โหลด Bugs ผ่านเว็บ",
+   "zh": "iPhone：Bugs 下载请通过网页"
   },
   "아이폰: 폰 + PC로 나누기": {
-   "en": "iPhone: phone + PC"
+   "en": "iPhone: phone + PC",
+   "es": "iPhone: dividir entre el teléfono + PC",
+   "id": "iPhone: Bagi antara ponsel + PC",
+   "ja": "iPhone：スマホ＋PCで分けて",
+   "pt": "iPhone: dividir entre celular + PC",
+   "th": "iPhone: แบ่งทำระหว่างโทรศัพท์ + PC",
+   "zh": "iPhone：手机 + 电脑分开操作"
   },
   "알림에서 '새 포토카드'를 켜면 최애 카드가 들어올 때 바로, 최애가 없으면 그날 들어온 카드를 저녁 7시에 모아서 알려 줘요": {
    "en": "Turn on 'New photocards' in alerts: you'll hear right away when your bias gets a new card, or get a 7pm (KST) roundup of the day's new cards if you haven't picked one",
@@ -28406,7 +28620,13 @@
    "zh": "App规则可能会变更，投票前请在App内再确认一次"
   },
   "앱 말고 music.bugs.co.kr에서": {
-   "en": "Use music.bugs.co.kr, not the app"
+   "en": "Use music.bugs.co.kr, not the app",
+   "es": "No la app, usa music.bugs.co.kr",
+   "id": "Bukan aplikasi, gunakan music.bugs.co.kr",
+   "ja": "アプリではなくmusic.bugs.co.krで",
+   "pt": "Não pelo app, use music.bugs.co.kr",
+   "th": "ไม่ใช่แอป ใช้ music.bugs.co.kr",
+   "zh": "请用 music.bugs.co.kr，不要用 App"
   },
   "앱 미션·광고로 모은 재화로 투표": {
    "en": "Vote with in-app currency earned from missions and ads",
@@ -28418,7 +28638,13 @@
    "zh": "用App任务·广告获得的道具投票"
   },
   "앱 볼륨 50% 이상": {
-   "en": "App volume 50%+"
+   "en": "App volume 50%+",
+   "es": "Volumen de la app al 50 % o más",
+   "id": "Volume aplikasi 50% atau lebih",
+   "ja": "アプリの音量は50%以上",
+   "pt": "Volume do app em 50% ou mais",
+   "th": "ระดับเสียงแอป 50% ขึ้นไป",
+   "zh": "App 音量 50% 以上"
   },
   "앱 설치 없이 웹에서 구글·라인 로그인으로 바로 투표할 수 있어요": {
    "en": "No app needed. Vote on the website with a Google or LINE login",
@@ -28439,7 +28665,13 @@
    "zh": "打开App"
   },
   "앱 음소거 금지": {
-   "en": "Don't mute the app"
+   "en": "Don't mute the app",
+   "es": "Prohibido silenciar la app",
+   "id": "Dilarang membisukan aplikasi",
+   "ja": "アプリのミュート禁止",
+   "pt": "Não silencie o app",
+   "th": "ห้ามปิดเสียงแอป",
+   "zh": "禁止静音 App"
   },
   "앱별 투표 가이드": {
    "en": "Voting guide by app",
@@ -28623,7 +28855,13 @@
    "zh": "看视频·收藏·勾选小卡·投票·玩游乐场游戏提升亲密度 — 从Lv.1到Lv.10"
   },
   "영상 볼륨 50% 이상": {
-   "en": "Player volume 50%+"
+   "en": "Player volume 50%+",
+   "es": "Volumen del video al 50 % o más",
+   "id": "Volume video 50% atau lebih",
+   "ja": "動画の音量は50%以上",
+   "pt": "Volume do vídeo em 50% ou mais",
+   "th": "ระดับเสียงวิดีโอ 50% ขึ้นไป",
+   "zh": "视频音量 50% 以上"
   },
   "영상 카드의 ♡를 누르면 영상 탭 맨 위 '찜한 영상'에 모여요 (이 기기에 저장)": {
    "en": "Tap ♡ on a video card to collect it in 'Saved videos' at the top of the Videos tab (saved on this device)",
@@ -28873,10 +29111,22 @@
    "zh": "每周精选榜 · 生日投票 · 形象投票"
   },
   "유료 계정이어야 차트에 반영돼요": {
-   "en": "It counts for charts only with a paid account"
+   "en": "It counts for charts only with a paid account",
+   "es": "Solo las cuentas de pago cuentan para las listas",
+   "id": "Hanya akun berbayar yang dihitung di chart",
+   "ja": "有料アカウントのみチャートに反映されます",
+   "pt": "Só contas pagas contam para as paradas",
+   "th": "เฉพาะบัญชีแบบเสียเงินเท่านั้นที่นับในชาร์ต",
+   "zh": "只有付费账户才计入榜单"
   },
   "유료 또는 무료 체험 계정": {
-   "en": "Paid or free-trial account"
+   "en": "Paid or free-trial account",
+   "es": "Cuenta de pago o de prueba gratuita",
+   "id": "Akun berbayar atau uji coba gratis",
+   "ja": "有料または無料体験アカウント",
+   "pt": "Conta paga ou de teste gratuito",
+   "th": "บัญชีแบบเสียเงินหรือทดลองใช้ฟรี",
+   "zh": "付费或免费试用账户"
   },
   "유튜브": {
    "en": "YouTube",
@@ -28924,7 +29174,13 @@
    "zh": "YouTube A2O WORLD — 公司频道（出道前练习生视频也在这）"
   },
   "유튜브 뮤직비디오·무대 영상": {
-   "en": "YouTube MVs and stages"
+   "en": "YouTube MVs and stages",
+   "es": "Videoclips · vídeos de escenario en YouTube",
+   "id": "Video musik · video panggung di YouTube",
+   "ja": "YouTubeのMV・ステージ映像",
+   "pt": "Videoclipes · vídeos de palco no YouTube",
+   "th": "MV · วิดีโอการแสดงบน YouTube",
+   "zh": "YouTube 音乐录影带 · 舞台视频"
   },
   "유픽": {
    "en": "U+PICK",
@@ -28981,7 +29237,13 @@
    "zh": "打歌节目 — THE SHOW·Show Champion·M COUNTDOWN·音乐银行·音乐中心·人气歌谣"
   },
   "음방 음원 점수는 타이틀곡 기준이에요": {
-   "en": "Music show digital points count the title track"
+   "en": "Music show digital points count the title track",
+   "es": "Las puntuaciones de fuente sonora de los programas musicales se basan en el título",
+   "id": "Skor sumber suara acara musik berdasarkan lagu utama",
+   "ja": "音楽番組の音源スコアはタイトル曲基準です",
+   "pt": "A pontuação de fonte sonora nos programas musicais é baseada na faixa-título",
+   "th": "คะแนนซาวด์ซอร์สในรายการเพลงคิดจากเพลงไตเติล",
+   "zh": "音乐节目音源分数以主打曲为准"
   },
   "음소거·볼륨 0 말고 작게라도 소리 켜기": {
    "en": "Don't mute or set volume to 0 — keep the sound on, even low",
@@ -28993,7 +29255,13 @@
    "zh": "不要静音或音量调0，小声也要开着"
   },
   "음소거·볼륨 0은 피하고 작게라도 켜 두기": {
-   "en": "No mute or zero volume. Low is fine"
+   "en": "No mute or zero volume. Low is fine",
+   "es": "Evita silenciar o poner el volumen en 0; déjalo encendido, aunque sea bajo",
+   "id": "Jangan bisukan atau atur volume ke 0; biarkan menyala meskipun pelan",
+   "ja": "ミュートやボリューム0は避け、小さくてもオンのままにしておく",
+   "pt": "Evite silenciar ou deixar o volume em 0; deixe ligado, mesmo que baixo",
+   "th": "อย่าปิดเสียงหรือตั้งระดับเสียงเป็น 0 ให้เปิดไว้ แม้จะเบาก็ตาม",
+   "zh": "避免静音或音量为0，即使调小也保持开启"
   },
   "음악중심": {
    "en": "Show! Music Core",
@@ -29023,7 +29291,13 @@
    "zh": "音源网站（Melon·Genie·Bugs·FLO·VIBE）"
   },
   "음원 앱 여러 개를 동시에 못 틀어서 PC·웹에서 하나 더": {
-   "en": "iPhones can't play several music apps at once, so run another on a PC"
+   "en": "iPhones can't play several music apps at once, so run another on a PC",
+   "es": "No se pueden reproducir varias apps de música a la vez, así que usa otra en PC o web",
+   "id": "Beberapa aplikasi musik tidak bisa diputar bersamaan, jadi gunakan satu lagi di PC atau web",
+   "ja": "音楽アプリは同時に複数再生できないので、PC・ウェブでもう一つ使う",
+   "pt": "Não é possível tocar vários apps de música ao mesmo tempo, então use mais um no PC ou na web",
+   "th": "เล่นแอปเพลงหลายแอปพร้อมกันไม่ได้ จึงให้ใช้อีกแอปหนึ่งบนพีซีหรือเว็บ",
+   "zh": "音乐应用无法同时播放多个，因此请在电脑或网页端再开一个"
   },
   "음원 차트는 '몇 번 들었나'보다 '몇 명이 들었나'를 봐요. 한 곡만 반복하지 말고 이 1시간짜리 리스트를 순서대로 계속 돌려 주세요.": {
    "en": "Korean music charts care more about how many people listen than how many times. Don't loop one song — keep playing this 1-hour list in order.",
@@ -29035,7 +29309,13 @@
    "zh": "韩国音源榜更看重“多少人听”而不是“听了几遍”。不要单曲循环，请按顺序一直播放这份1小时歌单。"
   },
   "음원은 Spotify·Apple Music": {
-   "en": "Stream on Spotify or Apple Music"
+   "en": "Stream on Spotify or Apple Music",
+   "es": "Streaming en Spotify · Apple Music",
+   "id": "Streaming di Spotify · Apple Music",
+   "ja": "音源はSpotify・Apple Music",
+   "pt": "Streaming no Spotify · Apple Music",
+   "th": "สตรีมบน Spotify · Apple Music",
+   "zh": "音源请用 Spotify · Apple Music"
   },
   "응원 시작하기": {
    "en": "Start supporting",
@@ -29102,7 +29382,13 @@
    "zh": "使用建议"
   },
   "이용권 계정으로 로그인": {
-   "en": "Log in with a paid pass"
+   "en": "Log in with a paid pass",
+   "es": "Inicia sesión con una cuenta con suscripción",
+   "id": "Masuk dengan akun berlangganan",
+   "ja": "有料プラン対象のアカウントでログイン",
+   "pt": "Faça login com uma conta de assinatura",
+   "th": "เข้าสู่ระบบด้วยบัญชีที่สมัครสมาชิก",
+   "zh": "使用会员账号登录"
   },
   "이용권이 있는 음원 사이트가 여러 개면 사이트마다 각각 — 가족·친구 계정도 큰 힘이 돼요 (들은 사람 수가 중요)": {
    "en": "If you have passes on several music sites, stream on each — family and friends' accounts help a lot too (the number of listeners matters)",
@@ -29250,7 +29536,13 @@
    "zh": "为自动收集和自动发推的X API费用开设的支持渠道（自愿，每月公开使用明细）"
   },
   "자동 재생(∞)은 끄기": {
-   "en": "Turn off Autoplay (∞)"
+   "en": "Turn off Autoplay (∞)",
+   "es": "Desactiva la reproducción automática (∞)",
+   "id": "Matikan putar otomatis (∞)",
+   "ja": "自動再生(∞)はオフにする",
+   "pt": "Desative a reprodução automática (∞)",
+   "th": "ปิดการเล่นอัตโนมัติ (∞)",
+   "zh": "关闭自动播放(∞)"
   },
   "자세한 공지는 11/22(일) 주최 계정에 올라와요": {
    "en": "Full details will be posted by the hosts on Sun 11/22",
@@ -29371,10 +29663,22 @@
    "zh": "睡前"
   },
   "재생목록 순서대로": {
-   "en": "Play in order"
+   "en": "Play in order",
+   "es": "En el orden de la lista de reproducción",
+   "id": "Sesuai urutan daftar putar",
+   "ja": "再生リストの順番どおりに",
+   "pt": "Na ordem da playlist",
+   "th": "เรียงตามลำดับในเพลย์ลิสต์",
+   "zh": "按播放列表顺序"
   },
   "재생목록을 바꾸거나 곡을 넘기기": {
-   "en": "Change the playlist or skip a song yourself"
+   "en": "Change the playlist or skip a song yourself",
+   "es": "Cambiar la lista de reproducción o saltar canciones",
+   "id": "Mengganti daftar putar atau melewati lagu",
+   "ja": "再生リストを変えたり、曲を飛ばしたりすること",
+   "pt": "Trocar a playlist ou pular faixas",
+   "th": "เปลี่ยนเพลย์ลิสต์หรือข้ามเพลง",
+   "zh": "更换播放列表或切歌"
   },
   "전 JYP엔터테인먼트 연습생": {
    "en": "Former JYP Entertainment trainee",
@@ -29459,16 +29763,40 @@
    "zh": "不限次数"
   },
   "조용히 들으려면 이어폰으로": {
-   "en": "Use earphones to keep it quiet"
+   "en": "Use earphones to keep it quiet",
+   "es": "Para escuchar en silencio, usa audífonos",
+   "id": "Untuk mendengarkan dengan tenang, gunakan earphone",
+   "ja": "静かに聴くならイヤホンで",
+   "pt": "Para ouvir em silêncio, use fones de ouvido",
+   "th": "หากต้องการฟังอย่างเงียบ ๆ ให้ใช้หูฟัง",
+   "zh": "想安静地听，请使用耳机"
   },
   "조회수와 함께 반응도 남기기": {
-   "en": "Leave reactions along with your views"
+   "en": "Leave reactions along with your views",
+   "es": "Además de las visualizaciones, deja también tus reacciones",
+   "id": "Selain views, tinggalkan reaksi juga",
+   "ja": "再生数と一緒に反応も残す",
+   "pt": "Além das visualizações, deixe reações também",
+   "th": "นอกจากยอดวิวแล้ว ฝากการตอบสนองไว้ด้วย",
+   "zh": "在播放量之外，也请留下互动"
   },
   "좋아요·댓글·공유": {
-   "en": "Like, comment, share"
+   "en": "Like, comment, share",
+   "es": "Me gusta · Comentarios · Compartir",
+   "id": "Suka · Komentar · Bagikan",
+   "ja": "いいね・コメント・シェア",
+   "pt": "Curtidas · Comentários · Compartilhamentos",
+   "th": "กดไลก์ · คอมเมนต์ · แชร์",
+   "zh": "点赞 · 评论 · 分享"
   },
   "중간에 넘기지 않기": {
-   "en": "No skipping ahead"
+   "en": "No skipping ahead",
+   "es": "No saltar a la mitad",
+   "id": "Jangan lewati di tengah",
+   "ja": "途中でスキップしない",
+   "pt": "Não pular no meio",
+   "th": "อย่าข้ามเพลงตรงกลาง",
+   "zh": "不要中途切歌"
   },
   "중국 내몽골 후허하오터 후이민구 완다광장": {
    "en": "China Inner Mongolia Hohhot Huimin District Wanda Plaza",
@@ -29571,7 +29899,13 @@
    "zh": "Genie 每日播放"
   },
   "지니는 빌보드에도 반영": {
-   "en": "Genie counts for Billboard"
+   "en": "Genie counts for Billboard",
+   "es": "Genie también se refleja en Billboard",
+   "id": "Genie juga dihitung untuk Billboard",
+   "ja": "Genieも ビルボードに反映",
+   "pt": "Genie também conta para a Billboard",
+   "th": "Genie ก็นับรวมใน Billboard ด้วย",
+   "zh": "Genie数据也计入Billboard"
   },
   "지아이": {
    "en": "Jiayi",
@@ -30278,13 +30612,31 @@
    "zh": "TAI 年末应援 · 家乡呼和浩特购物中心LED广告 『REWIND』 Part 3（当地时间 10:00~20:00）"
   },
   "타이틀 1곡 + 다른 곡 2곡": {
-   "en": "1 title track + 2 other songs"
+   "en": "1 title track + 2 other songs",
+   "es": "1 tema principal + 2 canciones más",
+   "id": "1 lagu title + 2 lagu lain",
+   "ja": "タイトル曲1曲 + 他の曲2曲",
+   "pt": "1 faixa-título + 2 outras músicas",
+   "th": "เพลงไตเติล 1 เพลง + เพลงอื่น 2 เพลง",
+   "zh": "1首主打曲 + 其他2首歌"
   },
   "타이틀 사이에 2~3곡": {
-   "en": "2–3 songs between title plays"
+   "en": "2–3 songs between title plays",
+   "es": "2–3 canciones entre los temas principales",
+   "id": "2–3 lagu di antara lagu title",
+   "ja": "タイトル曲の間に2〜3曲",
+   "pt": "2–3 músicas entre as faixas-título",
+   "th": "2–3 เพลงระหว่างเพลงไตเติล",
+   "zh": "主打曲之间穿插2~3首歌"
   },
   "타이틀곡에 모으기": {
-   "en": "Focus on the title track"
+   "en": "Focus on the title track",
+   "es": "Concentrarse en el tema principal",
+   "id": "Fokus ke lagu title",
+   "ja": "タイトル曲に集中",
+   "pt": "Concentrar na faixa-título",
+   "th": "รวมไปที่เพลงไตเติล",
+   "zh": "集中投给主打曲"
   },
   "타임 챔심": {
    "en": "Time Chamsim",
@@ -30433,7 +30785,13 @@
    "zh": "投票App"
   },
   "투표 앱은 해외에서도 가입할 수 있고, 한국 전화번호가 없어도 되는 앱이 많아요": {
-   "en": "Voting apps work abroad, and many don't need a Korean number"
+   "en": "Voting apps work abroad, and many don't need a Korean number",
+   "es": "Muchas apps de votación permiten registrarse desde el extranjero y no requieren un número de teléfono coreano",
+   "id": "Banyak aplikasi voting bisa didaftar dari luar negeri dan tidak perlu nomor telepon Korea",
+   "ja": "投票アプリは海外からも登録でき、韓国の電話番号がなくても使えるアプリが多いです",
+   "pt": "Muitos apps de votação permitem cadastro do exterior e não exigem número de telefone coreano",
+   "th": "แอปโหวตหลายตัวสมัครจากต่างประเทศได้ และไม่จำเป็นต้องมีเบอร์โทรศัพท์เกาหลี",
+   "zh": "很多投票App可以在海外注册，而且不需要韩国手机号码"
   },
   "투표·음방·스밍·새 영상 소식을 @A2OSOUL_Tracker에서 알려 드려요": {
    "en": "Votes, music shows, streaming and new video alerts on @A2OSOUL_Tracker",
@@ -30482,7 +30840,13 @@
    "zh": "如何获取投票券"
   },
   "투표부터": {
-   "en": "Start with voting"
+   "en": "Start with voting",
+   "es": "Primero, votar",
+   "id": "Mulai dari voting",
+   "ja": "まず投票から",
+   "pt": "Votar primeiro",
+   "th": "เริ่มจากการโหวตก่อน",
+   "zh": "先从投票开始"
   },
   "투표하기": {
    "en": "Voting",
@@ -30575,7 +30939,13 @@
    "zh": "有力量的音色"
   },
   "팔로우하고 알림 켜기": {
-   "en": "Follow and allow alerts"
+   "en": "Follow and allow alerts",
+   "es": "Seguir y activar notificaciones",
+   "id": "Ikuti dan aktifkan notifikasi",
+   "ja": "フォローして通知をオン",
+   "pt": "Seguir e ativar notificações",
+   "th": "กดติดตามและเปิดการแจ้งเตือน",
+   "zh": "关注并开启通知"
   },
   "팝·R&B를 좋아함": {
    "en": "Loves pop and R&B",
@@ -30767,7 +31137,13 @@
    "zh": "重点曲目：Dancing in the Dark·SUPERSTAR（+ 出道专辑全曲）· 两家粉丝各自在自己的电台收听"
   },
   "폰에서 더 잘 돌리는 법": {
-   "en": "Phone tips"
+   "en": "Phone tips",
+   "es": "Cómo reproducirlo mejor en el teléfono",
+   "id": "Cara memutar lebih lancar di ponsel",
+   "ja": "スマホでより快適に再生する方法",
+   "pt": "Como rodar melhor no celular",
+   "th": "วิธีเปิดให้ทำงานได้ดีขึ้นบนโทรศัพท์",
+   "zh": "在手机上更流畅播放的方法"
   },
   "표정·제스처를 살린 무대 퍼포먼스": {
    "en": "Expressive stage presence through facial expressions and gestures",
@@ -31157,7 +31533,13 @@
    "zh": "Heartbeat 90天 · 直播投票券更换后30天"
   },
   "한 곡 반복 대신 1~2시간 재생목록으로": {
-   "en": "Use a 1–2 hour playlist, not repeat-one"
+   "en": "Use a 1–2 hour playlist, not repeat-one",
+   "es": "En lugar de repetir una canción, reproduce una lista de 1–2 horas",
+   "id": "Daripada mengulang satu lagu, putar playlist 1–2 jam",
+   "ja": "1曲リピートではなく、1〜2時間のプレイリストで再生",
+   "pt": "Em vez de repetir uma música, toque uma playlist de 1–2 horas",
+   "th": "แทนที่จะวนเพลงเดียว ให้เปิดเพลย์ลิสต์ 1–2 ชั่วโมง",
+   "zh": "别单曲循环，改播放1~2小时的歌单"
   },
   "한 곡 반복 대신 재생목록으로 (스밍·음반 메뉴의 스밍 리스트)": {
    "en": "Use a playlist instead of one song on repeat"
