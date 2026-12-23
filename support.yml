@@ -15,8 +15,19 @@
 #     url: https://x.com/...
 #     credit: "@아이디"   # 선택 — 팬 제보로 넣었으면 '제보 @아이디'로 표시
 #     country: TH         # 선택 — 해외 팬 이벤트면 나라 코드 2글자 (국기·나라 거르기로 나옴, 없으면 한국)
+#     open_end: true      # 선택 — 종료일을 모를 때 (화면엔 시작일만, end는 숨길 날짜)
 #   kind 예: 생일카페 · 서포트 · 광고 · 나눔 · 컵홀더 · 스트리밍 파티 · 상영회 · 기타
 supports:
+  - kind: 광고
+    member: MOON
+    title: "문 데뷔 한 달 축하 광고 · 합정역"
+    start: 2026-12-23      # 운영자가 직접 본 날 (12/23) — 시작·종료일 공지는 못 찾음
+    end: 2026-12-31        # 임시 (화면엔 안 나옴). 종료일 확인되면 고치고 open_end 지우기
+    open_end: true         # 종료일 모름 → '12.23 ~'로만 표시
+    place: 서울 지하철 합정역
+    host: "@MOONLitNeverlan & Fans"   # 광고 맨 위에 적힌 이름
+    url: https://x.com/MOONLitNeverlan
+    image: https://pbs.twimg.com/amplify_video_thumb/2135572936149073920/img/lIv0k8Lg-uMtoBlj.jpg
   - kind: 나눔
     member: MOON
     title: "문 응원 키트 나눔 · SBS 가요대전 현장 (오후 1~2시 이후 · 선착순 1인 1개 · 팔로우+인증 2가지)"

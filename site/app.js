@@ -2248,7 +2248,7 @@ if ("serviceWorker" in navigator) {
           el("div", { class: "sup-tags" }, el("span", { class: "chip" }, tc(x.kind) || "-"), el("span", { class: "sup-mem" }, x.member || t("lg_all")), x.country ? el("span", {}, flag(x.country)) : null),
           el("b", { class: "sup-t" }, cut ? cut[1] : full),
           cut ? el("div", { class: "sup-d" }, cut[2]) : null,
-          el("div", { class: "sup-d" }, `📅 ${md(x.start)}${x.end && x.end !== x.start ? ` ~ ${md(x.end)}` : ""}`),
+          el("div", { class: "sup-d" }, `📅 ${md(x.start)}${x.open_end ? " ~" : x.end && x.end !== x.start ? ` ~ ${md(x.end)}` : ""}`),
           x.place ? el("div", { class: "sup-d" }, `📍 ${tc(x.place)}`) : null,
           el("div", { class: "sup-d sup-by" }, [x.host ? t("host", { v: x.host }) : "", x.credit ? t("tip_by", { who: x.credit }) : ""].filter(Boolean).join(" · "))));
     };
