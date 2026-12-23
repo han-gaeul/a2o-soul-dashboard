@@ -6630,7 +6630,7 @@
      ],
      [
       "🌏 해외 이벤트",
-      "태국·중국·인도네시아 이벤트도 있어요 — 우리 나라 이벤트는 맨 아래에서 제보해 주세요"
+      "중국·인도네시아 이벤트도 있어요 — 우리 나라 이벤트는 맨 아래에서 제보해 주세요"
      ]
     ],
     "go": "#supports",
@@ -22366,19 +22366,6 @@
    "url": "https://x.com/picnic_kr/status/2133051184160075853"
   },
   {
-   "end": "2026-12-25",
-   "host": "@soracchi_i",
-   "images": [
-    "https://pbs.twimg.com/media/HZ6bK8ja0AEuoif.jpg"
-   ],
-   "kind": "나눔",
-   "member": "SORA",
-   "place": "온라인",
-   "start": "2026-12-19",
-   "title": "소라 우치와·포토프롭 나눔 · 2명 추첨 (팔로우+RT · 12/25 발표 · 국내 주소만, 배송비 본인 부담)",
-   "url": "https://x.com/soracchi_i/status/2134318701143040451"
-  },
-  {
    "end": "2027-01-04",
    "host": "@GAKU_Bar0904",
    "images": [
@@ -22439,20 +22426,6 @@
    "start": "2026-12-23",
    "title": "빅크 초이스 Cheer Up! 3단계 리워드 · 명동 쇼핑스트리트 OOH (1일)",
    "url": "https://x.com/BIGCChoice/status/2134941947542327388"
-  },
-  {
-   "country": "TH",
-   "end": "2026-12-24",
-   "host": "@zasoul_04",
-   "images": [
-    "https://pbs.twimg.com/media/HaIRDoXaUAAvrWy.jpg"
-   ],
-   "kind": "나눔",
-   "member": "ZAI",
-   "place": "온라인 (공지 글의 신청 폼)",
-   "start": "2026-12-24",
-   "title": "자이 생일 굿즈 나눔 · A6 글리터 스티커+엽서, 퀴즈 정답자 모찌 브로치 (12/24 22:00 KST 신청 폼 오픈)",
-   "url": "https://x.com/zasoul_04/status/2135288240961990856"
   },
   {
    "end": "2026-12-25",
@@ -22529,20 +22502,6 @@
    "start": "2026-12-25",
    "title": "자이 가요대전 응원 · 크리스마스 거리 깃발 (30세트 60면)",
    "url": "https://x.com/Sunnykivi/status/2133066841140375917"
-  },
-  {
-   "country": "TH",
-   "end": "2026-12-25",
-   "host": "@heyyhoneymoon",
-   "images": [
-    "https://pbs.twimg.com/media/HaJGffdaAAAbSYH.jpg"
-   ],
-   "kind": "나눔",
-   "member": "ZAI",
-   "place": "온라인 (공지 글 아래에 신청 폼)",
-   "start": "2026-12-25",
-   "title": "자이 생일 굿즈 나눔 · 스티커·미니 프레임 카드·키링 각 25개 (12/25 21:00 KST 신청 폼 오픈 · 배송비 40바트)",
-   "url": "https://x.com/heyyhoneymoon/status/2135352242685575326"
   },
   {
    "country": "CN",
@@ -27469,6 +27428,15 @@
    "th": "เคยออกรายการเต้นในจีน",
    "zh": "参加中国舞蹈节目"
   },
+  "중국·인도네시아 이벤트도 있어요 — 우리 나라 이벤트는 맨 아래에서 제보해 주세요": {
+   "en": "Includes events in China and Indonesia. Send us events in your country from the bottom of the section",
+   "es": "Incluye eventos en China e Indonesia. Envíanos los de tu país al final de la sección",
+   "id": "Ada event di Tiongkok dan Indonesia. Kirim event di negaramu lewat bagian paling bawah",
+   "ja": "中国・インドネシアのイベントもあります。あなたの国のイベントは一番下から教えてください",
+   "pt": "Inclui eventos na China e na Indonésia. Envie os do seu país no fim da seção",
+   "th": "มีอีเวนต์ในจีนและอินโดนีเซียด้วย แจ้งอีเวนต์ในประเทศของคุณได้ที่ด้านล่างสุด",
+   "zh": "也有中国、印度尼西亚的活动。你所在国家的活动可在最下方投稿"
+  },
   "지금 활동곡 (데뷔 미니앨범 더블 타이틀)": {
    "en": "Current promo track (double title of the debut mini album)",
    "es": "Sencillo promocional actual (doble título del mini álbum debut)",
@@ -28024,15 +27992,6 @@
    "pt": "Atuou na sitcom tailandesa 'Ban Saran Land' (One31, 2018)",
    "th": "แสดงซิทคอม 'บ้านสราญแลนด์' (2018) ช่อง One31",
    "zh": "出演泰国One31情景喜剧《Ban Saran Land》（2018）"
-  },
-  "태국·중국·인도네시아 이벤트도 있어요 — 우리 나라 이벤트는 맨 아래에서 제보해 주세요": {
-   "en": "Includes events in Thailand, China and Indonesia. Send us events in your country from the bottom of the section",
-   "es": "Incluye eventos en Tailandia, China e Indonesia. Envíanos los de tu país al final de la sección",
-   "id": "Ada event di Thailand, Tiongkok, dan Indonesia. Kirim event di negaramu lewat bagian paling bawah",
-   "ja": "タイ・中国・インドネシアのイベントもあります。あなたの国のイベントは一番下から教えてください",
-   "pt": "Inclui eventos na Tailândia, China e Indonésia. Envie os do seu país no fim da seção",
-   "th": "มีอีเวนต์ในไทย จีน และอินโดนีเซียด้วย แจ้งอีเวนต์ในประเทศของคุณได้ที่ด้านล่างสุด",
-   "zh": "也有泰国、中国、印度尼西亚的活动。你所在国家的活动可在最下方投稿"
   },
   "태국어 더빙 아역 성우 — 디즈니 '엔칸토' 안토니오, '피노키오'(2022) 피노키오 등": {
    "en": "Child voice actor for Thai dubs — Antonio in Disney's 'Encanto', Pinocchio in 'Pinocchio' (2022) and more",
