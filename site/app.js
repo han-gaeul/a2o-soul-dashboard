@@ -1284,14 +1284,15 @@ if ("serviceWorker" in navigator) {
     const row = (ic, lb, v) => v ? el("div", { class: "vg-row" }, el("b", {}, `${ic} ${tc(lb)}`), Array.isArray(v) ? el("ul", {}, ...v.map((x) => el("li", {}, tc(x)))) : el("p", {}, tc(v))) : null;
     const show = (g, jump) => {
       [...chips.children].forEach((b, i) => { b.classList.toggle("on", apps[i] === g); b.setAttribute("aria-selected", String(apps[i] === g)); });
-      const href = appStore(g.app) || appSearch(g.app);
+      const on = chips.children[apps.indexOf(g)]; if (on) chips.scrollTo({ left: on.offsetLeft - chips.offsetLeft - 40 });
+      const href = g.url || appStore(g.app) || appSearch(g.app);
       body.replaceChildren(...[
-        el("div", { class: "vg-h" }, el("span", { class: "vt-lg", style: `background:${appColor(g.app)}` }, appLetter(g.app)), el("div", {}, el("b", {}, nm(g)), el("span", { class: "muted small" }, tc(g.use))),
-          el("a", { class: "vr-go", href, target: "_blank", rel: "noopener" }, `${tc("앱 열기")} ↗`)),
+        el("div", { class: "vg-h" }, el("span", { class: "vt-lg", style: `background:${appColor(g.app)}` }, appLetter(nm(g))), el("div", {}, el("b", {}, nm(g)), el("span", { class: "muted small" }, tc(g.use))),
+          el("a", { class: "vr-go", href, target: "_blank", rel: "noopener" }, `${tc(g.url ? "웹에서 열기" : "앱 열기")} ↗`)),
         row("🎁", "무료로 모으기", g.get), row("⏳", "사라지는 때", g.expire), row("🗳", "투표하기", g.cost), row("💡", "이렇게 쓰기", g.tip)].filter(Boolean));
       if (jump) $("voteGuideSec").scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    apps.forEach((g) => chips.append(Object.assign(el("button", { type: "button", role: "tab" }, el("span", { class: "vt-lg", style: `background:${appColor(g.app)}` }, appLetter(g.app)), nm(g)), { onclick: () => show(g) })));
+    apps.forEach((g) => chips.append(Object.assign(el("button", { type: "button", role: "tab" }, el("span", { class: "vt-lg", style: `background:${appColor(g.app)}` }, appLetter(nm(g))), nm(g)), { onclick: () => show(g) })));
     if (now && todayKst <= now.until) $("voteGuide").append(el("div", { class: "vg-now" }, el("b", {}, `🔥 ${tc(now.title)}`), el("ol", {}, ...now.steps.map((x) => el("li", {}, tc(x)))), ext(now.url, now.credit, " ↗")));
     $("voteGuide").append(chips, body, el("p", { class: "muted small vg-chk" }, `${G.checked.replace(/-/g, ".")} · ${tc("앱 규칙은 바뀔 수 있어요. 투표 전에 앱에서 한 번 더 확인해 주세요")}`));
     openGuide = (app) => { const g = guideOf(app); if (g) show(g, true); };
