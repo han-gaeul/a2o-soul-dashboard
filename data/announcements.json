@@ -20,7 +20,7 @@
  ],
  "bday_tags": {},
  "ig_media": {
-  "at": "2026-12-23T09:19+09:00",
+  "at": "2026-12-23T09:50+09:00",
   "sig": "myidol_miim,1thek,stonemusicent,kbskpop,a2o.story,studio_choom,dazedkorea"
  },
  "posts": {
@@ -6275,9 +6275,9 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-23T09:41+09:00",
+  "at": "2026-12-23T09:50+09:00",
   "slow_at": "2026-12-23T09:31+09:00",
-  "usage_at": "2026-12-23T06:50+09:00"
+  "usage_at": "2026-12-23T09:50+09:00"
  },
  "x_media": {
   "at": "2026-12-23T09:31+09:00",
@@ -6453,18 +6453,22 @@
   "since_id": "2135267130996306242"
  },
  "x_official_votes": {
-  "at": "2026-12-23T06:50+09:00",
+  "at": "2026-12-23T09:50+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 0,
-   "verified": []
+   "read": 4,
+   "verified": [
+    "HallyuVTs:blue",
+    "ZAIZAI0106:blue",
+    "a2osoulstation:blue"
+   ]
   },
-  "since_id": "2135423057745592666",
+  "since_id": "2135534283725193589",
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-23T06:50+09:00",
+  "at": "2026-12-23T09:50+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
