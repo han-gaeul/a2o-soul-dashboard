@@ -2009,3 +2009,27 @@ dialog.login-pick .linkbtn { margin-top: 4px; }
   .lk-tips b { color: var(--accent); }
   .np-kind.k-place { background: #a85f00; } .np-kind.k-prerec { background: #026fa8; }
 }
+
+/* SUP_CARD_V1 (12/23): 팬 이벤트·서포트 카드 */
+.sup-filters { display: grid; gap: 8px; margin: 10px 0 14px; }
+.sup-fr { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sup-fl { flex: 0 0 auto; min-width: 34px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.filters.sup-fb { display: flex; gap: 6px; margin: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.sup-fb::-webkit-scrollbar { display: none; }
+.sup-fb button { flex: 0 0 auto; white-space: nowrap; }
+.sup-c { opacity: .7; font-size: .9em; }
+.supports-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.support.sup-card { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; color: var(--text); font-weight: 400; background: var(--card); justify-self: stretch; }
+.sup-pic { position: relative; aspect-ratio: 4 / 5; background: var(--chip); overflow: hidden; }
+.sup-pic > img, .sup-ph, .sup-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sup-ph { display: grid; place-items: center; }
+.sup-emo { font-size: 44px; }
+.sup-st { position: absolute; left: 8px; top: 8px; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(0,0,0,.6); }
+.sup-st.on { background: var(--accent-bg); }
+.sup-body { display: flex; flex-direction: column; gap: 5px; padding: 10px 12px 12px; flex: 1; min-width: 0; }
+.sup-tags { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.sup-mem { font-weight: 700; color: var(--accent); }
+.sup-t { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.sup-d { font-size: 12px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.sup-by { margin-top: auto; padding-top: 2px; }
+@media (max-width: 480px) { .supports-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .sup-body { padding: 9px 10px 11px; } }

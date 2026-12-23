@@ -2203,26 +2203,60 @@ if ("serviceWorker" in navigator) {
   const supports = data.supports || [];
   {
     const flag = (cc) => (/^[A-Z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "");
-    const ccs = [...new Set(supports.map((x) => x.country || "KR"))];
-    let cc = "";
-    const row = el("div", { class: "filters filter-row" }), list = el("div", { class: "supports-list" });
+    // SUP_CARD_V1 (12/23): 목록 → 카드, 나라·종류·멤버로 함께 고르기 (개수는 다른 줄에서 고른 것까지 반영)
+    const ccName = (cc) => { try { return new Intl.DisplayNames([locale], { type: "region" }).of(cc); } catch (e) { return cc; } };
+    const ALL = "*";  // 멤버 없는 것 = 단체
+    const order = (data.members || []).map((m) => m.name);
+    const F = [
+      { k: "cc", label: t("sup_f_cc"), of: (x) => x.country || "KR", name: (v) => `${flag(v)} ${ccName(v)}` },
+      { k: "kind", label: t("sup_f_kind"), of: (x) => x.kind || "기타", name: (v) => tc(v) },
+      { k: "mem", label: t("lg_who"), of: (x) => x.member || ALL, name: (v) => (v === ALL ? t("lg_all") : v) },
+    ];
+    for (const f of F) f.vals = [...new Set(supports.map(f.of))];
+    F[0].vals.sort((a, b) => (b === "KR") - (a === "KR"));
+    F[2].vals.sort((a, b) => (a === ALL ? 99 : order.indexOf(a)) - (b === ALL ? 99 : order.indexOf(b)));
+    const sel = { cc: "", kind: "", mem: "" };
+    const hit = (x, skip) => F.every((f) => f.k === skip || !sel[f.k] || f.of(x) === sel[f.k]);
+    const row = el("div", { class: "sup-filters" }), list = el("div", { class: "supports-list" });
+    const md = (d) => d.slice(5).replace("-", ".");
+    const dleft = (d) => Math.round((Date.parse(d) - Date.parse(todayKst)) / 864e5);
+    const EMO = { "생일카페": "☕", "광고": "📺", "서포트": "💜", "컵홀더": "🥤", "스트리밍 파티": "🎧", "상영회": "🎬" };
+    const card = (x) => {
+      const m = (data.members || []).find((y) => y.name === x.member), imgs = x.images || [];
+      const full = tc(x.title) || "", cut = /^(.{4,}?)\s*[(（]([^()（）]+)[)）]\s*$/.exec(full);  // 끝 괄호(시간·횟수)는 작은 글씨로
+      const fall = () => el("span", { class: "sup-ph" }, m && m.photo ? el("img", { src: m.photo, alt: "", loading: "lazy" }) : el("span", { class: "sup-emo" }, EMO[x.kind] || "🌏"));
+      const pic = el("div", { class: "sup-pic" });
+      if (imgs.length) {
+        const u = imgs[0], im = el("img", { src: /pbs\.twimg\.com\/media\//.test(u) ? `${u.split("?")[0]}?name=small` : u, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+        im.addEventListener("error", () => im.replaceWith(fall()));
+        pic.append(im);
+        if (imgs.length > 1) pic.append(el("span", { class: "sup-n" }, `+${imgs.length - 1}`));
+      } else pic.append(fall());
+      const on = x.start <= todayKst;
+      pic.append(el("span", { class: `sup-st${on ? " on" : ""}` }, on ? t("sup_on") : `D-${dleft(x.start)}`));
+      return el(x.url ? "a" : "div", { class: "support sup-card", ...(x.url ? { href: x.url, target: "_blank", rel: "noopener" } : {}) }, pic,
+        el("div", { class: "sup-body" },
+          el("div", { class: "sup-tags" }, el("span", { class: "chip" }, tc(x.kind) || "-"), el("span", { class: "sup-mem" }, x.member || t("lg_all")), x.country ? el("span", {}, flag(x.country)) : null),
+          el("b", { class: "sup-t" }, cut ? cut[1] : full),
+          cut ? el("div", { class: "sup-d" }, cut[2]) : null,
+          el("div", { class: "sup-d" }, `📅 ${md(x.start)}${x.end && x.end !== x.start ? ` ~ ${md(x.end)}` : ""}`),
+          x.place ? el("div", { class: "sup-d" }, `📍 ${tc(x.place)}`) : null,
+          el("div", { class: "sup-d sup-by" }, [x.host ? t("host", { v: x.host }) : "", x.credit ? t("tip_by", { who: x.credit }) : ""].filter(Boolean).join(" · "))));
+    };
     const draw = () => {
-      row.hidden = ccs.length < 2;
-      row.replaceChildren(...["", ...ccs].map((k) => {
-        const b = el("button", { type: "button", class: k === cc ? "on" : "" }, k ? `${flag(k)} ${k}` : t("ev_all"));
-        b.onclick = () => { cc = k; draw(); };
-        return b;
+      row.replaceChildren(...F.filter((f) => f.vals.length > 1).map((f) => {
+        const pool = supports.filter((x) => hit(x, f.k));
+        return el("div", { class: "sup-fr" }, el("span", { class: "sup-fl" }, f.label), el("div", { class: "filters sup-fb", role: "group", "aria-label": f.label },
+          ...["", ...f.vals].map((v) => {
+            const n = v ? pool.filter((x) => f.of(x) === v).length : pool.length;
+            if (v && !n && sel[f.k] !== v) return null;
+            const b = el("button", { type: "button", class: v === sel[f.k] ? "on" : "", "aria-pressed": String(v === sel[f.k]) }, v ? f.name(v) : t("ev_all"), el("span", { class: "sup-c" }, ` ${n}`));
+            b.onclick = () => { sel[f.k] = v; const xs = [...row.querySelectorAll(".sup-fb")].map((r) => r.scrollLeft); draw(); row.querySelectorAll(".sup-fb").forEach((r, i) => { r.scrollLeft = xs[i] || 0; }); };
+            return b;
+          }).filter(Boolean)));
       }));
-      const shown = supports.filter((x) => !cc || (x.country || "KR") === cc);
-      list.replaceChildren(...(shown.length ? shown.map((x) => {
-        const running = x.start <= todayKst;
-        return el("div", { class: `support${(x.images || []).length ? " has-img" : ""}` },
-          el("div", {}, el("span", { class: `chip ${running ? "chip-on" : ""}` }, tc(x.kind) || "-"), x.country ? ` ${flag(x.country)} ` : " ",
-            el("b", {}, [x.member, tc(x.title)].filter(Boolean).join(" "))),
-          el("div", { class: "muted" }, x.end && x.end !== x.start ? `${x.start.slice(5).replace("-", ".")} ~ ${x.end.slice(5).replace("-", ".")}` : x.start.slice(5).replace("-", "."),
-            x.place ? ` · ${tc(x.place)}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
-          supThumbs(x), x.url ? ext(x.url, "↗") : null);
-      }) : [empty(t("no_supports"))]));
+      const shown = supports.filter((x) => hit(x));
+      list.replaceChildren(...(shown.length ? shown.map(card) : [empty(t("no_supports"))]));
     };
     draw();
     $("supports").replaceChildren(row, list,
