@@ -1042,5 +1042,545 @@
 "id": "Heartbeat 90 hari · Tiket vote live bisa diubah, lalu 30 hari",
 "th": "Heartbeat 90 วัน · เปลี่ยนสิทธิ์โหวตไลฟ์ได้ แล้ว 30 วัน",
 "pt": "Heartbeat 90 dias · O ingresso de voto ao vivo pode ser trocado, depois 30 dias"
+},
+"2026년 11월 9일부터 지니 스트리밍이 미국 빌보드 차트에도 들어가요": {
+"en": "Starting November 9, 2026, Genie streaming will also count toward the US Billboard charts",
+"ja": "2026年11月9日から、Genieのストリーミングも米国ビルボードチャートに反映されます",
+"zh": "从2026年11月9日起，Genie流媒体也将计入美国Billboard榜单",
+"es": "A partir del 9 de noviembre de 2026, el streaming de Genie también contará para las listas de Billboard de EE. UU.",
+"id": "Mulai 9 November 2026, streaming Genie juga akan masuk ke tangga lagu Billboard AS",
+"th": "ตั้งแต่วันที่ 9 พฤศจิกายน 2026 การสตรีมบน Genie จะนับรวมในชาร์ต Billboard ของสหรัฐฯ ด้วย",
+"pt": "A partir de 9 de novembro de 2026, o streaming no Genie também contará para as paradas Billboard dos EUA"
+},
+"Spotify·Apple Music 연결": {
+"en": "Connect Spotify · Apple Music",
+"ja": "Spotify · Apple Music を連携",
+"zh": "连接 Spotify · Apple Music",
+"es": "Conectar Spotify · Apple Music",
+"id": "Hubungkan Spotify · Apple Music",
+"th": "เชื่อมต่อ Spotify · Apple Music",
+"pt": "Conectar Spotify · Apple Music"
+},
+"Stationhead 함께 듣기": {
+"en": "Listen together on Stationhead",
+"ja": "Stationheadで一緒に聴く",
+"zh": "在 Stationhead 上一起听",
+"es": "Escuchar juntos en Stationhead",
+"id": "Dengarkan bersama di Stationhead",
+"th": "ฟังด้วยกันบน Stationhead",
+"pt": "Ouça junto no Stationhead"
+},
+"VPN·계정 여러 개 금지": {
+"en": "No VPNs or multiple accounts",
+"ja": "VPN・複数アカウントは禁止",
+"zh": "禁止使用VPN·多个账号",
+"es": "Prohibido VPN · varias cuentas",
+"id": "Dilarang VPN · banyak akun",
+"th": "ห้ามใช้ VPN · บัญชีหลายบัญชี",
+"pt": "Proibido VPN · várias contas"
+},
+"a2osoulstation 찾기": {
+"en": "Find a2osoulstation",
+"ja": "a2osoulstation を探す",
+"zh": "查找 a2osoulstation",
+"es": "Buscar a2osoulstation",
+"id": "Cari a2osoulstation",
+"th": "ค้นหา a2osoulstation",
+"pt": "Procure por a2osoulstation"
+},
+"같은 MV만 연속으로 반복하지 않기. 무대·직캠을 섞으면 좋아요": {
+"en": "Don't repeat only the same MV back to back. Mixing in stages and fancams is better",
+"ja": "同じMVだけを続けて繰り返さないでください。ステージやファンカムを混ぜるのがおすすめです",
+"zh": "不要连续重复播放同一个MV，混搭舞台和直拍会更好",
+"es": "No repitas solo el mismo MV seguido. Mezclar escenarios y fancams es mejor",
+"id": "Jangan memutar MV yang sama terus-menerus. Campurkan panggung dan fancam akan lebih baik",
+"th": "อย่าเปิด MV เดิมซ้ำติดกัน ควรผสมการแสดงสดและแฟนแคมด้วยจะดีกว่า",
+"pt": "Não repita só o mesmo MV em sequência. Misturar palcos e fancams é melhor"
+},
+"같은 계정을 여러 기기에서 동시에 틀지 않기": {
+"en": "Don't play the same account on multiple devices at the same time",
+"ja": "同じアカウントを複数の端末で同時に再生しないでください",
+"zh": "请勿在多台设备上同时播放同一账号",
+"es": "No reproduzcas la misma cuenta en varios dispositivos al mismo tiempo",
+"id": "Jangan memutar akun yang sama di beberapa perangkat sekaligus",
+"th": "อย่าเล่นบัญชีเดียวกันบนหลายอุปกรณ์พร้อมกัน",
+"pt": "Não reproduza a mesma conta em vários dispositivos ao mesmo tempo"
+},
+"갤럭시: 멜론이 멈출 때": {
+"en": "Galaxy: when Melon stops",
+"ja": "Galaxy：Melonが止まるとき",
+"zh": "Galaxy：Melon 停止时",
+"es": "Galaxy: cuando Melon se detiene",
+"id": "Galaxy: saat Melon berhenti",
+"th": "Galaxy: เมื่อ Melon หยุดทำงาน",
+"pt": "Galaxy: quando o Melon para"
+},
+"갤럭시: 여러 앱 동시에": {
+"en": "Galaxy: multiple apps at once",
+"ja": "Galaxy：複数のアプリを同時に使用中",
+"zh": "Galaxy：同时运行多个应用",
+"es": "Galaxy: varias aplicaciones a la vez",
+"id": "Galaxy: beberapa aplikasi sekaligus",
+"th": "Galaxy: หลายแอปพร้อมกัน",
+"pt": "Galaxy: vários apps ao mesmo tempo"
+},
+"계정 하나, 기기 하나": {
+"en": "One account, one device",
+"ja": "アカウント1つ、端末1つ",
+"zh": "一个账号，一台设备",
+"es": "Una cuenta, un dispositivo",
+"id": "Satu akun, satu perangkat",
+"th": "หนึ่งบัญชี หนึ่งอุปกรณ์",
+"pt": "Uma conta, um dispositivo"
+},
+"국내 음방 점수는 멜론 같은 국내 사이트 기준이라, 해외 차트와 기록에 도움이 돼요": {
+"en": "Domestic music show scores are based on Korean sites like Melon, so they don't count toward overseas charts and records.",
+"ja": "国内音楽番組のスコアは、Melonなどの国内サイト基準のため、海外チャートや記録には反映されません。",
+"zh": "国内音乐节目的分数以Melon等国内网站为准，因此无法计入海外榜单和记录。",
+"es": "Las puntuaciones de los programas musicales nacionales se basan en sitios coreanos como Melon, así que no ayudan con los gráficos y récords internacionales.",
+"id": "Skor acara musik dalam negeri dihitung berdasarkan situs Korea seperti Melon, jadi tidak membantu chart dan rekor luar negeri.",
+"th": "คะแนนรายการเพลงในประเทศคำนวณจากเว็บไซต์เกาหลีอย่าง Melon จึงไม่ช่วยในชาร์ตและสถิติต่างประเทศ",
+"pt": "As pontuações de programas musicais nacionais são baseadas em sites coreanos como o Melon, então não ajudam nas paradas e recordes internacionais."
+},
+"끝까지 보기": {
+"en": "Watch to the end",
+"ja": "最後まで見る",
+"zh": "看到最后",
+"es": "Ver hasta el final",
+"id": "Tonton sampai habis",
+"th": "ดูจนจบ",
+"pt": "Assistir até o fim"
+},
+"내려받은 구매곡은 지우기": {
+"en": "Delete purchased songs after downloading",
+"ja": "ダウンロードした購入曲を削除",
+"zh": "删除已下载的购买歌曲",
+"es": "Borrar las canciones compradas descargadas",
+"id": "Hapus lagu yang dibeli setelah diunduh",
+"th": "ลบเพลงที่ซื้อและดาวน์โหลดแล้ว",
+"pt": "Excluir as músicas compradas que foram baixadas"
+},
+"다른 곡 섞기": {
+"en": "Mix in other songs",
+"ja": "他の曲も混ぜる",
+"zh": "混入其他歌曲",
+"es": "Mezclar con otras canciones",
+"id": "Campur dengan lagu lain",
+"th": "สลับกับเพลงอื่น",
+"pt": "Misturar com outras músicas"
+},
+"로그인하고 보기": {
+"en": "Log in to watch",
+"ja": "ログインして見る",
+"zh": "登录后观看",
+"es": "Inicia sesión para ver",
+"id": "Masuk untuk menonton",
+"th": "เข้าสู่ระบบเพื่อดู",
+"pt": "Faça login para assistir"
+},
+"받은 계정으로 로그인해서 재생해야 집계돼요": {
+"en": "You must log in with the issued account and play for it to be counted.",
+"ja": "発行されたアカウントでログインして再生しないと集計されません。",
+"zh": "必须使用发放的账号登录并播放，才会被计入统计。",
+"es": "Para que se cuente, debes iniciar sesión con la cuenta recibida y reproducir.",
+"id": "Harus masuk dengan akun yang diberikan dan memutarnya agar dihitung.",
+"th": "ต้องเข้าสู่ระบบด้วยบัญชีที่ได้รับและเล่นจึงจะนับ",
+"pt": "Você precisa fazer login com a conta recebida e reproduzir para que seja contabilizado."
+},
+"방송 중(ON AIR)일 때 'Start listening' 누르기": {
+"en": "Press 'Start listening' while on air (ON AIR)",
+"ja": "放送中(ON AIR)に'Start listening'を押す",
+"zh": "直播中(ON AIR)时点击'Start listening'",
+"es": "Pulsa 'Start listening' durante la emisión (ON AIR)",
+"id": "Tekan 'Start listening' saat siaran (ON AIR)",
+"th": "กด 'Start listening' ขณะออกอากาศ (ON AIR)",
+"pt": "Clique em 'Start listening' durante a transmissão (ON AIR)"
+},
+"방송이 시작되면 알려 줘요": {
+"en": "We'll let you know when the broadcast starts.",
+"ja": "放送が始まったらお知らせします。",
+"zh": "直播开始时会通知你。",
+"es": "Te avisaremos cuando comience la transmisión.",
+"id": "Kami akan memberi tahu saat siaran dimulai.",
+"th": "เราจะแจ้งให้ทราบเมื่อการออกอากาศเริ่มต้น",
+"pt": "Avisaremos quando a transmissão começar."
+},
+"사이에 다른 영상 2~3개": {
+"en": "2–3 other videos in between",
+"ja": "間に他の動画を2～3本",
+"zh": "中间穿插2~3个其他视频",
+"es": "2-3 otros videos en medio",
+"id": "2–3 video lain di antaranya",
+"th": "มีวิดีโออื่นคั่น 2–3 รายการ",
+"pt": "2 a 3 outros vídeos no meio"
+},
+"삼성 갤럭시 스토어에서 '사운드 어시스턴트' 설치 → 멀티 사운드에 음원 앱 추가": {
+"en": "Install 'Sound Assistant' from the Samsung Galaxy Store → add the music app to Multi Sound",
+"ja": "Samsung Galaxy Storeから'サウンド アシスタント'をインストール → マルチサウンドに音楽アプリを追加",
+"zh": "从三星 Galaxy Store 安装'Sound Assistant' → 在多重声音中添加音乐应用",
+"es": "Instala 'Sound Assistant' desde Samsung Galaxy Store → añade la app de música a Multi Sound",
+"id": "Instal 'Sound Assistant' dari Samsung Galaxy Store → tambahkan aplikasi musik ke Multi Sound",
+"th": "ติดตั้ง 'Sound Assistant' จาก Samsung Galaxy Store → เพิ่มแอปเพลงใน Multi Sound",
+"pt": "Instale o 'Sound Assistant' na Samsung Galaxy Store → adicione o app de música ao Multi Sound"
+},
+"생방송 투표는 방송 시간에만 열려요": {
+"en": "Live broadcast votes are only open during the broadcast",
+"ja": "生放送の投票は放送時間中のみ受付中です",
+"zh": "直播投票仅在直播期间开放",
+"es": "Las votaciones en directo solo están abiertas durante la emisión",
+"id": "Voting siaran langsung hanya dibuka selama siaran",
+"th": "การโหวตระหว่างไลฟ์สดจะเปิดเฉพาะช่วงที่ออกอากาศเท่านั้น",
+"pt": "As votações ao vivo só ficam abertas durante a transmissão"
+},
+"선물받은 지니 이용권": {
+"en": "Gifted Genie pass",
+"ja": "プレゼントされたジニ利用券",
+"zh": "收到的 Genie 使用券",
+"es": "Pase de Genie regalado",
+"id": "Voucher Genie hadiah",
+"th": "สิทธิ์ใช้งาน Genie ที่ได้รับเป็นของขวัญ",
+"pt": "Passe Genie recebido de presente"
+},
+"설정 → 애플리케이션 → 멜론 → 배터리 → '제한 없음'": {
+"en": "Settings → Applications → Melon → Battery → 'Unrestricted'",
+"ja": "設定 → アプリケーション → Melon → バッテリー → '制限なし'",
+"zh": "设置 → 应用程序 → Melon → 电池 → '不受限制'",
+"es": "Ajustes → Aplicaciones → Melon → Batería → 'Sin restricciones'",
+"id": "Pengaturan → Aplikasi → Melon → Baterai → 'Tidak dibatasi'",
+"th": "การตั้งค่า → แอปพลิเคชัน → Melon → แบตเตอรี่ → 'ไม่จำกัด'",
+"pt": "Configurações → Aplicativos → Melon → Bateria → 'Sem restrições'"
+},
+"소리 켜기": {
+"en": "Turn sound on",
+"ja": "音をオンにする",
+"zh": "开启声音",
+"es": "Activar sonido",
+"id": "Nyalakan suara",
+"th": "เปิดเสียง",
+"pt": "Ativar som"
+},
+"소리는 기기 볼륨으로 줄이기": {
+"en": "To lower the sound, use the device volume",
+"ja": "音量を下げるには機器の音量で調整",
+"zh": "如需降低声音，请使用设备音量",
+"es": "Para bajar el sonido, usa el volumen del dispositivo",
+"id": "Untuk mengecilkan suara, gunakan volume perangkat",
+"th": "หากต้องการลดเสียง ให้ใช้ปุ่มปรับระดับเสียงของอุปกรณ์",
+"pt": "Para diminuir o som, use o volume do dispositivo"
+},
+"소리를 줄일 땐 유튜브 말고 휴대폰·컴퓨터 볼륨으로": {
+"en": "To lower the sound, use the phone or computer volume, not YouTube's",
+"ja": "音量を下げるときはYouTubeではなくスマホ・PCの音量で調整してください",
+"zh": "降低声音时请使用手机或电脑音量，而不是 YouTube 的音量",
+"es": "Para bajar el sonido, usa el volumen del teléfono o la computadora, no el de YouTube",
+"id": "Untuk mengecilkan suara, gunakan volume ponsel atau komputer, bukan YouTube",
+"th": "เมื่อต้องการลดเสียง ให้ใช้ระดับเสียงของโทรศัพท์หรือคอมพิวเตอร์ ไม่ใช่ของ YouTube",
+"pt": "Para diminuir o som, use o volume do celular ou do computador, e não o do YouTube"
+},
+"수록곡 1곡과 다른 가수 곡 1곡을 사이에 넣기": {
+"en": "Insert 1 track from the album and 1 song by another artist in between",
+"ja": "収録曲1曲と他のアーティストの曲1曲を間に入れる",
+"zh": "在收录曲之间插入1首其他歌手的歌曲",
+"es": "Intercalar 1 canción del álbum y 1 canción de otro artista entre ellas",
+"id": "Selipkan 1 lagu dari album dan 1 lagu dari artis lain di antaranya",
+"th": "แทรกเพลงในอัลบั้ม 1 เพลงและเพลงของศิลปินอื่น 1 เพลงไว้ตรงกลาง",
+"pt": "Coloque 1 faixa do álbum e 1 música de outro artista entre elas"
+},
+"스트리밍 이용권이 있는 계정으로 재생해야 집계돼요": {
+"en": "Streams only count when played from an account with a streaming subscription",
+"ja": "ストリーミング利用券のあるアカウントで再生しないと集計されません",
+"zh": "只有使用带流媒体订阅的账户播放才会被计入",
+"es": "Solo se contabilizan las reproducciones desde una cuenta con suscripción de streaming",
+"id": "Streaming hanya dihitung jika diputar dari akun yang memiliki langganan streaming",
+"th": "การสตรีมจะนับก็ต่อเมื่อเล่นจากบัญชีที่มีสิทธิ์สตรีมมิงเท่านั้น",
+"pt": "As reproduções só são contabilizadas se forem feitas em uma conta com assinatura de streaming"
+},
+"시간은 모두 한국 시간": {
+"en": "All times are in Korea Standard Time",
+"ja": "時間はすべて韓国時間です",
+"zh": "所有时间均为韩国时间",
+"es": "Todos los horarios son en hora de Corea",
+"id": "Semua waktu dalam waktu Korea",
+"th": "เวลาทั้งหมดเป็นเวลาเกาหลี",
+"pt": "Todos os horários são no horário da Coreia"
+},
+"아이튠즈로 산 파일 말고 스트리밍으로 듣기": {
+"en": "Listen via streaming instead of files bought on iTunes",
+"ja": "iTunesで購入したファイルではなくストリーミングで聴く",
+"zh": "请通过流媒体收听，而非 iTunes 购买的文件",
+"es": "Escucha en streaming en lugar de archivos comprados en iTunes",
+"id": "Dengarkan lewat streaming, bukan file yang dibeli di iTunes",
+"th": "ฟังผ่านสตรีมมิงแทนไฟล์ที่ซื้อจาก iTunes",
+"pt": "Ouça por streaming em vez de arquivos comprados no iTunes"
+},
+"아이폰: 벅스 다운로드는 웹에서": {
+"en": "iPhone: Download from Bugs on the web",
+"ja": "iPhone：バグスのダウンロードはウェブから",
+"zh": "iPhone：Bugs 下载请通过网页",
+"es": "iPhone: descarga de Bugs desde la web",
+"id": "iPhone: Unduh Bugs lewat web",
+"th": "iPhone: ดาวน์โหลด Bugs ผ่านเว็บ",
+"pt": "iPhone: baixe pelo Bugs na web"
+},
+"아이폰: 폰 + PC로 나누기": {
+"en": "iPhone: Split between phone + PC",
+"ja": "iPhone：スマホ＋PCで分けて",
+"zh": "iPhone：手机 + 电脑分开操作",
+"es": "iPhone: dividir entre el teléfono + PC",
+"id": "iPhone: Bagi antara ponsel + PC",
+"th": "iPhone: แบ่งทำระหว่างโทรศัพท์ + PC",
+"pt": "iPhone: dividir entre celular + PC"
+},
+"앱 말고 music.bugs.co.kr에서": {
+"en": "Not the app, use music.bugs.co.kr",
+"ja": "アプリではなくmusic.bugs.co.krで",
+"zh": "请用 music.bugs.co.kr，不要用 App",
+"es": "No la app, usa music.bugs.co.kr",
+"id": "Bukan aplikasi, gunakan music.bugs.co.kr",
+"th": "ไม่ใช่แอป ใช้ music.bugs.co.kr",
+"pt": "Não pelo app, use music.bugs.co.kr"
+},
+"앱 볼륨 50% 이상": {
+"en": "App volume at 50% or higher",
+"ja": "アプリの音量は50%以上",
+"zh": "App 音量 50% 以上",
+"es": "Volumen de la app al 50 % o más",
+"id": "Volume aplikasi 50% atau lebih",
+"th": "ระดับเสียงแอป 50% ขึ้นไป",
+"pt": "Volume do app em 50% ou mais"
+},
+"앱 음소거 금지": {
+"en": "No muting the app",
+"ja": "アプリのミュート禁止",
+"zh": "禁止静音 App",
+"es": "Prohibido silenciar la app",
+"id": "Dilarang membisukan aplikasi",
+"th": "ห้ามปิดเสียงแอป",
+"pt": "Não silencie o app"
+},
+"영상 볼륨 50% 이상": {
+"en": "Video volume at 50% or higher",
+"ja": "動画の音量は50%以上",
+"zh": "视频音量 50% 以上",
+"es": "Volumen del video al 50 % o más",
+"id": "Volume video 50% atau lebih",
+"th": "ระดับเสียงวิดีโอ 50% ขึ้นไป",
+"pt": "Volume do vídeo em 50% ou mais"
+},
+"유료 계정이어야 차트에 반영돼요": {
+"en": "Only paid accounts count toward charts",
+"ja": "有料アカウントのみチャートに反映されます",
+"zh": "只有付费账户才计入榜单",
+"es": "Solo las cuentas de pago cuentan para las listas",
+"id": "Hanya akun berbayar yang dihitung di chart",
+"th": "เฉพาะบัญชีแบบเสียเงินเท่านั้นที่นับในชาร์ต",
+"pt": "Só contas pagas contam para as paradas"
+},
+"유료 또는 무료 체험 계정": {
+"en": "Paid or free-trial account",
+"ja": "有料または無料体験アカウント",
+"zh": "付费或免费试用账户",
+"es": "Cuenta de pago o de prueba gratuita",
+"id": "Akun berbayar atau uji coba gratis",
+"th": "บัญชีแบบเสียเงินหรือทดลองใช้ฟรี",
+"pt": "Conta paga ou de teste gratuito"
+},
+"유튜브 뮤직비디오·무대 영상": {
+"en": "YouTube music videos · stage videos",
+"ja": "YouTubeのMV・ステージ映像",
+"zh": "YouTube 音乐录影带 · 舞台视频",
+"es": "Videoclips · vídeos de escenario en YouTube",
+"id": "Video musik · video panggung di YouTube",
+"th": "MV · วิดีโอการแสดงบน YouTube",
+"pt": "Videoclipes · vídeos de palco no YouTube"
+},
+"음방 음원 점수는 타이틀곡 기준이에요": {
+"en": "Music show sound-source scores are based on the title track",
+"ja": "音楽番組の音源スコアはタイトル曲基準です",
+"zh": "音乐节目音源分数以主打曲为准",
+"es": "Las puntuaciones de fuente sonora de los programas musicales se basan en el título",
+"id": "Skor sumber suara acara musik berdasarkan lagu utama",
+"th": "คะแนนซาวด์ซอร์สในรายการเพลงคิดจากเพลงไตเติล",
+"pt": "A pontuação de fonte sonora nos programas musicais é baseada na faixa-título"
+},
+"음소거·볼륨 0은 피하고 작게라도 켜 두기": {
+"en": "Don't mute or set volume to 0; keep it on, even if low",
+"ja": "ミュートやボリューム0は避け、小さくてもオンのままにしておく",
+"zh": "避免静音或音量为0，即使调小也保持开启",
+"es": "Evita silenciar o poner el volumen en 0; déjalo encendido, aunque sea bajo",
+"id": "Jangan bisukan atau atur volume ke 0; biarkan menyala meskipun pelan",
+"th": "อย่าปิดเสียงหรือตั้งระดับเสียงเป็น 0 ให้เปิดไว้ แม้จะเบาก็ตาม",
+"pt": "Evite silenciar ou deixar o volume em 0; deixe ligado, mesmo que baixo"
+},
+"음원 앱 여러 개를 동시에 못 틀어서 PC·웹에서 하나 더": {
+"en": "Only one music app can play at a time, so use another one on PC or web",
+"ja": "音楽アプリは同時に複数再生できないので、PC・ウェブでもう一つ使う",
+"zh": "音乐应用无法同时播放多个，因此请在电脑或网页端再开一个",
+"es": "No se pueden reproducir varias apps de música a la vez, así que usa otra en PC o web",
+"id": "Beberapa aplikasi musik tidak bisa diputar bersamaan, jadi gunakan satu lagi di PC atau web",
+"th": "เล่นแอปเพลงหลายแอปพร้อมกันไม่ได้ จึงให้ใช้อีกแอปหนึ่งบนพีซีหรือเว็บ",
+"pt": "Não é possível tocar vários apps de música ao mesmo tempo, então use mais um no PC ou na web"
+},
+"음원은 Spotify·Apple Music": {
+"en": "Streaming on Spotify · Apple Music",
+"ja": "音源はSpotify・Apple Music",
+"zh": "音源请用 Spotify · Apple Music",
+"es": "Streaming en Spotify · Apple Music",
+"id": "Streaming di Spotify · Apple Music",
+"th": "สตรีมบน Spotify · Apple Music",
+"pt": "Streaming no Spotify · Apple Music"
+},
+"이용권 계정으로 로그인": {
+"en": "Log in with a subscription account",
+"ja": "有料プラン対象のアカウントでログイン",
+"zh": "使用会员账号登录",
+"es": "Inicia sesión con una cuenta con suscripción",
+"id": "Masuk dengan akun berlangganan",
+"th": "เข้าสู่ระบบด้วยบัญชีที่สมัครสมาชิก",
+"pt": "Faça login com uma conta de assinatura"
+},
+"자동 재생(∞)은 끄기": {
+"en": "Turn off autoplay (∞)",
+"ja": "自動再生(∞)はオフにする",
+"zh": "关闭自动播放(∞)",
+"es": "Desactiva la reproducción automática (∞)",
+"id": "Matikan putar otomatis (∞)",
+"th": "ปิดการเล่นอัตโนมัติ (∞)",
+"pt": "Desative a reprodução automática (∞)"
+},
+"재생목록 순서대로": {
+"en": "In playlist order",
+"ja": "再生リストの順番どおりに",
+"zh": "按播放列表顺序",
+"es": "En el orden de la lista de reproducción",
+"id": "Sesuai urutan daftar putar",
+"th": "เรียงตามลำดับในเพลย์ลิสต์",
+"pt": "Na ordem da playlist"
+},
+"재생목록을 바꾸거나 곡을 넘기기": {
+"en": "Changing the playlist or skipping tracks",
+"ja": "再生リストを変えたり、曲を飛ばしたりすること",
+"zh": "更换播放列表或切歌",
+"es": "Cambiar la lista de reproducción o saltar canciones",
+"id": "Mengganti daftar putar atau melewati lagu",
+"th": "เปลี่ยนเพลย์ลิสต์หรือข้ามเพลง",
+"pt": "Trocar a playlist ou pular faixas"
+},
+"조용히 들으려면 이어폰으로": {
+"en": "To listen quietly, use earphones",
+"ja": "静かに聴くならイヤホンで",
+"zh": "想安静地听，请使用耳机",
+"es": "Para escuchar en silencio, usa audífonos",
+"id": "Untuk mendengarkan dengan tenang, gunakan earphone",
+"th": "หากต้องการฟังอย่างเงียบ ๆ ให้ใช้หูฟัง",
+"pt": "Para ouvir em silêncio, use fones de ouvido"
+},
+"조회수와 함께 반응도 남기기": {
+"en": "Along with views, leave reactions too",
+"ja": "再生数と一緒に反応も残す",
+"zh": "在播放量之外，也请留下互动",
+"es": "Además de las visualizaciones, deja también tus reacciones",
+"id": "Selain views, tinggalkan reaksi juga",
+"th": "นอกจากยอดวิวแล้ว ฝากการตอบสนองไว้ด้วย",
+"pt": "Além das visualizações, deixe reações também"
+},
+"좋아요·댓글·공유": {
+"en": "Likes · Comments · Shares",
+"ja": "いいね・コメント・シェア",
+"zh": "点赞 · 评论 · 分享",
+"es": "Me gusta · Comentarios · Compartir",
+"id": "Suka · Komentar · Bagikan",
+"th": "กดไลก์ · คอมเมนต์ · แชร์",
+"pt": "Curtidas · Comentários · Compartilhamentos"
+},
+"중간에 넘기지 않기": {
+"en": "Don't skip in the middle",
+"ja": "途中でスキップしない",
+"zh": "不要中途切歌",
+"es": "No saltar a la mitad",
+"id": "Jangan lewati di tengah",
+"th": "อย่าข้ามเพลงตรงกลาง",
+"pt": "Não pular no meio"
+},
+"지니는 빌보드에도 반영": {
+"en": "Genie also counts toward Billboard",
+"ja": "Genieも ビルボードに反映",
+"zh": "Genie数据也计入Billboard",
+"es": "Genie también se refleja en Billboard",
+"id": "Genie juga dihitung untuk Billboard",
+"th": "Genie ก็นับรวมใน Billboard ด้วย",
+"pt": "Genie também conta para a Billboard"
+},
+"타이틀 1곡 + 다른 곡 2곡": {
+"en": "1 title track + 2 other songs",
+"ja": "タイトル曲1曲 + 他の曲2曲",
+"zh": "1首主打曲 + 其他2首歌",
+"es": "1 tema principal + 2 canciones más",
+"id": "1 lagu title + 2 lagu lain",
+"th": "เพลงไตเติล 1 เพลง + เพลงอื่น 2 เพลง",
+"pt": "1 faixa-título + 2 outras músicas"
+},
+"타이틀 사이에 2~3곡": {
+"en": "2–3 songs between the title tracks",
+"ja": "タイトル曲の間に2〜3曲",
+"zh": "主打曲之间穿插2~3首歌",
+"es": "2–3 canciones entre los temas principales",
+"id": "2–3 lagu di antara lagu title",
+"th": "2–3 เพลงระหว่างเพลงไตเติล",
+"pt": "2–3 músicas entre as faixas-título"
+},
+"타이틀곡에 모으기": {
+"en": "Focus on the title track",
+"ja": "タイトル曲に集中",
+"zh": "集中投给主打曲",
+"es": "Concentrarse en el tema principal",
+"id": "Fokus ke lagu title",
+"th": "รวมไปที่เพลงไตเติล",
+"pt": "Concentrar na faixa-título"
+},
+"투표 앱은 해외에서도 가입할 수 있고, 한국 전화번호가 없어도 되는 앱이 많아요": {
+"en": "Many voting apps let you sign up from overseas, and you don't need a Korean phone number",
+"ja": "投票アプリは海外からも登録でき、韓国の電話番号がなくても使えるアプリが多いです",
+"zh": "很多投票App可以在海外注册，而且不需要韩国手机号码",
+"es": "Muchas apps de votación permiten registrarse desde el extranjero y no requieren un número de teléfono coreano",
+"id": "Banyak aplikasi voting bisa didaftar dari luar negeri dan tidak perlu nomor telepon Korea",
+"th": "แอปโหวตหลายตัวสมัครจากต่างประเทศได้ และไม่จำเป็นต้องมีเบอร์โทรศัพท์เกาหลี",
+"pt": "Muitos apps de votação permitem cadastro do exterior e não exigem número de telefone coreano"
+},
+"투표부터": {
+"en": "Vote first",
+"ja": "まず投票から",
+"zh": "先从投票开始",
+"es": "Primero, votar",
+"id": "Mulai dari voting",
+"th": "เริ่มจากการโหวตก่อน",
+"pt": "Votar primeiro"
+},
+"팔로우하고 알림 켜기": {
+"en": "Follow and turn on notifications",
+"ja": "フォローして通知をオン",
+"zh": "关注并开启通知",
+"es": "Seguir y activar notificaciones",
+"id": "Ikuti dan aktifkan notifikasi",
+"th": "กดติดตามและเปิดการแจ้งเตือน",
+"pt": "Seguir e ativar notificações"
+},
+"폰에서 더 잘 돌리는 법": {
+"en": "How to run it better on your phone",
+"ja": "スマホでより快適に再生する方法",
+"zh": "在手机上更流畅播放的方法",
+"es": "Cómo reproducirlo mejor en el teléfono",
+"id": "Cara memutar lebih lancar di ponsel",
+"th": "วิธีเปิดให้ทำงานได้ดีขึ้นบนโทรศัพท์",
+"pt": "Como rodar melhor no celular"
+},
+"한 곡 반복 대신 1~2시간 재생목록으로": {
+"en": "Instead of repeating one song, play a 1–2 hour playlist",
+"ja": "1曲リピートではなく、1〜2時間のプレイリストで再生",
+"zh": "别单曲循环，改播放1~2小时的歌单",
+"es": "En lugar de repetir una canción, reproduce una lista de 1–2 horas",
+"id": "Daripada mengulang satu lagu, putar playlist 1–2 jam",
+"th": "แทนที่จะวนเพลงเดียว ให้เปิดเพลย์ลิสต์ 1–2 ชั่วโมง",
+"pt": "Em vez de repetir uma música, toque uma playlist de 1–2 horas"
 }
 }
