@@ -330,7 +330,7 @@
   .mn-res { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .mn-res > .ticket, .mn-res > .msg { grid-column: 1 / -1; } .mn-res > .msg:empty { display: none; }
   .mn-res > .share, .mn-res > .share.one { display: contents; }
   .mn .mn-res .map, .mn .mn-res .share #mnX, .mn .mn-res .pk-btn { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; margin: 0; padding: 12px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; word-break: keep-all; min-width: 0; }
-  .mn-res .map span, .mn-res #mnX span, .mn-res .pk-btn span { max-width: 100%; overflow-wrap: anywhere; }
+  .mn-res .map span, .mn-res #mnX span, .mn-res .pk-btn span { max-width: 100%; white-space: pre-line; overflow-wrap: anywhere; }
   .mn-res .map i, .mn-res #mnX i, .mn-res .pk-btn i { font-size: 24px; line-height: 1.1; }
   .mn .mn-res .pk-btn { border-color: var(--accent); background: var(--chip); color: var(--chip-fg); }
   html:not(:lang(ko)) .mn .mn-res :is(.map, #mnX, .pk-btn) { font-size: 12px; }

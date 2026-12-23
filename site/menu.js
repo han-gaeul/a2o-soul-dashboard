@@ -410,7 +410,7 @@
   document.querySelectorAll("[data-mn]").forEach((n) => { n.textContent = t(n.dataset.mn); });
   // RES_TILES_V1 12/23: 뽑은 뒤 버튼(근처·공유·추천)을 아이콘 칸으로 — '📤 공유하기'처럼 앞에 붙은 이모지를 떼어 위에 크게
   const icoText = (n, s, ico) => {
-    const m = /^([^\p{L}\p{N}]+?)\s+(.+)$/u.exec(s), i = document.createElement("i"), x = document.createElement("span");
+    const m = /^([^\p{L}\p{N}]+?)\s+(.+)$/su.exec(s), i = document.createElement("i"), x = document.createElement("span");
     i.setAttribute("aria-hidden", "true"); i.textContent = m ? m[1] : ico; x.textContent = m ? m[2] : s; n.replaceChildren(i, " ", x);
   };
   icoText($("mnX"), t("st_share"), "📤"); icoText($("pkBtn"), t("pk_btn"), "🙋");
