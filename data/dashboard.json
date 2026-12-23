@@ -6596,6 +6596,27 @@
   ],
   "site_news": [
    {
+    "body": "문식당 메뉴가 99개에서 209개로 늘었어요. 그림도 전부 크레용 손그림으로 바꿨어요",
+    "date": "2026-12-23",
+    "detail": [
+     [
+      "🍜 새로 들어온 메뉴",
+      "훠궈·써브웨이·연어 샐러드 등 110개를 더했어요. 마라탕·초밥은 이제 점심에도 나와요"
+     ],
+     [
+      "🥗 가볍게 고르기",
+      "골라서 뽑기 → 🥗 가볍게를 누르면 샐러드·포케 같은 가벼운 메뉴만 나와요"
+     ],
+     [
+      "⛄ 겨울 포장마차",
+      "첫 화면이 포장마차로 바뀌었어요. 사장님은 지찬이가 그린 눈사람이에요"
+     ]
+    ],
+    "go": "menu.html",
+    "image": "img/news/2026-12-23b.webp",
+    "title": "🍱 문식당 메뉴 209개, 전부 손그림으로"
+   },
+   {
     "body": "에투소 생일카페·광고·팬 이벤트를 응원 탭 한곳에서 보고, 나라·종류·멤버별로 고를 수 있어요",
     "date": "2026-12-23",
     "detail": [
@@ -22371,7 +22392,7 @@
    "url": "https://x.com/GAKU_Bar0904/status/2132800802347704354"
   },
   {
-   "end": "2026-12-31",
+   "end": "2027-01-06",
    "host": "@MOONLitNeverlan & Fans",
    "images": [
     "https://pbs.twimg.com/media/HZOmnU6bEAA3o1o.jpg"
@@ -22379,7 +22400,7 @@
    "kind": "광고",
    "member": "MOON",
    "open_end": "True",
-   "place": "서울 지하철 합정역",
+   "place": "합정역 1번 CM보드",
    "start": "2026-12-23",
    "title": "문 데뷔 한 달 축하 광고 · 합정역 CM보드 (빅크 투표 1위 보상 · 팬 제작 디자인)",
    "url": "https://x.com/MOONLitNeverlan/status/2131230006626205875"
@@ -24066,6 +24087,15 @@
    "th": "☕ สนับสนุนการดูแลเว็บ",
    "zh": "☕ 运营支持说明"
   },
+  "⛄ 겨울 포장마차": {
+   "en": "⛄ Winter food stall",
+   "es": "⛄ Puesto de invierno",
+   "id": "⛄ Kedai musim dingin",
+   "ja": "⛄ 冬の屋台",
+   "pt": "⛄ Barraca de inverno",
+   "th": "⛄ ร้านรถเข็นฤดูหนาว",
+   "zh": "⛄ 冬日小吃摊"
+  },
   "✨복주머니 들고 리액션 빵빵 터지는 리뷰요정은 누구?!✨": {
    "en": "✨Who's the review fairy holding a lucky pouch with explosive reactions?!✨",
    "es": "✨¿Quién es el hada de las reseñas con bolsa de la suerte y reacciones explosivas?!✨",
@@ -24302,6 +24332,15 @@
    "th": "ฟังจนจบเพลงโดยไม่ข้ามหรือเลื่อน ตั้งเสียงเกิน 50% (หรือใช้หูฟัง)",
    "vi": "Nghe hết mỗi bài, không bỏ qua hay tua, âm lượng trên 50% (hoặc dùng tai nghe)",
    "zh": "每首歌完整播放，不要跳过或拖动进度，音量 50% 以上（或戴耳机）"
+  },
+  "골라서 뽑기 → 🥗 가볍게를 누르면 샐러드·포케 같은 가벼운 메뉴만 나와요": {
+   "en": "Open the filters and tap 🥗 Light to draw only light dishes like salads and poke",
+   "es": "Abre los filtros y toca 🥗 para que salgan solo platos ligeros como ensaladas y poke",
+   "id": "Buka filter lalu ketuk 🥗 untuk hanya mengundi menu ringan seperti salad dan poke",
+   "ja": "条件を選んで → 🥗 を押すと、サラダやポケなど軽めのメニューだけが出ます",
+   "pt": "Abra os filtros e toque em 🥗 para sortear só pratos leves, como saladas e poke",
+   "th": "เปิดตัวกรองแล้วกด 🥗 จะสุ่มเฉพาะเมนูเบา ๆ เช่น สลัดและโปเก",
+   "zh": "打开筛选后点 🥗，只会抽到沙拉、夏威夷盖饭等清淡菜品"
   },
   "공동구매·대량구매": {
    "en": "Group & bulk orders",
@@ -25222,6 +25261,15 @@
    "pt": "Kits de torcida grátis de MOON · local do SBS Gayo Daejeon (após 13–14h · 1 por pessoa · seguir + 2 comprovantes)",
    "th": "แจกชุดเชียร์ MOON · หน้างาน SBS Gayo Daejeon (หลัง 13–14 น. · คนละ 1 ชุด ใครมาก่อนได้ก่อน · ฟอลโลว์ + หลักฐาน 2 อย่าง)",
    "zh": "MOON 应援套装无料 · SBS歌谣大战现场 (13~14点后 · 先到先得每人1份 · 关注+2项认证)"
+  },
+  "문식당 메뉴가 99개에서 209개로 늘었어요. 그림도 전부 크레용 손그림으로 바꿨어요": {
+   "en": "The menu grew from 99 to 209 dishes, and every picture is now a crayon drawing",
+   "es": "El menú pasó de 99 a 209 platos y todas las imágenes son ahora dibujos a crayón",
+   "id": "Menu bertambah dari 99 jadi 209, dan semua gambarnya kini bergaya krayon",
+   "ja": "メニューが99種から209種に増え、絵もすべてクレヨンの手描きになりました",
+   "pt": "O cardápio passou de 99 para 209 pratos, e todas as imagens agora são desenhos de giz de cera",
+   "th": "เมนูเพิ่มจาก 99 เป็น 209 และเปลี่ยนรูปทั้งหมดเป็นภาพวาดสีเทียน",
+   "zh": "菜单从99道增加到209道，图片也全部换成了蜡笔手绘"
   },
   "문자(유료): 생방송 중 DJ가 안내하는 번호로 — 예) SBS 파워FM #1077 · KBS 쿨FM #8910 · MBC FM4U #8000 · CBS 음악FM #9390 (단문 50원, 장문·사진 100원)": {
    "en": "Text (paid, Korean phones): to the number the DJ announces on air — e.g. SBS Power FM #1077 · KBS Cool FM #8910 · MBC FM4U #8000 · CBS Music FM #9390 (SMS ₩50, long/photo ₩100)",
@@ -27540,6 +27588,15 @@
    "th": "โอนผ่าน KakaoPay ในแชท · ไม่มีค่าธรรมเนียม",
    "zh": "在聊天室用 KakaoPay 转账 · 无手续费"
   },
+  "첫 화면이 포장마차로 바뀌었어요. 사장님은 지찬이가 그린 눈사람이에요": {
+   "en": "The first screen is now a food stall, run by the snowman MOON drew",
+   "es": "La primera pantalla es ahora un puesto de comida, y el dueño es el muñeco de nieve que dibujó MOON",
+   "id": "Layar pertama kini jadi kedai, dan pemiliknya boneka salju gambar MOON",
+   "ja": "最初の画面が屋台になりました。店長はMOONが描いた雪だるまです",
+   "pt": "A tela inicial virou uma barraca, e o dono é o boneco de neve desenhado pelo MOON",
+   "th": "หน้าแรกเปลี่ยนเป็นร้านรถเข็น เจ้าของร้านคือตุ๊กตาหิมะที่ MOON วาด",
+   "zh": "首页变成了小吃摊，老板是MOON画的雪人"
+  },
   "첫날 목표: Dancing in the Dark 10만 스트리밍 · SUPERSTAR EP 전체 20만": {
    "en": "Day 1 goals: 100K streams for Dancing in the Dark · 200K for the whole SUPERSTAR EP",
    "es": "Metas del día 1: 100K streams de Dancing in the Dark · 200K para todo el EP SUPERSTAR",
@@ -28439,6 +28496,15 @@
    "th": "Hanteo Music Awards",
    "zh": "Hanteo音乐颁奖典礼"
   },
+  "합정역 1번 CM보드": {
+   "en": "Hapjeong Station, CM board no. 1",
+   "es": "Estación Hapjeong, CM board n.º 1",
+   "id": "Stasiun Hapjeong, CM board no. 1",
+   "ja": "合井駅 1番CMボード",
+   "pt": "Estação Hapjeong, CM board nº 1",
+   "th": "สถานีฮับจอง จอ CM หมายเลข 1",
+   "zh": "合井站1号CM屏"
+  },
   "합정역 CM보드": {
    "en": "Hapjeong Station CM Board",
    "es": "Tablero CM de la estación Hapjeong",
@@ -28612,6 +28678,15 @@
    "th": "WHOSFAN",
    "zh": "WHOSFAN"
   },
+  "훠궈·써브웨이·연어 샐러드 등 110개를 더했어요. 마라탕·초밥은 이제 점심에도 나와요": {
+   "en": "110 more, including hot pot, Subway and salmon salad. Malatang and sushi now come up at lunch too",
+   "es": "110 más, como hot pot, Subway y ensalada de salmón. El malatang y el sushi ya salen también al mediodía",
+   "id": "110 menu baru, termasuk hot pot, Subway, dan salad salmon. Malatang dan sushi kini muncul juga saat makan siang",
+   "ja": "火鍋・サブウェイ・サーモンサラダなど110種を追加。マーラータンと寿司は昼にも出ます",
+   "pt": "Mais 110, como hot pot, Subway e salada de salmão. Malatang e sushi agora aparecem no almoço também",
+   "th": "เพิ่ม 110 เมนู เช่น หม้อไฟ Subway และสลัดแซลมอน หมาล่าทังและซูชิออกตอนมื้อเที่ยงด้วยแล้ว",
+   "zh": "新增火锅、赛百味、三文鱼沙拉等110道。麻辣烫和寿司现在午餐也会出现"
+  },
   "🃏 새 포토카드 알림": {
    "en": "🃏 New photocard alerts",
    "es": "🃏 Avisos de photocards nuevas",
@@ -28661,6 +28736,15 @@
    "th": "🌟 ผู้นำแห่งยุคใหม่! ใครคือไอคอนใหม่ของ K-POP? เปิดโหวตแล้ว!",
    "zh": "🌟 开启新时代的主角！K-POP的新偶像是谁？投票开启！"
   },
+  "🍜 새로 들어온 메뉴": {
+   "en": "🍜 New dishes",
+   "es": "🍜 Platos nuevos",
+   "id": "🍜 Menu baru",
+   "ja": "🍜 新しいメニュー",
+   "pt": "🍜 Pratos novos",
+   "th": "🍜 เมนูใหม่",
+   "zh": "🍜 新增菜品"
+  },
   "🍱 먹지찬 앱으로 추가": {
    "en": "🍱 Add the menu picker to your home screen",
    "es": "🍱 Añade el selector de menú a tu pantalla",
@@ -28670,6 +28754,15 @@
    "pt": "🍱 Adicione o seletor de menu à tela inicial",
    "th": "🍱 เพิ่มตัวเลือกเมนูไว้ที่หน้าจอหลัก",
    "zh": "🍱 把菜单机加到主屏幕"
+  },
+  "🍱 문식당 메뉴 209개, 전부 손그림으로": {
+   "en": "🍱 Moon Sikdang: 209 dishes, all hand-drawn",
+   "es": "🍱 Moon Sikdang: 209 platos, todos dibujados a mano",
+   "id": "🍱 Moon Sikdang: 209 menu, semuanya gambar tangan",
+   "ja": "🍱 ムン食堂：メニュー209種、すべて手描きに",
+   "pt": "🍱 Moon Sikdang: 209 pratos, todos desenhados à mão",
+   "th": "🍱 Moon Sikdang: 209 เมนู วาดมือทั้งหมด",
+   "zh": "🍱 MOON食堂：209道菜，全部手绘"
   },
   "🍱 오늘 뭐 먹지찬": {
    "en": "🍱 What should Jichan eat today",
@@ -28975,6 +29068,15 @@
    "pt": "🖼️ Marque seus photocards",
    "th": "🖼️ ติ๊กโฟโต้การ์ดของฉัน",
    "zh": "🖼️ 勾选我的小卡"
+  },
+  "🥗 가볍게 고르기": {
+   "en": "🥗 Light meals",
+   "es": "🥗 Comida ligera",
+   "id": "🥗 Menu ringan",
+   "ja": "🥗 軽めで選ぶ",
+   "pt": "🥗 Refeições leves",
+   "th": "🥗 เมนูเบา ๆ",
+   "zh": "🥗 清淡选择"
   },
   "🪞 나와 닮은 멤버 찾기": {
    "en": "🪞 Which member are you like?",
