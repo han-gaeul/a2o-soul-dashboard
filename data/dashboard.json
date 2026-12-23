@@ -22551,6 +22551,20 @@
    "url": "https://x.com/GAKU_Bar0904/status/2132800802347704354"
   },
   {
+   "country": "CN",
+   "credit": "@SouLite1012",
+   "end": "2027-03-31",
+   "host": "laLa_hs (샤오홍슈)",
+   "images": [],
+   "kind": "네컷",
+   "member": "HANSUNG",
+   "open_end": "True",
+   "place": "중국 전국 JUSTPOTO 오프라인 매장",
+   "start": "2026-12-23",
+   "title": "한성 크리스마스 네컷 프레임 · 중국 JUSTPOTO 전 매장 (프레임 번호 AB82988)",
+   "url": "https://x.com/SouLite1012/status/2135614438334173356"
+  },
+  {
    "design": "@MOONLitNeverlan & Fans",
    "end": "2027-01-06",
    "host": "@BIGCChoice (빅크)",
@@ -25019,6 +25033,15 @@
    "pt": "Adora neo soul (artista favorita: Erykah Badu)",
    "th": "ชอบนีโอโซล (ศิลปินคนโปรด: Erykah Badu)",
    "zh": "喜欢新灵魂乐（最爱歌手Erykah Badu）"
+  },
+  "네컷": {
+   "en": "Photo booth",
+   "es": "Fotomatón",
+   "id": "Photobooth",
+   "ja": "フォトブース",
+   "pt": "Cabine de fotos",
+   "th": "โฟโต้บูธ",
+   "zh": "四宫格"
   },
   "노래부터 들어 보기": {
    "en": "Start with the songs",
@@ -28472,6 +28495,15 @@
    "th": "เคยออกรายการเต้นในจีน",
    "zh": "参加中国舞蹈节目"
   },
+  "중국 전국 JUSTPOTO 오프라인 매장": {
+   "en": "All JUSTPOTO stores across China",
+   "es": "Todas las tiendas JUSTPOTO de China",
+   "id": "Semua toko JUSTPOTO di seluruh Tiongkok",
+   "ja": "中国全国のJUSTPOTO店舗",
+   "pt": "Todas as lojas JUSTPOTO da China",
+   "th": "ร้าน JUSTPOTO ทุกสาขาทั่วจีน",
+   "zh": "全国JUSTPOTO线下门店"
+  },
   "중국 허베이성 스자좡 위화구 젠화대로(동쪽) 완다광장 정류장": {
    "en": "Wanda Plaza bus stop, Jianhua St. (East), Yuhua District, Shijiazhuang, Hebei, China",
    "es": "Parada Wanda Plaza, Jianhua St. (este), distrito Yuhua, Shijiazhuang, China",
@@ -29750,6 +29782,15 @@
    "pt": "A aba Início mostra vídeos de um ano e um mês atrás; toque em ♡ num vídeo para guardá-lo em 'Vídeos salvos' na aba Vídeos",
    "th": "หน้าแรกจะแสดงวิดีโอเมื่อปีก่อนและเดือนก่อนในวันนี้ กด ♡ ที่วิดีโอเพื่อเก็บไว้ใน 'วิดีโอที่บันทึกไว้' ในแท็บวิดีโอ",
    "zh": "首页会显示一年前、一个月前今天的视频；点视频上的♡就会收进视频页的「收藏的视频」"
+  },
+  "한성 크리스마스 네컷 프레임 · 중국 JUSTPOTO 전 매장 (프레임 번호 AB82988)": {
+   "en": "HANSUNG Christmas photo booth frame · all JUSTPOTO stores in China (frame no. AB82988)",
+   "es": "Marco navideño de HANSUNG · todas las tiendas JUSTPOTO de China (n.º AB82988)",
+   "id": "Frame photobooth Natal HANSUNG · semua toko JUSTPOTO di Tiongkok (no. AB82988)",
+   "ja": "ハンソン クリスマスフォトフレーム · 中国JUSTPOTO全店 (フレーム番号 AB82988)",
+   "pt": "Moldura de Natal do HANSUNG · todas as lojas JUSTPOTO da China (nº AB82988)",
+   "th": "เฟรมโฟโต้บูธคริสต์มาสของ HANSUNG · JUSTPOTO ทุกสาขาในจีน (หมายเลข AB82988)",
+   "zh": "HANSUNG圣诞四宫格相框 · 全国JUSTPOTO门店 (编号 AB82988)"
   },
   "한터뮤직어워즈": {
    "en": "Hanteo Music Awards",
