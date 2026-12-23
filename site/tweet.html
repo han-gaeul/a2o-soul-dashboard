@@ -90,6 +90,13 @@
   .xhs-it img { width: 150px; border-radius: 10px; }
   .xhs-it pre { white-space: pre-wrap; font: inherit; font-size: 13px; margin: 6px 0; max-height: 160px; overflow: auto; background: var(--chip); padding: 8px; border-radius: 8px; }
   .xhs-it .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .su-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; align-items: start; }
+  .su-c { gap: 10px; min-width: 0; } .su-h { display: flex; align-items: baseline; gap: 8px; min-width: 0; } .su-h b { overflow: hidden; text-overflow: ellipsis; } .su-h a { margin-left: auto; font-size: 12px; white-space: nowrap; } .su-h span { white-space: nowrap; }
+  .su-p { display: flex; gap: 10px; background: var(--bg); border-radius: 10px; padding: 10px; } .su-p img { width: 84px; height: 112px; object-fit: cover; border-radius: 8px; flex: none; }
+  .su-t { white-space: pre-line; font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; max-height: 112px; overflow: auto; min-width: 0; flex: 1; }
+  .su-f { grid-template-columns: 34px minmax(0, 1fr) !important; } .su-f input, .su-f select { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 13px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
+  .su-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; } .su-b { display: flex; gap: 8px; } .su-b .go { flex: 1; }
+  .su-d { display: grid; gap: 4px; font-size: 13px; } .su-d[hidden] { display: none; } .su-d > div { display: flex; align-items: center; gap: 8px; }
   .vt-f { display: grid; grid-template-columns: 70px 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
   .vt-f input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; min-width: 0; }
   .vt-h { font-weight: 700; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -1245,31 +1252,62 @@
   api = "https://push.a2osoul-tracker.com";
   vapid = "BPszmnnzF5KS8DntczISNMfwY2etOSx_oX7L38hORWSCX_mfJE2MzKSKralQ_Y3NcK1osX-iEArij0qscPlj1YU";
   if ($("key").value) { $("login").hidden = true; msg("불러오는 중…"); load(); }
-  // SUPPORT_PUSH_V2 (12/22): 새로 찾은 생카·광고 글 — 최근 7일, '확인했어요'를 누른 글은 이 기기에서 숨김
+  // SUPPORT_ADD_V1 (12/23): 새로 찾은 생카·광고 글 — 미리 채워진 칸을 확인하고 '사이트에 넣기'를 누르면 끝 (10분 안에 반영). 넓은 화면은 칸을 옆으로 나눔
+  const SU_KIND = ["생일카페", "광고", "서포트", "나눔", "컵홀더", "네컷", "스트리밍 파티", "상영회", "기타"];
+  const SU_MEM = [["", "단체"], ["MOON", "문"], ["SORA", "소라"], ["SEOHA", "서하"], ["TEO", "테오"], ["GAKU", "가쿠"], ["JUNE", "준"], ["HANSUNG", "한성"], ["LUCIEN", "루시엔"], ["SEE-ONE", "시원"], ["ALURE", "알루어"], ["TAI", "타이"], ["SONO", "소노"], ["ZAI", "자이"], ["AYDEN", "에이든"], ["ZET", "제트"]];
+  const SU_CC = [["", "한국"], ["CN", "중국"], ["JP", "일본"], ["TH", "태국"], ["ID", "인도네시아"], ["TW", "대만"], ["HK", "홍콩"], ["VN", "베트남"], ["PH", "필리핀"], ["US", "미국"]];
   const supSeen = () => { try { return JSON.parse(store.get("sup_seen") || "[]"); } catch (_) { return []; } };
+  const supHide = (id) => store.set("sup_seen", JSON.stringify([...supSeen().filter((x) => x !== id), id].slice(-80)));
   let supTry = 0, supT = 0;
   const loadSup = async (jump) => {
-    const all = await fetch(`data/support_new.json?t=${Date.now()}`).then((r) => (r.ok ? r.json() : [])).catch(() => []);
-    const seen = supSeen(), box = $("support");
-    const xs = all.filter((x) => !seen.includes(x.id) && Date.now() - Date.parse(x.at) < 7 * 864e5);
-    box.hidden = !xs.length && !jump;
+    const [all, done] = await Promise.all([
+      fetch(`data/support_new.json?t=${Date.now()}`).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      $("key").value ? call("/tweet/support", { action: "list" }).then((j) => j.items || []).catch(() => []) : []]);
+    const seen = supSeen(), dn = new Set(done.map((x) => x.id)), box = $("support");
+    const xs = all.filter((x) => !seen.includes(x.id) && !dn.has(x.id) && Date.now() - Date.parse(x.at) < 7 * 864e5);
+    const oks = done.filter((x) => x.status === "ok" && Date.now() - x.at < 864e5);
+    box.hidden = !xs.length && !oks.length && !jump;
     const h = document.createElement("div"); h.className = "vt-h";
     h.innerHTML = `<h2>📍 새 생카·광고 글</h2><span class="badge">${xs.length}</span>`;
     const hint = document.createElement("p"); hint.className = "muted small"; hint.style.margin = "0";
-    hint.textContent = xs.length ? "사이트에 아직 없는 글이에요. 넣을 글이면 링크를 복사해 Claude에게 보내고, 아니면 확인했어요를 누르세요." : "새로 확인할 글이 없어요.";
-    box.replaceChildren(h, hint, ...xs.map((x) => {
-      const d = document.createElement("div"); d.className = "panel";
-      const t = document.createElement("b"); t.textContent = `@${x.author} · ${new Date(x.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}`;
-      const b = document.createElement("div"); b.style.cssText = "white-space:pre-line;font-size:14px;line-height:1.55;overflow-wrap:anywhere;max-height:220px;overflow:auto"; b.textContent = x.text;
-      const r = document.createElement("div"); r.className = "row";
-      const a = document.createElement("a"); a.className = "btn go"; a.textContent = "X에서 보기"; a.target = "_blank"; a.rel = "noopener"; a.style.textDecoration = "none";
-      if (/^https:\/\/x\.com\//.test(x.url || "")) a.href = x.url;
-      const c = document.createElement("button"); c.type = "button"; c.textContent = "링크 복사";
-      c.onclick = () => navigator.clipboard.writeText(x.url).then(() => { c.textContent = "복사했어요"; }).catch(() => {});
-      const k = document.createElement("button"); k.type = "button"; k.className = "ghost"; k.textContent = "확인했어요";
-      k.onclick = () => { store.set("sup_seen", JSON.stringify([...supSeen(), x.id].slice(-60))); loadSup(); };
-      r.append(a, c, k); d.append(t, b, r); return d;
+    hint.textContent = xs.length ? "맞는지 보고 '사이트에 넣기'를 누르면 10분쯤 뒤 팬 이벤트에 올라가요." : "새로 확인할 글이 없어요.";
+    const btn = (text, cls, fn) => Object.assign(document.createElement("button"), { type: "button", className: cls, textContent: text, onclick: fn });
+    const sel = (opts, v) => { const s = document.createElement("select"); opts.forEach(([a, b]) => s.append(new Option(b, a))); if (v && ![...s.options].some((o) => o.value === v)) s.append(new Option(v, v)); s.value = v || opts[0][0]; return s; };
+    const inp = (v, type = "text") => Object.assign(document.createElement("input"), { type, value: v || "" });
+    const grid = document.createElement("div"); grid.className = "su-g";
+    grid.append(...xs.map((x) => {
+      const f = x.fields || {}, url = String(x.url || ""), d = document.createElement("div"); d.className = "panel su-c";
+      const top = document.createElement("div"); top.className = "su-h";
+      const nm = document.createElement("b"); nm.textContent = `@${x.author}`;
+      const at = document.createElement("span"); at.className = "muted small"; at.textContent = new Date(x.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+      const a = document.createElement("a"); a.textContent = "X에서 보기 ↗"; a.target = "_blank"; a.rel = "noopener"; if (/^https:\/\/x\.com\//.test(url)) a.href = url;
+      top.append(nm, at, a);
+      const pv = document.createElement("div"); pv.className = "su-p";
+      if (/^https:\/\/pbs\.twimg\.com\//.test(x.img || "")) { const im = document.createElement("img"); im.src = x.img; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; im.onerror = () => im.remove(); pv.append(im); }
+      const tx = document.createElement("div"); tx.className = "su-t"; tx.textContent = x.text; pv.append(tx);
+      const F = { kind: sel(SU_KIND.map((k) => [k, k]), f.kind || "광고"), member: sel(SU_MEM, f.member), title: inp(f.title), start: inp(f.start, "date"), end: inp(f.end || f.start, "date"), place: inp(f.place), country: sel(SU_CC, f.country) };
+      F.start.onchange = () => { if (!F.end.value || F.end.value < F.start.value) F.end.value = F.start.value; };
+      const two = (p, q) => { const w = document.createElement("div"); w.className = "su-2"; w.append(p, q); return w; };
+      const fm = document.createElement("div"); fm.className = "vt-f su-f";
+      [["종류", two(F.kind, F.member)], ["제목", F.title], ["기간", two(F.start, F.end)], ["장소", F.place], ["나라", F.country]].forEach(([l, e]) => { const s = document.createElement("span"); s.textContent = l; fm.append(s, e); });
+      const er = document.createElement("p"); er.className = "err small"; er.style.margin = "0"; er.hidden = true;
+      const r = document.createElement("div"); r.className = "su-b";
+      const act = async (action) => {
+        r.querySelectorAll("button").forEach((b) => { b.disabled = true; }); er.hidden = true;
+        try {
+          await call("/tweet/support", { action, id: x.id, fields: { ...Object.fromEntries(Object.entries(F).map(([k, e]) => [k, e.value.trim()])), host: `@${x.author}`, url: `https://x.com/${x.author}/status/${x.id}` } });
+          supHide(x.id); loadSup();
+        } catch (e) {
+          if (action === "no" && /^404$/.test(e.message)) { supHide(x.id); loadSup(); return; }
+          er.textContent = /^404$|not found/i.test(e.message) ? "워커를 새로 배포하면 쓸 수 있어요" : e.message; er.hidden = false; r.querySelectorAll("button").forEach((b) => { b.disabled = false; });
+        }
+      };
+      r.append(btn("안 넣기", "ghost", () => act("no")), btn("✅ 사이트에 넣기", "go", () => act("ok")));
+      d.append(top, pv, fm, er, r); return d;
     }));
+    const dl = document.createElement("div"); dl.className = "su-d"; dl.hidden = !oks.length;
+    dl.append(...oks.map((x) => { const s = document.createElement("div"), t = document.createElement("span"); t.textContent = `✅ ${x.title}`; s.append(t, btn("되돌리기", "ghost", async (e) => { e.target.disabled = true; try { await call("/tweet/support", { action: "del", id: x.id }); store.set("sup_seen", JSON.stringify(supSeen().filter((y) => y !== x.id))); loadSup(); } catch (er) { e.target.disabled = false; msg(er.message, true); } })); return s; }));
+    box.replaceChildren(h, hint, grid, dl);
     if (jump) { document.querySelector('#vtabs [data-v="draft"]')?.click(); box.scrollIntoView({ block: "start" }); }
     // 알림이 페이지보다 먼저 온 경우: 3분 동안 20초마다 다시 찾아봄
     if (jump) supTry = 9;
