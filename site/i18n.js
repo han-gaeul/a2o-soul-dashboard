@@ -1726,3 +1726,8 @@ window.shareIcons = (root) => {
   const V = {"ko": {"sup_f_cc": "나라", "sup_f_kind": "종류", "sup_on": "진행 중"}, "en": {"sup_f_cc": "Country", "sup_f_kind": "Type", "sup_on": "On now"}, "ja": {"sup_f_cc": "国", "sup_f_kind": "種類", "sup_on": "開催中"}, "zh": {"sup_f_cc": "国家", "sup_f_kind": "类型", "sup_on": "进行中"}, "es": {"sup_f_cc": "País", "sup_f_kind": "Tipo", "sup_on": "En curso"}, "id": {"sup_f_cc": "Negara", "sup_f_kind": "Jenis", "sup_on": "Berlangsung"}, "th": {"sup_f_cc": "ประเทศ", "sup_f_kind": "ประเภท", "sup_on": "กำลังจัด"}, "pt": {"sup_f_cc": "País", "sup_f_kind": "Tipo", "sup_on": "Em andamento"}, "fil": {"sup_f_cc": "Bansa", "sup_f_kind": "Uri", "sup_on": "Ongoing"}, "vi": {"sup_f_cc": "Quốc gia", "sup_f_kind": "Loại", "sup_on": "Đang diễn ra"}};
   for (const [l, v] of Object.entries(V)) if (window.I18N[l]) Object.assign(window.I18N[l], v);
 })();
+// MENU_PLUS_V1 (12/23): 문식당 '가볍게' 고르기
+(() => {
+  const V = {"ko": "🥗 가볍게", "en": "🥗 Light", "ja": "🥗 ヘルシー", "zh": "🥗 轻食", "es": "🥗 Ligero", "id": "🥗 Ringan", "th": "🥗 เบาๆ", "pt": "🥗 Leve", "fil": "🥗 Magaan", "vi": "🥗 Nhẹ bụng"};
+  for (const [l, v] of Object.entries(V)) if (window.I18N[l]) window.I18N[l].mn_cat_t_light = v;
+})();
