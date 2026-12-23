@@ -2071,4 +2071,24 @@ dialog.login-pick .linkbtn { margin-top: 4px; }
 .vg-exp { display: flex; flex-wrap: wrap; gap: 6px; } .vg-exp span { font-size: 13px; background: var(--chip); border-radius: 999px; padding: 6px 12px; } .vg-exp b { margin-left: 6px; color: #c2255c; }
 .vg-card > .vg-tip { margin: 14px 0 0; font-size: 13px; background: #fff7d6; color: #4a3b00; border-radius: 12px; padding: 10px 12px; }
 @media (prefers-color-scheme: dark) { .vg-card > .vg-tip { background: #3a2f0b; color: #ffe7a3; } .vg-exp b { color: #ff9db8; } }
-@media (min-width: 900px) { .vg-apps { flex-wrap: wrap; } .vg-card { max-width: 640px; } }
+/* GUIDE_V3 (12/23): 스밍·투표 가이드 한 칸 + 넓은 화면은 옆으로 나눠서 꽉 채우기 */
+.gt-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-bottom: 14px; }
+.gt-tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.gt-tabs button.on { background: var(--accent); border-color: var(--accent); color: #fff; } .gt-tabs i { font-style: normal; font-size: 20px; }
+.gt-groups { display: grid; gap: 12px; }
+.gt-box { border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.gt-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; } .gt-h b { font-size: 15px; } .gt-h a { font-size: 12px; color: var(--muted); }
+.gt-list { display: grid; gap: 8px; }
+.gt-list > div { display: flex; gap: 10px; align-items: center; background: var(--chip); border-radius: 12px; padding: 10px 12px; }
+.gt-list i { font-style: normal; font-size: 24px; width: 30px; text-align: center; flex: none; } .gt-list span { min-width: 0; display: flex; flex-direction: column; gap: 1px; } .gt-list b { font-size: 14px; } .gt-list small { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+:lang(ko) .gt-list { word-break: keep-all; }
+.gt-goal { display: grid; gap: 4px; margin-bottom: 12px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(120deg, #6c4cf5, #9a4be8); color: #fff; text-decoration: none; } .gt-goal span { font-size: 14px; } .gt-goal i { height: 6px; border-radius: 6px; background: rgba(255,255,255,.3); overflow: hidden; margin-top: 4px; } .gt-goal u { display: block; height: 100%; background: #fff; border-radius: 6px; }
+img.vt-lg { object-fit: cover; background: #fff; }
+@media (min-width: 900px) {
+  .gt-tabs button { flex-direction: row; justify-content: center; font-size: 15px; }
+  .gt-groups:not(.one) { grid-template-columns: 1fr 1fr; } .gt-groups.one .gt-list { grid-template-columns: repeat(3, 1fr); }
+  .vg-wrap { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .vg-wrap[hidden] { display: none; }
+  .vg-apps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; overflow: visible; } .vg-apps button { border-radius: 12px; padding: 9px 10px; min-width: 0; }
+  .vg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+}
