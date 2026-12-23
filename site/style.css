@@ -1589,7 +1589,7 @@ button.pc { min-width: 0; }
 
 /* 응원 탭 투표: 한 줄 목록 */
 #votes.vt-grid { display: flex; flex-direction: column; gap: 0; }
-.vr { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: start; padding: 10px 2px; border-top: 1px solid var(--line); }
+.vr { display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; align-items: start; padding: 10px 2px; border-top: 1px solid var(--line); }
 .vt-group + .vr { border-top: 0; }
 .vr .vt-lg { width: 26px; height: 26px; margin-top: 1px; }
 .vr-body { min-width: 0; }
@@ -2092,3 +2092,4 @@ img.vt-lg { object-fit: cover; background: #fff; }
   .vg-apps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; overflow: visible; } .vg-apps button { border-radius: 12px; padding: 9px 10px; min-width: 0; }
   .vg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 }
+.vr .vt-lg { width: 32px; height: 32px; border-radius: 8px; } .vg-apps .vt-lg { width: 26px; height: 26px; border-radius: 7px; } .vg-h .vt-lg { width: 44px; height: 44px; border-radius: 11px; }

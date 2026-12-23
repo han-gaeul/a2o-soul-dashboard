@@ -977,7 +977,7 @@ if ("serviceWorker" in navigator) {
     return `https://www.google.com/search?q=${encodeURIComponent(`${name} app`)}`;
   };
   // 투표 타일: 앱 로고(글자)·제목·남은 시간 크게·진행 막대 — 한눈에(간단히)·응원 탭(설명까지)
-  const APP_COLORS = { "하이어": "#ff2d78", "빅크": "#16161d", "유픽": "#6c4cf5", "뮤니버스": "#0ea5e9", "케이탑스타": "#f59e0b", "마이원픽": "#10b981", "아이돌챔프": "#e11d48", "엠넷플러스": "#111827" };
+  const APP_COLORS = { "스타바이브": "#ff4f87", "하이어": "#ff2d78", "빅크": "#16161d", "유픽": "#6c4cf5", "뮤니버스": "#0ea5e9", "케이탑스타": "#f59e0b", "마이원픽": "#10b981", "아이돌챔프": "#e11d48", "엠넷플러스": "#111827" };
   const appColor = (app) => {
     const k = Object.keys(APP_COLORS).find((x) => String(app).includes(x));
     if (k) return APP_COLORS[k];
