@@ -110,35 +110,6 @@ supports:
     host: "@GAKU_Bar0904"
     url: https://x.com/GAKU_Bar0904/status/2132800802347704354
     image: https://pbs.twimg.com/media/HZk6-4RasAAIakm.jpg
-  - kind: 나눔
-    member: SORA
-    title: "소라 우치와·포토프롭 나눔 · 2명 추첨 (팔로우+RT · 12/25 발표 · 국내 주소만, 배송비 본인 부담)"
-    start: 2026-12-19
-    end: 2026-12-25
-    place: 온라인
-    host: "@soracchi_i"
-    url: https://x.com/soracchi_i/status/2134318701143040451
-    image: https://pbs.twimg.com/media/HZ6bK8ja0AEuoif.jpg
-  - kind: 나눔
-    member: ZAI
-    title: "자이 생일 굿즈 나눔 · A6 글리터 스티커+엽서, 퀴즈 정답자 모찌 브로치 (12/24 22:00 KST 신청 폼 오픈)"
-    start: 2026-12-24
-    end: 2026-12-24
-    place: 온라인 (공지 글의 신청 폼)
-    host: "@zasoul_04"
-    url: https://x.com/zasoul_04/status/2135288240961990856
-    image: https://pbs.twimg.com/media/HaIRDoXaUAAvrWy.jpg
-    country: TH
-  - kind: 나눔
-    member: ZAI
-    title: "자이 생일 굿즈 나눔 · 스티커·미니 프레임 카드·키링 각 25개 (12/25 21:00 KST 신청 폼 오픈 · 배송비 40바트)"
-    start: 2026-12-25
-    end: 2026-12-25
-    place: 온라인 (공지 글 아래에 신청 폼)
-    host: "@heyyhoneymoon"
-    url: https://x.com/heyyhoneymoon/status/2135352242685575326
-    image: https://pbs.twimg.com/media/HaJGffdaAAAbSYH.jpg
-    country: TH
   - kind: 광고
     member: TAI
     title: "타이 연말 서포트 · 고향 후허하오터 쇼핑몰 LED 『REWIND』 Part 3 (현지 10:00~20:00)"

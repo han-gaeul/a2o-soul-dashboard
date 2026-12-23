@@ -828,8 +828,17 @@ SUPPORT_VOTE = re.compile(r"투표(?!\s*(?:내역|인증))|\bvot(?:e|es|ing)\b|�
 SUPPORT_VOTE_OK = {"bigcchoice", "thekpop", "picnic_kr", "idolchamp_twt", "starplay_kr"}
 
 
+# 개인 굿즈 나눔(온라인 추첨·신청 폼)·나눔용 굿즈 제작 광고 — 안 모음. 생카·광고·공연 현장 글에 나눔 얘기가 같이 있는 건 그대로 (NO_GIVEAWAY_V1 12/23)
+GIVEAWAY = re.compile(r"give\s?away|나눔|แจก|無料配布|无料", re.I)
+GIVEAWAY_OK = re.compile(r"현장|생일\s?카페|생카|카페|caf[eé]|coffee|咖啡|カフェ|광고|전광판|\bLED\b|billboard|現地|现场", re.I)
+
+
 def not_support(author, text):
-    """생카·광고 글이 아니라 투표 독려 글이면 True (트윗 초안 페이지 '새 생카·광고 글'·알림에서 뺌)."""
+    """생카·광고 글이 아니라 투표 독려·개인 나눔 글이면 True (트윗 초안 페이지 '새 생카·광고 글'·알림에서 뺌)."""
+    import unicodedata
+    n_ = unicodedata.normalize("NFKC", re.sub(r"https?://\S+", "", text or ""))  # 𝓖iveaway 같은 꾸밈 글자도
+    if GIVEAWAY.search(n_) and not GIVEAWAY_OK.search(n_):
+        return True
     return (author or "").lower() not in SUPPORT_VOTE_OK and bool(SUPPORT_VOTE.search(re.sub(r"https?://\S+", "", text or "")))
 
 
@@ -2170,12 +2179,13 @@ def collect(cfg, rescan=False):
             # SUPPORT_SEARCH_V2 (12/21): 해외(중국·일본·동남아) 생카·광고도 — 중국어·일본어·영어 키워드 추가
             # SUPPORT_SEARCH_V4 (12/21): 거리 포스터 서포트(인니 블록M 등)도 — poster·포스터·海报·ポスター
             # SUPPORT_SEARCH_V3 (12/21): 투표앱 리워드 광고(빅크 초이스 CM보드·OOH 등)도 — 광고·리워드·OOH·CM보드 추가
-            # SUPPORT_SEARCH_V5 (12/23): 응원 키트·나눔·가로등 배너·깃발·응원 트럭도 (가요대전 서포트를 여럿 놓침). 새 단어로 늘어나는 글은 하루 2개쯤(12/16~23 실측 15개) — X 검색어는 512자까지
+            # SUPPORT_SEARCH_V6 (12/23): 개인 굿즈 나눔은 안 모음 (운영자 결정) — 나눔·giveaway·แจก 단어 뺌
+            # SUPPORT_SEARCH_V5 (12/23): 응원 키트·가로등 배너·깃발·응원 트럭도 (가요대전 서포트를 여럿 놓침). 새 단어로 늘어나는 글은 하루 2개쯤(12/16~23 실측 15개) — X 검색어는 512자까지
             q_ = ("(A2OSOUL OR A2O_SOUL OR 에이투오소울 OR 에투소) "
                   "(전광판 OR 지하철 OR 생일카페 OR 생카 OR 컵홀더 OR LED OR subway OR \"birthday cafe\" OR cupholder "
                   "OR billboard OR 生咖 OR 生日咖啡 OR 大屏 OR 地铁 OR 灯箱 OR 誕生日カフェ OR センイルカフェ OR 広告 "
                   "OR 광고 OR 리워드 OR OOH OR CM보드 OR poster OR 포스터 OR 海报 OR ポスター "
-                  "OR 나눔 OR giveaway OR 키트 OR \"cheering kit\" OR 배너 OR 가로기 OR 깃발 OR 트럭 OR 응원차 OR truck OR 应援 OR 看板 OR แจก OR ป้าย) "
+                  "OR 키트 OR \"cheering kit\" OR 배너 OR 가로기 OR 깃발 OR 트럭 OR 응원차 OR truck OR 应援 OR 看板 OR ป้าย) "
                   "(has:images OR from:BIGCChoice OR from:THEKPOP OR from:picnic_kr OR from:idolchamp_twt OR from:STARPLAY_kr) "
                   "-is:retweet -is:reply")  # 투표앱 공지는 사진 없이 올라오기도 해서 앱 계정은 사진 없어도
             try:
