@@ -835,5 +835,212 @@
 "id": "Untuk memberikan 10 suara setiap hari selama 5 hari (Senin–Jumat), kamu butuh 1.500 fan point",
 "th": "หากต้องการโหวตวันละ 10 ครั้งเป็นเวลา 5 วัน (จันทร์–ศุกร์) คุณต้องมี 1,500 แต้มแฟน",
 "pt": "Para votar 10 vezes por dia durante 5 dias (seg–sex), você precisa de 1.500 pontos de fã"
+},
+"위클리 핔차트 · 생일 투표 · 이미지 투표": {
+"en": "Weekly Pick Chart · Birthday Vote · Image Vote",
+"ja": "ウィークリーピックチャート · 誕生日投票 · イメージ投票",
+"zh": "每周精选榜 · 生日投票 · 形象投票",
+"es": "Gráfico semanal de selección · Votación de cumpleaños · Votación de imagen",
+"id": "Chart Pilihan Mingguan · Voting Ulang Tahun · Voting Gambar",
+"th": "ชาร์ตพิคประจำสัปดาห์ · โหวตวันเกิด · โหวตภาพ",
+"pt": "Gráfico Semanal de Picks · Votação de Aniversário · Votação de Imagem"
+},
+"음악중심 · SHOW K-POP": {
+"en": "Music Core · SHOW K-POP",
+"ja": "ミュージックコア · SHOW K-POP",
+"zh": "Music Core · SHOW K-POP",
+"es": "Music Core · SHOW K-POP",
+"id": "Music Core · SHOW K-POP",
+"th": "Music Core · SHOW K-POP",
+"pt": "Music Core · SHOW K-POP"
+},
+"이달의 픽 · 테마 투표": {
+"en": "Pick of the Month · Theme Vote",
+"ja": "今月のピック · テーマ投票",
+"zh": "月度精选 · 主题投票",
+"es": "Selección del mes · Votación temática",
+"id": "Pilihan Bulan Ini · Voting Tema",
+"th": "พิคประจำเดือน · โหวตธีม",
+"pt": "Destaque do Mês · Votação Temática"
+},
+"인기가요 사전투표": {
+"en": "Inkigayo Advance Voting",
+"ja": "人気歌謡 事前投票",
+"zh": "Inkigayo 提前投票",
+"es": "Votación anticipada de Inkigayo",
+"id": "Voting Awal Inkigayo",
+"th": "โหวตล่วงหน้า Inkigayo",
+"pt": "Votação Antecipada do Inkigayo"
+},
+"인기가요 생방송 · 핫스테이지 · 엔딩요정": {
+"en": "Inkigayo Live · Hot Stage · Ending Fairy",
+"ja": "人気歌謡 生放送 · ホットステージ · エンディングフェアリー",
+"zh": "Inkigayo 现场直播 · 热门舞台 · 结束仙女",
+"es": "Inkigayo en vivo · Hot Stage · Ending Fairy",
+"id": "Inkigayo Live · Hot Stage · Ending Fairy",
+"th": "Inkigayo สด · Hot Stage · Ending Fairy",
+"pt": "Inkigayo ao Vivo · Hot Stage · Ending Fairy"
+},
+"출석 · 미션": {
+"en": "Attendance · Missions",
+"ja": "出席 · ミッション",
+"zh": "签到 · 任务",
+"es": "Asistencia · Misiones",
+"id": "Absensi · Misi",
+"th": "เช็คอิน · ภารกิจ",
+"pt": "Presença · Missões"
+},
+"출석 체크": {
+"en": "Check In",
+"ja": "出席チェック",
+"zh": "签到",
+"es": "Registrar asistencia",
+"id": "Cek Absensi",
+"th": "เช็คอิน",
+"pt": "Check-in"
+},
+"출석 체크만 하면 돼요 (7일 연속이면 7일째 스타 200개)": {
+"en": "Just check in to get it done (7 days in a row gives 200 stars on day 7)",
+"ja": "出席チェックするだけでOK（7日連続なら7日目にスター200個）",
+"zh": "只需签到即可（连续7天，第7天可获得200颗星星）",
+"es": "Solo regístrate para completarlo (7 días seguidos = 200 estrellas el día 7)",
+"id": "Cukup cek absensi saja (7 hari berturut-turut = 200 bintang di hari ke-7)",
+"th": "แค่เช็คอินก็พอ (ต่อเนื่อง 7 วัน รับ 200 ดาวในวันที่ 7)",
+"pt": "Basta fazer o check-in (7 dias seguidos = 200 estrelas no 7º dia)"
+},
+"출석 하루 무료 루미 100개": {
+"en": "Check in for a day to get 100 free Lumi",
+"ja": "1日出席で無料ルミ100個",
+"zh": "签到一天即可获得100免费Lumi",
+"es": "Asiste un día y obtén 100 Lumi gratis",
+"id": "Absen sehari dapat 100 Lumi gratis",
+"th": "เช็คอินหนึ่งวันรับ Lumi ฟรี 100 ชิ้น",
+"pt": "Faça check-in por um dia e ganhe 100 Lumi grátis"
+},
+"출석 하루 팬포인트 10개": {
+"en": "Check in for a day to get 10 fan points",
+"ja": "1日出席でファンポイント10pt",
+"zh": "签到一天可获得10个粉丝积分",
+"es": "Asiste un día y obtén 10 puntos de fan",
+"id": "Absen sehari dapat 10 poin fan",
+"th": "เช็คอินหนึ่งวันรับ 10 แฟนพอยท์",
+"pt": "Faça check-in por um dia e ganhe 10 pontos de fã"
+},
+"출석 하루 프리젬 20개": {
+"en": "Daily attendance: 20 Freejem",
+"ja": "毎日出席 プリジェム 20個",
+"zh": "每日签到 免费宝石 20个",
+"es": "Asistencia diaria: 20 Freejem",
+"id": "Absensi harian: 20 Freejem",
+"th": "เช็กอินรายวัน: Freejem 20 ชิ้น",
+"pt": "Presença diária: 20 Freejem"
+},
+"출석 하루 하트 10개 (7일·15일·한 달 채우면 보너스)": {
+"en": "Daily attendance: 10 hearts (bonus when you reach 7 days, 15 days, or a full month)",
+"ja": "毎日出席 ハート 10個（7日・15日・1か月達成でボーナス）",
+"zh": "每日签到 心心 10个（累计7天、15天或满一个月可获得奖励）",
+"es": "Asistencia diaria: 10 corazones (bonificación al completar 7 días, 15 días o un mes)",
+"id": "Absensi harian: 10 hati (bonus saat mencapai 7 hari, 15 hari, atau sebulan penuh)",
+"th": "เช็กอินรายวัน: หัวใจ 10 ดวง (รับโบนัสเมื่อครบ 7 วัน, 15 วัน หรือ 1 เดือน)",
+"pt": "Presença diária: 10 corações (bônus ao completar 7 dias, 15 dias ou um mês)"
+},
+"출석·광고·룰렛 하트 30일, 미션 하트 60일": {
+"en": "Attendance, ads, roulette hearts: 30 days; mission hearts: 60 days",
+"ja": "出席・広告・ルーレットのハート 30日、ミッションのハート 60日",
+"zh": "签到、广告、转盘心心：30天；任务心心：60天",
+"es": "Corazones de asistencia, anuncios y ruleta: 30 días; corazones de misiones: 60 días",
+"id": "Hati absensi, iklan, dan roulette: 30 hari; hati misi: 60 hari",
+"th": "หัวใจจากการเช็กอิน โฆษณา และวงล้อ: 30 วัน; หัวใจจากภารกิจ: 60 วัน",
+"pt": "Corações de presença, anúncios e roleta: 30 dias; corações de missões: 60 dias"
+},
+"퀘스트 (한 달 50번 채우면 블루잼 1,000개)": {
+"en": "Quests (complete 50 in a month to get 1,000 Blue Jam)",
+"ja": "クエスト（1か月に50回達成で ブルージャム 1,000個）",
+"zh": "任务（一个月完成50次可获得蓝色果酱 1,000个）",
+"es": "Misiones (completa 50 en un mes para obtener 1.000 Blue Jam)",
+"id": "Quest (selesaikan 50 dalam sebulan untuk mendapat 1.000 Blue Jam)",
+"th": "ภารกิจ (ทำให้ครบ 50 ครั้งในหนึ่งเดือนเพื่อรับ Blue Jam 1,000 ชิ้น)",
+"pt": "Missões (complete 50 em um mês para ganhar 1.000 Blue Jam)"
+},
+"퀴즈 · 미션": {
+"en": "Quiz · Missions",
+"ja": "クイズ · ミッション",
+"zh": "问答 · 任务",
+"es": "Quiz · Misiones",
+"id": "Kuis · Misi",
+"th": "ควิซ · ภารกิจ",
+"pt": "Quiz · Missões"
+},
+"타임 챔심은 그달 말일, 루비 챔심은 90일": {
+"en": "Time Champ Sim expires at the end of the month; Ruby Champ Sim lasts 90 days",
+"ja": "タイムチャムシムは当月末まで、ルビーチャムシムは90日間有効",
+"zh": "时间型 Champ Sim 当月月底到期，红宝石 Champ Sim 有效期90天",
+"es": "Los Time Champ Sim vencen a fin de mes; los Ruby Champ Sim duran 90 días",
+"id": "Time Champ Sim berakhir di akhir bulan; Ruby Champ Sim berlaku 90 hari",
+"th": "Time Champ Sim หมดอายุเมื่อสิ้นเดือน; Ruby Champ Sim มีอายุ 90 วัน",
+"pt": "Time Champ Sim expira no fim do mês; Ruby Champ Sim vale por 90 dias"
+},
+"타임 챔심은 월말에 사라지니 먼저 쓰고, 루비 챔심은 사전투표 때 모아서": {
+"en": "Time Champ Sim disappears at month-end, so use it first; save Ruby Champ Sim for pre-voting",
+"ja": "タイムチャムシムは月末に消えるので先に使い、ルビーチャムシムは事前投票のためにためておこう",
+"zh": "时间型 Champ Sim 月底会消失，请先使用；红宝石 Champ Sim 留到预投票时一起用",
+"es": "Los Time Champ Sim desaparecen a fin de mes, así que úsalos primero; guarda los Ruby Champ Sim para la prevotación anticipada",
+"id": "Time Champ Sim akan hilang di akhir bulan, jadi gunakan lebih dulu; kumpulkan Ruby Champ Sim untuk pra-voting",
+"th": "Time Champ Sim จะหายไปเมื่อสิ้นเดือน ให้ใช้ก่อน; เก็บ Ruby Champ Sim ไว้โหวตล่วงหน้า",
+"pt": "Time Champ Sim some no fim do mês, então use primeiro; guarde os Ruby Champ Sim para a pré-votação"
+},
+"테마 투표 1표 = 로열젬 1개 또는 프리젬 20개 · 더쇼 사전투표 1표 = 로열젬 20개 또는 프리젬 400개": {
+"en": "Theme vote: 1 vote = 1 Royal Jem or 20 Freejem · THE SHOW pre-vote: 1 vote = 20 Royal Jem or 400 Freejem",
+"ja": "テーマ投票 1票 = ロイヤルジェム1個またはプリジェム20個 · THE SHOW 事前投票 1票 = ロイヤルジェム20個またはプリジェム400個",
+"zh": "主题投票 1票 = 1个皇家宝石或20个免费宝石 · THE SHOW 预投票 1票 = 20个皇家宝石或400个免费宝石",
+"es": "Votación temática: 1 voto = 1 Royal Jem o 20 Freejem · Prevotación de THE SHOW: 1 voto = 20 Royal Jem o 400 Freejem",
+"id": "Voting tema: 1 suara = 1 Royal Jem atau 20 Freejem · Pra-voting THE SHOW: 1 suara = 20 Royal Jem atau 400 Freejem",
+"th": "โหวตธีม: 1 โหวต = Royal Jem 1 ชิ้น หรือ Freejem 20 ชิ้น · โหวตล่วงหน้า THE SHOW: 1 โหวต = Royal Jem 20 ชิ้น หรือ Freejem 400 ชิ้น",
+"pt": "Votação temática: 1 voto = 1 Royal Jem ou 20 Freejem · Pré-votação do THE SHOW: 1 voto = 20 Royal Jem ou 400 Freejem"
+},
+"투표권 1장 = 루비 챔심 1개 또는 타임 챔심 5개 · 투표 수 제한 없음": {
+"en": "Vote ticket: 1 ticket = 1 Ruby Champ Sim or 5 Time Champ Sim · No limit on votes",
+"ja": "投票券1枚 = ルビーチャムシム1個またはタイムチャムシム5個 · 投票数に制限なし",
+"zh": "投票券1张 = 1个红宝石 Champ Sim 或 5个时间型 Champ Sim · 投票数不限",
+"es": "1 boleto de voto = 1 Ruby Champ Sim o 5 Time Champ Sim · Sin límite de votos",
+"id": "1 tiket voting = 1 Ruby Champ Sim atau 5 Time Champ Sim · Jumlah voting tidak terbatas",
+"th": "บัตรโหวต 1 ใบ = Ruby Champ Sim 1 ชิ้น หรือ Time Champ Sim 5 ชิ้น · จำนวนโหวตไม่จำกัด",
+"pt": "1 ingresso de voto = 1 Ruby Champ Sim ou 5 Time Champ Sim · Sem limite de votos"
+},
+"틴(TIN) 앱에 같은 계정으로 로그인하면 광고 20개 더": {
+"en": "Log in to the TIN app with the same account to get 20 more ads",
+"ja": "TIN アプリに同じアカウントでログインすると広告が20回追加",
+"zh": "在 TIN 应用上用同一账号登录，可再获得20次广告",
+"es": "Inicia sesión en la app TIN con la misma cuenta para obtener 20 anuncios más",
+"id": "Login ke aplikasi TIN dengan akun yang sama untuk mendapat 20 iklan tambahan",
+"th": "ล็อกอินแอป TIN ด้วยบัญชีเดียวกันเพื่อรับโฆษณาเพิ่ม 20 ครั้ง",
+"pt": "Faça login no app TIN com a mesma conta para ganhar mais 20 anúncios"
+},
+"팬포인트 180일": {
+"en": "Fan Point 180 days",
+"ja": "ファンポイント 180日",
+"zh": "粉丝积分 180天",
+"es": "Puntos de fan 180 días",
+"id": "Poin Fan 180 hari",
+"th": "แต้มแฟน 180 วัน",
+"pt": "Pontos de fã 180 dias"
+},
+"프리젬 약 1개월": {
+"en": "Premium about 1 month",
+"ja": "プレミアム 約1ヶ月",
+"zh": "Premium 约1个月",
+"es": "Premium aprox. 1 mes",
+"id": "Premium sekitar 1 bulan",
+"th": "Premium ประมาณ 1 เดือน",
+"pt": "Premium cerca de 1 mês"
+},
+"하트비트 90일 · 생방송 투표권은 바꾼 뒤 30일": {
+"en": "Heartbeat 90 days · Live vote ticket can be changed, then 30 days",
+"ja": "ハートビート 90日 · 生放送投票券は変更後30日",
+"zh": "Heartbeat 90天 · 直播投票券更换后30天",
+"es": "Heartbeat 90 días · El boleto de voto en vivo se puede cambiar, luego 30 días",
+"id": "Heartbeat 90 hari · Tiket vote live bisa diubah, lalu 30 hari",
+"th": "Heartbeat 90 วัน · เปลี่ยนสิทธิ์โหวตไลฟ์ได้ แล้ว 30 วัน",
+"pt": "Heartbeat 90 dias · O ingresso de voto ao vivo pode ser trocado, depois 30 dias"
 }
 }
