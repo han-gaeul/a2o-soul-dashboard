@@ -265,7 +265,7 @@
   .mn .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
   .mn > header .lunch-msg:empty { display: none; }
   .stall { container-type: inline-size; width: 100%; max-width: 440px; margin: 0 auto; }
-  .st-in { --u: 1px; position: relative; height: calc(var(--u) * 440); background: #ddd0ff; border-radius: 24px; overflow: hidden; color: #45395f; user-select: none; -webkit-user-select: none; }
+  .st-in { --u: 1px; position: relative; height: calc(var(--u) * 440); background: linear-gradient(180deg, #e6dcff 0%, #f6eeff 38%, #fff6e6 100%); border-radius: 24px; overflow: hidden; color: #45395f; user-select: none; -webkit-user-select: none; }
   @supports (width: 1cqw) { .st-in { --u: calc(100cqw / 358); } }
   .st-in img { position: absolute; display: block; pointer-events: none; }
   .st-aw { left: 0; top: 0; width: 100%; z-index: 3; } .st-ct { left: 0; bottom: 0; width: 100%; z-index: 2; }
@@ -325,9 +325,60 @@
   .mn #mnCtx { margin: 0; }
   @media (max-width: 959px) { body.st-wait .mn-res { display: none; } .mn .ticket { display: none; } }  /* 폰: 뽑은 메뉴가 포차 그림에 크게 나와서 식권은 안 보임 (공유 이미지에는 들어감) */
   @media (min-width: 960px) { .mn-ctl { grid-template-rows: auto auto auto; } .mn > header.sr { display: block !important; } #mvVend:not([hidden]), #mvWc:not([hidden]) { min-height: 0; } }
+  /* WELCOME_V1 12/23: 앱을 열 때 한 번 '웰컴 투 문식당!' 간판 화면 (웹 브라우저에선 안 나옴, 누르면 바로 닫힘) */
+  .wel { position: fixed; inset: 0; z-index: 999; background: url(img/moon/pat.webp) 0 0/150px auto, #fffaf0; color: #45395f; overflow: hidden; display: grid; place-items: center; font-family: Gaegu, "Pretendard Variable", Pretendard, system-ui, sans-serif; font-weight: 700; cursor: pointer; } .wel.on { animation: welOut .35s ease 2s forwards; }
+  .wel:not(.on) .ph { visibility: hidden; }
+  .wel[hidden] { display: none; }
+  .wel .aw { position: absolute; left: 0; top: 0; width: 100%; max-height: 24vh; object-fit: cover; object-position: bottom; }
+  .wel .bx { display: grid; justify-items: center; gap: 30px; padding: 70px 20px 20px; }
+  .wel .ph { width: min(82vw, 380px, 56vh); background: #fffdfa; border: 3px solid #45395f; border-radius: 18px; padding: 12px 12px 10px; text-align: center; font-size: 26px; line-height: 1.2; transform: rotate(-3deg); animation: welPop .5s cubic-bezier(.2,1.5,.4,1) both; }
+  .wel .ph img { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: center; border-radius: 9px; margin-bottom: 8px; }
+  .wel .tt { font-size: clamp(38px, 13vw, 60px); line-height: 1.05; text-align: center; animation: welPop .5s cubic-bezier(.2,1.5,.4,1) .25s both; }
+  .wel .tt small { display: block; font-size: .5em; margin-bottom: 10px; } .wel .tt b { color: #5b3be0; }
+  .wel.fx .tt { font-size: clamp(27px, 8.6vw, 42px); line-height: 1.15; } .wel.fx .tt small { font-size: .58em; } .wel.fx .ph { font-size: 22px; }
+  .wel.sys { font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; } .wel.sys .tt { font-size: clamp(25px, 7.8vw, 38px); } .wel.sys .ph { font-size: 18px; }
+  @keyframes welPop { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
+  @keyframes welOut { to { opacity: 0; visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .wel .ph, .wel .tt { animation: none; } }
 </style>
 </head>
 <body class="st-wait">
+<div class="wel" id="wel" hidden aria-hidden="true"><img class="aw" src="img/moon/awning.webp" alt=""><div class="bx">
+  <div class="tt"><small id="welHi">어서오세요, 문식당입니다</small><b id="welTt">오늘 뭐 먹지찬?</b></div>
+  <div class="ph"><img id="welPh" alt=""><span id="welCap">문식당 사장님 · 지찬</span></div>
+</div></div>
+<script>
+(() => {
+  const w = document.getElementById("wel"), $ = (i) => document.getElementById(i);
+  const app = /MoonSikdang/.test(navigator.userAgent) || navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  const N = 9;  // site/img/moon/wel/1~9.webp (운영자 dieoan 촬영, 1:1) — 켤 때마다 랜덤, 바로 전 사진은 빼고
+  let seen = false, n = 1 + Math.floor(Math.random() * N);
+  try { seen = !!sessionStorage.getItem("mnWel"); sessionStorage.setItem("mnWel", "1"); if (n === +localStorage.getItem("mnWelN")) n = n % N + 1; if (app && !seen) localStorage.setItem("mnWelN", String(n)); } catch (_) { /* 저장 못 하면 그냥 보여 줌 */ }
+  if (!app || seen) return w.remove();
+  // 시간대별 시그니처('먹지찬' 말장난은 한국어만): 아침·점심·저녁·야식
+  const h = new Date().getHours(), m = h >= 5 && h < 10 ? 0 : h < 5 || h >= 21 ? 4 : h < 15 ? 1 : h < 17 ? 2 : 3;
+  const T = {
+    ko: ["어서오세요, 문식당입니다", ["아침 뭐 먹지찬?", "점심 뭐 먹지찬?", "간식 뭐 먹지찬?", "저녁 뭐 먹지찬?", "야식 뭐 먹지찬?"], "문식당 사장님 · 지찬"],
+    en: ["Welcome to Moon Sikdang", ["What's for breakfast?", "What's for lunch?", "Snack time?", "What's for dinner?", "Late-night snack?"], "Owner · Jichan"],
+    ja: ["いらっしゃいませ、ムン食堂です", ["朝ごはん何にする?", "お昼なに食べる?", "おやつ何にする?", "夜ごはん何にする?", "夜食なに食べる?"], "ムン食堂の店長 · ジチャン"],
+    zh: ["欢迎光临 MOON食堂", ["早餐吃什么?", "午餐吃什么?", "点心吃什么?", "晚餐吃什么?", "夜宵吃什么?"], "MOON食堂老板 · 智璨"],
+    es: ["Bienvenido a Moon Sikdang", ["¿Qué desayunamos?", "¿Qué almorzamos?", "¿Una merienda?", "¿Qué cenamos?", "¿Antojo nocturno?"], "El dueño · Jichan"],
+    id: ["Selamat datang di Moon Sikdang", ["Sarapan apa?", "Makan siang apa?", "Ngemil apa?", "Makan malam apa?", "Camilan malam?"], "Pemilik · Jichan"],
+    th: ["ยินดีต้อนรับสู่ Moon Sikdang", ["เช้านี้กินอะไรดี?", "เที่ยงนี้กินอะไรดี?", "ของว่างอะไรดี?", "เย็นนี้กินอะไรดี?", "มื้อดึกกินอะไรดี?"], "เจ้าของร้าน · จีชาน"],
+    pt: ["Boas-vindas ao Moon Sikdang", ["O que tem no café?", "O que tem no almoço?", "Hora do lanche?", "O que tem no jantar?", "Lanche da noite?"], "O dono · Jichan"],
+    fil: ["Welcome sa Moon Sikdang", ["Ano'ng almusal?", "Ano'ng tanghalian?", "Ano'ng meryenda?", "Ano'ng hapunan?", "Midnight snack?"], "May-ari · Jichan"],
+    vi: ["Chào mừng đến Moon Sikdang", ["Sáng nay ăn gì?", "Trưa nay ăn gì?", "Ăn vặt gì đây?", "Tối nay ăn gì?", "Ăn khuya gì đây?"], "Chủ quán · Jichan"],
+  };
+  let L = ""; try { L = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || ""; } catch (_) { /* 무시 */ }
+  if (!T[L]) { const v = (navigator.language || "ko").toLowerCase(); L = /^(fil|tl)/.test(v) ? "fil" : v.slice(0, 2); }
+  const x = T[L] || T.en; $("welHi").textContent = x[0]; $("welTt").textContent = x[1][m]; $("welCap").textContent = x[2];
+  if (L !== "ko") w.classList.add("fx"); if (/^(ja|zh|es|th|pt|vi)$/.test(L)) w.classList.add("sys");  // 손글씨 글꼴에 없는 글자가 섞이는 언어는 기본 글꼴
+  w.hidden = false;
+  w.onclick = () => w.remove();
+  let on = false; const go = () => { if (on) return; on = true; w.classList.add("on"); setTimeout(() => w.remove(), 2450); };
+  const ph = $("welPh"); ph.onload = ph.onerror = go; ph.src = `img/moon/wel/${n}.webp`; setTimeout(go, 1200);  // 사진이 뜬 다음부터 2초 (느리면 1.2초까지만 기다림)
+})();
+</script>
 <main class="mn">
   <div class="mn-top">
     <a class="mn-back" id="mnBack" href="./#members" data-mn="mn_back">← SOUL Tracker</a>
