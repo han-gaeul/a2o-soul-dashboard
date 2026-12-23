@@ -5457,3 +5457,361 @@
   id: "Iklan ulang tahun SEOHA · banner tiang lampu di sekitar venue MBC (60 sisi)"
   th: "โฆษณาวันเกิด SEOHA · แบนเนอร์เสาไฟรอบสถานที่จัดงาน MBC (60 ด้าน)"
   pt: "Anúncio de aniversário do SEOHA · banners em postes perto do local da MBC (60 faces)"
+"앱별 투표 가이드":
+  en: "Voting guide by app"
+  ja: "アプリ別投票ガイド"
+  zh: "各App投票指南"
+  es: "Guía de votación por app"
+  id: "Panduan voting per aplikasi"
+  th: "คู่มือโหวตแยกตามแอป"
+  pt: "Guia de votação por app"
+"무료로 모으기":
+  en: "Collect for free"
+  ja: "無料で集める"
+  zh: "免费获取"
+  es: "Conseguir gratis"
+  id: "Kumpulkan gratis"
+  th: "สะสมฟรี"
+  pt: "Juntar grátis"
+"사라지는 때":
+  en: "Expires"
+  ja: "有効期限"
+  zh: "过期时间"
+  es: "Caducidad"
+  id: "Kedaluwarsa"
+  th: "หมดอายุ"
+  pt: "Validade"
+"투표하기":
+  en: "Voting"
+  ja: "投票"
+  zh: "投票"
+  es: "Votar"
+  id: "Voting"
+  th: "การโหวต"
+  pt: "Votar"
+"이렇게 쓰기":
+  en: "Best way to use"
+  ja: "おすすめの使い方"
+  zh: "使用建议"
+  es: "Cómo usarlos mejor"
+  id: "Cara terbaik memakainya"
+  th: "วิธีใช้ให้คุ้ม"
+  pt: "Melhor forma de usar"
+"앱 열기":
+  en: "Open app"
+  ja: "アプリを開く"
+  zh: "打开App"
+  es: "Abrir app"
+  id: "Buka aplikasi"
+  th: "เปิดแอป"
+  pt: "Abrir app"
+"웹에서 열기":
+  en: "Open website"
+  ja: "ウェブで開く"
+  zh: "打开网页"
+  es: "Abrir web"
+  id: "Buka web"
+  th: "เปิดเว็บ"
+  pt: "Abrir site"
+"투표권 모으는 법":
+  en: "How to collect votes"
+  ja: "投票券の集め方"
+  zh: "如何获取投票券"
+  es: "Cómo conseguir votos"
+  id: "Cara mengumpulkan vote"
+  th: "วิธีสะสมสิทธิ์โหวต"
+  pt: "Como juntar votos"
+"앱 규칙은 바뀔 수 있어요. 투표 전에 앱에서 한 번 더 확인해 주세요":
+  en: "App rules can change. Please double-check in the app before voting"
+  ja: "アプリのルールは変わることがあります。投票前にアプリでもう一度確認してください"
+  zh: "App规则可能会变更，投票前请在App内再确认一次"
+  es: "Las reglas de las apps pueden cambiar. Compruébalas en la app antes de votar"
+  id: "Aturan aplikasi bisa berubah. Cek lagi di aplikasi sebelum voting"
+  th: "กติกาของแอปอาจเปลี่ยนได้ กรุณาเช็กในแอปอีกครั้งก่อนโหวต"
+  pt: "As regras dos apps podem mudar. Confira no app antes de votar"
+"HMA 신인상 지금 전략":
+  en: "HMA Rookie of the Year: current strategy"
+  ja: "HMA新人賞 いまの作戦"
+  zh: "HMA新人奖 当前策略"
+  es: "HMA Rookie: estrategia actual"
+  id: "HMA Rookie of the Year: strategi saat ini"
+  th: "HMA รางวัลหน้าใหม่: กลยุทธ์ตอนนี้"
+  pt: "HMA Revelação: estratégia atual"
+"12/30까지 (1차 40%): 곧 사라질 투표권과 모아 둔 것 일부를 쓰기":
+  en: "Until Dec 30 (Round 1, 40%): use votes that expire soon plus part of what you saved"
+  ja: "12/30まで (1次 40%)：もうすぐ期限切れの投票券と、貯めた分の一部を使う"
+  zh: "12/30前 (第1轮 40%)：先用即将过期的票和一部分存票"
+  es: "Hasta el 30/12 (ronda 1, 40 %): usa los votos por caducar y parte de lo ahorrado"
+  id: "Sampai 30/12 (ronde 1, 40%): pakai vote yang segera hangus dan sebagian simpanan"
+  th: "ถึง 30 ธ.ค. (รอบ 1, 40%): ใช้โหวตที่ใกล้หมดอายุและบางส่วนที่เก็บไว้"
+  pt: "Até 30/12 (1ª rodada, 40%): use os votos prestes a expirar e parte do que guardou"
+"12/31부터 (2차 60%): 남겨 둔 투표권을 모아서 쓰기":
+  en: "From Dec 31 (Round 2, 60%): cast the votes you saved"
+  ja: "12/31から (2次 60%)：残しておいた投票券をまとめて使う"
+  zh: "12/31起 (第2轮 60%)：集中使用留下的票"
+  es: "Desde el 31/12 (ronda 2, 60 %): usa todo lo que guardaste"
+  id: "Mulai 31/12 (ronde 2, 60%): pakai semua simpanan"
+  th: "ตั้งแต่ 31 ธ.ค. (รอบ 2, 60%): ทุ่มโหวตที่เก็บไว้"
+  pt: "A partir de 31/12 (2ª rodada, 60%): use os votos guardados"
+"출석·광고·미션은 세 앱 모두 매일":
+  en: "Check in, watch ads and do missions daily in all three apps"
+  ja: "出席・広告・ミッションは3つのアプリすべてで毎日"
+  zh: "三个App都要每天签到、看广告、做任务"
+  es: "Entra, ve anuncios y haz misiones a diario en las tres apps"
+  id: "Absen, iklan, dan misi setiap hari di ketiga aplikasi"
+  th: "เช็กอิน ดูโฆษณา ทำภารกิจทุกวันทั้ง 3 แอป"
+  pt: "Check-in, anúncios e missões todo dia nos três apps"
+"후즈팬":
+  en: "Whosfan"
+  ja: "Whosfan"
+  zh: "Whosfan"
+  es: "Whosfan"
+  id: "Whosfan"
+  th: "Whosfan"
+  pt: "Whosfan"
+"엠넷플러스":
+  en: "Mnet Plus"
+  ja: "Mnet Plus"
+  zh: "Mnet Plus"
+  es: "Mnet Plus"
+  id: "Mnet Plus"
+  th: "Mnet Plus"
+  pt: "Mnet Plus"
+"쿠궁":
+  en: "coogoong"
+  ja: "coogoong"
+  zh: "coogoong"
+  es: "coogoong"
+  id: "coogoong"
+  th: "coogoong"
+  pt: "coogoong"
+"빅크":
+  en: "BIGC"
+  ja: "BIGC"
+  zh: "BIGC"
+  es: "BIGC"
+  id: "BIGC"
+  th: "BIGC"
+  pt: "BIGC"
+"뮤빗":
+  en: "Mubeat"
+  ja: "Mubeat"
+  zh: "Mubeat"
+  es: "Mubeat"
+  id: "Mubeat"
+  th: "Mubeat"
+  pt: "Mubeat"
+"뮤니버스":
+  en: "MUNIVERSE"
+  ja: "MUNIVERSE"
+  zh: "MUNIVERSE"
+  es: "MUNIVERSE"
+  id: "MUNIVERSE"
+  th: "MUNIVERSE"
+  pt: "MUNIVERSE"
+"하이어":
+  en: "HIGHER"
+  ja: "HIGHER"
+  zh: "HIGHER"
+  es: "HIGHER"
+  id: "HIGHER"
+  th: "HIGHER"
+  pt: "HIGHER"
+"아이돌챔프":
+  en: "IDOLCHAMP"
+  ja: "IDOLCHAMP"
+  zh: "IDOLCHAMP"
+  es: "IDOLCHAMP"
+  id: "IDOLCHAMP"
+  th: "IDOLCHAMP"
+  pt: "IDOLCHAMP"
+"스타바이브":
+  en: "StarVibe"
+  ja: "StarVibe"
+  zh: "StarVibe"
+  es: "StarVibe"
+  id: "StarVibe"
+  th: "StarVibe"
+  pt: "StarVibe"
+"피크닠":
+  en: "PICNIC"
+  ja: "PICNIC"
+  zh: "PICNIC"
+  es: "PICNIC"
+  id: "PICNIC"
+  th: "PICNIC"
+  pt: "PICNIC"
+"키윙":
+  en: "KIWING"
+  ja: "KIWING"
+  zh: "KIWING"
+  es: "KIWING"
+  id: "KIWING"
+  th: "KIWING"
+  pt: "KIWING"
+"HMA(한터뮤직어워즈)":
+  en: "HMA (Hanteo Music Awards)"
+"매일 출석 체크":
+  en: "Daily check-in"
+"광고 1개 = 투표권 1장 (1시간에 30개, 하루 제한 없음)":
+  en: "1 ad = 1 voting ticket (30 per hour, no daily limit)"
+"미션":
+  en: "Missions"
+"1표 = 투표권 1장 · 투표 수 제한 없음":
+  en: "1 vote = 1 ticket · unlimited votes"
+"광고를 하루에 몇 번이든 볼 수 있어서 가장 많이 모을 수 있는 앱이에요":
+  en: "There's no daily ad limit, so this is where you can collect the most"
+"엠카운트다운 · HMA":
+  en: "M COUNTDOWN · HMA"
+"엠카 투표는 모을 필요 없이 무료":
+  en: "M COUNTDOWN votes are free, nothing to collect"
+"HMA는 광고 1개 = 1표만큼 포인트 (하루 25개)":
+  en: "HMA: 1 ad = points for 1 vote (25 ads a day)"
+"엠카는 하루 5표 · HMA는 제한 없음":
+  en: "M COUNTDOWN: 5 votes a day · HMA: unlimited"
+"엠카 투표는 다음 날로 안 넘어가니 투표 기간엔 매일 하기":
+  en: "M COUNTDOWN votes don't carry over, so vote every day during the voting period"
+"뮤직뱅크 · HMA":
+  en: "Music Bank · HMA"
+"출석 하루 하트 10개 (7일·15일·한 달 채우면 보너스)":
+  en: "Check-in: 10 hearts a day (bonus at 7 days, 15 days and a full month)"
+"광고 1개 = 하트 20개 (하루 30개, 600하트)":
+  en: "1 ad = 20 hearts (30 ads a day, 600 hearts)"
+"무료 룰렛 하루 1번":
+  en: "1 free roulette spin a day"
+"출석·광고·룰렛 하트 30일, 미션 하트 60일":
+  en: "Check-in, ad and roulette hearts: 30 days; mission hearts: 60 days"
+"뮤직뱅크 1표 = 하트 50개, HMA 1표 = 하트 60개 · 한 번에 500표까지, 10분 뒤 또 가능":
+  en: "Music Bank 1 vote = 50 hearts, HMA 1 vote = 60 hearts · up to 500 votes at once, again after 10 minutes"
+"광고 칸 3개를 번갈아 보면 10분 대기를 줄일 수 있어요":
+  en: "Rotate between the 3 ad slots to cut the 10-minute wait"
+"더쇼 · 연말 결산 · 테마 투표":
+  en: "THE SHOW · year-end votes · theme votes"
+"출석 하루 프리젬 20개":
+  en: "Check-in: 20 Free Gems a day"
+"광고 1개 = 프리젬 3개 (10분에 3개, 앱에서만)":
+  en: "1 ad = 3 Free Gems (3 ads per 10 min, app only)"
+"빅크 X 팔로우 프리젬 40개 (한 번)":
+  en: "Follow BIGC on X: 40 Free Gems (once)"
+"프리젬 약 1개월":
+  en: "Free Gems: about 1 month"
+"테마 투표 1표 = 로열젬 1개 또는 프리젬 20개 · 더쇼 사전투표 1표 = 로열젬 20개 또는 프리젬 400개":
+  en: "Theme vote: 1 Royal Gem or 20 Free Gems · THE SHOW pre-vote: 20 Royal Gems or 400 Free Gems"
+"더쇼는 사전투표에 다 쓰지 말고 생방송 투표용으로 남겨 두기":
+  en: "For THE SHOW, don't spend it all on the pre-vote. Keep some for the live vote"
+"음악중심 · SHOW K-POP":
+  en: "Music Core · SHOW K-POP"
+"광고 1개 = 하트비트 3개 (하루 80개, 240하트비트)":
+  en: "1 ad = 3 Heart Beats (80 ads a day, 240 total)"
+"퀴즈 · 미션":
+  en: "Quizzes · missions"
+"하트비트 90일 · 생방송 투표권은 바꾼 뒤 30일":
+  en: "Heart Beats: 90 days · live vote tickets: 30 days after exchange"
+"사전투표 1표 = 하트비트 3개, 제한 없음 · 생방송 1표 = 하트비트 30개, 최대 5표":
+  en: "Pre-vote: 3 Heart Beats, unlimited · live vote: 30 Heart Beats, max 5 votes"
+"생방송용 하트비트 150개를 먼저 남겨 두고 나머지를 사전투표에":
+  en: "Set aside 150 Heart Beats for the live vote, then use the rest on the pre-vote"
+"출석 하루 무료 루미 100개":
+  en: "Check-in: 100 Free Lumy a day"
+"광고 1개 = 광고 루미 5개 (하루 20개)":
+  en: "1 ad = 5 Ad Lumy (20 ads a day)"
+"무료 루미 30일, 광고 루미 60일":
+  en: "Free Lumy: 30 days, Ad Lumy: 60 days"
+"사전투표 1표 = 광고 루미 5개 · 생방송 1표 = 광고 루미 50개, 최대 5표":
+  en: "Pre-vote: 5 Ad Lumy · live vote: 50 Ad Lumy, max 5 votes"
+"생방송용 광고 루미 250개를 남겨 두기":
+  en: "Keep 250 Ad Lumy for the live vote"
+"인기가요 생방송 · 핫스테이지 · 엔딩요정":
+  en: "Inkigayo live vote · Hot Stage · Ending Fairy"
+"출석 · 미션":
+  en: "Check-in · missions"
+"광고 1개 = 루비 1개 (하루 25개)":
+  en: "1 ad = 1 Ruby (25 ads a day)"
+"루비 뽑기 하루 20번 (10분마다)":
+  en: "Ruby draw 20 times a day (every 10 min)"
+"루비 15~90일 (받은 방법마다 달라요)":
+  en: "Rubies: 15–90 days (depends on how you got them)"
+"생방송 1표 = 루비 50개, 최대 5표 · 핫스테이지 1표 = 루비 30개":
+  en: "Live vote: 50 Rubies, max 5 votes · Hot Stage: 30 Rubies per vote"
+"생방송용 루비 250개는 항상 남겨 두기":
+  en: "Always keep 250 Rubies for the live vote"
+"인기가요 사전투표":
+  en: "Inkigayo pre-vote"
+"출석 하루 팬포인트 10개":
+  en: "Check-in: 10 Fan Points a day"
+"광고 1개 = 팬포인트 6개 (하루 30개)":
+  en: "1 ad = 6 Fan Points (30 ads a day)"
+"룰렛":
+  en: "Roulette"
+"틴(TIN) 앱에 같은 계정으로 로그인하면 광고 20개 더":
+  en: "Log in to the TIN app with the same account for 20 more ads"
+"팬포인트 180일":
+  en: "Fan Points: 180 days"
+"1표 = 팬포인트 30개 · 하루 10표까지":
+  en: "1 vote = 30 Fan Points · up to 10 votes a day"
+"월~금 5일 매일 10표를 하려면 팬포인트 1,500개가 필요해요":
+  en: "Voting 10 times a day Mon–Fri takes 1,500 Fan Points"
+"매일 출석 (타임 챔심)":
+  en: "Daily check-in (Time Chamsim)"
+"광고 · 룰렛 · 미니게임 (루비 챔심)":
+  en: "Ads · roulette · mini games (Ruby Chamsim)"
+"스타 5개 = 루비 챔심 1개":
+  en: "5 Stars = 1 Ruby Chamsim"
+"타임 챔심은 그달 말일, 루비 챔심은 90일":
+  en: "Time Chamsim: end of the month, Ruby Chamsim: 90 days"
+"투표권 1장 = 루비 챔심 1개 또는 타임 챔심 5개 · 투표 수 제한 없음":
+  en: "1 ticket = 1 Ruby Chamsim or 5 Time Chamsim · unlimited votes"
+"타임 챔심은 월말에 사라지니 먼저 쓰고, 루비 챔심은 사전투표 때 모아서":
+  en: "Use Time Chamsim first since it expires at month end, and save Ruby Chamsim for the pre-vote"
+"스타바이브 어워즈 · 테마 투표":
+  en: "StarVibe Awards · theme votes"
+"출석 체크만 하면 돼요 (7일 연속이면 7일째 스타 200개)":
+  en: "Just check in daily (7 days in a row: 200 Stars on day 7)"
+"연말 K-POP 스테이지 킹 1표 = 스타 10개 또는 젬 10개":
+  en: "Year-End K-POP Stage King: 1 vote = 10 Stars or 10 Gems"
+"앱 설치 없이 웹에서 구글·라인 로그인으로 바로 투표할 수 있어요":
+  en: "No app needed. Vote on the website with a Google or LINE login"
+"위클리 핔차트 · 생일 투표 · 이미지 투표":
+  en: "Weekly PicChart · birthday votes · image votes"
+"광고 1개 = 솜사탕 1개 (광고 칸 3개, 칸마다 1시간에 10개, 하루 120개까지)":
+  en: "1 ad = 1 Cotton Candy (3 ad slots, 10 per slot per hour, up to 120 a day)"
+"미션 = 보너스 별사탕":
+  en: "Missions = Bonus Star Candy"
+"100표마다 보너스 별사탕 1개":
+  en: "1 Bonus Star Candy per 100 votes"
+"솜사탕은 그날 밤 12시, 보너스 별사탕은 다음 달 15일":
+  en: "Cotton Candy: midnight KST the same day, Bonus Star Candy: the 15th of the next month"
+"1표 = 사탕 1개 · 하루 제한 없음":
+  en: "1 vote = 1 candy · no daily limit"
+"솜사탕은 매일 사라지니 그날 모은 건 그날 다 쓰기. 한 기기에 계정 3개까지만 (넘으면 정지)":
+  en: "Cotton Candy expires daily, so use it all the same day. Max 3 accounts per device (more gets you banned)"
+"디어워즈 · 키윙 레이스":
+  en: "D AWARDS · Kiwing Race"
+"출석 체크":
+  en: "Check-in"
+"물주기·털깎기 하루 3번씩 (레벨업하면 그린키위 100개)":
+  en: "Watering and shearing 3 times a day each (level up = 100 Green Kiwis)"
+"광고 1개 = 그린키위 10개 (하루 20개)":
+  en: "1 ad = 10 Green Kiwis (20 ads a day)"
+"미션 = 골드키위":
+  en: "Missions = Gold Kiwis"
+"그린키위는 매달 15일·말일, 골드키위는 1년":
+  en: "Green Kiwis: the 15th and last day of each month, Gold Kiwis: 1 year"
+"디어워즈 1표 = 키위 1개":
+  en: "D AWARDS: 1 vote = 1 kiwi"
+"그린키위 먼저 쓰고 골드키위는 큰 투표 마감 때까지 아껴 두기. 4일 넘게 안 돌보면 레벨 게이지가 0이 돼요":
+  en: "Use Green Kiwis first and save Gold Kiwis for the end of big votes. The level gauge resets after 4 days without care"
+"이달의 픽 · 테마 투표":
+  en: "Monthly Pick · theme votes"
+"매일 출석 (한 달 20일 채우면 블루잼 800개)":
+  en: "Daily check-in (20 days in a month = 800 Blue Jam)"
+"광고 하루 30개":
+  en: "30 ads a day"
+"랜덤박스 하루 5번":
+  en: "Random box 5 times a day"
+"퀘스트 (한 달 50번 채우면 블루잼 1,000개)":
+  en: "Quests (50 in a month = 1,000 Blue Jam)"
+"블루잼은 매달 15일·말일":
+  en: "Blue Jam: the 15th and last day of each month"
+"블루잼은 사라지는 날과 타임어택 시간에 쓰기":
+  en: "Use Blue Jam on expiry days and during Time Attack"

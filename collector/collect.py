@@ -229,6 +229,7 @@ def load_fan_files(cfg):
                     "streaming": [{"title": str(s["title"]), "steps": [str(x) for x in s.get("steps") or []],
                                    **({"global": True} if s.get("global") else {})}
                                   for s in howto.get("streaming") or [] if s.get("title")],
+                    "vote_guide": json.loads(json.dumps(howto.get("vote_guide") or {}, default=str, ensure_ascii=False)),  # VOTE_GUIDE_V1
                     "radio": howto.get("radio") or {},
                     "music_shows": {"checked": str((howto.get("music_shows") or {}).get("checked") or ""),
                                     "shows": [{k: ({kk: int(vv) for kk, vv in v.items()} if k == "parts" else str(v)) for k, v in x.items()}
@@ -2345,6 +2346,10 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
     texts += [a["note"] for a in cfg["info"]["albums"]] + [v for a in cfg["info"]["albums"] for v in a["versions"]]
     texts += [cfg["stream_playlist"].get("title", ""), cfg["stream_playlist"].get("desc", "")] + cfg["stream_playlist"].get("tips", [])
     texts += [x["note"] for x in cfg["streaming"]] + [str(v.get(k) or "") for v in cfg["votes"] for k in ("show", "app", "title", "note")]
+    vg = cfg["howto"].get("vote_guide") or {}
+    texts += [str((vg.get("now") or {}).get("title") or "")] + [str(x) for x in (vg.get("now") or {}).get("steps") or []]
+    for g in vg.get("apps") or []:
+        texts += [str(g.get(k) or "") for k in ("use", "expire", "cost", "tip")] + [str(x) for x in g.get("get") or []]
     for v in cfg["howto"]["voting"]:
         texts += [v.get(k, "") for k in ("when", "pre", "live", "note")]
     rd = cfg["howto"].get("radio") or {}
