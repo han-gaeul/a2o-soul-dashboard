@@ -7312,6 +7312,27 @@
   ],
   "site_news": [
    {
+    "body": "투표 앱 13개에서 투표권 모으는 법과 스밍 방법을 그림 카드로 한곳에 모았어요",
+    "date": "2026-12-23",
+    "detail": [
+     [
+      "📱 투표 앱 13개",
+      "무료로 모으는 법, 하루에 몇 표가 되는지, 투표권이 사라지는 때를 앱마다 볼 수 있어요"
+     ],
+     [
+      "🔥 HMA 신인상 전략",
+      "1차(12/30까지)와 2차(12/31부터)에 투표권을 나눠 쓰는 법이에요"
+     ],
+     [
+      "🎧 스밍",
+      "국내 음원·유튜브·해외 스밍을 탭으로 나눴어요"
+     ]
+    ],
+    "go": "#howto",
+    "image": "img/news/2026-12-23c.webp",
+    "title": "📚 스밍·투표 가이드가 새로워졌어요"
+   },
+   {
     "body": "문식당 메뉴가 99개에서 209개로 늘었어요. 그림도 전부 크레용 손그림으로 바꿨어요",
     "date": "2026-12-23",
     "detail": [
@@ -23980,6 +24001,15 @@
    "th": "ผู้เข้าชิงอันดับ 1 — เพลงที่ชิงอันดับ 1 ประจำสัปดาห์ของรายการเพลง (โหวตมีผลต่อคะแนน)",
    "zh": "一位候补 — 打歌节目当周争夺一位的歌曲（投票计入分数）"
   },
+  "1차(12/30까지)와 2차(12/31부터)에 투표권을 나눠 쓰는 법이에요": {
+   "en": "How to split your votes between Round 1 (until Dec 30) and Round 2 (from Dec 31)",
+   "es": "Cómo repartir tus votos entre la ronda 1 (hasta el 30/12) y la 2 (desde el 31/12)",
+   "id": "Cara membagi vote untuk ronde 1 (sampai 30/12) dan ronde 2 (mulai 31/12)",
+   "ja": "1次(12/30まで)と2次(12/31から)で投票券を分けて使う方法です",
+   "pt": "Como dividir os votos entre a 1ª rodada (até 30/12) e a 2ª (a partir de 31/12)",
+   "th": "วิธีแบ่งโหวตระหว่างรอบ 1 (ถึง 30 ธ.ค.) และรอบ 2 (ตั้งแต่ 31 ธ.ค.)",
+   "zh": "第1轮(12/30前)和第2轮(12/31起)如何分配投票券"
+  },
   "1표": {
    "en": "1 vote",
    "es": "1 voto",
@@ -25608,6 +25638,15 @@
    "th": "เว็บเพลงเกาหลี",
    "zh": "韩国音源"
   },
+  "국내 음원·유튜브·해외 스밍을 탭으로 나눴어요": {
+   "en": "Korean sites, YouTube and global streaming each have their own tab",
+   "es": "Sitios coreanos, YouTube y streaming global, cada uno en su pestaña",
+   "id": "Situs Korea, YouTube, dan streaming global dibagi per tab",
+   "ja": "韓国の音源・YouTube・海外ストリーミングをタブで分けました",
+   "pt": "Sites coreanos, YouTube e streaming global em abas separadas",
+   "th": "แยกแท็บเว็บเพลงเกาหลี ยูทูบ และสตรีมต่างประเทศ",
+   "zh": "韩国音源、YouTube、海外刷榜分成不同标签"
+  },
   "굿즈·앨범": {
    "en": "Merch & albums",
    "es": "Merch y álbumes",
@@ -26828,6 +26867,15 @@
    "pt": "Juntar grátis",
    "th": "สะสมฟรี",
    "zh": "免费获取"
+  },
+  "무료로 모으는 법, 하루에 몇 표가 되는지, 투표권이 사라지는 때를 앱마다 볼 수 있어요": {
+   "en": "See how to collect for free, how many votes a day that gives you, and when votes expire, app by app",
+   "es": "Mira en cada app cómo conseguir votos gratis, cuántos salen al día y cuándo caducan",
+   "id": "Lihat cara kumpulkan gratis, berapa vote per hari, dan kapan hangus di tiap aplikasi",
+   "ja": "無料で集める方法、1日に何票になるか、投票券の期限をアプリごとに見られます",
+   "pt": "Veja em cada app como juntar grátis, quantos votos rende por dia e quando expiram",
+   "th": "ดูวิธีสะสมฟรี ได้วันละกี่โหวต และหมดอายุเมื่อไร แยกตามแอป",
+   "zh": "可按App查看免费获取方法、每天能换几票以及过期时间"
   },
   "무표정과 웃는 얼굴의 반전 매력": {
    "en": "Charming contrast between his poker face and his smile",
@@ -30784,6 +30832,15 @@
    "th": "แอปโหวต",
    "zh": "投票App"
   },
+  "투표 앱 13개에서 투표권 모으는 법과 스밍 방법을 그림 카드로 한곳에 모았어요": {
+   "en": "How to collect votes on 13 apps and how to stream, all in picture cards",
+   "es": "Cómo juntar votos en 13 apps y cómo hacer streaming, todo en tarjetas ilustradas",
+   "id": "Cara mengumpulkan vote di 13 aplikasi dan cara streaming, semua dalam kartu bergambar",
+   "ja": "投票アプリ13個の投票券の集め方とストリーミング方法を、絵カードで1か所にまとめました",
+   "pt": "Como juntar votos em 13 apps e como fazer streaming, tudo em cartões ilustrados",
+   "th": "รวมวิธีสะสมโหวตใน 13 แอปและวิธีสตรีมไว้ในการ์ดภาพที่เดียว",
+   "zh": "13个投票App的攒票方法和刷音源方法，用图卡整理在一处"
+  },
   "투표 앱은 해외에서도 가입할 수 있고, 한국 전화번호가 없어도 되는 앱이 많아요": {
    "en": "Voting apps work abroad, and many don't need a Korean number",
    "es": "Muchas apps de votación permiten registrarse desde el extranjero y no requieren un número de teléfono coreano",
@@ -32007,6 +32064,15 @@
    "th": "🎧 เสียงเอกลักษณ์! ไอดอลคนไหนเสียงติดหูตั้งแต่ได้ยินครั้งแรก? (ALURE เข้าชิง)",
    "zh": "🎧 独一无二的嗓音！一听就抓住耳朵的偶像是？（ALURE入围）"
   },
+  "🎧 스밍": {
+   "en": "🎧 Streaming",
+   "es": "🎧 Streaming",
+   "id": "🎧 Streaming",
+   "ja": "🎧 ストリーミング",
+   "pt": "🎧 Streaming",
+   "th": "🎧 สตรีมมิง",
+   "zh": "🎧 刷音源"
+  },
   "🎮 SOUL 놀이터": {
    "en": "🎮 SOUL Playground",
    "es": "🎮 SOUL Zona de juegos",
@@ -32165,6 +32231,15 @@
    "th": "📍 เมื่อไหร่ ที่ไหน",
    "zh": "📍 时间·地点"
   },
+  "📚 스밍·투표 가이드가 새로워졌어요": {
+   "en": "📚 New streaming & voting guide",
+   "es": "📚 Nueva guía de streaming y votación",
+   "id": "📚 Panduan streaming & voting baru",
+   "ja": "📚 ストリーミング・投票ガイドが新しくなりました",
+   "pt": "📚 Novo guia de streaming e votação",
+   "th": "📚 คู่มือสตรีมและโหวตโฉมใหม่",
+   "zh": "📚 刷音源·投票指南全新上线"
+  },
   "📢 설문 반영 업데이트": {
    "en": "📢 Update from your survey answers",
    "es": "📢 Actualización según la encuesta",
@@ -32205,6 +32280,15 @@
    "th": "📱 บันทึก",
    "zh": "📱 记录"
   },
+  "📱 투표 앱 13개": {
+   "en": "📱 13 voting apps",
+   "es": "📱 13 apps de voto",
+   "id": "📱 13 aplikasi vote",
+   "ja": "📱 投票アプリ13個",
+   "pt": "📱 13 apps de voto",
+   "th": "📱 แอปโหวต 13 แอป",
+   "zh": "📱 13个投票App"
+  },
   "📸 포토카드 도감": {
    "en": "📸 Photocard collection",
    "es": "📸 Catálogo de photocards",
@@ -32242,6 +32326,15 @@
    "pt": "🔔 Como ativar",
    "th": "🔔 วิธีเปิด",
    "zh": "🔔 开启方法"
+  },
+  "🔥 HMA 신인상 전략": {
+   "en": "🔥 HMA rookie award strategy",
+   "es": "🔥 Estrategia HMA Rookie",
+   "id": "🔥 Strategi HMA Rookie",
+   "ja": "🔥 HMA新人賞の作戦",
+   "pt": "🔥 Estratégia HMA Revelação",
+   "th": "🔥 กลยุทธ์รางวัลหน้าใหม่ HMA",
+   "zh": "🔥 HMA新人奖策略"
   },
   "🕖 최애가 없으면": {
    "en": "🕖 If you haven't picked one",
