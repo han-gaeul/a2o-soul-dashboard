@@ -408,6 +408,12 @@
   // 화면 문구
   document.title = t("mn_title") + " · SOUL Tracker";
   document.querySelectorAll("[data-mn]").forEach((n) => { n.textContent = t(n.dataset.mn); });
+  // RES_TILES_V1 12/23: 뽑은 뒤 버튼(근처·공유·추천)을 아이콘 칸으로 — '📤 공유하기'처럼 앞에 붙은 이모지를 떼어 위에 크게
+  const icoText = (n, s, ico) => {
+    const m = /^([^\p{L}\p{N}]+?)\s+(.+)$/u.exec(s), i = document.createElement("i"), x = document.createElement("span");
+    i.setAttribute("aria-hidden", "true"); i.textContent = m ? m[1] : ico; x.textContent = m ? m[2] : s; n.replaceChildren(i, " ", x);
+  };
+  icoText($("mnX"), t("st_share"), "📤"); icoText($("pkBtn"), t("pk_btn"), "🙋");
   // 먹지찬만 따로 앱으로 (홈 화면에 추가) — 안드로이드·크롬은 설치 창, 아이폰은 Safari 안내
   (() => {
     const btn = document.getElementById("mnInstall");
@@ -1047,7 +1053,7 @@
       $("pkMsg").textContent = top.length ? "" : t("pk_empty");
       const mine = picks.mine || [];
       pkBtn.disabled = !cur || mine.includes(cur.menu) || mine.length >= 5;
-      pkBtn.textContent = cur && mine.includes(cur.menu) ? t("pk_done") : mine.length >= 5 ? t("pk_limit") : t("pk_btn");
+      icoText(pkBtn, cur && mine.includes(cur.menu) ? t("pk_done") : mine.length >= 5 ? t("pk_limit") : t("pk_btn"), "🙋");
     };
     const loadPk = async () => { try { picks = await api("/food/picks"); renderPk(); } catch (_) { $("pkMsg").textContent = t("fd_fail"); } };
     pkBtn.onclick = async () => {
