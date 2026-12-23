@@ -22494,11 +22494,11 @@
    "images": [
     "https://pbs.twimg.com/media/HZop6AlXgAAQcry.jpg"
    ],
-   "kind": "서포트",
+   "kind": "광고",
    "member": "ZAI",
    "place": "고양 장성4단지아파트 근처 ~ 킨텍스 중앙공원 근처 도로변",
    "start": "2026-12-25",
-   "title": "자이 가요대전 응원 · 크리스마스 거리 깃발 (30세트 60면)",
+   "title": "자이 가요대전 응원 · 크리스마스 가로등 배너 (60면)",
    "url": "https://x.com/Sunnykivi/status/2133066841140375917"
   },
   {
@@ -22572,17 +22572,57 @@
    "url": "https://x.com/SeohAria_CN/status/2134863269211132012"
   },
   {
+   "end": "2027-01-06",
+   "host": "@Sunnykivi (ZAI_LightBringer)",
+   "images": [
+    "https://pbs.twimg.com/media/HZJ4bgNWAAA2kAS.jpg"
+   ],
+   "kind": "광고",
+   "member": "ZAI",
+   "place": "압구정로데오역 지하 1층 대합실·환승 통로",
+   "start": "2026-12-31",
+   "title": "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)",
+   "url": "https://x.com/Sunnykivi/status/2130898006152990856"
+  },
+  {
+   "end": "2027-01-06",
+   "host": "@Sunnykivi (ZAI_LightBringer)",
+   "images": [
+    "https://pbs.twimg.com/media/HZJ4bgNWAAA2kAS.jpg"
+   ],
+   "kind": "광고",
+   "member": "ZAI",
+   "place": "서울 강남구 언주로 729 세종빌딩 외벽",
+   "start": "2026-12-31",
+   "title": "자이 생일 광고 · 강남 도산 대형 전광판 (06:00~23:00 · 30초 하루 100회)",
+   "url": "https://x.com/Sunnykivi/status/2130898006152990856"
+  },
+  {
    "end": "2026-12-31",
    "host": "@SeohAria_CN (CHINA SEOHA FANS)",
    "images": [
     "https://pbs.twimg.com/media/HZ5WvB7a4AAybcW.jpg"
    ],
-   "kind": "서포트",
+   "kind": "광고",
    "member": "SEOHA",
    "place": "MBC 공연장 외부 거리 (공지 글의 보라색·노란색 선 구간)",
    "start": "2026-12-31",
-   "title": "서하 생일 서포트 · MBC 공연장 거리 깃발 (30세트 60면)",
+   "title": "서하 생일 광고 · MBC 공연장 주변 가로등 배너 (60면)",
    "url": "https://x.com/SeohAria_CN/status/2134238651437756874"
+  },
+  {
+   "country": "CN",
+   "end": "2027-01-07",
+   "host": "@Sunnykivi (ZAI_LightBringer)",
+   "images": [
+    "https://pbs.twimg.com/media/HaMlkEdasAEvGj4.jpg"
+   ],
+   "kind": "광고",
+   "member": "ZAI",
+   "place": "중국 허베이성 스자좡 위화구 젠화대로(동쪽) 완다광장 정류장",
+   "start": "2027-01-01",
+   "title": "자이 생일 광고 · 고향 스자좡 버스 정류장 (양면)",
+   "url": "https://x.com/Sunnykivi/status/2135592244648546455"
   },
   {
    "country": "CN",
@@ -22673,6 +22713,19 @@
    "start": "2027-01-03",
    "title": "자이 생일카페 · 상하이 (10:00~19:00, 14:30 케이크 커팅)",
    "url": "https://x.com/Sunnykivi/status/2134892220318900657"
+  },
+  {
+   "end": "2027-01-06",
+   "host": "@Sunnykivi (ZAI_LightBringer)",
+   "images": [
+    "https://pbs.twimg.com/media/HZJ4bgNWAAA2kAS.jpg"
+   ],
+   "kind": "광고",
+   "member": "ZAI",
+   "place": "서울 강남구 청담동 129-3 블루펄빌딩",
+   "start": "2027-01-06",
+   "title": "자이 생일 광고 · 청담 블루펄빌딩 전광판 (06:00~23:00 · 20초 하루 100회)",
+   "url": "https://x.com/Sunnykivi/status/2130898006152990856"
   },
   {
    "end": "2027-02-10",
@@ -25756,6 +25809,24 @@
    "th": "คังนัม โซล",
    "zh": "首尔 江南"
   },
+  "서울 강남구 언주로 729 세종빌딩 외벽": {
+   "en": "Sejong Building, 729 Eonju-ro, Gangnam-gu, Seoul",
+   "es": "Edificio Sejong, Eonju-ro 729, Gangnam-gu, Seúl",
+   "id": "Gedung Sejong, Eonju-ro 729, Gangnam-gu, Seoul",
+   "ja": "ソウル江南区 彦州路729 世宗ビル外壁",
+   "pt": "Edifício Sejong, Eonju-ro 729, Gangnam-gu, Seul",
+   "th": "ตึกเซจง 729 ออนจูโร กังนัมกู โซล",
+   "zh": "首尔江南区彦州路729号 世宗大厦外墙"
+  },
+  "서울 강남구 청담동 129-3 블루펄빌딩": {
+   "en": "Blue Pearl Building, 129-3 Cheongdam-dong, Gangnam-gu, Seoul",
+   "es": "Edificio Blue Pearl, Cheongdam-dong 129-3, Gangnam-gu, Seúl",
+   "id": "Gedung Blue Pearl, Cheongdam-dong 129-3, Gangnam-gu, Seoul",
+   "ja": "ソウル江南区 清潭洞129-3 ブルーパールビル",
+   "pt": "Edifício Blue Pearl, Cheongdam-dong 129-3, Gangnam-gu, Seul",
+   "th": "ตึก Blue Pearl 129-3 ชองดัมดง กังนัมกู โซล",
+   "zh": "首尔江南区清潭洞129-3 蓝珍珠大厦"
+  },
   "서울 마포구 신촌로2안길 40 카페07": {
    "en": "Seoul, Mapo-gu, Sinchon-ro 2-an-gil 40, Cafe07",
    "es": "Seúl, Mapo-gu, Sinchon-ro 2-an-gil 40, Cafe07",
@@ -25864,6 +25935,15 @@
    "th": "โปสเตอร์ริมถนนวันเกิด SEOHA · จาการ์ตา Blok M (ตั้งแต่ 27/12 จนกว่าจะถูกถอด · เจอแล้วใช้ #HappySeohaDay)",
    "zh": "SEOHA 生日街头海报 · 雅加达 Blok M（12/27起至撤除为止 · 找到请拍照 #HappySeohaDay）"
   },
+  "서하 생일 광고 · MBC 공연장 주변 가로등 배너 (60면)": {
+   "en": "SEOHA birthday ad · street-lamp banners around the MBC venue (60 sides)",
+   "es": "Anuncio de cumpleaños de SEOHA · banderolas en farolas junto al recinto de MBC (60 caras)",
+   "id": "Iklan ulang tahun SEOHA · banner tiang lampu di sekitar venue MBC (60 sisi)",
+   "ja": "SEOHA お誕生日広告 · MBC会場周辺の街灯バナー (60面)",
+   "pt": "Anúncio de aniversário do SEOHA · banners em postes perto do local da MBC (60 faces)",
+   "th": "โฆษณาวันเกิด SEOHA · แบนเนอร์เสาไฟรอบสถานที่จัดงาน MBC (60 ด้าน)",
+   "zh": "SEOHA 生日广告 · MBC场外路灯道旗 (60面)"
+  },
   "서하 생일 광고 · 명동 MEGA 전광판 (06:00~24:00, 20초 · 하루 100회 이상)": {
    "en": "SEOHA birthday ad · Myeongdong MEGA electric board (06:00~24:00, 20 sec · 100+ times a day)",
    "es": "Anuncio de cumpleaños de SEOHA · Myeongdong MEGA pantalla electrónica (06:00~24:00, 20 seg · más de 100 veces al día)",
@@ -25926,15 +26006,6 @@
    "pt": "Anúncio de aniversário de SEOHA · Telão da Estação Hongik Univ. (20 seg · 100 vezes por dia)",
    "th": "โฆษณาวันเกิด SEOHA · จอ สถานี Hongik Univ. (20 วินาที · 100 ครั้งต่อวัน)",
    "zh": "SEOHA 生日广告 · 弘大入口站 电子屏（20秒 · 每天100次）"
-  },
-  "서하 생일 서포트 · MBC 공연장 거리 깃발 (30세트 60면)": {
-   "en": "SEOHA birthday support · street flags at the MBC venue (30 sets, 60 sides)",
-   "es": "Apoyo por el cumpleaños de SEOHA · banderas en la calle del recinto de MBC (30 juegos, 60 caras)",
-   "id": "Dukungan ulang tahun SEOHA · bendera jalan di venue MBC (30 set, 60 sisi)",
-   "ja": "SEOHA お誕生日サポート · MBC会場の街頭フラッグ (30組60面)",
-   "pt": "Apoio de aniversário do SEOHA · bandeiras na rua do local da MBC (30 conjuntos, 60 faces)",
-   "th": "ซัพพอร์ตวันเกิด SEOHA · ธงริมถนนหน้างาน MBC (30 ชุด 60 ด้าน)",
-   "zh": "SEOHA 生日应援 · MBC场外街旗 (30组60面)"
   },
   "서하 생일카페 XIX: METONIC (12:00~19:00)": {
    "en": "SEOHA Birthday Cafe XIX: METONIC (12:00~19:00)",
@@ -26459,6 +26530,15 @@
    "th": "เปิดการแจ้งเตือนและฟอลโลว์ a2osoulstation จะได้รู้ตอนเริ่มออนแอร์",
    "vi": "Bật thông báo và theo dõi a2osoulstation để nhận thông báo khi lên sóng",
    "zh": "允许通知并关注 a2osoulstation，开播时会收到提醒"
+  },
+  "압구정로데오역 지하 1층 대합실·환승 통로": {
+   "en": "Apgujeong Rodeo Station, B1 concourse & transfer passage",
+   "es": "Estación Apgujeong Rodeo, vestíbulo B1 y pasillo de transbordo",
+   "id": "Stasiun Apgujeong Rodeo, aula B1 & lorong transfer",
+   "ja": "狎鴎亭ロデオ駅 地下1階コンコース・乗換通路",
+   "pt": "Estação Apgujeong Rodeo, saguão B1 e passagem",
+   "th": "สถานีอัปกูจองโรเดโอ ชั้น B1 และทางเชื่อม",
+   "zh": "狎鸥亭罗德奥站 地下1层站厅·换乘通道"
   },
   "애플뮤직": {
    "en": "Apple Music (KR)",
@@ -27281,14 +27361,50 @@
    "th": "รายละเอียด → ส่งการ์ดผลลัพธ์ทาง KakaoTalk บันทึกรูป หรือ X",
    "zh": "详情 → 可通过KakaoTalk、保存图片或X发送结果卡"
   },
-  "자이 가요대전 응원 · 크리스마스 거리 깃발 (30세트 60면)": {
-   "en": "ZAI Gayo Daejeon support · Christmas street flags (30 sets, 60 sides)",
-   "es": "Apoyo a ZAI en Gayo Daejeon · banderas navideñas en la calle (30 juegos, 60 caras)",
-   "id": "Dukungan ZAI di Gayo Daejeon · bendera jalan Natal (30 set, 60 sisi)",
-   "ja": "ZAI 歌謡大典応援 · クリスマス街頭フラッグ (30組60面)",
-   "pt": "Apoio ao ZAI no Gayo Daejeon · bandeiras de Natal na rua (30 conjuntos, 60 faces)",
-   "th": "ซัพพอร์ต ZAI งาน Gayo Daejeon · ธงริมถนนธีมคริสต์มาส (30 ชุด 60 ด้าน)",
-   "zh": "ZAI 歌谣大战应援 · 圣诞道旗 (30组60面)"
+  "자이 가요대전 응원 · 크리스마스 가로등 배너 (60면)": {
+   "en": "ZAI Gayo Daejeon support · Christmas street-lamp banners (60 sides)",
+   "es": "Apoyo a ZAI en Gayo Daejeon · banderolas navideñas en farolas (60 caras)",
+   "id": "Dukungan ZAI di Gayo Daejeon · banner tiang lampu Natal (60 sisi)",
+   "ja": "ZAI 歌謡大典応援 · クリスマス街灯バナー (60面)",
+   "pt": "Apoio ao ZAI no Gayo Daejeon · banners de Natal em postes (60 faces)",
+   "th": "ซัพพอร์ต ZAI งาน Gayo Daejeon · แบนเนอร์เสาไฟธีมคริสต์มาส (60 ด้าน)",
+   "zh": "ZAI 歌谣大战应援 · 圣诞路灯道旗 (60面)"
+  },
+  "자이 생일 광고 · 강남 도산 대형 전광판 (06:00~23:00 · 30초 하루 100회)": {
+   "en": "ZAI birthday ad · Signature Dosan big screen, Gangnam (6 AM–11 PM · 30 sec, 100x/day)",
+   "es": "Anuncio de cumpleaños de ZAI · pantalla gigante Signature Dosan, Gangnam (6:00–23:00 · 30 s, 100 veces/día)",
+   "id": "Iklan ulang tahun ZAI · layar besar Signature Dosan, Gangnam (06.00–23.00 · 30 detik, 100x/hari)",
+   "ja": "ZAI お誕生日広告 · 江南 島山大型ビジョン (06:00〜23:00 · 30秒 1日100回)",
+   "pt": "Anúncio de aniversário do ZAI · telão Signature Dosan, Gangnam (6h–23h · 30 s, 100x/dia)",
+   "th": "โฆษณาวันเกิด ZAI · จอยักษ์ Signature Dosan กังนัม (06:00–23:00 · 30 วินาที วันละ 100 ครั้ง)",
+   "zh": "ZAI 生日广告 · 江南Signature Dosan大屏 (06:00~23:00 · 30秒 每天100次)"
+  },
+  "자이 생일 광고 · 고향 스자좡 버스 정류장 (양면)": {
+   "en": "ZAI birthday ad · bus stop in his hometown Shijiazhuang (double-sided)",
+   "es": "Anuncio de cumpleaños de ZAI · parada de bus en su ciudad natal, Shijiazhuang (doble cara)",
+   "id": "Iklan ulang tahun ZAI · halte bus di kampung halamannya, Shijiazhuang (dua sisi)",
+   "ja": "ZAI お誕生日広告 · 故郷・石家荘のバス停 (両面)",
+   "pt": "Anúncio de aniversário do ZAI · ponto de ônibus na cidade natal, Shijiazhuang (frente e verso)",
+   "th": "โฆษณาวันเกิด ZAI · ป้ายรถเมล์ที่บ้านเกิด สือเจียจวง (สองด้าน)",
+   "zh": "ZAI 生日广告 · 家乡石家庄公交站牌 (双面)"
+  },
+  "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)": {
+   "en": "ZAI birthday ad · 30 pillar screens at Apgujeong Rodeo Station (5 AM–1 AM · 20 sec, 100x/day)",
+   "es": "Anuncio de cumpleaños de ZAI · 30 pantallas en columnas, estación Apgujeong Rodeo (5:00–1:00 · 20 s, 100 veces/día)",
+   "id": "Iklan ulang tahun ZAI · 30 layar pilar di Stasiun Apgujeong Rodeo (05.00–01.00 · 20 detik, 100x/hari)",
+   "ja": "ZAI お誕生日広告 · 狎鴎亭ロデオ駅 柱型ビジョン30面 (05:00〜翌01:00 · 20秒 1日100回)",
+   "pt": "Anúncio de aniversário do ZAI · 30 telas em pilares na estação Apgujeong Rodeo (5h–1h · 20 s, 100x/dia)",
+   "th": "โฆษณาวันเกิด ZAI · จอเสา 30 จอ สถานีอัปกูจองโรเดโอ (05:00–01:00 · 20 วินาที วันละ 100 ครั้ง)",
+   "zh": "ZAI 生日广告 · 狎鸥亭罗德奥站数字立柱30面 (05:00~次日01:00 · 20秒 每天100次)"
+  },
+  "자이 생일 광고 · 청담 블루펄빌딩 전광판 (06:00~23:00 · 20초 하루 100회)": {
+   "en": "ZAI birthday ad · Blue Pearl Building screen, Cheongdam (6 AM–11 PM · 20 sec, 100x/day)",
+   "es": "Anuncio de cumpleaños de ZAI · pantalla del edificio Blue Pearl, Cheongdam (6:00–23:00 · 20 s, 100 veces/día)",
+   "id": "Iklan ulang tahun ZAI · layar Gedung Blue Pearl, Cheongdam (06.00–23.00 · 20 detik, 100x/hari)",
+   "ja": "ZAI お誕生日広告 · 清潭ブルーパールビル大型ビジョン (06:00〜23:00 · 20秒 1日100回)",
+   "pt": "Anúncio de aniversário do ZAI · telão do Blue Pearl, Cheongdam (6h–23h · 20 s, 100x/dia)",
+   "th": "โฆษณาวันเกิด ZAI · จอตึก Blue Pearl ชองดัม (06:00–23:00 · 20 วินาที วันละ 100 ครั้ง)",
+   "zh": "ZAI 生日广告 · 清潭洞蓝珍珠大厦大屏 (06:00~23:00 · 20秒 每天100次)"
   },
   "자이 생일 굿즈 나눔 · A6 글리터 스티커+엽서, 퀴즈 정답자 모찌 브로치 (12/24 22:00 KST 신청 폼 오픈)": {
    "en": "ZAI birthday giveaway · A6 glitter sticker + postcard, mochi brooch for correct quiz answers (form opens Dec 24, 22:00 KST)",
@@ -27452,6 +27568,15 @@
    "pt": "Apareceu em programas de dança chineses",
    "th": "เคยออกรายการเต้นในจีน",
    "zh": "参加中国舞蹈节目"
+  },
+  "중국 허베이성 스자좡 위화구 젠화대로(동쪽) 완다광장 정류장": {
+   "en": "Wanda Plaza bus stop, Jianhua St. (East), Yuhua District, Shijiazhuang, Hebei, China",
+   "es": "Parada Wanda Plaza, Jianhua St. (este), distrito Yuhua, Shijiazhuang, China",
+   "id": "Halte Wanda Plaza, Jianhua St. (timur), Distrik Yuhua, Shijiazhuang, Tiongkok",
+   "ja": "中国河北省石家荘市裕華区 建華大街(東) 万達広場バス停",
+   "pt": "Ponto Wanda Plaza, Jianhua St. (leste), distrito Yuhua, Shijiazhuang, China",
+   "th": "ป้าย Wanda Plaza ถ.เจี้ยนหัว (ตะวันออก) เขตอวี้หัว สือเจียจวง ประเทศจีน",
+   "zh": "河北省石家庄市裕华区建华大街(东)万达广场站"
   },
   "중국·인도네시아 이벤트도 있어요 — 우리 나라 이벤트는 맨 아래에서 제보해 주세요": {
    "en": "Includes events in China and Indonesia. Send us events in your country from the bottom of the section",
