@@ -486,7 +486,7 @@
     ],
     [
      "2026-12-23",
-     89
+     81
     ]
    ],
    "service": "멜론",
@@ -7333,12 +7333,20 @@
     "title": "📚 스밍·투표 가이드가 새로워졌어요"
    },
    {
-    "body": "문식당 메뉴가 99개에서 209개로 늘었어요. 그림도 전부 크레용 손그림으로 바꿨어요",
+    "body": "메뉴가 99개에서 209개로 늘고 그림도 전부 크레용 손그림이 됐어요. 앱을 켜면 지찬이가 반겨 줘요",
     "date": "2026-12-23",
     "detail": [
      [
       "🍜 새로 들어온 메뉴",
       "훠궈·써브웨이·연어 샐러드 등 110개를 더했어요. 마라탕·초밥은 이제 점심에도 나와요"
+     ],
+     [
+      "👋 새 오프닝",
+      "앱을 켤 때마다 다른 지찬이 사진과 '점심 뭐 먹지찬?' 인사가 나와요"
+     ],
+     [
+      "📍 버튼 정리",
+      "메뉴를 뽑으면 근처에서 찾기·공유하기·지찬이한테 추천이 바로 아래 한 줄에 나와요"
      ],
      [
       "🥗 가볍게 고르기",
@@ -7350,8 +7358,8 @@
      ]
     ],
     "go": "menu.html",
-    "image": "img/news/2026-12-23b.webp",
-    "title": "🍱 문식당 메뉴 209개, 전부 손그림으로"
+    "image": "img/news/2026-12-23d.webp",
+    "title": "🍱 문식당 새 단장 — 메뉴 209개, 새 오프닝"
    },
    {
     "body": "에투소 생일카페·광고·팬 이벤트를 응원 탭 한곳에서 보고, 나라·종류·멤버별로 고를 수 있어요",
@@ -7372,7 +7380,8 @@
     ],
     "go": "#supports",
     "image": "img/news/2026-12-23.webp",
-    "title": "🎂 생카·광고·팬 이벤트 모아 보기"
+    "title": "🎂 생카·광고·팬 이벤트 모아 보기",
+    "url": "https://x.com/A2OSOUL_Tracker/status/2135558251081236620"
    },
    {
     "body": "알림에서 '새 포토카드'를 켜면 최애 카드가 들어올 때 바로, 최애가 없으면 그날 들어온 카드를 저녁 7시에 모아서 알려 줘요",
@@ -23359,7 +23368,10 @@
   {
    "end": "2027-01-01",
    "host": "@Ayden_Thalassa",
-   "images": [],
+   "images": [
+    "https://pbs.twimg.com/media/HaNFdmja0AAOKzS.jpg",
+    "https://pbs.twimg.com/media/HaNFdmebEAAaGoy.jpg"
+   ],
    "kind": "광고",
    "member": "AYDEN",
    "place": "고양 일산서구 MBC 드림센터 일대",
@@ -26647,6 +26659,24 @@
    "th": "เช็กอินรายวัน",
    "zh": "每日签到检查"
   },
+  "메뉴가 99개에서 209개로 늘고 그림도 전부 크레용 손그림이 됐어요. 앱을 켜면 지찬이가 반겨 줘요": {
+   "en": "The menu grew from 99 to 209 dishes, all in crayon-style drawings, and Jichan greets you when you open the app",
+   "es": "El menú pasó de 99 a 209 platos, todos con dibujos estilo crayón, y Jichan te recibe al abrir la app",
+   "id": "Menu bertambah dari 99 jadi 209, semua bergaya gambar krayon, dan Jichan menyambutmu saat aplikasi dibuka",
+   "ja": "メニューが99個から209個に増え、絵もすべてクレヨン風の手描きになりました。アプリを開くとジチャンが迎えてくれます",
+   "pt": "O cardápio foi de 99 para 209 pratos, todos em estilo giz de cera, e o Jichan recebe você ao abrir o app",
+   "th": "เมนูเพิ่มจาก 99 เป็น 209 รายการ ภาพทั้งหมดเป็นลายเส้นสีเทียน และจีชานจะต้อนรับเมื่อเปิดแอป",
+   "zh": "菜单从99道增加到209道，图片也全部换成蜡笔手绘风。打开App，智璨会迎接你"
+  },
+  "메뉴를 뽑으면 근처에서 찾기·공유하기·지찬이한테 추천이 바로 아래 한 줄에 나와요": {
+   "en": "After you pick a dish, Find nearby, Share and Recommend to Jichan appear in one row right below",
+   "es": "Al elegir un plato, buscar cerca, compartir y recomendar a Jichan aparecen en una fila justo debajo",
+   "id": "Setelah memilih menu, cari terdekat, bagikan, dan rekomendasikan ke Jichan muncul sebaris di bawahnya",
+   "ja": "メニューを引くと、近くで探す・共有・ジチャンにおすすめがすぐ下に1列で出ます",
+   "pt": "Depois de sortear um prato, buscar por perto, compartilhar e recomendar ao Jichan aparecem em uma linha logo abaixo",
+   "th": "เมื่อสุ่มเมนูแล้ว ปุ่มหาใกล้ฉัน แชร์ และแนะนำให้จีชานจะอยู่แถวเดียวด้านล่าง",
+   "zh": "抽到菜单后，附近查找、分享、推荐给智璨会在下方排成一行"
+  },
   "메이크스타": {
    "en": "Makestar",
    "es": "Makestar",
@@ -28756,6 +28786,15 @@
    "pt": "Guia de votação por app",
    "th": "คู่มือโหวตแยกตามแอป",
    "zh": "各App投票指南"
+  },
+  "앱을 켤 때마다 다른 지찬이 사진과 '점심 뭐 먹지찬?' 인사가 나와요": {
+   "en": "Each time you open the app, you'll see a different Jichan photo and a mealtime greeting",
+   "es": "Cada vez que abras la app verás otra foto de Jichan y un saludo según la hora",
+   "id": "Setiap buka aplikasi, muncul foto Jichan yang berbeda dan sapaan sesuai waktu makan",
+   "ja": "アプリを開くたびに、違うジチャンの写真と食事の時間に合わせたあいさつが出ます",
+   "pt": "A cada vez que abrir o app, aparece uma foto diferente do Jichan e uma saudação conforme o horário",
+   "th": "ทุกครั้งที่เปิดแอปจะเห็นรูปจีชานที่ต่างกันพร้อมคำทักทายตามมื้ออาหาร",
+   "zh": "每次打开App，都会出现不同的智璨照片和用餐问候"
   },
   "약 1개월": {
    "en": "About 1 month",
@@ -32061,6 +32100,15 @@
    "th": "🍱 Moon Sikdang: 209 เมนู วาดมือทั้งหมด",
    "zh": "🍱 MOON食堂：209道菜，全部手绘"
   },
+  "🍱 문식당 새 단장 — 메뉴 209개, 새 오프닝": {
+   "en": "🍱 Moon Sikdang refresh: 209 dishes and a new opening",
+   "es": "🍱 Moon Sikdang renovado: 209 platos y nueva apertura",
+   "id": "🍱 Moon Sikdang tampil baru: 209 menu dan pembuka baru",
+   "ja": "🍱 ムン食堂リニューアル — メニュー209個、新しいオープニング",
+   "pt": "🍱 Moon Sikdang renovado: 209 pratos e nova abertura",
+   "th": "🍱 Moon Sikdang โฉมใหม่: 209 เมนู พร้อมหน้าเปิดใหม่",
+   "zh": "🍱 MOON食堂焕新 — 209道菜单和全新开场"
+  },
   "🍱 오늘 뭐 먹지찬": {
    "en": "🍱 What should Jichan eat today",
    "es": "🍱 ¿Qué come Jichan hoy?",
@@ -32128,6 +32176,15 @@
    "pt": "🏆 Rankings",
    "th": "🏆 อันดับ",
    "zh": "🏆 排行榜"
+  },
+  "👋 새 오프닝": {
+   "en": "👋 New opening",
+   "es": "👋 Nueva apertura",
+   "id": "👋 Pembuka baru",
+   "ja": "👋 新しいオープニング",
+   "pt": "👋 Nova abertura",
+   "th": "👋 หน้าเปิดใหม่",
+   "zh": "👋 全新开场"
   },
   "👥 멤버별 친밀도": {
    "en": "👥 By member",
@@ -32257,6 +32314,15 @@
    "pt": "📊 Como os pontos funcionam",
    "th": "📊 วิธีนับคะแนน",
    "zh": "📊 积分规则"
+  },
+  "📍 버튼 정리": {
+   "en": "📍 Tidier buttons",
+   "es": "📍 Botones más ordenados",
+   "id": "📍 Tombol lebih rapi",
+   "ja": "📍 ボタンを整理",
+   "pt": "📍 Botões mais organizados",
+   "th": "📍 จัดปุ่มใหม่",
+   "zh": "📍 按钮整理"
   },
   "📍 언제·어디서": {
    "en": "📍 When & where",
