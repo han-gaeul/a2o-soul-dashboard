@@ -2224,10 +2224,15 @@ if ("serviceWorker" in navigator) {
     const card = (x) => {
       const m = (data.members || []).find((y) => y.name === x.member), imgs = x.images || [];
       const full = tc(x.title) || "", cut = /^(.{4,}?)\s*[(（]([^()（）]+)[)）]\s*$/.exec(full);  // 끝 괄호(시간·횟수)는 작은 글씨로
-      const fall = () => {  // 포스터가 없으면 멤버 사진, 단체면 공식 단체사진(@A2O_SOUL 11/22 인기가요 · 세로 사진)
-        const f = el("img", { src: m && m.photo ? m.photo : "https://pbs.twimg.com/media/HXtIwmSaYAArPIm.jpg?name=small", alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
-        f.addEventListener("error", () => f.replaceWith(el("span", { class: "sup-emo" }, EMO[x.kind] || "🌏")));
-        return el("span", { class: "sup-ph" }, f);
+      const fall = () => {  // 포스터가 없으면 멤버 사진, 단체면 공식 단체 컨셉 포토(@A2O_SOUL 11/6 'Dancing in the Dark') — 가로 사진이라 위아래 배경은 사진 끝을 늘려 이음
+        const g = !(m && m.photo), src = g ? "https://pbs.twimg.com/media/HWaKAPjaAAASLtT.jpg?name=small" : m.photo;
+        const box = el("span", { class: `sup-ph${g ? " sup-grp" : ""}` });
+        for (let n = 0; n < (g ? 3 : 1); n++) {
+          const f = el("img", { src, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+          f.addEventListener("error", () => { box.className = "sup-ph"; box.replaceChildren(el("span", { class: "sup-emo" }, EMO[x.kind] || "🌏")); });
+          box.append(f);
+        }
+        return box;
       };
       const pic = el("div", { class: "sup-pic" });
       if (imgs.length) {
