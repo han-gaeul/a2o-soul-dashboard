@@ -31542,10 +31542,22 @@
    "zh": "别单曲循环，改播放1~2小时的歌单"
   },
   "한 곡 반복 대신 재생목록으로 (스밍·음반 메뉴의 스밍 리스트)": {
-   "en": "Use a playlist instead of one song on repeat"
+   "en": "Use a playlist instead of one song on repeat",
+   "es": "Lista de reproducción en lugar de repetir una canción (lista de streaming en el menú de streaming/álbum)",
+   "id": "Playlist sebagai ganti mengulang satu lagu (daftar streaming di menu streaming/album)",
+   "ja": "1曲リピートの代わりにプレイリストで（ストリーミング・アルバムメニューのストリーミングリスト）",
+   "pt": "Playlist em vez de repetir uma música (lista de streaming no menu de streaming/álbum)",
+   "th": "ใช้เพลย์ลิสต์แทนการเล่นซ้ำเพลงเดียว (รายการสตรีมมิ่งในเมนูสตรีมมิ่ง/อัลบั้ม)",
+   "zh": "用播放列表代替单曲循环（流媒体·专辑菜单中的流媒体列表）"
   },
   "한 곡 반복·셔플은 끄기": {
-   "en": "Turn off repeat-one and shuffle"
+   "en": "Turn off repeat-one and shuffle",
+   "es": "Desactivar repetición de una canción y aleatorio",
+   "id": "Matikan ulang satu lagu dan acak",
+   "ja": "1曲リピート・シャッフルはオフ",
+   "pt": "Desative a repetição de uma música e o aleatório",
+   "th": "ปิดการเล่นซ้ำเพลงเดียวและการสุ่มเพลง",
+   "zh": "关闭单曲循环和随机播放"
   },
   "한 달": {
    "en": "per month",
@@ -31586,10 +31598,22 @@
    "zh": "一次最多500票"
   },
   "한 시간에 한 번 직접 조작": {
-   "en": "Interact once an hour"
+   "en": "Interact once an hour",
+   "es": "Control manual una vez por hora",
+   "id": "Kontrol manual sekali per jam",
+   "ja": "1時間に1回、手動で操作",
+   "pt": "Controle manual uma vez por hora",
+   "th": "ควบคุมด้วยตนเองหนึ่งครั้งต่อชั่วโมง",
+   "zh": "每小时手动操作一次"
   },
   "한 인터넷에서 여러 계정을 돌리지 않기": {
-   "en": "Don't run several accounts on one connection"
+   "en": "Don't run several accounts on one connection",
+   "es": "No usar varias cuentas en la misma conexión a internet",
+   "id": "Jangan menjalankan banyak akun di satu koneksi internet",
+   "ja": "同じインターネット回線で複数のアカウントを使わない",
+   "pt": "Não use várias contas na mesma conexão de internet",
+   "th": "อย่าใช้หลายบัญชีบนอินเทอร์เน็ตเดียวกัน",
+   "zh": "同一网络不要使用多个账号"
   },
   "한국어를 몰라도 되나요?": {
    "en": "Do I need to know Korean?",
@@ -31731,7 +31755,13 @@
    "zh": "海外粉丝"
   },
   "해외 팬 시작하기": {
-   "en": "New international fans"
+   "en": "New international fans",
+   "es": "Empezar como fan internacional",
+   "id": "Mulai sebagai fans luar negeri",
+   "ja": "海外ファンを始める",
+   "pt": "Começar como fã internacional",
+   "th": "เริ่มต้นเป็นแฟนจากต่างประเทศ",
+   "zh": "开始成为海外粉丝"
   },
   "해외 팬은 Spotify·Apple Music·YouTube Music에서 — 국내 차트엔 안 들어가지만 글로벌 차트·바이럴 차트에 반영돼요": {
    "en": "Global fans: use Spotify, Apple Music or YouTube Music — they don't count toward Korean charts but do count for global and viral charts",
@@ -31807,7 +31837,13 @@
    "zh": "点页面上方🔔提醒 → 勾选“🃏 新小卡” → 保存"
   },
   "화질은 480p 이상": {
-   "en": "480p or higher"
+   "en": "480p or higher",
+   "es": "Calidad de video de 480p o superior",
+   "id": "Kualitas video 480p atau lebih tinggi",
+   "ja": "画質は480p以上",
+   "pt": "Qualidade de vídeo 480p ou superior",
+   "th": "คุณภาพวิดีโอ 480p ขึ้นไป",
+   "zh": "画质需为480p或以上"
   },
   "활동곡 — 음방 무대에서 부르는 곡 (지금은 'Dancing in the Dark')": {
    "en": "Promo track — the song performed on music shows (now 'Dancing in the Dark')",
