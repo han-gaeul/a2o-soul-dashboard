@@ -17,8 +17,19 @@
 #     country: TH         # 선택 — 해외 팬 이벤트면 나라 코드 2글자 (국기·나라 거르기로 나옴, 없으면 한국)
 #     design: "@아이디"    # 선택 — 광고 디자인한 계정 (주최와 다를 때)
 #     open_end: true      # 선택 — 종료일을 모를 때 (화면엔 시작일만, end는 숨길 날짜)
-#   kind 예: 생일카페 · 서포트 · 광고 · 나눔 · 컵홀더 · 스트리밍 파티 · 상영회 · 기타
+#   kind 예: 생일카페 · 서포트 · 광고 · 나눔 · 컵홀더 · 네컷 · 스트리밍 파티 · 상영회 · 기타
 supports:
+  - kind: 네컷
+    member: HANSUNG
+    title: "한성 크리스마스 네컷 프레임 · 중국 JUSTPOTO 전 매장 (프레임 번호 AB82988)"
+    start: 2026-12-23
+    end: 2027-03-31   # 원글 '기간 제한 없음' — 화면엔 시작일만, 이날 숨김
+    open_end: true
+    country: CN
+    place: 중국 전국 JUSTPOTO 오프라인 매장
+    host: "laLa_hs (샤오홍슈)"
+    credit: "@SouLite1012"
+    url: https://x.com/SouLite1012/status/2135614438334173356
   - kind: 광고
     member: ZAI
     title: "자이 생일 광고 · 고향 스자좡 버스 정류장 (양면)"
