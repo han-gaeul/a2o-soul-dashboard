@@ -2173,8 +2173,11 @@ def collect(cfg, rescan=False):
         # 🎂 생카·광고·서포트 글 찾기 — 팬 계정을 몰라도 키워드 검색으로 (3시간마다, 한 번에 최대 20개만 읽음)
         #   찾은 글은 팬 계정 글처럼 '자동 수집 확인 필요' 이슈로만 (support.yml엔 확인 후 손으로)
         sn_ = load_json("support_new.json", [])  # 예전에 들어간 투표 독려 글 치우기
-        if any(not_support(r.get("author"), r.get("text")) for r in sn_):
-            save_json("support_new.json", [r for r in sn_ if not not_support(r.get("author"), r.get("text"))])
+        # SUPPORT_NEW_V3 12/23: 이미 support.yml에 넣은 글(주석에 적은 같은 내용 글 포함)도 바로 뺌 — 전엔 새 글이 들어올 때만 정리돼서 넣은 글이 계속 보였음
+        in_yml = (ROOT / "support.yml").read_text(encoding="utf-8")
+        keep_ = [r for r in sn_ if str(r.get("id")) not in in_yml and not not_support(r.get("author"), r.get("text"))]
+        if len(keep_) != len(sn_):
+            save_json("support_new.json", keep_)
         sup = store.setdefault("x_support", {})
         if x_slow and (not sup.get("at") or now - datetime.fromisoformat(sup["at"]) >= timedelta(hours=3)):
             # SUPPORT_SEARCH_V2 (12/21): 해외(중국·일본·동남아) 생카·광고도 — 중국어·일본어·영어 키워드 추가
