@@ -1178,15 +1178,26 @@ def fan_check(dash, push, priv, state, now, site):
     if "fan_sent" not in state:  # 처음: 이미 시작한 건 보낸 것으로만
         state["fan_sent"] = [key(x) for x in items if str(x.get("start"))[:10] < today]
         print(f"[팬 이벤트 알림] 처음 실행 — 이미 시작한 {len(state['fan_sent'])}건은 보낸 것으로 기록")
+    # FAN_DEDUP_V1 (12/23): 제목·날짜·링크를 고쳐도 같은 이벤트면 다시 안 보냄 (끝 괄호 뺀 제목 또는 링크+장소가 같으면 같은 이벤트)
+    base = lambda s: re.sub(r"\s*\([^)]*\)?$", "", s).strip()
+    ukey = lambda x: f"u|{x.get('url', '')}|{x.get('place', '')}"[:200]
+    tkey = lambda x: f"t|{x.get('member', '')}|{base(str(x.get('title') or ''))}"
     sent_keys = set(state["fan_sent"])
-    todo = [(x, False) for x in items if key(x) not in sent_keys] if now.hour >= FAN_HOUR else []
+    for s_ in state["fan_sent"]:
+        pre_, rest = ("pre|", s_[4:]) if s_.startswith("pre|") else ("", s_)
+        p_ = rest.split("|", 2)
+        if len(p_) == 3 and p_[0][:2] == "20":
+            sent_keys.add(f"{pre_}t|{p_[1]}|{base(p_[2])}")
+    done = lambda x, pre="": any(pre + k in sent_keys for k in (key(x), tkey(x), ukey(x)))
+    state["fan_sent"] += [ukey(x) for x in items if done(x) and ukey(x) not in sent_keys]  # 예전에 보낸 것도 링크로 기억
+    todo = [(x, False) for x in items if not done(x)] if now.hour >= FAN_HOUR else []
     # 생일카페·컵홀더: 일주일 전 저녁 8시 이후 미리 한 번 더
     if now.hour >= FAN_PRE_HOUR:
         todo += [(x, True) for x in allx if tomorrow <= str(x.get("start", ""))[:10] <= pre_day and ((x.get("kind") or "") in FAN_PRE_KINDS or str(x.get("start", ""))[:10] == str(x.get("end", ""))[:10])
-                 and "pre|" + key(x) not in sent_keys]
+                 and not done(x, "pre|")]
     if not todo:
         return state
-    state["fan_sent"] = (state["fan_sent"] + [("pre|" if pre else "") + key(x) for x, pre in todo])[-300:]
+    state["fan_sent"] = (state["fan_sent"] + [("pre|" if pre else "") + k(x) for x, pre in todo for k in (key, ukey)])[-600:]
     if not (priv and push.get("api")):
         return state
     try:

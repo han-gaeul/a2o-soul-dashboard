@@ -193,12 +193,14 @@ supports:
     url: https://x.com/BIGCChoice/status/2134941947542327388
   - kind: 광고
     member: ZET
-    title: 피크닠 48주차 위클리 핔차트 우승 광고 (12월 중 송출, 10:00~22:00)
-    start: 2026-12-09
-    end: 2026-12-31
+    title: 피크닠 48주차 위클리 핔차트 우승 광고 (10:00~22:00)
+    start: 2026-12-20
+    end: 2026-12-23      # 12/21 실제 송출 글 — 2일 → 4일로 연장
     place: 코엑스 별마당길 사이니지
     host: "@picnic_kr"
-    url: https://x.com/picnic_kr/status/2130589108128915893
+    design: "@Johnf9f0b"
+    url: https://x.com/picnic_kr/status/2134835938039615879
+    image: https://pbs.twimg.com/ext_tw_video_thumb/2134835848575057920/pu/img/olE7CboD90ZvTLPW.jpg
   - kind: 광고
     member: TAI
     title: 피크닠 49주차 위클리 핔차트 우승 광고 (12월 중 송출, 10:00~22:00)
@@ -206,7 +208,9 @@ supports:
     end: 2026-12-31
     place: 코엑스 별마당길 사이니지
     host: "@picnic_kr"
-    url: https://x.com/picnic_kr/status/2133051184160075853
+    design: "@tailstales11"
+    url: https://x.com/picnic_kr/status/2133851142652092898   # 12/18 시안 공지 (정확한 송출 날짜는 아직)
+    image: https://pbs.twimg.com/ext_tw_video_thumb/2133851100306395136/pu/img/gOenxBforHsQkBUU.jpg
   - kind: 생일카페
     member: SEOHA
     title: "서하 생일카페 XIX: METONIC (12:00~19:00)"
