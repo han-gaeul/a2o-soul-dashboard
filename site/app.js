@@ -2248,7 +2248,7 @@ if ("serviceWorker" in navigator) {
     const row = el("div", { class: "sup-filters" }), list = el("div", { class: "supports-list" });
     const md = (d) => d.slice(5).replace("-", ".");
     const dleft = (d) => Math.round((Date.parse(d) - Date.parse(todayKst)) / 864e5);
-    const EMO = { "생일카페": "☕", "광고": "📺", "서포트": "💜", "나눔": "🎁", "컵홀더": "🥤", "스트리밍 파티": "🎧", "상영회": "🎬" };
+    const EMO = { "생일카페": "☕", "광고": "📺", "서포트": "💜", "나눔": "🎁", "컵홀더": "🥤", "스트리밍 파티": "🎧", "상영회": "🎬", "네컷": "📸" };
     const card = (x) => {
       const m = (data.members || []).find((y) => y.name === x.member), imgs = x.images || [];
       const full = tc(x.title) || "", cut = /^(.{4,}?)\s*[(（]([^()（）]+)[)）]\s*$/.exec(full);  // 끝 괄호(시간·횟수)는 작은 글씨로
