@@ -305,7 +305,7 @@ if ("serviceWorker" in navigator) {
   let firstShow = true;  // 처음 열 때 자동으로 뜨는 한눈에 탭은 '본 탭'으로 안 셈 (주소에 #탭이 있으면 셈)
   const drawers = {};
   // 공유 링크: #member/MOON → 멤버 탭, #ep/날짜/방송 → 영상 탭, #cmp/날짜/방송/A/B → 직캠 탭
-  const ROUTE_TAB = { member: "members", pc: "members", supports: "cheer", ep: "videos", cmp: "videos", fancams: "videos", shops: "cheer", post: "community", vote: "cheer", collab: "cheer", mv: "videos", radio: "cheer", shows: "cheer" };  // 직캠 탭은 영상 탭으로 합침
+  const ROUTE_TAB = { member: "members", pc: "members", supports: "cheer", ep: "videos", cmp: "videos", fancams: "videos", shops: "cheer", post: "community", vote: "cheer", collab: "cheer", mv: "videos", radio: "cheer", howto: "cheer", shows: "cheer" };  // 직캠 탭은 영상 탭으로 합침
   const route = () => decodeURIComponent(location.hash.slice(1)).split("/");
   let noticeSeen = () => {};  // 공지 글이 있으면 아래에서 채움
   function showTab() {
@@ -324,7 +324,7 @@ if ("serviceWorker" in navigator) {
     if (!(firstShow && !location.hash)) tabHit(cur);
     firstShow = false;
     if (head === "shops") setTimeout(() => $("shopHome")?.scrollIntoView({ behavior: "smooth" }), 80);  // 한눈에 '음반 구매처' 링크 → 응원 탭
-    const SEC = { pc: "pcSec", supports: "supportsSec", vote: "votesSec", collab: "collabSec", mv: "mvSec", radio: "radioSec", shows: "showSchedSec" };  // 예전 탭 주소 → 합친 탭의 그 칸으로
+    const SEC = { pc: "pcSec", supports: "supportsSec", vote: "votesSec", collab: "collabSec", mv: "mvSec", radio: "radioSec", howto: "howtoSec", shows: "showSchedSec" };  // 예전 탭 주소 → 합친 탭의 그 칸으로
     if (SEC[head]) setTimeout(() => $(SEC[head])?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     if (cur === "play") {  // 놀이터 탭: 처음 열 때 play.html 불러옴 (#play/typing → 그 게임) · #play/like = 나와 닮은 멤버 찾기(이 페이지 안)
       const f = $("playFrame"), like = route()[1] === "like", g = like ? "" : route().slice(1, 3).filter(Boolean).map(encodeURIComponent).join("/");  // #play/typing/member_ko_b → 그 게임·모드
