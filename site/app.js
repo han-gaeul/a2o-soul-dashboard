@@ -1281,7 +1281,7 @@ if ("serviceWorker" in navigator) {
     $("vgTitle").textContent = tc("앱별 투표 가이드");
     const chips = el("div", { class: "vg-apps", role: "tablist" }), body = el("div", { class: "vg-card" });
     const nm = (g) => tc(((data.votes || []).find((v) => String(v.app).includes(g.app)) || {}).app || g.app).replace(/\s*\(.*\)$/, "");
-    const row = (ic, lb, v) => v ? el("div", { class: "vg-row" }, el("b", {}, `${ic} ${tc(lb)}`), Array.isArray(v) ? el("ul", {}, ...v.map((x) => el("li", {}, tc(x)))) : el("p", {}, tc(v))) : null;
+    const hd = (ic, lb) => el("b", { class: "vg-hd" }, `${ic} ${tc(lb)}`);  // VOTE_GUIDE_V2 12/23: 글 목록 대신 그림 카드
     const show = (g, jump) => {
       [...chips.children].forEach((b, i) => { b.classList.toggle("on", apps[i] === g); b.setAttribute("aria-selected", String(apps[i] === g)); });
       const on = chips.children[apps.indexOf(g)]; if (on) chips.scrollTo({ left: on.offsetLeft - chips.offsetLeft - 40 });
@@ -1289,7 +1289,12 @@ if ("serviceWorker" in navigator) {
       body.replaceChildren(...[
         el("div", { class: "vg-h" }, el("span", { class: "vt-lg", style: `background:${appColor(g.app)}` }, appLetter(nm(g))), el("div", {}, el("b", {}, nm(g)), el("span", { class: "muted small" }, tc(g.use))),
           el("a", { class: "vr-go", href, target: "_blank", rel: "noopener" }, `${tc(g.url ? "웹에서 열기" : "앱 열기")} ↗`)),
-        row("🎁", "무료로 모으기", g.get), row("⏳", "사라지는 때", g.expire), row("🗳", "투표하기", g.cost), row("💡", "이렇게 쓰기", g.tip)].filter(Boolean));
+        g.max ? el("div", { class: "vg-max" }, el("div", {}, el("b", {}, tc(g.max[0]))), el("span", { class: "vg-ar", "aria-hidden": "true" }, "→"), el("div", { class: "vg-win" }, el("b", {}, tc(g.max[1]))), g.max[2] ? el("small", {}, tc(g.max[2])) : null) : null,
+        hd("🎁", "무료로 모으기"),
+        el("div", { class: "vg-earn" }, ...g.earn.map(([ic, lb, v, s]) => el("div", {}, el("i", { "aria-hidden": "true" }, ic), el("span", {}, tc(lb)), el("b", {}, tc(v)), s ? el("small", {}, tc(s)) : null))),
+        ...(g.vote ? [hd("🗳", "투표하기"), el("div", { class: "vg-vote" }, ...g.vote.map(([ic, a, b, s]) => el("div", {}, el("i", { "aria-hidden": "true" }, ic), el("span", {}, tc(a)), el("em", { "aria-hidden": "true" }, "→"), el("b", {}, tc(b)), s ? el("small", {}, tc(s)) : null)))] : []),
+        ...(g.exp ? [hd("⏳", "사라지는 때"), el("div", { class: "vg-exp" }, ...g.exp.map(([a, b]) => el("span", {}, tc(a), el("b", {}, tc(b)))))] : []),
+        g.tip ? el("p", { class: "vg-tip" }, `💡 ${tc(g.tip)}`) : null].filter(Boolean));
       if (jump) $("voteGuideSec").scrollIntoView({ behavior: "smooth", block: "start" });
     };
     apps.forEach((g) => chips.append(Object.assign(el("button", { type: "button", role: "tab" }, el("span", { class: "vt-lg", style: `background:${appColor(g.app)}` }, appLetter(nm(g))), nm(g)), { onclick: () => show(g) })));
