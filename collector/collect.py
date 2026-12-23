@@ -226,8 +226,8 @@ def load_fan_files(cfg):
     cfg["howto"] = {"checked": str(howto.get("checked") or ""),
                     "voting": [{**{k: str(v[k]) for k in keep if v.get(k)}, **({"no_air": [str(x) for x in v["no_air"]]} if v.get("no_air") else {})}
                                for v in howto.get("voting") or [] if v.get("show")],
-                    "streaming": [{"title": str(s["title"]), "steps": [str(x) for x in s.get("steps") or []],
-                                   **({"global": True} if s.get("global") else {})}
+                    "streaming": [{"tab": str(s.get("tab") or "kr"), "title": str(s["title"]), "credit": str(s.get("credit") or ""),
+                                   "cards": [[str(x) for x in c] for c in s.get("cards") or []]}  # STREAM_GUIDE_V2
                                   for s in howto.get("streaming") or [] if s.get("title")],
                     "vote_guide": json.loads(json.dumps(howto.get("vote_guide") or {}, default=str, ensure_ascii=False)),  # VOTE_GUIDE_V1
                     "radio": howto.get("radio") or {},
@@ -2357,7 +2357,7 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
     texts += [str(x.get("note") or "") for x in rd.get("programs") or []]  # 프로그램·방송사 이름은 고유명사, 신청 문구는 한국어로 보내는 거라 번역 안 함
     texts += [str(x.get("label") or "") for x in rd.get("situations") or []]
     for g in cfg["howto"]["streaming"]:
-        texts += [g["title"]] + g["steps"]
+        texts += [g["title"]] + [x for c in g["cards"] for x in c[1:]]
     for b in cfg["guide"]["beginner"]:
         texts += [b["title"]] + b["items"]
     texts += [c["note"] for c in cfg["guide"]["course"]]

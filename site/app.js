@@ -986,6 +986,14 @@ if ("serviceWorker" in navigator) {
     return `hsl(${h} 55% 45%)`;
   };
   const appLetter = (app) => ((String(app).match(/\(([A-Za-z])/) || [])[1] || String(app).trim()[0] || "?").toUpperCase();
+  const appIcon = (app, name) => {  // APP_ICON_V1 12/23: info.yml vote_apps의 icon(진짜 앱 아이콘), 없거나 못 불러오면 글자
+    const letter = () => el("span", { class: "vt-lg", style: `background:${appColor(app)}` }, appLetter(name || app));
+    const x = (data.info?.vote_apps || []).find((a) => a.icon && String(app || "").includes(a.name));
+    if (!x) return letter();
+    const im = el("img", { class: "vt-lg", src: x.icon, alt: "", loading: "lazy", decoding: "async" });
+    im.onerror = () => im.replaceWith(letter());
+    return im;
+  };
   const SHOW_RX = /더쇼|THE SHOW|쇼챔|엠카|M COUNTDOWN|뮤직뱅크|뮤뱅|음악중심|음중|인기가요|SHOW K-POP|케이팝업/i;
   // VOTE_SPLIT_V1: 방송사 앱 투표라도 결산·연말·팬 초이스·어워즈는 음방 1위와 상관없는 투표라 '어워즈·기타'로
   const NOT_SHOW_VOTE = /결산|연말|팬\s?초이스|fan\s?choice|year[- ]?end|어워즈|awards?\b|시상식/i;
@@ -1013,7 +1021,7 @@ if ("serviceWorker" in navigator) {
     const asLink = href && !v.parts;
     const tile = el(asLink ? "a" : "div", { class: `vt${urgent ? " urgent" : ""}${open ? "" : " upcoming"}`, ...(asLink ? { href, target: "_blank", rel: "noopener" } : {}) },
       el("span", { class: `vt-st${urgent ? " soon" : open ? "" : " up"}` }, urgent ? t("vote_urgent") : open ? t("vote_now") : t("vote_soon")),
-      el("div", { class: "vt-app" }, el("span", { class: "vt-lg", style: `background:${appColor(v.app || v.show)}` }, appLetter(v.app || v.show)),
+      el("div", { class: "vt-app" }, appIcon(v.app || v.show),
         el("span", {}, [tc(v.app || ""), v.show && SHOW_RX.test(v.show) ? tc(v.show) : ""].filter(Boolean).join(" · ")),
         v.fan ? el("span", { class: "chip chip-fan", title: t("vote_fan_tip") }, t("vote_fan")) : null),
       el("div", { class: "vt-t" }, title),
@@ -1043,7 +1051,7 @@ if ("serviceWorker" in navigator) {
       v.url && href !== v.url ? ext(v.url, `↗ ${t("from_notice")}`) : null,
       guideOf(v.app || "-") ? Object.assign(el("button", { type: "button", class: "linkbtn vg-link" }, `🎁 ${tc("투표권 모으는 법")} ›`), { onclick: () => openGuide(v.app) }) : null) : null;
     return el("div", { class: `vr${urgent ? " urgent" : ""}${open ? "" : " upcoming"}` },
-      el("span", { class: "vt-lg", style: `background:${appColor(v.app || v.show)}` }, appLetter(v.app || v.show)),
+      appIcon(v.app || v.show),
       el("div", { class: "vr-body" },
         el("div", { class: "vr-t" }, title, v.fan ? el("span", { class: "chip chip-fan", title: t("vote_fan_tip") }, t("vote_fan")) : null),
         el("div", { class: "vr-i muted" }, info, lt ? el("span", { class: "local-t" }, lt) : null),
@@ -1275,44 +1283,6 @@ if ("serviceWorker" in navigator) {
     $("voteHome").remove();
   }
 
-  // 📱 앱별 투표 가이드 (VOTE_GUIDE_V1 12/23, howto.yml vote_guide): 앱을 고르면 모으기·소멸·1표 값·요령
-  if (guideOf("")) {
-    const G = data.howto.vote_guide, apps = G.apps, now = G.now;
-    $("vgTitle").textContent = tc("앱별 투표 가이드");
-    const chips = el("div", { class: "vg-apps", role: "tablist" }), body = el("div", { class: "vg-card" });
-    const nm = (g) => tc(((data.votes || []).find((v) => String(v.app).includes(g.app)) || {}).app || g.app).replace(/\s*\(.*\)$/, "");
-    const hd = (ic, lb) => el("b", { class: "vg-hd" }, `${ic} ${tc(lb)}`);  // VOTE_GUIDE_V2 12/23: 글 목록 대신 그림 카드
-    const show = (g, jump) => {
-      [...chips.children].forEach((b, i) => { b.classList.toggle("on", apps[i] === g); b.setAttribute("aria-selected", String(apps[i] === g)); });
-      const on = chips.children[apps.indexOf(g)]; if (on) chips.scrollTo({ left: on.offsetLeft - chips.offsetLeft - 40 });
-      const href = g.url || appStore(g.app) || appSearch(g.app);
-      body.replaceChildren(...[
-        el("div", { class: "vg-h" }, el("span", { class: "vt-lg", style: `background:${appColor(g.app)}` }, appLetter(nm(g))), el("div", {}, el("b", {}, nm(g)), el("span", { class: "muted small" }, tc(g.use))),
-          el("a", { class: "vr-go", href, target: "_blank", rel: "noopener" }, `${tc(g.url ? "웹에서 열기" : "앱 열기")} ↗`)),
-        g.max ? el("div", { class: "vg-max" }, el("div", {}, el("b", {}, tc(g.max[0]))), el("span", { class: "vg-ar", "aria-hidden": "true" }, "→"), el("div", { class: "vg-win" }, el("b", {}, tc(g.max[1]))), g.max[2] ? el("small", {}, tc(g.max[2])) : null) : null,
-        hd("🎁", "무료로 모으기"),
-        el("div", { class: "vg-earn" }, ...g.earn.map(([ic, lb, v, s]) => el("div", {}, el("i", { "aria-hidden": "true" }, ic), el("span", {}, tc(lb)), el("b", {}, tc(v)), s ? el("small", {}, tc(s)) : null))),
-        ...(g.vote ? [hd("🗳", "투표하기"), el("div", { class: "vg-vote" }, ...g.vote.map(([ic, a, b, s]) => el("div", {}, el("i", { "aria-hidden": "true" }, ic), el("span", {}, tc(a)), el("em", { "aria-hidden": "true" }, "→"), el("b", {}, tc(b)), s ? el("small", {}, tc(s)) : null)))] : []),
-        ...(g.exp ? [hd("⏳", "사라지는 때"), el("div", { class: "vg-exp" }, ...g.exp.map(([a, b]) => el("span", {}, tc(a), el("b", {}, tc(b)))))] : []),
-        g.tip ? el("p", { class: "vg-tip" }, `💡 ${tc(g.tip)}`) : null].filter(Boolean));
-      if (jump) $("voteGuideSec").scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-    apps.forEach((g) => chips.append(Object.assign(el("button", { type: "button", role: "tab" }, el("span", { class: "vt-lg", style: `background:${appColor(g.app)}` }, appLetter(nm(g))), nm(g)), { onclick: () => show(g) })));
-    if (now && todayKst <= now.until) $("voteGuide").append(el("div", { class: "vg-now" }, el("b", {}, `🔥 ${tc(now.title)}`), el("ol", {}, ...now.steps.map((x) => el("li", {}, tc(x)))), ext(now.url, now.credit, " ↗")));
-    $("voteGuide").append(chips, body, el("p", { class: "muted small vg-chk" }, `${G.checked.replace(/-/g, ".")} · ${tc("앱 규칙은 바뀔 수 있어요. 투표 전에 앱에서 한 번 더 확인해 주세요")}`));
-    openGuide = (app) => { const g = guideOf(app); if (g) show(g, true); };
-    show(apps[0]);
-    $("voteGuideSec").hidden = false;
-    // 가이드가 투표 목록 아래라 찾기 어려워서 (VOTE_GUIDE_V3 12/23): 투표 제목 바로 아래 버튼 + 가이드 탭 맨 위 링크
-    const toGuide = () => $("voteGuideSec").scrollIntoView({ behavior: "smooth", block: "start" });
-    $("vgTop").replaceChildren(el("span", {}, `📱 ${tc("투표권 모으는 법")}`), el("small", {}, tc("앱별 투표 가이드")), el("b", { "aria-hidden": "true" }, "›"));
-    $("vgTop").onclick = toGuide; $("vgTop").hidden = false;
-    const gl = $("vgFromGuide");
-    gl.replaceChildren(el("span", { class: "gl-ico", "aria-hidden": "true" }, "📱"), el("span", { class: "gl-tx" }, el("b", {}, tc("앱별 투표 가이드")), el("small", {}, `${tc("투표권 모으는 법")} · ${nm(apps[0])}, ${nm(apps[1])}, ${nm(apps[2])} +${apps.length - 3}`)), el("span", { class: "gl-go", "aria-hidden": "true" }, "→"));
-    gl.onclick = (e) => { e.preventDefault(); location.hash = "#cheer"; setTimeout(toGuide, 150); };
-    gl.hidden = false;
-  }
-
   // 📮 빠진 투표 제보 → 트윗 페이지에서 운영자 확인(✅) → 투표 목록에 (collector/vote_tips.py)
   if ((data.push || {}).api && $("votesSec")) {
     const API = data.push.api.replace(/\/$/, "");
@@ -1493,88 +1463,68 @@ if ("serviceWorker" in navigator) {
     const label = shown.length === raw.length ? shown : raw.map((a) => tc(a));
     return raw.flatMap((a, i) => [i ? " · " : null, ext(appStore(a) || appSearch(a.replace(/,.*\)/, ")")), label[i])]).filter(Boolean);
   };
-  if ((howto.voting || []).length || (howto.streaming || []).length) {
-    // ① 이번 주 음방 투표: 요일 칸(짧게) + 누른 방송의 앱·메모는 아래 한 줄로
-    const DAYS = "월화수목금토일";
-    const voting = (howto.voting || []).map((v) => ({ ...v, wd: DAYS.indexOf((v.when || "").trim()[0]) })).filter((v) => v.wd >= 0)
-      .sort((a, b) => a.wd - b.wd);
-    if (voting.length) {
-      const todayWd = (new Date(`${todayKst}T00:00:00Z`).getUTCDay() + 6) % 7; // 월=0 (kstDate는 UTC로 전날이 돼서 요일이 하루 밀림)
-      const wdName = (i) => new Date(Date.UTC(2026, 10, 16 + i)).toLocaleDateString(LOCALES[LANG] || "en", { weekday: "short", timeZone: "UTC" });
-      const nowStr = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date());
-      const live = (show) => (data.votes || []).some((x) => x.show === show && isShowVote(x) && (x.start || x.end) <= nowStr && nowStr <= x.end);
-      const pick = voting.find((v) => v.wd >= todayWd) || voting[0];
-      const detail = el("div", { class: "wk-detail" });
-      const showDetail = (v) => {
-        detail.replaceChildren(...[
-          el("div", {}, el("b", {}, tc(v.show)), v.when ? el("span", { class: "muted" }, ` · ${tc(v.when)}`) : null),
-          el("div", { class: "howto-apps" },
-            v.pre ? el("span", {}, el("span", { class: "chip" }, t("howto_pre")), " ", ...appLinks(v.pre)) : null,
-            v.live ? el("span", {}, el("span", { class: "chip chip-on" }, t("howto_live")), " ", ...appLinks(v.live)) : null),
-          // 사전투표 기간: "금 16:00~월 09:00" → 요일을 언어에 맞게
-          v.prevote ? el("div", { class: "small" }, el("b", {}, `${t("prevote_win")} `),
-            v.prevote.replace(/([월화수목금토일])\s*/g, (_, d) => `${wdName(DAYS.indexOf(d))} `).replace("~", " ~ "), " KST") : null,
-          v.note ? el("div", { class: "muted small" }, tc(v.note)) : null,
-          liveLink(v.show),
-          v.url ? ext(v.url, "↗ link") : null].filter(Boolean));
-        grid.querySelectorAll(".wk-day").forEach((d) => d.classList.toggle("picked", d.dataset.show === v.show));
+  // 📚 스밍·투표 가이드 (GUIDE_V3 12/23): 투표 앱·국내 음원·유튜브·해외 스밍을 한 칸에서 탭으로 — 전엔 투표 가이드와 스밍 가이드가 따로라 찾기 어려웠음
+  {
+    const VG = howto.vote_guide || {}, SG = howto.streaming || [], body = $("gtBody"), panes = {};
+    $("gtTitle").textContent = tc("스밍·투표 가이드");
+    const hd = (ic, lb) => el("b", { class: "vg-hd" }, `${ic} ${tc(lb)}`);
+    // ① 투표 앱: 왼쪽 앱 고르기, 오른쪽 그림 카드 (howto.yml vote_guide)
+    let showApp = null;
+    if ((VG.apps || []).length) {
+      const apps = VG.apps, now = VG.now;
+      const chips = el("div", { class: "vg-apps" }), card = el("div", { class: "vg-card" });
+      const nm = (g) => tc(((data.votes || []).find((v) => String(v.app).includes(g.app)) || {}).app || g.app).replace(/\s*\(.*\)$/, "");
+      showApp = (g) => {
+        [...chips.children].forEach((b, i) => { b.classList.toggle("on", apps[i] === g); b.setAttribute("aria-pressed", String(apps[i] === g)); });
+        const on = chips.children[apps.indexOf(g)]; if (on) chips.scrollTo({ left: on.offsetLeft - chips.offsetLeft - 40 });
+        const href = g.url || appStore(g.app) || appSearch(g.app);
+        card.replaceChildren(...[
+          el("div", { class: "vg-h" }, appIcon(g.app, nm(g)), el("div", {}, el("b", {}, nm(g)), el("span", { class: "muted small" }, tc(g.use))),
+            el("a", { class: "vr-go", href, target: "_blank", rel: "noopener" }, `${tc(g.url ? "웹에서 열기" : "앱 열기")} ↗`)),
+          g.max ? el("div", { class: "vg-max" }, el("div", {}, el("b", {}, tc(g.max[0]))), el("span", { class: "vg-ar", "aria-hidden": "true" }, "→"), el("div", { class: "vg-win" }, el("b", {}, tc(g.max[1]))), g.max[2] ? el("small", {}, tc(g.max[2])) : null) : null,
+          el("div", { class: "vg-cols" },
+            el("div", {}, hd("🎁", "무료로 모으기"),
+              el("div", { class: "vg-earn" }, ...g.earn.map(([ic, lb, v, s]) => el("div", {}, el("i", { "aria-hidden": "true" }, ic), el("span", {}, tc(lb)), el("b", {}, tc(v)), s ? el("small", {}, tc(s)) : null)))),
+            el("div", {}, ...(g.vote ? [hd("🗳", "투표하기"), el("div", { class: "vg-vote" }, ...g.vote.map(([ic, a, b, s]) => el("div", {}, el("i", { "aria-hidden": "true" }, ic), el("span", {}, tc(a)), el("em", { "aria-hidden": "true" }, "→"), el("b", {}, tc(b)), s ? el("small", {}, tc(s)) : null)))] : []),
+              ...(g.exp ? [hd("⏳", "사라지는 때"), el("div", { class: "vg-exp" }, ...g.exp.map(([a, b]) => el("span", {}, tc(a), el("b", {}, tc(b)))))] : []))),
+          g.tip ? el("p", { class: "vg-tip" }, `💡 ${tc(g.tip)}`) : null].filter(Boolean));
       };
-      const grid = el("div", { class: "wk-grid", style: `grid-template-columns:repeat(${voting.length},1fr)` }, ...voting.map((v) => {
-        const time = (/(\d{1,2}:\d{2})/.exec(v.when || "") || [])[1] || "";
-        const b = el("button", { type: "button", class: `wk-day${v.wd === todayWd ? " today" : ""}`, "data-show": v.show },
-          el("span", { class: "wk-wd" }, wdName(v.wd)),
-          el("span", { class: "wk-show" }, short(v.show)),
-          el("span", { class: "wk-time" }, time || "\u00a0"),
-          el("span", { class: "wk-marks" }, v.pre ? el("i", { class: "wk-pre", title: t("howto_pre") }, t("wk_pre")) : null,
-            v.live ? el("i", { class: "wk-live", title: t("howto_live") }, "LIVE") : null),
-          live(v.show) ? el("span", { class: "wk-on", title: t("cheer_open", { n: 1 }) }) : null);
-        b.addEventListener("click", () => showDetail(v));
-        return b;
-      }));
-      // 투표 탭의 '이번 주 음방' 표에 같은 정보(사전·생방송 앱, 사전투표 기간)가 있어서 따로 안 보임
-      if (!$("voteHowto")) $("howto").append(el("div", { class: "wk" }, el("h3", { class: "wk-title" }, t("howto_voting")), grid, detail));
-      showDetail(pick);
+      apps.forEach((g) => chips.append(Object.assign(el("button", { type: "button" }, appIcon(g.app, nm(g)), el("span", {}, nm(g))), { onclick: () => showApp(g) })));
+      showApp(apps[0]);
+      panes.vote = el("div", { class: "vg-wrap" },
+        el("div", { class: "vg-side" }, now && todayKst <= now.until ? el("div", { class: "vg-now" }, el("b", {}, `🔥 ${tc(now.title)}`), el("ol", {}, ...now.steps.map((x) => el("li", {}, tc(x)))), ext(now.url, now.credit, " ↗")) : null, chips), card);
     }
-    // 나머지 가이드: 아이콘 타일 → 누른 것만 펼치기
-    const ICON = [[/해외|global/i, "🌏"], [/음원|스밍/, "🎧"], [/유튜브|조회수/, "▶️"], [/라디오 신청/, "📻"], [/프로그램/, "🎙"], [/공통/, "✅"]];
-    // 라디오 칸(radioSec)이 있으면 라디오 가이드 두 개는 겹쳐서 빼기
-    const groups = (howto.streaming || []).filter((g) => !($("radioSec") && /라디오|신청곡/.test(g.title)));
-    if (groups.length) {
-      const panel = el("div", { class: "gd-panel" });
-      const tiles = el("div", { class: "gd-tiles" });
-      const open = (g, btn) => {
-        const was = btn.classList.contains("on");
-        tiles.querySelectorAll(".gd-tile").forEach((x) => x.classList.remove("on"));
-        if (was) { panel.replaceChildren(); return; }
-        btn.classList.add("on");
-        panel.replaceChildren(el("h3", { class: "gd-h" }, tc(g.title)), el("ol", { class: "howto-steps" }, ...g.steps.map((x) => el("li", {}, tc(x)))));
-      };
-      for (const g of groups) {
-        const icon = (ICON.find(([rx]) => rx.test(g.title)) || [0, "📖"])[1];
-        const label = tc(g.title).replace(/\s*\(.*?\)\s*/g, " ").trim();
-        const b = el("button", { type: "button", class: "gd-tile", "data-title": g.title },
-          el("span", { class: "gd-icon", "aria-hidden": "true" }, icon), el("span", {}, label));
-        b.addEventListener("click", () => open(g, b));
-        tiles.append(b);
-      }
-      $("howto").append(el("div", { class: "gd" }, tiles, panel));
-      // 🌏 해외 팬: 한국 음방 1위에 직접 보탤 수 있는 것부터 (영상 조회수·투표) — 음원 사이트 스밍은 국내 기준이라
-      if (LANG !== "ko") {
-        const tile = (rx) => [...tiles.children].find((b) => rx.test(b.dataset.title || ""));
-        const go = (fn) => (e) => { e.preventDefault(); fn(); };
-        const line = (icon, title, sub, fn) => { const a = el("a", { href: "#cheer", class: "gl-row" }, el("span", { class: "gl-i" }, icon), el("span", {}, el("b", {}, title), el("span", { class: "muted small" }, sub)), el("span", { class: "ts-go" }, "›")); a.onclick = go(fn); return a; };
-        const openTile = (rx) => () => { const b = tile(rx); if (b && !b.classList.contains("on")) b.click(); (b || tiles).scrollIntoView({ behavior: "smooth", block: "center" }); };
-        $("howto").prepend(el("div", { class: "gl-card" }, el("h3", { class: "gd-h" }, `🌏 ${t("gl_title")}`),
-          line("▶️", t("gl_mv"), t("gl_mv_sub"), openTile(/유튜브 MV|유튜브 뮤직비디오/)),
-          line("🗳", t("gl_vote"), t("gl_vote_sub"), () => ($("voteHowto") || $("howto")).scrollIntoView({ behavior: "smooth", block: "start" })),
-          line("🎧", t("gl_stream"), t("gl_stream_sub"), openTile(/Spotify/))));
-      }
-      const first = groups.findIndex((g) => g.global && LANG !== "ko");
-      if (first >= 0) tiles.children[first].click();
+    // ② 스밍: 그림 카드 (howto.yml streaming)
+    const goalLine = () => {  // 다음 돌파까지 가장 가까운 MV
+      const g = (data.mvs || []).filter((v) => v.forecast && v.forecast.target > v.views).map((v) => ({ v, left: v.forecast.target - v.views })).sort((a, b) => a.left - b.left)[0];
+      if (!g) return null;
+      const pct = Math.min(100, g.v.views / g.v.forecast.target * 100);
+      return el("a", { class: "gt-goal", href: `https://youtu.be/${g.v.id}`, target: "_blank", rel: "noopener" }, el("b", {}, `🎯 ${tc("지금 목표")}`),
+        el("span", {}, t("tn_goal", { s: (((g.v.title || "").match(/['‘’]([^'‘’]+)['‘’]/) || [])[1] || "MV") + (/INFINITE/i.test(g.v.title) ? " INFINITE" : ""), t: compact.format(g.v.forecast.target), n: compact.format(g.left) })), el("i", {}, el("u", { style: `width:${pct.toFixed(1)}%` })));
+    };
+    for (const k of ["kr", "yt", "gl"]) {
+      const gs = SG.filter((g) => g.tab === k);
+      if (!gs.length) continue;
+      panes[k] = el("div", {}, k === "yt" ? goalLine() : null, el("div", { class: `gt-groups${gs.length === 1 ? " one" : ""}` }, ...gs.map((g) => el("div", { class: "gt-box" },
+        el("div", { class: "gt-h" }, el("b", {}, tc(g.title)), g.credit ? ext(`https://x.com/${g.credit.slice(1)}`, g.credit) : null),
+        el("div", { class: "gt-list" }, ...g.cards.map(([ic, a, b]) => el("div", {}, el("i", { "aria-hidden": "true" }, ic), el("span", {}, el("b", {}, tc(a)), el("small", {}, tc(b))))))))));
     }
-    if (howto.checked) $("howtoChecked").textContent = t("howto_checked", { d: howto.checked.replaceAll("-", ".") });
-  } else {
-    $("howtoSec").remove();
+    const TABS = [["vote", "📱", "투표 앱"], ["kr", "🎧", "국내 음원"], ["yt", "▶️", "유튜브"], ["gl", "🌏", "해외 스밍"]].filter(([k]) => panes[k]);
+    if (TABS.length) {
+      const btns = TABS.map(([k, ic, lb]) => Object.assign(el("button", { type: "button", role: "tab" }, el("i", { "aria-hidden": "true" }, ic), el("span", {}, tc(lb))), { onclick: () => pickTab(k) }));
+      const pickTab = (k) => { TABS.forEach(([x], i) => { btns[i].classList.toggle("on", x === k); btns[i].setAttribute("aria-selected", String(x === k)); panes[x].hidden = x !== k; }); };
+      $("gtTabs").append(...btns); body.append(...TABS.map(([k]) => panes[k])); pickTab(TABS[0][0]);
+      const jump = () => $("howtoSec").scrollIntoView({ behavior: "smooth", block: "start" });
+      openGuide = (app) => { const g = guideOf(app); if (g && showApp) { pickTab("vote"); showApp(g); jump(); } };
+      // 투표 제목 바로 아래 버튼 + 가이드 탭 맨 위 링크
+      $("vgTop").replaceChildren(el("span", {}, `📱 ${tc("투표권 모으는 법")}`), el("small", {}, tc("앱별 투표 가이드")), el("b", { "aria-hidden": "true" }, "›"));
+      $("vgTop").onclick = () => { pickTab("vote"); jump(); }; $("vgTop").hidden = !panes.vote;
+      const gl = $("vgFromGuide");
+      gl.replaceChildren(el("span", { class: "gl-ico", "aria-hidden": "true" }, "📚"), el("span", { class: "gl-tx" }, el("b", {}, tc("스밍·투표 가이드")), el("small", {}, TABS.map(([, , lb]) => tc(lb)).join(" · "))), el("span", { class: "gl-go", "aria-hidden": "true" }, "→"));
+      gl.onclick = (e) => { e.preventDefault(); location.hash = "#cheer"; setTimeout(jump, 150); };
+      gl.hidden = false;
+      $("howtoChecked").textContent = `${(VG.checked || howto.checked || "").replaceAll("-", ".")} · ${tc("앱 규칙은 바뀔 수 있어요. 투표 전에 앱에서 한 번 더 확인해 주세요")}`;
+    } else $("howtoSec").remove();
   }
 
   const renderCharts = () => {
@@ -4731,8 +4681,8 @@ if ("serviceWorker" in navigator) {
 
   // 탭 안 작은 메뉴 (응원·영상) — 누른 묶음의 칸만 보여 줌 (세로로 너무 길어서). 마지막으로 본 묶음은 기기에 기억
   const SUBNAV = {
-    cheer: [["sg_todo", ["todoSec", "votesSec", "voteGuideSec", "voteHowtoSec", "showSchedSec", "prerecSec"]], ["sg_now", ["chartsSec", "rulesSec"]], ["sg_stream", ["streamSec", "shopHome"]],
-            ["sg_guide", ["radioSec", "fanchantSec", "howtoSec"]], ["sg_event", ["concertSec", "supportsSec", "collabSec"]]],
+    cheer: [["sg_todo", ["todoSec", "votesSec", "voteHowtoSec", "showSchedSec", "prerecSec"]], ["sg_now", ["chartsSec", "rulesSec"]], ["sg_stream", ["streamSec", "shopHome"]],
+            ["sg_guide", ["howtoSec", "radioSec", "fanchantSec"]], ["sg_event", ["concertSec", "supportsSec", "collabSec"]]],
     videos: [["sg_mv", ["mvSec", "mvChartSec"]], ["sg_stage", ["episodesSec"]], ["sg_cam", ["fancamSec", "cmpSec"]],
              ["sg_social", ["reelsSec", "mediaPostsSec"]], ["sg_all", ["allVideosSec", "archiveSec"]]],
   };
