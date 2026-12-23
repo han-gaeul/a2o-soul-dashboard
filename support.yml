@@ -20,6 +20,43 @@
 #   kind 예: 생일카페 · 서포트 · 광고 · 나눔 · 컵홀더 · 스트리밍 파티 · 상영회 · 기타
 supports:
   - kind: 광고
+    member: ZAI
+    title: "자이 생일 광고 · 고향 스자좡 버스 정류장 (양면)"
+    start: 2027-01-01
+    end: 2027-01-07
+    place: 중국 허베이성 스자좡 위화구 젠화대로(동쪽) 완다광장 정류장
+    host: "@Sunnykivi (ZAI_LightBringer)"
+    url: https://x.com/Sunnykivi/status/2135592244648546455
+    image: https://pbs.twimg.com/media/HaMlkEdasAEvGj4.jpg
+    country: CN
+  - kind: 광고
+    member: ZAI
+    title: "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)"
+    start: 2026-12-31
+    end: 2027-01-06
+    place: 압구정로데오역 지하 1층 대합실·환승 통로
+    host: "@Sunnykivi (ZAI_LightBringer)"
+    url: https://x.com/Sunnykivi/status/2130898006152990856
+    image: https://pbs.twimg.com/media/HZJ4bgNWAAA2kAS.jpg
+  - kind: 광고
+    member: ZAI
+    title: "자이 생일 광고 · 강남 도산 대형 전광판 (06:00~23:00 · 30초 하루 100회)"
+    start: 2026-12-31
+    end: 2027-01-06
+    place: 서울 강남구 언주로 729 세종빌딩 외벽
+    host: "@Sunnykivi (ZAI_LightBringer)"
+    url: https://x.com/Sunnykivi/status/2130898006152990856
+    image: https://pbs.twimg.com/media/HZJ4bgNWAAA2kAS.jpg
+  - kind: 광고
+    member: ZAI
+    title: "자이 생일 광고 · 청담 블루펄빌딩 전광판 (06:00~23:00 · 20초 하루 100회)"
+    start: 2027-01-06
+    end: 2027-01-06
+    place: 서울 강남구 청담동 129-3 블루펄빌딩
+    host: "@Sunnykivi (ZAI_LightBringer)"
+    url: https://x.com/Sunnykivi/status/2130898006152990856
+    image: https://pbs.twimg.com/media/HZJ4bgNWAAA2kAS.jpg
+  - kind: 광고
     member: SEOHA
     title: "서하 생일 광고 · 홍대입구역 공항철도 환승 통로 1번 화면 (20초 · 하루 50회)"
     start: 2026-12-28
@@ -28,9 +65,9 @@ supports:
     host: "@SeohAria_CN (SEOHA CHINA BAR)"
     url: https://x.com/SeohAria_CN/status/2135587337161879561
     image: https://pbs.twimg.com/media/HaMhSoPbsAACKlz.jpg
-  - kind: 서포트
+  - kind: 광고
     member: SEOHA
-    title: "서하 생일 서포트 · MBC 공연장 거리 깃발 (30세트 60면)"
+    title: "서하 생일 광고 · MBC 공연장 주변 가로등 배너 (60면)"
     start: 2026-12-31
     end: 2026-12-31
     place: MBC 공연장 외부 거리 (공지 글의 보라색·노란색 선 구간)
@@ -92,9 +129,9 @@ supports:
     place: 고양 일산 킨텍스
     host: "@Ayden_Thalassa"
     url: https://x.com/Ayden_Thalassa/status/2133790118607794252
-  - kind: 서포트
+  - kind: 광고
     member: ZAI
-    title: "자이 가요대전 응원 · 크리스마스 거리 깃발 (30세트 60면)"
+    title: "자이 가요대전 응원 · 크리스마스 가로등 배너 (60면)"
     start: 2026-12-25
     end: 2026-12-27
     place: 고양 장성4단지아파트 근처 ~ 킨텍스 중앙공원 근처 도로변

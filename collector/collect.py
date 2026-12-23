@@ -2185,7 +2185,7 @@ def collect(cfg, rescan=False):
                   "(전광판 OR 지하철 OR 생일카페 OR 생카 OR 컵홀더 OR LED OR subway OR \"birthday cafe\" OR cupholder "
                   "OR billboard OR 生咖 OR 生日咖啡 OR 大屏 OR 地铁 OR 灯箱 OR 誕生日カフェ OR センイルカフェ OR 広告 "
                   "OR 광고 OR 리워드 OR 사이니지 OR OOH OR CM보드 OR poster OR 포스터 OR 海报 OR ポスター "
-                  "OR 키트 OR \"cheering kit\" OR 배너 OR 가로기 OR 깃발 OR 트럭 OR 응원차 OR truck OR 应援 OR 看板 OR ป้าย) "
+                  "OR 키트 OR \"cheering kit\" OR 배너 OR 가로기 OR 깃발 OR 트럭 OR 응원차 OR truck OR 应援 OR 看板 OR ป้าย OR project) "
                   "(has:images OR from:BIGCChoice OR from:THEKPOP OR from:picnic_kr OR from:idolchamp_twt OR from:STARPLAY_kr) "
                   "-is:retweet -is:reply")  # 투표앱 공지는 사진 없이 올라오기도 해서 앱 계정은 사진 없어도
             try:
