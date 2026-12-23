@@ -22318,6 +22318,20 @@
    "url": "https://x.com/BIGCChoice/status/2134941947542327388"
   },
   {
+   "country": "TH",
+   "end": "2026-12-25",
+   "host": "@heyyhoneymoon",
+   "images": [
+    "https://pbs.twimg.com/media/HaJGffdaAAAbSYH.jpg"
+   ],
+   "kind": "나눔",
+   "member": "ZAI",
+   "place": "온라인 (공지 글 아래에 신청 폼)",
+   "start": "2026-12-25",
+   "title": "자이 생일 굿즈 나눔 · 스티커·미니 프레임 카드·키링 각 25개 (12/25 21:00 KST 신청 폼 오픈 · 배송비 40바트)",
+   "url": "https://x.com/heyyhoneymoon/status/2135352242685575326"
+  },
+  {
    "country": "CN",
    "end": "2026-12-26",
    "host": "@TAISIRIUSB",
@@ -24221,6 +24235,15 @@
    "pt": "Outros",
    "th": "อื่นๆ",
    "zh": "其他"
+  },
+  "나눔": {
+   "en": "Giveaway",
+   "es": "Sorteo de regalos",
+   "id": "Giveaway",
+   "ja": "無料配布",
+   "pt": "Brindes grátis",
+   "th": "แจกของ",
+   "zh": "无料分享"
   },
   "나와 닮은 멤버 찾기가 멤버 탭에서 놀이터 탭으로 옮겨졌어요": {
    "en": "'Which member are you like?' moved from the Members tab to the Play tab",
@@ -26333,6 +26356,15 @@
    "th": "OffiK ซินชน",
    "zh": "OffiK 新村店"
   },
+  "온라인 (공지 글 아래에 신청 폼)": {
+   "en": "Online (form will be posted under the notice)",
+   "es": "En línea (el formulario se publicará bajo el aviso)",
+   "id": "Online (form di bawah postingan pengumuman)",
+   "ja": "オンライン (告知投稿の下に申込フォーム)",
+   "pt": "Online (o formulário ficará abaixo do aviso)",
+   "th": "ออนไลน์ (ฟอร์มอยู่ใต้โพสต์ประกาศ)",
+   "zh": "线上 (申请表会发在公告帖下方)"
+  },
   "올라운더 (보컬·댄스)": {
    "en": "All-rounder (vocal & dance)",
    "es": "Todoterreno (voz y baile)",
@@ -26809,6 +26841,15 @@
    "pt": "Detalhes → envie o card por KakaoTalk, imagem ou X",
    "th": "รายละเอียด → ส่งการ์ดผลลัพธ์ทาง KakaoTalk บันทึกรูป หรือ X",
    "zh": "详情 → 可通过KakaoTalk、保存图片或X发送结果卡"
+  },
+  "자이 생일 굿즈 나눔 · 스티커·미니 프레임 카드·키링 각 25개 (12/25 21:00 KST 신청 폼 오픈 · 배송비 40바트)": {
+   "en": "ZAI birthday goods giveaway · 25 each of stickers, mini frame cards & keychains (form opens Dec 25, 21:00 KST · shipping 40 THB)",
+   "es": "Regalos por el cumpleaños de ZAI · 25 de cada: stickers, mini marcos y llaveros (formulario: 25/12, 21:00 KST · envío 40 THB)",
+   "id": "Giveaway goods ulang tahun ZAI · stiker, mini frame card & gantungan kunci masing-masing 25 (form dibuka 25/12 21:00 KST · ongkir 40 THB)",
+   "ja": "ZAIお誕生日グッズ無料配布 · ステッカー・ミニフレームカード・キーホルダー各25個 (12/25 21:00 KST 申込フォーム公開 · 送料40バーツ)",
+   "pt": "Brindes de aniversário do ZAI · 25 de cada: adesivos, mini frame cards e chaveiros (formulário abre 25/12, 21:00 KST · frete 40 THB)",
+   "th": "แจกของวันเกิด ZAI · สติกเกอร์ มินิเฟรมการ์ด พวงกุญแจ อย่างละ 25 ชิ้น (เปิดฟอร์ม 25 ธ.ค. 19:00 เวลาไทย · ค่าส่ง 40 บาท)",
+   "zh": "ZAI生日周边无料 · 贴纸·迷你相框卡·钥匙扣各25份 (12/25 21:00 KST 开放申请表 · 运费40泰铢)"
   },
   "자이 생일카페 · 상하이 (10:00~19:00, 14:30 케이크 커팅)": {
    "en": "ZAI Birthday Cafe · Shanghai (10:00~19:00, 14:30 Cake Cutting)",
