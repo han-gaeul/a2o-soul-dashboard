@@ -2224,7 +2224,11 @@ if ("serviceWorker" in navigator) {
     const card = (x) => {
       const m = (data.members || []).find((y) => y.name === x.member), imgs = x.images || [];
       const full = tc(x.title) || "", cut = /^(.{4,}?)\s*[(（]([^()（）]+)[)）]\s*$/.exec(full);  // 끝 괄호(시간·횟수)는 작은 글씨로
-      const fall = () => el("span", { class: "sup-ph" }, m && m.photo ? el("img", { src: m.photo, alt: "", loading: "lazy" }) : el("span", { class: "sup-emo" }, EMO[x.kind] || "🌏"));
+      const fall = () => {  // 포스터가 없으면 멤버 사진, 단체면 공식 단체사진(@A2O_SOUL 11/22 인기가요 · 세로 사진)
+        const f = el("img", { src: m && m.photo ? m.photo : "https://pbs.twimg.com/media/HXtIwmSaYAArPIm.jpg?name=small", alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+        f.addEventListener("error", () => f.replaceWith(el("span", { class: "sup-emo" }, EMO[x.kind] || "🌏")));
+        return el("span", { class: "sup-ph" }, f);
+      };
       const pic = el("div", { class: "sup-pic" });
       if (imgs.length) {
         const u = imgs[0], im = el("img", { src: /pbs\.twimg\.com\/media\//.test(u) ? `${u.split("?")[0]}?name=small` : u, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
