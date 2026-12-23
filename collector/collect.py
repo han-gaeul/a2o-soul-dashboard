@@ -824,7 +824,7 @@ MEDIA_WORD = re.compile(r"뉴스|news|연예|enews|entertain|\bent\b|방송|broa
 MEDIA_FAN = re.compile(r"fan|팬|cut|컷|base|vote|투표|proxy|대리|양도|wts|nct|stan|덕", re.I)
 X_AUTO_VERIFIED = False  # 목록에 없는 인증 계정 자동 찾기 검색 (X 비용 커서 꺼 둠)
 # 생카·광고 검색에 걸린 투표 독려 글 (예: 무빗 연말 투표 '1위 광고' 리워드, '전광판 말고 이걸 투표하자' 글) — 투표앱 공식 계정의 리워드 광고 공지는 그대로
-SUPPORT_VOTE = re.compile(r"투표|\bvot(?:e|es|ing)\b|投票|打投|(?<!放)投(?!放|资|稿)", re.I)
+SUPPORT_VOTE = re.compile(r"투표(?!\s*(?:내역|인증))|\bvot(?:e|es|ing)\b|投票|打投|(?<!放)投(?!放|资|稿)|시위|\bprotest", re.I)  # '투표 내역 인증'은 나눔 조건이라 통과, 시위 트럭은 서포트 아님
 SUPPORT_VOTE_OK = {"bigcchoice", "thekpop", "picnic_kr", "idolchamp_twt", "starplay_kr"}
 
 
@@ -2170,10 +2170,12 @@ def collect(cfg, rescan=False):
             # SUPPORT_SEARCH_V2 (12/21): 해외(중국·일본·동남아) 생카·광고도 — 중국어·일본어·영어 키워드 추가
             # SUPPORT_SEARCH_V4 (12/21): 거리 포스터 서포트(인니 블록M 등)도 — poster·포스터·海报·ポスター
             # SUPPORT_SEARCH_V3 (12/21): 투표앱 리워드 광고(빅크 초이스 CM보드·OOH 등)도 — 광고·리워드·OOH·CM보드 추가
+            # SUPPORT_SEARCH_V5 (12/23): 응원 키트·나눔·가로등 배너·깃발·응원 트럭도 (가요대전 서포트를 여럿 놓침). 새 단어로 늘어나는 글은 하루 2개쯤(12/16~23 실측 15개) — X 검색어는 512자까지
             q_ = ("(A2OSOUL OR A2O_SOUL OR 에이투오소울 OR 에투소) "
                   "(전광판 OR 지하철 OR 생일카페 OR 생카 OR 컵홀더 OR LED OR subway OR \"birthday cafe\" OR cupholder "
-                  "OR billboard OR \"cafe event\" OR 生咖 OR 生日咖啡 OR 大屏 OR 地铁 OR 灯箱 OR 誕生日カフェ OR センイルカフェ OR 広告 "
-                  "OR 광고 OR 리워드 OR OOH OR CM보드 OR poster OR 포스터 OR 海报 OR ポスター) "
+                  "OR billboard OR 生咖 OR 生日咖啡 OR 大屏 OR 地铁 OR 灯箱 OR 誕生日カフェ OR センイルカフェ OR 広告 "
+                  "OR 광고 OR 리워드 OR OOH OR CM보드 OR poster OR 포스터 OR 海报 OR ポスター "
+                  "OR 나눔 OR giveaway OR 키트 OR \"cheering kit\" OR 배너 OR 가로기 OR 깃발 OR 트럭 OR 응원차 OR truck OR 应援 OR 看板 OR แจก OR ป้าย) "
                   "(has:images OR from:BIGCChoice OR from:THEKPOP OR from:picnic_kr OR from:idolchamp_twt OR from:STARPLAY_kr) "
                   "-is:retweet -is:reply")  # 투표앱 공지는 사진 없이 올라오기도 해서 앱 계정은 사진 없어도
             try:
@@ -2199,7 +2201,7 @@ def collect(cfg, rescan=False):
                             old = [r for r in load_json("support_new.json", []) if r["id"] not in have and r["id"] not in {f["tweet_id"] for f in fresh}
                                    and not not_support(r.get("author"), r.get("text"))]
                             save_json("support_new.json", ([{"id": f["tweet_id"], "author": f["author"], "text": (f.get("caption") or "")[:600],
-                                                             "at": f.get("timestamp"), "url": f.get("permalink")} for f in fresh] + old)[:12])
+                                                             "at": f.get("timestamp"), "url": f.get("permalink")} for f in fresh] + old)[:30])
                         priv = os.environ.get("VAPID_PRIVATE_KEY")
                         if fresh and priv:
                             try:
