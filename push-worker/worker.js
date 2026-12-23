@@ -1652,6 +1652,14 @@ async function tweets(req, env, url) {
 }
 
 let REQ_CTX = null;
+// BOT_V2 (12/23): 요청 헤더(User-Agent)에 운영체제가 없으면 로봇으로 보고 이름을 돌려줌, 사람이면 "" — 하모니OS·게임기·TV·위챗은 사람
+const headerBot = (req) => {
+  const ua = req.headers.get("User-Agent") || "";
+  if (/iPhone|iPad|iPod|Android|Windows|Macintosh|Mac OS X|CrOS|Linux|Harmony|PlayStation|Xbox|Nintendo|Tizen|Web0S|MicroMessenger|Mobile/i.test(ua)) return "";
+  const rest = ua.replace(/Mozilla\/\S+|AppleWebKit\/\S+|KHTML, like Gecko|(Chrome|Safari|Gecko|Firefox|Version|Edg)\/\S+|compatible|https?:\S+/ig, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28);
+  return rest || (ua ? "browser-only" : "empty");
+};
+
 export default {
   async fetch(req, env, ctx) {
     REQ_CTX = ctx;  // 응답 뒤에 할 일(waitUntil)용
@@ -1707,6 +1715,14 @@ export default {
       if (!/^https:\/\/(www\.)?a2osoul-tracker\.com$/.test(req.headers.get("Origin") || "")) return json(req, { ok: false }, 403);
       const b = await req.json().catch(() => ({}));
       const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      // BOT_V2 (12/23): 화면에서는 사람처럼 보이는데 요청 헤더에는 운영체제가 없는 접속 → 기기 수에 안 넣고 이름·통신사(회사)만 셈
+      const bot = headerBot(req);
+      if (bot) {
+        const org = String((req.cf && req.cf.asOrganization) || "unknown").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28);
+        await env.DB.batch(["act:bot.h." + bot, "act:bot.as." + (org || "unknown")].map((k) =>
+          env.DB.prepare("INSERT INTO dev_split (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1").bind(day, k))).catch(() => {});
+        return json(req, { ok: true });
+      }
       // 나눠 보기: 기기 종류(모바일·PC·태블릿) · 나라(Cloudflare가 아는 접속 나라 코드) — 날짜별 숫자만
       const type = ["mobile", "pc", "tablet"].includes(b && b.type) ? b.type : "etc";
       const cc = String((req.cf && req.cf.country) || "XX").slice(0, 2);
@@ -1750,6 +1766,7 @@ export default {
       const k = b && b.k === "vh" ? "vh:" + String(new Date(Date.now() + 9 * 3600e3).getUTCHours()).padStart(2, "0")
         : typeof (b && b.k) === "string" && /^(push|out|act):[a-z0-9._-]{1,40}$/.test(b.k) ? b.k : "";
       if (!k) return json(req, { ok: false }, 400);
+      if (!k.startsWith("act:bot.") && headerBot(req)) return json(req, { ok: true });  // BOT_V2: 로봇이 만든 숫자는 안 셈
       const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
       await env.DB.prepare("INSERT INTO dev_split (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1").bind(day, k).run().catch(() => {});
       return json(req, { ok: true });
