@@ -22332,23 +22332,11 @@
  ],
  "supports": [
   {
-   "end": "2026-12-29",
-   "host": "@THEKPOP",
-   "images": [
-    "https://pbs.twimg.com/media/HYWfCxhbwAA9t6X.jpg",
-    "https://pbs.twimg.com/media/HYWfCxraQAEoGy_.jpg"
-   ],
-   "kind": "서포트",
-   "start": "2026-11-30",
-   "title": "THE K-POP 글로벌 TV 서포트 (100% 달성 시 7일·200% 달성 시 14일 송출)",
-   "url": "https://x.com/THEKPOP/status/2127296573575147615"
-  },
-  {
    "design": "@tailstales11",
    "end": "2026-12-31",
    "host": "@picnic_kr",
    "images": [
-    "img/sup/picnic49-tai.webp"
+    "img/sup/picnic49-tai-2.webp"
    ],
    "kind": "광고",
    "member": "TAI",
@@ -22362,7 +22350,7 @@
    "end": "2026-12-23",
    "host": "@picnic_kr",
    "images": [
-    "img/sup/picnic48-zet.webp"
+    "img/sup/picnic48-zet-2.webp"
    ],
    "kind": "광고",
    "member": "ZET",
@@ -24485,6 +24473,15 @@
    "th": "แต่ก็ยังรู้สึกว่าขาดบางอย่าง พวกเขาจึงออกเดินทางมายังโลกเพื่อตามหาอารมณ์และพลังที่ทำให้คนรู้สึกมีชีวิต — ความสุข ความรัก ความตื่นเต้น และความหลงใหล นั่นคือ 'SOUL'",
    "zh": "即便如此仍觉得缺了点什么的他们，为了寻找让人鲜活的情感与能量——喜悦、爱、心动、热情，也就是“SOUL”，出发前往地球。"
   },
+  "글로벌 TV 광고 서포트 모금": {
+   "en": "Global TV ad support drive",
+   "es": "Campaña de apoyo para anuncio en TV global",
+   "id": "Penggalangan dukungan iklan TV global",
+   "ja": "グローバルTV広告サポート（ジェム募集）",
+   "pt": "Campanha de apoio para anúncio na TV global",
+   "th": "ระดมซัพพอร์ตโฆษณาทีวีทั่วโลก",
+   "zh": "全球TV广告应援募集"
+  },
   "금 17:15 · KBS2": {
    "en": "Fri 17:15 · KBS2",
    "es": "Vie 17:15 · KBS2",
@@ -24674,6 +24671,24 @@
    "pt": "Dança, ace",
    "th": "แดนซ์, เอซ",
    "zh": "舞蹈、王牌"
+  },
+  "더 케이팝": {
+   "en": "THE K-POP",
+   "es": "THE K-POP",
+   "id": "THE K-POP",
+   "ja": "THE K-POP",
+   "pt": "THE K-POP",
+   "th": "THE K-POP",
+   "zh": "THE K-POP"
+  },
+  "더 케이팝(THE K-POP)": {
+   "en": "THE K-POP",
+   "es": "THE K-POP",
+   "id": "THE K-POP",
+   "ja": "THE K-POP",
+   "pt": "THE K-POP",
+   "th": "THE K-POP",
+   "zh": "THE K-POP"
   },
   "더블 타이틀 'Dancing in the Dark' 뮤직비디오": {
    "en": "Double title track 'Dancing in the Dark' MV",
@@ -27552,6 +27567,15 @@
    "pt": "Responda 5 perguntas e descubra com qual membro você parece e por quê (só com informações oficiais dos membros)",
    "th": "ตอบ 5 คำถามเพื่อดูว่าเหมือนเมมเบอร์คนไหนและเพราะอะไร (เทียบจากข้อมูลที่เมมเบอร์เปิดเผยอย่างเป็นทางการเท่านั้น)",
    "zh": "回答5个问题，就能知道和你像的成员以及原因（只用成员官方公开的信息比较）"
+  },
+  "참여율 100%면 7일, 200%면 14일 TV 송출 · 못 채우면 로열젬만 돌려받고 프리젬은 사라져요": {
+   "en": "100% airs for 7 days, 200% for 14 days · if it falls short, only Royal Gems are returned and Free Gems are lost",
+   "es": "100 %: 7 días en TV; 200 %: 14 días · si no se alcanza, solo se devuelven los Royal Gems y se pierden los Free Gems",
+   "id": "100% tayang 7 hari, 200% tayang 14 hari · jika tidak tercapai, hanya Royal Gem yang kembali dan Free Gem hangus",
+   "ja": "100%で7日間、200%で14日間TV放映 · 未達成ならロイヤルジェムのみ返却、フリージェムは消滅",
+   "pt": "100%: 7 dias na TV; 200%: 14 dias · se não atingir, só os Royal Gems são devolvidos e os Free Gems se perdem",
+   "th": "ครบ 100% ออกอากาศ 7 วัน 200% ออกอากาศ 14 วัน · ถ้าไม่ถึง จะคืนเฉพาะ Royal Gem ส่วน Free Gem จะหายไป",
+   "zh": "参与率100%播出7天，200%播出14天 · 未达成只退还皇家宝石，免费宝石会消失"
   },
   "창원 TNS보컬댄스학원 출신": {
    "en": "Trained at TNS Vocal & Dance Academy, Changwon",
@@ -36665,6 +36689,16 @@
   }
  ],
  "votes": [
+  {
+   "app": "더 케이팝(THE K-POP)",
+   "end": "2026-12-29 16:00",
+   "note": "참여율 100%면 7일, 200%면 14일 TV 송출 · 못 채우면 로열젬만 돌려받고 프리젬은 사라져요",
+   "show": "더 케이팝",
+   "source": "https://x.com/THEKPOP/status/2127296573575147615",
+   "start": "2026-11-30 16:00",
+   "title": "글로벌 TV 광고 서포트 모금",
+   "url": "https://thekpop.kr/votes/552"
+  },
   {
    "app": "빅크(BIGC)",
    "end": "2026-12-29 12:00",
