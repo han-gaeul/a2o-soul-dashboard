@@ -25,6 +25,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import announce  # noqa: E402
+import hma  # noqa: E402
 import translate  # noqa: E402
 import instagram  # noqa: E402
 import notify  # noqa: E402
@@ -2360,6 +2361,7 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
     texts += [a["note"] for a in cfg["info"]["albums"]] + [v for a in cfg["info"]["albums"] for v in a["versions"]]
     texts += [cfg["stream_playlist"].get("title", ""), cfg["stream_playlist"].get("desc", "")] + cfg["stream_playlist"].get("tips", [])
     texts += [x["note"] for x in cfg["streaming"]] + [str(v.get(k) or "") for v in cfg["votes"] for k in ("show", "app", "title", "note")]
+    texts += ["HMA 신인상 공식 합산 순위", "후즈팬·엠넷플러스·쿠궁 득표율을 합친 순위예요. 10분마다 바뀌어요", "공식 전체 순위"]  # HMA_RANK_V1
     vg = cfg["howto"].get("vote_guide") or {}
     texts += [str((vg.get("now") or {}).get("title") or "")] + [str(x) for x in (vg.get("now") or {}).get("steps") or []]
     for g in vg.get("apps") or []:
@@ -2842,6 +2844,7 @@ def build(cfg):
         "push": {k: str(v) for k, v in (cfg.get("push") or {}).items() if k in ("api", "vapid_public", "google_client_id", "turnstile_sitekey") and v},
         "yt_channels": sorted(registry.get("channels") or {}),  # Cloudflare Worker가 YouTube 새 영상 즉시 알림(WebSub) 구독에 씀
         "votes": [v for v in cfg["votes"] if v["end"] >= now_kst_str()],
+        "hma": hma.load(),  # HMA_RANK_V1 신인상 공식 합산 순위
         "prerecs": prerecs,
         "nominees": nominees(today),
         "photocards": photocards(cfg),
