@@ -5677,6 +5677,177 @@
     "title": "음방 투표 공통"
    }
   ],
+  "vote_guide": {
+   "apps": [
+    {
+     "app": "후즈팬",
+     "cost": "1표 = 투표권 1장 · 투표 수 제한 없음",
+     "get": [
+      "매일 출석 체크",
+      "광고 1개 = 투표권 1장 (1시간에 30개, 하루 제한 없음)",
+      "미션"
+     ],
+     "tip": "광고를 하루에 몇 번이든 볼 수 있어서 가장 많이 모을 수 있는 앱이에요",
+     "use": "HMA(한터뮤직어워즈)"
+    },
+    {
+     "app": "엠넷플러스",
+     "cost": "엠카는 하루 5표 · HMA는 제한 없음",
+     "get": [
+      "엠카 투표는 모을 필요 없이 무료",
+      "HMA는 광고 1개 = 1표만큼 포인트 (하루 25개)",
+      "매일 출석 체크"
+     ],
+     "tip": "엠카 투표는 다음 날로 안 넘어가니 투표 기간엔 매일 하기",
+     "use": "엠카운트다운 · HMA"
+    },
+    {
+     "app": "쿠궁",
+     "cost": "뮤직뱅크 1표 = 하트 50개, HMA 1표 = 하트 60개 · 한 번에 500표까지, 10분 뒤 또 가능",
+     "expire": "출석·광고·룰렛 하트 30일, 미션 하트 60일",
+     "get": [
+      "출석 하루 하트 10개 (7일·15일·한 달 채우면 보너스)",
+      "광고 1개 = 하트 20개 (하루 30개, 600하트)",
+      "무료 룰렛 하루 1번",
+      "미션"
+     ],
+     "tip": "광고 칸 3개를 번갈아 보면 10분 대기를 줄일 수 있어요",
+     "use": "뮤직뱅크 · HMA"
+    },
+    {
+     "app": "빅크",
+     "cost": "테마 투표 1표 = 로열젬 1개 또는 프리젬 20개 · 더쇼 사전투표 1표 = 로열젬 20개 또는 프리젬 400개",
+     "expire": "프리젬 약 1개월",
+     "get": [
+      "출석 하루 프리젬 20개",
+      "광고 1개 = 프리젬 3개 (10분에 3개, 앱에서만)",
+      "미션",
+      "빅크 X 팔로우 프리젬 40개 (한 번)"
+     ],
+     "tip": "더쇼는 사전투표에 다 쓰지 말고 생방송 투표용으로 남겨 두기",
+     "use": "더쇼 · 연말 결산 · 테마 투표"
+    },
+    {
+     "app": "뮤빗",
+     "cost": "사전투표 1표 = 하트비트 3개, 제한 없음 · 생방송 1표 = 하트비트 30개, 최대 5표",
+     "expire": "하트비트 90일 · 생방송 투표권은 바꾼 뒤 30일",
+     "get": [
+      "광고 1개 = 하트비트 3개 (하루 80개, 240하트비트)",
+      "퀴즈 · 미션"
+     ],
+     "tip": "생방송용 하트비트 150개를 먼저 남겨 두고 나머지를 사전투표에",
+     "use": "음악중심 · SHOW K-POP"
+    },
+    {
+     "app": "뮤니버스",
+     "cost": "사전투표 1표 = 광고 루미 5개 · 생방송 1표 = 광고 루미 50개, 최대 5표",
+     "expire": "무료 루미 30일, 광고 루미 60일",
+     "get": [
+      "출석 하루 무료 루미 100개",
+      "광고 1개 = 광고 루미 5개 (하루 20개)",
+      "미션"
+     ],
+     "tip": "생방송용 광고 루미 250개를 남겨 두기",
+     "use": "음악중심 · SHOW K-POP"
+    },
+    {
+     "app": "하이어",
+     "cost": "생방송 1표 = 루비 50개, 최대 5표 · 핫스테이지 1표 = 루비 30개",
+     "expire": "루비 15~90일 (받은 방법마다 달라요)",
+     "get": [
+      "출석 · 미션",
+      "광고 1개 = 루비 1개 (하루 25개)",
+      "루비 뽑기 하루 20번 (10분마다)"
+     ],
+     "tip": "생방송용 루비 250개는 항상 남겨 두기",
+     "use": "인기가요 생방송 · 핫스테이지 · 엔딩요정"
+    },
+    {
+     "app": "LiNC",
+     "cost": "1표 = 팬포인트 30개 · 하루 10표까지",
+     "expire": "팬포인트 180일",
+     "get": [
+      "출석 하루 팬포인트 10개",
+      "광고 1개 = 팬포인트 6개 (하루 30개)",
+      "룰렛",
+      "틴(TIN) 앱에 같은 계정으로 로그인하면 광고 20개 더"
+     ],
+     "tip": "월~금 5일 매일 10표를 하려면 팬포인트 1,500개가 필요해요",
+     "use": "인기가요 사전투표"
+    },
+    {
+     "app": "아이돌챔프",
+     "cost": "투표권 1장 = 루비 챔심 1개 또는 타임 챔심 5개 · 투표 수 제한 없음",
+     "expire": "타임 챔심은 그달 말일, 루비 챔심은 90일",
+     "get": [
+      "매일 출석 (타임 챔심)",
+      "광고 · 룰렛 · 미니게임 (루비 챔심)",
+      "스타 5개 = 루비 챔심 1개"
+     ],
+     "tip": "타임 챔심은 월말에 사라지니 먼저 쓰고, 루비 챔심은 사전투표 때 모아서",
+     "use": "쇼챔피언"
+    },
+    {
+     "app": "스타바이브",
+     "cost": "연말 K-POP 스테이지 킹 1표 = 스타 10개 또는 젬 10개",
+     "get": [
+      "출석 체크만 하면 돼요 (7일 연속이면 7일째 스타 200개)"
+     ],
+     "tip": "앱 설치 없이 웹에서 구글·라인 로그인으로 바로 투표할 수 있어요",
+     "url": "https://www.starvibe.fun/pickzone",
+     "use": "스타바이브 어워즈 · 테마 투표"
+    },
+    {
+     "app": "피크닠",
+     "cost": "1표 = 사탕 1개 · 하루 제한 없음",
+     "expire": "솜사탕은 그날 밤 12시, 보너스 별사탕은 다음 달 15일",
+     "get": [
+      "광고 1개 = 솜사탕 1개 (광고 칸 3개, 칸마다 1시간에 10개, 하루 120개까지)",
+      "미션 = 보너스 별사탕",
+      "100표마다 보너스 별사탕 1개"
+     ],
+     "tip": "솜사탕은 매일 사라지니 그날 모은 건 그날 다 쓰기. 한 기기에 계정 3개까지만 (넘으면 정지)",
+     "use": "위클리 핔차트 · 생일 투표 · 이미지 투표"
+    },
+    {
+     "app": "키윙",
+     "cost": "디어워즈 1표 = 키위 1개",
+     "expire": "그린키위는 매달 15일·말일, 골드키위는 1년",
+     "get": [
+      "출석 체크",
+      "물주기·털깎기 하루 3번씩 (레벨업하면 그린키위 100개)",
+      "광고 1개 = 그린키위 10개 (하루 20개)",
+      "미션 = 골드키위"
+     ],
+     "tip": "그린키위 먼저 쓰고 골드키위는 큰 투표 마감 때까지 아껴 두기. 4일 넘게 안 돌보면 레벨 게이지가 0이 돼요",
+     "use": "디어워즈 · 키윙 레이스"
+    },
+    {
+     "app": "유픽",
+     "expire": "블루잼은 매달 15일·말일",
+     "get": [
+      "매일 출석 (한 달 20일 채우면 블루잼 800개)",
+      "광고 하루 30개",
+      "랜덤박스 하루 5번",
+      "퀘스트 (한 달 50번 채우면 블루잼 1,000개)"
+     ],
+     "tip": "블루잼은 사라지는 날과 타임어택 시간에 쓰기",
+     "use": "이달의 픽 · 테마 투표"
+    }
+   ],
+   "checked": "2026-12-23",
+   "now": {
+    "credit": "@a2osoulvote",
+    "steps": [
+     "12/30까지 (1차 40%): 곧 사라질 투표권과 모아 둔 것 일부를 쓰기",
+     "12/31부터 (2차 60%): 남겨 둔 투표권을 모아서 쓰기",
+     "출석·광고·미션은 세 앱 모두 매일"
+    ],
+    "title": "HMA 신인상 지금 전략",
+    "until": "2027-01-14",
+    "url": "https://x.com/a2osoulvote/status/2135573526489047486"
+   }
+  },
   "voting": [
    {
     "live": "뮤빗(MUBEAT) · 뮤니버스(MUNIVERSE)",
@@ -6899,6 +7070,7 @@
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=KIWING%20%ED%82%A4%EC%9C%99",
+    "ios": "https://apps.apple.com/app/id6749723550",
     "name": "키윙"
    },
    {
@@ -6919,6 +7091,11 @@
     "android": "https://play.google.com/store/search?c=apps&q=LiNC%20%EB%A7%81%ED%81%AC",
     "ios": "https://apps.apple.com/app/id6467824343",
     "name": "LiNC"
+   },
+   {
+    "android": "https://play.google.com/store/search?c=apps&q=%ED%94%BC%ED%81%AC%EB%8B%A0%20PICNIC",
+    "ios": "https://apps.apple.com/app/id6504887262",
+    "name": "피크닠"
    },
    {
     "android": "https://play.google.com/store/search?c=apps&q=K%ED%83%91%EC%8A%A4%ED%83%80%20KTOPSTAR",
@@ -23003,6 +23180,9 @@
    "th": "โหวตจากแฟน 100% · 5 อันดับแรกจาก 18 ทีมชายเข้ารอบชิง (9/12–22/12) · กรีนกีวีหมดอายุ 29/11 — ใช้ก่อนวันนั้น",
    "zh": "100% 粉丝投票 · 男子 18 组中前 5 名进入决赛（12/9～12/22）· 绿色奇异果 11/29 过期 — 请在此之前使用"
   },
+  "100표마다 보너스 별사탕 1개": {
+   "en": "1 Bonus Star Candy per 100 votes"
+  },
   "11/22 13시 중간 랭킹 1위 자이 · 2위 테오": {
    "en": "Nov 22, 1 PM interim ranking: #1 ZAI · #2 TEO",
    "es": "Ranking parcial 22/11 13:00: 1.º ZAI · 2.º TEO",
@@ -23020,6 +23200,24 @@
    "pt": "Pick do Mês de novembro · Rookie masculino (ZET e SEOHA indicados)",
    "th": "Pick of the Month พฤศจิกายน · รุกกี้ชาย (ZET & SEOHA เข้าชิง)",
    "zh": "11月本月之选 · 新人男子组（ZET·SEOHA入围）"
+  },
+  "12/30까지 (1차 40%): 곧 사라질 투표권과 모아 둔 것 일부를 쓰기": {
+   "en": "Until Dec 30 (Round 1, 40%): use votes that expire soon plus part of what you saved",
+   "es": "Hasta el 30/12 (ronda 1, 40 %): usa los votos por caducar y parte de lo ahorrado",
+   "id": "Sampai 30/12 (ronde 1, 40%): pakai vote yang segera hangus dan sebagian simpanan",
+   "ja": "12/30まで (1次 40%)：もうすぐ期限切れの投票券と、貯めた分の一部を使う",
+   "pt": "Até 30/12 (1ª rodada, 40%): use os votos prestes a expirar e parte do que guardou",
+   "th": "ถึง 30 ธ.ค. (รอบ 1, 40%): ใช้โหวตที่ใกล้หมดอายุและบางส่วนที่เก็บไว้",
+   "zh": "12/30前 (第1轮 40%)：先用即将过期的票和一部分存票"
+  },
+  "12/31부터 (2차 60%): 남겨 둔 투표권을 모아서 쓰기": {
+   "en": "From Dec 31 (Round 2, 60%): cast the votes you saved",
+   "es": "Desde el 31/12 (ronda 2, 60 %): usa todo lo que guardaste",
+   "id": "Mulai 31/12 (ronde 2, 60%): pakai semua simpanan",
+   "ja": "12/31から (2次 60%)：残しておいた投票券をまとめて使う",
+   "pt": "A partir de 31/12 (2ª rodada, 60%): use os votos guardados",
+   "th": "ตั้งแต่ 31 ธ.ค. (รอบ 2, 60%): ทุ่มโหวตที่เก็บไว้",
+   "zh": "12/31起 (第2轮 60%)：集中使用留下的票"
   },
   "15명 군무를 한눈에 — 퍼포먼스 비디오": {
    "en": "See all 15 dancing together — performance video",
@@ -23125,6 +23323,15 @@
    "pt": "Indicado ao 1º lugar — música que disputa a vitória da semana num programa musical (os votos contam)",
    "th": "ผู้เข้าชิงอันดับ 1 — เพลงที่ชิงอันดับ 1 ประจำสัปดาห์ของรายการเพลง (โหวตมีผลต่อคะแนน)",
    "zh": "一位候补 — 打歌节目当周争夺一位的歌曲（投票计入分数）"
+  },
+  "1표 = 사탕 1개 · 하루 제한 없음": {
+   "en": "1 vote = 1 candy · no daily limit"
+  },
+  "1표 = 투표권 1장 · 투표 수 제한 없음": {
+   "en": "1 vote = 1 ticket · unlimited votes"
+  },
+  "1표 = 팬포인트 30개 · 하루 10표까지": {
+   "en": "1 vote = 30 Fan Points · up to 10 votes a day"
   },
   "2026 더쇼 결산 팬 초이스 대상": {
    "en": "2026 THE SHOW Year-End Fan Choice Grand Prize",
@@ -23479,6 +23686,21 @@
    "pt": "HMA 2026 Revelação do Ano · rodada final (60%)",
    "th": "HMA 2026 รางวัลศิลปินหน้าใหม่ · โหวตรอบสุดท้าย (60%)",
    "zh": "HMA 2026 新人奖 第二轮投票（占60%）"
+  },
+  "HMA 신인상 지금 전략": {
+   "en": "HMA Rookie of the Year: current strategy",
+   "es": "HMA Rookie: estrategia actual",
+   "id": "HMA Rookie of the Year: strategi saat ini",
+   "ja": "HMA新人賞 いまの作戦",
+   "pt": "HMA Revelação: estratégia atual",
+   "th": "HMA รางวัลหน้าใหม่: กลยุทธ์ตอนนี้",
+   "zh": "HMA新人奖 当前策略"
+  },
+  "HMA(한터뮤직어워즈)": {
+   "en": "HMA (Hanteo Music Awards)"
+  },
+  "HMA는 광고 1개 = 1표만큼 포인트 (하루 25개)": {
+   "en": "HMA: 1 ad = points for 1 vote (25 ads a day)"
   },
   "HOT STAGE 투표": {
    "en": "HOT STAGE vote",
@@ -24426,6 +24648,45 @@
    "th": "โฆษณา",
    "zh": "广告应援"
   },
+  "광고 1개 = 광고 루미 5개 (하루 20개)": {
+   "en": "1 ad = 5 Ad Lumy (20 ads a day)"
+  },
+  "광고 1개 = 그린키위 10개 (하루 20개)": {
+   "en": "1 ad = 10 Green Kiwis (20 ads a day)"
+  },
+  "광고 1개 = 루비 1개 (하루 25개)": {
+   "en": "1 ad = 1 Ruby (25 ads a day)"
+  },
+  "광고 1개 = 솜사탕 1개 (광고 칸 3개, 칸마다 1시간에 10개, 하루 120개까지)": {
+   "en": "1 ad = 1 Cotton Candy (3 ad slots, 10 per slot per hour, up to 120 a day)"
+  },
+  "광고 1개 = 투표권 1장 (1시간에 30개, 하루 제한 없음)": {
+   "en": "1 ad = 1 voting ticket (30 per hour, no daily limit)"
+  },
+  "광고 1개 = 팬포인트 6개 (하루 30개)": {
+   "en": "1 ad = 6 Fan Points (30 ads a day)"
+  },
+  "광고 1개 = 프리젬 3개 (10분에 3개, 앱에서만)": {
+   "en": "1 ad = 3 Free Gems (3 ads per 10 min, app only)"
+  },
+  "광고 1개 = 하트 20개 (하루 30개, 600하트)": {
+   "en": "1 ad = 20 hearts (30 ads a day, 600 hearts)"
+  },
+  "광고 1개 = 하트비트 3개 (하루 80개, 240하트비트)": {
+   "en": "1 ad = 3 Heart Beats (80 ads a day, 240 total)"
+  },
+  "광고 · 룰렛 · 미니게임 (루비 챔심)": {
+   "en": "Ads · roulette · mini games (Ruby Chamsim)"
+  },
+  "광고 칸 3개를 번갈아 보면 10분 대기를 줄일 수 있어요": {
+   "en": "Rotate between the 3 ad slots to cut the 10-minute wait"
+  },
+  "광고 하루 30개": {
+   "en": "30 ads a day"
+  },
+  "광고를 하루에 몇 번이든 볼 수 있어서 가장 많이 모을 수 있는 앱이에요": {
+   "en": "There's no daily ad limit, so this is where you can collect the most"
+  },
   "교보문고 안 음반 매장 · 전국": {
    "en": "Inside Kyobo Book Centre · nationwide",
    "es": "Dentro de Kyobo Book Centre · todo el país",
@@ -24529,6 +24790,12 @@
    "pt": "Mesmo assim sentindo que algo faltava, eles partem para a Terra em busca das emoções e da energia que fazem as pessoas se sentirem vivas — alegria, amor, empolgação e paixão: a 'SOUL'.",
    "th": "แต่ก็ยังรู้สึกว่าขาดบางอย่าง พวกเขาจึงออกเดินทางมายังโลกเพื่อตามหาอารมณ์และพลังที่ทำให้คนรู้สึกมีชีวิต — ความสุข ความรัก ความตื่นเต้น และความหลงใหล นั่นคือ 'SOUL'",
    "zh": "即便如此仍觉得缺了点什么的他们，为了寻找让人鲜活的情感与能量——喜悦、爱、心动、热情，也就是“SOUL”，出发前往地球。"
+  },
+  "그린키위 먼저 쓰고 골드키위는 큰 투표 마감 때까지 아껴 두기. 4일 넘게 안 돌보면 레벨 게이지가 0이 돼요": {
+   "en": "Use Green Kiwis first and save Gold Kiwis for the end of big votes. The level gauge resets after 4 days without care"
+  },
+  "그린키위는 매달 15일·말일, 골드키위는 1년": {
+   "en": "Green Kiwis: the 15th and last day of each month, Gold Kiwis: 1 year"
   },
   "글로벌 TV 광고 서포트 모금": {
    "en": "Global TV ad support drive",
@@ -24783,6 +25050,12 @@
    "th": "THE SHOW",
    "zh": "THE SHOW"
   },
+  "더쇼 · 연말 결산 · 테마 투표": {
+   "en": "THE SHOW · year-end votes · theme votes"
+  },
+  "더쇼는 사전투표에 다 쓰지 말고 생방송 투표용으로 남겨 두기": {
+   "en": "For THE SHOW, don't spend it all on the pre-vote. Keep some for the live vote"
+  },
   "덕질 처음이라면 — 첫 일주일": {
    "en": "New fan? Your first week",
    "es": "¿Eres nuevo? Tu primera semana",
@@ -24912,6 +25185,12 @@
    "vi": "D AWARDS",
    "zh": "D AWARDS"
   },
+  "디어워즈 1표 = 키위 1개": {
+   "en": "D AWARDS: 1 vote = 1 kiwi"
+  },
+  "디어워즈 · 키윙 레이스": {
+   "en": "D AWARDS · Kiwing Race"
+  },
   "디자인": {
    "en": "Design",
    "es": "Diseño",
@@ -24956,6 +25235,9 @@
    "pt": "Ver. aleatória",
    "th": "Ver. สุ่ม",
    "zh": "随机 Ver."
+  },
+  "랜덤박스 하루 5번": {
+   "en": "Random box 5 times a day"
   },
   "랩, 댄스": {
    "en": "Rap, dance",
@@ -25003,6 +25285,12 @@
    "th": "ล็อกอินแล้วดู MV จนจบ",
    "zh": "登录状态下完整观看MV"
   },
+  "루비 15~90일 (받은 방법마다 달라요)": {
+   "en": "Rubies: 15–90 days (depends on how you got them)"
+  },
+  "루비 뽑기 하루 20번 (10분마다)": {
+   "en": "Ruby draw 20 times a day (every 10 min)"
+  },
   "루키즈·LTB·HTB — 데뷔 전 연습생 시절 이름 (A2O Rookies)": {
    "en": "Rookies · LTB · HTB — names from the pre-debut trainee days (A2O Rookies)",
    "es": "Rookies · LTB · HTB — nombres de la etapa de trainees (A2O Rookies)",
@@ -25011,6 +25299,9 @@
    "pt": "Rookies · LTB · HTB — nomes da época de trainee antes do debut (A2O Rookies)",
    "th": "Rookies · LTB · HTB — ชื่อช่วงเทรนนีก่อนเดบิวต์ (A2O Rookies)",
    "zh": "Rookies·LTB·HTB — 出道前练习生时期的名称（A2O Rookies）"
+  },
+  "룰렛": {
+   "en": "Roulette"
   },
   "리더, 보컬, 비주얼 센터": {
    "en": "Leader, vocal, visual center",
@@ -25094,6 +25385,15 @@
    "pt": "Seu charme é a voz grave de 'caverna'",
    "th": "จุดเด่นคือเสียงทุ้มต่ำแบบ 'เสียงถ้ำ'",
    "zh": "魅力点是“洞穴音”低音"
+  },
+  "매일 출석 (타임 챔심)": {
+   "en": "Daily check-in (Time Chamsim)"
+  },
+  "매일 출석 (한 달 20일 채우면 블루잼 800개)": {
+   "en": "Daily check-in (20 days in a month = 800 Blue Jam)"
+  },
+  "매일 출석 체크": {
+   "en": "Daily check-in"
   },
   "메이크스타": {
    "en": "Makestar",
@@ -25282,6 +25582,21 @@
    "vi": "Mục tiêu: MV Dancing in the Dark — 1 triệu view trong 24 giờ đầu · 2,5 triệu trong tuần đầu · 100K lượt thích",
    "zh": "目标：Dancing in the Dark MV 首 24 小时 100 万播放 · 首周 250 万 · 点赞 10 万"
   },
+  "무료 루미 30일, 광고 루미 60일": {
+   "en": "Free Lumy: 30 days, Ad Lumy: 60 days"
+  },
+  "무료 룰렛 하루 1번": {
+   "en": "1 free roulette spin a day"
+  },
+  "무료로 모으기": {
+   "en": "Collect for free",
+   "es": "Conseguir gratis",
+   "id": "Kumpulkan gratis",
+   "ja": "無料で集める",
+   "pt": "Juntar grátis",
+   "th": "สะสมฟรี",
+   "zh": "免费获取"
+  },
   "무표정과 웃는 얼굴의 반전 매력": {
    "en": "Charming contrast between his poker face and his smile",
    "es": "Encanto del contraste entre su cara seria y su sonrisa",
@@ -25327,6 +25642,18 @@
    "th": "ข้อความ (มีค่าใช้จ่าย เบอร์เกาหลี): ส่งไปที่เบอร์ที่ดีเจแจ้งระหว่างออกอากาศ — เช่น SBS Power FM #1077 · KBS Cool FM #8910 · MBC FM4U #8000 · CBS Music FM #9390 (สั้น ₩50, ยาว/รูป ₩100)",
    "zh": "短信（收费·韩国手机）：发到直播中DJ公布的号码 — 例）SBS Power FM #1077 · KBS Cool FM #8910 · MBC FM4U #8000 · CBS 音乐FM #9390（短信50韩元，长信·图片100韩元）"
   },
+  "물주기·털깎기 하루 3번씩 (레벨업하면 그린키위 100개)": {
+   "en": "Watering and shearing 3 times a day each (level up = 100 Green Kiwis)"
+  },
+  "뮤니버스": {
+   "en": "MUNIVERSE",
+   "es": "MUNIVERSE",
+   "id": "MUNIVERSE",
+   "ja": "MUNIVERSE",
+   "pt": "MUNIVERSE",
+   "th": "MUNIVERSE",
+   "zh": "MUNIVERSE"
+  },
   "뮤니버스(MUNIVERSE)": {
    "en": "MUNIVERSE",
    "es": "MUNIVERSE",
@@ -25356,6 +25683,15 @@
    "th": "MUNIVERSE · MUBEAT (โกลบอล)",
    "zh": "MUNIVERSE · MUBEAT（全球）"
   },
+  "뮤빗": {
+   "en": "Mubeat",
+   "es": "Mubeat",
+   "id": "Mubeat",
+   "ja": "Mubeat",
+   "pt": "Mubeat",
+   "th": "Mubeat",
+   "zh": "Mubeat"
+  },
   "뮤빗(MUBEAT)": {
    "en": "MUBEAT",
    "es": "MUBEAT",
@@ -25384,6 +25720,12 @@
    "pt": "Music Bank",
    "th": "Music Bank",
    "zh": "音乐银行"
+  },
+  "뮤직뱅크 1표 = 하트 50개, HMA 1표 = 하트 60개 · 한 번에 500표까지, 10분 뒤 또 가능": {
+   "en": "Music Bank 1 vote = 50 hearts, HMA 1 vote = 60 hearts · up to 500 votes at once, again after 10 minutes"
+  },
+  "뮤직뱅크 · HMA": {
+   "en": "Music Bank · HMA"
   },
   "뮤직아트": {
    "en": "Musicart",
@@ -25420,6 +25762,15 @@
    "pt": "Para enviar antes: o mural 'histórias e pedidos' do site do programa ou comentários/DM no Instagram oficial",
    "th": "ถ้าจะส่งล่วงหน้า: บอร์ด 'เรื่องเล่าและขอเพลง' ในเว็บรายการ หรือคอมเมนต์/DM ในอินสตาแกรมทางการ",
    "zh": "想提前发送：节目官网的“故事与点歌”留言板，或官方Instagram评论·私信"
+  },
+  "미션": {
+   "en": "Missions"
+  },
+  "미션 = 골드키위": {
+   "en": "Missions = Gold Kiwis"
+  },
+  "미션 = 보너스 별사탕": {
+   "en": "Missions = Bonus Star Candy"
   },
   "발라드를 좋아함 (최애곡 EXO 'For Life')": {
    "en": "Loves ballads (favorite song: EXO 'For Life')",
@@ -25553,6 +25904,12 @@
    "th": "ผู้ชนะประเภทได้ป้ายโฆษณาบนจอ COEX Media Tower",
    "zh": "组别第一名可获COEX媒体塔大屏广告"
   },
+  "블루잼은 매달 15일·말일": {
+   "en": "Blue Jam: the 15th and last day of each month"
+  },
+  "블루잼은 사라지는 날과 타임어택 시간에 쓰기": {
+   "en": "Use Blue Jam on expiry days and during Time Attack"
+  },
   "비공개 연습생으로 데뷔": {
    "en": "Debuted as a hidden trainee",
    "es": "Debutó como trainee no revelado",
@@ -25588,6 +25945,18 @@
    "pt": "Bastidores",
    "th": "เบื้องหลัง",
    "zh": "幕后"
+  },
+  "빅크": {
+   "en": "BIGC",
+   "es": "BIGC",
+   "id": "BIGC",
+   "ja": "BIGC",
+   "pt": "BIGC",
+   "th": "BIGC",
+   "zh": "BIGC"
+  },
+  "빅크 X 팔로우 프리젬 40개 (한 번)": {
+   "en": "Follow BIGC on X: 40 Free Gems (once)"
   },
   "빅크 초이스 Cheer Up! 2단계 리워드 · 합정역 CM보드 (15일간)": {
    "en": "Vic Choice Cheer Up! Stage 2 Reward · Hapjeong Station CM Board (15 days)",
@@ -25643,6 +26012,15 @@
    "th": "คุยเล่น",
    "zh": "闲聊"
   },
+  "사라지는 때": {
+   "en": "Expires",
+   "es": "Caducidad",
+   "id": "Kedaluwarsa",
+   "ja": "有効期限",
+   "pt": "Validade",
+   "th": "หมดอายุ",
+   "zh": "过期时间"
+  },
   "사이사이 다른 곡은 지금 차트 상위권 곡으로 — 같은 가수만 연속 재생하면 비정상 재생으로 걸러질 수 있어요": {
    "en": "Fill the gaps with current top-chart songs — playing only one artist back-to-back can be filtered as abnormal streaming",
    "es": "Rellena los huecos con éxitos actuales — reproducir solo un artista seguido puede filtrarse como streaming anormal",
@@ -25690,6 +26068,12 @@
    "th": "โหวตล่วงหน้า (EP. 1316)",
    "zh": "预投票（第1316期）"
   },
+  "사전투표 1표 = 광고 루미 5개 · 생방송 1표 = 광고 루미 50개, 최대 5표": {
+   "en": "Pre-vote: 5 Ad Lumy · live vote: 50 Ad Lumy, max 5 votes"
+  },
+  "사전투표 1표 = 하트비트 3개, 제한 없음 · 생방송 1표 = 하트비트 30개, 최대 5표": {
+   "en": "Pre-vote: 3 Heart Beats, unlimited · live vote: 30 Heart Beats, max 5 votes"
+  },
   "사전투표는 마감 · 생방송 중 빅크 앱 실시간 투표 배너로 (팬 계정 @A2OSOULBASE 기준)": {
    "en": "Pre-vote closed · vote via the live banner in the BIGC app during the broadcast (per fan account @A2OSOULBASE)",
    "es": "Prevotación cerrada · vota en el banner en vivo de la app BIGC durante la emisión (según @A2OSOULBASE)",
@@ -25734,6 +26118,9 @@
    "pt": "Novas votações e avisos de pré-gravação aparecem aqui automaticamente. Adicione o site à tela de início e confira sempre",
    "th": "โหวตและประกาศพรีเรคใหม่จะขึ้นที่เว็บอัตโนมัติ เพิ่มไว้ที่หน้าจอโฮมแล้วเข้ามาเช็กบ่อยๆ",
    "zh": "新的投票和预录公告会自动更新到网站。把网站添加到主屏幕，常来看看"
+  },
+  "생방송 1표 = 루비 50개, 최대 5표 · 핫스테이지 1표 = 루비 30개": {
+   "en": "Live vote: 50 Rubies, max 5 votes · Hot Stage: 30 Rubies per vote"
   },
   "생방송 중 앱 실시간 투표 배너": {
    "en": "Live voting banner in the app during the broadcast",
@@ -25790,6 +26177,15 @@
    "pt": "A votação ao vivo só abre durante a transmissão (KST) — veja os horários no calendário do Início",
    "th": "โหวตสดเปิดเฉพาะช่วงออกอากาศ (KST) — ดูเวลาในปฏิทินหน้าหลัก",
    "zh": "直播投票只在播出时间（KST）开放 — 播出日程见首页日历"
+  },
+  "생방송용 광고 루미 250개를 남겨 두기": {
+   "en": "Keep 250 Ad Lumy for the live vote"
+  },
+  "생방송용 루비 250개는 항상 남겨 두기": {
+   "en": "Always keep 250 Rubies for the live vote"
+  },
+  "생방송용 하트비트 150개를 먼저 남겨 두고 나머지를 사전투표에": {
+   "en": "Set aside 150 Heart Beats for the live vote, then use the rest on the pre-vote"
   },
   "생일카페": {
    "en": "Birthday café",
@@ -26154,6 +26550,12 @@
    "th": "คลิปโซโล 'Palette' Zal-Dance (มิ.ย. 2025)",
    "zh": "个人《Palette》Zal-Dance视频（2025.6）"
   },
+  "솜사탕은 그날 밤 12시, 보너스 별사탕은 다음 달 15일": {
+   "en": "Cotton Candy: midnight KST the same day, Bonus Star Candy: the 15th of the next month"
+  },
+  "솜사탕은 매일 사라지니 그날 모은 건 그날 다 쓰기. 한 기기에 계정 3개까지만 (넘으면 정지)": {
+   "en": "Cotton Candy expires daily, so use it all the same day. Max 3 accounts per device (more gets you banned)"
+  },
   "쇼챔피언": {
    "en": "Show Champion",
    "es": "Show Champion",
@@ -26218,6 +26620,21 @@
    "pt": "Se apresenta como o 'all-rounder de ouro'",
    "th": "แนะนำตัวว่าเป็น 'ออลราวด์เดอร์สีทอง'",
    "zh": "自称“黄金全能型”"
+  },
+  "스타 5개 = 루비 챔심 1개": {
+   "en": "5 Stars = 1 Ruby Chamsim"
+  },
+  "스타바이브": {
+   "en": "StarVibe",
+   "es": "StarVibe",
+   "id": "StarVibe",
+   "ja": "StarVibe",
+   "pt": "StarVibe",
+   "th": "StarVibe",
+   "zh": "StarVibe"
+  },
+  "스타바이브 어워즈 · 테마 투표": {
+   "en": "StarVibe Awards · theme votes"
   },
   "스타바이브(StarVibe)": {
    "en": "StarVibe",
@@ -26463,6 +26880,15 @@
    "th": "ดู 'คำที่ใช้บ่อย' ด้านล่าง มีคำอย่างแฟนแคม พรีเรคคอร์ด สตรีม",
    "zh": "下方「常用词」里整理了直拍、预录、打榜等词。"
   },
+  "아이돌챔프": {
+   "en": "IDOLCHAMP",
+   "es": "IDOLCHAMP",
+   "id": "IDOLCHAMP",
+   "ja": "IDOLCHAMP",
+   "pt": "IDOLCHAMP",
+   "th": "IDOLCHAMP",
+   "zh": "IDOLCHAMP"
+  },
   "아이돌챔프(IDOLCHAMP)": {
    "en": "IDOLCHAMP",
    "es": "IDOLCHAMP",
@@ -26576,6 +27002,15 @@
    "th": "อัลบั้ม, แฟนไซน์ และวิดีโอคอล (ขายหมด ณ 13 พ.ย.)",
    "zh": "专辑·签售·视频通话活动（截至11/13已售罄）"
   },
+  "앱 규칙은 바뀔 수 있어요. 투표 전에 앱에서 한 번 더 확인해 주세요": {
+   "en": "App rules can change. Please double-check in the app before voting",
+   "es": "Las reglas de las apps pueden cambiar. Compruébalas en la app antes de votar",
+   "id": "Aturan aplikasi bisa berubah. Cek lagi di aplikasi sebelum voting",
+   "ja": "アプリのルールは変わることがあります。投票前にアプリでもう一度確認してください",
+   "pt": "As regras dos apps podem mudar. Confira no app antes de votar",
+   "th": "กติกาของแอปอาจเปลี่ยนได้ กรุณาเช็กในแอปอีกครั้งก่อนโหวต",
+   "zh": "App规则可能会变更，投票前请在App内再确认一次"
+  },
   "앱 미션·광고로 모은 재화로 투표": {
    "en": "Vote with in-app currency earned from missions and ads",
    "es": "Vota con la moneda que ganas en misiones y anuncios",
@@ -26584,6 +27019,9 @@
    "pt": "Vote com a moeda do app ganha em missões e anúncios",
    "th": "โหวตด้วยแต้มที่ได้จากภารกิจและโฆษณาในแอป",
    "zh": "用App任务·广告获得的道具投票"
+  },
+  "앱 설치 없이 웹에서 구글·라인 로그인으로 바로 투표할 수 있어요": {
+   "en": "No app needed. Vote on the website with a Google or LINE login"
   },
   "앱 안에서 음소거하지 말고 기기 볼륨을 줄이기, 채팅에 참여하고 링크 공유하기": {
    "en": "Don't mute inside the app — lower your device volume instead; join the chat and share the link",
@@ -26596,6 +27034,15 @@
    "vi": "Đừng tắt tiếng trong app — hãy giảm âm lượng thiết bị; tham gia chat và chia sẻ link",
    "zh": "不要在应用内静音，调低设备音量；参与聊天并分享链接"
   },
+  "앱 열기": {
+   "en": "Open app",
+   "es": "Abrir app",
+   "id": "Buka aplikasi",
+   "ja": "アプリを開く",
+   "pt": "Abrir app",
+   "th": "เปิดแอป",
+   "zh": "打开App"
+  },
   "앱(무료·추천): SBS 고릴라 · KBS 콩 · MBC 미니 · CBS 레인보우 — 생방송을 들으면서 게시판(채팅창)에 사연과 신청곡": {
    "en": "Apps (free, recommended): SBS Gorealra · KBS Kong · MBC mini · CBS Rainbow — listen live and post your story and request on the board (chat)",
    "es": "Apps (gratis, recomendado): SBS Gorealra · KBS Kong · MBC mini · CBS Rainbow — escucha en directo y deja tu historia y pedido en el tablón (chat)",
@@ -26604,6 +27051,15 @@
    "pt": "Apps (grátis, recomendado): SBS Gorealra · KBS Kong · MBC mini · CBS Rainbow — ouça ao vivo e deixe sua história e pedido no mural (chat)",
    "th": "แอป (ฟรี แนะนำ): SBS Gorealra · KBS Kong · MBC mini · CBS Rainbow — ฟังสดแล้วเขียนเรื่องเล่าและขอเพลงในบอร์ด (แชท)",
    "zh": "App（免费·推荐）：SBS Gorealra · KBS Kong · MBC mini · CBS Rainbow — 边听直播边在留言板（聊天窗）写小故事和点歌"
+  },
+  "앱별 투표 가이드": {
+   "en": "Voting guide by app",
+   "es": "Guía de votación por app",
+   "id": "Panduan voting per aplikasi",
+   "ja": "アプリ別投票ガイド",
+   "pt": "Guia de votação por app",
+   "th": "คู่มือโหวตแยกตามแอป",
+   "zh": "各App投票指南"
   },
   "앱스토어·플레이스토어에서 Stationhead 앱을 받거나 stationhead.com에서 — 전화번호·이메일·구글로 가입": {
    "en": "Get the Stationhead app (App Store / Play Store) or use stationhead.com — sign up with phone, email or Google",
@@ -26679,6 +27135,15 @@
    "th": "โหวตเอนดิ้งแฟรี่ (After)",
    "zh": "结尾妖精投票（After）"
   },
+  "엠넷플러스": {
+   "en": "Mnet Plus",
+   "es": "Mnet Plus",
+   "id": "Mnet Plus",
+   "ja": "Mnet Plus",
+   "pt": "Mnet Plus",
+   "th": "Mnet Plus",
+   "zh": "Mnet Plus"
+  },
   "엠넷플러스(Mnet Plus)": {
    "en": "Mnet Plus",
    "es": "Mnet Plus",
@@ -26688,6 +27153,15 @@
    "th": "Mnet Plus",
    "zh": "Mnet Plus"
   },
+  "엠카 투표는 다음 날로 안 넘어가니 투표 기간엔 매일 하기": {
+   "en": "M COUNTDOWN votes don't carry over, so vote every day during the voting period"
+  },
+  "엠카 투표는 모을 필요 없이 무료": {
+   "en": "M COUNTDOWN votes are free, nothing to collect"
+  },
+  "엠카는 하루 5표 · HMA는 제한 없음": {
+   "en": "M COUNTDOWN: 5 votes a day · HMA: unlimited"
+  },
   "엠카운트다운": {
    "en": "M COUNTDOWN",
    "es": "M COUNTDOWN",
@@ -26696,6 +27170,9 @@
    "pt": "M COUNTDOWN",
    "th": "M COUNTDOWN",
    "zh": "M COUNTDOWN"
+  },
+  "엠카운트다운 · HMA": {
+   "en": "M COUNTDOWN · HMA"
   },
   "여러 기기에서 같은 계정으로 동시에 돌리지 않기": {
    "en": "Don't stream on multiple devices with the same account at once",
@@ -26714,6 +27191,9 @@
    "pt": "Base sólida de street dance em vários estilos",
    "th": "พื้นฐานสตรีทแดนซ์แน่นหลายแนว",
    "zh": "扎实的街舞基本功，驾驭多种风格"
+  },
+  "연말 K-POP 스테이지 킹 1표 = 스타 10개 또는 젬 10개": {
+   "en": "Year-End K-POP Stage King: 1 vote = 10 Stars or 10 Gems"
   },
   "영상 보기·찜·포카 체크·투표·놀이터 게임으로 친밀도가 올라요 — Lv.1부터 Lv.10까지": {
    "en": "Watch and save videos, check photocards, vote and play games to level up — from Lv.1 to Lv.10",
@@ -26940,6 +27420,9 @@
    "vi": "T2 18:00",
    "zh": "周一 18:00"
   },
+  "월~금 5일 매일 10표를 하려면 팬포인트 1,500개가 필요해요": {
+   "en": "Voting 10 times a day Mon–Fri takes 1,500 Fan Points"
+  },
   "웰컴 투 소울라이트": {
    "en": "Welcome to SOULITE",
    "es": "Bienvenidos a SOULITE",
@@ -26948,6 +27431,15 @@
    "pt": "Bem-vindos a SOULITE",
    "th": "Welcome to SOULITE",
    "zh": "欢迎来到SOULITE"
+  },
+  "웹에서 열기": {
+   "en": "Open website",
+   "es": "Abrir web",
+   "id": "Buka web",
+   "ja": "ウェブで開く",
+   "pt": "Abrir site",
+   "th": "เปิดเว็บ",
+   "zh": "打开网页"
   },
   "위 표에서 앱 이름을 눌러 설치 → 구글·애플·이메일 계정으로 가입 (한국 전화번호 없이 가입되는 앱이 많아요)": {
    "en": "Tap an app name in the table above to install it, then sign up with Google, Apple or email (most apps don't need a Korean phone number)",
@@ -26975,6 +27467,9 @@
    "pt": "Ative 🔔 no topo e adicione à tela inicial para avisos de programas e votos",
    "th": "เปิด 🔔 ด้านบนและเพิ่มลงหน้าจอหลัก จะได้แจ้งเตือนรายการเพลงและโหวต",
    "zh": "打开上方🔔并添加到主屏幕，音乐节目和投票会提醒你"
+  },
+  "위클리 핔차트 · 생일 투표 · 이미지 투표": {
+   "en": "Weekly PicChart · birthday votes · image votes"
   },
   "유료 이용권이나 무료 체험 중인 계정으로 (아이폰·안드로이드·윈도우·웹 모두 OK) — 자동 재생(∞)은 끄기": {
    "en": "Use a paid plan or free trial (iPhone, Android, Windows or web all work) — turn off Autoplay (∞)",
@@ -27142,6 +27637,9 @@
    "th": "Show! Music Core",
    "zh": "Show! 音乐中心"
   },
+  "음악중심 · SHOW K-POP": {
+   "en": "Music Core · SHOW K-POP"
+  },
   "음원 사이트 (멜론·지니·벅스·FLO·바이브)": {
    "en": "Music sites (Melon, Genie, Bugs, FLO, VIBE)",
    "es": "Sitios de música (Melon, Genie, Bugs, FLO, VIBE)",
@@ -27215,6 +27713,18 @@
    "th": "บันทึกในเครื่องนี้ — คะแนนมือถือกับ PC แยกกัน",
    "zh": "保存在本设备 — 手机和电脑分开累积"
   },
+  "이달의 픽 · 테마 투표": {
+   "en": "Monthly Pick · theme votes"
+  },
+  "이렇게 쓰기": {
+   "en": "Best way to use",
+   "es": "Cómo usarlos mejor",
+   "id": "Cara terbaik memakainya",
+   "ja": "おすすめの使い方",
+   "pt": "Melhor forma de usar",
+   "th": "วิธีใช้ให้คุ้ม",
+   "zh": "使用建议"
+  },
   "이용권이 있는 음원 사이트가 여러 개면 사이트마다 각각 — 가족·친구 계정도 큰 힘이 돼요 (들은 사람 수가 중요)": {
    "en": "If you have passes on several music sites, stream on each — family and friends' accounts help a lot too (the number of listeners matters)",
    "es": "Si tienes suscripción en varios sitios, reproduce en cada uno — las cuentas de familia y amigos también ayudan mucho (importa el número de oyentes)",
@@ -27232,6 +27742,12 @@
    "pt": "Inkigayo",
    "th": "Inkigayo",
    "zh": "人气歌谣"
+  },
+  "인기가요 사전투표": {
+   "en": "Inkigayo pre-vote"
+  },
+  "인기가요 생방송 · 핫스테이지 · 엔딩요정": {
+   "en": "Inkigayo live vote · Hot Stage · Ending Fairy"
   },
   "인도네시아 자카르타 남부 블록M 일대 (정확한 위치 추후 공지)": {
    "en": "Blok M area, South Jakarta, Indonesia (exact location to be announced)",
@@ -27809,6 +28325,30 @@
    "th": "เดินทางไป-กลับงาน",
    "zh": "上下班路透"
   },
+  "출석 · 미션": {
+   "en": "Check-in · missions"
+  },
+  "출석 체크": {
+   "en": "Check-in"
+  },
+  "출석 체크만 하면 돼요 (7일 연속이면 7일째 스타 200개)": {
+   "en": "Just check in daily (7 days in a row: 200 Stars on day 7)"
+  },
+  "출석 하루 무료 루미 100개": {
+   "en": "Check-in: 100 Free Lumy a day"
+  },
+  "출석 하루 팬포인트 10개": {
+   "en": "Check-in: 10 Fan Points a day"
+  },
+  "출석 하루 프리젬 20개": {
+   "en": "Check-in: 20 Free Gems a day"
+  },
+  "출석 하루 하트 10개 (7일·15일·한 달 채우면 보너스)": {
+   "en": "Check-in: 10 hearts a day (bonus at 7 days, 15 days and a full month)"
+  },
+  "출석·광고·룰렛 하트 30일, 미션 하트 60일": {
+   "en": "Check-in, ad and roulette hearts: 30 days; mission hearts: 60 days"
+  },
   "출석·광고·미션으로 투표권을 미리 모아 두고, 투표 기간에 A2O SOUL에 투표": {
    "en": "Collect votes in advance through check-ins, ads and missions, then vote for A2O SOUL during the voting period",
    "es": "Junta votos antes con asistencias, anuncios y misiones, y vota por A2O SOUL durante el periodo",
@@ -27817,6 +28357,15 @@
    "pt": "Junte votos com antecedência com check-ins, anúncios e missões, e vote no A2O SOUL durante o período",
    "th": "สะสมสิทธิ์โหวตล่วงหน้าจากการเช็กอิน ดูโฆษณา และภารกิจ แล้วโหวตให้ A2O SOUL ในช่วงโหวต",
    "zh": "通过签到、看广告、做任务提前攒票，投票期间投给A2O SOUL"
+  },
+  "출석·광고·미션은 세 앱 모두 매일": {
+   "en": "Check in, watch ads and do missions daily in all three apps",
+   "es": "Entra, ve anuncios y haz misiones a diario en las tres apps",
+   "id": "Absen, iklan, dan misi setiap hari di ketiga aplikasi",
+   "ja": "出席・広告・ミッションは3つのアプリすべてで毎日",
+   "pt": "Check-in, anúncios e missões todo dia nos três apps",
+   "th": "เช็กอิน ดูโฆษณา ทำภารกิจทุกวันทั้ง 3 แอป",
+   "zh": "三个App都要每天签到、看广告、做任务"
   },
   "카드·네이버페이 등": {
    "en": "Card, Naver Pay, etc.",
@@ -28036,6 +28585,15 @@
    "th": "Kugou Music: สัตว์ที่ชอบ: เสือดาว · อยากให้เรียกว่า: มะเขือเทศพลังงานสูง หรือ มะเขือเทศ",
    "zh": "酷狗音乐：喜欢的动物：豹子 · 想被称呼为：“元气番茄”或“番茄”"
   },
+  "쿠궁": {
+   "en": "coogoong",
+   "es": "coogoong",
+   "id": "coogoong",
+   "ja": "coogoong",
+   "pt": "coogoong",
+   "th": "coogoong",
+   "zh": "coogoong"
+  },
   "쿠궁(COOGOONG)": {
    "en": "COOGOONG",
    "es": "COOGOONG",
@@ -28057,6 +28615,21 @@
    "th": "COOGOONG คือแอป FANCAST ที่เปลี่ยนชื่อ · 1 โหวต = 50 หัวใจ",
    "vi": "COOGOONG là app FANCAST đổi tên · 1 phiếu = 50 trái tim",
    "zh": "COOGOONG 就是改名后的 FANCAST · 1 票 = 50 颗心"
+  },
+  "퀘스트 (한 달 50번 채우면 블루잼 1,000개)": {
+   "en": "Quests (50 in a month = 1,000 Blue Jam)"
+  },
+  "퀴즈 · 미션": {
+   "en": "Quizzes · missions"
+  },
+  "키윙": {
+   "en": "KIWING",
+   "es": "KIWING",
+   "id": "KIWING",
+   "ja": "KIWING",
+   "pt": "KIWING",
+   "th": "KIWING",
+   "zh": "KIWING"
   },
   "키윙(KIWING)": {
    "en": "KIWING",
@@ -28123,6 +28696,12 @@
    "th": "เพลงไตเติลหรือบีไซด์ก็ได้ — ในวิทยุ เพลงบีไซด์อาจได้ผลดีกว่า Dancing in the Dark",
    "zh": "主打曲·收录曲都可以 — 电台听众可能对收录曲反应比Dancing in the Dark更好"
   },
+  "타임 챔심은 그달 말일, 루비 챔심은 90일": {
+   "en": "Time Chamsim: end of the month, Ruby Chamsim: 90 days"
+  },
+  "타임 챔심은 월말에 사라지니 먼저 쓰고, 루비 챔심은 사전투표 때 모아서": {
+   "en": "Use Time Chamsim first since it expires at month end, and save Ruby Chamsim for the pre-vote"
+  },
   "타자연습 · 말랑이 · 누구게? · 포카 짝 맞추기 · 에투소 퀴즈 · 포카 뽑기": {
    "en": "Typing · Squish · Who's this? · Photocard match · A2O SOUL quiz · Photocard gacha",
    "es": "Mecanografía · Squish · ¿Quién es? · Parejas · Quiz · Gacha",
@@ -28160,6 +28739,9 @@
    "pt": "Dublador infantil em tailandês — Antonio em 'Encanto' da Disney, Pinóquio em 'Pinóquio' (2022) e outros",
    "th": "นักพากย์เด็กพากย์ไทย — อันโตนิโอใน 'Encanto' ของดิสนีย์, พินอคคิโอใน 'Pinocchio' (2022) และอื่นๆ",
    "zh": "泰语配音童星——迪士尼《魔法满屋》安东尼奥、《木偶奇遇记》（2022）匹诺曹等"
+  },
+  "테마 투표 1표 = 로열젬 1개 또는 프리젬 20개 · 더쇼 사전투표 1표 = 로열젬 20개 또는 프리젬 400개": {
+   "en": "Theme vote: 1 Royal Gem or 20 Free Gems · THE SHOW pre-vote: 20 Royal Gems or 400 Free Gems"
   },
   "토 15:15 · MBC": {
    "en": "Sat 15:15 · MBC",
@@ -28243,6 +28825,27 @@
    "th": "โหวตเยอะมาก ต้องทำทั้งหมดไหม?",
    "zh": "投票太多了，都要投吗？"
   },
+  "투표권 1장 = 루비 챔심 1개 또는 타임 챔심 5개 · 투표 수 제한 없음": {
+   "en": "1 ticket = 1 Ruby Chamsim or 5 Time Chamsim · unlimited votes"
+  },
+  "투표권 모으는 법": {
+   "en": "How to collect votes",
+   "es": "Cómo conseguir votos",
+   "id": "Cara mengumpulkan vote",
+   "ja": "投票券の集め方",
+   "pt": "Como juntar votos",
+   "th": "วิธีสะสมสิทธิ์โหวต",
+   "zh": "如何获取投票券"
+  },
+  "투표하기": {
+   "en": "Voting",
+   "es": "Votar",
+   "id": "Voting",
+   "ja": "投票",
+   "pt": "Votar",
+   "th": "การโหวต",
+   "zh": "投票"
+  },
   "특전": {
    "en": "Benefits",
    "es": "Beneficios",
@@ -28260,6 +28863,9 @@
    "pt": "Teasers e trailers",
    "th": "ทีเซอร์·เทรลเลอร์",
    "zh": "预告·预告片"
+  },
+  "틴(TIN) 앱에 같은 계정으로 로그인하면 광고 20개 더": {
+   "en": "Log in to the TIN app with the same account for 20 more ads"
   },
   "팀에서 가장 차분한 성격": {
    "en": "The calmest personality on the team",
@@ -28405,6 +29011,9 @@
    "th": "FANCAST",
    "zh": "FANCAST"
   },
+  "팬포인트 180일": {
+   "en": "Fan Points: 180 days"
+  },
   "팬플리": {
    "en": "Fanplee",
    "es": "Fanplee",
@@ -28459,6 +29068,9 @@
    "th": "การแสดงบนเวทีที่ใช้สีหน้าและท่าทางได้ดี",
    "zh": "善用表情与手势的舞台表现"
   },
+  "프리젬 약 1개월": {
+   "en": "Free Gems: about 1 month"
+  },
   "플러스챗": {
    "en": "PLUS CHAT",
    "es": "PLUS CHAT",
@@ -28485,6 +29097,15 @@
    "pt": "FLO 24H",
    "th": "FLO 24H",
    "zh": "FLO 24H"
+  },
+  "피크닠": {
+   "en": "PICNIC",
+   "es": "PICNIC",
+   "id": "PICNIC",
+   "ja": "PICNIC",
+   "pt": "PICNIC",
+   "th": "PICNIC",
+   "zh": "PICNIC"
   },
   "피크닠 48주차 위클리 핔차트 우승 광고 (10:00~22:00)": {
    "en": "Picnic Week 48 Weekly PicChart winner ad (10:00–22:00)",
@@ -28513,6 +29134,15 @@
    "th": "โฆษณาผู้ชนะ Weekly Pick Chart ของ Picnic สัปดาห์ที่ 49 (ออกอากาศในเดือนธันวาคม, 10:00~22:00)",
    "zh": "Picnic 第49周 周榜 Pick 冠军广告 (12月期间播放, 10:00~22:00)"
   },
+  "하이어": {
+   "en": "HIGHER",
+   "es": "HIGHER",
+   "id": "HIGHER",
+   "ja": "HIGHER",
+   "pt": "HIGHER",
+   "th": "HIGHER",
+   "zh": "HIGHER"
+  },
   "하이어(HIGHER)": {
    "en": "HIGHER",
    "es": "HIGHER",
@@ -28521,6 +29151,9 @@
    "pt": "HIGHER",
    "th": "HIGHER",
    "zh": "HIGHER"
+  },
+  "하트비트 90일 · 생방송 투표권은 바꾼 뒤 30일": {
+   "en": "Heart Beats: 90 days · live vote tickets: 30 days after exchange"
   },
   "한 곡 반복 금지 — 타이틀곡 사이에 다른 곡 2~3개(약 5~6분)를 넣은 1~2시간 재생목록으로": {
    "en": "Never loop one song — use a 1–2 hour playlist with 2–3 other songs (about 5–6 minutes) between title-track plays",
@@ -28804,6 +29437,15 @@
    "pt": "Relato",
    "th": "รีวิว",
    "zh": "心得"
+  },
+  "후즈팬": {
+   "en": "Whosfan",
+   "es": "Whosfan",
+   "id": "Whosfan",
+   "ja": "Whosfan",
+   "pt": "Whosfan",
+   "th": "Whosfan",
+   "zh": "Whosfan"
   },
   "후즈팬(WHOSFAN)": {
    "en": "WHOSFAN",
