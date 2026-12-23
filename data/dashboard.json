@@ -22371,6 +22371,20 @@
    "url": "https://x.com/GAKU_Bar0904/status/2132800802347704354"
   },
   {
+   "end": "2026-12-31",
+   "host": "@MOONLitNeverlan & Fans",
+   "images": [
+    "https://pbs.twimg.com/amplify_video_thumb/2135572936149073920/img/lIv0k8Lg-uMtoBlj.jpg"
+   ],
+   "kind": "광고",
+   "member": "MOON",
+   "open_end": "True",
+   "place": "서울 지하철 합정역",
+   "start": "2026-12-23",
+   "title": "문 데뷔 한 달 축하 광고 · 합정역",
+   "url": "https://x.com/MOONLitNeverlan"
+  },
+  {
    "end": "2027-01-01",
    "host": "@TAISIRIUSB",
    "images": [
@@ -25156,6 +25170,15 @@
    "th": "เสน่ห์ความต่างระหว่างหน้านิ่งกับรอยยิ้ม",
    "zh": "面无表情与笑脸的反差魅力"
   },
+  "문 데뷔 한 달 축하 광고 · 합정역": {
+   "en": "MOON one-month debut anniversary ad · Hapjeong Station",
+   "es": "Anuncio por el primer mes de debut de MOON · estación Hapjeong",
+   "id": "Iklan perayaan satu bulan debut MOON · Stasiun Hapjeong",
+   "ja": "MOON デビュー1か月お祝い広告 · 合井駅",
+   "pt": "Anúncio de um mês de estreia do MOON · estação Hapjeong",
+   "th": "โฆษณาฉลองเดบิวต์ครบ 1 เดือนของ MOON · สถานีฮับจอง",
+   "zh": "MOON 出道一个月祝贺广告 · 合井站"
+  },
   "문 응원 키트 나눔 · SBS 가요대전 현장 (오후 1~2시 이후 · 선착순 1인 1개 · 팔로우+인증 2가지)": {
    "en": "MOON cheering kit giveaway · SBS Gayo Daejeon venue (after 1–2 PM · first come, 1 each · follow + 2 proofs)",
    "es": "Kits de apoyo gratis de MOON · sede de SBS Gayo Daejeon (desde las 13–14 h · 1 por persona · seguir + 2 pruebas)",
@@ -25727,6 +25750,15 @@
    "pt": "Metrô de Seul Linha 2, Estação Sinchon, Saída 1",
    "th": "รถไฟใต้ดินโซลสาย 2 สถานีซินชน ทางออก 1",
    "zh": "首尔地铁2号线 新村站 1号出口"
+  },
+  "서울 지하철 합정역": {
+   "en": "Hapjeong Station, Seoul Subway",
+   "es": "Estación Hapjeong, metro de Seúl",
+   "id": "Stasiun Hapjeong, kereta bawah tanah Seoul",
+   "ja": "ソウル地下鉄 合井駅",
+   "pt": "Estação Hapjeong, metrô de Seul",
+   "th": "สถานีฮับจอง รถไฟใต้ดินโซล",
+   "zh": "首尔地铁合井站"
   },
   "서울 홍대": {
    "en": "Hongdae, Seoul",
