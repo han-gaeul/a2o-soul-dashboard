@@ -208,7 +208,8 @@ def load_fan_files(cfg):
                 cfg["chart_moves"].append({"song": song, "service": service, "rank": cur["rank"], "prev": p_rank, "at": cur["at"], "kind": kind})
     cfg["supports"] = []
     simg = load_json("support_img.json", {})
-    for x in read_yml("support.yml").get("supports") or []:
+    import support_add  # 트윗 초안 페이지에서 넣은 생카·광고 (SUPPORT_ADD_V1)
+    for x in support_add.supports():
         m_ = re.search(r"(?:x|twitter)\.com/[^/]+/status/(\d+)", str(x.get("url") or ""))
         imgs = [str(x["image"])] if x.get("image") else (simg.get(m_.group(1)) or [] if m_ else [])  # image: 로 직접 지정하면 그걸, 아니면 공지 글 사진
         cfg["supports"].append({**{k: str(v) for k, v in x.items() if v is not None and k != "image"}, "images": imgs[:4],
@@ -2174,7 +2175,8 @@ def collect(cfg, rescan=False):
         #   찾은 글은 팬 계정 글처럼 '자동 수집 확인 필요' 이슈로만 (support.yml엔 확인 후 손으로)
         sn_ = load_json("support_new.json", [])  # 예전에 들어간 투표 독려 글 치우기
         # SUPPORT_NEW_V3 12/23: 이미 support.yml에 넣은 글(주석에 적은 같은 내용 글 포함)도 바로 뺌 — 전엔 새 글이 들어올 때만 정리돼서 넣은 글이 계속 보였음
-        in_yml = (ROOT / "support.yml").read_text(encoding="utf-8")
+        import support_add
+        in_yml = support_add.known()
         keep_ = [r for r in sn_ if str(r.get("id")) not in in_yml and not not_support(r.get("author"), r.get("text"))]
         if len(keep_) != len(sn_):
             save_json("support_new.json", keep_)
@@ -2202,7 +2204,7 @@ def collect(cfg, rescan=False):
                         announce.run(sposts, store, today, kst_datetime, fan_extract, limit)
                     if got_s:
                         # SUPPORT_PUSH_V1 (12/21): 새 생카·광고 글이 잡히면 관리자 기기로 푸시 (support.yml에 이미 있는 글은 빼고)
-                        have = (ROOT / "support.yml").read_text(encoding="utf-8")
+                        have = support_add.known()
                         fresh, texts = [], set()  # 같은 계정이 똑같은 글을 연달아 올린 건 하나만
                         for xp in got_s:  # SUPPORT_PUSH_V4 (12/23): 팬 정보 계정(x_fans) 글도 — 서하 China Bar 새 광고가 알림에서 빠졌음 (이미 읽은 글이라 추가 비용 없음)
                             tk = (xp["author"].lower(), re.sub(r"https?://\S+|\s+", "", xp.get("caption") or "")[:300])
@@ -2216,7 +2218,7 @@ def collect(cfg, rescan=False):
                             old = [r for r in load_json("support_new.json", []) if r["id"] not in have and r["id"] not in {f["tweet_id"] for f in fresh}
                                    and not not_support(r.get("author"), r.get("text"))]
                             save_json("support_new.json", ([{"id": f["tweet_id"], "author": f["author"], "text": (f.get("caption") or "")[:600],
-                                                             "at": f.get("timestamp"), "url": f.get("permalink")} for f in fresh] + old)[:30])
+                                                             "at": f.get("timestamp"), "url": f.get("permalink"), "img": (f.get("images") or [""])[0]} for f in fresh] + old)[:30])
                         priv = os.environ.get("VAPID_PRIVATE_KEY")
                         if fresh and priv:
                             try:
@@ -2232,11 +2234,20 @@ def collect(cfg, rescan=False):
                 print(f"[생카·광고 찾기] 새 글 {len(got_s)}개")
             except Exception as e:  # noqa: BLE001
                 print(f"[생카·광고 찾기] 실패: {e}")
+        # SUPPORT_ADD_V1 12/23: 새 글마다 종류·멤버·날짜·장소를 미리 채워 둠 → 초안 페이지에서 보고 바로 넣기 (글마다 한 번, 한 번에 6개까지)
+        rows_ = load_json("support_new.json", [])
+        fill_ = [r_ for r_ in rows_ if "fields" not in r_][:6]
+        for r_ in fill_:
+            got_f = support_add.extract(r_.get("author"), r_.get("text"), r_.get("at"))
+            if got_f is not None:
+                r_["fields"] = got_f
+        if any("fields" in r_ for r_ in fill_):
+            save_json("support_new.json", rows_)
         # 🎂 생카·광고(support.yml) 공지 글 사진 — 글마다 처음 한 번만 받아 둠 (support_img.json, 사진 없는 글도 [] 로 기록해 다시 안 읽음)
         if x_slow:
             simg = load_json("support_img.json", {})
             want = []
-            for x in read_yml("support.yml").get("supports") or []:
+            for x in support_add.supports():
                 m_ = re.search(r"(?:x|twitter)\.com/[^/]+/status/(\d+)", str(x.get("url") or ""))
                 if m_ and m_.group(1) not in simg and str(x.get("end") or x.get("start") or "") >= today:
                     want.append(m_.group(1))

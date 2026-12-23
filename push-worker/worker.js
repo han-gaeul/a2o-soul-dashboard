@@ -1369,6 +1369,42 @@ async function voteTips(req, env, url) {
   }
   return json(req, { error: "not found" }, 404);
 }
+// 📍 생카·광고: 트윗 초안 페이지에서 '사이트에 넣기' (SUPPORT_ADD_V1 12/23) → 수집기가 /support/approved 로 받아 감. status: ok 넣음 · no 안 넣기
+const SU_SQL = "CREATE TABLE IF NOT EXISTS support_add (id TEXT PRIMARY KEY, data TEXT, status TEXT, end TEXT, at INTEGER)";
+const suRow = (r) => ({ ...JSON.parse(r.data || "{}"), id: r.id, status: r.status, at: r.at });
+const suDay = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s) ? s : "");
+async function supportApproved(req, env) {
+  if (!(await isAdmin(req, env))) return json(req, { error: "forbidden" }, 403);
+  await env.DB.prepare(SU_SQL).run();
+  // 끝난 지 30일 안 지난 것 + '안 넣기'는 30일
+  const day = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  const { results } = await env.DB.prepare("SELECT * FROM support_add WHERE end >= ? ORDER BY at DESC LIMIT 300").bind(day).all();
+  return json(req, { items: results.map(suRow) });
+}
+async function supportTweet(req, env, b) {  // 운영자 (비밀번호 확인 뒤): list · ok · no · del
+  await env.DB.prepare(SU_SQL).run();
+  if (b.action === "list") {
+    const { results } = await env.DB.prepare("SELECT * FROM support_add WHERE at > ? ORDER BY at DESC LIMIT 60").bind(Date.now() - 7 * 864e5).all();
+    return json(req, { items: results.map(suRow) });
+  }
+  const id = String(b.id || "");
+  if (!/^\d{5,25}$/.test(id)) return json(req, { error: "글 번호가 이상해요" }, 400);
+  if (b.action === "del") { await env.DB.prepare("DELETE FROM support_add WHERE id = ?").bind(id).run(); return json(req, { ok: true }); }
+  let data = {}, end = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  if (b.action === "ok") {
+    const f = b.fields || {}, u = clean(f.url, 200), start = suDay(clean(f.start, 10));
+    if (!clean(f.title, 80)) return json(req, { error: "제목을 적어 주세요" }, 400);
+    if (!start) return json(req, { error: "시작 날짜를 넣어 주세요" }, 400);
+    end = suDay(clean(f.end, 10)) || start;
+    if (end < start) return json(req, { error: "끝나는 날짜가 시작보다 빨라요" }, 400);
+    if (!/^https:\/\/x\.com\/\w{1,15}\/status\/\d+$/.test(u) || !u.endsWith("/" + id)) return json(req, { error: "글 주소가 이상해요" }, 400);
+    const cc = clean(f.country, 2).toUpperCase();
+    data = { kind: clean(f.kind, 10), member: clean(f.member, 10), title: clean(f.title, 80), start, end, place: clean(f.place, 80), country: /^[A-Z]{2}$/.test(cc) ? cc : "", host: clean(f.host, 40), url: u };
+  } else if (b.action !== "no") return json(req, { error: "unknown action" }, 400);
+  await env.DB.prepare("INSERT INTO support_add (id, data, status, end, at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data, status = excluded.status, end = excluded.end, at = excluded.at")
+    .bind(id, JSON.stringify(data), b.action, end, Date.now()).run();
+  return json(req, { ok: true });
+}
 async function tweets(req, env, url) {
   const p = url.pathname;
   if (req.method === "POST" && p === "/tweet/drafts") { // 수집기(GitHub Actions)만
@@ -1445,6 +1481,7 @@ async function tweets(req, env, url) {
   if (req.method === "GET" && p === "/tweet/gsc_callback") return gscCallback(env, url);
   const b = req.method === "POST" ? await req.json().catch(() => ({})) : {};
   if (!(await sameKey(b.key, env.TWEET_KEY))) return json(req, { error: "비밀번호가 달라요" }, 403);
+  if (p === "/tweet/support") return supportTweet(req, env, b);  // 📍 생카·광고 바로 넣기
   if (p === "/tweet/votetips") {  // 🗳 투표 제보: 확인 기다리는 것 + 최근 7일 처리한 것
     await env.DB.prepare(VT_SQL).run();
     const { results } = await env.DB.prepare("SELECT * FROM vote_tips WHERE status = 'pending' OR at > ? ORDER BY id DESC LIMIT 40").bind(Date.now() - 7 * 864e5).all();
@@ -1684,6 +1721,7 @@ export default {
     if (url.pathname.startsWith("/rank/")) return rank(req, env, url);  // 놀이터 랭킹
     if (url.pathname === "/share" || url.pathname.startsWith("/s/")) return shareImg(req, env, url);  // 놀이터 결과 공유 이미지·미리보기
     if (url.pathname.startsWith("/food/")) return food(req, env, url);
+    if (url.pathname === "/support/approved") return supportApproved(req, env);
     if (url.pathname.startsWith("/vote/")) return voteTips(req, env, url);  // 빠진 투표 제보
     if (url.pathname.startsWith("/tweet/")) return tweets(req, env, url);
     if (req.method === "GET" && url.pathname === "/yt-renew") { // 10분에 한 번만
