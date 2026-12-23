@@ -530,7 +530,7 @@ if ("serviceWorker" in navigator) {
       parts: vs.map((x, i) => ({ label: (n ? words[i].slice(0, -n) : words[i]).join(" "), url: x.url })) };
   });
   // AD_NO_SCHED_V1 (12/23): 광고·서포트는 며칠~몇 주 걸려 있는 거라 일정에선 빼고 응원 탭 팬 이벤트·멤버 프로필에만
-  const supportEvents = (data.supports || []).filter((x) => x.start >= todayKst && !["광고", "서포트"].includes(x.kind)).map((x) => ({
+  const supportEvents = (data.supports || []).filter((x) => x.start >= todayKst && !["광고", "서포트", "나눔"].includes(x.kind)).map((x) => ({
     date: x.start, type: x.kind, title: `☕ ${[x.member, x.title].filter(Boolean).join(" ")}`, url: x.url,
   }));
   // 일정 구분: 방송(음방·라이브) / 기념일(생일·데뷔 기념일) / 기타(투표 마감·서포트·발매 등)
@@ -2220,7 +2220,7 @@ if ("serviceWorker" in navigator) {
     const row = el("div", { class: "sup-filters" }), list = el("div", { class: "supports-list" });
     const md = (d) => d.slice(5).replace("-", ".");
     const dleft = (d) => Math.round((Date.parse(d) - Date.parse(todayKst)) / 864e5);
-    const EMO = { "생일카페": "☕", "광고": "📺", "서포트": "💜", "컵홀더": "🥤", "스트리밍 파티": "🎧", "상영회": "🎬" };
+    const EMO = { "생일카페": "☕", "광고": "📺", "서포트": "💜", "나눔": "🎁", "컵홀더": "🥤", "스트리밍 파티": "🎧", "상영회": "🎬" };
     const card = (x) => {
       const m = (data.members || []).find((y) => y.name === x.member), imgs = x.images || [];
       const full = tc(x.title) || "", cut = /^(.{4,}?)\s*[(（]([^()（）]+)[)）]\s*$/.exec(full);  // 끝 괄호(시간·횟수)는 작은 글씨로
