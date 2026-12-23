@@ -5222,6 +5222,35 @@
   ],
   "tips": {}
  },
+ "hma": {
+  "as_of": "2026-12-23 19:10",
+  "rank": 6,
+  "rate": 5.67,
+  "round": 1,
+  "rows": [
+   {
+    "en": "EVAN",
+    "name": "에반",
+    "rank": 5,
+    "rate": 9.6
+   },
+   {
+    "en": "",
+    "me": true,
+    "name": "A2O SOUL",
+    "rank": 6,
+    "rate": 5.67
+   },
+   {
+    "en": "TUIDE",
+    "name": "튜이드",
+    "rank": 7,
+    "rate": 5.23
+   }
+  ],
+  "total": 19,
+  "url": "https://awards.hanteo.com/2026/vote/"
+ },
  "howto": {
   "checked": "2026-12-23",
   "music_shows": {
@@ -24492,6 +24521,15 @@
    "th": "HMA 25 โหวต",
    "zh": "HMA 25票"
   },
+  "HMA 신인상 공식 합산 순위": {
+   "en": "HMA Rookie: official combined ranking",
+   "es": "HMA Rookie: ranking oficial combinado",
+   "id": "HMA Rookie: peringkat gabungan resmi",
+   "ja": "HMA新人賞 公式合算順位",
+   "pt": "HMA Rookie: ranking oficial combinado",
+   "th": "HMA รุกกี้: อันดับรวมอย่างเป็นทางการ",
+   "zh": "HMA新人奖 官方合计排名"
+  },
   "HMA 신인상 지금 전략": {
    "en": "HMA Rookie of the Year: current strategy",
    "es": "HMA Rookie: estrategia actual",
@@ -25388,6 +25426,15 @@
    "pt": "Os pesos oficiais ainda não foram publicados e podem mudar",
    "th": "ยังไม่มีสัดส่วนทางการ อาจเปลี่ยนได้",
    "zh": "官方比例尚未公开，可能会变"
+  },
+  "공식 전체 순위": {
+   "en": "Full official ranking",
+   "es": "Ranking oficial completo",
+   "id": "Peringkat resmi lengkap",
+   "ja": "公式の全順位",
+   "pt": "Ranking oficial completo",
+   "th": "อันดับทั้งหมดอย่างเป็นทางการ",
+   "zh": "官方完整排名"
   },
   "공식 정보는 여기서": {
    "en": "Where to find official info",
@@ -32015,6 +32062,15 @@
    "pt": "WHOSFAN",
    "th": "WHOSFAN",
    "zh": "WHOSFAN"
+  },
+  "후즈팬·엠넷플러스·쿠궁 득표율을 합친 순위예요. 10분마다 바뀌어요": {
+   "en": "Combines vote shares from Whosfan, Mnet Plus and coogoong. Updates every 10 minutes",
+   "es": "Combina el porcentaje de votos de Whosfan, Mnet Plus y coogoong. Se actualiza cada 10 minutos",
+   "id": "Gabungan persentase vote Whosfan, Mnet Plus, dan coogoong. Diperbarui tiap 10 menit",
+   "ja": "Whosfan・Mnet Plus・coogoongの得票率を合わせた順位です。10分ごとに更新",
+   "pt": "Combina a porcentagem de votos do Whosfan, Mnet Plus e coogoong. Atualiza a cada 10 minutos",
+   "th": "รวมสัดส่วนโหวตจาก Whosfan, Mnet Plus และ coogoong อัปเดตทุก 10 นาที",
+   "zh": "由Whosfan、Mnet Plus、coogoong的得票率合计而成，每10分钟更新"
   },
   "훠궈·써브웨이·연어 샐러드 등 110개를 더했어요. 마라탕·초밥은 이제 점심에도 나와요": {
    "en": "110 more, including hot pot, Subway and salmon salad. Malatang and sushi now come up at lunch too",
