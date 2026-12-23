@@ -17,8 +17,17 @@
 #     country: TH         # 선택 — 해외 팬 이벤트면 나라 코드 2글자 (국기·나라 거르기로 나옴, 없으면 한국)
 #     design: "@아이디"    # 선택 — 광고 디자인한 계정 (주최와 다를 때)
 #     open_end: true      # 선택 — 종료일을 모를 때 (화면엔 시작일만, end는 숨길 날짜)
+#   같은 내용으로 글이 여러 개면 url 줄 끝 주석에 나머지 글 번호도 적기 — 트윗 초안 페이지 '새 생카·광고 글'에서 빠짐
 #   kind 예: 생일카페 · 서포트 · 광고 · 나눔 · 컵홀더 · 네컷 · 스트리밍 파티 · 상영회 · 기타
 supports:
+  - kind: 광고
+    member: AYDEN
+    title: "에이든 가요대제전 응원 · MBC 드림센터 가로등 배너 (90면)"
+    start: 2026-12-31
+    end: 2027-01-01
+    place: 고양 일산서구 MBC 드림센터 일대
+    host: "@Ayden_Thalassa"
+    url: https://x.com/Ayden_Thalassa/status/2135627190427619697
   - kind: 네컷
     member: HANSUNG
     title: "한성 크리스마스 네컷 프레임 · 중국 JUSTPOTO 전 매장 (프레임 번호 AB82988)"
@@ -37,7 +46,7 @@ supports:
     end: 2027-01-07
     place: 중국 허베이성 스자좡 위화구 젠화대로(동쪽) 완다광장 정류장
     host: "@Sunnykivi (ZAI_LightBringer)"
-    url: https://x.com/Sunnykivi/status/2135592244648546455
+    url: https://x.com/Sunnykivi/status/2135592244648546455  # 같은 내용 글: 2135591958546665560
     image: https://pbs.twimg.com/media/HaMlkEdasAEvGj4.jpg
     country: CN
   - kind: 광고
