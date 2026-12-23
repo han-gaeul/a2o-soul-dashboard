@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://a2osoul-tracker.com/menu.html">
 <meta property="og:url" content="https://a2osoul-tracker.com/menu.html">
 <meta property="og:site_name" content="SOUL Tracker">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"문식당","alternateName":["Moon Sikdang","오늘 뭐 먹지찬","오늘뭐먹지찬","먹지찬"],"url":"https://a2osoul-tracker.com/menu.html","description":"지찬(MOON)을 위한 점메추·저메추 자판기 — A2O SOUL 멤버 추천 메뉴까지. 비공식 팬메이드","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"SOUL Tracker","url":"https://a2osoul-tracker.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"문식당","alternateName":["MoonSikdang","오늘 뭐 먹지찬","오늘뭐먹지찬","먹지찬"],"url":"https://a2osoul-tracker.com/menu.html","description":"지찬(MOON)을 위한 점메추·저메추 자판기 — A2O SOUL 멤버 추천 메뉴까지. 비공식 팬메이드","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"SOUL Tracker","url":"https://a2osoul-tracker.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
 <link rel="icon" href="icons/mn-favicon-32.png" sizes="32x32">
 <link rel="manifest" href="menu.webmanifest">
 <link rel="apple-touch-icon" href="icons/mn-apple-touch-icon.png">
@@ -351,11 +351,11 @@
   .wel .ph img { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: center; border-radius: 9px; margin-bottom: 8px; }
   .wel .tt { font-size: clamp(38px, 13vw, 60px); line-height: 1.05; text-align: center; animation: welPop .5s cubic-bezier(.2,1.5,.4,1) .25s both; }
   .wel .tt small { display: block; font-size: .5em; margin-bottom: 10px; } .wel .tt b { color: #5b3be0; }
-  #welHi, #welTt, #welCap { display: block; width: max-content; white-space: nowrap; margin-left: 50%; translate: -50% 0; transform-origin: center; }
+  #welHi, #welTt, #welEn, #welCap { display: block; width: max-content; white-space: nowrap; margin-left: 50%; translate: -50% 0; transform-origin: center; }
   .wel .bx { width: 100%; grid-template-columns: minmax(0, 1fr); box-sizing: border-box; } .wel .tt { width: 100%; } .wel .ph { box-sizing: border-box; }
   .wel .by { display: block; font: 500 12px/1.2 "Pretendard Variable", Pretendard, system-ui, sans-serif; color: #6f6390; margin-top: 4px; } .wel .by[hidden] { display: none; }
-  .wel.fx .tt { font-size: clamp(27px, 8.6vw, 42px); line-height: 1.15; } .wel.fx .tt small { font-size: .58em; } .wel.fx .ph { font-size: 22px; }
-  .wel.sys { font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; } .wel.sys .tt { font-size: clamp(25px, 7.8vw, 38px); } .wel.sys .ph { font-size: 18px; }
+  .wel .tt #welEn { font-size: .42em; margin: 10px 0 0 50%; } .wel .tt #welEn[hidden] { display: none; } .wel.fx .ph { font-size: 22px; }
+  .wel.sys :is(#welHi, #welEn, #welCap) { font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; } .wel.sys #welHi { font-size: .4em; } .wel.sys #welEn { font-size: .36em !important; } .wel.sys .ph { font-size: 18px; }
   @keyframes welPop { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
   @keyframes welOut { to { opacity: 0; visibility: hidden; } }
   @media (prefers-reduced-motion: reduce) { .wel .ph, .wel .tt { animation: none; } }
@@ -363,7 +363,7 @@
 </head>
 <body class="st-wait">
 <div class="wel" id="wel" hidden aria-hidden="true"><img class="aw" src="img/moon/awning.webp" alt=""><div class="bx">
-  <div class="tt"><small id="welHi">어서오세요, 문식당입니다</small><b id="welTt">오늘 뭐 먹지찬?</b></div>
+  <div class="tt"><small id="welHi">어서오세요, 문식당입니다</small><b id="welTt">오늘 뭐 먹지찬?</b><small id="welEn" hidden></small></div>
   <div class="ph"><img id="welPh" alt=""><span id="welCap">문식당 사장님 · 지찬</span><small class="by" id="welBy" hidden>📷 dieoan</small></div>
 </div></div>
 <script>
@@ -375,28 +375,29 @@
   try { seen = !!sessionStorage.getItem("mnWel"); sessionStorage.setItem("mnWel", "1"); if (n === +localStorage.getItem("mnWelN")) n = n % N + 1; if (app && !seen) localStorage.setItem("mnWelN", String(n)); } catch (_) { /* 저장 못 하면 그냥 보여 줌 */ }
   if (!app || seen) return w.remove();
   $("welBy").hidden = ![3, 4, 5, 6].includes(n);  // 1:1로 자르며 사진 속 dieoan 표시가 빠진 컷만
-  // 시간대별 시그니처('먹지찬' 말장난은 한국어만): 아침·점심·저녁·야식
+  // 시간대별 시그니처(외국어는 한글 아래에 뜻): 아침·점심·저녁·야식
   const h = new Date().getHours(), m = h >= 5 && h < 10 ? 0 : h < 5 || h >= 21 ? 4 : h < 15 ? 1 : h < 17 ? 2 : 3;
   const T = {
     ko: ["어서오세요, 문식당입니다", ["아침 뭐 먹지찬?", "점심 뭐 먹지찬?", "간식 뭐 먹지찬?", "저녁 뭐 먹지찬?", "야식 뭐 먹지찬?"], "문식당 사장님 · 지찬"],
-    en: ["Welcome to Moon Sikdang", ["What's for breakfast?", "What's for lunch?", "Snack time?", "What's for dinner?", "Late-night snack?"], "Owner · Jichan"],
-    ja: ["いらっしゃいませ、ムン食堂です", ["朝ごはん何にする?", "お昼なに食べる?", "おやつ何にする?", "夜ごはん何にする?", "夜食なに食べる?"], "ムン食堂の店長 · ジチャン"],
-    zh: ["欢迎光临 MOON食堂", ["早餐吃什么?", "午餐吃什么?", "点心吃什么?", "晚餐吃什么?", "夜宵吃什么?"], "MOON食堂老板 · 智璨"],
-    es: ["Bienvenido a Moon Sikdang", ["¿Qué desayunamos?", "¿Qué almorzamos?", "¿Una merienda?", "¿Qué cenamos?", "¿Antojo nocturno?"], "El dueño · Jichan"],
-    id: ["Selamat datang di Moon Sikdang", ["Sarapan apa?", "Makan siang apa?", "Ngemil apa?", "Makan malam apa?", "Camilan malam?"], "Pemilik · Jichan"],
-    th: ["ยินดีต้อนรับสู่ Moon Sikdang", ["เช้านี้กินอะไรดี?", "เที่ยงนี้กินอะไรดี?", "ของว่างอะไรดี?", "เย็นนี้กินอะไรดี?", "มื้อดึกกินอะไรดี?"], "เจ้าของร้าน · จีชาน"],
-    pt: ["Boas-vindas ao Moon Sikdang", ["O que tem no café?", "O que tem no almoço?", "Hora do lanche?", "O que tem no jantar?", "Lanche da noite?"], "O dono · Jichan"],
-    fil: ["Welcome sa Moon Sikdang", ["Ano'ng almusal?", "Ano'ng tanghalian?", "Ano'ng meryenda?", "Ano'ng hapunan?", "Midnight snack?"], "May-ari · Jichan"],
-    vi: ["Chào mừng đến Moon Sikdang", ["Sáng nay ăn gì?", "Trưa nay ăn gì?", "Ăn vặt gì đây?", "Tối nay ăn gì?", "Ăn khuya gì đây?"], "Chủ quán · Jichan"],
+    en: ["Welcome to MoonSikdang", ["What's for breakfast, Jichan?", "What's for lunch, Jichan?", "Snack time, Jichan?", "What's for dinner, Jichan?", "Late-night snack, Jichan?"], "Owner · Jichan"],
+    ja: ["いらっしゃいませ、ムン食堂です", ["朝なに食べる、ジチャン?", "お昼なに食べる、ジチャン?", "おやつなに食べる、ジチャン?", "夜なに食べる、ジチャン?", "夜食なに食べる、ジチャン?"], "ムン食堂の店長 · ジチャン"],
+    zh: ["欢迎光临 MOON食堂", ["早餐吃什么呢，智璨?", "午餐吃什么呢，智璨?", "点心吃什么呢，智璨?", "晚餐吃什么呢，智璨?", "夜宵吃什么呢，智璨?"], "MOON食堂老板 · 智璨"],
+    es: ["Bienvenido a MoonSikdang", ["¿Qué desayunamos, Jichan?", "¿Qué almorzamos, Jichan?", "¿Una merienda, Jichan?", "¿Qué cenamos, Jichan?", "¿Antojo nocturno, Jichan?"], "El dueño · Jichan"],
+    id: ["Selamat datang di MoonSikdang", ["Sarapan apa, Jichan?", "Makan siang apa, Jichan?", "Ngemil apa, Jichan?", "Makan malam apa, Jichan?", "Camilan malam apa, Jichan?"], "Pemilik · Jichan"],
+    th: ["ยินดีต้อนรับสู่ MoonSikdang", ["เช้านี้กินอะไรดี จีชาน?", "เที่ยงนี้กินอะไรดี จีชาน?", "กินของว่างอะไรดี จีชาน?", "เย็นนี้กินอะไรดี จีชาน?", "มื้อดึกกินอะไรดี จีชาน?"], "เจ้าของร้าน · จีชาน"],
+    pt: ["Boas-vindas ao MoonSikdang", ["O que tem no café, Jichan?", "O que tem no almoço, Jichan?", "Hora do lanche, Jichan?", "O que tem no jantar, Jichan?", "Lanche da noite, Jichan?"], "O dono · Jichan"],
+    fil: ["Welcome sa MoonSikdang", ["Ano'ng almusal, Jichan?", "Ano'ng tanghalian, Jichan?", "Ano'ng meryenda, Jichan?", "Ano'ng hapunan, Jichan?", "Midnight snack, Jichan?"], "May-ari · Jichan"],
+    vi: ["Chào mừng đến MoonSikdang", ["Sáng nay ăn gì, Jichan?", "Trưa nay ăn gì, Jichan?", "Ăn vặt gì đây, Jichan?", "Tối nay ăn gì, Jichan?", "Ăn khuya gì đây, Jichan?"], "Chủ quán · Jichan"],
   };
   let L = ""; try { L = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || ""; } catch (_) { /* 무시 */ }
   if (!T[L]) { const v = (navigator.language || "ko").toLowerCase(); L = /^(fil|tl)/.test(v) ? "fil" : v.slice(0, 2); }
-  const x = T[L] || T.en; $("welHi").textContent = x[0]; $("welTt").textContent = x[1][m]; $("welCap").textContent = x[2];
+  // WELCOME_V3: '먹지찬'은 어느 언어든 한글 그대로 크게, 뜻은 아래 작게
+  const x = T[L] || T.en; $("welHi").textContent = x[0]; $("welTt").textContent = T.ko[1][m]; if (L !== "ko") { $("welEn").textContent = x[1][m]; $("welEn").hidden = false; } $("welCap").textContent = x[2];
   if (L !== "ko") w.classList.add("fx"); if (/^(ja|zh|es|th|pt|vi)$/.test(L)) w.classList.add("sys");  // 손글씨 글꼴에 없는 글자가 섞이는 언어는 기본 글꼴
   w.hidden = false;
   // WELCOME_V2 12/23: 문구는 무조건 한 줄 — 갤럭시처럼 글자 크기 설정이 큰 폰에서 '먹지 / 찬?'으로 끊김. 넘치면 폭에 맞게 줄임
-  const fit = () => $("welPh") && [["welHi", innerWidth - 40], ["welTt", innerWidth - 40], ["welCap", $("welPh").clientWidth]].forEach(([i, max]) => { const e = $(i), r = Math.min(1, max / (e.offsetWidth || 1)); e.style.transform = r < 1 ? `scale(${r})` : ""; });
-  fit(); if (window.ResizeObserver) { const ro = new ResizeObserver(fit); ["welHi", "welTt", "welCap"].forEach((i) => ro.observe($(i))); }
+  const fit = () => $("welPh") && [["welHi", innerWidth - 40], ["welTt", innerWidth - 40], ["welEn", innerWidth - 40], ["welCap", $("welPh").clientWidth]].forEach(([i, max]) => { const e = $(i), r = Math.min(1, max / (e.offsetWidth || 1)); e.style.transform = r < 1 ? `scale(${r})` : ""; });
+  fit(); if (window.ResizeObserver) { const ro = new ResizeObserver(fit); ["welHi", "welTt", "welEn", "welCap"].forEach((i) => ro.observe($(i))); }
   w.onclick = () => w.remove();
   let on = false; const go = () => { if (on) return; on = true; w.classList.add("on"); setTimeout(() => w.remove(), 3750); };
   const ph = $("welPh"); ph.onload = ph.onerror = go; ph.src = `img/moon/wel/${n}.webp`; setTimeout(go, 1200);  // 사진이 뜬 다음부터 3.3초 (느리면 1.2초까지만 기다림)
