@@ -23350,6 +23350,17 @@
    "url": "https://x.com/SeohAria_CN/status/2134863269211132012"
   },
   {
+   "end": "2027-01-01",
+   "host": "@Ayden_Thalassa",
+   "images": [],
+   "kind": "광고",
+   "member": "AYDEN",
+   "place": "고양 일산서구 MBC 드림센터 일대",
+   "start": "2026-12-31",
+   "title": "에이든 가요대제전 응원 · MBC 드림센터 가로등 배너 (90면)",
+   "url": "https://x.com/Ayden_Thalassa/status/2135627190427619697"
+  },
+  {
    "end": "2027-01-06",
    "host": "@Sunnykivi (ZAI_LightBringer)",
    "images": [
@@ -25247,6 +25258,15 @@
    "pt": "KINTEX, Ilsan, Goyang",
    "th": "KINTEX อิลซาน โกยาง",
    "zh": "高阳一山KINTEX"
+  },
+  "고양 일산서구 MBC 드림센터 일대": {
+   "en": "Around MBC Dream Center, Ilsanseo-gu, Goyang",
+   "es": "Alrededores de MBC Dream Center, Ilsanseo-gu, Goyang",
+   "id": "Sekitar MBC Dream Center, Ilsanseo-gu, Goyang",
+   "ja": "高陽市一山西区 MBCドリームセンター一帯",
+   "pt": "Arredores do MBC Dream Center, Ilsanseo-gu, Goyang",
+   "th": "บริเวณ MBC Dream Center, Ilsanseo-gu, Goyang",
+   "zh": "高阳市一山西区 MBC梦想中心周边"
   },
   "고양 장성4단지아파트 근처 ~ 킨텍스 중앙공원 근처 도로변": {
    "en": "Roadside from Jangseong Danji 4 Apts to KINTEX Central Park, Goyang",
@@ -28747,6 +28767,15 @@
    "pt": "Apoio ao AYDEN no Gayo Daejeon · caminhão LED de 3,5 t (10h–18h)",
    "th": "ซัพพอร์ต AYDEN งาน Gayo Daejeon · รถบรรทุก LED 3.5 ตัน (10:00–18:00)",
    "zh": "AYDEN 歌谣大战应援 · 3.5吨LED应援车 (10:00~18:00)"
+  },
+  "에이든 가요대제전 응원 · MBC 드림센터 가로등 배너 (90면)": {
+   "en": "AYDEN Gayo Daejejeon support · street banners near MBC Dream Center (90 banners)",
+   "es": "Apoyo a AYDEN en Gayo Daejejeon · banderolas cerca de MBC Dream Center (90)",
+   "id": "Dukungan AYDEN Gayo Daejejeon · banner jalan dekat MBC Dream Center (90 banner)",
+   "ja": "エイデン 歌謡大祭典応援 · MBCドリームセンター周辺 街路灯バナー (90面)",
+   "pt": "Apoio ao AYDEN no Gayo Daejejeon · banners de rua perto do MBC Dream Center (90)",
+   "th": "ซัพพอร์ต AYDEN งาน Gayo Daejejeon · ป้ายเสาไฟรอบ MBC Dream Center (90 ป้าย)",
+   "zh": "邓忞川 歌谣大祭典应援 · MBC梦想中心周边街旗 (90面)"
   },
   "에이든 응원 키트 나눔 · SBS 가요대전 현장 (1인 1개 · 팔로우+블루밍톡 구독 인증)": {
    "en": "AYDEN cheering kit giveaway · SBS Gayo Daejeon venue (1 each · follow + Bloomingtalk subscription proof)",
