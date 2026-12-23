@@ -996,6 +996,8 @@ if ("serviceWorker" in navigator) {
     const x = (data.info?.vote_apps || []).find((a) => String(app || "").includes(a.name));
     return x ? (IOS ? x.ios : x.android) || x.ios || x.android : null;
   };
+  const guideOf = (app) => { const A = data.howto?.vote_guide?.apps || []; return app ? A.find((g) => String(app).includes(g.app)) : A[0]; };
+  let openGuide = () => {};  // 앱별 투표 가이드에서 그 앱 열기 (VOTE_GUIDE_V1)
   // 투표 버튼이 갈 곳: 투표는 앱 안에서 하니 앱(스토어, 설치돼 있으면 '열기')이 먼저, 앱을 모르면 투표 링크 → 앱 검색
   const voteHref = (v) => appStore(v.app) || v.url || (v.app ? appSearch(v.app) : "");
   // 버튼 문구 안에 이미 '앱'이 있으니 앱 이름만 ('U+PICK app' → 'U+PICK', 중복 'app app' 방지)
@@ -1036,9 +1038,10 @@ if ("serviceWorker" in navigator) {
     const when = open ? t("vote_end_at", { t: v.end.slice(5).replace("-", ".") }) : `${v.start.slice(5).replace("-", ".")} ~ ${v.end.slice(5).replace("-", ".")}`;
     const lt = localOf(v.end.slice(0, 10), v.end.slice(11));
     const info = [tc(v.app || ""), when].filter(Boolean).join(" · ");
-    const more = !lite && (v.note || v.credit || (v.url && href !== v.url)) ? el("details", { class: "vr-more" }, el("summary", {}, t("vr_more")),
+    const more = !lite && (v.note || v.credit || (v.url && href !== v.url) || guideOf(v.app || "-")) ? el("details", { class: "vr-more" }, el("summary", {}, t("vr_more")),
       v.note ? el("div", { class: "vt-note" }, tc(v.note)) : null, tipBy(v),
-      v.url && href !== v.url ? ext(v.url, `↗ ${t("from_notice")}`) : null) : null;
+      v.url && href !== v.url ? ext(v.url, `↗ ${t("from_notice")}`) : null,
+      guideOf(v.app || "-") ? Object.assign(el("button", { type: "button", class: "linkbtn vg-link" }, `🎁 ${tc("투표권 모으는 법")} ›`), { onclick: () => openGuide(v.app) }) : null) : null;
     return el("div", { class: `vr${urgent ? " urgent" : ""}${open ? "" : " upcoming"}` },
       el("span", { class: "vt-lg", style: `background:${appColor(v.app || v.show)}` }, appLetter(v.app || v.show)),
       el("div", { class: "vr-body" },
@@ -1270,6 +1273,30 @@ if ("serviceWorker" in navigator) {
   } else {
     $("votes").append(empty(t("no_votes")));
     $("voteHome").remove();
+  }
+
+  // 📱 앱별 투표 가이드 (VOTE_GUIDE_V1 12/23, howto.yml vote_guide): 앱을 고르면 모으기·소멸·1표 값·요령
+  if (guideOf("")) {
+    const G = data.howto.vote_guide, apps = G.apps, now = G.now;
+    $("vgTitle").textContent = tc("앱별 투표 가이드");
+    const chips = el("div", { class: "vg-apps", role: "tablist" }), body = el("div", { class: "vg-card" });
+    const nm = (g) => tc(((data.votes || []).find((v) => String(v.app).includes(g.app)) || {}).app || g.app).replace(/\s*\(.*\)$/, "");
+    const row = (ic, lb, v) => v ? el("div", { class: "vg-row" }, el("b", {}, `${ic} ${tc(lb)}`), Array.isArray(v) ? el("ul", {}, ...v.map((x) => el("li", {}, tc(x)))) : el("p", {}, tc(v))) : null;
+    const show = (g, jump) => {
+      [...chips.children].forEach((b, i) => { b.classList.toggle("on", apps[i] === g); b.setAttribute("aria-selected", String(apps[i] === g)); });
+      const href = appStore(g.app) || appSearch(g.app);
+      body.replaceChildren(...[
+        el("div", { class: "vg-h" }, el("span", { class: "vt-lg", style: `background:${appColor(g.app)}` }, appLetter(g.app)), el("div", {}, el("b", {}, nm(g)), el("span", { class: "muted small" }, tc(g.use))),
+          el("a", { class: "vr-go", href, target: "_blank", rel: "noopener" }, `${tc("앱 열기")} ↗`)),
+        row("🎁", "무료로 모으기", g.get), row("⏳", "사라지는 때", g.expire), row("🗳", "투표하기", g.cost), row("💡", "이렇게 쓰기", g.tip)].filter(Boolean));
+      if (jump) $("voteGuideSec").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    apps.forEach((g) => chips.append(Object.assign(el("button", { type: "button", role: "tab" }, el("span", { class: "vt-lg", style: `background:${appColor(g.app)}` }, appLetter(g.app)), nm(g)), { onclick: () => show(g) })));
+    if (now && todayKst <= now.until) $("voteGuide").append(el("div", { class: "vg-now" }, el("b", {}, `🔥 ${tc(now.title)}`), el("ol", {}, ...now.steps.map((x) => el("li", {}, tc(x)))), ext(now.url, now.credit, " ↗")));
+    $("voteGuide").append(chips, body, el("p", { class: "muted small vg-chk" }, `${G.checked.replace(/-/g, ".")} · ${tc("앱 규칙은 바뀔 수 있어요. 투표 전에 앱에서 한 번 더 확인해 주세요")}`));
+    openGuide = (app) => { const g = guideOf(app); if (g) show(g, true); };
+    show(apps[0]);
+    $("voteGuideSec").hidden = false;
   }
 
   // 📮 빠진 투표 제보 → 트윗 페이지에서 운영자 확인(✅) → 투표 목록에 (collector/vote_tips.py)
@@ -4690,7 +4717,7 @@ if ("serviceWorker" in navigator) {
 
   // 탭 안 작은 메뉴 (응원·영상) — 누른 묶음의 칸만 보여 줌 (세로로 너무 길어서). 마지막으로 본 묶음은 기기에 기억
   const SUBNAV = {
-    cheer: [["sg_todo", ["todoSec", "votesSec", "voteHowtoSec", "showSchedSec", "prerecSec"]], ["sg_now", ["chartsSec", "rulesSec"]], ["sg_stream", ["streamSec", "shopHome"]],
+    cheer: [["sg_todo", ["todoSec", "votesSec", "voteGuideSec", "voteHowtoSec", "showSchedSec", "prerecSec"]], ["sg_now", ["chartsSec", "rulesSec"]], ["sg_stream", ["streamSec", "shopHome"]],
             ["sg_guide", ["radioSec", "fanchantSec", "howtoSec"]], ["sg_event", ["concertSec", "supportsSec", "collabSec"]]],
     videos: [["sg_mv", ["mvSec", "mvChartSec"]], ["sg_stage", ["episodesSec"]], ["sg_cam", ["fancamSec", "cmpSec"]],
              ["sg_social", ["reelsSec", "mediaPostsSec"]], ["sg_all", ["allVideosSec", "archiveSec"]]],
