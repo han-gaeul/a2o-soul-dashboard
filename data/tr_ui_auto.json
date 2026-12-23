@@ -1582,5 +1582,59 @@
 "id": "Daripada mengulang satu lagu, putar playlist 1–2 jam",
 "th": "แทนที่จะวนเพลงเดียว ให้เปิดเพลย์ลิสต์ 1–2 ชั่วโมง",
 "pt": "Em vez de repetir uma música, toque uma playlist de 1–2 horas"
+},
+"한 곡 반복 대신 재생목록으로 (스밍·음반 메뉴의 스밍 리스트)": {
+"en": "Playlist instead of repeating one song (streaming list in the streaming/album menu)",
+"ja": "1曲リピートの代わりにプレイリストで（ストリーミング・アルバムメニューのストリーミングリスト）",
+"zh": "用播放列表代替单曲循环（流媒体·专辑菜单中的流媒体列表）",
+"es": "Lista de reproducción en lugar de repetir una canción (lista de streaming en el menú de streaming/álbum)",
+"id": "Playlist sebagai ganti mengulang satu lagu (daftar streaming di menu streaming/album)",
+"th": "ใช้เพลย์ลิสต์แทนการเล่นซ้ำเพลงเดียว (รายการสตรีมมิ่งในเมนูสตรีมมิ่ง/อัลบั้ม)",
+"pt": "Playlist em vez de repetir uma música (lista de streaming no menu de streaming/álbum)"
+},
+"한 곡 반복·셔플은 끄기": {
+"en": "Turn off single-song repeat and shuffle",
+"ja": "1曲リピート・シャッフルはオフ",
+"zh": "关闭单曲循环和随机播放",
+"es": "Desactivar repetición de una canción y aleatorio",
+"id": "Matikan ulang satu lagu dan acak",
+"th": "ปิดการเล่นซ้ำเพลงเดียวและการสุ่มเพลง",
+"pt": "Desative a repetição de uma música e o aleatório"
+},
+"한 시간에 한 번 직접 조작": {
+"en": "Manual control once an hour",
+"ja": "1時間に1回、手動で操作",
+"zh": "每小时手动操作一次",
+"es": "Control manual una vez por hora",
+"id": "Kontrol manual sekali per jam",
+"th": "ควบคุมด้วยตนเองหนึ่งครั้งต่อชั่วโมง",
+"pt": "Controle manual uma vez por hora"
+},
+"한 인터넷에서 여러 계정을 돌리지 않기": {
+"en": "Don't run multiple accounts on one internet connection",
+"ja": "同じインターネット回線で複数のアカウントを使わない",
+"zh": "同一网络不要使用多个账号",
+"es": "No usar varias cuentas en la misma conexión a internet",
+"id": "Jangan menjalankan banyak akun di satu koneksi internet",
+"th": "อย่าใช้หลายบัญชีบนอินเทอร์เน็ตเดียวกัน",
+"pt": "Não use várias contas na mesma conexão de internet"
+},
+"해외 팬 시작하기": {
+"en": "Start as an overseas fan",
+"ja": "海外ファンを始める",
+"zh": "开始成为海外粉丝",
+"es": "Empezar como fan internacional",
+"id": "Mulai sebagai fans luar negeri",
+"th": "เริ่มต้นเป็นแฟนจากต่างประเทศ",
+"pt": "Começar como fã internacional"
+},
+"화질은 480p 이상": {
+"en": "Video quality 480p or higher",
+"ja": "画質は480p以上",
+"zh": "画质需为480p或以上",
+"es": "Calidad de video de 480p o superior",
+"id": "Kualitas video 480p atau lebih tinggi",
+"th": "คุณภาพวิดีโอ 480p ขึ้นไป",
+"pt": "Qualidade de vídeo 480p ou superior"
 }
 }
