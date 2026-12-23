@@ -2250,6 +2250,7 @@ if ("serviceWorker" in navigator) {
           cut ? el("div", { class: "sup-d" }, cut[2]) : null,
           el("div", { class: "sup-d" }, `📅 ${md(x.start)}${x.open_end ? " ~" : x.end && x.end !== x.start ? ` ~ ${md(x.end)}` : ""}`),
           x.place ? el("div", { class: "sup-d" }, `📍 ${tc(x.place)}`) : null,
+          x.design ? el("div", { class: "sup-d" }, `🎨 ${tc("디자인")} ${x.design}`) : null,
           el("div", { class: "sup-d sup-by" }, [x.host ? t("host", { v: x.host }) : "", x.credit ? t("tip_by", { who: x.credit }) : ""].filter(Boolean).join(" · "))));
     };
     const draw = () => {
