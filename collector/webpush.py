@@ -1217,7 +1217,7 @@ def fan_check(dash, push, priv, state, now, site):
             kind = kind if lang == "ko" else (FAN_KIND.get(kind, {}).get(lang) or FAN_KIND.get(kind, {}).get("en") or "fan event")
             who = ((ko.get(mem, mem) if lang == "ko" else mem) + " ") if mem else ""
             end = str(x.get("end"))[5:10].replace("-", ".")
-            body = " · ".join(v for v in [x.get("title") or "", x.get("place") or "", f"~{end}"] if v)
+            body = " · ".join(v for v in [x.get("title") or "", x.get("place") or "", "" if x.get("open_end") else f"~{end}"] if v)
             if _send(s, {"title": tt.format(who=who, kind=kind), "body": body[:180], "url": f"{site}?src=push_fan#supports", "tag": ("fanpre|" if pre else "fan|") + key(x)[:50]}, priv, 12 * 3600) == "ok":
                 sent += 1
     print(f"[팬 이벤트 알림] {len(todo)}건 · 보냄 {sent}")
