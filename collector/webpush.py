@@ -1172,7 +1172,7 @@ def fan_check(dash, push, priv, state, now, site):
     today = now.strftime("%Y-%m-%d")
     pre_day = (now + timedelta(days=FAN_PRE_DAYS)).strftime("%Y-%m-%d")
     tomorrow = (now + timedelta(days=1)).strftime("%Y-%m-%d")  # 늦게 올라온 것도 (7일 안에 시작이면) 한 번
-    allx = dash.get("supports") or []
+    allx = [x for x in dash.get("supports") or [] if x.get("kind") != "나눔"]  # 온라인 굿즈 나눔은 수량이 적고 그 나라 배송이라 푸시 없음 (응원 탭에만)
     items = [x for x in allx if str(x.get("start", ""))[:10] <= today <= str(x.get("end", ""))[:10]]
     key = lambda x: f"{str(x.get('start'))[:10]}|{x.get('member', '')}|{x.get('title', '')}"[:120]
     if "fan_sent" not in state:  # 처음: 이미 시작한 건 보낸 것으로만

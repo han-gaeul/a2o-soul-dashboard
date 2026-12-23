@@ -2484,7 +2484,7 @@ def write_calendar(cfg, extra_events=()):
         event(f"vote-{i}-{end}", f"🗳 {v.get('show', '')} {v.get('title', '투표')} 마감".strip(), end, url=v.get("url"),
               desc=f"앱: {v['app']}" if v.get("app") else None, alarms=(180, 30))
     for i, x in enumerate(cfg["supports"]):
-        if x.get("kind") in ("광고", "서포트"):
+        if x.get("kind") in ("광고", "서포트", "나눔"):
             continue  # AD_NO_SCHED_V1 (12/23): 광고·서포트는 일정·캘린더 구독에서 뺌 (응원 탭엔 그대로)
         who = f"{x['member']} " if x.get("member") else ""
         event(f"support-{i}-{x['start']}", f"☕ {who}{x.get('kind', '')} {x.get('title', '')}".strip(),

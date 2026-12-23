@@ -15,8 +15,18 @@
 #     url: https://x.com/...
 #     credit: "@아이디"   # 선택 — 팬 제보로 넣었으면 '제보 @아이디'로 표시
 #     country: TH         # 선택 — 해외 팬 이벤트면 나라 코드 2글자 (국기·나라 거르기로 나옴, 없으면 한국)
-#   kind 예: 생일카페 · 서포트 · 광고 · 컵홀더 · 스트리밍 파티 · 상영회 · 기타
+#   kind 예: 생일카페 · 서포트 · 광고 · 나눔 · 컵홀더 · 스트리밍 파티 · 상영회 · 기타
 supports:
+  - kind: 나눔
+    member: ZAI
+    title: "자이 생일 굿즈 나눔 · 스티커·미니 프레임 카드·키링 각 25개 (12/25 21:00 KST 신청 폼 오픈 · 배송비 40바트)"
+    start: 2026-12-25
+    end: 2026-12-25
+    place: 온라인 (공지 글 아래에 신청 폼)
+    host: "@heyyhoneymoon"
+    url: https://x.com/heyyhoneymoon/status/2135352242685575326
+    image: https://pbs.twimg.com/media/HaJGffdaAAAbSYH.jpg
+    country: TH
   - kind: 광고
     member: TAI
     title: "타이 연말 서포트 · 고향 후허하오터 쇼핑몰 LED 『REWIND』 Part 3 (현지 10:00~20:00)"
