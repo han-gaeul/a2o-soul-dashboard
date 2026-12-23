@@ -22344,26 +22344,32 @@
    "url": "https://x.com/THEKPOP/status/2127296573575147615"
   },
   {
+   "design": "@tailstales11",
    "end": "2026-12-31",
    "host": "@picnic_kr",
-   "images": [],
-   "kind": "광고",
-   "member": "ZET",
-   "place": "코엑스 별마당길 사이니지",
-   "start": "2026-12-09",
-   "title": "피크닠 48주차 위클리 핔차트 우승 광고 (12월 중 송출, 10:00~22:00)",
-   "url": "https://x.com/picnic_kr/status/2130589108128915893"
-  },
-  {
-   "end": "2026-12-31",
-   "host": "@picnic_kr",
-   "images": [],
+   "images": [
+    "https://pbs.twimg.com/ext_tw_video_thumb/2133851100306395136/pu/img/gOenxBforHsQkBUU.jpg"
+   ],
    "kind": "광고",
    "member": "TAI",
    "place": "코엑스 별마당길 사이니지",
    "start": "2026-12-16",
    "title": "피크닠 49주차 위클리 핔차트 우승 광고 (12월 중 송출, 10:00~22:00)",
-   "url": "https://x.com/picnic_kr/status/2133051184160075853"
+   "url": "https://x.com/picnic_kr/status/2133851142652092898"
+  },
+  {
+   "design": "@Johnf9f0b",
+   "end": "2026-12-23",
+   "host": "@picnic_kr",
+   "images": [
+    "https://pbs.twimg.com/ext_tw_video_thumb/2134835848575057920/pu/img/olE7CboD90ZvTLPW.jpg"
+   ],
+   "kind": "광고",
+   "member": "ZET",
+   "place": "코엑스 별마당길 사이니지",
+   "start": "2026-12-20",
+   "title": "피크닠 48주차 위클리 핔차트 우승 광고 (10:00~22:00)",
+   "url": "https://x.com/picnic_kr/status/2134835938039615879"
   },
   {
    "end": "2027-01-04",
@@ -28326,6 +28332,15 @@
    "pt": "FLO 24H",
    "th": "FLO 24H",
    "zh": "FLO 24H"
+  },
+  "피크닠 48주차 위클리 핔차트 우승 광고 (10:00~22:00)": {
+   "en": "Picnic Week 48 Weekly PicChart winner ad (10:00–22:00)",
+   "es": "Anuncio del ganador del PicChart semanal de Picnic, semana 48 (10:00–22:00)",
+   "id": "Iklan pemenang PicChart mingguan Picnic minggu ke-48 (10.00–22.00)",
+   "ja": "PICNIC 第48週ウィークリーPicChart優勝広告 (10:00〜22:00)",
+   "pt": "Anúncio do vencedor do PicChart semanal do Picnic, semana 48 (10h–22h)",
+   "th": "โฆษณาผู้ชนะ PicChart ประจำสัปดาห์ที่ 48 ของ Picnic (10:00–22:00)",
+   "zh": "Picnic 第48周周榜冠军广告 (10:00~22:00)"
   },
   "피크닠 48주차 위클리 핔차트 우승 광고 (12월 중 송출, 10:00~22:00)": {
    "en": "Picnic Week 48 Weekly Pick Chart Winner Ad (airing in December, 10:00~22:00)",
