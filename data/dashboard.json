@@ -22374,15 +22374,15 @@
    "end": "2026-12-31",
    "host": "@MOONLitNeverlan & Fans",
    "images": [
-    "https://pbs.twimg.com/amplify_video_thumb/2135572936149073920/img/lIv0k8Lg-uMtoBlj.jpg"
+    "https://pbs.twimg.com/media/HZOmnU6bEAA3o1o.jpg"
    ],
    "kind": "광고",
    "member": "MOON",
    "open_end": "True",
    "place": "서울 지하철 합정역",
    "start": "2026-12-23",
-   "title": "문 데뷔 한 달 축하 광고 · 합정역",
-   "url": "https://x.com/MOONLitNeverlan"
+   "title": "문 데뷔 한 달 축하 광고 · 합정역 CM보드 (빅크 투표 1위 보상 · 팬 제작 디자인)",
+   "url": "https://x.com/MOONLitNeverlan/status/2131230006626205875"
   },
   {
    "end": "2027-01-01",
@@ -22568,6 +22568,19 @@
    "end": "2027-01-03",
    "host": "@SeohAria_CN (SEOHA CHINA BAR)",
    "images": [
+    "https://pbs.twimg.com/media/HaMhSoPbsAACKlz.jpg"
+   ],
+   "kind": "광고",
+   "member": "SEOHA",
+   "place": "홍대입구역 공항철도 환승 통로 1번 화면",
+   "start": "2026-12-28",
+   "title": "서하 생일 광고 · 홍대입구역 공항철도 환승 통로 1번 화면 (20초 · 하루 50회)",
+   "url": "https://x.com/SeohAria_CN/status/2135587337161879561"
+  },
+  {
+   "end": "2027-01-03",
+   "host": "@SeohAria_CN (SEOHA CHINA BAR)",
+   "images": [
     "https://pbs.twimg.com/media/HaCOzztbwAAOplg.jpg",
     "https://pbs.twimg.com/media/HaCOzztbcAAsc3s.jpg",
     "https://pbs.twimg.com/media/HaCOzzwakAAam36.jpg"
@@ -22578,6 +22591,19 @@
    "start": "2026-12-28",
    "title": "서하 생일 광고 · 인천공항 T1역 (20초 · 하루 50회)",
    "url": "https://x.com/SeohAria_CN/status/2134863269211132012"
+  },
+  {
+   "end": "2026-12-31",
+   "host": "@SeohAria_CN (CHINA SEOHA FANS)",
+   "images": [
+    "https://pbs.twimg.com/media/HZ5WvB7a4AAybcW.jpg"
+   ],
+   "kind": "서포트",
+   "member": "SEOHA",
+   "place": "MBC 공연장 외부 거리 (공지 글의 보라색·노란색 선 구간)",
+   "start": "2026-12-31",
+   "title": "서하 생일 서포트 · MBC 공연장 거리 깃발 (30세트 60면)",
+   "url": "https://x.com/SeohAria_CN/status/2134238651437756874"
   },
   {
    "country": "CN",
@@ -23529,6 +23555,15 @@
    "pt": "MBC Gayo Daejejeon",
    "th": "MBC Gayo Daejejeon",
    "zh": "MBC歌谣大祭典"
+  },
+  "MBC 공연장 외부 거리 (공지 글의 보라색·노란색 선 구간)": {
+   "en": "Streets outside the MBC venue (purple & yellow lines in the notice)",
+   "es": "Calles fuera del recinto de MBC (líneas morada y amarilla del aviso)",
+   "id": "Jalan di luar venue MBC (garis ungu & kuning di pengumuman)",
+   "ja": "MBC会場の外の通り (告知の紫・黄色の線の区間)",
+   "pt": "Ruas fora do local da MBC (linhas roxa e amarela do aviso)",
+   "th": "ถนนรอบสถานที่จัดงาน MBC (เส้นม่วงและเหลืองในประกาศ)",
+   "zh": "MBC场外街道 (公告中的紫线和黄线路段)"
   },
   "MV만 반복하지 말고 사이에 다른 영상 2~3개(또는 팬 재생목록)를 섞기": {
    "en": "Don't loop the MV — watch 2–3 other videos (or a fan playlist) in between",
@@ -25170,14 +25205,14 @@
    "th": "เสน่ห์ความต่างระหว่างหน้านิ่งกับรอยยิ้ม",
    "zh": "面无表情与笑脸的反差魅力"
   },
-  "문 데뷔 한 달 축하 광고 · 합정역": {
-   "en": "MOON one-month debut anniversary ad · Hapjeong Station",
-   "es": "Anuncio por el primer mes de debut de MOON · estación Hapjeong",
-   "id": "Iklan perayaan satu bulan debut MOON · Stasiun Hapjeong",
-   "ja": "MOON デビュー1か月お祝い広告 · 合井駅",
-   "pt": "Anúncio de um mês de estreia do MOON · estação Hapjeong",
-   "th": "โฆษณาฉลองเดบิวต์ครบ 1 เดือนของ MOON · สถานีฮับจอง",
-   "zh": "MOON 出道一个月祝贺广告 · 合井站"
+  "문 데뷔 한 달 축하 광고 · 합정역 CM보드 (빅크 투표 1위 보상 · 팬 제작 디자인)": {
+   "en": "MOON one-month debut anniversary ad · Hapjeong Station CM board (BIGC vote 1st-place reward · fan-made design)",
+   "es": "Anuncio por el primer mes de debut de MOON · CM board de Hapjeong (premio por el 1.er puesto en BIGC · diseño de fans)",
+   "id": "Iklan satu bulan debut MOON · CM board Stasiun Hapjeong (hadiah juara 1 vote BIGC · desain buatan fans)",
+   "ja": "MOON デビュー1か月お祝い広告 · 合井駅CMボード (BIGC投票1位特典 · ファン制作デザイン)",
+   "pt": "Anúncio de um mês de estreia do MOON · CM board da estação Hapjeong (prêmio do 1º lugar no BIGC · design de fãs)",
+   "th": "โฆษณาฉลองเดบิวต์ครบ 1 เดือนของ MOON · จอ CM สถานีฮับจอง (รางวัลที่ 1 โหวต BIGC · ดีไซน์โดยแฟน)",
+   "zh": "MOON 出道一个月祝贺广告 · 合井站CM屏 (BIGC投票第1名奖励 · 粉丝设计)"
   },
   "문 응원 키트 나눔 · SBS 가요대전 현장 (오후 1~2시 이후 · 선착순 1인 1개 · 팔로우+인증 2가지)": {
    "en": "MOON cheering kit giveaway · SBS Gayo Daejeon venue (after 1–2 PM · first come, 1 each · follow + 2 proofs)",
@@ -25832,6 +25867,15 @@
    "th": "โฆษณาวันเกิด SEOHA · จอขนาดใหญ่ ห้างฮุนไดซินชน U-PLEX (06:00~24:00, 20 วินาที · มากกว่า 100 ครั้งต่อวัน)",
    "zh": "SEOHA 生日广告 · 现代百货 新村店 U-PLEX 大型电子屏（06:00~24:00，20秒 · 每天100次以上）"
   },
+  "서하 생일 광고 · 홍대입구역 공항철도 환승 통로 1번 화면 (20초 · 하루 50회)": {
+   "en": "SEOHA birthday ad · Hongik Univ. Station AREX transfer passage, screen 1 (20 sec · 50x/day)",
+   "es": "Anuncio de cumpleaños de SEOHA · pasillo AREX de Hongik Univ., pantalla 1 (20 s · 50 veces/día)",
+   "id": "Iklan ulang tahun SEOHA · lorong transfer AREX Stasiun Hongik Univ., layar 1 (20 detik · 50x/hari)",
+   "ja": "SEOHA お誕生日広告 · 弘大入口駅 空港鉄道乗換通路 1番画面 (20秒 · 1日50回)",
+   "pt": "Anúncio de aniversário do SEOHA · passagem AREX da estação Hongik Univ., tela 1 (20 s · 50x/dia)",
+   "th": "โฆษณาวันเกิด SEOHA · ทางเชื่อม AREX สถานีฮงอิก จอ 1 (20 วินาที · วันละ 50 ครั้ง)",
+   "zh": "SEOHA 生日广告 · 弘大入口站机场铁路换乘通道1号屏 (20秒 · 每天50次)"
+  },
   "서하 생일 광고 · 홍대입구역 전광판 (20초 · 하루 100회)": {
    "en": "SEOHA birthday ad · Hongik Univ. Station electric board (20 sec · 100 times a day)",
    "es": "Anuncio de cumpleaños de SEOHA · Pantalla electrónica de Hongik Univ. Station (20 seg · 100 veces al día)",
@@ -25840,6 +25884,15 @@
    "pt": "Anúncio de aniversário de SEOHA · Telão da Estação Hongik Univ. (20 seg · 100 vezes por dia)",
    "th": "โฆษณาวันเกิด SEOHA · จอ สถานี Hongik Univ. (20 วินาที · 100 ครั้งต่อวัน)",
    "zh": "SEOHA 生日广告 · 弘大入口站 电子屏（20秒 · 每天100次）"
+  },
+  "서하 생일 서포트 · MBC 공연장 거리 깃발 (30세트 60면)": {
+   "en": "SEOHA birthday support · street flags at the MBC venue (30 sets, 60 sides)",
+   "es": "Apoyo por el cumpleaños de SEOHA · banderas en la calle del recinto de MBC (30 juegos, 60 caras)",
+   "id": "Dukungan ulang tahun SEOHA · bendera jalan di venue MBC (30 set, 60 sisi)",
+   "ja": "SEOHA お誕生日サポート · MBC会場の街頭フラッグ (30組60面)",
+   "pt": "Apoio de aniversário do SEOHA · bandeiras na rua do local da MBC (30 conjuntos, 60 faces)",
+   "th": "ซัพพอร์ตวันเกิด SEOHA · ธงริมถนนหน้างาน MBC (30 ชุด 60 ด้าน)",
+   "zh": "SEOHA 生日应援 · MBC场外街旗 (30组60面)"
   },
   "서하 생일카페 XIX: METONIC (12:00~19:00)": {
    "en": "SEOHA Birthday Cafe XIX: METONIC (12:00~19:00)",
@@ -28502,6 +28555,15 @@
    "pt": "Saguão da Linha 2 da Estação Hongik Univ. (sentido saídas 8·9) ↔ Painel 4 da passagem de integração AREX",
    "th": "ห้องโถงสาย 2 สถานีฮงอิกยูนิฟ. (ไปทางทางออก 8·9) ↔ แผง 4 ทางเชื่อม AREX",
    "zh": "弘益大学入口站 2号线 大厅（8·9号出口方向）↔ 机场铁路 换乘通道 4号展板"
+  },
+  "홍대입구역 공항철도 환승 통로 1번 화면": {
+   "en": "Hongik Univ. Station, AREX transfer passage, screen 1",
+   "es": "Estación Hongik Univ., pasillo de transbordo AREX, pantalla 1",
+   "id": "Stasiun Hongik Univ., lorong transfer AREX, layar 1",
+   "ja": "弘大入口駅 空港鉄道乗換通路 1番画面",
+   "pt": "Estação Hongik Univ., passagem AREX, tela 1",
+   "th": "สถานีฮงอิก ทางเชื่อม AREX จอ 1",
+   "zh": "弘大入口站 机场铁路换乘通道1号屏"
   },
   "화 18:00 · SBS Life": {
    "en": "Tue 18:00 · SBS Life",
