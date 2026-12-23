@@ -326,7 +326,7 @@
   @media (max-width: 959px) { body.st-wait .mn-res { display: none; } .mn .ticket { display: none; } }  /* 폰: 뽑은 메뉴가 포차 그림에 크게 나와서 식권은 안 보임 (공유 이미지에는 들어감) */
   @media (min-width: 960px) { .mn-ctl { grid-template-rows: auto auto auto; } .mn > header.sr { display: block !important; } #mvVend:not([hidden]), #mvWc:not([hidden]) { min-height: 0; } }
   /* WELCOME_V1 12/23: 앱을 열 때 한 번 '웰컴 투 문식당!' 간판 화면 (웹 브라우저에선 안 나옴, 누르면 바로 닫힘) */
-  .wel { position: fixed; inset: 0; z-index: 999; background: url(img/moon/pat.webp) 0 0/150px auto, #fffaf0; color: #45395f; overflow: hidden; display: grid; place-items: center; font-family: Gaegu, "Pretendard Variable", Pretendard, system-ui, sans-serif; font-weight: 700; cursor: pointer; } .wel.on { animation: welOut .35s ease 2s forwards; }
+  .wel { position: fixed; inset: 0; z-index: 999; background: url(img/moon/pat.webp) 0 0/150px auto, #fffaf0; color: #45395f; overflow: hidden; display: grid; place-items: center; font-family: Gaegu, "Pretendard Variable", Pretendard, system-ui, sans-serif; font-weight: 700; cursor: pointer; } .wel.on { animation: welOut .4s ease 3.3s forwards; }
   .wel:not(.on) .ph { visibility: hidden; }
   .wel[hidden] { display: none; }
   .wel .aw { position: absolute; left: 0; top: 0; width: 100%; max-height: 24vh; object-fit: cover; object-position: bottom; }
@@ -382,8 +382,8 @@
   const fit = () => $("welPh") && [["welHi", innerWidth - 40], ["welTt", innerWidth - 40], ["welCap", $("welPh").clientWidth]].forEach(([i, max]) => { const e = $(i), r = Math.min(1, max / (e.offsetWidth || 1)); e.style.transform = r < 1 ? `scale(${r})` : ""; });
   fit(); if (window.ResizeObserver) { const ro = new ResizeObserver(fit); ["welHi", "welTt", "welCap"].forEach((i) => ro.observe($(i))); }
   w.onclick = () => w.remove();
-  let on = false; const go = () => { if (on) return; on = true; w.classList.add("on"); setTimeout(() => w.remove(), 2450); };
-  const ph = $("welPh"); ph.onload = ph.onerror = go; ph.src = `img/moon/wel/${n}.webp`; setTimeout(go, 1200);  // 사진이 뜬 다음부터 2초 (느리면 1.2초까지만 기다림)
+  let on = false; const go = () => { if (on) return; on = true; w.classList.add("on"); setTimeout(() => w.remove(), 3750); };
+  const ph = $("welPh"); ph.onload = ph.onerror = go; ph.src = `img/moon/wel/${n}.webp`; setTimeout(go, 1200);  // 사진이 뜬 다음부터 3.3초 (느리면 1.2초까지만 기다림)
 })();
 </script>
 <main class="mn">
