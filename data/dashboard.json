@@ -23435,7 +23435,7 @@
    "member": "SEOHA",
    "place": "홍대입구역 2호선 대합실 (8·9번 출구 방향) ↔ 공항철도 환승 통로 4번 패널",
    "start": "2026-12-26",
-   "title": "서하 생일 광고 · 홍대입구역 전광판 (20초 · 하루 100회)",
+   "title": "서하 생일 광고 · 홍대입구역 전광판 (20초 · 하루 100회 · 인증샷 이벤트 있음)",
    "url": "https://x.com/Joy080101/status/2134846271869599874"
   },
   {
@@ -28113,6 +28113,15 @@
    "pt": "Anúncio de aniversário do SEOHA · passagem AREX da estação Hongik Univ., tela 1 (20 s · 50x/dia)",
    "th": "โฆษณาวันเกิด SEOHA · ทางเชื่อม AREX สถานีฮงอิก จอ 1 (20 วินาที · วันละ 50 ครั้ง)",
    "zh": "SEOHA 生日广告 · 弘大入口站机场铁路换乘通道1号屏 (20秒 · 每天50次)"
+  },
+  "서하 생일 광고 · 홍대입구역 전광판 (20초 · 하루 100회 · 인증샷 이벤트 있음)": {
+   "en": "SEOHA birthday ad · Hongik Univ. Station LED screen (20 sec · 100 times a day · photo event)",
+   "es": "Anuncio de cumpleaños de SEOHA · pantalla LED en la estación Hongik Univ. (20 s · 100 veces al día · evento de fotos)",
+   "id": "Iklan ulang tahun SEOHA · layar LED Stasiun Hongik Univ. (20 detik · 100 kali sehari · ada event foto)",
+   "ja": "SEOHA 誕生日広告 · 弘大入口駅の電光掲示板 (20秒 · 1日100回 · 認証ショットイベントあり)",
+   "pt": "Anúncio de aniversário do SEOHA · telão LED na estação Hongik Univ. (20 s · 100 vezes por dia · evento de fotos)",
+   "th": "โฆษณาวันเกิด SEOHA · จอ LED สถานีฮงแด (20 วินาที · วันละ 100 ครั้ง · มีกิจกรรมถ่ายรูป)",
+   "zh": "SEOHA 生日广告 · 弘大入口站电子屏 (20秒 · 每天100次 · 有打卡照活动)"
   },
   "서하 생일 광고 · 홍대입구역 전광판 (20초 · 하루 100회)": {
    "en": "SEOHA birthday ad · Hongik Univ. Station electric board (20 sec · 100 times a day)",
