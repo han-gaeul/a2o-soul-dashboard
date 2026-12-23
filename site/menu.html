@@ -325,6 +325,22 @@
   .mn #mnCtx { margin: 0; }
   @media (max-width: 959px) { body.st-wait .mn-res { display: none; } .mn .ticket { display: none; } }  /* 폰: 뽑은 메뉴가 포차 그림에 크게 나와서 식권은 안 보임 (공유 이미지에는 들어감) */
   @media (min-width: 960px) { .mn-ctl { grid-template-rows: auto auto auto; } .mn > header.sr { display: block !important; } #mvVend:not([hidden]), #mvWc:not([hidden]) { min-height: 0; } }
+  /* RES_TILES_V1 12/23: 긴 버튼 여러 줄 → 근처·공유·추천은 한 줄 3칸 (폰·PC 같음), 골라서 뽑기만 아래 한 줄. 폰 순서: 포차 → 3칸 → 비슷한 메뉴 → 골라서 뽑기 */
+  .mn .share i, .pk-btn i { font-style: normal; }
+  .mn-res { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .mn-res > .ticket, .mn-res > .msg { grid-column: 1 / -1; } .mn-res > .msg:empty { display: none; }
+  .mn-res > .share, .mn-res > .share.one { display: contents; }
+  .mn .mn-res .map, .mn .mn-res .share #mnX, .mn .mn-res .pk-btn { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; margin: 0; padding: 12px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; word-break: keep-all; min-width: 0; }
+  .mn-res .map span, .mn-res #mnX span, .mn-res .pk-btn span { max-width: 100%; overflow-wrap: anywhere; }
+  .mn-res .map i, .mn-res #mnX i, .mn-res .pk-btn i { font-size: 24px; line-height: 1.1; }
+  .mn .mn-res .pk-btn { border-color: var(--accent); background: var(--chip); color: var(--chip-fg); }
+  html:not(:lang(ko)) .mn .mn-res :is(.map, #mnX, .pk-btn) { font-size: 12px; }
+  @media (min-width: 960px) { .mn-res { grid-template-rows: 1fr auto auto; gap: 12px; } }
+  @media (max-width: 959px) {
+    .mn-ctl { display: contents; }
+    .mn-res { order: 1; } .mn-ctl > .st-more { order: 2; } .mn-ctl > .modes { order: 3; margin-top: 0; } .mn-ctl > .card { order: 4; }
+    .mn-tabs { top: max(8px, env(safe-area-inset-top)) !important; }
+    body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: var(--bg); z-index: 6; }  /* 스크롤할 때 시계와 겹치지 않게 */
+  }
   /* WELCOME_V1 12/23: 앱을 열 때 한 번 '웰컴 투 문식당!' 간판 화면 (웹 브라우저에선 안 나옴, 누르면 바로 닫힘) */
   .wel { position: fixed; inset: 0; z-index: 999; background: url(img/moon/pat.webp) 0 0/150px auto, #fffaf0; color: #45395f; overflow: hidden; display: grid; place-items: center; font-family: Gaegu, "Pretendard Variable", Pretendard, system-ui, sans-serif; font-weight: 700; cursor: pointer; } .wel.on { animation: welOut .4s ease 3.3s forwards; }
   .wel:not(.on) .ph { visibility: hidden; }
