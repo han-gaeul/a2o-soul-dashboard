@@ -447,7 +447,8 @@
   document.querySelectorAll("#mnTabs button").forEach((b) => { b.onclick = () => setMt(b.dataset.mt, true); });
   setMt(/^#(fan|food)$/.test(location.hash) ? location.hash.slice(1) : "vend");
   $("mnBack").href = "./" + (LANG === "ko" ? "" : "?lang=" + LANG) + "#members";
-  if (NATIVE) $("mnBack").hidden = true;  // 문식당 앱(iOS·Android)에선 트래커로 가는 링크 숨김
+  // BACK_V1 (12/24): 문식당 앱에서만 숨김 — 트래커 앱에서 들어오면 뒤로 갈 버튼이 이것뿐 (TestFlight 의견)
+  if (NATIVE && /MoonSikdang/.test(navigator.userAgent)) $("mnBack").hidden = true;
   function renderCtx() {
     const chip = (icon, text, cls, title) => {
       const c = document.createElement("span"); c.className = "cx" + (cls ? " " + cls : "");
