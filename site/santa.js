@@ -280,6 +280,8 @@
     return c;
   };
   // 🛷 산타 배송 조회 — 고른 답에 따라 달라지는 지어낸 배송 기록 (팬이 만든 놀이라고 아래에 적음)
+  // 동그라미 사진에서 얼굴 가운데 (가로·세로 비율) — 멤버마다 얼굴 높이가 달라 턱이 잘리던 것
+  const MID = { alure: [0.53, 0.47], ayden: [0.5, 0.44], gaku: [0.52, 0.49], hansung: [0.43, 0.43], june: [0.51, 0.49], lucien: [0.48, 0.45], moon: [0.48, 0.47], "see-one": [0.48, 0.49], seoha: [0.39, 0.46], sono: [0.5, 0.68], sora: [0.45, 0.48], tai: [0.5, 0.45], teo: [0.48, 0.41], zai: [0.55, 0.47], zet: [0.55, 0.47] };
   const ship = async (r) => {
     const f = (a) => pick(a).replace(/\{n\}/g, r.n), C_ = SHIP.t, g = G[r.g];
     let z = r.m * 131 + r.g * 17 + r.a[0] * 7 + r.a[1] * 5 + r.a[2] * 3 + 11; const rest = M.map((_, i) => i).filter((i) => i !== r.m), o = [];
@@ -299,7 +301,7 @@
     const ax = X0 + 100; P(x, `M${ax},490V${fy + 20}`, { s: "#e6d5c4", w: 9, j: 2 });
     for (const { e, w, top } of R) {
       const cy = top + 24, q = 46, S = im[e[1]], me = e[1] === r.m; P(x, EL(ax, cy, q + 6), { f: me ? RED : "#cfd9f0", w: 5 });
-      if (S) { x.save(); trace(x, pts(EL(ax, cy, q), 1), true); x.clip(); const k = S.width * 0.74; x.drawImage(S, S.width * 0.52 - k / 2, S.height * 0.1, k, k, ax - q, cy - q, q * 2, q * 2); x.restore(); }
+      if (S) { x.save(); trace(x, pts(EL(ax, cy, q), 1), true); x.clip(); const k = S.width * 0.74, [fx, fy0] = MID[M[e[1]][0]] || [0.5, 0.45]; x.drawImage(S, Math.max(0, Math.min(S.width - k, S.width * fx - k / 2)), Math.max(0, Math.min(S.height - k, S.height * fy0 - k / 2)), k, k, ax - q, cy - q, q * 2, q * 2); x.restore(); }
       if (me) hat(x, ax + 2, cy - 31, 86, -8);
       const tw = text(x, e[0], tx, top + 14, 120, 28, "#d1524d", "left", null) + 16; text(x, `${mname(M[e[1]])} · ${e[2]}`, tx + tw, top + 14, PW - 190 - 44 - tw, 28, "#8a6f66", "left", null);
       x.fillStyle = INK; x.font = `${WT} ${fs}px ${FF}`; w.forEach((l, i) => ink(x, l, tx, top + 64 + i * lh));
