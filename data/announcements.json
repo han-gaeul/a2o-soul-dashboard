@@ -6701,12 +6701,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-24T16:10+09:00",
-  "slow_at": "2026-12-24T15:50+09:00",
+  "at": "2026-12-24T16:20+09:00",
+  "slow_at": "2026-12-24T16:20+09:00",
   "usage_at": "2026-12-24T13:30+09:00"
  },
  "x_media": {
-  "at": "2026-12-24T15:50+09:00",
+  "at": "2026-12-24T16:20+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -7379,14 +7379,8 @@
   "since_id": "2135587337161879561"
  },
  "x_vendor_discover": {
-  "at": "2026-12-23T16:11+09:00",
+  "at": "2026-12-24T16:20+09:00",
   "candidates": {
-   "xv:2130705052964983223": {
-    "author": "ktngxx",
-    "caption": "มีใครเคยได้ไซน์ VIDEO CALL EVENT\nไหมคะ ปกติเขาให้คุยกี่นาที แล้วได้คุยแบบไหนหรอคะ\nถ้าใครเคยรบกวน Dm มาบอกเขาหน่อยนะคับบ พึ่งได้ไซน์ครั้งแรก🙇‍♀️\n\n#ตลาดนัดA2OSOUL #ตลาดนัดA2O",
-    "permalink": "https://x.com/ktngxx/status/2130705052964983223",
-    "timestamp": "2026-12-09T16:44:05.000Z"
-   },
    "xv:2131395909485498442": {
     "author": "dealwithmena_03",
     "caption": "ดีล🇰🇷/ไม่พร้อมส่ง (not my pc)\n\nfansign event\n0.3=170\n0.4=200\n0.5=230\n0.6=260\n0.7=290\n0.8=320\n0.9=350\n1.0=380\n1.3=470\n1.5=530\n2.0=680\n\n♡ รวมส่งเกา+กลับไทย✈️\n♡ ค่าส่งในไทย45/63\n❌ไม่รับมัดจำ/จอง❌\nสอบถามเพิ่มเติม dm ได้เลยค่ะ\n#ตลาดนัดA2OSOUL \n#ตลาดนัดA2O https://x.com/dealwithmena_03/status/213139590948",
@@ -7422,9 +7416,15 @@
     "caption": "ดีล🇰🇷/ไม่พร้อมส่ง (not my pc)\n\nmnet plus fansign event\n0.5=290฿\n0.8=380฿\n1.5=590฿\n2.0=740฿\n3.0=1,040฿\n\n♡ รวมส่งเกา+กลับไทย✈️\n♡ ค่าส่งในไทย45/63\n❌ไม่รับมัดจำ/จอง❌\nสอบถามเพิ่มเติม dm ได้เลยค่ะ\n#ตลาดนัดA2OSOUL \n#ตลาดนัดA2O https://x.com/dealwithmena_03/status/2135012389196279916/photo/1",
     "permalink": "https://x.com/dealwithmena_03/status/2135012389196279916",
     "timestamp": "2026-12-21T13:59:54.000Z"
+   },
+   "xv:2135722529746739493": {
+    "author": "a2oanalysis",
+    "caption": "Fan: What's your most invaluable stage or memory from 2026?\n\n#AYDEN: There were tons of memorable moments, but if I were to choose just a few, they would be our\n1. Debut showcase\n2. First public fansign event at Suwon, where many ppl came\n3. First music show win at THE SHOW\n\n#A2OSOUL #에이든 #邓忞川",
+    "permalink": "https://x.com/a2oanalysis/status/2135722529746739493",
+    "timestamp": "2026-12-23T13:01:45.000Z"
    }
   },
-  "since_id": "2135578538967511134"
+  "since_id": "2135773891285192750"
  },
  "x_vendors": {
   "since_id": "2134098892379844775",
