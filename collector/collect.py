@@ -836,10 +836,20 @@ GIVEAWAY = re.compile(r"give\s?away|나눔|แจก|無料配布|无料", re.I)
 GIVEAWAY_OK = re.compile(r"현장|생일\s?카페|생카|카페|caf[eé]|coffee|咖啡|カフェ|광고|전광판|\bLED\b|billboard|現地|现场", re.I)
 
 
+RENTAL = re.compile(r"대여|렌탈|렌트|\brental\b|대리\s?(?:구매|응모|티켓)|티켓\s?양도", re.I)  # 카메라·폰 대여 광고 등 (NO_RENTAL_V1 12/24)
+
+
+def same_support(text, own, have):
+    """이미 넣은 글을 인용한 후속 글(예: '배너 게시됐어요')이면 True — 같은 서포트가 새 글로 또 뜨지 않게."""
+    return any(i != str(own) and i in have for i in re.findall(r"status/(\d{15,})", text or ""))
+
+
 def not_support(author, text):
     """생카·광고 글이 아니라 투표 독려·개인 나눔 글이면 True (트윗 초안 페이지 '새 생카·광고 글'·알림에서 뺌)."""
     import unicodedata
     n_ = unicodedata.normalize("NFKC", re.sub(r"https?://\S+", "", text or ""))  # 𝓖iveaway 같은 꾸밈 글자도
+    if RENTAL.search(n_):
+        return True
     if GIVEAWAY.search(n_) and not GIVEAWAY_OK.search(n_):
         return True
     return (author or "").lower() not in SUPPORT_VOTE_OK and bool(SUPPORT_VOTE.search(re.sub(r"https?://\S+", "", text or "")))
@@ -2178,7 +2188,7 @@ def collect(cfg, rescan=False):
         # SUPPORT_NEW_V3 12/23: 이미 support.yml에 넣은 글(주석에 적은 같은 내용 글 포함)도 바로 뺌 — 전엔 새 글이 들어올 때만 정리돼서 넣은 글이 계속 보였음
         import support_add
         in_yml = support_add.known()
-        keep_ = [r for r in sn_ if str(r.get("id")) not in in_yml and not not_support(r.get("author"), r.get("text"))]
+        keep_ = [r for r in sn_ if str(r.get("id")) not in in_yml and not not_support(r.get("author"), r.get("text")) and not same_support(r.get("text"), r.get("id"), in_yml)]
         if len(keep_) != len(sn_):
             save_json("support_new.json", keep_)
         sup = store.setdefault("x_support", {})
@@ -2194,7 +2204,7 @@ def collect(cfg, rescan=False):
                   "OR 광고 OR 리워드 OR 사이니지 OR OOH OR CM보드 OR poster OR 포스터 OR 海报 OR ポスター "
                   "OR 키트 OR \"cheering kit\" OR 배너 OR 가로기 OR 깃발 OR 트럭 OR 응원차 OR truck OR 应援 OR 看板 OR ป้าย OR project OR 네컷 OR 四宫格) "
                   "(has:images OR from:BIGCChoice OR from:THEKPOP OR from:picnic_kr OR from:idolchamp_twt OR from:STARPLAY_kr) "
-                  "-is:retweet -is:reply")  # 투표앱 공지는 사진 없이 올라오기도 해서 앱 계정은 사진 없어도
+                  "-대여 -양도 -대리 -is:retweet -is:reply")  # 카메라 대여·양도·대리 광고는 검색부터 뺌 = X 비용 안 나감 (NO_RENTAL_V1 12/24) · 투표앱 공지는 사진 없이 올라오기도 해서 앱 계정은 사진 없어도
             try:
                 got_s = xposts.search_posts(q_, since_id=sup.get("since_id"), max_results=20, media=True)
                 sup["at"] = now.isoformat(timespec="minutes")
@@ -2211,6 +2221,8 @@ def collect(cfg, rescan=False):
                             tk = (xp["author"].lower(), re.sub(r"https?://\S+|\s+", "", xp.get("caption") or "")[:300])
                             if not_support(xp["author"], xp.get("caption")):
                                 continue  # 투표 독려 글(리워드 전광판 언급 등)은 생카·광고 아님 — 투표 후보로는 위 announce.run에서 그대로
+                            if same_support(xp.get("caption"), xp["tweet_id"], have):
+                                continue
                             if xp["tweet_id"] not in have and tk not in texts:
                                 texts.add(tk)
                                 fresh.append(xp)
