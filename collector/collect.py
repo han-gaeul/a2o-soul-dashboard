@@ -273,6 +273,8 @@ def load_fan_files(cfg):
                   "tags": str(x.get("tags") or ""), "og": str(x.get("og") or ""), "speech": bool(x.get("speech")),
                   "encore": [{"kind": str(e.get("kind") or ""), "url": str(e["url"])} for e in x.get("encore") or [] if e.get("url")]}
                  for x in info.get("wins") or [] if x.get("date") and x.get("show")],
+        "press_lists": [{k: str(x.get(k) or "") for k in ("date", "outlet", "title", "sum", "url")}
+                        for x in info.get("press_lists") or [] if x.get("outlet") and x.get("title") and str(x.get("url", "")).startswith("https://")],  # PRESS_LIST_V1
         "records": [{"date": str(x["date"]), "title": str(x["title"]), "url": str(x.get("url") or "")}
                     for x in info.get("records") or [] if x.get("date") and x.get("title")],
         "shops": [{"label": str(x["label"]), "url": str(x["url"]), "note": str(x.get("note") or ""), "kind": str(x.get("kind") or ""),

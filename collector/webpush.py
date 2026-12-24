@@ -118,6 +118,61 @@ def alert_later(api, priv, title, body, **kw):
         f.write(json.dumps({"api": api, "title": title, "body": body, **kw}, ensure_ascii=False) + "\n")
 
 
+PRESS_Q = ['"A2O SOUL"', '"A2O SOUL" K-pop', '"A2O SOUL" best songs', '"A2O SOUL" interview']
+PRESS_ON = re.compile(r"A2O\s?SOUL|A2O|Lee Soo[- ]?man|k-?pop|boy (?:group|band)|rookie", re.I)
+# 국내 언론(영어판)·K팝 속보 사이트·개인 블로그·집계 사이트는 빼고 해외 언론만
+PRESS_SRC = re.compile(r"[가-힣]|korea|soompi|allkpop|yonhap|sportal|kbs|sbs\.co|\.kr\b|\.com/?$|chosun|aju press|hanteo|zapzee|hellokpop|kbizoom|howl|facebook|youtube|seoul|kagit|dipe|business upturn|vietnam\.vn|the hype magazine", re.I)
+PRESS_BAD = re.compile(r"accus|alleg|controvers|backlash|scandal|denies|bully|wage|disturb|plagiar|\bvot(?:e|ing)\b|\bpoll\b|where to watch|start times|lineup", re.I)
+
+
+def press_ok(title, src):
+    if re.search(r"A2O (?:LITE|MAY)", title, re.I) and not re.search("SOUL", title, re.I):  # 다른 A2O 팀만 다룬 기사
+        return False
+    return bool(PRESS_ON.search(title) and src and not PRESS_SRC.search(src) and not PRESS_BAD.search(title))
+
+
+def press_find(now, days=3):
+    """구글 뉴스(무료 RSS, 영어)에서 해외 매체의 A2O SOUL 기사 [{id, title, src, url}] — PRESS_LIST_V1"""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    out = {}
+    for q in PRESS_Q:
+        r = requests.get("https://news.google.com/rss/search", params={"q": f"{q} when:{days}d", "hl": "en-US", "gl": "US", "ceid": "US:en"},
+                         headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+        r.raise_for_status()
+        for it in ET.fromstring(r.content).iter("item"):
+            title, url, src = it.findtext("title") or "", it.findtext("link") or "", it.findtext("source") or ""
+            title = title.removesuffix(f" - {src}")
+            try:
+                old = now - parsedate_to_datetime(it.findtext("pubDate") or "") > timedelta(days=days)
+            except (TypeError, ValueError):
+                old = True
+            if not old and url.startswith("https://") and press_ok(title, src):
+                k = hashlib.md5(f"{src}|{title}".lower().encode()).hexdigest()[:10]
+                out.setdefault(k, {"id": k, "title": title, "src": src, "url": url})
+    return list(out.values())
+
+
+def press_check(api, priv, state, now):
+    """하루 한 번(오전 10시 이후) 해외 매체 기사 찾기 → 새 것만 관리자 기기로 알림. 사이트에는 원문을 확인한 것만 info.yml press_lists에 넣음."""
+    day = now.strftime("%Y-%m-%d")
+    if now.hour < 10 or state.get("press_day") == day:
+        return state
+    state["press_day"] = day  # 실패해도 오늘은 다시 안 함
+    try:
+        items = press_find(now)
+    except Exception as e:  # noqa: BLE001
+        print(f"[해외 기사] 찾기 실패: {type(e).__name__}")
+        return state
+    seen = state.get("press_seen") or []
+    new = [x for x in items if x["id"] not in seen]
+    if new:
+        alert_admin(api, priv, f"📰 해외 기사 {len(new)}개", "\n".join(f"· {x['src']}: {x['title'][:70]}" for x in new[:3]), tag="press", url=new[0]["url"])
+    print(f"[해외 기사] {len(items)}개 중 새 것 {len(new)}개")
+    state["press_seen"] = (seen + [x["id"] for x in new])[-300:]
+    return state
+
+
 def spike_check(api, priv, state):
     """평소보다 3배 넘게 들어오면 관리자 기기로 알림 (같은 시각엔 한 번만). state: push_state.json"""
     try:
@@ -1279,6 +1334,7 @@ def _run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
         state = spike_check(push["api"], priv, state)
         state = held_check(push["api"], priv, state)
         state = vtip_check(push["api"], priv, state)
+        state = press_check(push["api"], priv, state, datetime.now(KST))
     now = datetime.now(KST)
     cands = candidates(dash, site, now)
     sent = set(state.get("sent") or [])

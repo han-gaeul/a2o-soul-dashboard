@@ -3691,6 +3691,19 @@ if ("serviceWorker" in navigator) {
     setTimeout(() => checkLv(0), 2000);  // 오늘 방문으로 오른 경우
   }
 
+  // ---------- 📰 해외 매체가 소개한 A2O SOUL (응원 탭 현황, info.yml press_lists) PRESS_LIST_V1 ----------
+  {
+    const ps = data.info?.press_lists || [];
+    if (ps.length) {
+      $("pressTitle").textContent = `📰 ${tc("해외 매체가 소개한 A2O SOUL")}`;
+      $("pressList").replaceChildren(...ps.map((x) => Object.assign(ext(x.url,
+        el("span", { class: "pl-tx" }, el("span", { class: "pl-src" }, el("b", {}, x.outlet), el("span", { class: "muted small" }, x.date.replace(/-/g, "."))),
+          x.sum ? el("span", { class: "pl-sum" }, tc(x.sum)) : "", el("span", { class: "muted small" }, x.title)),
+        el("span", { class: "muted", "aria-hidden": "true" }, "↗")), { className: "pl-row" })));
+      $("pressSec").hidden = false;
+    } else $("pressSec").remove();
+  }
+
   // ---------- 📢 트래커 소식 (🆕 업데이트 탭, info.yml site_news) ----------
   {
     const news = (data.info?.site_news || []).filter((x) => x && x.title && x.date);
@@ -4713,7 +4726,7 @@ if ("serviceWorker" in navigator) {
 
   // 탭 안 작은 메뉴 (응원·영상) — 누른 묶음의 칸만 보여 줌 (세로로 너무 길어서). 마지막으로 본 묶음은 기기에 기억
   const SUBNAV = {
-    cheer: [["sg_todo", ["todoSec", "votesSec", "voteHowtoSec", "showSchedSec", "prerecSec"]], ["sg_now", ["chartsSec", "rulesSec"]], ["sg_stream", ["streamSec", "shopHome"]],
+    cheer: [["sg_todo", ["todoSec", "votesSec", "voteHowtoSec", "showSchedSec", "prerecSec"]], ["sg_now", ["chartsSec", "pressSec", "rulesSec"]], ["sg_stream", ["streamSec", "shopHome"]],
             ["sg_guide", ["howtoSec", "radioSec", "fanchantSec"]], ["sg_event", ["concertSec", "supportsSec", "collabSec"]]],
     videos: [["sg_mv", ["mvSec", "mvChartSec"]], ["sg_stage", ["episodesSec"]], ["sg_cam", ["fancamSec", "cmpSec"]],
              ["sg_social", ["reelsSec", "mediaPostsSec"]], ["sg_all", ["allVideosSec", "archiveSec"]]],
