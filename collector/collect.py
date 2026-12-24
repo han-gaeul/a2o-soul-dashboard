@@ -2232,7 +2232,7 @@ def collect(cfg, rescan=False):
                         if fresh:
                             old = [r for r in load_json("support_new.json", []) if r["id"] not in have and r["id"] not in {f["tweet_id"] for f in fresh}
                                    and not not_support(r.get("author"), r.get("text"))]
-                            save_json("support_new.json", ([{"id": f["tweet_id"], "author": f["author"], "text": (f.get("caption") or "")[:600],
+                            save_json("support_new.json", ([{"id": f["tweet_id"], "author": f["author"], "text": (f.get("caption") or "")[:1500],
                                                              "at": f.get("timestamp"), "url": f.get("permalink"), "img": (f.get("images") or [""])[0]} for f in fresh] + old)[:30])
                         priv = os.environ.get("VAPID_PRIVATE_KEY")
                         if fresh and priv:
@@ -2251,11 +2251,9 @@ def collect(cfg, rescan=False):
                 print(f"[생카·광고 찾기] 실패: {e}")
         # SUPPORT_ADD_V1 12/23: 새 글마다 종류·멤버·날짜·장소를 미리 채워 둠 → 초안 페이지에서 보고 바로 넣기 (글마다 한 번, 한 번에 6개까지)
         rows_ = load_json("support_new.json", [])
-        fill_ = [r_ for r_ in rows_ if "fields" not in r_][:6]
+        fill_ = [r_ for r_ in rows_ if "fields" not in r_ or r_.get("again") or (support_add.blank(r_["fields"]) and "try" not in r_)][:6]
         for r_ in fill_:
-            got_f = support_add.extract(r_.get("author"), r_.get("text"), r_.get("at"))
-            if got_f is not None:
-                r_["fields"] = got_f
+            support_add.fill(r_)
         if any("fields" in r_ for r_ in fill_):
             save_json("support_new.json", rows_)
         # 🎂 생카·광고(support.yml) 공지 글 사진 — 글마다 처음 한 번만 받아 둠 (support_img.json, 사진 없는 글도 [] 로 기록해 다시 안 읽음)
