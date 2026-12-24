@@ -7240,6 +7240,43 @@
    "방송",
    "럭키드로우"
   ],
+  "press_lists": [
+   {
+    "date": "2026-12-23",
+    "outlet": "Complex",
+    "sum": "올해의 K팝 30곡에 Dancing in the Dark 선정",
+    "title": "The 30 Best K-pop Songs of 2026",
+    "url": "https://www.complex.com/music/a/esperanza-rosenbaum/best-kpop-songs-2026"
+   },
+   {
+    "date": "2026-11-30",
+    "outlet": "Forbes",
+    "sum": "데뷔 앨범 첫 주 21만 6천 장 — 올해 데뷔한 K팝 신인 중 4위",
+    "title": "Meet A2O SOUL: Lee Soo Man's New Group Debuts With 216,000 Album Sales",
+    "url": "https://www.forbes.com/sites/jeffbenjamin/2026/11/30/a2o-soul-earn-first-major-album-sales-for-a2o-entertainment-with-superstar/"
+   },
+   {
+    "date": "2026-10-22",
+    "outlet": "Time Out Bangkok",
+    "sum": "A2O SOUL의 태국인 멤버 알루어 소개",
+    "title": "Thailand has two new K-pop stars, and they’re both 15",
+    "url": "https://www.timeout.com/bangkok/news/thailand-has-two-new-kpop-stars-102226"
+   },
+   {
+    "date": "2026-10-21",
+    "outlet": "Khaosod English",
+    "sum": "아역 배우 알루어의 A2O SOUL 데뷔",
+    "title": "Thai child actor ALURE begins a new chapter with K-pop boy group A2O SOUL",
+    "url": "https://khaosodenglish.com/life/entertainment/2026/10/21/thai-child-actor-alure-begins-a-new-chapter-with-k-pop-boy-group-a2o-soul"
+   },
+   {
+    "date": "2026-10-16",
+    "outlet": "Marie Claire",
+    "sum": "멤버 15명의 국적과 팀 이름, SUPERSTAR 소개",
+    "title": "A2O SOUL是誰？李秀滿打造15人新男團，多國籍成員一次看",
+    "url": "https://www.marieclaire.com.tw/entertainment/news/96562"
+   }
+  ],
   "records": [],
   "scheduled_tweets": [
    {
@@ -24522,6 +24559,17 @@
    "th": "A2O SOUL Cheer Up! โฆษณาฉลอง",
    "zh": "A2O SOUL Cheer Up! 庆祝广告"
   },
+  "A2O SOUL의 태국인 멤버 알루어 소개": {
+   "en": "Introducing ALURE, the Thai member of A2O SOUL",
+   "es": "Presenta a ALURE, el miembro tailandés de A2O SOUL",
+   "fil": "Pagpapakilala kay ALURE, ang Thai member ng A2O SOUL",
+   "id": "Mengenalkan ALURE, member A2O SOUL asal Thailand",
+   "ja": "A2O SOULのタイ人メンバーALUREを紹介",
+   "pt": "Apresenta ALURE, o membro tailandês do A2O SOUL",
+   "th": "แนะนำ ALURE เมมเบอร์ไทยของ A2O SOUL",
+   "vi": "Giới thiệu ALURE, thành viên người Thái của A2O SOUL",
+   "zh": "介绍 A2O SOUL 的泰国成员 ALURE"
+  },
   "A2O엔터테인먼트 아티스트 페이지": {
    "en": "A2O Entertainment artist page",
    "es": "Página de artista de A2O Entertainment",
@@ -26489,6 +26537,17 @@
    "th": "อัลบั้มเดบิวต์ 'SUPERSTAR' คือบทแรกของเรื่องราวนี้ และวงเรียกดนตรีของตัวเองว่า 'NEW SYNTHWAVE'",
    "zh": "出道专辑《SUPERSTAR》是这个故事的第一章。他们把自己的音乐称为“NEW SYNTHWAVE”。"
   },
+  "데뷔 앨범 첫 주 21만 6천 장 — 올해 데뷔한 K팝 신인 중 4위": {
+   "en": "Debut album sold 216,000 copies in week one, 4th among 2026 K-pop rookie debuts",
+   "es": "216.000 copias del álbum debut en la primera semana, 4.º entre los debuts de K-pop de 2026",
+   "fil": "216,000 kopya ng debut album sa unang linggo, ika-4 sa mga K-pop rookie ng 2026",
+   "id": "Album debut terjual 216.000 kopi di minggu pertama, ke-4 di antara rookie K-pop 2026",
+   "ja": "デビューアルバム初週21万6千枚、今年デビューのK-POP新人で4位",
+   "pt": "Álbum de estreia vendeu 216 mil cópias na primeira semana, 4º entre as estreias do K-pop em 2026",
+   "th": "อัลบั้มเดบิวต์ขายได้ 216,000 ชุดในสัปดาห์แรก อันดับ 4 ของศิลปินหน้าใหม่ K-pop ปี 2026",
+   "vi": "Album debut bán 216.000 bản tuần đầu, hạng 4 trong các tân binh K-pop 2026",
+   "zh": "出道专辑首周销量 21.6 万张，位列今年 K-pop 新人第 4"
+  },
   "데뷔곡 'SUPERSTAR' 뮤직비디오로 시작": {
    "en": "Start with the debut song 'SUPERSTAR' MV",
    "es": "Empieza con el MV del debut 'SUPERSTAR'",
@@ -27082,6 +27141,17 @@
    "pt": "Posições de Melon, Genie, Bugs e FLO registradas a cada hora, parada semanal da Circle, rádio checada automaticamente, fotos oficiais por membro",
    "th": "บันทึกอันดับ Melon, Genie, Bugs, FLO ทุกชั่วโมง, ชาร์ตรายสัปดาห์ Circle, เช็กการเปิดเพลงในวิทยุอัตโนมัติ, ดูรูปทางการแยกตามเมมเบอร์",
    "zh": "每小时自动记录Melon、Genie、Bugs、FLO排名，Circle周榜，自动确认电台播放，官方照片按成员看"
+  },
+  "멤버 15명의 국적과 팀 이름, SUPERSTAR 소개": {
+   "en": "Meet the 15 members, the group name and SUPERSTAR",
+   "es": "Los 15 miembros, el nombre del grupo y SUPERSTAR",
+   "fil": "Ang 15 members, pangalan ng grupo at SUPERSTAR",
+   "id": "Mengenal 15 member, nama grup, dan SUPERSTAR",
+   "ja": "メンバー15人の国籍、グループ名、SUPERSTARを紹介",
+   "pt": "Os 15 membros, o nome do grupo e SUPERSTAR",
+   "th": "แนะนำสมาชิก 15 คน ชื่อวง และเพลง SUPERSTAR",
+   "vi": "Giới thiệu 15 thành viên, tên nhóm và SUPERSTAR",
+   "zh": "介绍 15 位成员的国籍、团名和 SUPERSTAR"
   },
   "멤버 맞히기 퀴즈로 얼굴 익히기": {
    "en": "Learn their faces with the guess-the-member quiz",
@@ -28966,6 +29036,17 @@
    "th": "ดู 'คำที่ใช้บ่อย' ด้านล่าง มีคำอย่างแฟนแคม พรีเรคคอร์ด สตรีม",
    "zh": "下方「常用词」里整理了直拍、预录、打榜等词。"
   },
+  "아역 배우 알루어의 A2O SOUL 데뷔": {
+   "en": "Former child actor ALURE debuts with A2O SOUL",
+   "es": "El ex actor infantil ALURE debuta con A2O SOUL",
+   "fil": "Debut ng dating child actor na si ALURE sa A2O SOUL",
+   "id": "Mantan aktor cilik ALURE debut bersama A2O SOUL",
+   "ja": "子役出身のALUREがA2O SOULでデビュー",
+   "pt": "O ex-ator mirim ALURE estreia com o A2O SOUL",
+   "th": "ALURE อดีตนักแสดงเด็ก เดบิวต์กับ A2O SOUL",
+   "vi": "Cựu diễn viên nhí ALURE ra mắt cùng A2O SOUL",
+   "zh": "童星出身的 ALURE 以 A2O SOUL 成员出道"
+  },
   "아이돌챔프": {
    "en": "IDOLCHAMP",
    "es": "IDOLCHAMP",
@@ -29518,6 +29599,17 @@
    "pt": "ALLMD",
    "th": "ALLMD",
    "zh": "ALLMD"
+  },
+  "올해의 K팝 30곡에 Dancing in the Dark 선정": {
+   "en": "Dancing in the Dark named one of the 30 best K-pop songs of the year",
+   "es": "Dancing in the Dark, entre las 30 mejores canciones de K-pop del año",
+   "fil": "Kasama ang Dancing in the Dark sa 30 best K-pop songs ng taon",
+   "id": "Dancing in the Dark masuk 30 lagu K-pop terbaik tahun ini",
+   "ja": "今年のK-POP 30曲に「Dancing in the Dark」が選出",
+   "pt": "Dancing in the Dark entre as 30 melhores músicas de K-pop do ano",
+   "th": "Dancing in the Dark ติด 30 เพลง K-pop ที่ดีที่สุดแห่งปี",
+   "vi": "Dancing in the Dark lọt top 30 bài K-pop hay nhất năm",
+   "zh": "Dancing in the Dark 入选年度 30 首最佳 K-pop 歌曲"
   },
   "운동·산책": {
    "en": "Workout / walk",
@@ -32292,6 +32384,17 @@
    "pt": "Adora frutos do mar",
    "th": "ชอบอาหารทะเล",
    "zh": "喜欢海鲜"
+  },
+  "해외 매체가 소개한 A2O SOUL": {
+   "en": "A2O SOUL in the international press",
+   "es": "A2O SOUL en la prensa internacional",
+   "fil": "A2O SOUL sa international press",
+   "id": "A2O SOUL di media internasional",
+   "ja": "海外メディアが紹介したA2O SOUL",
+   "pt": "A2O SOUL na imprensa internacional",
+   "th": "A2O SOUL ในสื่อต่างประเทศ",
+   "vi": "A2O SOUL trên báo chí quốc tế",
+   "zh": "海外媒体介绍的 A2O SOUL"
   },
   "해외 스밍": {
    "en": "Global streaming",
