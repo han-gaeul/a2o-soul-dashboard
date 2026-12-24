@@ -2520,6 +2520,13 @@
    "permalink": "https://x.com/A2O_SOUL/status/2135993886447428064",
    "timestamp": "2026-12-24T07:00:02.000Z"
   },
+  "x:2135996395329097883": {
+   "caption": "[#MEMBERSHIP] \n'Dancing in the Dark' Performance Video SPECIAL BEHIND\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/contents/6b2cbfcada697e4d841c9762\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark",
+   "excerpt": "[#MEMBERSHIP] \n'Dancing in the Dark' Performance Video SPECIAL BEHIND\n\n🔗 https://artist.mnetplus.world/main/stg/a2osoul/contents/6b2cbfcada6",
+   "items": [],
+   "permalink": "https://x.com/A2O_SOUL/status/2135996395329097883",
+   "timestamp": "2026-12-24T07:10:00.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -6680,7 +6687,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2135993886447428064"
+   "since_id": "2135996395329097883"
   }
  },
  "x_fans": {
@@ -6694,7 +6701,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-24T16:00+09:00",
+  "at": "2026-12-24T16:10+09:00",
   "slow_at": "2026-12-24T15:50+09:00",
   "usage_at": "2026-12-24T13:30+09:00"
  },
@@ -6876,7 +6883,7 @@
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-24T15:01+09:00",
+  "at": "2026-12-24T16:10+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
