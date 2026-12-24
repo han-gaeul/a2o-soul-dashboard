@@ -51,6 +51,14 @@ supports:
     country: CN
   - kind: 광고
     member: ZAI
+    title: "자이 생일 광고 · 명동 메가비전 대형 전광판 (06:00~24:00 · 20초 하루 100회)"
+    start: 2027-01-06
+    end: 2027-01-06
+    place: 서울 중구 남대문로 74 메가커피 건물 (롯데백화점 본점 맞은편)
+    host: "Wxdddd (샤오홍슈)"
+    image: img/sup/zai-myeongdong.webp   # 샤오홍슈 글 (운영자가 캡처로 제보)
+  - kind: 광고
+    member: ZAI
     title: "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)"
     start: 2026-12-31
     end: 2027-01-06
