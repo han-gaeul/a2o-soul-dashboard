@@ -6,6 +6,12 @@
 	<string>ko</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>커뮤니티 글과 포토카드 제보에 넣을 사진을 찍을 때 카메라를 사용해요.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>커뮤니티 글과 포토카드 제보에 넣을 사진을 고를 때 사용해요.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>공유 카드 이미지를 사진 앱에 저장할 때 사용해요.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
