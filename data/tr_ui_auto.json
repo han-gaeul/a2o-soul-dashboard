@@ -1636,5 +1636,14 @@
 "id": "Kualitas video 480p atau lebih tinggi",
 "th": "คุณภาพวิดีโอ 480p ขึ้นไป",
 "pt": "Qualidade de vídeo 480p ou superior"
+},
+"위디엔 앱 시작 화면 축하 메시": {
+"en": "Congratulations message on the Weverse app start screen",
+"ja": "Weverseアプリ起動画面のお祝いメッセージ",
+"zh": "Weverse应用启动页庆祝留言",
+"es": "Mensaje de felicitación en la pantalla de inicio de la app Weverse",
+"id": "Pesan ucapan di layar awal aplikasi Weverse",
+"th": "ข้อความแสดงความยินดีบนหน้าจอเริ่มต้นของแอป Weverse",
+"pt": "Mensagem de parabéns na tela inicial do app Weverse"
 }
 }
