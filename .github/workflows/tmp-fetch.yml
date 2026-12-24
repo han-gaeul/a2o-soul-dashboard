@@ -1,0 +1,11 @@
+name: tmp-fetch
+on: { push: { branches: [tmp-fetch-tweets-1224] } }
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for id in 2133875132166774871 2131775335910035462 2131237544662876257; do
+            echo "=== $id"
+            curl -s -m 20 "https://cdn.syndication.twimg.com/tweet-result?id=$id&token=4" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('user',{}).get('screen_name'),d.get('created_at'));print(d.get('text'));print([m.get('media_url_https') for m in d.get('mediaDetails',[])])" || echo fail
+          done
