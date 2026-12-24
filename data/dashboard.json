@@ -23536,6 +23536,17 @@
    "url": "https://x.com/Sunnykivi/status/2135592244648546455"
   },
   {
+   "end": "2027-01-31",
+   "host": "@MubeatOfficial (뮤빗)",
+   "images": [],
+   "kind": "광고",
+   "member": "SEOHA",
+   "place": "강남역 디지털 포스터",
+   "start": "2027-01-01",
+   "title": "서하 생일 광고 · 강남역 디지털 포스터 (뮤빗 '[1월] 지하철 광고 투표' 3위 보상)",
+   "url": "https://info.mubeat.tv/board/623/"
+  },
+  {
    "country": "CN",
    "end": "2027-01-01",
    "host": "@starlitseohavn",
@@ -25298,6 +25309,15 @@
    "pt": "Apoio ao GAKU no Gayo Daejeon · banners em postes no KINTEX (70 faces)",
    "th": "ซัพพอร์ต GAKU งาน Gayo Daejeon · แบนเนอร์เสาไฟที่ KINTEX (70 ด้าน)",
    "zh": "GAKU 歌谣大战应援 · KINTEX路灯道旗 (70面)"
+  },
+  "강남역 디지털 포스터": {
+   "en": "Gangnam Station digital poster",
+   "es": "Póster digital de la estación Gangnam",
+   "id": "Poster digital Stasiun Gangnam",
+   "ja": "江南駅 デジタルポスター",
+   "pt": "Pôster digital da estação Gangnam",
+   "th": "โปสเตอร์ดิจิทัลสถานีคังนัม",
+   "zh": "江南站数字海报"
   },
   "같은 MV만 연속으로 반복하지 않기. 무대·직캠을 섞으면 좋아요": {
    "en": "Don't loop the same MV. Mix in stages and fancams",
@@ -28047,6 +28067,15 @@
    "pt": "Anúncio de aniversário do SEOHA · banners em postes perto do local da MBC (60 faces)",
    "th": "โฆษณาวันเกิด SEOHA · แบนเนอร์เสาไฟรอบสถานที่จัดงาน MBC (60 ด้าน)",
    "zh": "SEOHA 生日广告 · MBC场外路灯道旗 (60面)"
+  },
+  "서하 생일 광고 · 강남역 디지털 포스터 (뮤빗 '[1월] 지하철 광고 투표' 3위 보상)": {
+   "en": "SEOHA birthday ad · Gangnam Station digital poster (Mubeat '[January] Subway Ad Vote' 3rd-place reward)",
+   "es": "Anuncio de cumpleaños de SEOHA · póster digital de la estación Gangnam (premio al 3.er puesto de la 'Votación de anuncio en el metro [enero]' de Mubeat)",
+   "id": "Iklan ulang tahun SEOHA · poster digital Stasiun Gangnam (hadiah peringkat 3 'Voting Iklan Subway [Januari]' Mubeat)",
+   "ja": "SEOHA お誕生日広告 · 江南駅 デジタルポスター (Mubeat「[1月] 地下鉄広告投票」3位特典)",
+   "pt": "Anúncio de aniversário do SEOHA · pôster digital da estação Gangnam (prêmio do 3º lugar na 'Votação de anúncio no metrô [janeiro]' do Mubeat)",
+   "th": "โฆษณาวันเกิด SEOHA · โปสเตอร์ดิจิทัลสถานีคังนัม (รางวัลอันดับ 3 โหวต '[มกราคม] โฆษณารถไฟใต้ดิน' ของ Mubeat)",
+   "zh": "SEOHA 生日广告 · 江南站数字海报 (Mubeat「[1月] 地铁广告投票」第3名奖励)"
   },
   "서하 생일 광고 · 명동 MEGA 전광판 (06:00~24:00, 20초 · 하루 100회 이상)": {
    "en": "SEOHA birthday ad · Myeongdong MEGA electric board (06:00~24:00, 20 sec · 100+ times a day)",
