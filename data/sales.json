@@ -60,6 +60,23 @@
     }
    ],
    "v": 3
+  },
+  "2026-51": {
+   "rank": 8,
+   "sales": 10833,
+   "versions": [
+    {
+     "name": "SUPERSTAR (Nemo)",
+     "rank": 34,
+     "sales": 1992
+    },
+    {
+     "name": "SUPERSTAR",
+     "rank": 8,
+     "sales": 8841
+    }
+   ],
+   "v": 3
   }
  },
  "hanteo": {
@@ -75,7 +92,7 @@
   "total": 216202,
   "post": "https://x.com/koreansales_twt"
  },
- "checked": "2026-12-24T05:34+09:00",
+ "checked": "2026-12-24T11:41+09:00",
  "hanteo_chart": {
   "ranks": {
    "daily": {
@@ -253,6 +270,11 @@
      "at": "2026-12-23T11:21+09:00",
      "rank": 24,
      "sales": 105
+    },
+    {
+     "at": "2026-12-24T11:41+09:00",
+     "rank": 31,
+     "sales": 162
     }
    ],
    "weekly": [
