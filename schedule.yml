@@ -27,7 +27,7 @@ events:
   # 해외 팬 스밍 (A2OSOULSTATION 제공) — 팬 주최(credit)라 알림·트윗 없음, 일정에만 (다른 팬덤과 함께하는 건 아래 collabs:로)
   - { date: 2026-12-21, time: "20:00", type: 행사, title: "SUPERSTAR 단체 스밍 (~23:00) · 목표 1,000만 뷰 #SuperstarRoadTo10M", short: 스밍, url: "https://youtu.be/D8CYC5P6Z8Y", credit: "@a2osoulstation" }
   - { date: 2026-12-22, time: "20:00", type: 행사, title: "SUPERSTAR 단체 스밍 (~23:00) · 목표 1,000만 뷰 #SuperstarRoadTo10M", short: 스밍, url: "https://youtu.be/D8CYC5P6Z8Y", credit: "@a2osoulstation" }
-  - { date: 2026-12-24, time: "20:00", type: 행사, title: "SUPERSTAR 단체 스밍 (~23:00) · 목표 1,000만 뷰 #SuperstarRoadTo10M", short: 스밍, url: "https://youtu.be/D8CYC5P6Z8Y", credit: "@a2osoulstation" }
+  - { date: 2026-12-24, time: "20:00", type: 행사, title: "크리스마스이브 MV 단체 스밍 (~23:00) · Dancing in the Dark + SUPERSTAR", short: 스밍, url: "https://x.com/a2osoulstation/status/2135935291894747467", credit: "@a2osoulstation" }
   - { date: 2026-12-20, time: "23:00", type: 행사, title: "디어워즈 결선 단체 투표 1차 (키윙 · 베스트 라이징 스타)", short: 투표, credit: "@a2osoulstation" }
   - { date: 2026-12-21, time: "23:00", type: 행사, title: "디어워즈 결선 단체 투표 2차 (키윙 · 베스트 라이징 스타)", short: 투표, credit: "@a2osoulstation" }
   - { date: 2026-12-22, time: "15:00", type: 행사, title: "디어워즈 결선 단체 투표 마지막 (키윙 · 16:00 마감)", short: 투표, credit: "@a2osoulstation" }
