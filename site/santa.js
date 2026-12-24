@@ -30,6 +30,8 @@
     hold: ["이미지를 길게 눌러도 저장돼요","You can also press and hold the image to save it","画像を長押ししても保存できます","长按图片也可以保存","También puedes mantener pulsada la imagen para guardarla","Tekan lama gambar untuk menyimpan","กดค้างที่รูปเพื่อบันทึกได้","Você também pode segurar a imagem para salvar","Pindutin nang matagal ang larawan para i-save","Nhấn giữ ảnh để lưu"],
     save: ["이미지 저장","Save image","画像を保存","保存图片","Guardar imagen","Simpan gambar","บันทึกรูป","Salvar imagem","I-save ang larawan","Lưu ảnh"],
     x: ["X에 올리기","Post on X","Xに投稿","发到 X","Publicar en X","Bagikan ke X","โพสต์ลง X","Postar no X","I-post sa X","Đăng lên X"],
+    upd: ["저장할 때 앱이 꺼지면 TestFlight에서 앱을 업데이트해 주세요","If the app closes when you save, please update it in TestFlight","保存時にアプリが落ちる場合は、TestFlightでアプリを更新してください","如果保存时 App 闪退，请在 TestFlight 中更新 App","Si la app se cierra al guardar, actualízala en TestFlight","Jika aplikasi tertutup saat menyimpan, perbarui di TestFlight","ถ้าแอปปิดตอนบันทึก กรุณาอัปเดตแอปใน TestFlight","Se o app fechar ao salvar, atualize-o no TestFlight","Kung magsara ang app kapag nagse-save, i-update ito sa TestFlight","Nếu ứng dụng bị đóng khi lưu, hãy cập nhật trong TestFlight"],
+    xhint: ["공유 창에서 X를 골라 주세요. 글은 복사해 뒀으니 비어 있으면 붙여넣기!","Pick X in the share menu. The text is copied, so paste it if it's missing!","共有メニューでXを選んでください。文章はコピー済みなので、入っていなければ貼り付けてください！","请在分享菜单中选择 X。文字已复制，如果没有显示请粘贴！","Elige X en el menú para compartir. El texto está copiado: pégalo si no aparece.","Pilih X di menu berbagi. Teks sudah disalin, tempel kalau belum muncul!","เลือก X ในเมนูแชร์ คัดลอกข้อความไว้แล้ว ถ้าไม่ขึ้นให้วางได้เลย!","Escolha o X no menu de compartilhar. O texto já foi copiado: cole se não aparecer!","Piliin ang X sa share menu. Nakopya na ang text, i-paste kung wala!","Chọn X trong menu chia sẻ. Nội dung đã được sao chép, hãy dán nếu chưa có!"],
     copy: ["링크 복사","Copy link","リンクをコピー","复制链接","Copiar enlace","Salin tautan","คัดลอกลิงก์","Copiar link","Kopyahin ang link","Sao chép liên kết"],
     copied: ["링크를 복사했어요","Link copied","リンクをコピーしました","链接已复制","Enlace copiado","Tautan disalin","คัดลอกลิงก์แล้ว","Link copiado","Nakopya ang link","Đã sao chép liên kết"],
     text: ["올해 내 산타는 {m}! 선물은 {g}","My Santa this year is {m}! My gift: {g}","今年の私のサンタは{m}！プレゼントは{g}","今年我的圣诞老人是 {m}！礼物是 {g}","¡Mi Santa este año es {m}! Mi regalo: {g}","Santa-ku tahun ini {m}! Hadiahku: {g}","ซานต้าของฉันปีนี้คือ {m}! ของขวัญ: {g}","Meu Papai Noel este ano é {m}! Presente: {g}","Ang Santa ko ngayong taon ay si {m}! Regalo ko: {g}","Santa năm nay của tôi là {m}! Quà: {g}"],
@@ -354,11 +356,19 @@
       .then((q) => (q.ok ? q.json() : {})).then((j) => j.url || URL_).catch(() => URL_));
     const save = async () => {
       ev("act:share.santa");
-      if (PHONE && navigator.canShare && navigator.canShare({ files })) { try { await navigator.share({ files, text: `${txt} ${t("you")}\n${URL_}` }); return; } catch (e) { if (e.name === "AbortError") return; } }
+      if (PHONE && navigator.canShare && navigator.canShare({ files })) { try { await navigator.share({ files }); return; } catch (e) { if (e.name === "AbortError") return; } }
       files.forEach((q, i) => setTimeout(() => el("a", { href: URL.createObjectURL(q), download: q.name }).click(), i * 400));
     };
     const tweet = async () => {
-      ev("act:share.santa_x"); const w = window.open("", "_blank");  // 누른 순간 창부터 (팝업 차단 피하기)
+      ev("act:share.santa_x");
+      // SANTA_SHARE_V1 (12/24): 휴대폰은 공유 창에서 X를 고르면 사진이 같이 올라감 (X 글쓰기 링크엔 사진을 못 붙임). 글이 빠지는 경우를 위해 복사도 해 둠
+      if (PHONE && navigator.canShare && navigator.canShare({ files })) {
+        const body = `${txt}\n${t("you")}\n\n#A2OSOUL #A2O_SOUL #에이투오소울 #에투소\n${URL_}`;
+        try { navigator.clipboard.writeText(body).catch(() => {}); } catch (_) { /* 복사 안 되면 넘어감 */ }
+        msg.textContent = t("xhint");
+        try { await navigator.share({ files, text: body }); return; } catch (e) { if (e.name === "AbortError") return; }
+      }
+      const w = window.open("", "_blank");  // 누른 순간 창부터 (팝업 차단 피하기)
       const go = "https://x.com/intent/tweet?text=" + encodeURIComponent(`${txt}\n${t("you")}\n\n#A2OSOUL #A2O_SOUL #에이투오소울 #에투소`) + "&url=" + encodeURIComponent(await link());
       if (w) w.location.href = go; else location.href = go;
     };
@@ -368,7 +378,7 @@
     show(el("img", { class: "cardimg", src: URL.createObjectURL(blob), width: "1080", height: "1350", alt: `${r.n ? t("of", { n: r.n }) : t("my")}: ${mname(m)}. ${rowsT}` }),
       OPEN() ? el("div", { class: "again" }, el("button", { type: "button", class: "sec", onclick: again }, t("again")), el("p", { class: "tip" }, t(seen.length >= M.length ? "all" : "seen", { k: seen.length, a: M.length }))) : null,
       el("h2", { class: "chat-h" }, pick(SHIP.t.h)), el("img", { class: "cardimg", src: URL.createObjectURL(blob2), width: String(c2.width), height: String(c2.height), alt: pick(SHIP.t.ttl) }),
-      PHONE ? el("p", { class: "tip" }, t("hold")) : el("p", { class: "tip" }),
+      PHONE ? el("p", { class: "tip" }, t(NATIVE && /iPhone|iPad/.test(UA) ? "upd" : "hold")) : el("p", { class: "tip" }),
       el("div", { class: "act" }, el("button", { type: "button", class: "pri", style: "margin:0", onclick: tweet }, t("x")), el("button", { type: "button", class: "sec", onclick: save }, t("save")), el("button", { type: "button", class: "ghost", onclick: copy }, t("copy"))), msg,
       !OPEN() || today >= "2026-12-25" ? el("p", { class: "tip" }, t(OPEN() ? "last" : "end")) : null,
       appOk ? el("div", { class: "appbox" }, el("img", { src: "icons/icon-192.png", alt: "" }), el("div", {}, t("app")), el("a", { class: "btn", href: "app", onclick: () => ev("act:santa.app") }, t("get"))) : null,
