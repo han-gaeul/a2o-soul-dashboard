@@ -51,6 +51,20 @@ for _l, (_t, _b) in {"ko": ["🍱 오늘 뭐 먹지찬?", "점심 고민될 땐 
 
 # 잘못 보낸 '새 영상' 알림 사과 (2026-12-10 팬 편집 영상 — 채널 이름 ENA 오인식) — 새 영상 알림 구독자에게 한 번만
 APOLOGY_UNTIL = "2026-12-10T03:00:00+09:00"
+# SANTA_V1 (12/24): 산타 놀이 알림 — 한 번만 (운영자 요청)
+SANTA_FROM, SANTA_UNTIL = "2026-12-24T19:08:00+09:00", "2026-12-24T23:30:00+09:00"
+SANTA = {
+    "ko": ("🎅 오늘 밤 내 산타는 누구?", "A2O SOUL 산타가 선물 들고 기다려요. 최애가 올 때까지 다시 불러도 돼요 (내일까지)"),
+    "en": ("🎅 Who's your Santa tonight?", "An A2O SOUL Santa has a gift for you. Call again until your bias shows up (ends Dec 25, KST)"),
+    "ja": ("🎅 今夜の私のサンタは誰？", "A2O SOULのサンタがプレゼントを持って待っています。推しが来るまで何度でも呼べます（25日まで）"),
+    "zh": ("🎅 今晚你的圣诞老人是谁？", "A2O SOUL 圣诞老人带着礼物在等你，可以一直叫到本命出现（到 25 日为止）"),
+    "es": ("🎅 ¿Quién es tu Santa esta noche?", "Un Santa de A2O SOUL te espera con un regalo. Llama hasta que venga tu bias (hasta el 25, KST)"),
+    "id": ("🎅 Siapa Santa-mu malam ini?", "Santa A2O SOUL menunggu dengan hadiah. Panggil terus sampai bias-mu datang (sampai 25 Des, KST)"),
+    "th": ("🎅 คืนนี้ใครเป็นซานต้าของคุณ?", "ซานต้า A2O SOUL รออยู่พร้อมของขวัญ เรียกได้เรื่อย ๆ จนกว่าเมนจะมา (ถึง 25 ธ.ค.)"),
+    "pt": ("🎅 Quem é o seu Papai Noel hoje?", "Um Papai Noel do A2O SOUL espera com um presente. Chame até vir o seu bias (até 25/12, KST)"),
+    "fil": ("🎅 Sino ang Santa mo ngayong gabi?", "May regalo ang A2O SOUL Santa para sa iyo. Tumawag hanggang dumating ang bias mo (hanggang Dis 25, KST)"),
+    "vi": ("🎅 Tối nay Santa của bạn là ai?", "Santa A2O SOUL đang chờ với món quà. Gọi đến khi bias của bạn xuất hiện (đến 25/12, giờ Hàn)"),
+}
 APOLOGY = {
     "ko": ("🙏 알림 정정", "방금 보내 드린 '새 영상' 알림은 공식 영상이 아니었습니다. 잘못 보내 드려 죄송합니다."),
     "en": ("🙏 Correction", "The 'New video' alert we just sent was not an official video. Sorry for the mistake."),
@@ -358,6 +372,8 @@ def candidates(dash, site, now):
                         {"kind": ikind, "title": re.sub(r"\s*-\s*(EP|Single)$", "", ititle, flags=re.I), "day": day, "pos": cur["pos"],
                          "up": (prev["pos"] - cur["pos"]) if prev else None, "reason": reason, "cc": cur.get("cc") or {}, "no1": no1,
                          "card": card, "url": site + "#cheer", "auto": True, "draft_only": True}))
+    if datetime.fromisoformat(SANTA_FROM) <= now < datetime.fromisoformat(SANTA_UNTIL):
+        out.append(("santa|2026-12-24", "notice", "santa", {"url": site + "santa.html", "no_draft": True}))
     if now < datetime.fromisoformat(APOLOGY_UNTIL):
         out.append(("sorry|video|2026-12-10", "video", "apology", {"url": site, "no_draft": True}))
     # Spotify 곡별 하루 재생 — 크게 오른 날만 (합계 +10%·곡 최고 기록·누적 500만 단위 돌파), 카드 이미지가 만들어진 뒤에 (12/10 수집분부터)
@@ -640,6 +656,9 @@ def compose(kind, data, lang, group=None):
         return m["birthday"].format(name=name), m["birthday_body"].format(name=name), data["url"]
     if kind == "lunch":
         return m["lunch"], m["lunch_body"], data["url"]
+    if kind == "santa":
+        t, b = SANTA.get(lang) or SANTA["en"]
+        return t, b, data["url"]
     if kind == "apology":
         t, b = APOLOGY.get(lang) or APOLOGY["en"]
         return t, b, data["url"]
