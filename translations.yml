@@ -4608,6 +4608,22 @@
   id: "Stasiun Hongik Univ., lorong transfer AREX, layar 1"
   th: "สถานีฮงอิก ทางเชื่อม AREX จอ 1"
   pt: "Estação Hongik Univ., passagem AREX, tela 1"
+"서하 생일 광고 · 강남역 디지털 포스터 (뮤빗 '[1월] 지하철 광고 투표' 3위 보상)":
+  en: "SEOHA birthday ad · Gangnam Station digital poster (Mubeat '[January] Subway Ad Vote' 3rd-place reward)"
+  ja: "SEOHA お誕生日広告 · 江南駅 デジタルポスター (Mubeat「[1月] 地下鉄広告投票」3位特典)"
+  zh: "SEOHA 生日广告 · 江南站数字海报 (Mubeat「[1月] 地铁广告投票」第3名奖励)"
+  es: "Anuncio de cumpleaños de SEOHA · póster digital de la estación Gangnam (premio al 3.er puesto de la 'Votación de anuncio en el metro [enero]' de Mubeat)"
+  id: "Iklan ulang tahun SEOHA · poster digital Stasiun Gangnam (hadiah peringkat 3 'Voting Iklan Subway [Januari]' Mubeat)"
+  th: "โฆษณาวันเกิด SEOHA · โปสเตอร์ดิจิทัลสถานีคังนัม (รางวัลอันดับ 3 โหวต '[มกราคม] โฆษณารถไฟใต้ดิน' ของ Mubeat)"
+  pt: "Anúncio de aniversário do SEOHA · pôster digital da estação Gangnam (prêmio do 3º lugar na 'Votação de anúncio no metrô [janeiro]' do Mubeat)"
+"강남역 디지털 포스터":
+  en: "Gangnam Station digital poster"
+  ja: "江南駅 デジタルポスター"
+  zh: "江南站数字海报"
+  es: "Póster digital de la estación Gangnam"
+  id: "Poster digital Stasiun Gangnam"
+  th: "โปสเตอร์ดิจิทัลสถานีคังนัม"
+  pt: "Pôster digital da estação Gangnam"
 "MBC 공연장 외부 거리 (공지 글의 보라색·노란색 선 구간)":
   en: "Streets outside the MBC venue (purple & yellow lines in the notice)"
   ja: "MBC会場の外の通り (告知の紫・黄色の線の区間)"
