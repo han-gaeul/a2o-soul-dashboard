@@ -136,9 +136,32 @@
   const RR = (a, b, w, h, r) => `M${a + r},${b}H${a + w - r}Q${a + w},${b} ${a + w},${b + r}V${b + h - r}Q${a + w},${b + h} ${a + w - r},${b + h}H${a + r}Q${a},${b + h} ${a},${b + h - r}V${b + r}Q${a},${b} ${a + r},${b}Z`;
   const HEART = (cx, cy, s) => `M${cx},${cy + 9 * s}C${cx - 16 * s},${cy - 2 * s} ${cx - 8 * s},${cy - 13 * s} ${cx},${cy - 5 * s}C${cx + 8 * s},${cy - 13 * s} ${cx + 16 * s},${cy - 2 * s} ${cx},${cy + 9 * s}Z`;
   const STAR = (cx, cy, r) => "M" + Array.from({ length: 10 }, (_, i) => { const q = i % 2 ? r * 0.5 : r, g = i * Math.PI / 5; return `${cx + Math.sin(g) * q},${cy - Math.cos(g) * q}`; }).join("L") + "Z";
+  // SVG 경로 글자를 직접 점으로 풀기 (브라우저 getPointAtLength가 느려서) — 쓰는 명령: M L H V Q T C A a Z
+  const flatC = new Map();
+  const flat = (d) => {
+    let o = flatC.get(d); if (o) return o; o = []; let cx = 0, cy = 0, sx = 0, sy = 0, qx = 0, qy = 0, first = true;
+    const line = (X, Y) => { o.push([X, Y]); cx = X; cy = Y; }, curve = (f, l) => { const n = Math.max(4, Math.min(40, Math.ceil(l / 9))); for (let i = 1; i <= n; i++) o.push(f(i / n)); [cx, cy] = o[o.length - 1]; };
+    const arc = (rx, ry, big, sw, X, Y) => {
+      const dx = (cx - X) / 2, dy = (cy - Y) / 2, l = dx * dx / (rx * rx) + dy * dy / (ry * ry); if (l > 1) { rx *= Math.sqrt(l); ry *= Math.sqrt(l); }
+      const q = Math.sqrt(Math.max(0, (rx * rx * ry * ry - rx * rx * dy * dy - ry * ry * dx * dx) / (rx * rx * dy * dy + ry * ry * dx * dx))) * (big === sw ? -1 : 1), ux = q * rx * dy / ry, uy = -q * ry * dx / rx, mx = ux + (cx + X) / 2, my = uy + (cy + Y) / 2;
+      const t0 = Math.atan2((dy - uy) / ry, (dx - ux) / rx); let dt = Math.atan2((-dy - uy) / ry, (-dx - ux) / rx) - t0; if (sw && dt <= 0) dt += Math.PI * 2; if (!sw && dt >= 0) dt -= Math.PI * 2;
+      curve((k) => [mx + rx * Math.cos(t0 + dt * k), my + ry * Math.sin(t0 + dt * k)], Math.abs(dt) * (rx + ry) / 2);
+    };
+    for (const [, c, args] of d.matchAll(/([MLHVQTCAaZz])([^MLHVQTCAaZz]*)/g)) {
+      const v = (args.match(/-?[\d.]+(?:e-?\d+)?/g) || []).map(Number);
+      if (c === "M" || c === "L") for (let i = 0; i < v.length; i += 2) { line(v[i], v[i + 1]); if (c === "M" && first) { sx = cx; sy = cy; first = false; } }
+      else if (c === "H") v.forEach((X) => line(X, cy)); else if (c === "V") v.forEach((Y) => line(cx, Y));
+      else if (c === "Q" || c === "T") { const st = c === "Q" ? 4 : 2; for (let i = 0; i < v.length; i += st) { const x0 = cx, y0 = cy, [X, Y] = v.slice(i + st - 2, i + st); if (c === "Q") { qx = v[i]; qy = v[i + 1]; } else { qx = 2 * cx - qx; qy = 2 * cy - qy; } const ax = qx, ay = qy; curve((k) => [(1 - k) ** 2 * x0 + 2 * k * (1 - k) * ax + k * k * X, (1 - k) ** 2 * y0 + 2 * k * (1 - k) * ay + k * k * Y], Math.hypot(ax - x0, ay - y0) + Math.hypot(X - ax, Y - ay)); } }
+      else if (c === "C") for (let i = 0; i < v.length; i += 6) { const x0 = cx, y0 = cy, [a1, b1, a2, b2, X, Y] = v.slice(i, i + 6); curve((k) => { const m = 1 - k; return [m ** 3 * x0 + 3 * m * m * k * a1 + 3 * m * k * k * a2 + k ** 3 * X, m ** 3 * y0 + 3 * m * m * k * b1 + 3 * m * k * k * b2 + k ** 3 * Y]; }, Math.hypot(a1 - x0, b1 - y0) + Math.hypot(a2 - a1, b2 - b1) + Math.hypot(X - a2, Y - b2)); }
+      else if (c === "A" || c === "a") for (let i = 0; i < v.length; i += 7) arc(v[i], v[i + 1], v[i + 3], v[i + 4], v[i + 5] + (c === "a" ? cx : 0), v[i + 6] + (c === "a" ? cy : 0));
+      else if (Math.hypot(cx - sx, cy - sy) > 0.5) line(sx, sy);
+    }
+    if (flatC.size < 4000) flatC.set(d, o); return o;
+  };
   const pts = (d, j) => {  // 길이를 따라 점을 찍고 느린 물결로 흔듦
-    const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); const L = p.getTotalLength(), n = Math.max(6, Math.round(L / 7)), o = [], z = /z\s*$/i.test(d), q = [rnd() * 6, rnd() * 6, rnd() * 6, rnd() * 6];
-    for (let i = 0; i <= n; i++) { const l = L * i / n, a = p.getPointAtLength(l), f = z ? Math.min(1, i / 4, (n - i) / 4) : 1; o.push([a.x + f * j * (Math.sin(l / 21 + q[0]) + 0.5 * Math.sin(l / 8 + q[1])), a.y + f * j * (Math.sin(l / 24 + q[2]) + 0.5 * Math.sin(l / 9 + q[3]))]); }
+    const F = flat(d), D = [0]; for (let i = 1; i < F.length; i++) D.push(D[i - 1] + Math.hypot(F[i][0] - F[i - 1][0], F[i][1] - F[i - 1][1]));
+    const L = D[D.length - 1], n = Math.max(6, Math.round(L / 7)), o = [], z = /z\s*$/i.test(d), q = [rnd() * 6, rnd() * 6, rnd() * 6, rnd() * 6]; let e = 1;
+    for (let i = 0; i <= n; i++) { const l = L * i / n; while (e < F.length - 1 && D[e] < l) e++; const g = D[e] - D[e - 1] || 1, k = Math.min(1, Math.max(0, (l - D[e - 1]) / g)), X = F[e - 1][0] + (F[e][0] - F[e - 1][0]) * k, Y = F[e - 1][1] + (F[e][1] - F[e - 1][1]) * k, f = z ? Math.min(1, i / 4, (n - i) / 4) : 1; o.push([X + f * j * (Math.sin(l / 21 + q[0]) + 0.5 * Math.sin(l / 8 + q[1])), Y + f * j * (Math.sin(l / 24 + q[2]) + 0.5 * Math.sin(l / 9 + q[3]))]); }
     return o;
   };
   const trace = (x, o, z) => { x.beginPath(); o.forEach((p, i) => (i ? x.lineTo(...p) : x.moveTo(...p))); if (z) x.closePath(); };
@@ -148,7 +171,7 @@
       const z = /z\s*$/i.test(u.trim()), o = pts(u.trim(), j);
       if (f) {
         trace(x, o, true); x.fillStyle = f; x.fill();
-        if (tex) { const X = o.map((p) => p[0]), Y = o.map((p) => p[1]), a = Math.min(...X), b = Math.min(...Y), W = Math.max(...X) - a, H = Math.max(...Y) - b; x.save(); x.clip(); x.lineWidth = 2.2; const n = Math.min(420, W * H / 130 * tex); for (let i = 0; i < n; i++) { const px = a + rnd() * W, py = b + rnd() * H, q = 6 + rnd() * 16; x.strokeStyle = rnd() < 0.62 ? "rgba(255,255,255,.26)" : "rgba(91,70,64,.055)"; x.beginPath(); x.moveTo(px, py); x.lineTo(px + q, py - q * 0.8); x.stroke(); } x.restore(); }
+        if (tex) { const X = o.map((p) => p[0]), Y = o.map((p) => p[1]), a = Math.min(...X), b = Math.min(...Y), W = Math.max(...X) - a, H = Math.max(...Y) - b; x.save(); x.clip(); x.lineWidth = 2.2; const n = Math.min(420, W * H / 130 * tex), A1 = new Path2D(), A2 = new Path2D(); for (let i = 0; i < n; i++) { const px = a + rnd() * W, py = b + rnd() * H, q = 6 + rnd() * 16, T = rnd() < 0.62 ? A1 : A2; T.moveTo(px, py); T.lineTo(px + q, py - q * 0.8); } x.strokeStyle = "rgba(255,255,255,.3)"; x.stroke(A1); x.strokeStyle = "rgba(91,70,64,.06)"; x.stroke(A2); x.restore(); }
       }
       if (s) { x.strokeStyle = s; x.lineWidth = w; trace(x, o, z); x.stroke(); x.globalAlpha *= 0.4; x.lineWidth = w * 0.5; trace(x, pts(u.trim(), j * 1.9), z); x.stroke(); x.globalAlpha /= 0.4; }
     }
