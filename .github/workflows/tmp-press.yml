@@ -1,0 +1,13 @@
+name: tmp-press
+on:
+  push:
+    branches: [tmp-press]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python3 tools/tmp_press.py
