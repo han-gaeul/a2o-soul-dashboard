@@ -23738,6 +23738,18 @@
   },
   {
    "end": "2027-01-06",
+   "host": "Wxdddd (샤오홍슈)",
+   "images": [
+    "img/sup/zai-myeongdong.webp"
+   ],
+   "kind": "광고",
+   "member": "ZAI",
+   "place": "서울 중구 남대문로 74 메가커피 건물 (롯데백화점 본점 맞은편)",
+   "start": "2027-01-06",
+   "title": "자이 생일 광고 · 명동 메가비전 대형 전광판 (06:00~24:00 · 20초 하루 100회)"
+  },
+  {
+   "end": "2027-01-06",
    "host": "@Sunnykivi (ZAI_LightBringer)",
    "images": [
     "https://pbs.twimg.com/media/HZJ4bgNWAAA2kAS.jpg"
@@ -28183,6 +28195,17 @@
    "th": "จัมซิล โซล",
    "zh": "首尔 蚕室"
   },
+  "서울 중구 남대문로 74 메가커피 건물 (롯데백화점 본점 맞은편)": {
+   "en": "MEGA COFFEE building, 74 Namdaemun-ro, Jung-gu, Seoul (across from Lotte Department Store main branch)",
+   "es": "Edificio MEGA COFFEE, 74 Namdaemun-ro, Jung-gu, Seúl (frente a Lotte Department Store)",
+   "fil": "MEGA COFFEE building, 74 Namdaemun-ro, Jung-gu, Seoul (tapat ng Lotte Department Store)",
+   "id": "Gedung MEGA COFFEE, 74 Namdaemun-ro, Jung-gu, Seoul (seberang Lotte Department Store)",
+   "ja": "ソウル 中区 南大門路74 MEGA COFFEEビル（ロッテ百貨店本店の向かい）",
+   "pt": "Prédio MEGA COFFEE, 74 Namdaemun-ro, Jung-gu, Seul (em frente à Lotte Department Store)",
+   "th": "ตึก MEGA COFFEE 74 Namdaemun-ro, Jung-gu, โซล (ตรงข้ามห้าง Lotte สาขาหลัก)",
+   "vi": "Tòa nhà MEGA COFFEE, 74 Namdaemun-ro, Jung-gu, Seoul (đối diện Lotte Department Store)",
+   "zh": "首尔中区南大门路74号 MEGA COFFEE（乐天百货总店对面）"
+  },
   "서울 지하철 2호선 신촌역 1번 출구": {
    "en": "Seoul Subway Line 2, Sinchon Station, Exit 1",
    "es": "Metro de Seúl Línea 2, Estación Sinchon, Salida 1",
@@ -30049,6 +30072,17 @@
    "pt": "Anúncio de aniversário do ZAI · ponto de ônibus na cidade natal, Shijiazhuang (frente e verso)",
    "th": "โฆษณาวันเกิด ZAI · ป้ายรถเมล์ที่บ้านเกิด สือเจียจวง (สองด้าน)",
    "zh": "ZAI 生日广告 · 家乡石家庄公交站牌 (双面)"
+  },
+  "자이 생일 광고 · 명동 메가비전 대형 전광판 (06:00~24:00 · 20초 하루 100회)": {
+   "en": "ZAI birthday ad · Myeongdong Mega Vision big screen (06:00–24:00, 20 sec, 100 times a day)",
+   "es": "Anuncio de cumpleaños de ZAI · Pantalla gigante Mega Vision de Myeongdong (06:00–24:00, 20 s, 100 veces al día)",
+   "fil": "Birthday ad ni ZAI · Mega Vision big screen sa Myeongdong (06:00–24:00, 20 segundo, 100 beses kada araw)",
+   "id": "Iklan ulang tahun ZAI · Layar besar Mega Vision Myeongdong (06:00–24:00, 20 detik, 100 kali sehari)",
+   "ja": "ZAI誕生日広告・明洞MEGA VISION大型ビジョン（06:00~24:00・20秒 1日100回）",
+   "pt": "Anúncio de aniversário do ZAI · Telão Mega Vision em Myeongdong (06:00–24:00, 20 s, 100 vezes por dia)",
+   "th": "โฆษณาวันเกิด ZAI · จอยักษ์ Mega Vision เมียงดง (06:00–24:00 · 20 วินาที วันละ 100 รอบ)",
+   "vi": "Quảng cáo sinh nhật ZAI · Màn hình lớn Mega Vision Myeongdong (06:00–24:00, 20 giây, 100 lần/ngày)",
+   "zh": "ZAI 生日应援 · 明洞 MEGA VISION 大屏（06:00~24:00 · 20秒 每天100次）"
   },
   "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)": {
    "en": "ZAI birthday ad · 30 pillar screens at Apgujeong Rodeo Station (5 AM–1 AM · 20 sec, 100x/day)",
