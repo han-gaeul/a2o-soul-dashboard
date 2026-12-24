@@ -498,7 +498,7 @@
     ],
     [
      "2026-12-24",
-     90
+     84
     ]
    ],
    "service": "멜론",
@@ -23288,33 +23288,6 @@
  ],
  "supports": [
   {
-   "design": "@tailstales11",
-   "end": "2026-12-31",
-   "host": "@picnic_kr",
-   "images": [
-    "img/sup/picnic49-tai-2.webp"
-   ],
-   "kind": "광고",
-   "member": "TAI",
-   "place": "코엑스 별마당길 사이니지",
-   "start": "2026-12-16",
-   "title": "피크닠 49주차 위클리 핔차트 우승 광고 (12월 중 송출, 10:00~22:00)",
-   "url": "https://x.com/picnic_kr/status/2133851142652092898"
-  },
-  {
-   "end": "2027-01-04",
-   "host": "@GAKU_Bar0904",
-   "images": [
-    "https://pbs.twimg.com/media/HZk6-4RasAAIakm.jpg"
-   ],
-   "kind": "광고",
-   "member": "GAKU",
-   "place": "고양 킨텍스 입구 주요 도로변",
-   "start": "2026-12-22",
-   "title": "가쿠 가요대전 응원 · 킨텍스 가로등 배너 (70면)",
-   "url": "https://x.com/GAKU_Bar0904/status/2132800802347704354"
-  },
-  {
    "country": "CN",
    "credit": "@SouLite1012",
    "end": "2027-03-31",
@@ -23344,6 +23317,19 @@
    "start": "2026-12-23",
    "title": "문 데뷔 한 달 축하 광고 · 합정역 CM보드 (빅크 '인간 핫팩처럼 포근한 매력을 가진 아이돌' 투표 1위 보상)",
    "url": "https://x.com/MOONLitNeverlan/status/2131230263414079672"
+  },
+  {
+   "end": "2027-01-04",
+   "host": "@GAKU_Bar0904",
+   "images": [
+    "https://pbs.twimg.com/media/HZk6-4RasAAIakm.jpg"
+   ],
+   "kind": "광고",
+   "member": "GAKU",
+   "place": "고양 킨텍스 입구 주요 도로변",
+   "start": "2026-12-23",
+   "title": "가쿠 가요대전 응원 · 킨텍스 가로등 배너 (70면)",
+   "url": "https://x.com/GAKU_Bar0904/status/2132800802347704354"
   },
   {
    "end": "2027-01-01",
@@ -23379,6 +23365,20 @@
    "start": "2026-12-24",
    "title": "제트 가요대전·연말 응원 · GTX-A 킨텍스역 기둥 광고 (10면 · 30초 하루 200회)",
    "url": "https://x.com/LOG4ZET/status/2135783266036728123"
+  },
+  {
+   "design": "@tailstales11",
+   "end": "2026-12-27",
+   "host": "@picnic_kr",
+   "images": [
+    "img/sup/picnic49-tai-2.webp"
+   ],
+   "kind": "광고",
+   "member": "TAI",
+   "place": "코엑스 별마당길 사이니지",
+   "start": "2026-12-24",
+   "title": "피크닠 49주차 위클리 핔차트 우승 광고 (10:00~22:00)",
+   "url": "https://x.com/picnic_kr/status/2133851142652092898"
   },
   {
    "end": "2026-12-25",
