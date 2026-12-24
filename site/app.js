@@ -827,6 +827,14 @@ if ("serviceWorker" in navigator) {
     if (!MOBILE && $("tabs") && (WIDE || chips.length <= 2)) $("tabs").append($("quickLinks"));
   }
   // 📖 스밍·투표 가이드 바로가기 (설문: 가이드 요청 많은데 응원 탭 안쪽이라 못 찾음) — 한 번 열어 보면 숨김
+  // SANTA_V1 (12/24): 🎅 올해 내 산타는 누구? 띠 — 12/25까지만
+  if ($("santaLink") && todayKst <= "2026-12-25") {
+    const S = { ko: ["올해 내 산타는 누구?", "질문 3개로 내 산타 만나기"], en: ["Who's your Santa this year?", "Find out in 3 questions"], ja: ["今年の私のサンタは誰？", "3つの質問でサンタに会おう"], zh: ["今年我的圣诞老人是谁？", "3 个问题见到你的圣诞老人"],
+      es: ["¿Quién es tu Santa este año?", "Descúbrelo con 3 preguntas"], id: ["Siapa Santa-mu tahun ini?", "Cari tahu lewat 3 pertanyaan"], th: ["ปีนี้ใครเป็นซานต้าของคุณ?", "รู้ได้ใน 3 คำถาม"], pt: ["Quem é o seu Papai Noel?", "Descubra em 3 perguntas"],
+      fil: ["Sino ang Santa mo ngayong taon?", "Alamin sa 3 tanong"], vi: ["Santa năm nay của bạn là ai?", "Tìm ra với 3 câu hỏi"] }[LANG] || ["Who's your Santa this year?", "Find out in 3 questions"];
+    $("santaLink").replaceChildren(el("span", { class: "sl-i", "aria-hidden": "true" }, "🎅"), el("span", { class: "sl-t" }, el("b", {}, S[0]), el("small", {}, S[1])), el("span", { "aria-hidden": "true" }, "›"));
+    $("santaLink").hidden = false;
+  }
   if (false && $("guideLink")) {  // 홈 바로가기 칩(📖)으로 바꿈 — 예전 한 줄 안내는 안 씀
     const g = $("guideLink");
     g.replaceChildren(el("span", { class: "gl-t" }, `📖 ${t("guide_link")}`), el("span", { class: "muted small" }, t("guide_link_sub")), el("span", { class: "ts-go" }, "›"));

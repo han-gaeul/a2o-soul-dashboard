@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b9cdef">
+<title>올해 내 산타는 누구? · SOUL Tracker</title>
+<meta name="description" content="질문 3개로 만나는 A2O SOUL 산타 · Who's your A2O SOUL Santa?">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SOUL Tracker">
+<meta property="og:title" content="🎅 올해 내 산타는 누구? · Who's your Santa?">
+<meta property="og:description" content="질문 3개로 만나는 A2O SOUL 산타">
+<meta property="og:image" content="https://a2osoul-tracker.com/img/santa/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://a2osoul-tracker.com/santa.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://a2osoul-tracker.com/img/santa/og.jpg">
+<link rel="canonical" href="https://a2osoul-tracker.com/santa.html">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+  /* SANTA_V1 (12/24): 🎅 올해 내 산타는 누구? — 사이트와 따로 도는 가벼운 한 장짜리 페이지 */
+  :root { color-scheme: light; --ink: #5b4640; --wob: 26px 20px 28px 18px / 20px 28px 18px 26px; }
+  * { box-sizing: border-box; } html { background: #d9d6f3; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; background: linear-gradient(#b9cdef, #d9d6f3 55%, #fbe6e6); color: var(--ink); font: var(--wt, 700) 18px/1.45 var(--hand, "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif); word-break: keep-all; overflow-wrap: anywhere; }
+  #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  main { position: relative; max-width: 460px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom)); }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px; padding: 8px 0; }
+  select, input { font: inherit; } select { font-size: 16px; padding: 6px 8px; border-radius: 12px; border: 2px solid var(--ink); background: #fffaf0; color: var(--ink); }
+  h1 { font-size: 36px; line-height: 1.25; margin: 0 0 8px; font-weight: inherit; text-align: center; }
+  .sub { margin: 0 0 20px; text-align: center; color: var(--ink); }
+  .hero { display: block; width: 100%; max-width: 330px; height: auto; margin: 0 auto 8px; }
+  label { display: block; font-weight: 700; margin-bottom: 7px; }
+  input { width: 100%; font-size: 21px; padding: 12px 18px; border-radius: var(--wob); border: 3px solid var(--ink); background: #fff; color: var(--ink); }
+  .call { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; } .call button { padding: 8px; font-size: 18px; background: #fffaf0; } .call button[aria-pressed="true"] { background: #f7b7c0; }
+  button, .btn { font: inherit; font-size: 21px; color: var(--ink); border: 3px solid var(--ink); border-radius: var(--wob); padding: 14px 16px; cursor: pointer; text-align: center; text-decoration: none; display: block; width: 100%; }
+  .pri { background: #f9d777; margin-top: 12px; } .sec { background: #fff; }
+  .ghost { background: #cfe0f7; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #6c4cf5; outline-offset: 2px; }
+  .n { color: #b8433f; font-size: 19px; margin: 14px 0 4px; } .q { font-size: 29px; line-height: 1.3; margin: 0 0 18px; }
+  .opts { display: grid; gap: 12px; } .opts button { background: #fffaf0; padding: 15px 18px; font-size: 22px; }
+  @media (hover: hover) { .opts button:hover { background: #fdeac0; } }
+  .wait { text-align: center; padding: 60px 0; font-size: 25px; } .shake { display: block; width: 78%; height: auto; margin: 0 auto 12px; animation: sh .5s ease-in-out infinite alternate; }
+  @keyframes sh { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  .cardimg { display: block; width: 100%; height: auto; border-radius: 20px; }
+  .chat-h { font-size: 26px; text-align: center; margin: 22px 0 12px; }
+  .tip { text-align: center; font-size: 17px; color: var(--ink); margin: 9px 0 12px; }
+  .act { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; } .act > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .appbox { margin-top: 16px; background: #fffaf0; border: 3px solid var(--ink); border-radius: var(--wob); padding: 14px 16px; display: flex; gap: 12px; align-items: center; } .appbox img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+  .appbox div { flex: 1; min-width: 0; line-height: 1.35; font-size: 17px; } .appbox .btn { width: auto; flex: none; padding: 10px 14px; background: #f7b7c0; font-size: 17px; }
+  .more { display: block; text-align: center; margin: 14px 0 0; color: var(--ink); padding: 10px; } .msg:empty { display: none; }
+  .need { color: #b8322e; font-weight: 700; margin: 8px 2px 0; } .need:empty { display: none; }
+  .foot { text-align: center; font-size: 16px; color: #6b554d; margin: 18px 0 0; }
+  @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+  h2 { font-weight: inherit; }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <div class="top"><a href="./">← SOUL Tracker</a><select id="lang" aria-label="Language"></select></div>
+  <div id="app"></div>
+</main>
+<script src="santa.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "454da97e6b984e30a676654d4f7100c7"}'></script>
+</body>
+</html>
