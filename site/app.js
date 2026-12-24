@@ -4051,6 +4051,7 @@ if ("serviceWorker" in navigator) {
   biasEv(bias);
   let homeRender = () => {};
   let openHomeStyle = () => {};
+  let homeFirst = () => {};  // HOME_FIRST_V1
   function renderBias() {
     const m = data.members.find((x) => x.name === bias);
     const sel = el("select", { class: "sel", "aria-label": t("bias_pick") },
@@ -4647,6 +4648,11 @@ if ("serviceWorker" in navigator) {
     };
     // 메뉴(아래 탭바에 없는 화면) 3칸 + 설정·기타 줄 목록
     const noticeItem = () => { const b = item("📢", t("tab.notice"), () => go("notice")), d = freshNow(); if (d) b.append(d.cloneNode(true)); return b; };  // 더보기 숫자가 어디서 온 건지
+    // 📌 한눈에에서 먼저 볼 것 (HOME_FIRST_V1)
+    const FIRST = { "": tc("기본 순서"), sched: tc("다가오는 일정"), bias: tc("내 최애"), video: tc("최신 영상") };
+    const firstNow = () => (FIRST[pref.get("homeFirst", "")] ? pref.get("homeFirst", "") : "");
+    const firsts = () => $("moreList").replaceChildren(el("h3", { class: "more-h" }, `📌 ${tc("첫 화면에서 먼저 볼 것")}`),
+      el("div", { class: "more-rows" }, ...Object.entries(FIRST).map(([k, v]) => row(k === firstNow() ? "✓" : "", v, () => { pref.set("homeFirst", k); homeFirst(); home(); go("overview"); }))));
     const home = () => $("moreList").replaceChildren(
       el("h3", { class: "more-h" }, t("more_h_menu")),
       el("div", { class: "more-grid" },
@@ -4659,6 +4665,7 @@ if ("serviceWorker" in navigator) {
         row("🔔", t("push_btn"), () => { more.close(); $("pushBtn").click(); }),
         row("📅", t("calendar"), () => { go("notice"); setTimeout(() => $("calendarSec")?.scrollIntoView({ behavior: "smooth" }), 80); }),
         row("🎨", t("hs_title"), () => { more.close(); openHomeStyle(); }),
+        row("📌", tc("첫 화면에서 먼저 볼 것"), firsts, FIRST[firstNow()]),
         row("🌐", t("more_lang"), langs, window.I18N[LANG].lang),
         ...(window.SYNC && (!IS_APP || window.Capacitor?.Plugins?.SocialLogin) && (data.push || {}).google_client_id ? [row("☁️", t("sync_title"), syncPanel, window.SYNC.on() && GAUTH.get() ? "ON" : "")] : []),
         ...(!$("installBtn").hidden ? [row("📱", t("install"), () => { more.close(); $("installBtn").click(); })] : []),
@@ -4814,7 +4821,20 @@ if ("serviceWorker" in navigator) {
       }
     };
     lay();
-    window.matchMedia("(min-width: 1240px)").addEventListener("change", lay);
+    // 📌 한눈에에서 먼저 볼 것 (HOME_FIRST_V1, TestFlight 의견) — 고른 칸을 맨 위로. 원래 자리는 표시해 뒀다가 되돌림
+    let spot = null;
+    const back = () => { if (spot) { spot.mark.replaceWith(spot.node); spot = null; } };
+    homeFirst = () => {
+      back();
+      const node = { sched: $("eventsSection"), bias: $("bias"), video: $("recent")?.closest("section") }[pref.get("homeFirst", "")];
+      if (!node) return;
+      const mark = document.createComment("homeFirst"), side = grid && node.closest(".pc-side");
+      node.replaceWith(mark); spot = { mark, node };
+      (grid && !side ? $("homeStyle") : $("todayBox")).before(node);
+      node.classList.remove("folded");
+    };
+    homeFirst();
+    window.matchMedia("(min-width: 1240px)").addEventListener("change", () => { back(); lay(); homeFirst(); });
   }
 
   // ---------- 🔍 사이트 안 검색 (멤버·영상·일정·투표·팬싸) — 띄어쓰기로 나눈 말이 다 들어간 것만 ----------

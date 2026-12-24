@@ -2115,3 +2115,6 @@ img.vt-lg { object-fit: cover; background: #fff; }
 .hma p { margin: 8px 0 0; }
 .hma-go { display: inline-block; margin-top: 6px; color: var(--accent); font-size: 13px; font-weight: 700; text-decoration: none; }
 @media (max-width: 559px) { .hma-rows > div { grid-template-columns: 40px minmax(0, 1fr) 60px 66px; } .hma-rows .bar { display: none; } }
+
+/* 📌 먼저 볼 것으로 올린 칸 아래 간격 (HOME_FIRST_V1) */
+section:not(#bdayCard) + #todayBox { margin-top: 16px; }

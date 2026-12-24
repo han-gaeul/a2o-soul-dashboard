@@ -2361,6 +2361,7 @@ def write_health(cfg, videos, members, today, official=(), store_cands=None, med
     texts += [a["note"] for a in cfg["info"]["albums"]] + [v for a in cfg["info"]["albums"] for v in a["versions"]]
     texts += [cfg["stream_playlist"].get("title", ""), cfg["stream_playlist"].get("desc", "")] + cfg["stream_playlist"].get("tips", [])
     texts += [x["note"] for x in cfg["streaming"]] + [str(v.get(k) or "") for v in cfg["votes"] for k in ("show", "app", "title", "note")]
+    texts += ["첫 화면에서 먼저 볼 것", "기본 순서", "다가오는 일정", "내 최애", "최신 영상"]  # HOME_FIRST_V1
     texts += ["HMA 신인상 공식 합산 순위", "후즈팬·엠넷플러스·쿠궁 득표율을 합친 순위예요. 10분마다 바뀌어요", "공식 전체 순위"]  # HMA_RANK_V1
     vg = cfg["howto"].get("vote_guide") or {}
     texts += [str((vg.get("now") or {}).get("title") or "")] + [str(x) for x in (vg.get("now") or {}).get("steps") or []]
