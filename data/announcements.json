@@ -6383,6 +6383,17 @@
    "permalink": "https://x.com/kiyomiwendy_/status/2136079913329557651",
    "timestamp": "2026-12-24T12:41:52.000Z"
   },
+  "xs:2136084826608578741": {
+   "caption": "📢✨ BERSIAPLAH! Hitung Mundur 3 Hari Menuju Momen Layar Raksasa #ALURE di Seoul! 🇰🇷🏆\n\n🎧✨ ALURE’S VOICE, ALURE’S MOMENT! 💖\n\nDari Pemenang Peringkat 1 menuju Digital Billboard di Times Square Art Canvas, Yeongdeungpo dalam kategori “Which K-pop Artist Has a Voice That Captures Your Ears the Moment You Hear It?”\n\n📺 Jam Tayang Layar Raksasa (Minggu, 27 Des 2026):\n🇰🇷 KST (Waktu Korea): 10:00 – 23:00\n🇮🇩 WIB (Waktu Indonesia Barat): 08:00 – 21:00\n\n🗓️ Jadwal Countdown 3 Hari (Setiap hari pukul 22:00 KST / 20:00 WIB):\n• RAB 23 DES [Pre-Event]: Pengumuman Event + Simpan Klip Vokal ALURE\n• KAM 24 DES [D-3]: Bagikan Klip Vokal ALURE yang Memikat Sejak Pertama Dengar 🎶\n• JUM 25 DES [D-2]: Bagikan Klip Vokal Paling Menenangkan + Ucapan Natal 🎄\n• SAB 26 DES [D-1]: Bagikan Klip Vokal ALURE yang Ingin Kamu Pamerkan ke Dunia ✨\n• MIN 27 DES [D-DAY]: ALURE ON TIMES SQUARE! Foto Layar + Trend #.ShiningALURExHIGHER 🎉\n\nPada 27 Desember, mari kita naikkan tagar utama bersama-sama untuk merayakan #ALURE bersinar di layar besar! 🥹🫶🏻\n\n#ALURE #알루어 #A2OSOUL #에이투오소울 #HIGHER",
+   "excerpt": "📢✨ BERSIAPLAH! Hitung Mundur 3 Hari Menuju Momen Layar Raksasa #ALURE di Seoul! 🇰🇷🏆\n\n🎧✨ ALURE’S VOICE, ALURE’S MOMENT! 💖\n\nDari Pemenang Peri",
+   "images": [
+    "https://pbs.twimg.com/media/HaTly6PbYAA-4uC.jpg",
+    "https://pbs.twimg.com/media/HaTl0DMaIAAJ9fD.jpg"
+   ],
+   "items": [],
+   "permalink": "https://x.com/A2OSOUL_INA/status/2136084826608578741",
+   "timestamp": "2026-12-24T13:01:23.000Z"
+  },
   "xv:2119672177347981651": {
    "caption": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아트리움\n\n[ONLINE] 뮤직아트 온라인몰\n🛒온라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 23:59 (KST)\n\n[OFFLINE] 영풍문고 스타필드수원점 내 음반매장\n🛒오프라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 21:00 (KST)\n\n🌠응모자 전원 미공개 셀카 포토카드 15종 중 1종 랜덤 증정\n\n🔗https://t.co/I1sj0S6DOk",
    "excerpt": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아",
@@ -6877,12 +6888,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-25T00:40+09:00",
-  "slow_at": "2026-12-25T00:21+09:00",
+  "at": "2026-12-25T00:50+09:00",
+  "slow_at": "2026-12-25T00:50+09:00",
   "usage_at": "2026-12-24T22:40+09:00"
  },
  "x_media": {
-  "at": "2026-12-25T00:21+09:00",
+  "at": "2026-12-25T00:50+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -7046,14 +7057,18 @@
   "since_id": "2135267130996306242"
  },
  "x_official_votes": {
-  "at": "2026-12-24T21:50+09:00",
+  "at": "2026-12-25T00:50+09:00",
   "deep": 1,
   "last": {
    "official": [],
-   "read": 0,
-   "verified": []
+   "read": 3,
+   "verified": [
+    "A2OSOUL_STREAM:blue",
+    "a2osoulvote:blue",
+    "picnic_kr:blue"
+   ]
   },
-  "since_id": "2136026916381696071",
+  "since_id": "2136114820730806767",
   "v": 2
  },
  "x_show_photos": {
@@ -7546,8 +7561,8 @@
   }
  },
  "x_support": {
-  "at": "2026-12-24T21:50+09:00",
-  "since_id": "2136079913329557651"
+  "at": "2026-12-25T00:50+09:00",
+  "since_id": "2136084826608578741"
  },
  "x_tl": {
   "since_id": "2136097988699410935"
