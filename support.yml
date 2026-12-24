@@ -95,6 +95,14 @@ supports:
     url: https://x.com/SeohAria_CN/status/2134238651437756874
     image: https://pbs.twimg.com/media/HZ5WvB7a4AAybcW.jpg
   - kind: 광고
+    member: SEOHA
+    title: "서하 생일 광고 · 강남역 디지털 포스터 (뮤빗 '[1월] 지하철 광고 투표' 3위 보상)"
+    start: 2027-01-01
+    end: 2027-01-31        # 공지 '1월 한 달간' — 자리 예약이 안 되면 서울 시내 다른 지하철 광고로 바뀔 수 있음
+    place: 강남역 디지털 포스터
+    host: "@MubeatOfficial (뮤빗)"
+    url: https://info.mubeat.tv/board/623/   # 투표 12/9~12/21 12:00, 1~4위 광고 · 결과 3위 40,572표 (앱 화면)
+  - kind: 광고
     member: MOON
     title: "문 데뷔 한 달 축하 광고 · 합정역 CM보드 (빅크 '인간 핫팩처럼 포근한 매력을 가진 아이돌' 투표 1위 보상)"
     start: 2026-12-23      # 운영자가 직접 본 날 (12/23) — 시작·종료일 공지는 못 찾음
