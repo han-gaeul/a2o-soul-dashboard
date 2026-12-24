@@ -23314,6 +23314,17 @@
    "url": "https://x.com/BIGCChoice/status/2134941947542327388"
   },
   {
+   "end": "2027-01-02",
+   "host": "@LOG4ZET (刘瀚泽_LOG4ZET)",
+   "images": [],
+   "kind": "광고",
+   "member": "ZET",
+   "place": "GTX-A 킨텍스역",
+   "start": "2026-12-24",
+   "title": "제트 가요대전·연말 응원 · GTX-A 킨텍스역 기둥 광고 (10면 · 30초 하루 200회)",
+   "url": "https://x.com/LOG4ZET/status/2135783266036728123"
+  },
+  {
    "end": "2026-12-25",
    "host": "@MLmoonlight_407",
    "images": [
@@ -24566,6 +24577,15 @@
    "pt": "Fansign Fanplee",
    "th": "แฟนไซน์ Fanplee",
    "zh": "Fanplee 签售会"
+  },
+  "GTX-A 킨텍스역": {
+   "en": "GTX-A KINTEX Station",
+   "es": "Estación KINTEX (GTX-A)",
+   "id": "Stasiun KINTEX (GTX-A)",
+   "ja": "GTX-A KINTEX駅",
+   "pt": "Estação KINTEX (GTX-A)",
+   "th": "สถานี KINTEX (GTX-A)",
+   "zh": "GTX-A KINTEX站"
   },
   "HMA": {
    "en": "HMA",
@@ -30044,6 +30064,15 @@
    "pt": "Info",
    "th": "ข้อมูล",
    "zh": "资讯"
+  },
+  "제트 가요대전·연말 응원 · GTX-A 킨텍스역 기둥 광고 (10면 · 30초 하루 200회)": {
+   "en": "ZET Gayo Daejeon & year-end support · pillar ads at GTX-A KINTEX Station (10 faces · 30 sec, 200 times a day)",
+   "es": "Apoyo a ZET por Gayo Daejeon y fin de año · anuncios en columnas de la estación KINTEX (GTX-A) (10 caras · 30 s, 200 veces al día)",
+   "id": "Dukungan ZET untuk Gayo Daejeon & akhir tahun · iklan pilar di Stasiun KINTEX GTX-A (10 sisi · 30 detik, 200 kali sehari)",
+   "ja": "ZET 歌謡大典・年末応援 · GTX-A KINTEX駅の柱広告 (10面 · 30秒 1日200回)",
+   "pt": "Apoio ao ZET no Gayo Daejeon e fim de ano · anúncios em pilares na estação KINTEX (GTX-A) (10 faces · 30 s, 200 vezes por dia)",
+   "th": "ซัพพอร์ต ZET งาน Gayo Daejeon และสิ้นปี · โฆษณาเสาที่สถานี KINTEX (GTX-A) (10 ด้าน · 30 วินาที วันละ 200 ครั้ง)",
+   "zh": "ZET 歌谣大战·跨年应援 · GTX-A KINTEX站立柱广告 (10面 · 30秒 每天200次)"
   },
   "제트 응원 키트 나눔 · SBS 가요대전 현장 (선착순 1인 1개 · 팔로우+제트 굿즈 인증)": {
    "en": "ZET cheering kit giveaway · SBS Gayo Daejeon venue (first come, 1 each · follow + show ZET goods)",
