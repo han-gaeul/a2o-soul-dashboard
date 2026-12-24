@@ -1985,6 +1985,9 @@ html.native-app .tabs { top: env(safe-area-inset-top, 0); }
 @supports (padding: env(safe-area-inset-top)) {
   dialog { max-height: calc(100dvh - 64px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
   dialog[open]:not(.dlg-full) { translate: 0 calc((env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) / 2); }
+  @media (max-width: 720px) {  /* 아래에 붙는 창(더보기)은 내리지 않음 — 밑이 잘려 보였음, 홈 막대만큼 띄움 */
+    dialog.sheet[open] { translate: none; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  }
   dialog.dlg-full { height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
   dialog.dlg-full[open] { translate: 0 calc((env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) / 2); }
 }
