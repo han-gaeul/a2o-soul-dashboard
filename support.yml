@@ -157,6 +157,14 @@ supports:
     host: "@solstice_hz0621"
     url: https://x.com/solstice_hz0621/status/2132524082495389936
     image: https://pbs.twimg.com/media/HZg-__8bcAADJEv.jpg
+  - kind: 광고
+    member: ZET
+    title: "제트 가요대전·연말 응원 · GTX-A 킨텍스역 기둥 광고 (10면 · 30초 하루 200회)"
+    start: 2026-12-24
+    end: 2027-01-02
+    place: GTX-A 킨텍스역
+    host: "@LOG4ZET (刘瀚泽_LOG4ZET)"
+    url: https://x.com/LOG4ZET/status/2135783266036728123
   - kind: 서포트
     member: AYDEN
     title: "에이든 가요대전 응원 · 3.5톤 LED 응원 트럭 (10:00~18:00)"
