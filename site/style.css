@@ -2125,3 +2125,11 @@ section:not(#bdayCard) + #todayBox { margin-top: 16px; }
 /* 🎅 산타 띠 (SANTA_V1, 12/25까지) */
 .santa-link { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 12px 16px; border-radius: 26px 20px 28px 18px / 20px 28px 18px 26px; border: 2.5px solid #5b4640; background: #fbe3e6; color: #5b4640; text-decoration: none; }
 .santa-link[hidden] { display: none; } .santa-link .sl-i { font-size: 28px; line-height: 1; } .santa-link .sl-t { flex: 1; min-width: 0; line-height: 1.35; } .santa-link b { display: block; font-size: 16px; } .santa-link small { font-size: 13px; color: #6b554d; }
+
+/* 📰 해외 매체가 소개한 A2O SOUL (PRESS_LIST_V1) */
+.press-list { display: grid; gap: 8px; max-width: 640px; }
+.pl-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; color: var(--text); text-decoration: none; }
+.pl-row:hover { background: var(--chip); }
+.pl-tx { flex: 1; min-width: 0; display: grid; gap: 3px; overflow-wrap: anywhere; }
+.pl-src b { color: var(--chip-fg); } .pl-src .small { margin-left: 8px; }
+.pl-sum { font-weight: 700; }

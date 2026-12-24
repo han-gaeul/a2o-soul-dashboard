@@ -60,6 +60,15 @@ wins:
       image: "https://pbs.twimg.com/amplify_video_thumb/2125171555735162881/img/l_2qNYL8hkwuv57U.jpg", image_post: "https://x.com/ena_kpopupshow/status/2125171608671400083",
       tags: "#A2OSOUL3rdWin #DancingintheDark3rdWin", speech: true, og: img/og/win-20261124.png }   # ENA K-POP UP BEST MUSIC — 공식 계정이 3rd Win으로 셈
 
+# 📰 해외 매체가 소개한 A2O SOUL (PRESS_LIST_V1 12/24, 응원 탭 현황) — 원문을 확인한 언론 매체 기사만 (개인 블로그·논란 기사 X). 최신 기사가 위. 나라·국기 표시는 안 함
+#   { date, outlet, title(기사 제목 원문), sum(한 줄 요약 — translations.yml 번역도), url }
+press_lists:
+  - { date: "2026-12-23", outlet: Complex, title: "The 30 Best K-pop Songs of 2026", sum: "올해의 K팝 30곡에 Dancing in the Dark 선정", url: "https://www.complex.com/music/a/esperanza-rosenbaum/best-kpop-songs-2026" }
+  - { date: "2026-11-30", outlet: Forbes, title: "Meet A2O SOUL: Lee Soo Man's New Group Debuts With 216,000 Album Sales", sum: "데뷔 앨범 첫 주 21만 6천 장 — 올해 데뷔한 K팝 신인 중 4위", url: "https://www.forbes.com/sites/jeffbenjamin/2026/11/30/a2o-soul-earn-first-major-album-sales-for-a2o-entertainment-with-superstar/" }
+  - { date: "2026-10-22", outlet: Time Out Bangkok, title: "Thailand has two new K-pop stars, and they’re both 15", sum: "A2O SOUL의 태국인 멤버 알루어 소개", url: "https://www.timeout.com/bangkok/news/thailand-has-two-new-kpop-stars-102226" }
+  - { date: "2026-10-21", outlet: Khaosod English, title: "Thai child actor ALURE begins a new chapter with K-pop boy group A2O SOUL", sum: "아역 배우 알루어의 A2O SOUL 데뷔", url: "https://khaosodenglish.com/life/entertainment/2026/10/21/thai-child-actor-alure-begins-a-new-chapter-with-k-pop-boy-group-a2o-soul" }
+  - { date: "2026-10-16", outlet: Marie Claire, title: "A2O SOUL是誰？李秀滿打造15人新男團，多國籍成員一次看", sum: "멤버 15명의 국적과 팀 이름, SUPERSTAR 소개", url: "https://www.marieclaire.com.tw/entertainment/news/96562" }
+
 # 음반·굿즈 판매처 (한눈에 탭 '음반 구매처' + 응원 탭) { label, url, note, kind }
 #   예) - { label: 공식 스토어, url: "https://...", note: "앨범·응원봉" }
 # 오프라인 음반 매장 (홈 '음반 구매처' 아래) — 정리 도움 @star_light_4u · 팬 제보
