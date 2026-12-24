@@ -26062,6 +26062,15 @@
    "th": "วันครบรอบ",
    "zh": "纪念日"
   },
+  "기본 순서": {
+   "en": "Default order",
+   "es": "Orden predeterminado",
+   "id": "Urutan bawaan",
+   "ja": "標準の順番",
+   "pt": "Ordem padrão",
+   "th": "ลำดับเริ่มต้น",
+   "zh": "默认顺序"
+  },
   "기타": {
    "en": "Other",
    "es": "Otro",
@@ -26117,6 +26126,15 @@
    "th": "แสดงวันที่ สถานที่ ผู้จัด และโปสเตอร์ แตะเพื่อเปิดโพสต์ประกาศ",
    "zh": "显示日期、地点、主办和海报,点击可打开公告帖"
   },
+  "내 최애": {
+   "en": "My bias",
+   "es": "Mi bias",
+   "id": "Bias-ku",
+   "ja": "推し",
+   "pt": "Meu bias",
+   "th": "เมนของฉัน",
+   "zh": "我的本命"
+  },
   "내려받은 구매곡은 지우기": {
    "en": "Remove purchased downloads",
    "es": "Borrar las canciones compradas descargadas",
@@ -26170,6 +26188,15 @@
    "pt": "Ative os alertas",
    "th": "เปิดการแจ้งเตือน",
    "zh": "打开通知"
+  },
+  "다가오는 일정": {
+   "en": "Upcoming schedule",
+   "es": "Próximos eventos",
+   "id": "Jadwal mendatang",
+   "ja": "これからの予定",
+   "pt": "Próximos eventos",
+   "th": "ตารางที่กำลังจะมาถึง",
+   "zh": "近期日程"
   },
   "다른 곡 섞기": {
    "en": "Mix in other songs",
@@ -30378,6 +30405,15 @@
    "th": "โอนผ่าน KakaoPay ในแชท · ไม่มีค่าธรรมเนียม",
    "zh": "在聊天室用 KakaoPay 转账 · 无手续费"
   },
+  "첫 화면에서 먼저 볼 것": {
+   "en": "Show first on Home",
+   "es": "Mostrar primero en Inicio",
+   "id": "Tampilkan dulu di Beranda",
+   "ja": "ホームで最初に見るもの",
+   "pt": "Mostrar primeiro no Início",
+   "th": "แสดงก่อนในหน้าแรก",
+   "zh": "首页优先显示"
+  },
   "첫 화면이 포장마차로 바뀌었어요. 사장님은 지찬이가 그린 눈사람이에요": {
    "en": "The first screen is now a food stall, run by the snowman MOON drew",
    "es": "La primera pantalla es ahora un puesto de comida, y el dueño es el muñeco de nieve que dibujó MOON",
@@ -30413,6 +30449,15 @@
    "pt": "Máx. 5 votos",
    "th": "สูงสุด 5 โหวต",
    "zh": "最多5票"
+  },
+  "최신 영상": {
+   "en": "Latest videos",
+   "es": "Últimos videos",
+   "id": "Video terbaru",
+   "ja": "最新動画",
+   "pt": "Vídeos mais recentes",
+   "th": "วิดีโอล่าสุด",
+   "zh": "最新视频"
   },
   "최애 멤버 카드가 새로 들어오면 바로 알려 줘요": {
    "en": "We'll tell you right away when a new card of your bias is added",
