@@ -1681,5 +1681,23 @@
 "id": "Iklan MOON · Stasiun Hapjeong Pintu 1, papan CM",
 "th": "โฆษณา MOON · สถานีฮับจอง ทางออก 1 บอร์ด CM",
 "pt": "Anúncio do MOON · Estação Hapjeong, Saída 1, painel CM"
+},
+"고양시 일산 KINTEX 인근": {
+"en": "Near KINTEX, Ilsan, Goyang-si",
+"ja": "高陽市 一山 KINTEX 付近",
+"zh": "高阳市 一山 KINTEX 附近",
+"es": "Cerca de KINTEX, Ilsan, Goyang-si",
+"id": "Dekat KINTEX, Ilsan, Kota Goyang",
+"th": "ใกล้ KINTEX, อิลซาน, โกยังซี",
+"pt": "Próximo ao KINTEX, Ilsan, Goyang-si"
+},
+"소노 가요대전 응원 · 고양 킨텍스 인근 LED 트럭 (9:00-17:00)": {
+"en": "SONO Music Festival support · LED truck near Goyang KINTEX (9:00-17:00)",
+"ja": "SONO 歌謡大全 応援 · 高陽 KINTEX 付近 LEDトラック (9:00-17:00)",
+"zh": "SONO 歌谣大全 应援 · 高阳 KINTEX 附近 LED车 (9:00-17:00)",
+"es": "Apoyo a SONO en Gayo Daejeon · Camión LED cerca de KINTEX, Goyang (9:00-17:00)",
+"id": "Dukungan SONO Gayo Daejeon · Truk LED dekat KINTEX Goyang (9:00-17:00)",
+"th": "การสนับสนุน SONO งาน Gayo Daejeon · รถ LED ใกล้ KINTEX โกยัง (9:00-17:00)",
+"pt": "Apoio ao SONO no Gayo Daejeon · Caminhão de LED perto do KINTEX, Goyang (9:00-17:00)"
 }
 }
