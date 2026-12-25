@@ -5062,6 +5062,14 @@
    "url": "https://x.com/A2O_SOUL/status/2136318523290882530/photo/1"
   },
   {
+   "date": "2026-12-25",
+   "no_tweet": true,
+   "time": "14:30",
+   "title": "SBS 가요대전 레드카펫",
+   "type": "라이브",
+   "url": "https://youtube.com/live/muZvPT0U-u8"
+  },
+  {
    "auto": true,
    "date": "2026-12-25",
    "time": "14:30",
@@ -25246,6 +25254,17 @@
    "pt": "SBS Gayo Daejeon",
    "th": "SBS Gayo Daejeon",
    "zh": "SBS歌谣大战"
+  },
+  "SBS 가요대전 레드카펫": {
+   "en": "SBS Gayo Daejeon red carpet",
+   "es": "Alfombra roja del SBS Gayo Daejeon",
+   "fil": "SBS Gayo Daejeon red carpet",
+   "id": "Karpet merah SBS Gayo Daejeon",
+   "ja": "SBS歌謡大典 レッドカーペット",
+   "pt": "Tapete vermelho do SBS Gayo Daejeon",
+   "th": "พรมแดง SBS Gayo Daejeon",
+   "vi": "Thảm đỏ SBS Gayo Daejeon",
+   "zh": "SBS 歌谣大典 红毯"
   },
   "SEEN 스테이션": {
    "en": "SEEN station",
