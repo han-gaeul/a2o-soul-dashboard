@@ -60,6 +60,14 @@ supports:
     image: img/sup/zai-myeongdong.webp   # 샤오홍슈 글 (운영자가 캡처로 제보)
   - kind: 광고
     member: ZAI
+    title: "자이 생일 광고 · 홍대입구역 ART WRAPPING 전광판 7면 (05:00~다음 날 01:00 · 20초 하루 100회)"
+    start: 2026-12-25
+    end: 2027-01-08
+    place: "\u200e\ud64d\ub300\uc785\uad6c\uc5ed ART WRAPPING 7\uba74 \ub3d9\uc2dc \uc1a1\ucd9c"   # 앞의 안 보이는 글자는 그대로 둠 (바꾸면 새 일정으로 보고 푸시가 또 나감)
+    host: "@Nunahye_01"
+    url: https://x.com/Nunahye_01/status/2136033972740317295
+  - kind: 광고
+    member: ZAI
     title: "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)"
     start: 2026-12-31
     end: 2027-01-06
