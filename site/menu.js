@@ -666,6 +666,8 @@
       return j;
     };
     let items = [], me = { login: false, admin: false }, scope = "kr", shown = 8, fKind = "", fArea = "";
+    const blk = () => { try { const a = JSON.parse(localStorage.getItem("fd_block") || "[]"); return Array.isArray(a) ? a : []; } catch (_) { return []; } };
+    const setBlk = (a) => { try { localStorage.setItem("fd_block", JSON.stringify([...new Set(a)].slice(-300))); } catch (_) { /* 무시 */ } };
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const safe = (u) => (/^https:\/\//.test(u || "") ? u : "");
     const menuName = (m) => (D[m] ? dn(m) : m);
@@ -694,7 +696,9 @@
       if (it.visit) { const s2 = mk("a", "", t("fd_src")); s2.href = safe(it.visit); s2.target = "_blank"; s2.rel = "noopener nofollow"; acts.append(s2); }
       const btn = (label, fn) => { const b = mk("button", "", label); b.type = "button"; b.onclick = fn; acts.append(b); };
       if (it.mine || me.admin) btn(t("fd_delete"), async () => { if (!confirm(t("fd_delete_q"))) return; try { await api("/food/delete", { id: it.id }); load(); } catch (e) { alert(e.message); } });
-      if (!it.mine && me.login) btn(t("fd_report"), async () => { if (!confirm(t("fd_report_q"))) return; try { await api("/food/report", { id: it.id }); alert(t("fd_reported")); load(); } catch (e) { alert(e.message); } });
+      if (!it.mine) btn(t("fd_report"), async () => { if (!me.login) return alert(t(LG("fd_need_login"))); if (!confirm(t("fd_report_q"))) return; try { await api("/food/report", { id: it.id }); alert(t("fd_reported")); load(); } catch (e) { alert(e.message); } });
+      // FOOD_BLOCK_V1 (12/24): 이 사람이 올린 맛집 안 보기 (App Store 1.2) — 이 기기에 저장, 로그인했으면 신고도 같이
+      if (!it.mine && it.by) btn(t("fd_block"), async () => { if (!confirm(t("fd_block_q"))) return; setBlk([...blk(), it.by]); if (me.login) api("/food/report", { id: it.id }).catch(() => {}); alert(t("fd_blocked")); load(); });
       if (me.admin) {
         btn(it.hidden ? "보이기" : "숨기기", () => api("/food/admin", { id: it.id, action: it.hidden ? "show" : "hide" }).then(load));
         if (it.visitPending) btn("방문 확인", () => api("/food/admin", { id: it.id, action: "verify" }).then(load));
@@ -879,8 +883,10 @@
       $("fdHereList").replaceChildren(...here.slice(0, 3).map(row));
     }
     onShow = () => setTimeout(renderHere);
+    const drawUnblk = () => { const n = blk().length, b = $("fdUnblk"); b.hidden = !n; b.textContent = t("fd_unblock", { n }); };
+    $("fdUnblk").onclick = () => { setBlk([]); load(); };
     async function load() {
-      try { const j = await api("/food/list"); items = j.items || []; me = j; if (me.admin) { try { localStorage.setItem("no_stat", "1"); } catch (_) { /* 무시 */ } } render(); }
+      try { const j = await api("/food/list"), bl = blk(); items = (j.items || []).filter((x) => !(x.by && !x.mine && bl.includes(x.by))); me = j; drawUnblk(); if (me.admin) { try { localStorage.setItem("no_stat", "1"); } catch (_) { /* 무시 */ } } render(); }
       catch (_) { $("fdMsg").textContent = t("fd_fail"); }
     }
     document.querySelectorAll("#fdScope button").forEach((b) => { b.onclick = () => { scope = b.dataset.s; shown = 8; render(); }; });
@@ -907,7 +913,14 @@
         // 로그인한 사람: 로그아웃 · 계정·데이터 삭제 안내(delete.html) — 앱 안에서도 바로 찾을 수 있게
         const out = mk("button", "fd-link", t("fd_logout")); out.type = "button";
         out.onclick = () => { GAUTH.clear(); loginBox(); load(); };
-        const del = mk("a", "fd-link", t("fd_del_acct")); del.href = "delete.html";
+        // ACCOUNT_DELETE_V1 (12/24): 앱 안에서 바로 삭제 (두 번 확인)
+        const del = mk("button", "fd-link", t("fd_del_acct")); del.type = "button";
+        del.onclick = async () => {
+          if (!confirm(t("fd_del_q")) || !confirm(t("fd_del_q2"))) return;
+          del.disabled = true;
+          try { await api("/account/delete", { confirm: true }); GAUTH.clear(); alert(t("fd_del_done")); loginBox(); load(); }
+          catch (e) { alert(e.message); del.disabled = false; }
+        };
         const p = mk("p", "fd-msg", "✓ " + t(LG("fd_logged")) + " · ");
         p.append(out, " · ", del);
         box.replaceChildren(p); return;

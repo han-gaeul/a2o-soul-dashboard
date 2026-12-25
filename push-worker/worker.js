@@ -248,6 +248,44 @@ async function banAuthor(env, row, why) {
   await env.DB.batch(keys.map((k) => env.DB.prepare("INSERT OR REPLACE INTO bans (key, until, why) VALUES (?, ?, ?)").bind(k, until, why)));
 }
 
+// ACCOUNT_DELETE_V1 (12/24): 앱 안에서 바로 계정 삭제 (App Store 5.1.1(v)) — 그 계정으로 남긴 것을 전부 지움. 신고 차단 기록만 최대 30일 남음
+async function deleteAccount(req, env) {
+  if (!env.DB) return json(req, { error: "준비 중이에요" }, 503);
+  if (req.method !== "POST") return json(req, { error: "not found" }, 404);
+  await schema(env);
+  const me = await who(req, env);
+  if (!me.uid) return json(req, { error: "login" }, 401);
+  if (me.admin) return json(req, { error: "관리자 계정은 여기서 지울 수 없어요" }, 400);  // 운영 글까지 지워지는 실수 막기
+  const b = await req.json().catch(() => ({}));
+  if (b.confirm !== true) return json(req, { error: "confirm" }, 400);
+  const U = me.uid, K = `u:${me.uid}`;
+  const run = async (sql, ...a) => {
+    try { await env.DB.prepare(sql).bind(...a).run(); return true; } catch (e) { return /no such table/i.test(String(e && e.message)); }  // 아직 안 만들어진 표는 지울 것도 없음
+  };
+  const jobs = [
+    // 내 글에 달린 댓글·사진·좋아요 → 남의 글에 단 내 댓글(개수 맞추기) → 내 글
+    ["DELETE FROM images WHERE post IN (SELECT id FROM posts WHERE uid = ?)", U],
+    ["DELETE FROM post_likes WHERE who = ? OR post IN (SELECT id FROM posts WHERE uid = ?)", K, U],
+    ["DELETE FROM comments WHERE post IN (SELECT id FROM posts WHERE uid = ?)", U],
+    ["UPDATE posts SET comments = MAX(0, comments - (SELECT COUNT(*) FROM comments c WHERE c.post = posts.id AND c.uid = ?)) WHERE id IN (SELECT post FROM comments WHERE uid = ?)", U, U],
+    ["DELETE FROM comments WHERE uid = ?", U],
+    ["DELETE FROM posts WHERE uid = ?", U],
+    ["DELETE FROM food_likes WHERE who = ? OR fid IN (SELECT id FROM food WHERE uid = ?)", K, U],
+    ["DELETE FROM food WHERE uid = ?", U],
+    ["DELETE FROM menu_tips WHERE uid = ?", U],
+    ["DELETE FROM pcvote WHERE uid = ? OR sub IN (SELECT id FROM pcsub WHERE uid = ?)", U, U],
+    ["DELETE FROM pcsub WHERE uid = ?", U],
+    ["DELETE FROM pcs WHERE uid = ?", U],
+    ["DELETE FROM usync WHERE uid = ?", U],
+    ["DELETE FROM ranks WHERE who = ?", K],
+    ["DELETE FROM rank_users WHERE uid = ?", U],
+    ["DELETE FROM reports WHERE who = ?", K],
+  ];
+  let ok = true;
+  for (const [sql, ...a] of jobs) ok = (await run(sql, ...a)) && ok;
+  return ok ? json(req, { ok: true }) : json(req, { error: "일부를 지우지 못했어요. 잠시 뒤 다시 눌러 주세요" }, 500);
+}
+
 // 🎮 SOUL 놀이터 랭킹 — 게임별 이번 주(KST 월요일 0시 초기화) · 역대 최고. 사람당(로그인 uid 또는 기기) 제일 좋은 기록 하나만
 const RANK_GAMES = {  // 최대 점수(말 안 되는 값 거르기) · asc = 낮을수록 좋음(짝 맞추기: 시도×10000 + 초)
   "zoom": { max: 1000 }, "quiz": { max: 10 },
@@ -905,7 +943,10 @@ async function food(req, env, url) {
     if (!me.admin) q += " AND f.hidden = 0";
     if (menu) { q += " AND f.menu = ?"; args.push(menu); }
     const rows = (await env.DB.prepare(q + " ORDER BY f.id DESC LIMIT 200").bind(...args).all()).results;
-    return json(req, { login: !!me.uid, admin: me.admin, banned: me.banned, items: rows.map((r) => foodPub(r, me)) });
+    // FOOD_BLOCK_V1 (12/24): by = 작성자 구분값(되돌릴 수 없는 짧은 해시) — 화면에서 '이 사람 글 안 보기'에만 씀
+    const by = new Map();
+    for (const u of new Set(rows.map((r) => r.uid || r.dev).filter(Boolean))) by.set(u, (await sha((env.BOARD_SALT || "a2o") + "by:" + u)).slice(0, 12));
+    return json(req, { login: !!me.uid, admin: me.admin, banned: me.banned, items: rows.map((r) => ({ ...foodPub(r, me), by: by.get(r.uid || r.dev) || "" })) });
   }
   // 가봤어요 👍: 누르면 켜고 다시 누르면 끔
   if (p === "/food/like" && req.method === "POST") {
@@ -1707,6 +1748,7 @@ export default {
 
     if (url.pathname === "/yt-hook") return youtubeHook(req, env);
     if (url.pathname === "/auth/google" && req.method === "POST") return sessIssue(req, env);
+    if (url.pathname === "/account/delete") return deleteAccount(req, env);
     if (url.pathname === "/pc/mine") return myPhotocards(req, env);
     if (url.pathname === "/sync") return syncStore(req, env);
     if (url.pathname.startsWith("/pc/")) return pcSubmissions(req, env, url);  // 회원 포카 등록·확인
