@@ -7109,12 +7109,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-25T20:11+09:00",
-  "slow_at": "2026-12-25T19:51+09:00",
+  "at": "2026-12-25T20:20+09:00",
+  "slow_at": "2026-12-25T20:20+09:00",
   "usage_at": "2026-12-25T20:11+09:00"
  },
  "x_media": {
-  "at": "2026-12-25T19:51+09:00",
+  "at": "2026-12-25T20:20+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -7287,9 +7287,26 @@
     "permalink": "https://x.com/SBSNOW/status/2136367107126526092",
     "timestamp": "2026-12-25T07:43:04.000Z",
     "video": false
+   },
+   "2136415328947310872": {
+    "author": "SBSNOW",
+    "author_name": "SBSNOW",
+    "caption": "﹡˖˟༝ 🎀귀여워서 미안해요 타고난 걸 어떡해요🎀˖˟ ༝˖˟\n크리스마스보다 더 소중한 가요대전 네 컷 #2.💫\n\n💎A2O LITE \n💎A2O SOUL \n💎MEOVV\n💎ITZY \n\n&lt;2026 SBS 가요대전 30th&gt;\n☞ 12월 24일 [목] ~ 12월 25일 [금] 일산 킨텍스\n\n#SBS #2026SBS가요대전30th #SBS가요대전\n#포토그레이 #PHOTOGRAY https://x.com/SBSNOW/status/2136415328947310872/photo/1",
+    "images": [
+     "https://pbs.twimg.com/media/HaYSUT4bwAE7bj1.jpg",
+     "https://pbs.twimg.com/media/HaYSU3VaUAARGtP.jpg",
+     "https://pbs.twimg.com/media/HaYSVZlaUAAhCnK.jpg",
+     "https://pbs.twimg.com/media/HaYSV7GaUAAS_WY.jpg",
+     "https://pbs.twimg.com/media/HaYSWcXaAAA1EnV.jpg",
+     "https://pbs.twimg.com/media/HaYSW9_aAAAe1oh.jpg",
+     "https://pbs.twimg.com/media/HaYSXqtaEAA7dad.jpg"
+    ],
+    "permalink": "https://x.com/SBSNOW/status/2136415328947310872",
+    "timestamp": "2026-12-25T10:54:41.000Z",
+    "video": false
    }
   },
-  "since_id": "2136367107126526092"
+  "since_id": "2136415328947310872"
  },
  "x_official_votes": {
   "at": "2026-12-25T18:10+09:00",
