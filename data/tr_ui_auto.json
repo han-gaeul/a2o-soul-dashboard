@@ -1699,5 +1699,59 @@
 "id": "Dukungan SONO Gayo Daejeon · Truk LED dekat KINTEX Goyang (9:00-17:00)",
 "th": "การสนับสนุน SONO งาน Gayo Daejeon · รถ LED ใกล้ KINTEX โกยัง (9:00-17:00)",
 "pt": "Apoio ao SONO no Gayo Daejeon · Caminhão de LED perto do KINTEX, Goyang (9:00-17:00)"
+},
+"서울 CU 편의점 전광판 (3300여 개 매장)": {
+"en": "Seoul CU convenience store LED board (3,300+ stores)",
+"ja": "ソウルCUコンビニ電光掲示板（店舗3,300件以上）",
+"zh": "首尔CU便利店LED电子屏（3300余家门店）",
+"es": "Pantalla LED de tiendas CU en Seúl (más de 3300 tiendas)",
+"id": "Papan LED toko CU Seoul (3.300+ gerai)",
+"th": "จอ LED ร้านสะดวกซื้อ CU ในโซล (มากกว่า 3,300 สาขา)",
+"pt": "Painel LED das lojas de conveniência CU em Seul (mais de 3.300 lojas)"
+},
+"소노 SBS 응원 트럭 · 킨텍스 인근": {
+"en": "SONO SBS support truck · near KINTEX",
+"ja": "SONO SBS応援トラック · KINTEX付近",
+"zh": "SONO SBS应援卡车 · KINTEX附近",
+"es": "Camión de apoyo de SONO SBS · cerca de KINTEX",
+"id": "Truk dukungan SONO SBS · dekat KINTEX",
+"th": "รถบรรทุกเชียร์ SONO SBS · ใกล้ KINTEX",
+"pt": "Caminhão de apoio SONO SBS · perto da KINTEX"
+},
+"알루어 빌보드 광고 · 타임스퀘어 서울 (10–23시)": {
+"en": "ALURE billboard ad · Times Square Seoul (10:00–23:00)",
+"ja": "ALURE ビルボード広告 · タイムスクエア・ソウル（10–23時）",
+"zh": "ALURE广告牌 · 首尔Times Square（10–23点）",
+"es": "Anuncio en valla de ALURE · Times Square Seúl (10–23 h)",
+"id": "Iklan billboard ALURE · Times Square Seoul (10–23)",
+"th": "โฆษณาบิลบอร์ด ALURE · Times Square โซล (10–23 น.)",
+"pt": "Anúncio em outdoor de ALURE · Times Square Seul (10h–23h)"
+},
+"자이 생일 광고 · 서울 CU 편의점 전광판 (15초, 일 50회 이상)": {
+"en": "ZAI birthday ad · Seoul CU convenience store LED board (15 sec, 50+ times a day)",
+"ja": "ZAI誕生日広告 · ソウルCUコンビニ電光掲示板（15秒、1日50回以上）",
+"zh": "ZAI生日广告 · 首尔CU便利店LED电子屏（15秒，每日50次以上）",
+"es": "Anuncio de cumpleaños de ZAI · Pantalla LED de tiendas CU en Seúl (15 seg, más de 50 veces al día)",
+"id": "Iklan ulang tahun ZAI · Papan LED toko CU Seoul (15 detik, 50+ kali sehari)",
+"th": "โฆษณาวันเกิด ZAI · จอ LED ร้านสะดวกซื้อ CU ในโซล (15 วินาที, มากกว่า 50 ครั้งต่อวัน)",
+"pt": "Anúncio de aniversário de ZAI · Painel LED das lojas CU em Seul (15 seg, mais de 50 vezes por dia)"
+},
+"킨텍스 인근": {
+"en": "Near KINTEX",
+"ja": "KINTEX付近",
+"zh": "KINTEX附近",
+"es": "Cerca de KINTEX",
+"id": "Dekat KINTEX",
+"th": "ใกล้ KINTEX",
+"pt": "Perto da KINTEX"
+},
+"타임스퀘어 서울": {
+"en": "Times Square Seoul",
+"ja": "タイムスクエア・ソウル",
+"zh": "首尔Times Square",
+"es": "Times Square Seúl",
+"id": "Times Square Seoul",
+"th": "Times Square โซล",
+"pt": "Times Square Seul"
 }
 }
