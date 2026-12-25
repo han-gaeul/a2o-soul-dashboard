@@ -1753,5 +1753,23 @@
 "id": "Times Square Seoul",
 "th": "Times Square โซล",
 "pt": "Times Square Seul"
+},
+"알루어 빌보드 광고 · 영등포 타임스퀘어 아트 캔버스 (10:00-23:00)": {
+"en": "ALURE billboard ad · Yeongdeungpo Times Square Art Canvas (10:00-23:00)",
+"ja": "ALURE ビルボード広告 · 永登浦タイムスクエア アートキャンバス (10:00-23:00)",
+"zh": "ALURE 广告牌 · 永登浦时代广场艺术画布 (10:00-23:00)",
+"es": "Anuncio en valla de ALURE · Lienzo de arte Times Square Yeongdeungpo (10:00-23:00)",
+"id": "Iklan billboard ALURE · Yeongdeungpo Times Square Art Canvas (10:00-23:00)",
+"th": "โฆษณาบิลบอร์ด ALURE · Yeongdeungpo Times Square Art Canvas (10:00-23:00)",
+"pt": "Anúncio em outdoor de ALURE · Tela de arte Times Square Yeongdeungpo (10:00-23:00)"
+},
+"영등포 타임스퀘어 아트 캔버스": {
+"en": "Yeongdeungpo Times Square Art Canvas",
+"ja": "永登浦タイムスクエア アートキャンバス",
+"zh": "永登浦时代广场艺术画布",
+"es": "Lienzo de arte Times Square Yeongdeungpo",
+"id": "Yeongdeungpo Times Square Art Canvas",
+"th": "Yeongdeungpo Times Square Art Canvas",
+"pt": "Tela de arte Times Square Yeongdeungpo"
 }
 }
