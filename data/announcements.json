@@ -2594,6 +2594,24 @@
    "permalink": "https://x.com/A2O_SOUL/status/2136329498710970745",
    "timestamp": "2026-12-25T05:13:38.000Z"
   },
+  "x:2136371390299148772": {
+   "caption": "[#가요대전]\n잠시 후, 5시 30분 '2026 SBS 가요대전 30th'에 A2O SOUL이 출연합니다.\n팬 여러분의 많은 시청 부탁드립니다.\n\n#A2O #A2OSOUL\n#2026SBS가요대전30th",
+   "excerpt": "[#가요대전]\n잠시 후, 5시 30분 '2026 SBS 가요대전 30th'에 A2O SOUL이 출연합니다.\n팬 여러분의 많은 시청 부탁드립니다.\n\n#A2O #A2OSOUL\n#2026SBS가요대전30th",
+   "items": [
+    {
+     "confidence": 0.9,
+     "date": "2026-12-25",
+     "end_date": null,
+     "kind": "broadcast",
+     "place": "SBS",
+     "time": "17:30",
+     "title": "2026 SBS 가요대전 30th 출연",
+     "url": null
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2136371390299148772",
+   "timestamp": "2026-12-25T08:00:05.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -7038,7 +7056,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2136329498710970745"
+   "since_id": "2136371390299148772"
   }
  },
  "x_fans": {
@@ -7052,9 +7070,9 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-25T16:50+09:00",
+  "at": "2026-12-25T17:01+09:00",
   "slow_at": "2026-12-25T16:50+09:00",
-  "usage_at": "2026-12-25T14:00+09:00"
+  "usage_at": "2026-12-25T17:01+09:00"
  },
  "x_media": {
   "at": "2026-12-25T16:50+09:00",
@@ -7235,7 +7253,7 @@
   "since_id": "2136367107126526092"
  },
  "x_official_votes": {
-  "at": "2026-12-25T16:50+09:00",
+  "at": "2026-12-25T17:01+09:00",
   "deep": 1,
   "last": {
    "official": [],
@@ -7246,7 +7264,7 @@
   "v": 2
  },
  "x_show_photos": {
-  "at": "2026-12-25T16:01+09:00",
+  "at": "2026-12-25T17:01+09:00",
   "fancams": {
    "2126482456123420999": {
     "author": "StudioK_twt",
@@ -7808,7 +7826,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-25T16:50+09:00",
+  "at": "2026-12-25T17:01+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
