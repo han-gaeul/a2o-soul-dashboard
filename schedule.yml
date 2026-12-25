@@ -39,7 +39,7 @@ events:
   - { date: 2026-11-16, time: "18:00", type: 기타, title: Dancing in the Dark 퍼포먼스 비디오 공개, url: "https://youtu.be/RRfoJjvqr7k" }
   # 연말 무대
   - { date: 2026-12-18, time: "19:00", type: 음방, title: KBS 가요대축제 출연, url: "https://x.com/KBSJAPAN/status/2132800345931665918" }  # KBS2 생방송 19:00 (KBS아레나) · KBS World 동시 생중계, 방송 시간 변경 공지 12/15
-  - { date: 2026-12-25, time: "14:30", type: 라이브, title: SBS 가요대전 레드카펫, url: "https://youtube.com/live/muZvPT0U-u8" }  # 공식 X 12/25 14:13 공지 · 일본·대만은 이 링크로 못 봄
+  - { date: 2026-12-25, time: "14:30", type: 라이브, title: SBS 가요대전 레드카펫, no_tweet: true, url: "https://youtube.com/live/muZvPT0U-u8" }  # 공식 X 12/25 14:13 공지 · 일본·대만은 이 링크로 못 봄
   - { date: 2026-12-25, time: "17:30", type: 음방, title: SBS 가요대전 출연 }  # 30주년 양일 개최 중 DAY 2 (킨텍스) 17:30 — 인스티즈 연말 일정표 기준, 공식 편성 나오면 확인
   - { date: 2026-12-31, time: "20:50", type: 음방, title: MBC 가요대제전 출연 }  # 2026-12-14 MBC 37팀 라인업 공개 (싱글리스트 등)
   - { date: 2026-12-03, time: "16:00", type: 행사, title: "세계청년대회 특집 콘서트 〈THE WAY〉 관람 신청 마감 (사연 신청)", short: 신청, url: "https://docs.google.com/forms/d/e/1FAIpQLScedqEnbzWigCxEGQZZUEWpp-4viuvfzH5iE8-nJIOWku6_FA/viewform" }

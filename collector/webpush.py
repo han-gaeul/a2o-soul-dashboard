@@ -342,10 +342,14 @@ def candidates(dash, site, now):
             continue
         st = _kst(f"{e['date']} {tm}")
         live = next((x for x in lives if x.get("show") and x["show"] in (e.get("title") or "")), None)
+        if e.get("type") == "라이브" and re.match(r"https://(www\.)?(youtube\.com|youtu\.be)/", e.get("url") or ""):  # 일정에 라이브 주소가 직접 적혀 있으면 그 링크로 (레드카펫 등)
+            live = {"url": e["url"]}
         if -timedelta(minutes=30) <= st - now <= timedelta(hours=1, minutes=10):
             out.append((f"ev|{e['date']}|{tm}|{e['title']}", "show", "show",
                         {"name": e["title"], "t": tm, "url": (live or {}).get("url") or site, "parts": [e["title"]], "tr": tr, "now": now >= st,
                          "credit": e.get("credit") or "", "no_draft": True}))  # 1시간 전은 푸시만
+        if e.get("no_tweet"):  # 공식 글이 이미 있어 리트윗으로 대신하는 일정 — 푸시만
+            continue
         # 트윗: 방송 시작 시각에 하나 — 3시간 전부터 미리 예약해 두고(트윗 페이지 '예약됨'에서 보고 취소 가능) 워커가 그 시각(post_at)에 올림
         # live_time: TV 방송 시각과 유튜브 라이브 시각이 다를 때 트윗은 라이브 시각 기준 (일정 표시는 time 그대로)
         ltm = e.get("live_time") if re.fullmatch(r"\d{2}:\d{2}", str(e.get("live_time") or "")) else tm
