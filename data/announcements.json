@@ -6576,6 +6576,38 @@
    "permalink": "https://x.com/Sunnykivi/status/2136322268016021859",
    "timestamp": "2026-12-25T04:44:54.000Z"
   },
+  "xs:2136383256618557627": {
+   "caption": "💙피크닠 #핔차트 이미지투표 기사 송출 공지 \n\n✅ 주제 : 산타도 최애로 픽할 크리스마스 대표 버건디 착붙 아티스트 \n✅ 아티스트 : #에이투오소울 #에이든\n✅ 중앙데일리 기사 내 팬 포스터 삽입\n\n💙Picnic #PicChart image Vote Article Release Notice \n\n✅ Subject : Even Santa’s Christmas Bias, Rocking Burgundy! \n✅ Artist : #A2OSOUL #AYDEN \n✅ Fan poster to be included in a global Joongang Daily article\n\n#Picnic #피크닠 #이미지투표 #에이투오소울 #에이든 #A2OSOUL #AYDEN \n\n@Ayden_Thalassa \n님의 시안 \n\nhttps://www.koreajoongangdaily.com/entertainment/boy-band-a2o-souls-ayden-voted-kpop-artist-who-looks-best-in-burgundy-for-christmas/13040567",
+   "excerpt": "💙피크닠 #핔차트 이미지투표 기사 송출 공지 \n\n✅ 주제 : 산타도 최애로 픽할 크리스마스 대표 버건디 착붙 아티스트 \n✅ 아티스트 : #에이투오소울 #에이든\n✅ 중앙데일리 기사 내 팬 포스터 삽입\n\n💙Picnic #PicChart image Vote",
+   "items": [
+    {
+     "app": "",
+     "confidence": 0.6,
+     "date": null,
+     "end": null,
+     "end_date": null,
+     "kind": "vote",
+     "place": null,
+     "show": "",
+     "start": null,
+     "time": null,
+     "title": "[팬 계정] 💙피크닠 #핔차트 이미지투표 기사 송출 공지",
+     "url": "https://www.koreajoongangdaily.com/entertainment/boy-band-a2o-souls-ayden-voted-kpop-artist-who-looks-best-in-burgundy-for-christmas/13040567"
+    }
+   ],
+   "permalink": "https://x.com/picnic_kr/status/2136383256618557627",
+   "timestamp": "2026-12-25T08:47:15.000Z"
+  },
+  "xs:2136388892739920318": {
+   "caption": "🐶 엔딩 네컷\n구두 신어서 미끄러울까봐 떨면서 봤는데\n오늘도 무대 찢었고! 미모 미쳤고! 또 입덕함\n\n#제트 #ZET #A2OSOUL https://x.com/dongramini/status/2136388892739920318/photo/1",
+   "excerpt": "🐶 엔딩 네컷\n구두 신어서 미끄러울까봐 떨면서 봤는데\n오늘도 무대 찢었고! 미모 미쳤고! 또 입덕함\n\n#제트 #ZET #A2OSOUL https://x.com/dongramini/status/2136388892739920318/photo/1",
+   "images": [
+    "https://pbs.twimg.com/media/HaX6XxTa4AAYwsu.jpg"
+   ],
+   "items": [],
+   "permalink": "https://x.com/dongramini/status/2136388892739920318",
+   "timestamp": "2026-12-25T09:09:38.000Z"
+  },
   "xv:2119672177347981651": {
    "caption": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아트리움\n\n[ONLINE] 뮤직아트 온라인몰\n🛒온라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 23:59 (KST)\n\n[OFFLINE] 영풍문고 스타필드수원점 내 음반매장\n🛒오프라인 응모기간 : 2026.11.08 (일) 14:00 ~ 11.10 (화) 21:00 (KST)\n\n🌠응모자 전원 미공개 셀카 포토카드 15종 중 1종 랜덤 증정\n\n🔗https://t.co/I1sj0S6DOk",
    "excerpt": "[💿] A2O SOUL DEBUT EP [SUPERSTAR]\n발매 기념 공개 팬사인회\n\n📢응모 마감 D-1‼️\n✨당일 공개 팬사인회에서 SPECIAL STAGE가 진행됩니다.\n\n📅2026.11.14 (토) 19:30 (KST)\n📍스타필드 수원 타워 아",
@@ -7070,12 +7102,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-25T18:41+09:00",
-  "slow_at": "2026-12-25T18:21+09:00",
+  "at": "2026-12-25T18:50+09:00",
+  "slow_at": "2026-12-25T18:50+09:00",
   "usage_at": "2026-12-25T17:01+09:00"
  },
  "x_media": {
-  "at": "2026-12-25T18:21+09:00",
+  "at": "2026-12-25T18:50+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -7753,8 +7785,8 @@
   }
  },
  "x_support": {
-  "at": "2026-12-25T15:50+09:00",
-  "since_id": "2136322268016021859"
+  "at": "2026-12-25T18:50+09:00",
+  "since_id": "2136388892739920318"
  },
  "x_tl": {
   "since_id": "2136097988699410935"
