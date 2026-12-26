@@ -83,6 +83,16 @@ supports:
     host: "@Sunnykivi (ZAI_LightBringer)"
     url: https://x.com/Sunnykivi/status/2136697512979484972
     image: https://pbs.twimg.com/amplify_video_thumb/2136697415139033088/img/3SXWVvN1IPAqU_8V.jpg
+  - kind: 생일카페
+    member: SEOHA
+    title: "서하 생일 포토 케이크 · 도쿄 긴시초 TIG CAFE (평일 11:00~18:00, 토일·공휴일 10:00~18:00 · 12/31~1/8 휴무 · A2O SOUL 케이크는 1/31까지)"
+    start: 2026-12-26
+    end: 2027-01-10
+    place: 도쿄 긴시초 TIG CAFE
+    host: "@tigcafe"
+    url: https://x.com/tigcafe/status/2136657781377917297
+    image: https://pbs.twimg.com/media/HabtkatboAA9Zbs.jpg
+    country: JP
   - kind: 광고
     member: ZAI
     title: "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)"
