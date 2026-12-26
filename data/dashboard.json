@@ -24170,6 +24170,20 @@
    "start": "2027-02-09",
    "title": "2027 시원 생일카페 (장소 곧 공개)",
    "url": "https://x.com/HBDSEEONE0210/status/2132745663343657442"
+  },
+  {
+   "end": "2099-12-31",
+   "host": "@Sunnykivi (ZAI_LightBringer)",
+   "images": [
+    "https://pbs.twimg.com/amplify_video_thumb/2136697415139033088/img/3SXWVvN1IPAqU_8V.jpg"
+   ],
+   "kind": "광고",
+   "member": "ZAI",
+   "place": "서울 서초구 사평대로 205 파미에스테이션",
+   "start": "2099-12-31",
+   "tbd": "True",
+   "title": "자이 생일 광고 · 고속터미널 파미에스테이션 전광판 (3일간 · 피크닠 1월 생일 투표 1위 보상)",
+   "url": "https://x.com/Sunnykivi/status/2136697512979484972"
   }
  ],
  "timeline": [
@@ -26590,6 +26604,17 @@
    "th": "'เราเหมือนเมมเบอร์คนไหน' ย้ายจากแท็บเมมเบอร์ไปแท็บเล่นเกม",
    "zh": "「找找和我像的成员」从成员页移到了游乐场页"
   },
+  "날짜 미정": {
+   "en": "Date TBA",
+   "es": "Fecha por confirmar",
+   "fil": "Iaanunsyo pa ang petsa",
+   "id": "Tanggal menyusul",
+   "ja": "日程未定",
+   "pt": "Data a definir",
+   "th": "ยังไม่กำหนดวัน",
+   "vi": "Chưa có ngày",
+   "zh": "日期待定"
+  },
   "날짜·장소·주최와 포스터가 나오고, 누르면 공지 글이 열려요": {
    "en": "Shows the date, place, host and poster; tap to open the notice",
    "es": "Muestra fecha, lugar, organizador y póster; toca para abrir el aviso",
@@ -28626,6 +28651,17 @@
    "th": "โซล เขตซอแดมุน ถนนยอนเซ-โร 13 ห้างฮุนไดซินชน U-PLEX",
    "zh": "首尔 西大门区 延世路13 现代百货 新村店 U-PLEX"
   },
+  "서울 서초구 사평대로 205 파미에스테이션": {
+   "en": "Famille Station, 205 Sapyeong-daero, Seocho-gu, Seoul",
+   "es": "Famille Station, 205 Sapyeong-daero, Seocho-gu, Seúl",
+   "fil": "Famille Station, 205 Sapyeong-daero, Seocho-gu, Seoul",
+   "id": "Famille Station, 205 Sapyeong-daero, Seocho-gu, Seoul",
+   "ja": "ソウル 瑞草区 サピョン大路205 ファミエステーション",
+   "pt": "Famille Station, 205 Sapyeong-daero, Seocho-gu, Seul",
+   "th": "Famille Station, 205 Sapyeong-daero, Seocho-gu, โซล",
+   "vi": "Famille Station, 205 Sapyeong-daero, Seocho-gu, Seoul",
+   "zh": "首尔 瑞草区 砂坪大路205 Famille Station"
+  },
   "서울 신촌": {
    "en": "Sinchon, Seoul",
    "es": "Sinchon, Seúl",
@@ -30615,6 +30651,17 @@
    "pt": "Anúncio de aniversário do ZAI · telão Signature Dosan, Gangnam (6h–23h · 30 s, 100x/dia)",
    "th": "โฆษณาวันเกิด ZAI · จอยักษ์ Signature Dosan กังนัม (06:00–23:00 · 30 วินาที วันละ 100 ครั้ง)",
    "zh": "ZAI 生日广告 · 江南Signature Dosan大屏 (06:00~23:00 · 30秒 每天100次)"
+  },
+  "자이 생일 광고 · 고속터미널 파미에스테이션 전광판 (3일간 · 피크닠 1월 생일 투표 1위 보상)": {
+   "en": "ZAI birthday ad · Famille Station screens, Express Bus Terminal (3 days · Picnic January birthday vote 1st-place reward)",
+   "es": "Anuncio de cumpleaños de ZAI · Pantallas de Famille Station, Express Bus Terminal (3 días · premio al 1.er puesto en la votación de cumpleaños de enero de Picnic)",
+   "fil": "Birthday ad ni ZAI · Mga screen sa Famille Station, Express Bus Terminal (3 araw · premyo sa 1st place sa January birthday vote ng Picnic)",
+   "id": "Iklan ulang tahun ZAI · Layar Famille Station, Express Bus Terminal (3 hari · hadiah juara 1 voting ulang tahun Januari Picnic)",
+   "ja": "ZAI誕生日広告・高速ターミナル ファミエステーションのビジョン（3日間・Picnic 1月誕生日投票1位特典）",
+   "pt": "Anúncio de aniversário do ZAI · Telas da Famille Station, Express Bus Terminal (3 dias · prêmio de 1º lugar na votação de aniversário de janeiro do Picnic)",
+   "th": "โฆษณาวันเกิด ZAI · จอ Famille Station สถานีขนส่ง Express Bus Terminal (3 วัน · รางวัลอันดับ 1 โหวตวันเกิดเดือนมกราคมของ Picnic)",
+   "vi": "Quảng cáo sinh nhật ZAI · Màn hình Famille Station, Express Bus Terminal (3 ngày · phần thưởng hạng 1 bình chọn sinh nhật tháng 1 của Picnic)",
+   "zh": "ZAI 生日应援 · 高速巴士客运站 Famille Station 大屏（3天 · PICNIC 1月生日投票第一名奖励）"
   },
   "자이 생일 광고 · 고향 스자좡 버스 정류장 (양면)": {
    "en": "ZAI birthday ad · bus stop in his hometown Shijiazhuang (double-sided)",
