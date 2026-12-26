@@ -77,6 +77,14 @@ supports:
     image: img/sup/zai-haidilao.webp   # 전체 특전 종이컵·엽서·스티커·젓가락, 선착 핀버튼·키링·메모지
   - kind: 광고
     member: ZAI
+    title: "자이 생일 광고 · 고속터미널 파미에스테이션 전광판 (3일간 · 피크닠 1월 생일 투표 1위 보상)"
+    tbd: true   # 날짜 추후 확정 (12/26 공지) — 나오면 이 줄 빼고 start·end 적기
+    place: 서울 서초구 사평대로 205 파미에스테이션
+    host: "@Sunnykivi (ZAI_LightBringer)"
+    url: https://x.com/Sunnykivi/status/2136697512979484972
+    image: https://pbs.twimg.com/amplify_video_thumb/2136697415139033088/img/3SXWVvN1IPAqU_8V.jpg
+  - kind: 광고
+    member: ZAI
     title: "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)"
     start: 2026-12-31
     end: 2027-01-06

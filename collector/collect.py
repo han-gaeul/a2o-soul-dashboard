@@ -213,6 +213,8 @@ def load_fan_files(cfg):
     for x in support_add.supports():
         m_ = re.search(r"(?:x|twitter)\.com/[^/]+/status/(\d+)", str(x.get("url") or ""))
         imgs = [str(x["image"])] if x.get("image") else (simg.get(m_.group(1)) or [] if m_ else [])  # image: 로 직접 지정하면 그걸, 아니면 공지 글 사진
+        if x.get("tbd"):  # SUP_TBD_V1 (12/26): 날짜 미정 — 맨 뒤로 보내고 카드엔 '날짜 미정'. 푸시·일정·캘린더엔 안 나감 (날짜 나오면 tbd 빼고 start·end 적기)
+            x = {**x, "start": "2099-12-31", "end": "2099-12-31"}
         cfg["supports"].append({**{k: str(v) for k, v in x.items() if v is not None and k != "image"}, "images": imgs[:4],
                                 "start": _dt(x.get("start"), "support.yml start"),
                                 "end": _dt(x.get("end") or x.get("start"), "support.yml end")})
@@ -2532,7 +2534,7 @@ def write_calendar(cfg, extra_events=()):
         event(f"vote-{i}-{end}", f"🗳 {v.get('show', '')} {v.get('title', '투표')} 마감".strip(), end, url=v.get("url"),
               desc=f"앱: {v['app']}" if v.get("app") else None, alarms=(180, 30))
     for i, x in enumerate(cfg["supports"]):
-        if x.get("kind") in ("광고", "서포트", "나눔"):
+        if x.get("kind") in ("광고", "서포트", "나눔") or x.get("tbd"):
             continue  # AD_NO_SCHED_V1 (12/23): 광고·서포트는 일정·캘린더 구독에서 뺌 (응원 탭엔 그대로)
         who = f"{x['member']} " if x.get("member") else ""
         event(f"support-{i}-{x['start']}", f"☕ {who}{x.get('kind', '')} {x.get('title', '')}".strip(),

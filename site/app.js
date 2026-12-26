@@ -530,7 +530,7 @@ if ("serviceWorker" in navigator) {
       parts: vs.map((x, i) => ({ label: (n ? words[i].slice(0, -n) : words[i]).join(" "), url: x.url })) };
   });
   // AD_NO_SCHED_V1 (12/23): 광고·서포트는 며칠~몇 주 걸려 있는 거라 일정에선 빼고 응원 탭 팬 이벤트·멤버 프로필에만
-  const supportEvents = (data.supports || []).filter((x) => x.start >= todayKst && !["광고", "서포트", "나눔"].includes(x.kind)).map((x) => ({
+  const supportEvents = (data.supports || []).filter((x) => !x.tbd && x.start >= todayKst && !["광고", "서포트", "나눔"].includes(x.kind)).map((x) => ({
     date: x.start, type: x.kind, title: `☕ ${[x.member, x.title].filter(Boolean).join(" ")}`, url: x.url,
   }));
   // 일정 구분: 방송(음방·라이브) / 기념일(생일·데뷔 기념일) / 기타(투표 마감·서포트·발매 등)
@@ -2258,13 +2258,13 @@ if ("serviceWorker" in navigator) {
         if (imgs.length > 1) pic.append(el("span", { class: "sup-n" }, `+${imgs.length - 1}`));
       } else pic.append(fall());
       const on = x.start <= todayKst;
-      pic.append(el("span", { class: `sup-st${on ? " on" : ""}` }, on ? t("sup_on") : `D-${dleft(x.start)}`));
+      pic.append(el("span", { class: `sup-st${on ? " on" : ""}` }, x.tbd ? tc("날짜 미정") : on ? t("sup_on") : `D-${dleft(x.start)}`));  // SUP_TBD_V1
       return el(x.url ? "a" : "div", { class: "support sup-card", ...(x.url ? { href: x.url, target: "_blank", rel: "noopener" } : {}) }, pic,
         el("div", { class: "sup-body" },
           el("div", { class: "sup-tags" }, el("span", { class: "chip" }, tc(x.kind) || "-"), el("span", { class: "sup-mem" }, x.member || t("lg_all")), x.country ? el("span", {}, flag(x.country)) : null),
           el("b", { class: "sup-t" }, cut ? cut[1] : full),
           cut ? el("div", { class: "sup-d" }, cut[2]) : null,
-          el("div", { class: "sup-d" }, `📅 ${md(x.start)}${x.open_end ? " ~" : x.end && x.end !== x.start ? ` ~ ${md(x.end)}` : ""}`),
+          el("div", { class: "sup-d" }, x.tbd ? `📅 ${tc("날짜 미정")}` : `📅 ${md(x.start)}${x.open_end ? " ~" : x.end && x.end !== x.start ? ` ~ ${md(x.end)}` : ""}`),
           x.place ? el("div", { class: "sup-d" }, `📍 ${tc(x.place)}`) : null,
           x.design ? el("div", { class: "sup-d" }, `🎨 ${tc("디자인")} ${x.design}`) : null,
           el("div", { class: "sup-d sup-by" }, [x.host ? t("host", { v: x.host }) : "", x.credit ? t("tip_by", { who: x.credit }) : ""].filter(Boolean).join(" · "))));
@@ -2775,7 +2775,7 @@ if ("serviceWorker" in navigator) {
       sections.unshift(el("section", { class: "dlg-sec", id: "dlg-events" }, el("h3", { class: "mem-h" }, `🎂 ${t("mem_events")}`),
         ...myEv.map((x) => el("div", { class: `support${(x.images || []).length ? " has-img" : ""}` },
           el("div", {}, el("span", { class: `chip ${x.start <= todayKst ? "chip-on" : ""}` }, tc(x.kind) || "-"), " ", el("b", {}, tc(x.title))),
-          el("div", { class: "muted" }, x.end && x.end !== x.start ? `${dd(x.start)} ~ ${dd(x.end)}` : dd(x.start),
+          el("div", { class: "muted" }, x.tbd ? tc("날짜 미정") : x.end && x.end !== x.start ? `${dd(x.start)} ~ ${dd(x.end)}` : dd(x.start),
             x.place ? ` · ${tc(x.place)}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
           supThumbs(x), x.url ? ext(x.url, "↗") : null))));
     }
