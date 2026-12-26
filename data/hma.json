@@ -1,21 +1,21 @@
 {
  "round": 1,
- "as_of": "2026-12-27 01:40",
+ "as_of": "2026-12-27 01:50",
  "rank": 6,
- "rate": 4.06,
+ "rate": 4.05,
  "total": 19,
  "rows": [
   {
    "rank": 5,
    "name": "에반",
    "en": "EVAN",
-   "rate": 7.0
+   "rate": 6.99
   },
   {
    "rank": 6,
    "name": "A2O SOUL",
    "en": "",
-   "rate": 4.06,
+   "rate": 4.05,
    "me": true
   },
   {
