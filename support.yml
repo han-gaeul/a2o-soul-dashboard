@@ -66,6 +66,15 @@ supports:
     place: "\u200e\ud64d\ub300\uc785\uad6c\uc5ed ART WRAPPING 7\uba74 \ub3d9\uc2dc \uc1a1\ucd9c"   # 앞의 안 보이는 글자는 그대로 둠 (바꾸면 새 일정으로 보고 푸시가 또 나감)
     host: "@Nunahye_01"
     url: https://x.com/Nunahye_01/status/2136033972740317295
+  - kind: 생일카페
+    member: ZAI
+    title: "자이 생일 이벤트 · 하이디라오 홍대점 '짜이디라오에 오세요' (10:00~다음 날 05:00, 라스트오더 03:00 · 매장 이용 안 해도 특전 수령)"
+    start: 2027-01-06
+    end: 2027-01-09
+    place: 서울 마포구 양화로 176 와이즈파크 5층 하이디라오 홍대점
+    host: "@ZAI_Hebeisheng (zai's 河北省)"
+    url: https://x.com/ZAI_Hebeisheng   # 공지 글을 X에서 못 찾아 주최 계정 (운영자가 포스터로 제보) — 글 나오면 바꾸기. 해시태그 #짜이디라오에오세요 #杜嘉一生日快乐呀
+    image: img/sup/zai-haidilao.webp   # 전체 특전 종이컵·엽서·스티커·젓가락, 선착 핀버튼·키링·메모지
   - kind: 광고
     member: ZAI
     title: "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)"
