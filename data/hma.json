@@ -1,6 +1,6 @@
 {
  "round": 1,
- "as_of": "2026-12-26 15:50",
+ "as_of": "2026-12-26 16:00",
  "rank": 6,
  "rate": 4.39,
  "total": 19,
@@ -9,7 +9,7 @@
    "rank": 5,
    "name": "에반",
    "en": "EVAN",
-   "rate": 7.53
+   "rate": 7.52
   },
   {
    "rank": 6,
@@ -22,7 +22,7 @@
    "rank": 7,
    "name": "튜이드",
    "en": "TUIDE",
-   "rate": 4.12
+   "rate": 4.11
   }
  ],
  "url": "https://awards.hanteo.com/2026/vote/"
