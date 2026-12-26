@@ -24124,6 +24124,19 @@
    "url": "https://x.com/kiyomiwendy_/status/2136079913329557651"
   },
   {
+   "end": "2027-01-09",
+   "host": "@ZAI_Hebeisheng (zai's 河北省)",
+   "images": [
+    "img/sup/zai-haidilao.webp"
+   ],
+   "kind": "생일카페",
+   "member": "ZAI",
+   "place": "서울 마포구 양화로 176 와이즈파크 5층 하이디라오 홍대점",
+   "start": "2027-01-06",
+   "title": "자이 생일 이벤트 · 하이디라오 홍대점 '짜이디라오에 오세요' (10:00~다음 날 05:00, 라스트오더 03:00 · 매장 이용 안 해도 특전 수령)",
+   "url": "https://x.com/ZAI_Hebeisheng"
+  },
+  {
    "end": "2027-01-06",
    "host": "@Sunnykivi (ZAI_LightBringer)",
    "images": [
@@ -28587,6 +28600,17 @@
    "th": "151 Yanghwa-ro, Mapo-gu, โซล, HONG DAE VEGA",
    "zh": "首尔麻浦区杨花路151 弘大 VEGA"
   },
+  "서울 마포구 양화로 176 와이즈파크 5층 하이디라오 홍대점": {
+   "en": "Haidilao Hongdae, 5F Wise Park, 176 Yanghwa-ro, Mapo-gu, Seoul",
+   "es": "Haidilao Hongdae, Wise Park 5.ª planta, 176 Yanghwa-ro, Mapo-gu, Seúl",
+   "fil": "Haidilao Hongdae, 5F Wise Park, 176 Yanghwa-ro, Mapo-gu, Seoul",
+   "id": "Haidilao Hongdae, Wise Park lt. 5, 176 Yanghwa-ro, Mapo-gu, Seoul",
+   "ja": "ソウル 麻浦区 楊花路176 ワイズパーク5階 海底撈 弘大店",
+   "pt": "Haidilao Hongdae, Wise Park 5º andar, 176 Yanghwa-ro, Mapo-gu, Seul",
+   "th": "Haidilao สาขาฮงแด ชั้น 5 Wise Park, 176 Yanghwa-ro, Mapo-gu, โซล",
+   "vi": "Haidilao Hongdae, tầng 5 Wise Park, 176 Yanghwa-ro, Mapo-gu, Seoul",
+   "zh": "首尔 麻浦区 杨花路176 Wise Park 5楼 海底捞弘大店"
+  },
   "서울 삼성(코엑스)": {
    "en": "Samseong (COEX), Seoul",
    "es": "Samseong (COEX), Seúl",
@@ -30670,6 +30694,17 @@
    "pt": "Brindes de aniversário do ZAI · 25 de cada: adesivos, mini frame cards e chaveiros (formulário abre 25/12, 21:00 KST · frete 40 THB)",
    "th": "แจกของวันเกิด ZAI · สติกเกอร์ มินิเฟรมการ์ด พวงกุญแจ อย่างละ 25 ชิ้น (เปิดฟอร์ม 25 ธ.ค. 19:00 เวลาไทย · ค่าส่ง 40 บาท)",
    "zh": "ZAI生日周边无料 · 贴纸·迷你相框卡·钥匙扣各25份 (12/25 21:00 KST 开放申请表 · 运费40泰铢)"
+  },
+  "자이 생일 이벤트 · 하이디라오 홍대점 '짜이디라오에 오세요' (10:00~다음 날 05:00, 라스트오더 03:00 · 매장 이용 안 해도 특전 수령)": {
+   "en": "ZAI birthday event · Haidilao Hongdae 'Come to ZAIdilao' (10:00–05:00 next day, last order 03:00 · gifts available without dining)",
+   "es": "Evento de cumpleaños de ZAI · Haidilao Hongdae «Ven a ZAIdilao» (10:00–05:00, último pedido 03:00 · regalos sin necesidad de consumir)",
+   "fil": "Birthday event ni ZAI · Haidilao Hongdae 'Tara sa ZAIdilao' (10:00–05:00, last order 03:00 · makukuha ang gifts kahit hindi kumain)",
+   "id": "Event ulang tahun ZAI · Haidilao Hongdae 'Ayo ke ZAIdilao' (10:00–05:00, last order 03:00 · hadiah bisa diambil tanpa makan)",
+   "ja": "ZAI誕生日イベント・海底撈 弘大店「ザイディラオへどうぞ」（10:00~翌5:00、L.O. 3:00・店舗を利用しなくても特典受け取り可）",
+   "pt": "Evento de aniversário do ZAI · Haidilao Hongdae 'Venha ao ZAIdilao' (10:00–05:00, último pedido 03:00 · brindes mesmo sem consumir)",
+   "th": "อีเวนต์วันเกิด ZAI · Haidilao สาขาฮงแด 'มา ZAIdilao กันนะ' (10:00–05:00, ออเดอร์สุดท้าย 03:00 · รับของขวัญได้โดยไม่ต้องทานที่ร้าน)",
+   "vi": "Sự kiện sinh nhật ZAI · Haidilao Hongdae 'Đến ZAIdilao nhé' (10:00–05:00, gọi món cuối 03:00 · nhận quà không cần dùng bữa)",
+   "zh": "ZAI 生日活动 · 海底捞弘大店「欢迎来到ZAI底捞」（10:00~次日05:00，最后点单03:00 · 不用餐也可领取特典）"
   },
   "자이 생일카페 · 상하이 (10:00~19:00, 14:30 케이크 커팅)": {
    "en": "ZAI Birthday Cafe · Shanghai (10:00~19:00, 14:30 Cake Cutting)",
