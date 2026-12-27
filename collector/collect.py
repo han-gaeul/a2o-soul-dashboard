@@ -212,7 +212,7 @@ def load_fan_files(cfg):
     import support_add  # 트윗 초안 페이지에서 넣은 생카·광고 (SUPPORT_ADD_V1)
     for x in support_add.supports():
         m_ = re.search(r"(?:x|twitter)\.com/[^/]+/status/(\d+)", str(x.get("url") or ""))
-        imgs = [str(x["image"])] if x.get("image") else (simg.get(m_.group(1)) or [] if m_ else [])  # image: 로 직접 지정하면 그걸, 아니면 공지 글 사진
+        imgs = [str(i) for i in (x["image"] if isinstance(x["image"], list) else [x["image"]])] if x.get("image") else (simg.get(m_.group(1)) or [] if m_ else [])  # image: 로 직접 지정하면 그걸, 아니면 공지 글 사진
         if x.get("tbd"):  # SUP_TBD_V1 (12/26): 날짜 미정 — 맨 뒤로 보내고 카드엔 '날짜 미정'. 푸시·일정·캘린더엔 안 나감 (날짜 나오면 tbd 빼고 start·end 적기)
             x = {**x, "start": "2099-12-31", "end": "2099-12-31"}
         cfg["supports"].append({**{k: str(v) for k, v in x.items() if v is not None and k != "image"}, "images": imgs[:4],
