@@ -105,6 +105,17 @@ supports:
       - https://pbs.twimg.com/media/HahmIymaIAAK3d3.jpg
       - https://pbs.twimg.com/media/HahmIyqa4AAPddL.jpg
       - https://pbs.twimg.com/media/HahmIynbwAA_6zq.jpg
+  - kind: 생일카페
+    member: ZAI
+    title: "자이 생일카페 '단단말이' · 카페 치어럽 (1인 1음료 필수, 특전 수령·뽑기용 영수증 보관 · 특전 쇼핑백·종이컵·엽서)"
+    start: 2027-01-06
+    end: 2027-01-06
+    place: 서울 마포구 잔다리로 30-32 1층 카페 치어럽
+    host: "@PeachoneZAI"
+    url: https://x.com/PeachoneZAI/status/2137119326490734843   # 운영 시간은 공지에 없음 (12/27) — 나오면 제목 괄호에 추가
+    image:
+      - https://pbs.twimg.com/media/HaiRry6bAAArYjC.jpg
+      - https://pbs.twimg.com/media/HaiRryxawAArbn0.jpg
   - kind: 광고
     member: ZAI
     title: "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)"
