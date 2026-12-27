@@ -23962,6 +23962,19 @@
    "url": "https://x.com/Ayden_Thalassa/status/2135627190427619697"
   },
   {
+   "end": "2027-01-14",
+   "host": "@Sunnykivi (ZAI_LightBringer)",
+   "images": [
+    "['https://pbs.twimg.com/media/HahmIymaIAAK3d3.jpg', 'https://pbs.twimg.com/media/HahmIyqa4AAPddL.jpg', 'https://pbs.twimg.com/media/HahmIynbwAA_6zq.jpg']"
+   ],
+   "kind": "광고",
+   "member": "ZAI",
+   "place": "서울 광진구 화양동 건대입구역 (2·7호선) 1번 위치",
+   "start": "2026-12-31",
+   "title": "자이 생일 광고 · 건대입구역 전광판 (15일간 · STARVIBE 1월 생일 투표 1위 보상)",
+   "url": "https://x.com/Sunnykivi/status/2137070335715635568"
+  },
+  {
    "end": "2027-01-06",
    "host": "@Sunnykivi (ZAI_LightBringer)",
    "images": [
@@ -28666,6 +28679,17 @@
    "th": "ตึก Blue Pearl 129-3 ชองดัมดง กังนัมกู โซล",
    "zh": "首尔江南区清潭洞129-3 蓝珍珠大厦"
   },
+  "서울 광진구 화양동 건대입구역 (2·7호선) 1번 위치": {
+   "en": "Konkuk Univ. Station (Lines 2·7), position 1, Hwayang-dong, Gwangjin-gu, Seoul",
+   "es": "Estación Konkuk Univ. (líneas 2 y 7), posición 1, Gwangjin-gu, Seúl",
+   "fil": "Konkuk Univ. Station (Line 2·7), position 1, Gwangjin-gu, Seoul",
+   "id": "Stasiun Konkuk Univ. (Jalur 2·7), posisi 1, Gwangjin-gu, Seoul",
+   "ja": "ソウル 広津区 華陽洞 建大入口駅（2・7号線）1番位置",
+   "pt": "Estação Konkuk Univ. (linhas 2 e 7), posição 1, Gwangjin-gu, Seul",
+   "th": "สถานี Konkuk Univ. (สาย 2·7) ตำแหน่งที่ 1, Gwangjin-gu, โซล",
+   "vi": "Ga Konkuk Univ. (tuyến 2·7), vị trí số 1, Gwangjin-gu, Seoul",
+   "zh": "首尔 广津区 华阳洞 建大入口站（2·7号线）1号点位"
+  },
   "서울 마포구 신촌로2안길 40 카페07": {
    "en": "Seoul, Mapo-gu, Sinchon-ro 2-an-gil 40, Cafe07",
    "es": "Seúl, Mapo-gu, Sinchon-ro 2-an-gil 40, Cafe07",
@@ -30724,6 +30748,17 @@
    "pt": "Anúncio de aniversário do ZAI · telão Signature Dosan, Gangnam (6h–23h · 30 s, 100x/dia)",
    "th": "โฆษณาวันเกิด ZAI · จอยักษ์ Signature Dosan กังนัม (06:00–23:00 · 30 วินาที วันละ 100 ครั้ง)",
    "zh": "ZAI 生日广告 · 江南Signature Dosan大屏 (06:00~23:00 · 30秒 每天100次)"
+  },
+  "자이 생일 광고 · 건대입구역 전광판 (15일간 · STARVIBE 1월 생일 투표 1위 보상)": {
+   "en": "ZAI birthday ad · Konkuk Univ. Station screen (15 days · STARVIBE January birthday vote 1st-place reward)",
+   "es": "Anuncio de cumpleaños de ZAI · Pantalla de la estación Konkuk Univ. (15 días · premio al 1.er puesto en la votación de cumpleaños de enero de STARVIBE)",
+   "fil": "Birthday ad ni ZAI · Screen sa Konkuk Univ. Station (15 araw · premyo sa 1st place sa January birthday vote ng STARVIBE)",
+   "id": "Iklan ulang tahun ZAI · Layar Stasiun Konkuk Univ. (15 hari · hadiah juara 1 voting ulang tahun Januari STARVIBE)",
+   "ja": "ZAI誕生日広告・建大入口駅ビジョン（15日間・STARVIBE 1月誕生日投票1位特典）",
+   "pt": "Anúncio de aniversário do ZAI · Tela da estação Konkuk Univ. (15 dias · prêmio de 1º lugar na votação de aniversário de janeiro do STARVIBE)",
+   "th": "โฆษณาวันเกิด ZAI · จอสถานี Konkuk Univ. (15 วัน · รางวัลอันดับ 1 โหวตวันเกิดเดือนมกราคมของ STARVIBE)",
+   "vi": "Quảng cáo sinh nhật ZAI · Màn hình ga Konkuk Univ. (15 ngày · phần thưởng hạng 1 bình chọn sinh nhật tháng 1 của STARVIBE)",
+   "zh": "ZAI 生日应援 · 建大入口站大屏（15天 · STARVIBE 1月生日投票第一名奖励）"
   },
   "자이 생일 광고 · 고속터미널 파미에스테이션 전광판 (3일간 · 피크닠 1월 생일 투표 1위 보상)": {
    "en": "ZAI birthday ad · Famille Station screens, Express Bus Terminal (3 days · Picnic January birthday vote 1st-place reward)",
