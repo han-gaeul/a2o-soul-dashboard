@@ -24224,6 +24224,20 @@
   },
   {
    "end": "2027-01-06",
+   "host": "@PeachoneZAI",
+   "images": [
+    "https://pbs.twimg.com/media/HaiRry6bAAArYjC.jpg",
+    "https://pbs.twimg.com/media/HaiRryxawAArbn0.jpg"
+   ],
+   "kind": "생일카페",
+   "member": "ZAI",
+   "place": "서울 마포구 잔다리로 30-32 1층 카페 치어럽",
+   "start": "2027-01-06",
+   "title": "자이 생일카페 '단단말이' · 카페 치어럽 (1인 1음료 필수, 특전 수령·뽑기용 영수증 보관 · 특전 쇼핑백·종이컵·엽서)",
+   "url": "https://x.com/PeachoneZAI/status/2137119326490734843"
+  },
+  {
+   "end": "2027-01-06",
    "host": "@Sunnykivi (ZAI_LightBringer)",
    "images": [
     "https://pbs.twimg.com/media/HZJ4bgNWAAA2kAS.jpg"
@@ -28744,6 +28758,17 @@
    "vi": "Haidilao Hongdae, tầng 5 Wise Park, 176 Yanghwa-ro, Mapo-gu, Seoul",
    "zh": "首尔 麻浦区 杨花路176 Wise Park 5楼 海底捞弘大店"
   },
+  "서울 마포구 잔다리로 30-32 1층 카페 치어럽": {
+   "en": "Cafe Cheer Up, 1F, 30-32 Jandari-ro, Mapo-gu, Seoul",
+   "es": "Cafe Cheer Up, planta baja, 30-32 Jandari-ro, Mapo-gu, Seúl",
+   "fil": "Cafe Cheer Up, 1F, 30-32 Jandari-ro, Mapo-gu, Seoul",
+   "id": "Cafe Cheer Up, lt. 1, 30-32 Jandari-ro, Mapo-gu, Seoul",
+   "ja": "ソウル 麻浦区 チャンダリ路30-32 1階 Cafe Cheer Up",
+   "pt": "Cafe Cheer Up, térreo, 30-32 Jandari-ro, Mapo-gu, Seul",
+   "th": "Cafe Cheer Up ชั้น 1, 30-32 Jandari-ro, Mapo-gu, โซล",
+   "vi": "Cafe Cheer Up, tầng 1, 30-32 Jandari-ro, Mapo-gu, Seoul",
+   "zh": "首尔 麻浦区 Jandari-ro 30-32 1楼 Cafe Cheer Up"
+  },
   "서울 삼성(코엑스)": {
    "en": "Samseong (COEX), Seoul",
    "es": "Samseong (COEX), Seúl",
@@ -30891,6 +30916,17 @@
    "th": "อีเวนต์วันเกิด ZAI · Haidilao สาขาฮงแด 'มา ZAIdilao กันนะ' (10:00–05:00, ออเดอร์สุดท้าย 03:00 · รับของขวัญได้โดยไม่ต้องทานที่ร้าน)",
    "vi": "Sự kiện sinh nhật ZAI · Haidilao Hongdae 'Đến ZAIdilao nhé' (10:00–05:00, gọi món cuối 03:00 · nhận quà không cần dùng bữa)",
    "zh": "ZAI 生日活动 · 海底捞弘大店「欢迎来到ZAI底捞」（10:00~次日05:00，最后点单03:00 · 不用餐也可领取特典）"
+  },
+  "자이 생일카페 '단단말이' · 카페 치어럽 (1인 1음료 필수, 특전 수령·뽑기용 영수증 보관 · 특전 쇼핑백·종이컵·엽서)": {
+   "en": "ZAI birthday café 'Dandan-mari' · Cafe Cheer Up (one drink per person required, keep your receipt for gifts & lucky draw · gifts: shopping bag, paper cup, postcard)",
+   "es": "Café de cumpleaños de ZAI 'Dandan-mari' · Cafe Cheer Up (una bebida por persona obligatoria, guarda el recibo para los regalos y el sorteo · regalos: bolsa, vaso de papel y postal)",
+   "fil": "Birthday café ni ZAI 'Dandan-mari' · Cafe Cheer Up (kailangan ng 1 inumin bawat tao, itago ang resibo para sa gifts at bunutan · gifts: shopping bag, paper cup, postcard)",
+   "id": "Kafe ulang tahun ZAI 'Dandan-mari' · Cafe Cheer Up (wajib 1 minuman per orang, simpan struk untuk hadiah & undian · hadiah: tas belanja, gelas kertas, kartu pos)",
+   "ja": "ZAI誕生日カフェ「ダンダンマリ」・Cafe Cheer Up（1人1ドリンク必須、特典受け取り・くじ用にレシート保管・特典 ショッピングバッグ、紙コップ、ポストカード）",
+   "pt": "Café de aniversário do ZAI 'Dandan-mari' · Cafe Cheer Up (uma bebida por pessoa obrigatória, guarde o recibo para brindes e sorteio · brindes: sacola, copo de papel e cartão-postal)",
+   "th": "คาเฟ่วันเกิด ZAI 'Dandan-mari' · Cafe Cheer Up (ต้องสั่งเครื่องดื่มคนละ 1 แก้ว เก็บใบเสร็จไว้รับของขวัญและจับรางวัล · ของขวัญ: ถุงช้อปปิ้ง แก้วกระดาษ โปสต์การ์ด)",
+   "vi": "Quán cà phê sinh nhật ZAI 'Dandan-mari' · Cafe Cheer Up (bắt buộc 1 đồ uống/người, giữ hóa đơn để nhận quà & bốc thăm · quà: túi, cốc giấy, bưu thiếp)",
+   "zh": "ZAI 生日咖啡厅「Dandan-mari」· Cafe Cheer Up（每人须点一杯饮品，请保留小票领取特典和抽奖 · 特典：购物袋、纸杯、明信片）"
   },
   "자이 생일카페 · 상하이 (10:00~19:00, 14:30 케이크 커팅)": {
    "en": "ZAI Birthday Cafe · Shanghai (10:00~19:00, 14:30 Cake Cutting)",
