@@ -54,16 +54,16 @@ APOLOGY_UNTIL = "2026-12-10T03:00:00+09:00"
 # RECAP_V1 (12/28): 생활기록부 알림 — 한 번만 (운영자 요청)
 RECAP_FROM, RECAP_UNTIL = "2026-12-28T13:00:00+09:00", "2026-12-28T22:30:00+09:00"
 RECAP = {
-    "ko": ("🏫 2026 소울리 생활기록부 나왔어요", "최애가 담임! 올해 내 덕질 성적표 받고 단체사진도 찍어요 (1/3까지)"),
-    "en": ("🏫 Your 2026 SOULIE Report Card is here", "Your bias is your teacher. Get your grades and take a class photo (until Jan 3, KST)"),
-    "ja": ("🏫 2026 SOULIE通知表ができました", "担任は推し！今年の推し活の成績をもらって、クラス写真も撮ろう（1/3まで）"),
-    "zh": ("🏫 2026 SOULIE 成绩单来啦", "班主任是本命！领取今年的追星成绩单，再拍张班级合影（截至1/3）"),
-    "es": ("🏫 Ya está tu Boletín SOULIE 2026", "Tu bias es tu profe. Mira tus notas y tómate la foto de clase (hasta el 3/1, KST)"),
-    "id": ("🏫 Rapor SOULIE 2026 sudah keluar", "Bias-mu jadi wali kelas. Lihat nilaimu dan foto kelas bareng (sampai 3 Jan, KST)"),
-    "th": ("🏫 สมุดพก SOULIE 2026 มาแล้ว", "เมนเป็นครูประจำชั้น! มารับผลการเรียนและถ่ายรูปหมู่กัน (ถึง 3 ม.ค.)"),
-    "pt": ("🏫 Seu Boletim SOULIE 2026 chegou", "Seu bias é o professor. Veja suas notas e tire a foto da turma (até 3/1, KST)"),
-    "fil": ("🏫 Narito na ang 2026 SOULIE Report Card mo", "Bias mo ang teacher mo. Kunin ang grades at magpa-class photo (hanggang Ene 3, KST)"),
-    "vi": ("🏫 Học bạ SOULIE 2026 đã có", "Bias là giáo viên chủ nhiệm. Nhận điểm và chụp ảnh lớp nhé (đến 3/1, giờ Hàn)"),
+    "ko": ("🏫 2026 에투소 생활기록부 나왔어요", "최애가 담임! 올해 내 덕질 성적표 받고 단체사진도 찍어요 (1/3까지)"),
+    "en": ("🏫 Your 2026 A2O SOUL Fan Report Card is here", "Your bias is your teacher. Get your grades and take a class photo (until Jan 3, KST)"),
+    "ja": ("🏫 2026 A2O SOUL推し活通知表ができました", "担任は推し！今年の推し活の成績をもらって、クラス写真も撮ろう（1/3まで）"),
+    "zh": ("🏫 2026 A2O SOUL 粉丝成绩单来啦", "班主任是本命！领取今年的追星成绩单，再拍张班级合影（截至1/3）"),
+    "es": ("🏫 Ya está tu Boletín Fan A2O SOUL 2026", "Tu bias es tu profe. Mira tus notas y tómate la foto de clase (hasta el 3/1, KST)"),
+    "id": ("🏫 Rapor Fan A2O SOUL 2026 sudah keluar", "Bias-mu jadi wali kelas. Lihat nilaimu dan foto kelas bareng (sampai 3 Jan, KST)"),
+    "th": ("🏫 สมุดพกแฟน A2O SOUL 2026 มาแล้ว", "เมนเป็นครูประจำชั้น! มารับผลการเรียนและถ่ายรูปหมู่กัน (ถึง 3 ม.ค.)"),
+    "pt": ("🏫 Seu Boletim de Fã A2O SOUL 2026 chegou", "Seu bias é o professor. Veja suas notas e tire a foto da turma (até 3/1, KST)"),
+    "fil": ("🏫 Narito na ang 2026 A2O SOUL Fan Report Card mo", "Bias mo ang teacher mo. Kunin ang grades at magpa-class photo (hanggang Ene 3, KST)"),
+    "vi": ("🏫 Học bạ fan A2O SOUL 2026 đã có", "Bias là giáo viên chủ nhiệm. Nhận điểm và chụp ảnh lớp nhé (đến 3/1, giờ Hàn)"),
 }
 # SANTA_V1 (12/24): 산타 놀이 알림 — 한 번만 (운영자 요청)
 SANTA_FROM, SANTA_UNTIL = "2026-12-24T19:08:00+09:00", "2026-12-24T23:30:00+09:00"
