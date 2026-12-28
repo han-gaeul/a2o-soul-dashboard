@@ -827,6 +827,14 @@ if ("serviceWorker" in navigator) {
     if (!MOBILE && $("tabs") && (WIDE || chips.length <= 2)) $("tabs").append($("quickLinks"));
   }
   // 📖 스밍·투표 가이드 바로가기 (설문: 가이드 요청 많은데 응원 탭 안쪽이라 못 찾음) — 한 번 열어 보면 숨김
+  // RECAP_V1 (12/28): 🏫 2026 소울리 생활기록부 띠 — 1/3까지
+  if ($("recapLink") && todayKst <= "2027-01-03") {
+    const S = { ko: ["2026 소울리 생활기록부", "최애가 담임! 올해 내 덕질 성적표 · 1/3까지"], en: ["2026 SOULIE Report Card", "Your bias is your teacher. See your grades · until Jan 3"], ja: ["2026 SOULIE通知表", "担任は推し！今年の推し活の成績は？・1/3まで"], zh: ["2026 SOULIE成绩单", "班主任是本命！领取今年的追星成绩单 · 截至1/3"],
+      es: ["Boletín SOULIE 2026", "Tu bias es tu profe. Mira tus notas · hasta el 3/1"], id: ["Rapor SOULIE 2026", "Bias-mu jadi wali kelas. Lihat nilaimu · sampai 3/1"], th: ["สมุดพก SOULIE 2026", "เมนเป็นครูประจำชั้น! มาดูเกรดกัน · ถึง 3 ม.ค."], pt: ["Boletim SOULIE 2026", "Seu bias é o professor. Veja suas notas · até 3/1"],
+      fil: ["2026 SOULIE Report Card", "Bias mo ang teacher mo. Tingnan ang grades · hanggang Ene 3"], vi: ["Sổ học bạ SOULIE 2026", "Bias là giáo viên chủ nhiệm. Xem điểm nhé · đến 3/1"] }[LANG] || ["2026 SOULIE Report Card", "Your bias is your teacher. See your grades · until Jan 3"];
+    $("recapLink").replaceChildren(el("span", { class: "sl-i", "aria-hidden": "true" }, "🏫"), el("span", { class: "sl-t" }, el("b", {}, S[0]), el("small", {}, S[1])), el("span", { "aria-hidden": "true" }, "›"));
+    $("recapLink").hidden = false;
+  }
   // SANTA_V1 (12/24): 🎅 올해 내 산타는 누구? 띠 — 12/25까지만
   if ($("santaLink") && todayKst <= "2026-12-25") {
     const S = { ko: ["올해 내 산타는 누구?", "질문 3개로 내 산타 만나기"], en: ["Who's your Santa this year?", "Find out in 3 questions"], ja: ["今年の私のサンタは誰？", "3つの質問でサンタに会おう"], zh: ["今年我的圣诞老人是谁？", "3 个问题见到你的圣诞老人"],
