@@ -24242,6 +24242,20 @@
    "url": "https://x.com/Sunnykivi/status/2137070335715635568"
   },
   {
+   "country": "CN",
+   "end": "2027-01-02",
+   "host": "@TAISIRIUSB",
+   "images": [
+    "https://pbs.twimg.com/media/Ham_z13awAAX0c3.jpg"
+   ],
+   "kind": "광고",
+   "member": "TAI",
+   "place": "상하이 글로벌 하버 · 항저우 후빈 in77 · 광저우 OneLink Walk · 청두 캐피타몰 진뉴",
+   "start": "2026-12-31",
+   "title": "타이 새해 서포트 · 중국 4개 도시 대형 전광판 『Four City Screens』 (현지 10:00~22:00)",
+   "url": "https://x.com/TAISIRIUSB/status/2137450406930481275"
+  },
+  {
    "end": "2027-01-06",
    "host": "@Sunnykivi (ZAI_LightBringer)",
    "images": [
@@ -24507,6 +24521,19 @@
    "url": "https://x.com/Sunnykivi/status/2130898006152990856"
   },
   {
+   "end": "2027-01-30",
+   "host": "@BIGCChoice (빅크) · 일정 안내 @Sunnykivi",
+   "images": [
+    "https://pbs.twimg.com/media/HZOhNnYasAAkMcX.jpg"
+   ],
+   "kind": "광고",
+   "member": "ZAI",
+   "place": "신용산역 출구",
+   "start": "2027-01-20",
+   "title": "자이 생일 광고 · 신용산역 출구 (빅크 1월 생일 투표 1위 보상)",
+   "url": "https://x.com/Sunnykivi/status/2137416430769590755"
+  },
+  {
    "end": "2027-02-10",
    "host": "@HBDSEEONE0210",
    "images": [],
@@ -24529,20 +24556,6 @@
    "tbd": "True",
    "title": "자이 생일 광고 · 고속터미널 파미에스테이션 전광판 (3일간 · 피크닠 1월 생일 투표 1위 보상)",
    "url": "https://x.com/Sunnykivi/status/2136697512979484972"
-  },
-  {
-   "end": "2099-12-31",
-   "host": "@BIGCChoice (빅크)",
-   "images": [
-    "https://pbs.twimg.com/media/HZOhNnYasAAkMcX.jpg"
-   ],
-   "kind": "광고",
-   "member": "ZAI",
-   "place": "종합운동장역 메트로게이트",
-   "start": "2099-12-31",
-   "tbd": "True",
-   "title": "자이 생일 광고 · 종합운동장역 메트로게이트 (빅크 1월 생일 투표 1위 보상)",
-   "url": "https://x.com/BIGCChoice/status/2131237544662876257"
   }
  ],
  "timeline": [
@@ -28867,6 +28880,16 @@
    "th": "ฉายวิดีโอ",
    "zh": "放映会"
   },
+  "상하이 글로벌 하버 · 항저우 후빈 in77 · 광저우 OneLink Walk · 청두 캐피타몰 진뉴": {
+   "en": "Shanghai Global Harbor · Hangzhou Hubin in77 · Guangzhou OneLink Walk · Chengdu CapitaMall Jinniu",
+   "es": "Shanghai Global Harbor · Hangzhou Hubin in77 · Guangzhou OneLink Walk · Chengdu CapitaMall Jinniu",
+   "fil": "Shanghai Global Harbor · Hangzhou Hubin in77 · Guangzhou OneLink Walk · Chengdu CapitaMall Jinniu",
+   "id": "Shanghai Global Harbor · Hangzhou Hubin in77 · Guangzhou OneLink Walk · Chengdu CapitaMall Jinniu",
+   "ja": "上海 Global Harbor・杭州 湖浜 in77・広州 OneLink Walk・成都 CapitaMall 金牛",
+   "pt": "Shanghai Global Harbor · Hangzhou Hubin in77 · Guangzhou OneLink Walk · Chengdu CapitaMall Jinniu",
+   "th": "Shanghai Global Harbor · Hangzhou Hubin in77 · Guangzhou OneLink Walk · Chengdu CapitaMall Jinniu",
+   "zh": "上海环球港 · 杭州湖滨银泰in77 · 广州万菱汇 · 成都凯德广场金牛"
+  },
   "상하이 황푸구 옌안둥루 447-451 · 청우완미": {
    "en": "Yan'an East Road 447-451, Huangpu District, Shanghai · Qingyou Wanmei",
    "es": "Yan'an East Road 447-451, Distrito de Huangpu, Shanghái · Qingyou Wanmei",
@@ -29864,6 +29887,16 @@
    "pt": "Synnara Record",
    "th": "Synnara Record",
    "zh": "Synnara 唱片"
+  },
+  "신용산역 출구": {
+   "en": "Sinyongsan Station exit",
+   "es": "Salida de la estación Sinyongsan",
+   "fil": "Exit ng Sinyongsan Station",
+   "id": "Pintu keluar Stasiun Sinyongsan",
+   "ja": "新龍山駅出口",
+   "pt": "Saída da estação Sinyongsan",
+   "th": "ทางออกสถานีซินยงซาน",
+   "zh": "新龙山站出口"
   },
   "신인상 = 한터 글로벌 차트 40% + 투표 30% + 심사 30% · 후즈팬·엠넷플러스·쿠궁 결과를 같은 비율(1:1:1)로 반영해요 — 세 앱 모두 투표하기": {
    "en": "Rookie of the Year = Hanteo Global Chart 40% + votes 30% + judges 30% · WHOSFAN, Mnet Plus and COOGOONG count equally (1:1:1) — vote on all three apps",
@@ -31192,6 +31225,16 @@
    "th": "โฆษณาวันเกิด ZAI · จอ LED ร้านสะดวกซื้อ CU ในโซล (15 วินาที, มากกว่า 50 ครั้งต่อวัน)",
    "zh": "ZAI生日广告 · 首尔CU便利店LED电子屏（15秒，每日50次以上）"
   },
+  "자이 생일 광고 · 신용산역 출구 (빅크 1월 생일 투표 1위 보상)": {
+   "en": "ZAI birthday ad · Sinyongsan Station exit (BIGC January birthday vote 1st-place reward)",
+   "es": "Anuncio de cumpleaños de ZAI · salida de la estación Sinyongsan (premio al 1.er puesto en la votación de cumpleaños de enero de BIGC)",
+   "fil": "Birthday ad ni ZAI · exit ng Sinyongsan Station (premyo sa 1st place sa January birthday vote ng BIGC)",
+   "id": "Iklan ulang tahun ZAI · pintu keluar Stasiun Sinyongsan (hadiah juara 1 voting ulang tahun Januari BIGC)",
+   "ja": "ZAI誕生日広告・新龍山駅出口（BIGC 1月誕生日投票1位特典）",
+   "pt": "Anúncio de aniversário do ZAI · saída da estação Sinyongsan (prêmio de 1º lugar na votação de aniversário de janeiro do BIGC)",
+   "th": "โฆษณาวันเกิด ZAI · ทางออกสถานีซินยงซาน (รางวัลอันดับ 1 โหวตวันเกิดเดือนมกราคมของ BIGC)",
+   "zh": "ZAI 生日应援 · 新龙山站出口（BIGC 1月生日投票第一名奖励）"
+  },
   "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)": {
    "en": "ZAI birthday ad · 30 pillar screens at Apgujeong Rodeo Station (5 AM–1 AM · 20 sec, 100x/day)",
    "es": "Anuncio de cumpleaños de ZAI · 30 pantallas en columnas, estación Apgujeong Rodeo (5:00–1:00 · 20 s, 100 veces/día)",
@@ -31200,16 +31243,6 @@
    "pt": "Anúncio de aniversário do ZAI · 30 telas em pilares na estação Apgujeong Rodeo (5h–1h · 20 s, 100x/dia)",
    "th": "โฆษณาวันเกิด ZAI · จอเสา 30 จอ สถานีอัปกูจองโรเดโอ (05:00–01:00 · 20 วินาที วันละ 100 ครั้ง)",
    "zh": "ZAI 生日广告 · 狎鸥亭罗德奥站数字立柱30面 (05:00~次日01:00 · 20秒 每天100次)"
-  },
-  "자이 생일 광고 · 종합운동장역 메트로게이트 (빅크 1월 생일 투표 1위 보상)": {
-   "en": "ZAI birthday ad · Sports Complex Station Metro Gate (BIGC January birthday vote 1st-place reward)",
-   "es": "Anuncio de cumpleaños de ZAI · Metro Gate de la estación Sports Complex (premio al 1.er puesto en la votación de cumpleaños de enero de BIGC)",
-   "fil": "Birthday ad ni ZAI · Metro Gate sa Sports Complex Station (premyo sa 1st place sa January birthday vote ng BIGC)",
-   "id": "Iklan ulang tahun ZAI · Metro Gate Stasiun Sports Complex (hadiah juara 1 voting ulang tahun Januari BIGC)",
-   "ja": "ZAI誕生日広告・総合運動場駅 メトロゲート（BIGC 1月誕生日投票1位特典）",
-   "pt": "Anúncio de aniversário do ZAI · Metro Gate da estação Sports Complex (prêmio de 1º lugar na votação de aniversário de janeiro do BIGC)",
-   "th": "โฆษณาวันเกิด ZAI · เมโทรเกต สถานีสปอร์ตคอมเพล็กซ์ (รางวัลอันดับ 1 โหวตวันเกิดเดือนมกราคมของ BIGC)",
-   "zh": "ZAI 生日应援 · 综合运动场站 Metro Gate（BIGC 1月生日投票第一名奖励）"
   },
   "자이 생일 광고 · 청담 블루펄빌딩 전광판 (06:00~23:00 · 20초 하루 100회)": {
    "en": "ZAI birthday ad · Blue Pearl Building screen, Cheongdam (6 AM–11 PM · 20 sec, 100x/day)",
@@ -31453,16 +31486,6 @@
    "pt": "Além das visualizações, deixe reações também",
    "th": "นอกจากยอดวิวแล้ว ฝากการตอบสนองไว้ด้วย",
    "zh": "在播放量之外，也请留下互动"
-  },
-  "종합운동장역 메트로게이트": {
-   "en": "Sports Complex Station Metro Gate",
-   "es": "Metro Gate de la estación Sports Complex",
-   "fil": "Metro Gate sa Sports Complex Station",
-   "id": "Metro Gate Stasiun Sports Complex",
-   "ja": "総合運動場駅 メトロゲート",
-   "pt": "Metro Gate da estação Sports Complex",
-   "th": "เมโทรเกต สถานีสปอร์ตคอมเพล็กซ์",
-   "zh": "综合运动场站 Metro Gate"
   },
   "좋아요·댓글·공유": {
    "en": "Like, comment, share",
@@ -32334,6 +32357,16 @@
    "pt": "Próximo às saídas 3·4 da Estação Kintex",
    "th": "บริเวณใกล้ทางออก 3·4 สถานีคินเท็กซ์",
    "zh": "Kintex站 3·4号出口附近"
+  },
+  "타이 새해 서포트 · 중국 4개 도시 대형 전광판 『Four City Screens』 (현지 10:00~22:00)": {
+   "en": "TAI New Year support · big screens in 4 Chinese cities 『Four City Screens』 (10:00–22:00 local time)",
+   "es": "Apoyo de Año Nuevo para TAI · pantallas gigantes en 4 ciudades de China 『Four City Screens』 (10:00–22:00 hora local)",
+   "fil": "New Year support para kay TAI · malalaking screen sa 4 na lungsod sa China 『Four City Screens』 (10:00–22:00 lokal na oras)",
+   "id": "Support Tahun Baru TAI · layar besar di 4 kota Tiongkok 『Four City Screens』 (10.00–22.00 waktu setempat)",
+   "ja": "TAI 新年サポート・中国4都市の大型ビジョン『Four City Screens』（現地10:00〜22:00）",
+   "pt": "Apoio de Ano Novo para o TAI · telões em 4 cidades da China 『Four City Screens』 (10:00–22:00 no horário local)",
+   "th": "ซัพพอร์ตปีใหม่ TAI · จอใหญ่ 4 เมืองในจีน 『Four City Screens』 (10:00–22:00 เวลาท้องถิ่น)",
+   "zh": "TAI 新年应援 · 中国四城大屏『Four City Screens』（当地时间 10:00~22:00）"
   },
   "타이 연말 서포트 · 가요대전 지하철 LED 『REWIND』": {
    "en": "TAI Year-End Support · Gayo Daejeon Subway LED 『REWIND』",
