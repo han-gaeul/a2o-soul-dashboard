@@ -50,7 +50,11 @@ def yml_text():
 
 def known():
     """이미 처리한 글 번호가 들어 있는 글자열 (support.yml + 페이지에서 넣거나 '안 넣기' 한 것)"""
-    return yml_text() + " ".join(str(x.get("id")) for x in load())
+    try:
+        skip = SKIP.read_text(encoding="utf-8")  # 자동으로 뺀 글도 (SUPPORT_DUP_V1)
+    except OSError:
+        skip = ""
+    return yml_text() + " ".join(str(x.get("id")) for x in load()) + skip
 
 
 def supports():
@@ -172,3 +176,81 @@ def tidy(j):
     return {"kind": s("kind", 10) if s("kind", 10) in KINDS else "기타", "member": s("member", 10).upper() if s("member", 10).upper() in MEMBERS else "",
             "title": s("title", 80), "start": d("start"), "end": d("end"), "place": s("place", 80),
             "country": s("country", 2).upper() if re.fullmatch(r"[A-Za-z]{2}", s("country", 5)) and s("country", 2).upper() != "KR" else ""}
+
+
+# ---- 중복·후기 글 거르기 (SUPPORT_DUP_V1 12/28, 운영자 요청): 같은 광고를 다른 계정이 또 올린 글·설치 인증샷·축하 글·해시태그 총공은 알림도 목록도 없이 뺌
+#      뺀 글은 data/support_skip.json 에 이유와 함께 남김 (다음에 올라온 같은 내용 글과 비교할 때도 씀)
+SKIP = ROOT / "data" / "support_skip.json"
+HASHTAG_EVENT = re.compile(r"hashtags? project|projeto de hashtags|해시태그\s?(?:프로젝트|총공|이벤트)|话题企划|話題企劃|trend (?:together|participation)|\btrending\b|D-DAY TREND|BILLBOARD TREND|트렌드\s?총공|기사 송출", re.I)
+OTHERS = re.compile(r"#(?:NCT\w*|TXT|IVE|ATEEZ|PLAVE|플레이브|Stray\s?Kids|스트레이키즈|BABYMONSTER|베이비몬스터|ENHYPEN|엔하이픈|RIIZE|aespa|에스파|NMIXX|ITZY|SEVENTEEN|TWS|BOYNEXTDOOR|ZEROBASEONE|CRAVITY|AND2BLE|ALPHADRIVEONE|CORTIS|GOT7|SHINee|BIGBANG|ILLIT|LE_?SSERAFIM|ALLDAYPROJECT|TREASURE|BTS)\b", re.I)
+_DATED = re.compile(r"(?:기간|일시|일정|날짜|投放|时间|時間|期間|期间|日期|\bdates?\b|\bperiod|📅|🗓|📆|🕛|⏰)[^\n]{0,40}\d{1,2}\s?[./월月-]\s?\d{1,2}", re.I)
+_COMMON = set("서울 서울시 서울특별시 한국 대한민국 경기 경기도 고양 고양시 중국 일본 태국 전광판 대형 스크린 빌보드 디지털 포스터 일대 인근 근처 지하철 광고 출구 대합실 매장 건물 앞 입구 외부 지하 승강장 환승 통로 화면 온라인 전체 도심 주변 거리".split())
+
+
+def _day(v):
+    return str(v or "")[:10] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v or "")[:10]) else ""
+
+
+def _spots(f):
+    """장소에서 구별되는 말만 (도로명은 번지까지 붙여서: 양화로151 ≠ 양화로176)"""
+    t = re.sub(r"([가-힣\d]+[로길])\s?(\d+(?:-\d+)?)번?", r" \1\2 ", str(f.get("place") or "")).lower()
+    return {w for w in re.findall(r"[가-힣a-z0-9\u4e00-\u9fff]{2,}", t) if w not in _COMMON and not re.fullmatch(r"\d+\S?|[가-힣]{1,3}구|[\d·]+(?:호선|층|번)", w)}
+
+
+def is_dup(a, b):
+    """같은 멤버 · 같은 장소 · 같은 날짜(한쪽에 날짜가 없으면 멤버·장소만)면 같은 서포트"""
+    if (a.get("member") or "") != (b.get("member") or ""):
+        return False
+    ka, kb = a.get("kind") or "기타", b.get("kind") or "기타"
+    if ka != kb and "기타" not in (ka, kb) and {ka, kb} != {"광고", "서포트"}:
+        return False
+    if not _spots(a) & _spots(b):
+        return False
+    pairs = [(_day(a.get(k)), _day(b.get(k))) for k in ("start", "end")]
+    return all(x == y for x, y in pairs if x and y)
+
+
+def skip_reason(row, have, hosts, today):
+    """새 글이 목록에 올릴 만한 새 소식이 아니면 이유(한국어), 맞으면 "". have = 이미 있는 서포트·먼저 뺀 글의 칸들"""
+    f, text = row.get("fields") or {}, row.get("text") or ""
+    if len({m.lower() for m in OTHERS.findall(text)}) >= 3:
+        return "여러 그룹 대상 서비스·투표 글"
+    if HASHTAG_EVENT.search(text):
+        return "해시태그·기사 글"
+    st, en = _day(f.get("start")), _day(f.get("end"))
+    if (en or st) and (en or st) < today:
+        return "이미 끝남"
+    if st and int(st[:4]) * 12 + int(st[5:7]) - int(today[:4]) * 12 - int(today[5:7]) > 6:
+        st = en = ""  # 반년 넘게 뒤 = 날짜를 잘못 읽은 것
+    if any(is_dup(f, h) for h in have):
+        return "이미 있는 광고·생카"
+    if not st and not en and not ((row.get("author") or "").lower() in hosts and f.get("place")):
+        n = len(re.sub(r"https?://\S+|#\S+|\s", "", text))
+        if (n >= 150 and _DATED.search(re.sub(r"https?://\S+", "", text))) or (n >= 250 and f.get("kind") in ("광고", "생일카페", "서포트")):
+            return ""  # 길게 쓴 공지인데 기간을 못 읽은 것(사진에만 있거나) → 사람이 보게 둠
+        return "날짜 없는 후기·인증 글"
+    return ""
+
+
+def screen(rows, today):
+    """rows에서 중복·후기 글을 빼고 (남은 글, 뺀 글) — 칸을 아직 못 채운 글(again)은 다 채울 때까지 둠"""
+    try:
+        old = json.loads(SKIP.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        old = []
+    sup = supports()
+    hosts = {h.lower() for x in sup for h in re.findall(r"@(\w+)", str(x.get("host") or ""))}
+    have = sup + [o["fields"] for o in old if o.get("fields")]
+    keep, out = [], []
+    for r in sorted(rows, key=lambda x: str(x.get("at") or "")):  # 먼저 올라온 글을 남김
+        why = "" if "fields" not in r or r.get("again") else skip_reason(r, have, hosts, today)
+        if why:
+            out.append({k: r.get(k) for k in ("id", "author", "url", "at", "fields")} | {"why": why})
+        else:
+            keep.append(r)
+        if r.get("fields") and why != "날짜 없는 후기·인증 글":
+            have.append(r["fields"])
+    if out:
+        SKIP.write_text(json.dumps((out[::-1] + old)[:80], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    ids = {r["id"] for r in keep}
+    return [r for r in rows if r["id"] in ids], out

@@ -2236,18 +2236,6 @@ def collect(cfg, rescan=False):
                                    and not not_support(r.get("author"), r.get("text"))]
                             save_json("support_new.json", ([{"id": f["tweet_id"], "author": f["author"], "text": (f.get("caption") or "")[:1500],
                                                              "at": f.get("timestamp"), "url": f.get("permalink"), "img": (f.get("images") or [""])[0]} for f in fresh] + old)[:30])
-                        priv = os.environ.get("VAPID_PRIVATE_KEY")
-                        if fresh and priv:
-                            try:
-                                import webpush
-                                who = ", ".join("@" + xp["author"] for xp in fresh[:3]) + (f" 외 {len(fresh) - 3}" if len(fresh) > 3 else "")
-                                first = (fresh[0].get("caption") or "").strip().replace("\n", " ")[:80]
-                                # SUPPORT_PUSH_V3 (12/22): 페이지가 올라간 뒤에 알림 (먼저 보내면 눌렀을 때 아직 글이 없음) — update.yml 배포 다음 단계 collector/after_deploy.py
-                                webpush.alert_later("https://push.a2osoul-tracker.com", priv, f"📍 새 생카·광고 글 {len(fresh)}개",
-                                                    f"{who} — {first}", tag="support-find",
-                                                    url="https://a2osoul-tracker.com/tweet.html#support")
-                            except Exception as e:  # noqa: BLE001
-                                print(f"[생카·광고 찾기] 관리자 알림 실패: {type(e).__name__}")
                 print(f"[생카·광고 찾기] 새 글 {len(got_s)}개")
             except Exception as e:  # noqa: BLE001
                 print(f"[생카·광고 찾기] 실패: {e}")
@@ -2256,7 +2244,25 @@ def collect(cfg, rescan=False):
         fill_ = [r_ for r_ in rows_ if "fields" not in r_ or r_.get("again") or (support_add.blank(r_["fields"]) and "try" not in r_)][:6]
         for r_ in fill_:
             support_add.fill(r_)
-        if any("fields" in r_ for r_ in fill_):
+        # SUPPORT_DUP_V1 (12/28, 운영자 요청): 같은 광고를 다른 계정이 또 올린 글·인증샷·축하 글·해시태그 총공은 목록·알림에서 뺌 (이유는 data/support_skip.json)
+        rows_, out_ = support_add.screen(rows_, today)
+        for r_ in out_:
+            print(f"[생카·광고 찾기] 뺌: @{r_['author']} {r_['id']} — {r_['why']}")
+        # SUPPORT_PUSH_V1~V4: 새 글이 남으면 관리자 기기로 푸시 — 거르고 난 뒤에 한 번만(told). 페이지가 올라간 다음 보냄(collector/after_deploy.py)
+        tell_ = [r_ for r_ in rows_ if not r_.get("told") and "fields" in r_ and not r_.get("again")]
+        priv = os.environ.get("VAPID_PRIVATE_KEY")
+        if tell_ and priv:
+            try:
+                import webpush
+                who = ", ".join("@" + r_["author"] for r_ in tell_[:3]) + (f" 외 {len(tell_) - 3}" if len(tell_) > 3 else "")
+                first = (tell_[0]["fields"].get("title") or tell_[0].get("text") or "").strip().replace("\n", " ")[:80]
+                webpush.alert_later("https://push.a2osoul-tracker.com", priv, f"📍 새 생카·광고 글 {len(tell_)}개", f"{who} — {first}", tag="support-find",
+                                    url="https://a2osoul-tracker.com/tweet.html#support")
+                for r_ in tell_:
+                    r_["told"] = 1
+            except Exception as e:  # noqa: BLE001
+                print(f"[생카·광고 찾기] 관리자 알림 실패: {type(e).__name__}")
+        if fill_ or out_ or tell_:
             save_json("support_new.json", rows_)
         # 🎂 생카·광고(support.yml) 공지 글 사진 — 글마다 처음 한 번만 받아 둠 (support_img.json, 사진 없는 글도 [] 로 기록해 다시 안 읽음)
         if x_slow:
