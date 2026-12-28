@@ -85,11 +85,12 @@ supports:
     image: https://pbs.twimg.com/amplify_video_thumb/2136697415139033088/img/3SXWVvN1IPAqU_8V.jpg
   - kind: 광고
     member: ZAI
-    title: "자이 생일 광고 · 종합운동장역 메트로게이트 (빅크 1월 생일 투표 1위 보상)"
-    tbd: true   # 12/11 결과 발표 글엔 날짜 없음 — @BIGCChoice가 "#자이 광고가 진행중입니다 ~날짜" 글 올리면 이 줄 빼고 start·end 적기
-    place: 종합운동장역 메트로게이트
-    host: "@BIGCChoice (빅크)"
-    url: https://x.com/BIGCChoice/status/2131237544662876257
+    title: "자이 생일 광고 · 신용산역 출구 (빅크 1월 생일 투표 1위 보상)"
+    start: 2027-01-20
+    end: 2027-01-30
+    place: 신용산역 출구   # 처음 안내는 종합운동장역 → 12/28 빅크 답변으로 장소·날짜 확정 (Sunnykivi 2137416430769590755)
+    host: "@BIGCChoice (빅크) · 일정 안내 @Sunnykivi"
+    url: https://x.com/Sunnykivi/status/2137416430769590755   # 투표 결과 글: 2131237544662876257
     image: https://pbs.twimg.com/media/HZOhNnYasAAkMcX.jpg
   - kind: 생일카페
     member: SEOHA
@@ -133,6 +134,16 @@ supports:
     country: CN
     host: "@Sunnykivi (ZAI_LightBringer)"
     url: https://x.com/Sunnykivi/status/2135693282441297981
+  - kind: 광고
+    member: TAI
+    title: "타이 새해 서포트 · 중국 4개 도시 대형 전광판 『Four City Screens』 (현지 10:00~22:00)"
+    start: 2026-12-31
+    end: 2027-01-02
+    place: 상하이 글로벌 하버 · 항저우 후빈 in77 · 광저우 OneLink Walk · 청두 캐피타몰 진뉴
+    host: "@TAISIRIUSB"
+    url: https://x.com/TAISIRIUSB/status/2137450406930481275
+    image: https://pbs.twimg.com/media/Ham_z13awAAX0c3.jpg
+    country: CN
   - kind: 광고
     member: ZAI
     title: "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)"
