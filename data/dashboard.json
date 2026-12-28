@@ -7701,8 +7701,8 @@
     "date": "2026-12-28",
     "detail": [],
     "go": "recap.html",
-    "image": "img/news/2026-12-28.webp",
-    "title": "🏫 2026 소울리 생활기록부가 나왔어요"
+    "image": "img/news/2026-12-28b.webp",
+    "title": "🏫 2026 에투소 생활기록부가 나왔어요"
    },
    {
     "body": "투표 앱 13개에서 투표권 모으는 법과 스밍 방법을 그림 카드로 한곳에 모았어요",
@@ -33825,16 +33825,16 @@
    "th": "🏆 อันดับ",
    "zh": "🏆 排行榜"
   },
-  "🏫 2026 소울리 생활기록부가 나왔어요": {
-   "en": "🏫 The 2026 SOULIE Report Card is here",
-   "es": "🏫 Ya está el Boletín SOULIE 2026",
-   "fil": "🏫 Narito na ang 2026 SOULIE Report Card",
-   "id": "🏫 Rapor SOULIE 2026 sudah keluar",
-   "ja": "🏫 2026 SOULIE通知表ができました",
-   "pt": "🏫 O Boletim SOULIE 2026 chegou",
-   "th": "🏫 สมุดพก SOULIE 2026 มาแล้ว",
-   "vi": "🏫 Học bạ SOULIE 2026 đã có",
-   "zh": "🏫 2026 SOULIE 成绩单来啦"
+  "🏫 2026 에투소 생활기록부가 나왔어요": {
+   "en": "🏫 The 2026 A2O SOUL Fan Report Card is here",
+   "es": "🏫 Ya está el Boletín Fan A2O SOUL 2026",
+   "fil": "🏫 Narito na ang 2026 A2O SOUL Fan Report Card",
+   "id": "🏫 Rapor Fan A2O SOUL 2026 sudah keluar",
+   "ja": "🏫 2026 A2O SOUL推し活通知表ができました",
+   "pt": "🏫 O Boletim de Fã A2O SOUL 2026 chegou",
+   "th": "🏫 สมุดพกแฟน A2O SOUL 2026 มาแล้ว",
+   "vi": "🏫 Học bạ fan A2O SOUL 2026 đã có",
+   "zh": "🏫 2026 A2O SOUL 粉丝成绩单来啦"
   },
   "👋 새 오프닝": {
    "en": "👋 New opening",
