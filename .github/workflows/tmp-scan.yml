@@ -1,0 +1,27 @@
+name: tmp-scan
+on: { push: { branches: [tmp-scan] } }
+permissions: { contents: write }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pillow requests
+          python3 - <<'PY'
+          import json,requests,io
+          from PIL import Image
+          from concurrent.futures import ThreadPoolExecutor
+          L=json.load(open('tmp_scan/list.json'))
+          def g(x):
+              for u in (f"https://pbs.twimg.com/media/{x['id']}?format=jpg&name=orig",f"https://pbs.twimg.com/media/{x['id']}?format=png&name=orig",f"https://pbs.twimg.com/media/{x['id']}.jpg"):
+                  try:
+                      r=requests.get(u,timeout=40)
+                      if r.ok:
+                          im=Image.open(io.BytesIO(r.content)).convert('RGB'); x['size']=im.size; w=544; im.resize((w,round(w*im.height/im.width)),Image.LANCZOS).save(f"tmp_scan/{x['id']}.jpg",quality=93); return
+                  except Exception as e: print(x['id'],e)
+              print('fail',x['id'])
+          list(ThreadPoolExecutor(8).map(g,L)); json.dump(L,open('tmp_scan/list.json','w'),ensure_ascii=False)
+          PY
+          rm .github/workflows/tmp-scan.yml
+          git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A tmp_scan; git commit -qm "scan [skip ci]"; git push -q
