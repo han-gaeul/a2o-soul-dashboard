@@ -6,7 +6,7 @@
 import re
 from datetime import date, timedelta
 
-RULES_VERSION = 14  # 규칙을 바꾸면 올리기 → 다음 수집 때 최근 공지를 다시 읽어 일정을 새로 뽑음
+RULES_VERSION = 15  # 규칙을 바꾸면 올리기 → 다음 수집 때 최근 공지를 다시 읽어 일정을 새로 뽑음
 
 SHOWS = [
     ("더쇼", r"더\s?쇼(?!\s?챔)|THE\s?SHOW"),
@@ -215,6 +215,17 @@ VOTE_HEAD = re.compile(r"^[^\w<\[]*([A-Za-z가-힣0-9][^\n]{1,38}?(?:VOTE|투표
 VOTE_HEAD_SKIP = re.compile(r"기간|인증|이벤트|방법|링크|하러|하고|하세요|참여|마감|EVENT|PERIOD|LINK|HOW", re.I)
 
 
+def _dash_range(ln, pday):
+    """'12/23 17:00 - 12/28 17:00'처럼 물결표 대신 줄표로 쓴 기간 → '~' (K탑스타 공지가 매주 이 꼴이라 마감을 못 읽었음).
+    양쪽 다 날짜와 시각이 있을 때만 바꿈 — 'MV - 2026.11.27' 같은 줄은 그대로"""
+    if "~" in ln:
+        return ln
+    p = re.split(r"\s+[-–—]\s+", ln)
+    if len(p) == 2 and all(_dates(x, pday) and TIME_HM.search(x) for x in p):
+        return " ~ ".join(p)
+    return ln
+
+
 def vote_items(caption, pday):
     """투표 안내 → [{kind: vote, title, show, app, start, end, url, confidence}]"""
     if not VOTE.search(caption) or PRE_REC.search(caption):
@@ -234,6 +245,7 @@ def vote_items(caption, pday):
                 kind = re.sub(r"\s+", " ", m.group(1)).strip()
                 break
     start = end = None
+    lines = [_dash_range(ln, pday) for ln in lines]
     for ln in lines:
         if "~" in ln and (_dates(ln, pday) or _time(ln)):
             left, right = ln.split("~", 1)
