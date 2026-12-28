@@ -24231,6 +24231,19 @@
   {
    "end": "2026-12-31",
    "host": "@LOG4ZET (刘瀚泽_LOG4ZET)",
+   "images": [
+    "https://pbs.twimg.com/media/HaZkSc7bcAAvLEF.jpg"
+   ],
+   "kind": "서포트",
+   "member": "ZET",
+   "place": "일산 MBC 드림센터 외부 입구 앞 인도",
+   "start": "2026-12-31",
+   "title": "제트 MBC 가요대제전 응원 물품 나눔 · 하트 대왕 부채·미니 부채·손피켓 (16:00 · 1인 1세트 · 웨이보 제트 슈퍼토픽 6레벨 이상+@刘瀚泽_LOG4ZET 팔로우)",
+   "url": "https://x.com/LOG4ZET/status/2136505362241257792"
+  },
+  {
+   "end": "2026-12-31",
+   "host": "@LOG4ZET (刘瀚泽_LOG4ZET)",
    "images": [],
    "kind": "서포트",
    "member": "ZET",
@@ -24304,19 +24317,6 @@
    "start": "2026-12-31",
    "title": "서하 생일 광고 · MBC 공연장 주변 가로등 배너 (60면)",
    "url": "https://x.com/SeohAria_CN/status/2134238651437756874"
-  },
-  {
-   "end": "2026-12-31",
-   "host": "@LOG4ZET",
-   "images": [
-    "https://pbs.twimg.com/media/HaZkSc7bcAAvLEF.jpg"
-   ],
-   "kind": "서포트",
-   "member": "ZET",
-   "place": "일산 MBC 드림센터 외부 입구 앞 인도",
-   "start": "2026-12-31",
-   "title": "제트 MBC 무대 응원물 배포 · MBC 드림센터 앞 (1인 1매·16:00)",
-   "url": "https://x.com/LOG4ZET/status/2136505362241257792"
   },
   {
    "country": "CN",
@@ -31122,13 +31122,14 @@
    "zh": "会日语、韩语、英语、中文四种语言"
   },
   "일산 MBC 드림센터 외부 입구 앞 인도": {
-   "en": "Sidewalk in front of the outer entrance of Ilsan MBC Dream Center",
-   "es": "Acera frente a la entrada exterior del MBC Dream Center de Ilsan",
-   "id": "Trotoar di depan pintu masuk luar MBC Dream Center Ilsan",
-   "ja": "イルサン MBC ドリームセンター 外部入口前の歩道",
-   "pt": "Calçada em frente à entrada externa do MBC Dream Center de Ilsan",
-   "th": "ทางเท้าหน้าทางเข้าด้านนอกของ MBC Dream Center อิลซาน",
-   "zh": "一山 MBC 梦想中心外部入口前的人行道"
+   "en": "Sidewalk in front of the outer entrance, MBC Dream Center, Ilsan",
+   "es": "Acera frente a la entrada exterior del MBC Dream Center, Ilsan",
+   "fil": "Bangketa sa harap ng panlabas na pasukan ng MBC Dream Center, Ilsan",
+   "id": "Trotoar depan pintu masuk luar MBC Dream Center, Ilsan",
+   "ja": "一山 MBCドリームセンター 外側入口前の歩道",
+   "pt": "Calçada em frente à entrada externa do MBC Dream Center, Ilsan",
+   "th": "ทางเท้าหน้าทางเข้าด้านนอก MBC Dream Center อิลซาน",
+   "zh": "一山MBC Dream Center外侧入口前人行道"
   },
   "일산 MBC 드림센터 인근": {
    "en": "Near MBC Dream Center, Ilsan",
@@ -31464,6 +31465,16 @@
    "pt": "Apoio ao ZET no MBC Gayo Daejejeon · caminhão de LED dupla face de 3,5 t (12:00–20:00 · circulando pela região)",
    "th": "ซัพพอร์ต ZET งาน MBC Gayo Daejejeon · รถ LED สองด้าน 3.5 ตัน (12:00–20:00 · วิ่งรอบบริเวณงาน)",
    "zh": "ZET MBC歌谣大祭典应援 · 3.5T双面LED应援卡车（12:00~20:00 · 周边巡街）"
+  },
+  "제트 MBC 가요대제전 응원 물품 나눔 · 하트 대왕 부채·미니 부채·손피켓 (16:00 · 1인 1세트 · 웨이보 제트 슈퍼토픽 6레벨 이상+@刘瀚泽_LOG4ZET 팔로우)": {
+   "en": "ZET MBC Gayo Daejejeon cheering goods giveaway · big heart fan, mini fan, hand banner (16:00 · 1 set per person · Weibo ZET super topic level 6+ and following @刘瀚泽_LOG4ZET)",
+   "es": "Reparto de artículos de apoyo a ZET en el MBC Gayo Daejejeon · abanico corazón grande, mini abanico y pancarta (16:00 · 1 set por persona · nivel 6+ en el supertopic de ZET en Weibo y seguir a @刘瀚泽_LOG4ZET)",
+   "fil": "Pamimigay ng cheering goods para kay ZET sa MBC Gayo Daejejeon · malaking heart fan, mini fan, hand banner (16:00 · 1 set bawat tao · Weibo ZET super topic level 6+ at naka-follow sa @刘瀚泽_LOG4ZET)",
+   "id": "Pembagian barang dukungan ZET di MBC Gayo Daejejeon · kipas hati besar, kipas mini, banner tangan (16.00 · 1 set per orang · level supertopic ZET di Weibo 6+ dan follow @刘瀚泽_LOG4ZET)",
+   "ja": "ZET MBC歌謡大祭典 応援グッズ配布・ハート大うちわ・ミニうちわ・手持ちバナー（16:00・1人1セット・Weibo ZET超話レベル6以上＋@刘瀚泽_LOG4ZETをフォロー）",
+   "pt": "Distribuição de itens de apoio ao ZET no MBC Gayo Daejejeon · leque de coração grande, mini leque e faixa de mão (16:00 · 1 kit por pessoa · nível 6+ no supertopic do ZET no Weibo e seguir @刘瀚泽_LOG4ZET)",
+   "th": "แจกของเชียร์ ZET งาน MBC Gayo Daejejeon · พัดหัวใจใหญ่ พัดมินิ ป้ายมือ (16:00 · คนละ 1 ชุด · ซูเปอร์ท็อปปิก ZET บน Weibo เลเวล 6 ขึ้นไป และฟอลโลว์ @刘瀚泽_LOG4ZET)",
+   "zh": "ZET MBC歌谣大祭典应援物料领取 · 爱心大王扇·mini扇·手幅（16:00 · 每人限领1份 · 超话等级≥6、关注@刘瀚泽_LOG4ZET）"
   },
   "제트 MBC 무대 응원물 배포 · MBC 드림센터 앞 (1인 1매·16:00)": {
    "en": "ZET MBC stage cheer item distribution · In front of MBC Dream Center (1 per person · 16:00)",
