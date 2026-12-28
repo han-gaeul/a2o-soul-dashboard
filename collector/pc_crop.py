@@ -28,7 +28,7 @@ STORES = {"APPLEMUSIC": "Apple Music", "APPLE MUSIC": "Apple Music", "MUSIC PLAN
 KINDS = {"PHOTOBOOK": "Photobook", "PB": "Photobook", "CARABINER": "Carabiner", "FANSIGN": "Fansign",
          "VIDEOCALL": "Videocall", "VC": "Videocall", "FS": "Fansign"}
 GROUP = {"CARABINER": ("앨범", "CARABINER Ver."), "BROADCAST-SUPERSTAR": ("방송", "SUPERSTAR"),
-         "BROADCAST-DITD": ("방송", "Dancing in the Dark"), "OLIVEYOUNG": ("럭키드로우", "Olive Young"),
+         "BROADCAST-DITD": ("방송", "Dancing in the Dark"), "BROADCAST-SBSGAYO": ("방송", "SBS 가요대전"), "OLIVEYOUNG": ("럭키드로우", "Olive Young"),
          "LD-APPLEMUSIC": ("럭키드로우", "Apple Music")}
 # 판매처 단체 템플릿 'POB-<판매처>' (예: SUPERSTAR_POB-NEMOZ) → 예판 특전. 카드가 30장이면 앞 15장 A, 뒤 15장 B 버전
 
@@ -131,8 +131,12 @@ def save(img, c, version, label, member, seen):
                 return
             print(f"  같은 카드라 건너뜀: {version}_{label}_{member} = {lab}")
             return
-    have.append((label, fp))
     name = f"{version}_{label}_{member}.webp".replace("/", "·")
+    old = next((f for f in OUT.glob("*.webp") if unicodedata.normalize("NFC", f.name) == name), None)
+    if old and Image.open(old).width > crop.width * 1.1:
+        print(f"  더 큰 사진이 있어 그대로 둠: {name}")  # 고화질 스캔을 작은 템플릿 조각으로 덮어쓰지 않게
+        return
+    have.append((label, fp))
     crop.save(OUT / name, "WEBP", quality=92, method=6)
     print(" ", name)
 
