@@ -135,6 +135,14 @@ supports:
     host: "@Sunnykivi (ZAI_LightBringer)"
     url: https://x.com/Sunnykivi/status/2135693282441297981
   - kind: 서포트
+    member: ZET
+    title: "제트 MBC 가요대제전 응원 · 3.5톤 양면 LED 트럭 (12:00~20:00 · 주변 순회)"
+    start: 2026-12-31
+    end: 2026-12-31
+    place: 일산 MBC 드림센터 인근
+    host: "@LOG4ZET (刘瀚泽_LOG4ZET)"
+    url: https://x.com/LOG4ZET/status/2137502556310110681
+  - kind: 서포트
     member: TAI
     title: "타이 MBC 가요대제전 응원 · LED 트럭 (12:00~20:00)"
     start: 2026-12-31
