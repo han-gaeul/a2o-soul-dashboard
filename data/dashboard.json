@@ -24255,6 +24255,17 @@
   },
   {
    "end": "2026-12-31",
+   "host": "@LOG4ZET (刘瀚泽_LOG4ZET)",
+   "images": [],
+   "kind": "서포트",
+   "member": "ZET",
+   "place": "일산 MBC 드림센터 인근",
+   "start": "2026-12-31",
+   "title": "제트 MBC 가요대제전 응원 · 3.5톤 양면 LED 트럭 (12:00~20:00 · 주변 순회)",
+   "url": "https://x.com/LOG4ZET/status/2137502556310110681"
+  },
+  {
+   "end": "2026-12-31",
    "host": "@TAISIRIUSB",
    "images": [
     "https://pbs.twimg.com/media/HanO_GeaEAA1hQf.jpg"
@@ -31144,6 +31155,16 @@
    "th": "ทางเท้าหน้าทางเข้าด้านนอกของ MBC Dream Center อิลซาน",
    "zh": "一山 MBC 梦想中心外部入口前的人行道"
   },
+  "일산 MBC 드림센터 인근": {
+   "en": "Near MBC Dream Center, Ilsan",
+   "es": "Cerca del MBC Dream Center, Ilsan",
+   "fil": "Malapit sa MBC Dream Center, Ilsan",
+   "id": "Dekat MBC Dream Center, Ilsan",
+   "ja": "一山 MBCドリームセンター付近",
+   "pt": "Perto do MBC Dream Center, Ilsan",
+   "th": "ใกล้ MBC Dream Center อิลซาน",
+   "zh": "一山MBC梦想中心附近"
+  },
   "일정·공지": {
    "en": "Schedule & notices",
    "es": "Agenda y avisos",
@@ -31458,6 +31479,16 @@
    "pt": "Info",
    "th": "ข้อมูล",
    "zh": "资讯"
+  },
+  "제트 MBC 가요대제전 응원 · 3.5톤 양면 LED 트럭 (12:00~20:00 · 주변 순회)": {
+   "en": "ZET MBC Gayo Daejejeon cheer · 3.5-ton double-sided LED truck (12:00–20:00 · driving around the area)",
+   "es": "Apoyo a ZET en el MBC Gayo Daejejeon · camión LED de doble cara de 3,5 t (12:00–20:00 · recorre la zona)",
+   "fil": "Suporta kay ZET sa MBC Gayo Daejejeon · 3.5-toneladang double-sided LED truck (12:00–20:00 · umiikot sa paligid)",
+   "id": "Dukungan ZET di MBC Gayo Daejejeon · truk LED dua sisi 3,5 ton (12.00–20.00 · berkeliling area)",
+   "ja": "ZET MBC歌謡大祭典 応援・3.5トン両面LEDトラック（12:00〜20:00・周辺を巡回）",
+   "pt": "Apoio ao ZET no MBC Gayo Daejejeon · caminhão de LED dupla face de 3,5 t (12:00–20:00 · circulando pela região)",
+   "th": "ซัพพอร์ต ZET งาน MBC Gayo Daejejeon · รถ LED สองด้าน 3.5 ตัน (12:00–20:00 · วิ่งรอบบริเวณงาน)",
+   "zh": "ZET MBC歌谣大祭典应援 · 3.5T双面LED应援卡车（12:00~20:00 · 周边巡街）"
   },
   "제트 MBC 무대 응원물 배포 · MBC 드림센터 앞 (1인 1매·16:00)": {
    "en": "ZET MBC stage cheer item distribution · In front of MBC Dream Center (1 per person · 16:00)",
