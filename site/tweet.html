@@ -342,6 +342,8 @@
     <div class="stat" id="dvCheer" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     </div></div>
     <div class="st-g"><h3 class="st-h">🎮 SOUL 놀이터</h3><div class="st-c">
+    <div class="stat" id="rcStep" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
+    <div class="stat" id="rcMem" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="saStep" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="saMem" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="plGame" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
@@ -352,7 +354,7 @@
     <div class="stat" id="plGacha" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     <div class="stat" id="plSquish" hidden><span class="dot"></span><span><b></b><small></small><table class="cc-t"></table></span><span></span></div>
     </div></div>
-    <div hidden><i id="subsSep"></i><i id="saStepSep"></i><i id="saMemSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvBiasSep"></i><i id="dvLikeSep"></i><i id="dvMemSep"></i><i id="dvCamSep"></i><i id="dvVoteSep"></i><i id="dvShareSep"></i><i id="dvCheerSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvAppSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i><i id="plGameSep"></i><i id="plModeSep"></i><i id="plShareSep"></i><i id="plShareImgSep"></i><i id="plRankSep"></i><i id="plGachaSep"></i><i id="plSquishSep"></i></div>
+    <div hidden><i id="subsSep"></i><i id="rcStepSep"></i><i id="rcMemSep"></i><i id="saStepSep"></i><i id="saMemSep"></i><i id="xuseSep"></i><i id="visitsSep"></i><i id="devsSep"></i><i id="ccsSep"></i><i id="dvRefSep"></i><i id="dvBiasSep"></i><i id="dvLikeSep"></i><i id="dvMemSep"></i><i id="dvCamSep"></i><i id="dvVoteSep"></i><i id="dvShareSep"></i><i id="dvCheerSep"></i><i id="gscQSep"></i><i id="dvAgeSep"></i><i id="dvLangSep"></i><i id="dvTabSep"></i><i id="dvHourSep"></i><i id="dvPushSep"></i><i id="dvOutSep"></i><i id="dvAppSep"></i><i id="dvActSep"></i><i id="dvWeekSep"></i><i id="plGameSep"></i><i id="plModeSep"></i><i id="plShareSep"></i><i id="plShareImgSep"></i><i id="plRankSep"></i><i id="plGachaSep"></i><i id="plSquishSep"></i></div>
   </section>
 
   <dialog class="cc-dlg" id="ccDlg"><div class="cc-dlg-h"><h3></h3><button type="button" class="ghost" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div class="cc-dlg-b"><table class="cc-t"></table></div></dialog>
@@ -882,7 +884,7 @@
           const al = (k) => (k === "undefined" || k === "etc" ? "unknown" : pre === "out:" ? OUTA[k] || (k.startsWith("mnmap.") || k.startsWith("food.") ? k.replace(/^(mnmap\.|food\.)(.*)$/, (_, a, b) => a + (OUTA[b] || b)) : k) : k), acc = {};
           for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(pre) && !(pre === "act:" && k.includes(".")) && (!keep || keep(k.slice(pre.length)))) { const r = acc[al(k.slice(pre.length))] ||= [al(k.slice(pre.length)), 0, 0, 0]; r[j] += v; }
           const hasPrev = !!s.devices.prev;
-          if (!Object.keys(acc).length) return;
+          if (!Object.keys(acc).length || !$(id)) return;
           const subAcc = {};
           if (sub) for (const [src, j] of [[sp, 1], [wk, 2], [s.devices.prev || {}, 3]]) for (const [k, v] of Object.entries(src)) if (k.startsWith(sub.pre)) { const r = subAcc[k.slice(sub.pre.length)] ||= [k.slice(sub.pre.length), 0, 0, 0]; r[j] += v; }
           const subRows = Object.values(subAcc).sort((a, b) => b[2] - a[2] || b[1] - a[1]);
