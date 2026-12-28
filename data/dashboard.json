@@ -24253,6 +24253,17 @@
    "url": "https://x.com/Sunnykivi/status/2137070335715635568"
   },
   {
+   "end": "2026-12-31",
+   "host": "@TAISIRIUSB",
+   "images": [],
+   "kind": "서포트",
+   "member": "TAI",
+   "place": "경기 고양시 일산동구 호수로 596 MBC 드림센터",
+   "start": "2026-12-31",
+   "title": "타이 MBC 가요대제전 응원 · LED 트럭 (12:00~20:00)",
+   "url": "https://x.com/TAISIRIUSB/status/2137467321111503321"
+  },
+  {
    "country": "CN",
    "end": "2027-01-02",
    "host": "@TAISIRIUSB",
@@ -26388,6 +26399,16 @@
    "pt": "Compartilhe o card por KakaoTalk, X ou imagem",
    "th": "แชร์การ์ดผลลัพธ์ทาง KakaoTalk, X หรือรูปภาพ",
    "zh": "可以通过KakaoTalk、X或图片分享结果卡"
+  },
+  "경기 고양시 일산동구 호수로 596 MBC 드림센터": {
+   "en": "MBC Dream Center, 596 Hosu-ro, Ilsandong-gu, Goyang",
+   "es": "MBC Dream Center, 596 Hosu-ro, Ilsandong-gu, Goyang",
+   "fil": "MBC Dream Center, 596 Hosu-ro, Ilsandong-gu, Goyang",
+   "id": "MBC Dream Center, 596 Hosu-ro, Ilsandong-gu, Goyang",
+   "ja": "京畿道 高陽市 一山東区 湖水路596 MBCドリームセンター",
+   "pt": "MBC Dream Center, 596 Hosu-ro, Ilsandong-gu, Goyang",
+   "th": "MBC Dream Center, 596 Hosu-ro, Ilsandong-gu, Goyang",
+   "zh": "京畿道高阳市一山东区湖水路596 MBC梦想中心"
   },
   "경기 김포": {
    "en": "Gimpo, Gyeonggi",
@@ -32368,6 +32389,16 @@
    "pt": "Próximo às saídas 3·4 da Estação Kintex",
    "th": "บริเวณใกล้ทางออก 3·4 สถานีคินเท็กซ์",
    "zh": "Kintex站 3·4号出口附近"
+  },
+  "타이 MBC 가요대제전 응원 · LED 트럭 (12:00~20:00)": {
+   "en": "TAI MBC Gayo Daejejeon cheer · LED truck (12:00–20:00)",
+   "es": "Apoyo a TAI en el MBC Gayo Daejejeon · camión LED (12:00–20:00)",
+   "fil": "Suporta kay TAI sa MBC Gayo Daejejeon · LED truck (12:00–20:00)",
+   "id": "Dukungan TAI di MBC Gayo Daejejeon · truk LED (12.00–20.00)",
+   "ja": "TAI MBC歌謡大祭典 応援・LEDトラック（12:00〜20:00）",
+   "pt": "Apoio ao TAI no MBC Gayo Daejejeon · caminhão de LED (12:00–20:00)",
+   "th": "ซัพพอร์ต TAI งาน MBC Gayo Daejejeon · รถ LED (12:00–20:00)",
+   "zh": "TAI MBC歌谣大祭典应援 · LED 应援车（12:00~20:00）"
   },
   "타이 새해 서포트 · 중국 4개 도시 대형 전광판 『Four City Screens』 (현지 10:00~22:00)": {
    "en": "TAI New Year support · big screens in 4 Chinese cities 『Four City Screens』 (10:00–22:00 local time)",
