@@ -24474,6 +24474,21 @@
    "url": "https://x.com/PeachoneZAI/status/2137119326490734843"
   },
   {
+   "country": "CN",
+   "end": "2027-01-06",
+   "host": "@Sunnykivi (ZAI_LightBringer)",
+   "images": [
+    "https://pbs.twimg.com/media/HaOBt4RakAAiVSc.jpg",
+    "https://pbs.twimg.com/media/HaOBt4Ra4AAT7hU.jpg"
+   ],
+   "kind": "광고",
+   "member": "ZAI",
+   "place": "위디엔(微店) 앱 시작 화면",
+   "start": "2027-01-06",
+   "title": "자이 생일 축하 화면 · 위디엔 앱 (1/6 하루, 앱을 켜면 나와요)",
+   "url": "https://x.com/Sunnykivi/status/2135693282441297981"
+  },
+  {
    "end": "2027-01-06",
    "host": "@Sunnykivi (ZAI_LightBringer)",
    "images": [
@@ -24485,21 +24500,6 @@
    "start": "2027-01-06",
    "title": "자이 생일 광고 · 청담 블루펄빌딩 전광판 (06:00~23:00 · 20초 하루 100회)",
    "url": "https://x.com/Sunnykivi/status/2130898006152990856"
-  },
-  {
-   "country": "CN",
-   "end": "2027-01-16",
-   "host": "@Sunnykivi",
-   "images": [
-    "https://pbs.twimg.com/media/HaOBt4RakAAiVSc.jpg",
-    "https://pbs.twimg.com/media/HaOBt4Ra4AAT7hU.jpg"
-   ],
-   "kind": "광고",
-   "member": "ZAI",
-   "place": "위디엔 앱 시작 화면 축하 메시",
-   "start": "2027-01-16",
-   "title": "𝟐𝟎𝟐𝟕 𝐙𝐀𝐈'𝐬 𝐁𝐢𝐫𝐭𝐡𝐝𝐚𝐲 𝐒𝐮𝐩𝐩𝐨𝐫𝐭 𝐏𝐫𝐨𝐣𝐞𝐜𝐭",
-   "url": "https://x.com/Sunnykivi/status/2135693282441297981"
   },
   {
    "end": "2027-02-10",
@@ -30627,6 +30627,17 @@
    "th": "ข้อความแสดงความยินดีบนหน้าจอเริ่มต้นของแอป Weverse",
    "zh": "Weverse应用启动页庆祝留言"
   },
+  "위디엔(微店) 앱 시작 화면": {
+   "en": "Weidian app opening screen",
+   "es": "Pantalla de inicio de la app Weidian",
+   "fil": "Opening screen ng Weidian app",
+   "id": "Layar pembuka aplikasi Weidian",
+   "ja": "Weidianアプリの起動画面",
+   "pt": "Tela de abertura do app Weidian",
+   "th": "หน้าจอเปิดแอป Weidian",
+   "vi": "Màn hình khởi động ứng dụng Weidian",
+   "zh": "微店 APP 开屏页面"
+  },
   "위쪽 🔔 알림을 켜고 홈 화면에 설치하면 음방·투표를 알려 드려요": {
    "en": "Turn on 🔔 at the top and add to your home screen to get show and vote alerts",
    "es": "Activa 🔔 arriba y añade a la pantalla de inicio para avisos de programas y votos",
@@ -31243,6 +31254,17 @@
    "th": "อีเวนต์วันเกิด ZAI · Haidilao สาขาฮงแด 'มา ZAIdilao กันนะ' (10:00–05:00, ออเดอร์สุดท้าย 03:00 · รับของขวัญได้โดยไม่ต้องทานที่ร้าน)",
    "vi": "Sự kiện sinh nhật ZAI · Haidilao Hongdae 'Đến ZAIdilao nhé' (10:00–05:00, gọi món cuối 03:00 · nhận quà không cần dùng bữa)",
    "zh": "ZAI 生日活动 · 海底捞弘大店「欢迎来到ZAI底捞」（10:00~次日05:00，最后点单03:00 · 不用餐也可领取特典）"
+  },
+  "자이 생일 축하 화면 · 위디엔 앱 (1/6 하루, 앱을 켜면 나와요)": {
+   "en": "ZAI birthday splash screen · Weidian app (Jan 6 only, shown when you open the app)",
+   "es": "Pantalla de cumpleaños de ZAI · app Weidian (solo el 6/1, al abrir la app)",
+   "fil": "Birthday splash screen ni ZAI · Weidian app (Ene 6 lang, makikita pagbukas ng app)",
+   "id": "Layar ucapan ulang tahun ZAI · aplikasi Weidian (hanya 6 Jan, muncul saat aplikasi dibuka)",
+   "ja": "ZAI誕生日お祝い画面・Weidianアプリ（1/6の1日限り、アプリを開くと表示）",
+   "pt": "Tela de aniversário do ZAI · app Weidian (só em 6/1, ao abrir o app)",
+   "th": "หน้าจออวยพรวันเกิด ZAI · แอป Weidian (เฉพาะ 6 ม.ค. เห็นเมื่อเปิดแอป)",
+   "vi": "Màn hình chúc mừng sinh nhật ZAI · ứng dụng Weidian (chỉ 6/1, hiện khi mở ứng dụng)",
+   "zh": "ZAI 生日开屏祝福 · 微店 APP（仅 1/6 一天，打开 APP 即可看到）"
   },
   "자이 생일카페 '단단말이' · 카페 치어럽 (1인 1음료 필수, 특전 수령·뽑기용 영수증 보관 · 특전 쇼핑백·종이컵·엽서)": {
    "en": "ZAI birthday café 'Dandan-mari' · Cafe Cheer Up (one drink per person required, keep your receipt for gifts & lucky draw · gifts: shopping bag, paper cup, postcard)",
