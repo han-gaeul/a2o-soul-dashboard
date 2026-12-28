@@ -1,7 +1,7 @@
 // RECAP_V1 (12/28) 🏫 2026 에투소 생활기록부 — 기록은 이 기기에 쌓인 것만 씀 (서버로 안 보냄). 번역은 recap-tr.js
 (() => {
   const KO = {
-    title: "2026 에투소 생활기록부", cover: "올해 덕질, 담임이 다 봤어요", name: "이름", ph: "닉네임", teacher: "담임 선생님", reason: "입덕 사유",
+    title: "2026 에투소 생활기록부", cover: "올해 덕질, 담임이 다 봤어요", name: "이름", ph: "닉네임", teacher: "담임 선생님", rand: "랜덤으로 배정받기", reason: "입덕 사유",
     r0: "무대 보다가", r1: "알고리즘이 데려옴", r2: "친구한테 끌려옴", r3: "노래가 좋아서", go: "등교하기", need: "이름을 써 주세요", needT: "담임을 골라 주세요", next: "다음", back: "이전", tracker: "SOUL Tracker",
     b_l: "조회 시간이에요", b_h: "올해 우리 반 소식부터 볼게요", b_debut: "10월 13일", b_debutv: "데뷔", b_win: "음방 1위", b_winv: "{n}번", b_mv: "MV 조회수", b_cam: "직캠 조회수", b_sub: "유튜브 구독자", man: "{n}만", b_f: "전부 우리가 같이 만든 숫자예요",
     i_l: "{n} 학생", i_h: "입학한 지 {n}일째예요", i_hn: "오늘 전학 왔네요", i_l2: "환영해요", i_card: "학생증", i_school: "에투소 학교", i_name: "이름", i_day: "입학일", i_dayn: "오늘", i_reason: "입덕 사유", i_t: "담임 {n}", i_no: "사진은 마음속에",
@@ -78,9 +78,14 @@
       const inp = el("input", { class: "hw", maxlength: "12", placeholder: t("ph"), autocomplete: "off", "aria-label": t("name") }), need = el("p", { class: "need", role: "alert" }); inp.value = st.n; inp.oninput = () => { st.n = inp.value.trim(); need.textContent = ""; };
       const pickB = (box, i) => [...box.children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
       const tg = el("div", { class: "tg" }, M.map((m, i) => el("button", { type: "button", "aria-pressed": String(st.m === m[0]), onclick: () => { st.m = m[0]; need.textContent = ""; pickB(tg, i); } }, el("img", { src: face(m[0]), alt: "", width: "68", height: "85" }), el("span", {}, nm(m)))));
+      // RECAP_RANDOM_V1 (12/28): 🎲 랜덤 담임 — 후루룩 돌다가 지금 고른 멤버가 아닌 한 명에서 멈춤
+      let spin = 0; const rnd = el("button", { type: "button", class: "rnd", onclick: () => {
+        if (spin) return; need.textContent = ""; const cur = M.findIndex((m) => m[0] === st.m), ok = M.map((_, i) => i).filter((i) => i !== cur), to = ok[Math.floor(Math.random() * ok.length)], end = () => { spin = 0; rnd.disabled = false; st.m = M[to][0]; pickB(tg, to); ev("act:recap.rand"); };
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return end(); spin = 1; rnd.disabled = true; let n = 0, last = cur; const tick = () => { if (!rnd.isConnected) { spin = 0; return; } if (++n > 13) return end(); let k; do { k = Math.floor(Math.random() * M.length); } while (k === last); last = k; pickB(tg, k); setTimeout(tick, 55 + n * n * 1.1); }; tick();
+      } }, "🎲 " + t("rand"));
       const op = el("div", { class: "op" }, [0, 1, 2, 3].map((i) => el("button", { type: "button", "aria-pressed": String(st.r === i), onclick: () => { st.r = i; pickB(op, i); } }, t("r" + i))));
-      show("#8fa6dc", "#1b2550", "#cf3640", "#fff", mid(el("div", { class: "cover" }, el("div", { class: "label" }, el("p", { class: "lead" }, t("cover")), el("h1", {}, t("title")), el("div", { class: "fld" }, el("b", {}, t("name")), inp), el("div", { class: "fld" }, el("b", {}, t("teacher")), tg), el("div", { class: "fld" }, el("b", {}, t("reason")), op), need))),
-        go(t("go"), async () => { if (!st.n) { need.textContent = t("need"); inp.focus(); return; } if (!st.m) { need.textContent = t("needT"); return; } keep(); ev("act:recap.start"); ev("act:recap.t_" + st.m); await Promise.race([dash, new Promise((r) => setTimeout(r, 4000))]); S = stats(); order = plan(); next(); }));
+      show("#8fa6dc", "#1b2550", "#cf3640", "#fff", mid(el("div", { class: "cover" }, el("div", { class: "label" }, el("p", { class: "lead" }, t("cover")), el("h1", {}, t("title")), el("div", { class: "fld" }, el("b", {}, t("name")), inp), el("div", { class: "fld" }, el("b", {}, t("teacher")), tg, rnd), el("div", { class: "fld" }, el("b", {}, t("reason")), op), need))),
+        go(t("go"), async () => { if (spin) return; if (!st.n) { need.textContent = t("need"); inp.focus(); return; } if (!st.m) { need.textContent = t("needT"); return; } keep(); ev("act:recap.start"); ev("act:recap.t_" + st.m); await Promise.race([dash, new Promise((r) => setTimeout(r, 4000))]); S = stats(); order = plan(); next(); }));
     },
     board() {
       const k = Object.fromEntries(((D && D.kpis) || []).map((x) => [x.key, x.value])), wins = ((D && D.timeline) || []).filter((x) => x.kind === "win").length, man = (n) => (LANG === "ko" ? t("man", num(Math.floor(n / 1e4))) : LANG === "ja" || LANG === "zh" ? num(Math.floor(n / 1e4)) + (LANG === "zh" ? "万" : "万") : (n / 1e6).toFixed(1) + "M");
