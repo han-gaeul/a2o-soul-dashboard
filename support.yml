@@ -124,6 +124,15 @@ supports:
     image:
       - https://pbs.twimg.com/media/HaiRry6bAAArYjC.jpg
       - https://pbs.twimg.com/media/HaiRryxawAArbn0.jpg
+  - kind: 광고  # 페이지에서 넣은 것(날짜 1/16)을 원래 글대로 1/6로 바로잡음 12/28
+    member: ZAI
+    title: "자이 생일 축하 화면 · 위디엔 앱 (1/6 하루, 앱을 켜면 나와요)"
+    start: 2027-01-06
+    end: 2027-01-06
+    place: 위디엔(微店) 앱 시작 화면
+    country: CN
+    host: "@Sunnykivi (ZAI_LightBringer)"
+    url: https://x.com/Sunnykivi/status/2135693282441297981
   - kind: 광고
     member: ZAI
     title: "자이 생일 광고 · 압구정로데오역 기둥 전광판 30면 (05:00~다음 날 01:00 · 20초 하루 100회)"
