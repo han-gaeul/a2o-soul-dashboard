@@ -945,7 +945,7 @@
           { cal_apple: "📅 캘린더 구독 (애플)", cal_google: "📅 캘린더 구독 (구글)", cal_copy: "📅 캘린더 주소 복사", todo: "✅ 할 일 체크", appbar: "📱 앱 받기 누름 (트래커)", appbar_mn: "📱 앱 받기 누름 (문식당)" });
         // 🏫 생활기록부 (RECAP_V1, 12/28~1/3)
         const RC = { ":recap.start": "등교하기", ":recap.test": "기말고사 채점", ":recap.done": "생활기록부 받음", ":recap.photo": "단체사진 찍음", ":share.recap_record": "기록부 저장·공유", ":share.recap_record_x": "기록부 X에 올리기", ":share.recap_photo": "단체사진 저장·공유", ":share.recap_photo_x": "단체사진 X에 올리기" };
-        tbl("rcStep", "🏫", "2026 소울리 생활기록부", "그 단계를 한 기기 수, 괄호는 그날 들어온 기기 중 비율 (12/28부터). 공유 링크로 들어온 기기는 '들어온 곳'의 생활기록부 공유", "act", RC, Object.keys(RC), true, null, (k) => k in RC);
+        tbl("rcStep", "🏫", "2026 에투소 생활기록부", "그 단계를 한 기기 수, 괄호는 그날 들어온 기기 중 비율 (12/28부터). 공유 링크로 들어온 기기는 '들어온 곳'의 생활기록부 공유", "act", RC, Object.keys(RC), true, null, (k) => k in RC);
         tbl("rcMem", "🧑‍🏫", "담임으로 고른 멤버", "생활기록부에서 그 멤버를 담임으로 고른 기기 수", "act:recap.t_", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase() : undefined) }));
         // 🎅 산타 놀이 (SANTA_V1, 12/24~25) — 순서대로 몇 대가 했는지 + 멤버별
         const SA = { ":santa.start": "시작", ":santa.done": "끝까지 (산타 만남)", ":santa.again": "다른 산타 부르기", ":share.santa": "이미지 저장·공유", ":share.santa_x": "X에 올리기", ":share.santa_link": "링크 복사", ":santa.app": "앱 받기 누름" };
