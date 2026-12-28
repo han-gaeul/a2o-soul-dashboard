@@ -1,0 +1,13 @@
+name: tmp-fetch
+on:
+  push:
+    branches: [tmp-fetch-bigc]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: fetch tweet
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: |
+          curl -s -H "Authorization: Bearer $X_BEARER_TOKEN" "https://api.x.com/2/tweets?ids=2131237544662876257&tweet.fields=created_at,note_tweet,entities&expansions=attachments.media_keys&media.fields=type,url" | python3 -m json.tool --no-ensure-ascii
