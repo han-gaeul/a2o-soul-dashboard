@@ -98,13 +98,23 @@ jobs:
           # 2) 새 카드 사진만 PR로 (사람이 보고 머지)
           if [ -n "$(git status --porcelain site/img/photocards)" ]; then
             BR=photocards-auto
+            BODY=pc_report.md
+            NUM=$(gh pr list --head "$BR" --state open --json number --jq '.[0].number')
+            if [ -n "$NUM" ]; then
+              # 아직 머지 안 한 PR의 앞 카드·설명을 이어 붙임 (예전엔 통째로 덮어써서 앞 카드가 사라졌음)
+              if git fetch -q --depth=1 origin "$BR" && python collector/pc_pr_keep.py "$NUM"; then
+                BODY=pc_body.md
+                { cat pc_report.md; printf '\n\n---\n\n'; gh pr view "$NUM" --json body --jq .body; } | python -c 'import sys; sys.stdout.write(sys.stdin.read()[:60000])' > "$BODY"
+              else  # 합치기 실패 → 앞 PR을 덮어쓰지 않고 새 브랜치·새 PR로
+                BR="photocards-auto-$GITHUB_RUN_ID"; NUM=""
+              fi
+            fi
             git checkout -B "$BR"
             git add site/img/photocards collector/pc_manual.json
             git commit -m "포카: 새 카드 (템플릿·일반 계정 사진)"
             git push -f origin "$BR"
-            NUM=$(gh pr list --head "$BR" --state open --json number --jq '.[0].number')
-            if [ -n "$NUM" ]; then gh pr edit "$NUM" --body-file pc_report.md
-            else gh pr create --head "$BR" --base main --title "포카: 새 카드 (템플릿·일반 계정 사진)" --body-file pc_report.md; fi
+            if [ -n "$NUM" ]; then gh pr edit "$NUM" --body-file "$BODY"
+            else gh pr create --head "$BR" --base main --title "포카: 새 카드 (템플릿·일반 계정 사진)" --body-file "$BODY"; fi
           fi
           # 3) @a2osoudiary2 스캔 중 못 맞춘 것만 있을 때 → 포카 후보 이슈에 댓글
           if [ -z "$(git status --porcelain site/img/photocards)" ] && [ -f pc_report.md ] && grep -q "a2osoudiary2" pc_report.md; then

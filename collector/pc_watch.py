@@ -84,6 +84,8 @@ def template_name(img):
         if store:
             return f"SUPERSTAR_POB-{store.replace(' ', '')}", t
     if "BROADCAST" in t:
+        if "GAYO" in m.group(1):  # 가요대전처럼 앨범이 아닌 방송 포카 — SUPERSTAR 방송 카드를 덮어쓰지 않게 따로
+            return ("SUPERSTAR_BROADCAST-SBSGAYO" if "SBS" in m.group(1) else None), t
         return ("SUPERSTAR_BROADCAST-DITD" if "DANCING" in m.group(1) else "SUPERSTAR_BROADCAST-SUPERSTAR"), t
     return None, t
 
