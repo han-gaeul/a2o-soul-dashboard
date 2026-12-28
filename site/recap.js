@@ -4,8 +4,8 @@
     title: "2026 에투소 생활기록부", cover: "올해 덕질, 담임이 다 봤어요", name: "이름", ph: "닉네임", teacher: "담임 선생님", rand: "랜덤으로 배정받기", reason: "입덕 사유",
     r0: "무대 보다가", r1: "알고리즘이 데려옴", r2: "친구한테 끌려옴", r3: "노래가 좋아서", rw: "직접 쓰기", go: "등교하기", need: "이름을 써 주세요", needT: "담임을 골라 주세요", next: "다음", back: "이전", tracker: "SOUL Tracker",
     b_l: "조회 시간이에요", b_h: "올해 우리 반 소식부터 볼게요", b_debut: "10월 13일", b_debutv: "데뷔", b_win: "음방 1위", b_winv: "{n}번", b_mv: "MV 조회수", b_cam: "직캠 조회수", b_sub: "유튜브 구독자", man: "{n}만", b_f: "전부 우리가 같이 만든 숫자예요",
-    i_l: "{n} 학생", i_h: "입학한 지 {n}일째예요", i_hn: "오늘 전학 왔네요", i_l2: "환영해요", i_card: "학생증", i_school: "에투소 학교", i_name: "이름", i_day: "입학일", i_dayn: "오늘", i_reason: "입덕 사유", i_t: "담임 {n}", i_no: "사진은 마음속에", i_tip: "입학일은 이 기기(브라우저)로 트래커에 처음 들어온 날이에요",
-    a_l: "출석을 불러 볼게요", a_h: "올해 등교한 날", day: "{n}일", a_s: "가장 길게는 {n}일 연속으로 왔어요", a_leg: "특별한 날", a_from: "12/16부터 센 출석이에요", a_0: "올 때마다 집중력이 좋았어요", a_1: "꾸준히 나온 학생이에요", a_2: "방학에도 나올 기세예요", a_3: "안 온 날을 세는 게 빨라요", mon: "{n}월",
+    i_l: "{n} 학생", i_h: "입학한 지 {n}일째예요", i_hn: "오늘 전학 왔네요", i_l2: "환영해요", i_card: "학생증", i_school: "에투소 학교", i_name: "이름", i_day: "입학일", i_dayn: "오늘", i_reason: "입덕 사유", i_t: "담임 {n}", i_no: "사진은 마음속에", i_tip: "입학일은 이 기기(브라우저)\u2060로 트래커에 처음 들어온 날이에요",
+    a_l: "출석을 불러 볼게요", a_h: "올해 등교한 날", day: "{n}일", a_s: "가장 길게는 {n}일 연속으로 왔어요", a_leg: "특별한 날", a_from: "매일 출석은 12/16부터 기록됐어요. 그 전은 입학한 날처럼 날짜가 남은 날만 보여요", a_0: "올 때마다 집중력이 좋았어요", a_1: "꾸준히 나온 학생이에요", a_2: "방학에도 나올 기세예요", a_3: "안 온 날을 세는 게 빨라요", mon: "{n}월",
     s_l: "과목별로 볼게요", s_h: "올해 제일 열심히 한 과목은 {n}", s_video: "영상 감상", s_vote: "투표", s_pc: "포카 수집", s_play: "쉬는 시간 놀이", u_video: "{n}편", u_vote: "{n}번", u_pc: "{n}장", u_play: "{n}판",
     d_l: "자리표를 보니", d_h: "제일 자주 찾아간 자리는 {n}", d_1: "{n}번째", d_b: "우리 반 자리표",
     t_l: "마지막으로 기말고사예요", t_h: "솔직하게 풀면 돼요", t_q1: "1. 올해 가장 많이 들은 노래는?", t_q2: "2. 내년 장래 희망은?", w0: "팬싸 당첨되기", w1: "콘서트 가기", w2: "최애 포카 다 모으기", w3: "건강하게 덕질하기", t_go: "채점하기", t_sc: "100점", t_ok: "정답이 여러 개라 전부 맞았어요", t_name: "이름 {n}", t_sub: "에투소학 개론",
@@ -44,17 +44,19 @@
   // ---- 이 기기의 기록 모으기 (친밀도와 같은 기록)
   let D = null; const dash = fetch("data/dashboard.json").then((r) => r.json()).then((j) => { D = j; }).catch(() => {});
   const stats = () => {
-    const a = js("aff", {}), days = [...new Set(a.days || [])].filter((d) => /^2026-/.test(d)).sort(), seen = js("seen", []), pc = js("pc_have", []), fav = js("fav", []), play = Object.values(js("aff_play", {})).reduce((x, y) => x + (+y || 0), 0);
+    // RECAP_ATT_V3 (12/28): 매일 방문 기록(log)은 12/16부터만 있음 → 그 전은 날짜가 남아 있는 것만 더함: 처음 온 날(11/23~) · 문식당에서 메뉴 뽑은 날 · 놀이터에서 논 날
+    const uniq = (x) => [...new Set(x)].filter((d) => /^2026-\d\d-\d\d$/.test(d) && d <= today).sort(), a = js("aff", {}), log = uniq(a.days || []), mn = js("mn_hist", []);
+    const days = uniq([...log, first0, ...Object.keys(js("aff_play", {})), ...(Array.isArray(mn) ? mn : []).map((h) => (h && h.ts ? kst(new Date(h.ts)) : ""))]), seen = js("seen", []), pc = js("pc_have", []), fav = js("fav", []), play = Object.values(js("aff_play", {})).reduce((x, y) => x + (+y || 0), 0);
     let best = 0, run = 0, prev = 0; for (const d of days) { const x = Date.parse(d) / 864e5; run = x - prev === 1 ? run + 1 : 1; prev = x; best = Math.max(best, run); }
     const mem = {}, vm = new Map(((D && D.videos) || []).filter((v) => v.member).map((v) => [v.id, v.member])), add = (m) => { if (m) mem[m] = (mem[m] || 0) + 1; };
     for (const m of (D && D.members) || []) for (const v of [...(m.fancams || []), ...(m.predebut || [])]) if (v && v.id && !vm.has(v.id)) vm.set(v.id, m.name);
     const S = Array.isArray(seen) ? seen : []; S.forEach((i) => add(vm.get(i))); (Array.isArray(fav) ? fav : []).forEach((i) => add(vm.get(i))); (Array.isArray(pc) ? pc : []).forEach((h) => add(String(h).split("|").pop()));
     const c = { video: S.length, vote: (a.votes || []).length, pc: Array.isArray(pc) ? pc.length : 0, play }, from = [first0, days[0]].filter(Boolean).sort()[0] || today;
-    return { days, n: days.length, best, c, mem, from, top: Object.entries(mem).filter(([m]) => M.some((x) => x[1] === m)).sort((x, y) => y[1] - x[1]).slice(0, 3), isNew: days.length <= 1 && c.video + c.vote + c.pc + c.play === 0 };
+    return { days, log, n: days.length, best, c, mem, from, top: Object.entries(mem).filter(([m]) => M.some((x) => x[1] === m)).sort((x, y) => y[1] - x[1]).slice(0, 3), isNew: log.length <= 1 && days.length <= 1 && c.video + c.vote + c.pc + c.play === 0 };
   };
   const CUT = { video: [60, 30, 12, 4, 1], vote: [40, 20, 8, 3, 1], pc: [30, 15, 6, 2, 1], play: [30, 12, 5, 2, 1], fav: [12, 6, 3, 2, 1] }, grade = (k, n) => ["A+", "A", "B+", "B", "C"][CUT[k].findIndex((x) => n >= x)] || "-";
   // 출석상 (RECAP_ATT_V2 12/28): 방문한 날은 12/16부터만 쌓여서 날짜 수가 아니라 출석률로 — 처음 온 날부터 하루도 안 빠짐(5일 이상) = 개근, 60%↑(3일 이상) = 모범
-  const lvl = (S) => { const all = S.n ? Math.round((Date.parse(today) - Date.parse(S.days[0])) / 864e5) + 1 : 1, k = S.n / all; return k >= 1 && S.n >= 5 ? 3 : k >= 0.6 && S.n >= 3 ? 2 : k >= 0.25 && S.n >= 2 ? 1 : 0; }, bestSub = (c) => { const k = Object.keys(c), sc = (x) => { const i = CUT[x].findIndex((v) => c[x] >= v); return i < 0 ? -1 : 5 - i + Math.min(0.9, c[x] / (CUT[x][0] * 3)); }; return k.sort((x, y) => sc(y) - sc(x))[0]; };
+  const lvl = (S) => { const n = S.log.length, all = n ? Math.round((Date.parse(today) - Date.parse(S.log[0])) / 864e5) + 1 : 1, k = n / all; return k >= 1 && n >= 5 ? 3 : k >= 0.6 && n >= 3 ? 2 : k >= 0.25 && n >= 2 ? 1 : 0; }, bestSub = (c) => { const k = Object.keys(c), sc = (x) => { const i = CUT[x].findIndex((v) => c[x] >= v); return i < 0 ? -1 : 5 - i + Math.min(0.9, c[x] / (CUT[x][0] * 3)); }; return k.sort((x, y) => sc(y) - sc(x))[0]; };
 
   // ---- 글씨
   const FONTS = { ko: ["Gaegu", "gaegu@5.3.1/700.css", 1.1], ja: ["Kiwi Maru", "kiwi-maru@5.3.2/500.css", 0.82], zh: ["ZCOOL KuaiLe", "zcool-kuaile@5.3.1/400.css", 0.9], th: ["Itim", "itim@5.3.1/400.css", 0.96], en: ["Patrick Hand", "patrick-hand@5.3.1/400.css", 0.98] }, cssP = {};
