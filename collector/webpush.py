@@ -1245,6 +1245,8 @@ def trade_check(dash, api, priv, state, now, site):
         state["trade_last"] = top
         print(f"[포카 교환 알림] 처음 실행 — {top}번까지 본 것으로 기록")
         return state
+    if not state.get("trade_first"):  # 알림을 만들기 전에 올라온 첫 글(8번, 12/23)도 한 번 보냄 — 운영자 요청 12/28
+        state["trade_first"], state["trade_last"] = True, min(state["trade_last"], 7)
     new = [x for x in posts if x["id"] > state["trade_last"]]
     if not new or now.hour not in TRADE_HOURS:
         return state
