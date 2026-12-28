@@ -24255,7 +24255,9 @@
   {
    "end": "2026-12-31",
    "host": "@TAISIRIUSB",
-   "images": [],
+   "images": [
+    "https://pbs.twimg.com/media/HanO_GeaEAA1hQf.jpg"
+   ],
    "kind": "서포트",
    "member": "TAI",
    "place": "경기 고양시 일산동구 호수로 596 MBC 드림센터",
