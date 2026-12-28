@@ -37,6 +37,13 @@ votes:
     note: "1위 보상 SHOW K-POP 트로피·뮤빗 홈 광고 · 투표 수 제한 없음 · 뮤빗 SHOW K-POP 투표권은 올해까지만 쓸 수 있어요 — 남은 투표권 다 쓰기"
     source: https://x.com/MubeatOfficial/status/2135269110850158926
     in_app: true
+  - app: 케이탑스타(KTOPSTAR)
+    title: "K탑 K-POP 차트 주간 투표"
+    start: "2026-12-23 17:00"
+    end: "2026-12-28 17:00"
+    note: 1위 보상 K탑스타 앱 메인 배너 광고
+    source: https://x.com/KTOPSTAR_offcl/status/2135646842775855159
+    in_app: true
   - app: 쿠키(KOOKY)
     title: "2월 생일카페 투표 (한성 후보)"
     start: "2026-12-24 12:30"   # 시작 시각은 공지에 없어서 공지 글이 올라온 시각
