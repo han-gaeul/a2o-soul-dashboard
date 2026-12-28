@@ -7697,6 +7697,14 @@
   ],
   "site_news": [
    {
+    "body": "최애가 담임이 되어 올해 내 덕질 성적표를 써 줘요. 단체사진도 찍을 수 있어요 (1/3까지)",
+    "date": "2026-12-28",
+    "detail": [],
+    "go": "recap.html",
+    "image": "img/news/2026-12-28.webp",
+    "title": "🏫 2026 소울리 생활기록부가 나왔어요"
+   },
+   {
     "body": "투표 앱 13개에서 투표권 모으는 법과 스밍 방법을 그림 카드로 한곳에 모았어요",
     "date": "2026-12-23",
     "detail": [
@@ -31695,6 +31703,17 @@
    "th": "เลือกเมนของคุณ",
    "zh": "选出本命"
   },
+  "최애가 담임이 되어 올해 내 덕질 성적표를 써 줘요. 단체사진도 찍을 수 있어요 (1/3까지)": {
+   "en": "Your bias becomes your teacher and grades your fan year. You can take a class photo too (until Jan 3)",
+   "es": "Tu bias es tu profe y califica tu año de fan. También puedes tomarte la foto de clase (hasta el 3/1)",
+   "fil": "Bias mo ang teacher na magbibigay ng grades sa taon mo bilang fan. May class photo rin (hanggang Ene 3)",
+   "id": "Bias-mu jadi wali kelas dan menilai tahun fandom-mu. Bisa foto kelas juga (sampai 3 Jan)",
+   "ja": "推しが担任になって、今年の推し活の成績表を書いてくれます。クラス写真も撮れます（1/3まで）",
+   "pt": "Seu bias vira professor e dá notas ao seu ano de fã. Dá para tirar a foto da turma também (até 3/1)",
+   "th": "เมนจะเป็นครูประจำชั้นและให้เกรดการติ่งปีนี้ของคุณ ถ่ายรูปหมู่ได้ด้วย (ถึง 3 ม.ค.)",
+   "vi": "Bias làm giáo viên chủ nhiệm và chấm điểm năm đu idol của bạn. Có cả chụp ảnh lớp (đến 3/1)",
+   "zh": "本命变身班主任，为你写今年的追星成绩单，还能拍班级合影（截至1/3）"
+  },
   "추가 루미": {
    "en": "Extra Lumy",
    "es": "Lumy extra",
@@ -33788,6 +33807,17 @@
    "pt": "🏆 Rankings",
    "th": "🏆 อันดับ",
    "zh": "🏆 排行榜"
+  },
+  "🏫 2026 소울리 생활기록부가 나왔어요": {
+   "en": "🏫 The 2026 SOULIE Report Card is here",
+   "es": "🏫 Ya está el Boletín SOULIE 2026",
+   "fil": "🏫 Narito na ang 2026 SOULIE Report Card",
+   "id": "🏫 Rapor SOULIE 2026 sudah keluar",
+   "ja": "🏫 2026 SOULIE通知表ができました",
+   "pt": "🏫 O Boletim SOULIE 2026 chegou",
+   "th": "🏫 สมุดพก SOULIE 2026 มาแล้ว",
+   "vi": "🏫 Học bạ SOULIE 2026 đã có",
+   "zh": "🏫 2026 SOULIE 成绩单来啦"
   },
   "👋 새 오프닝": {
    "en": "👋 New opening",
