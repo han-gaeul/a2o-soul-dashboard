@@ -1214,6 +1214,81 @@ def pc_check(dash, push, priv, state, now, site):
     return state
 
 
+# 포카 교환 새 글 알림 (TRADE_PUSH_V1, 12/28) — pc 주제 구독자(최애가 있으면 그 멤버 카드가 든 글만) + 운영자. 회원이 쓴 제목은 알림에 안 넣음(욕설·광고 방지) → 분류와 고른 카드로만 만듦
+TRADE_MSG = {  # (제목, 카드 안 골랐을 때 본문, 여러 개일 때 제목, {분류})
+    "ko": ("🔁 포카 교환 새 글 · {c}", "눌러서 보기", "🔁 포카 교환 새 글 {n}개", ("구해요", "드려요", "교환해요")),
+    "en": ("🔁 New photocard post · {c}", "Tap to view", "🔁 {n} new photocard trade posts", ("Looking for", "Giving away", "Trading")),
+    "ja": ("🔁 トレカ交換の新着・{c}", "タップして見る", "🔁 トレカ交換の新着 {n}件", ("探してます", "譲ります", "交換希望")),
+    "zh": ("🔁 小卡交换新帖 · {c}", "点击查看", "🔁 小卡交换新帖 {n}条", ("求", "出", "交换")),
+    "es": ("🔁 Nueva publicación de photocards · {c}", "Toca para ver", "🔁 {n} publicaciones nuevas de photocards", ("Busco", "Regalo", "Cambio")),
+    "id": ("🔁 Post photocard baru · {c}", "Ketuk untuk lihat", "🔁 {n} post tukar photocard baru", ("Mencari", "Memberi", "Tukar")),
+    "th": ("🔁 โพสต์แลกการ์ดใหม่ · {c}", "แตะเพื่อดู", "🔁 โพสต์แลกการ์ดใหม่ {n} โพสต์", ("ตามหา", "แจก", "แลก")),
+    "pt": ("🔁 Novo post de photocards · {c}", "Toque para ver", "🔁 {n} novos posts de troca de photocards", ("Procuro", "Dou", "Troco")),
+    "fil": ("🔁 Bagong photocard post · {c}", "I-tap para makita", "🔁 {n} bagong photocard trade post", ("Hinahanap", "Ipinamimigay", "Palitan")),
+    "vi": ("🔁 Bài đổi photocard mới · {c}", "Chạm để xem", "🔁 {n} bài đổi photocard mới", ("Cần tìm", "Tặng", "Trao đổi")),
+}
+TRADE_CATS = ("구해요", "드려요", "교환해요")
+TRADE_HOURS = range(9, 23)  # KST — 밤에 올라온 글은 아침 9시에 모아서
+
+
+def trade_check(dash, api, priv, state, now, site):
+    """포카 교환 게시판에 새 글이 올라오면 알림 (같은 글은 한 번만). 목록은 로그인 없이 보이는 미리보기(분류·카드)만 읽음."""
+    try:
+        r = requests.get(api.rstrip("/") + "/board/list?b=trade", timeout=20)
+        r.raise_for_status()
+        posts = [x for x in r.json().get("posts") or [] if isinstance(x.get("id"), int)]
+    except Exception as e:  # noqa: BLE001
+        print(f"[포카 교환 알림] 목록 실패: {type(e).__name__}")
+        return state
+    top = max([x["id"] for x in posts], default=0)
+    if "trade_last" not in state:  # 처음: 지금 있는 글은 본 것으로만
+        state["trade_last"] = top
+        print(f"[포카 교환 알림] 처음 실행 — {top}번까지 본 것으로 기록")
+        return state
+    new = [x for x in posts if x["id"] > state["trade_last"]]
+    if not new or now.hour not in TRADE_HOURS:
+        return state
+    try:
+        subs = requests.get(api.rstrip("/") + "/subs", headers={"Authorization": f"Bearer {_admin_token(priv)}"}, timeout=20)
+        subs.raise_for_status()
+        subs = subs.json()
+    except Exception as e:  # noqa: BLE001
+        print(f"[포카 교환 알림] 구독 목록 실패: {type(e).__name__}")
+        return state
+    ko = {m.get("name"): m.get("ko") or m.get("name") for m in dash.get("members") or []}
+    real = {(c.get("version"), c.get("label"), c.get("member")) for c in dash.get("photocards") or []}  # 사이트에 있는 카드만
+    cards = {}
+    for x in new:
+        cards[x["id"]] = [c for c in (tuple(str(i).split("|")) for i in x.get("cards") or []) if c in real]
+    sent = 0
+    for s in subs:
+        topics, bias = s.get("topics") or [], s.get("bias") or ""
+        admin = "tweet" in topics
+        if not (admin or "pc" in topics):
+            continue
+        mine = new if admin or not bias else [x for x in new if x.get("member") == bias or any(c[2] == bias for c in cards[x["id"]])]
+        if not mine:
+            continue
+        lang = s.get("lang") if s.get("lang") in TRADE_MSG else "en"
+        one, tap, many, cats = TRADE_MSG[lang]
+        x = mine[0]
+        cs = [c for p in mine for c in cards[p["id"]]]
+        mems = list(dict.fromkeys([c[2] for c in cs] or [p["member"] for p in mine if p.get("member") in ko]))
+        if bias in mems:
+            mems = [bias] + [m for m in mems if m != bias]
+        body = ", ".join(ko.get(m, m) if lang == "ko" else m for m in mems[:4]) + (f" +{len(mems) - 4}" if len(mems) > 4 else "")
+        if cs:
+            body += " — " + _pc_labels([{"l": c[1]} for c in cs], lang, PC_MSG[lang][2])
+        cat = cats[TRADE_CATS.index(x["cat"])] if x.get("cat") in TRADE_CATS else ""
+        title = many.format(n=len(mine)) if len(mine) > 1 else one.format(c=cat).rstrip(" ·・")
+        url = f"{site}?src=push_trade" + (f"#post/{x['id']}" if len(mine) == 1 else "#community")
+        if _send(s, {"title": title, "body": (body or tap)[:180], "url": url, "tag": f"trade|{x['id']}"}, priv, 12 * 3600) == "ok":
+            sent += 1
+    state["trade_last"] = top
+    print(f"[포카 교환 알림] 새 글 {len(new)}개 · 보냄 {sent}")
+    return state
+
+
 # 팬 이벤트·광고 알림 (fan 주제) — support.yml 항목이 시작하는 날 오전 10시 이후 한 번
 #   멤버 항목: 그 멤버가 최애인 사람 + 최애를 안 고른 사람 / 단체 항목: 모두
 FAN_MSG = {
@@ -1317,6 +1392,8 @@ def run(dash, cfg, state, site="https://a2osoul-tracker.com/"):
     state = _run(dash, cfg, state, site)
     try:
         state = pc_check(dash, cfg.get("push") or {}, os.environ.get("VAPID_PRIVATE_KEY"), state, datetime.now(KST), site)
+        if os.environ.get("VAPID_PRIVATE_KEY") and (cfg.get("push") or {}).get("api"):
+            state = trade_check(dash, cfg["push"]["api"], os.environ["VAPID_PRIVATE_KEY"], state, datetime.now(KST), site)
     except Exception as e:  # noqa: BLE001
         print(f"[포카 알림] 실패: {type(e).__name__} {e}")
     try:

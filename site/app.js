@@ -4378,7 +4378,13 @@ if ("serviceWorker" in navigator) {
           el("h3", {}, t("cm_comments", { n: p.comments.length })), comments,
           me.banned ? el("p", { class: "cm-err small" }, t("cm_banned")) :
             el("div", { class: "cm-form" }, me.login ? "" : el("div", { class: "cm-pair" }, nick, pw), text, msg, send));
-      } catch (e) { open(t("cm_title"), err(e)); }
+      } catch (e) {
+        if (!me.login) {  // TRADE_PUSH_V1: 알림으로 왔는데 로그인 전 — '없는 글' 대신 미리보기 + 로그인
+          const x = await api("/board/list?b=trade").then((r) => (r.posts || []).find((p) => p.id === Number(id))).catch(() => null);
+          if (x) return needLogin(x);
+        }
+        open(t("cm_title"), err(e));
+      }
     }
 
     // 글쓰기·수정
