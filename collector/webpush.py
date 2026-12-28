@@ -1271,7 +1271,7 @@ def trade_check(dash, api, priv, state, now, site):
         mine = new if admin or not bias else [x for x in new if x.get("member") == bias or any(c[2] == bias for c in cards[x["id"]])]
         if not mine:
             continue
-        lang = s.get("lang") if s.get("lang") in TRADE_MSG else "en"
+        lang = "ko" if admin else s.get("lang") if s.get("lang") in TRADE_MSG else "en"  # 운영자(트윗 초안 알림)는 언어 값이 없어 영어로 갔음 (12/28)
         one, tap, many, cats = TRADE_MSG[lang]
         x = mine[0]
         cs = [c for p in mine for c in cards[p["id"]]]
