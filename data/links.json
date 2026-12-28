@@ -1,0 +1,32 @@
+{
+ "checked": "2026-12-28 17:16",
+ "total": 215,
+ "skipped": 98,
+ "broken": [],
+ "down": [
+  {
+   "url": "https://khaosodenglish.com/life/entertainment/2026/10/21/thai-child-actor-alure-begins-a-new-chapter-with-k-pop-boy-group-a2o-soul",
+   "why": "ReadTimeout",
+   "where": [
+    "info.yml:69"
+   ],
+   "weeks": 1
+  },
+  {
+   "url": "https://www.marieclaire.com.tw/entertainment/news/96562",
+   "why": "TooManyRedirects",
+   "where": [
+    "info.yml:70"
+   ],
+   "weeks": 1
+  },
+  {
+   "url": "https://a2osoul.world",
+   "why": "SSLError",
+   "where": [
+    "members.yml:39"
+   ],
+   "weeks": 1
+  }
+ ]
+}
