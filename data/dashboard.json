@@ -543,6 +543,10 @@
     [
      "2026-12-27",
      96
+    ],
+    [
+     "2026-12-28",
+     95
     ]
    ],
    "service": "멜론",
@@ -17511,6 +17515,97 @@
    "w": 272
   },
   {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "MOON",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_MOON.webp",
+   "version": "팬사인·영통",
+   "w": 139
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "SEOHA",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_SEOHA.webp",
+   "version": "팬사인·영통",
+   "w": 136
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "TEO",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_TEO.webp",
+   "version": "팬사인·영통",
+   "w": 136
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "GAKU",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_GAKU.webp",
+   "version": "팬사인·영통",
+   "w": 138
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "JUNE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_JUNE.webp",
+   "version": "팬사인·영통",
+   "w": 138
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "HANSUNG",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_HANSUNG.webp",
+   "version": "팬사인·영통",
+   "w": 137
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "LUCIEN",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_LUCIEN.webp",
+   "version": "팬사인·영통",
+   "w": 136
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "SEE-ONE",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_SEE-ONE.webp",
+   "version": "팬사인·영통",
+   "w": 138
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "TAI",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_TAI.webp",
+   "version": "팬사인·영통",
+   "w": 137
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "SONO",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_SONO.webp",
+   "version": "팬사인·영통",
+   "w": 138
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "ZAI",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_ZAI.webp",
+   "version": "팬사인·영통",
+   "w": 138
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "AYDEN",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_AYDEN.webp",
+   "version": "팬사인·영통",
+   "w": 139
+  },
+  {
+   "label": "Jumpup (Videocall·Fansign)",
+   "member": "ZET",
+   "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%20%28Videocall%C2%B7Fansign%29_ZET.webp",
+   "version": "팬사인·영통",
+   "w": 138
+  },
+  {
    "label": "Jumpup 1차 (Fansign)",
    "member": "MOON",
    "src": "img/photocards/%ED%8C%AC%EC%82%AC%EC%9D%B8%C2%B7%EC%98%81%ED%86%B5_Jumpup%201%EC%B0%A8%20%28Fansign%29_MOON.webp",
@@ -18687,6 +18782,55 @@
    "w": 138
   },
   {
+   "label": "SBS 가요대전",
+   "member": "MOON",
+   "src": "img/photocards/%EB%B0%A9%EC%86%A1_SBS%20%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%84_MOON.webp",
+   "version": "방송",
+   "w": 137
+  },
+  {
+   "label": "SBS 가요대전",
+   "member": "TEO",
+   "src": "img/photocards/%EB%B0%A9%EC%86%A1_SBS%20%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%84_TEO.webp",
+   "version": "방송",
+   "w": 138
+  },
+  {
+   "label": "SBS 가요대전",
+   "member": "JUNE",
+   "src": "img/photocards/%EB%B0%A9%EC%86%A1_SBS%20%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%84_JUNE.webp",
+   "version": "방송",
+   "w": 137
+  },
+  {
+   "label": "SBS 가요대전",
+   "member": "LUCIEN",
+   "src": "img/photocards/%EB%B0%A9%EC%86%A1_SBS%20%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%84_LUCIEN.webp",
+   "version": "방송",
+   "w": 138
+  },
+  {
+   "label": "SBS 가요대전",
+   "member": "SONO",
+   "src": "img/photocards/%EB%B0%A9%EC%86%A1_SBS%20%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%84_SONO.webp",
+   "version": "방송",
+   "w": 136
+  },
+  {
+   "label": "SBS 가요대전",
+   "member": "ZAI",
+   "src": "img/photocards/%EB%B0%A9%EC%86%A1_SBS%20%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%84_ZAI.webp",
+   "version": "방송",
+   "w": 137
+  },
+  {
+   "label": "SBS 가요대전",
+   "member": "ZET",
+   "src": "img/photocards/%EB%B0%A9%EC%86%A1_SBS%20%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%84_ZET.webp",
+   "version": "방송",
+   "w": 138
+  },
+  {
    "label": "SUPERSTAR",
    "member": "MOON",
    "src": "img/photocards/%EB%B0%A9%EC%86%A1_SUPERSTAR_MOON.webp",
@@ -19111,98 +19255,98 @@
    "member": "MOON",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_MOON.webp",
    "version": "럭키드로우",
-   "w": 136
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "SORA",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_SORA.webp",
    "version": "럭키드로우",
-   "w": 136
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "SEOHA",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_SEOHA.webp",
    "version": "럭키드로우",
-   "w": 137
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "TEO",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_TEO.webp",
    "version": "럭키드로우",
-   "w": 136
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "GAKU",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_GAKU.webp",
    "version": "럭키드로우",
-   "w": 136
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "JUNE",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_JUNE.webp",
    "version": "럭키드로우",
-   "w": 136
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "HANSUNG",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_HANSUNG.webp",
    "version": "럭키드로우",
-   "w": 137
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "LUCIEN",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_LUCIEN.webp",
    "version": "럭키드로우",
-   "w": 136
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "SEE-ONE",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_SEE-ONE.webp",
    "version": "럭키드로우",
-   "w": 138
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "ALURE",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_ALURE.webp",
    "version": "럭키드로우",
-   "w": 137
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "TAI",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_TAI.webp",
    "version": "럭키드로우",
-   "w": 137
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "SONO",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_SONO.webp",
    "version": "럭키드로우",
-   "w": 136
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "ZAI",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_ZAI.webp",
    "version": "럭키드로우",
-   "w": 137
+   "w": 272
   },
   {
    "label": "Olive Young",
    "member": "AYDEN",
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young_AYDEN.webp",
    "version": "럭키드로우",
-   "w": 136
+   "w": 272
   },
   {
    "label": "Olive Young",
@@ -19315,6 +19459,111 @@
    "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Olive%20Young%20Hongdae_ZET.webp",
    "version": "럭키드로우",
    "w": 272
+  },
+  {
+   "label": "Withmuu",
+   "member": "MOON",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_MOON.webp",
+   "version": "럭키드로우",
+   "w": 136
+  },
+  {
+   "label": "Withmuu",
+   "member": "SORA",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_SORA.webp",
+   "version": "럭키드로우",
+   "w": 137
+  },
+  {
+   "label": "Withmuu",
+   "member": "SEOHA",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_SEOHA.webp",
+   "version": "럭키드로우",
+   "w": 137
+  },
+  {
+   "label": "Withmuu",
+   "member": "TEO",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_TEO.webp",
+   "version": "럭키드로우",
+   "w": 138
+  },
+  {
+   "label": "Withmuu",
+   "member": "GAKU",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_GAKU.webp",
+   "version": "럭키드로우",
+   "w": 138
+  },
+  {
+   "label": "Withmuu",
+   "member": "JUNE",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_JUNE.webp",
+   "version": "럭키드로우",
+   "w": 136
+  },
+  {
+   "label": "Withmuu",
+   "member": "HANSUNG",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_HANSUNG.webp",
+   "version": "럭키드로우",
+   "w": 138
+  },
+  {
+   "label": "Withmuu",
+   "member": "LUCIEN",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_LUCIEN.webp",
+   "version": "럭키드로우",
+   "w": 137
+  },
+  {
+   "label": "Withmuu",
+   "member": "SEE-ONE",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_SEE-ONE.webp",
+   "version": "럭키드로우",
+   "w": 139
+  },
+  {
+   "label": "Withmuu",
+   "member": "ALURE",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_ALURE.webp",
+   "version": "럭키드로우",
+   "w": 138
+  },
+  {
+   "label": "Withmuu",
+   "member": "TAI",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_TAI.webp",
+   "version": "럭키드로우",
+   "w": 138
+  },
+  {
+   "label": "Withmuu",
+   "member": "SONO",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_SONO.webp",
+   "version": "럭키드로우",
+   "w": 138
+  },
+  {
+   "label": "Withmuu",
+   "member": "ZAI",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_ZAI.webp",
+   "version": "럭키드로우",
+   "w": 137
+  },
+  {
+   "label": "Withmuu",
+   "member": "AYDEN",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_AYDEN.webp",
+   "version": "럭키드로우",
+   "w": 138
+  },
+  {
+   "label": "Withmuu",
+   "member": "ZET",
+   "src": "img/photocards/%EB%9F%AD%ED%82%A4%EB%93%9C%EB%A1%9C%EC%9A%B0_Withmuu_ZET.webp",
+   "version": "럭키드로우",
+   "w": 137
   }
  ],
  "photos": [
