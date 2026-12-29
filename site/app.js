@@ -520,7 +520,7 @@ if ("serviceWorker" in navigator) {
   const voteEvents = [...voteBuckets.values()].map((vs) => {
     const v = vs[0];
     const base = { date: v.end.slice(0, 10), time: v.end.slice(11), type: t("votes"), short: short(v.show) || t("votes"), vote: true };
-    if (vs.length === 1) return { ...base, title: `🗳 ${[tc(v.show), tc(v.title)].filter(Boolean).join(" ")}`, url: v.url };
+    if (vs.length === 1) return { ...base, title: `🗳 ${[tc(v.show), tc(v.title)].filter(Boolean).join(" ")}`, url: v.url, app: v.app };
     // 제목 끝의 같은 말('투표 (애프터)')은 묶음 제목으로, 앞부분은 각 링크 이름으로
     const words = vs.map((x) => tc(x.title).split(" "));
     let n = 0;
@@ -528,7 +528,12 @@ if ("serviceWorker" in navigator) {
     const tail = n ? words[0].slice(-n).join(" ") : "";
     return { ...base, title: `🗳 ${[tc(v.show), tail].filter(Boolean).join(" ")}`,
       parts: vs.map((x, i) => ({ label: (n ? words[i].slice(0, -n) : words[i]).join(" "), url: x.url })) };
-  });
+  }).reduce((out, e) => {  // 같은 투표를 여러 앱에서 하면 한 줄로 + 앱 이름 (HMA: 후즈팬·엠넷플러스·쿠궁)
+    const same = !e.parts && out.find((x) => !x.parts && x.date === e.date && x.time === e.time && x.title === e.title);
+    if (same) same.apps.push(e.app); else out.push({ ...e, apps: [e.app] });
+    return out;
+  }, []).map(({ app, apps, ...e }) => (apps.filter(Boolean).length > 1
+    ? { ...e, title: `${e.title} — ${apps.filter(Boolean).map((a) => tc(a).replace(/\s*\(.*\)$/, "")).join(" · ")}` } : e));
   // AD_NO_SCHED_V1 (12/23): 광고·서포트는 며칠~몇 주 걸려 있는 거라 일정에선 빼고 응원 탭 팬 이벤트·멤버 프로필에만
   const supportEvents = (data.supports || []).filter((x) => !x.tbd && x.start >= todayKst && !["광고", "서포트", "나눔"].includes(x.kind)).map((x) => ({
     date: x.start, type: x.kind, title: `☕ ${[x.member, x.title].filter(Boolean).join(" ")}`, url: x.url,
