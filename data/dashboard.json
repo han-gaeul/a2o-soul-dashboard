@@ -24455,6 +24455,20 @@
    "url": "https://x.com/Sunnykivi/status/2134892220318900657"
   },
   {
+   "end": "2027-01-11",
+   "host": "@Sunnykivi (ZAI_LightBringer)",
+   "images": [
+    "https://pbs.twimg.com/media/HaqwAcwbAAAfcaa.jpg",
+    "https://pbs.twimg.com/media/HaqwAcvbUAE77Vs.jpg"
+   ],
+   "kind": "광고",
+   "member": "ZAI",
+   "place": "인천공항 T1역 승강장 중앙 에스컬레이터 근처 (서울 방향)",
+   "start": "2027-01-05",
+   "title": "자이 생일 광고 · 인천공항 T1역 공항철도 전광판 (05:00~다음 날 01:00 · 20초 하루 50회)",
+   "url": "https://x.com/Sunnykivi/status/2137714505761329334"
+  },
+  {
    "end": "2027-01-06",
    "host": "Wxdddd (샤오홍슈)",
    "images": [
@@ -31082,6 +31096,17 @@
    "th": "Instagram และ X — ประกาศ ตาราง และรูป",
    "zh": "Instagram·X — 公告、日程、照片"
   },
+  "인천공항 T1역 승강장 중앙 에스컬레이터 근처 (서울 방향)": {
+   "en": "Incheon Airport T1 Station platform, near the central escalator (Seoul-bound)",
+   "es": "Andén de la estación Incheon Airport T1, cerca de la escalera mecánica central (dirección Seúl)",
+   "fil": "Platform ng Incheon Airport T1 Station, malapit sa gitnang escalator (papuntang Seoul)",
+   "id": "Peron Stasiun Incheon Airport T1, dekat eskalator tengah (arah Seoul)",
+   "ja": "仁川空港T1駅 ホーム中央エスカレーター付近（ソウル方面）",
+   "pt": "Plataforma da estação Incheon Airport T1, perto da escada rolante central (sentido Seul)",
+   "th": "ชานชาลาสถานี Incheon Airport T1 ใกล้บันไดเลื่อนกลาง (ฝั่งไปโซล)",
+   "vi": "Sân ga Incheon Airport T1, gần thang cuốn trung tâm (hướng Seoul)",
+   "zh": "仁川机场T1站 站台中央扶梯附近（首尔方向）"
+  },
   "인천공항 T1역 지하 4층 승강장 에스컬레이터 옆": {
    "en": "Incheon Airport T1 Station, B4 platform, next to escalator",
    "es": "Estación T1 del Aeropuerto de Incheon, plataforma B4, junto a la escalera mecánica",
@@ -31299,6 +31324,17 @@
    "pt": "Anúncio de aniversário do ZAI · 30 telas em pilares na estação Apgujeong Rodeo (5h–1h · 20 s, 100x/dia)",
    "th": "โฆษณาวันเกิด ZAI · จอเสา 30 จอ สถานีอัปกูจองโรเดโอ (05:00–01:00 · 20 วินาที วันละ 100 ครั้ง)",
    "zh": "ZAI 生日广告 · 狎鸥亭罗德奥站数字立柱30面 (05:00~次日01:00 · 20秒 每天100次)"
+  },
+  "자이 생일 광고 · 인천공항 T1역 공항철도 전광판 (05:00~다음 날 01:00 · 20초 하루 50회)": {
+   "en": "ZAI birthday ad · AREX screen at Incheon Airport T1 Station (05:00–01:00 next day · 20 sec, 50 times a day)",
+   "es": "Anuncio de cumpleaños de ZAI · Pantalla AREX en la estación Incheon Airport T1 (05:00–01:00 del día siguiente · 20 s, 50 veces al día)",
+   "fil": "Birthday ad ni ZAI · AREX screen sa Incheon Airport T1 Station (05:00–01:00 kinabukasan · 20 segundo, 50 beses sa isang araw)",
+   "id": "Iklan ulang tahun ZAI · Layar AREX di Stasiun Incheon Airport T1 (05:00–01:00 esok hari · 20 detik, 50 kali sehari)",
+   "ja": "ZAI誕生日広告・仁川空港T1駅 空港鉄道ビジョン（05:00〜翌1:00・20秒 1日50回）",
+   "pt": "Anúncio de aniversário do ZAI · Tela AREX na estação Incheon Airport T1 (05:00–01:00 do dia seguinte · 20 s, 50 vezes por dia)",
+   "th": "โฆษณาวันเกิด ZAI · จอ AREX สถานี Incheon Airport T1 (05:00–01:00 ของวันถัดไป · 20 วินาที วันละ 50 ครั้ง)",
+   "vi": "Quảng cáo sinh nhật ZAI · Màn hình AREX tại ga Incheon Airport T1 (05:00–01:00 hôm sau · 20 giây, 50 lần mỗi ngày)",
+   "zh": "ZAI 生日应援 · 仁川机场T1站 机场铁路大屏（05:00~次日01:00 · 20秒 每天50次）"
   },
   "자이 생일 광고 · 청담 블루펄빌딩 전광판 (06:00~23:00 · 20초 하루 100회)": {
    "en": "ZAI birthday ad · Blue Pearl Building screen, Cheongdam (6 AM–11 PM · 20 sec, 100x/day)",
