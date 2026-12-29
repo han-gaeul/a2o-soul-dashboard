@@ -14,7 +14,7 @@ permissions:
   contents: write
 jobs:
   ios:
-    runs-on: macos-26
+    runs-on: macos-26-intel  # arm64 맥은 자리가 없어 대기하다 취소되는 일이 잦음 (12/29)
     defaults: { run: { working-directory: tracker-app } }
     steps:
       - uses: actions/checkout@v4
