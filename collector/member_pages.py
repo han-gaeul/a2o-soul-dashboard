@@ -60,9 +60,9 @@ def page(m, members, updated):
     name, ko = m["name"], m.get("ko") or ""
     cams = sorted(m.get("fancams") or [], key=lambda v: -(v.get("views") or 0))
     n_cam = len(cams)
-    title = f"{ko}({name}) 직캠·프로필 — 에이투오소울 A2O SOUL | SOUL Tracker" if ko else f"{name} 직캠·프로필 — A2O SOUL | SOUL Tracker"
+    title = f"{ko}({name}) 직캠·프로필 — 에이투오소울 A2O SOUL | ON:SOUL" if ko else f"{name} 직캠·프로필 — A2O SOUL | ON:SOUL"
     desc = (f"에이투오소울 {ko}({name}) 프로필과 음방 직캠 {n_cam}개를 조회수순으로. "
-            f"A2O SOUL {name} fancams, profile and schedule — 비공식 팬사이트 SOUL Tracker")
+            f"A2O SOUL {name} fancams, profile and schedule — 비공식 팬사이트 ON:SOUL")
     url = f"{SITE}/member/{slug(name)}.html"
     photo = f"{SITE}/{quote(m['photo'])}" if m.get("photo") else f"{SITE}/og.png"
     og = f"{SITE}/img/og/member_{slug(name)}.jpg" if (ROOT / "site" / "img" / "og" / f"member_{slug(name)}.jpg").exists() else photo  # tools/make_og.py
@@ -96,7 +96,7 @@ def page(m, members, updated):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="profile">
-<meta property="og:site_name" content="SOUL Tracker">
+<meta property="og:site_name" content="ON:SOUL">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
@@ -141,8 +141,8 @@ def main(out_dir):
         t = f"나와 닮은 A2O SOUL 멤버는 {nm}!"
         (out / "like" / f"{sl}.html").write_text(f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>{esc(t)} · A2O SOUL Tracker</title>
-<meta property="og:type" content="website"><meta property="og:site_name" content="A2O SOUL Tracker">
+<title>{esc(t)} · ON:SOUL</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="ON:SOUL">
 <meta property="og:title" content="{esc(t)}"><meta property="og:description" content="질문 5개로 알아보는 나와 닮은 A2O SOUL 멤버 — 나도 해 보기">
 <meta property="og:url" content="{SITE}/like/{sl}.html"><meta property="og:image" content="{og}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og}">

@@ -6,7 +6,7 @@
 <script src="nozoom.js"></script>
 <meta name="theme-color" content="#6c4cf5">
 <meta name="robots" content="noindex">
-<title>트윗 초안 · SOUL Tracker</title>
+<title>트윗 초안 · ON:SOUL</title>
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -670,7 +670,7 @@
     const F = "Pretendard Variable, Pretendard, sans-serif";
     g.fillStyle = "#f6f6f9"; g.fillRect(0, 0, 1080, 1080);
     g.fillStyle = "#6c4cf5"; g.fillRect(0, 0, 1080, 14);
-    g.fillStyle = "#16161d"; g.font = `800 56px ${F}`; g.fillText("SOUL Tracker", 80, 150);
+    g.fillStyle = "#16161d"; g.font = `800 56px ${F}`; g.fillText("ON:SOUL", 80, 150);
     g.fillStyle = "#6b6b7b"; g.font = `600 36px ${F}`; g.fillText(title.replace("지난 7일 요약 ", "주간 요약 "), 80, 210);
     let y = 330;
     for (const [a, b, cc] of lines) {
@@ -934,7 +934,7 @@
         const outName = (k) => { const nm = (h) => OUTN[h] || h; return k.startsWith("mnmap.") ? `📍 근처에서 찾기 · ${nm(k.slice(6))}` : k.startsWith("food.") ? `🍽 팬 맛집 지도 · ${nm(k.slice(5))}` : nm(k); };
         tbl("dvOut", "🖱", "많이 누른 바깥 링크", "사이트에서 눌러 나간 곳 (사이트 이름만, 기기 수)", "out:", new Proxy({}, { get: (_, k) => (typeof k === "string" ? outName(k) : undefined) }));
         tbl("dvApp", "📱", "앱 사용자", "스토어·TestFlight로 받은 진짜 앱을 연 기기 수 (홈 화면에 추가한 것은 빼고, 12/22부터 셈)", "act:app.",
-          { trk_ios: "SOUL Tracker · 아이폰", trk_android: "SOUL Tracker · 안드로이드", moon_ios: "문식당 · 아이폰", moon_android: "문식당 · 안드로이드" });
+          { trk_ios: "ON:SOUL · 아이폰", trk_android: "ON:SOUL · 안드로이드", moon_ios: "문식당 · 아이폰", moon_android: "문식당 · 안드로이드" });
         tbl("dvAct", "🍱", "문식당 기능", "그 기능을 쓴 기기 수", "act:",
           { any: "아무거나 뽑기", similar: "비슷한 메뉴 누름", ban: "이 메뉴는 빼기", vend: "골라서 뽑기(식권)", wc: "월드컵 시작", wc_done: "월드컵 끝까지", roulette: "룰렛", save: "이미지 저장", share_x: "공유하기 (12/22 전엔 X 공유)", pick: "지찬이한테 추천", month: "월간 결산", food_add: "맛집 추천 열기", tip: "메뉴 제보 열기", install: "앱으로 추가", skip: "최근 메뉴 빼기 누름", shake: "흔들어서 뽑기", alarm: "식사 알림 창(앱)", alarm_dinner: "저녁 알림 켬(앱)" });
         tbl("dvBias", "⭐", "최애 고른 기기", "그날 들어온 기기 중 그 멤버를 최애로 고른 기기 수 (12/12부터 셈)", "act:bias.", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase().replace(/-/g, " ") : undefined) }));

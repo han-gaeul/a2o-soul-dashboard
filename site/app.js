@@ -69,7 +69,7 @@ document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.da
 })();
 
 const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-// SOUL Tracker 앱(Capacitor) 안이면 표시 — 상태바 여백 등 (style.css html.native-app)
+// ON:SOUL 앱(Capacitor) 안이면 표시 — 상태바 여백 등 (style.css html.native-app)
 if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
   document.documentElement.classList.add("native-app");
   // 앱에선 확대 고정 — 아이폰은 글자 작은 입력칸을 누르면 화면이 커진 채로 남음
@@ -82,7 +82,7 @@ if ("serviceWorker" in navigator) {
 (function installUI() {
   const btn = document.getElementById("installBtn");
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  const nativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());  // SOUL Tracker 앱 안
+  const nativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());  // ON:SOUL 앱 안
   if (standalone || nativeApp || !btn) return;
   let deferred = null;
   // 안드로이드·크롬: 설치 프롬프트가 오면 바로 설치, 아니면 브라우저별 안내
@@ -3510,7 +3510,7 @@ if ("serviceWorker" in navigator) {
         const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
         const x = c.getContext("2d"), F = getComputedStyle(document.body).fontFamily;
         const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#efeaff"); bg.addColorStop(1, "#ffe9f3"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
-        x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.fillText("A2O SOUL · SOUL TRACKER", 80, 120);
+        x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.fillText("A2O SOUL · ON:SOUL", 80, 120);
         x.fillStyle = "#16161d"; x.font = `900 64px ${F}`; x.fillText(`💜 ${t("aff_title")}`, 80, 205);
         // 레벨 카드
         x.fillStyle = "#fff"; x.beginPath(); x.roundRect(70, 260, W - 140, 330, 40); x.fill();
@@ -3553,7 +3553,7 @@ if ("serviceWorker" in navigator) {
         const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
         const x = c.getContext("2d"), F = getComputedStyle(document.body).fontFamily;
         const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#efeaff"); bg.addColorStop(1, "#ffe9f3"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
-        x.fillStyle = "#6c4cf5"; x.font = `800 28px ${F}`; x.fillText("A2O SOUL · SOUL TRACKER", 70, 90);
+        x.fillStyle = "#6c4cf5"; x.font = `800 28px ${F}`; x.fillText("A2O SOUL · ON:SOUL", 70, 90);
         x.fillStyle = "#16161d"; x.font = `900 54px ${F}`; x.fillText(`💜 ${t("aff_title")}`, 70, 165);
         x.fillStyle = "#6c4cf5"; x.font = `900 170px ${F}`; x.fillText(`Lv.${r.lv}`, 64, 360);
         x.fillStyle = "#16161d"; x.font = `800 44px ${F}`; x.fillText(t("aff_pts", { n: fmt(r.score) }), 74, 430);
@@ -3865,7 +3865,7 @@ if ("serviceWorker" in navigator) {
         const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
         const x = c.getContext("2d"), F = getComputedStyle(document.body).fontFamily, m = top.m;
         const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#efeaff"); bg.addColorStop(1, "#ffe9f3"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
-        x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.fillText("A2O SOUL · SOUL TRACKER", 80, 120);
+        x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.fillText("A2O SOUL · ON:SOUL", 80, 120);
         x.fillStyle = "#16161d"; x.font = `900 64px ${F}`; x.fillText(`🪞 ${t("lk_title")}`, 80, 205);
         const px = 80, py = 260, pw = 440, ph = 560;
         x.fillStyle = "#fff"; x.beginPath(); x.roundRect(px - 10, py - 10, pw + 20, ph + 20, 40); x.fill();
@@ -4834,7 +4834,7 @@ if ("serviceWorker" in navigator) {
     if (tabs && !tabs.querySelector(".side-brand")) {
       const IC = { overview: "🏠", notice: "📢", cheer: "💜", members: "👥", videos: "🎬", guide: "📖", community: "💬", play: "🎮", news: "🆕" };
       tabs.querySelectorAll(":scope > a").forEach((a) => { const k = (a.getAttribute("href") || "").slice(1); if (IC[k]) a.prepend(el("span", { class: "side-ic", "aria-hidden": "true" }, IC[k])); });
-      tabs.prepend(el("a", { class: "side-brand", href: "#overview" }, "SOUL ", el("b", {}, "Tracker")));
+      tabs.prepend(el("a", { class: "side-brand", href: "#overview" }, document.querySelector("h1 .logo")?.cloneNode(true) || "ON:SOUL"));  // ONSOUL_NAME_V1
     }
     // 한눈에: 오늘 카드·투표·다가오는 일정은 오른쪽 사이드바로 (창을 좁히면 제자리로)
     const ov = document.querySelector('[data-tab="overview"]'), SIDE = ["todayBox", "voteHome", "eventsSection"];
@@ -4932,7 +4932,7 @@ if ("serviceWorker" in navigator) {
   // ---------- 웹 푸시 알림 (🔔 알림 받기) ----------
   {
     const cfg = data.push || {};
-    // SOUL Tracker 앱(iOS·Android, Capacitor) 안에선 웹 푸시 대신 앱 푸시(APNs·FCM) — 기기 토큰을 Worker에 등록
+    // ON:SOUL 앱(iOS·Android, Capacitor) 안에선 웹 푸시 대신 앱 푸시(APNs·FCM) — 기기 토큰을 Worker에 등록
     const PN = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications;
     const supported = !!PN || ("serviceWorker" in navigator && "PushManager" in window && "Notification" in window);
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
@@ -5121,7 +5121,7 @@ if ("serviceWorker" in navigator) {
       x.fillStyle = bg; x.fillRect(0, 0, W, H);
       x.fillStyle = "#fffdf8"; x.beginPath(); x.roundRect(60, 60, W - 120, 620, 36); x.fill();
       x.strokeStyle = "rgba(108,76,245,.25)"; x.lineWidth = 3; x.setLineDash([10, 8]); x.beginPath(); x.roundRect(78, 78, W - 156, 584, 28); x.stroke(); x.setLineDash([]);
-      x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.fillText("A2O SOUL · SOUL TRACKER", 120, 150);
+      x.fillStyle = "#6c4cf5"; x.font = `800 30px ${F}`; x.fillText("A2O SOUL · ON:SOUL", 120, 150);
       x.fillStyle = "#16161d"; x.font = `900 76px ${F}`; x.fillText(t("pcc_title"), 120, 245);
       x.fillStyle = "#16161d"; x.font = `800 54px ${F}`;
       let nm = nick || t("pcc_anon"); while (x.measureText(nm).width > 560 && nm.length > 2) nm = nm.slice(0, -1);
@@ -5511,7 +5511,7 @@ if ("serviceWorker" in navigator) {
   openRoute();
 })();
 
-// 📱 SOUL Tracker 앱 안에서 문식당 링크 → 문식당 앱(moonsikdang://)이 있으면 열고, 없으면 스토어(출시 전이면 웹 문식당 그대로)
+// 📱 ON:SOUL 앱 안에서 문식당 링크 → 문식당 앱(moonsikdang://)이 있으면 열고, 없으면 스토어(출시 전이면 웹 문식당 그대로)
 (() => {
   const C = window.Capacitor;
   if (!(C && C.isNativePlatform && C.isNativePlatform())) return;

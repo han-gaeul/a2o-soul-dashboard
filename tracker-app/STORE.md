@@ -1,6 +1,6 @@
-# SOUL Tracker — 스토어 입력 내용
+# ON:SOUL — 스토어 입력 내용
 
-- 앱 이름: SOUL Tracker
+- 앱 이름: ON:SOUL
 - 패키지 / 번들 ID: com.a2osoultracker.tracker
 - 카테고리: 엔터테인먼트 · 무료 · 13세 이상
 - 개인정보처리방침: https://a2osoul-tracker.com/privacy.html
@@ -13,7 +13,7 @@
 A2O SOUL 일정·음방·투표·차트·직캠을 한눈에 — 팬이 만든 비공식 트래커
 
 ## 자세한 설명
-A2O SOUL 팬이 만든 비공식 정보 앱, SOUL Tracker예요.
+A2O SOUL 팬이 만든 비공식 정보 앱, ON:SOUL예요.
 
 📅 오늘 일정
 음악방송·라디오·공개 일정을 날짜별로 모아 보고, 생방송 시작을 놓치지 않게 알려 드려요.
@@ -34,4 +34,4 @@ A2O SOUL 팬이 만든 비공식 정보 앱, SOUL Tracker예요.
 최애 멤버를 고르고, 영상 보기·투표·게임으로 친밀도를 쌓아 보세요.
 
 로그인 없이 누구나 무료로 쓸 수 있어요.
-SOUL Tracker는 팬이 만든 비공식 앱으로, 소속사·아티스트와 관련이 없습니다.
+ON:SOUL은 팬이 만든 비공식 앱으로, 소속사·아티스트와 관련이 없습니다.

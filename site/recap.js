@@ -2,7 +2,7 @@
 (() => {
   const KO = {
     title: "2026 에투소 생활기록부", cover: "올해 덕질, 담임이 다 봤어요", name: "이름", ph: "닉네임", teacher: "담임 선생님", rand: "랜덤으로 배정받기", reason: "입덕 사유",
-    r0: "무대 보다가", r1: "알고리즘이 데려옴", r2: "친구한테 끌려옴", r3: "노래가 좋아서", rw: "직접 쓰기", go: "등교하기", need: "이름을 써 주세요", needT: "담임을 골라 주세요", next: "다음", back: "이전", tracker: "SOUL Tracker",
+    r0: "무대 보다가", r1: "알고리즘이 데려옴", r2: "친구한테 끌려옴", r3: "노래가 좋아서", rw: "직접 쓰기", go: "등교하기", need: "이름을 써 주세요", needT: "담임을 골라 주세요", next: "다음", back: "이전", tracker: "ON:SOUL",
     b_l: "조회 시간이에요", b_h: "올해 우리 반 소식부터 볼게요", b_debut: "10월 13일", b_debutv: "데뷔", b_win: "음방 1위", b_winv: "{n}번", b_mv: "MV 조회수", b_cam: "직캠 조회수", b_sub: "유튜브 구독자", man: "{n}만", b_f: "전부 우리가 같이 만든 숫자예요",
     i_l: "{n} 학생", i_h: "{n}에 입학했어요", i_hn: "오늘 전학 왔네요", i_l2: "환영해요", i_card: "학생증", i_school: "에투소 학교", i_name: "이름", i_day: "입학일", i_dayn: "오늘", i_reason: "입덕 사유", i_t: "담임 {n}", i_no: "사진은 마음속에", i_tip: "입학일은 이 기기(브라우저)\u2060로 트래커에 처음 들어온 날이에요",
     a_l: "출석을 불러 볼게요", a_h: "입학한 지", since: "{n}일째", a_cal: "12월 출석부", a_dec: "{n}일 왔어요", day: "{n}일", a_s: "가장 길게는 {n}일 연속으로 왔어요", a_leg: "특별한 날", a_from: "매일 출석은 12/16부터 기록됐어요", a_0: "올 때마다 집중력이 좋았어요", a_1: "꾸준히 나온 학생이에요", a_2: "방학에도 나올 기세예요", a_3: "안 온 날을 세는 게 빨라요", mon: "{n}월",
@@ -141,7 +141,7 @@
     },
   };
   const plan = () => ["cover", "board", "id", ...(S.isNew ? [] : ["att"]), ...(Object.values(S.c).some(Boolean) ? ["sub"] : []), ...(S.top.length ? ["seat"] : []), "test", "out", "photo"];
-  const draw = () => { document.title = `${t("title")} · SOUL Tracker`; if (!OPEN()) return show("#24305e", "#fff", "#fff", "#24305e", mid(el("h1", {}, t("end")), el("p", { class: "lead" }, t("endsub"))), go(t("home"), () => { location.href = "./"; })); if (!order.length) order = Array(9).fill("cover"); if (at === 0) blobs = null; V[at === 0 ? "cover" : order[at]](); };
+  const draw = () => { document.title = `${t("title")} · ON:SOUL`; if (!OPEN()) return show("#24305e", "#fff", "#fff", "#24305e", mid(el("h1", {}, t("end")), el("p", { class: "lead" }, t("endsub"))), go(t("home"), () => { location.href = "./"; })); if (!order.length) order = Array(9).fill("cover"); if (at === 0) blobs = null; V[at === 0 ? "cover" : order[at]](); };
 
   // ---- 저장·공유 (휴대폰은 공유 창 — X 글쓰기 링크엔 사진을 못 붙임)
   const share = (o, kind, txt) => {
