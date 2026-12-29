@@ -1,0 +1,34 @@
+-scan-folder /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app/SystemExtensions --scan-folder /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ZmTwAZ/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/vnew/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/tracker-app/ios/App
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ZmTwAZ/Metal.xctoolchain --module-name App --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.a2osoultracker.tracker --output /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app --target-triple arm64-apple-ios16.0 --binary-file /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app/App --dependency-file /Users/runner/work/_temp/vnew/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/Objects-normal/arm64/App_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/vnew/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/vnew/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/Objects-normal/arm64/App.SwiftFileList --metadata-file-list /Users/runner/work/_temp/vnew/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/App.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/vnew/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/App.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/vnew/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/Objects-normal/arm64/App.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-29 11:09:51.731 appintentsmetadataprocessor[3824:15942] Starting appintentsmetadataprocessor export
+2026-12-29 11:09:51.733 appintentsmetadataprocessor[3824:15942] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app.dSYM /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app/App (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/tracker-app/ios/App
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app/App -o /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app.dSYM
+
+AppIntentsSSUTraining (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/tracker-app/ios/App
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app/Info.plist --temp-dir-path /Users/runner/work/_temp/vnew/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/ssu --bundle-id com.a2osoultracker.tracker --product-path /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app --extracted-metadata-path /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/vnew/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/App.DependencyMetadataFileList --source-file /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app/Info.plist --archive-ssu-assets
+2026-12-29 11:09:51.789 appintentsnltrainingprocessor[3826:15944] Parsing options for appintentsnltrainingprocessor
+2026-12-29 11:09:51.790 appintentsnltrainingprocessor[3826:15944] Starting AppIntents SSU YAML Generation
+2026-12-29 11:09:51.796 appintentsnltrainingprocessor[3826:15944] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/tracker-app/ios/App
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app
+
+Validate /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/tracker-app/ios/App
+    builtin-validationUtility /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/tracker-app/ios/App
+    /usr/bin/touch -c /Users/runner/work/_temp/vnew/Build/Products/Release-iphoneos/App.app
+
+** BUILD SUCCEEDED **
+

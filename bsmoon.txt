@@ -1,0 +1,19 @@
+ce-file /Users/runner/work/_temp/smoon/Build/Products/Release-iphonesimulator/App.app/Info.plist --archive-ssu-assets
+2026-12-29 11:15:19.659 appintentsnltrainingprocessor[15838:50112] Parsing options for appintentsnltrainingprocessor
+2026-12-29 11:15:19.660 appintentsnltrainingprocessor[15838:50112] Starting AppIntents SSU YAML Generation
+2026-12-29 11:15:19.661 appintentsnltrainingprocessor[15838:50112] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/smoon/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/ios-app/ios/App
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/smoon/Build/Products/Release-iphonesimulator/App.app
+
+Validate /Users/runner/work/_temp/smoon/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/ios-app/ios/App
+    builtin-validationUtility /Users/runner/work/_temp/smoon/Build/Products/Release-iphonesimulator/App.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/_temp/smoon/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/ios-app/ios/App
+    /usr/bin/touch -c /Users/runner/work/_temp/smoon/Build/Products/Release-iphonesimulator/App.app
+
+** BUILD SUCCEEDED **
+

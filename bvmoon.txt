@@ -1,0 +1,38 @@
+uild/Intermediates.noindex/App.build/Release-iphoneos/App.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/vmoon/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/Objects-normal/arm64/App.SwiftFileList --metadata-file-list /Users/runner/work/_temp/vmoon/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/App.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/vmoon/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/App.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/vmoon/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/Objects-normal/arm64/App.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-29 11:13:16.401 appintentsmetadataprocessor[11075:37113] Starting appintentsmetadataprocessor export
+2026-12-29 11:13:16.411 appintentsmetadataprocessor[11075:37113] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/ios-app/ios/App
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/App --scan-folder /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/Frameworks --scan-folder /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/PlugIns --scan-folder /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/SystemExtensions --scan-folder /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.ZmTwAZ/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/vmoon/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ValidateEmbeddedBinary /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/PlugIns/MoonWidget.appex (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/ios-app/ios/App
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/PlugIns/MoonWidget.appex -info-plist-path /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/Info.plist
+
+GenerateDSYMFile /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app.dSYM /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/App (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/ios-app/ios/App
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/App -o /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app.dSYM
+
+AppIntentsSSUTraining (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/ios-app/ios/App
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/Info.plist --temp-dir-path /Users/runner/work/_temp/vmoon/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/ssu --bundle-id com.a2osoultracker.moonsikdang --product-path /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app --extracted-metadata-path /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/vmoon/Build/Intermediates.noindex/App.build/Release-iphoneos/App.build/App.DependencyMetadataFileList --source-file /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app/Info.plist --archive-ssu-assets
+2026-12-29 11:13:16.549 appintentsnltrainingprocessor[11078:37116] Parsing options for appintentsnltrainingprocessor
+2026-12-29 11:13:16.550 appintentsnltrainingprocessor[11078:37116] Starting AppIntents SSU YAML Generation
+2026-12-29 11:13:16.551 appintentsnltrainingprocessor[11078:37116] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/ios-app/ios/App
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app
+
+Validate /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/ios-app/ios/App
+    builtin-validationUtility /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/a2o-soul-dashboard/a2o-soul-dashboard/ios-app/ios/App
+    /usr/bin/touch -c /Users/runner/work/_temp/vmoon/Build/Products/Release-iphoneos/App.app
+
+** BUILD SUCCEEDED **
+
