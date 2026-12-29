@@ -14,7 +14,7 @@ permissions:
   contents: write
 jobs:
   ios:
-    runs-on: macos-26
+    runs-on: macos-26-intel  # 12/29 arm64 맥이 모자라 대기하다 취소돼서 인텔 맥으로
     defaults: { run: { working-directory: tracker-app } }
     steps:
       - uses: actions/checkout@v4
