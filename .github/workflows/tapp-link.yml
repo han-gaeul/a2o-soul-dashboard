@@ -1,0 +1,32 @@
+name: tapp-link
+on:
+  push:
+    branches: ["tapp-link"]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: macos-26
+    timeout-minutes: 20
+    defaults: { run: { working-directory: tracker-app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci --no-audit --no-fund && npx cap sync ios
+      - run: |
+          set +e; O=$RUNNER_TEMP/out; mkdir -p $O
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath $RUNNER_TEMP/dv CODE_SIGNING_ALLOWED=NO build > $O/build.txt 2>&1
+          D=$(find $RUNNER_TEMP/dv -name App.app -path "*iphoneos*" | head -1)
+          find "$D" -type f > $O/files.txt
+          (otool -L "$D/App"; otool -l "$D/App" | grep -A5 -E "LC_RPATH|LC_BUILD_VERSION|LC_LOAD_WEAK") > $O/link.txt 2>&1
+          xcrun dyld_info -fixups "$D/App" 2>/dev/null | grep -i bind | grep -v weak | awk '{print $NF}' | sort -u | head -900 > $O/imports.txt
+          nm -m "$D/App" 2>/dev/null | grep undefined | grep -iE "swiftui|SwiftUICore|Observation|_Concurrency" | head -200 > $O/undef.txt
+          grep -iE "warning:" $O/build.txt | sort -u | head -40 > $O/warn.txt; tail -c 20000 $O/build.txt > $O/b2; mv $O/b2 $O/build.txt
+      - name: push
+        if: always()
+        working-directory: ${{ runner.temp }}
+        run: |
+          cd out && git init -q && git checkout -q -b tapp-link-out && git add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm out --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tapp-link-out
