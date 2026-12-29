@@ -1,0 +1,2 @@
+com.a2osoultracker.tracker: 9511
+9511	0	UIKitApplication:com.a2osoultracker.tracker[094a][rb-legacy]

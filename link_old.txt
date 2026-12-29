@@ -1,0 +1,7 @@
+== old
+	/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 7.5.3)
+	/System/Library/Frameworks/SwiftUICore.framework/SwiftUICore (compatibility version 1.0.0, current version 7.5.3)
+	/usr/lib/swift/libswiftUIKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 7.5.3)
+	/System/Library/Frameworks/SwiftUICore.framework/SwiftUICore (compatibility version 1.0.0, current version 7.5.3)
+	/usr/lib/swift/libswiftUIKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
