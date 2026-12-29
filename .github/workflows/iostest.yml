@@ -4,54 +4,30 @@ on:
     branches: ["iostest"]
 permissions:
   contents: write
+  actions: read
 jobs:
-  build:
-    runs-on: macos-26
-    timeout-minutes: 35
-    strategy: { fail-fast: false, matrix: { include: [ {n: new, d: tracker-app, sdk: iphonesimulator}, {n: old, d: tracker-app, sdk: iphonesimulator}, {n: moon, d: ios-app, sdk: iphonesimulator}, {n: newdev, d: tracker-app, sdk: iphoneos}, {n: moondev, d: ios-app, sdk: iphoneos} ] } }
-    steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - run: |
-          set +e; mkdir -p $RUNNER_TEMP/r; O=$RUNNER_TEMP/r; N=${{ matrix.n }}
-          [ $N = old ] && { git rm -rqf tracker-app; git checkout -q -f origin/main -- tracker-app; }
-          cd ${{ matrix.d }}; npm ci --no-audit --no-fund >/dev/null 2>&1; npx cap sync ios >/dev/null 2>&1
-          case $N in moon*) (gem list -i xcodeproj >/dev/null || gem install --user-install xcodeproj >/dev/null 2>&1); ruby tools/add_widget.rb;; esac
-          P=iOS; [ ${{ matrix.sdk }} = iphonesimulator ] && P="iOS Simulator"
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk ${{ matrix.sdk }} -destination "generic/platform=$P" -derivedDataPath $RUNNER_TEMP/dd CODE_SIGNING_ALLOWED=NO build > $RUNNER_TEMP/b.txt 2>&1
-          grep -E "error:|BUILD" $RUNNER_TEMP/b.txt | sort -u | head -20 > $O/build_$N.txt; cat $O/build_$N.txt
-          D=$(find $RUNNER_TEMP/dd -name App.app -path "*${{ matrix.sdk }}*" | head -1)
-          (echo "== $N"; otool -L "$D/App" | grep -i swiftui; for w in "$D"/PlugIns/*.appex; do n=$(basename "$w" .appex); [ -f "$w/$n" ] && { echo "-- $n"; otool -L "$w/$n" | grep -i swiftui; }; done) > $O/link_$N.txt
-          [ ${{ matrix.sdk }} = iphonesimulator ] && cp -R "$D" $O/$N.app
-          cd $O && tar czf ../$N.tgz .
-      - uses: actions/upload-artifact@v4
-        with: { name: "app-${{ matrix.n }}", path: "${{ runner.temp }}/${{ matrix.n }}.tgz" }
   run:
-    needs: build
-    if: always()
-    strategy: { fail-fast: false, matrix: { include: [ {os: macos-14, v: "17"}, {os: macos-26, v: "26"} ] } }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    runs-on: macos-14
+    timeout-minutes: 25
     steps:
       - uses: actions/download-artifact@v4
-        with: { pattern: "app-*", merge-multiple: true }
+        with: { pattern: "app-*", merge-multiple: true, run-id: 52509887097, github-token: "${{ github.token }}" }
       - run: |
-          set +e; O=$RUNNER_TEMP/out; mkdir -p $O; for f in *.tgz; do tar xzf $f; done; cp build_*.txt link_*.txt $O/
-          xcrun simctl list runtimes > $O/runtimes.txt
-          RT=$(grep "iOS ${{ matrix.v }}" $O/runtimes.txt | tail -1 | grep -oE "com.apple[^ ]+"); echo "RT=$RT" >> $O/runtimes.txt
-          DEV=$(xcrun simctl create tt "iPhone 15" "$RT" || xcrun simctl create tt "iPhone 17" "$RT"); xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b >/dev/null
-          for a in old new moon; do
+          set +e; O=$RUNNER_TEMP/out; mkdir -p $O; for f in *.tgz; do tar xzf $f; done; cp build_*.txt link_*.txt $O/; cat build_*.txt link_*.txt
+          xcrun simctl list runtimes > $O/runtimes.txt; cat $O/runtimes.txt
+          RT=$(grep "iOS 17" $O/runtimes.txt | tail -1 | grep -oE "com.apple[^ ]+")
+          DEV=$(xcrun simctl create tt "iPhone 15" "$RT"); xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b >/dev/null
+          for a in old new; do
             ID=$(plutil -extract CFBundleIdentifier raw $a.app/Info.plist)
-            xcrun simctl install $DEV $a.app; xcrun simctl launch $DEV $ID > $O/run_$a.txt 2>&1; sleep 30
+            xcrun simctl install $DEV $a.app; xcrun simctl launch $DEV $ID > $O/run_$a.txt 2>&1; sleep 25
             xcrun simctl spawn $DEV launchctl list | grep "UIKitApplication:$ID" >> $O/run_$a.txt || echo "NOT RUNNING" >> $O/run_$a.txt
+            echo "== $a"; cat $O/run_$a.txt
             xcrun simctl io $DEV screenshot $O/s_$a.png; xcrun simctl terminate $DEV $ID; xcrun simctl uninstall $DEV $ID
           done
-          for f in ~/Library/Logs/DiagnosticReports/App*; do [ -f "$f" ] && head -c 20000 "$f" > "$O/crash_$(basename "$f").txt"; done
+          for f in ~/Library/Logs/DiagnosticReports/App*; do [ -f "$f" ] && { head -c 20000 "$f" > "$O/crash_$(basename "$f").txt"; grep -iE "not loaded|SwiftUICore|Symbol not" "$f" | head -5; }; done
           true
       - if: always()
         run: |
-          cd $RUNNER_TEMP/out && git init -q && git checkout -q -b iostest-out${{ matrix.v }} && git add -A
+          cd $RUNNER_TEMP/out && git init -q && git checkout -q -b iostest-out17 && git add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm out --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iostest-out${{ matrix.v }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iostest-out17
