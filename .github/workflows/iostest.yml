@@ -7,59 +7,51 @@ permissions:
 jobs:
   build:
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 35
+    strategy: { fail-fast: false, matrix: { include: [ {n: new, d: tracker-app, sdk: iphonesimulator}, {n: old, d: tracker-app, sdk: iphonesimulator}, {n: moon, d: ios-app, sdk: iphonesimulator}, {n: newdev, d: tracker-app, sdk: iphoneos}, {n: moondev, d: ios-app, sdk: iphoneos} ] } }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: |
-          set +e; O=$RUNNER_TEMP/out; mkdir -p $O $RUNNER_TEMP/apps
-          b() { # dir name
-            cd $GITHUB_WORKSPACE/$1; npm ci --no-audit --no-fund >/dev/null 2>&1; npx cap sync ios >/dev/null 2>&1
-            if [ -f tools/add_widget.rb ] && [ "$2" = moon ]; then (gem list -i xcodeproj >/dev/null || gem install --user-install xcodeproj >/dev/null 2>&1); ruby tools/add_widget.rb; fi
-            [ "$3" = dev ] && { xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath $RUNNER_TEMP/v$2 CODE_SIGNING_ALLOWED=NO build > $O/bv$2.txt 2>&1
-              D=$(find $RUNNER_TEMP/v$2 -name App.app -path "*iphoneos*" | head -1); echo "== $2 app" >> $O/link.txt; otool -L "$D/App" | grep -iE "swiftui" >> $O/link.txt; for w in "$D"/PlugIns/*.appex; do n=$(basename "$w" .appex); echo "-- $n" >> $O/link.txt; otool -L "$w/$n" | grep -i swiftui >> $O/link.txt; done; tail -c 6000 $O/bv$2.txt > $O/t; mv $O/t $O/bv$2.txt; }
-            xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath $RUNNER_TEMP/s$2 CODE_SIGNING_ALLOWED=NO build > $O/bs.txt 2>&1; tail -c 1500 $O/bs.txt > $O/bs$2.txt; rm $O/bs.txt
-            cp -R "$(find $RUNNER_TEMP/s$2 -name App.app -path '*iphonesimulator*' | head -1)" $RUNNER_TEMP/apps/$2.app
-          }
-          b tracker-app new dev; b ios-app moon dev
-          cd $GITHUB_WORKSPACE; git checkout -q -f origin/main -- tracker-app; b tracker-app old
-          cd $RUNNER_TEMP/apps && ls && tar czf ../apps.tgz *.app
-          DEV=$(xcrun simctl list devices available | grep "iPhone 17 Pro Max" | tail -1 | grep -oE "[0-9A-F-]{36}"); xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b >/dev/null
-          xcrun simctl install $DEV new.app; xcrun simctl launch $DEV com.a2osoultracker.tracker > $O/ios26.txt 2>&1; sleep 25; xcrun simctl io $DEV screenshot $O/ios26_new.png
-          ID=$(plutil -extract CFBundleIdentifier raw moon.app/Info.plist); xcrun simctl install $DEV moon.app; xcrun simctl launch $DEV $ID >> $O/ios26.txt 2>&1; sleep 25; xcrun simctl io $DEV screenshot $O/ios26_moon.png
-          true
+          set +e; mkdir -p $RUNNER_TEMP/r; O=$RUNNER_TEMP/r; N=${{ matrix.n }}
+          [ $N = old ] && { git rm -rqf tracker-app; git checkout -q -f origin/main -- tracker-app; }
+          cd ${{ matrix.d }}; npm ci --no-audit --no-fund >/dev/null 2>&1; npx cap sync ios >/dev/null 2>&1
+          case $N in moon*) (gem list -i xcodeproj >/dev/null || gem install --user-install xcodeproj >/dev/null 2>&1); ruby tools/add_widget.rb;; esac
+          P=iOS; [ ${{ matrix.sdk }} = iphonesimulator ] && P="iOS Simulator"
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk ${{ matrix.sdk }} -destination "generic/platform=$P" -derivedDataPath $RUNNER_TEMP/dd CODE_SIGNING_ALLOWED=NO build > $RUNNER_TEMP/b.txt 2>&1
+          grep -E "error:|BUILD" $RUNNER_TEMP/b.txt | sort -u | head -20 > $O/build_$N.txt; cat $O/build_$N.txt
+          D=$(find $RUNNER_TEMP/dd -name App.app -path "*${{ matrix.sdk }}*" | head -1)
+          (echo "== $N"; otool -L "$D/App" | grep -i swiftui; for w in "$D"/PlugIns/*.appex; do n=$(basename "$w" .appex); [ -f "$w/$n" ] && { echo "-- $n"; otool -L "$w/$n" | grep -i swiftui; }; done) > $O/link_$N.txt
+          [ ${{ matrix.sdk }} = iphonesimulator ] && cp -R "$D" $O/$N.app
+          cd $O && tar czf ../$N.tgz .
       - uses: actions/upload-artifact@v4
-        with: { name: apps, path: "${{ runner.temp }}/apps.tgz" }
-      - name: push
-        if: always()
-        run: |
-          cd $RUNNER_TEMP/out && git init -q && git checkout -q -b iostest-out && git add -A
-          git -c user.name=github-actions -c user.email=actions@github.com commit -qm out --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iostest-out
-  old_ios:
+        with: { name: "app-${{ matrix.n }}", path: "${{ runner.temp }}/${{ matrix.n }}.tgz" }
+  run:
     needs: build
-    runs-on: macos-14
+    if: always()
+    strategy: { fail-fast: false, matrix: { include: [ {os: macos-14, v: "17"}, {os: macos-26, v: "26"} ] } }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/download-artifact@v4
-        with: { name: apps }
+        with: { pattern: "app-*", merge-multiple: true }
       - run: |
-          set +e; O=$RUNNER_TEMP/out; mkdir -p $O; tar xzf apps.tgz
+          set +e; O=$RUNNER_TEMP/out; mkdir -p $O; for f in *.tgz; do tar xzf $f; done; cp build_*.txt link_*.txt $O/
           xcrun simctl list runtimes > $O/runtimes.txt
-          RT=$(grep "iOS 17" $O/runtimes.txt | tail -1 | grep -oE "com.apple[^ ]+"); echo "RT=$RT" >> $O/runtimes.txt
-          DEV=$(xcrun simctl create t17 "iPhone 13" "$RT"); xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b >/dev/null
+          RT=$(grep "iOS ${{ matrix.v }}" $O/runtimes.txt | tail -1 | grep -oE "com.apple[^ ]+"); echo "RT=$RT" >> $O/runtimes.txt
+          DEV=$(xcrun simctl create tt "iPhone 15" "$RT" || xcrun simctl create tt "iPhone 17" "$RT"); xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b >/dev/null
           for a in old new moon; do
             ID=$(plutil -extract CFBundleIdentifier raw $a.app/Info.plist)
-            xcrun simctl install $DEV $a.app; xcrun simctl launch $DEV $ID > $O/run_$a.txt 2>&1; sleep 25
+            xcrun simctl install $DEV $a.app; xcrun simctl launch $DEV $ID > $O/run_$a.txt 2>&1; sleep 30
             xcrun simctl spawn $DEV launchctl list | grep "UIKitApplication:$ID" >> $O/run_$a.txt || echo "NOT RUNNING" >> $O/run_$a.txt
-            xcrun simctl io $DEV screenshot $O/ios17_$a.png; xcrun simctl terminate $DEV $ID; xcrun simctl uninstall $DEV $ID
+            xcrun simctl io $DEV screenshot $O/s_$a.png; xcrun simctl terminate $DEV $ID; xcrun simctl uninstall $DEV $ID
           done
-          for f in ~/Library/Logs/DiagnosticReports/App*; do head -c 6000 "$f" > $O/crash_$(basename "$f").txt; done
+          for f in ~/Library/Logs/DiagnosticReports/App*; do [ -f "$f" ] && head -c 20000 "$f" > "$O/crash_$(basename "$f").txt"; done
           true
       - if: always()
         run: |
-          cd $RUNNER_TEMP/out && git init -q && git checkout -q -b iostest17-out && git add -A
+          cd $RUNNER_TEMP/out && git init -q && git checkout -q -b iostest-out${{ matrix.v }} && git add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm out --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iostest17-out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iostest-out${{ matrix.v }}
