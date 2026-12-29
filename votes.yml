@@ -12,6 +12,21 @@
 #     url: https://...
 #     credit: "@아이디"   # 선택 — 팬 제보로 넣었으면 '제보 @아이디'로 표시
 votes:
+  - app: 빅크(BIGC)
+    title: "새해 계획이 기대되는 파워J 아이돌 (타이 후보)"
+    start: "2026-12-22 12:00"   # 시작 시각은 공지에 없어서 빅크 공지 글이 올라온 시각
+    end: "2027-01-05 12:00"
+    note: 1위 보상 합정역 1번 CM보드
+    source: https://x.com/bigcchoice/status/2135208713451688281
+    credit: "@tai_wolfie"
+    in_app: true
+  - app: 피크닠(PICNIC)
+    title: "51주차 위클리 핔차트 우승자 시안 투표 (소라)"
+    start: "2026-12-28 18:04"   # 시작 시각은 공지에 없어서 공지 글이 올라온 시각
+    end: "2026-12-30 18:00"
+    url: https://x.com/picnic_kr/status/2137474757624775065
+    note: 마음에 드는 시안 게시물을 리포스트 — 리포스트 수로 결정 · 2027년 1월 코엑스 별마당길 사이니지 (10:00~22:00)
+    source: https://x.com/picnic_kr/status/2137474757624775065
   - show: 더 케이팝
     app: 더 케이팝(THE K-POP)
     title: "글로벌 TV 광고 서포트 모금"
