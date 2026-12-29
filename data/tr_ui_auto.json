@@ -1834,5 +1834,41 @@
 "id": "Atap Gedung VEGA Hongdae (151 Yanghwa-ro, Mapo-gu, Seoul)",
 "th": "ดาดฟ้าอาคาร VEGA ฮงแด (151 Yanghwa-ro, Mapo-gu, โซล)",
 "pt": "Cobertura do prédio VEGA Hongdae (151 Yanghwa-ro, Mapo-gu, Seul)"
+},
+"베이징 苟市coffee": {
+"en": "Beijing 苟市coffee",
+"ja": "北京 苟市coffee",
+"zh": "北京 苟市coffee",
+"es": "Beijing 苟市coffee",
+"id": "Beijing 苟市coffee",
+"th": "ปักกิ่ง 苟市coffee",
+"pt": "Pequim 苟市coffee"
+},
+"서하 생일 프로젝트 · 글로벌 스트리밍 파티 (1/1)": {
+"en": "SEOHA Birthday Project · Global Streaming Party (1/1)",
+"ja": "SEOHA 誕生日プロジェクト · グローバルストリーミングパーティー (1/1)",
+"zh": "SEOHA 生日企划 · 全球流媒体派对 (1/1)",
+"es": "Proyecto de cumpleaños de SEOHA · Fiesta global de streaming (1/1)",
+"id": "Proyek Ulang Tahun SEOHA · Pesta Streaming Global (1/1)",
+"th": "โปรเจกต์วันเกิด SEOHA · ปาร์ตี้สตรีมมิ่งทั่วโลก (1/1)",
+"pt": "Projeto de Aniversário do SEOHA · Festa de Streaming Global (1/1)"
+},
+"서하 생일카페 · 베이징 苟市coffee (11:30–17:00)": {
+"en": "SEOHA Birthday Cafe · Beijing 苟市coffee (11:30–17:00)",
+"ja": "SEOHA 誕生日カフェ · 北京 苟市coffee (11:30–17:00)",
+"zh": "SEOHA 生日咖啡厅 · 北京 苟市coffee (11:30–17:00)",
+"es": "Cafetería de cumpleaños de SEOHA · Beijing 苟市coffee (11:30–17:00)",
+"id": "Kafe Ulang Tahun SEOHA · Beijing 苟市coffee (11:30–17:00)",
+"th": "คาเฟ่วันเกิด SEOHA · ปักกิ่ง 苟市coffee (11:30–17:00)",
+"pt": "Cafeteria de Aniversário do SEOHA · Pequim 苟市coffee (11:30–17:00)"
+},
+"서하 필차트 투표 시안 접수 연장 · 이메일 (12/30 18:00 마감)": {
+"en": "SEOHA Music Chart Vote Entry Extended · Email (Deadline 12/30 18:00)",
+"ja": "SEOHA ミュージックチャート投票 デザイン応募期間延長 · メール (締切 12/30 18:00)",
+"zh": "SEOHA 音乐榜单投票 方案提交延期 · 邮箱 (截止 12/30 18:00)",
+"es": "Extensión de envío de propuestas para la votación de SEOHA en listas musicales · Correo (cierre 12/30 18:00)",
+"id": "Perpanjangan Pengajuan Desain Voting Chart Musik SEOHA · Email (Batas 12/30 18:00)",
+"th": "ขยายเวลารับแบบโหวตชาร์ตเพลงของ SEOHA · อีเมล (ปิดรับ 12/30 18:00)",
+"pt": "Prorrogação de envio de propostas para a votação de parada musical do SEOHA · E-mail (prazo 12/30 18:00)"
 }
 }

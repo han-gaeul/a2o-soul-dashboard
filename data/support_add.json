@@ -1,6 +1,48 @@
 [
  {
   "kind": "광고",
+  "member": "SEOHA",
+  "title": "서하 필차트 투표 시안 접수 연장 · 이메일 (12/30 18:00 마감)",
+  "start": "2026-12-29",
+  "end": "2026-12-30",
+  "place": "",
+  "country": "",
+  "host": "@picnic_kr",
+  "url": "https://x.com/picnic_kr/status/2137836049313185882",
+  "id": "2137836049313185882",
+  "status": "ok",
+  "at": 1798543170819
+ },
+ {
+  "kind": "생일카페",
+  "member": "SEOHA",
+  "title": "서하 생일카페 · 베이징 苟市coffee (11:30–17:00)",
+  "start": "2027-01-01",
+  "end": "2027-01-01",
+  "place": "베이징 苟市coffee",
+  "country": "CN",
+  "host": "@seohaScone_",
+  "url": "https://x.com/seohaScone_/status/2137861183688544491",
+  "id": "2137861183688544491",
+  "status": "ok",
+  "at": 1798543158172
+ },
+ {
+  "kind": "스트리밍 파티",
+  "member": "SEOHA",
+  "title": "서하 생일 프로젝트 · 글로벌 스트리밍 파티 (1/1)",
+  "start": "2027-01-01",
+  "end": "2027-01-01",
+  "place": "",
+  "country": "",
+  "host": "@a2osoulstation",
+  "url": "https://x.com/a2osoulstation/status/2137866224742941050",
+  "id": "2137866224742941050",
+  "status": "ok",
+  "at": 1798543155201
+ },
+ {
+  "kind": "광고",
   "member": "ZAI",
   "title": "자이 생일 광고 · 홍대 VEGA 대형 스크린 (6:00-24:00)",
   "start": "2027-01-06",
