@@ -16,7 +16,7 @@ jobs:
       - run: npm ci --no-audit --no-fund && npx cap sync ios
       - name: test
         run: |
-          O=$RUNNER_TEMP/out; mkdir -p $O
+          set +e; O=$RUNNER_TEMP/out; mkdir -p $O
           (xcodebuild -version; xcrun simctl list runtimes; xcrun simctl runtime match list) > $O/env.txt 2>&1
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath $RUNNER_TEMP/dv CODE_SIGNING_ALLOWED=NO build | tail -5
           D=$(find $RUNNER_TEMP/dv -name App.app -path "*iphoneos*" | head -1)
