@@ -2214,7 +2214,9 @@ def collect(cfg, rescan=False):
                 sup["at"] = now.isoformat(timespec="minutes")
                 if got_s:
                     sup["since_id"] = max(got_s, key=lambda p: int(p["tweet_id"]))["tweet_id"]
-                    sposts = [dict(xp, id="xs:" + xp["tweet_id"]) for xp in got_s if xp["author"].lower() not in fans_l]
+                    # SELF_SKIP_V1 (12/29): 우리 계정(@A2OSOUL_Tracker) 글이 '확인 필요' 후보로 들어오던 것 — 검색어가 512자 한도라 -from: 대신 여기서 뺌
+                    got_s = [xp for xp in got_s if (xp.get("author") or "").lower() != "a2osoul_tracker"]
+                    sposts =[dict(xp, id="xs:" + xp["tweet_id"]) for xp in got_s if xp["author"].lower() not in fans_l]
                     if sposts:
                         announce.run(sposts, store, today, kst_datetime, fan_extract, limit)
                     if got_s:
