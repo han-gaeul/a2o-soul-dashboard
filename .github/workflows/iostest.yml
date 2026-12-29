@@ -7,7 +7,7 @@ permissions:
   actions: read
 jobs:
   run:
-    runs-on: macos-14
+    runs-on: macos-26
     timeout-minutes: 25
     steps:
       - uses: actions/download-artifact@v4
@@ -15,8 +15,8 @@ jobs:
       - run: |
           set +e; O=$RUNNER_TEMP/out; mkdir -p $O; for f in *.tgz; do tar xzf $f; done; cp build_*.txt link_*.txt $O/; cat build_*.txt link_*.txt
           xcrun simctl list runtimes > $O/runtimes.txt; cat $O/runtimes.txt
-          RT=$(grep "iOS 17" $O/runtimes.txt | tail -1 | grep -oE "com.apple[^ ]+")
-          DEV=$(xcrun simctl create tt "iPhone 15" "$RT"); xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b >/dev/null
+          RT=$(grep "iOS 26" $O/runtimes.txt | tail -1 | grep -oE "com.apple[^ ]+")
+          DEV=$(xcrun simctl create tt "iPhone 17" "$RT"); xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b >/dev/null
           for a in old new; do
             ID=$(plutil -extract CFBundleIdentifier raw $a.app/Info.plist)
             xcrun simctl install $DEV $a.app; xcrun simctl launch $DEV $ID > $O/run_$a.txt 2>&1; sleep 25
