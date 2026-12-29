@@ -2429,11 +2429,11 @@ if ("serviceWorker" in navigator) {
       const jump = (id) => () => $(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
       const mv = (data.mvs || []).find((v) => v.category === "mv") || (data.mvs || [])[0];
       const nowStr = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
-      const openVotes = (data.votes || []).filter((v) => (v.start || "") <= nowStr && nowStr <= v.end).sort((a, b) => (a.end < b.end ? -1 : 1)).slice(0, 2);
+      const openVotes = (data.votes || []).filter((v) => (v.start || "") <= nowStr && nowStr <= v.end).sort((a, b) => (a.end < b.end ? -1 : 1)).filter((v, i, l) => i < 2 || v.end === l[1].end);  // 2개까지, 마감이 같은 투표는 다 보여 주기
       const items = [
         mv ? ["mv", `🎬 ${t("todo_mv")}`, `https://www.youtube.com/watch?v=${mv.id}`] : null,
         ["stream", `🎧 ${t("todo_stream")}`, jump("streamSec")],
-        ...openVotes.map((v) => [`vote:${v.title}`, `🗳 ${t("todo_vote", { x: tc(v.show) || v.app || "" })}`, jump("votesSec"), tc(v.title)]),
+        ...openVotes.map((v) => [`vote:${v.title}|${v.app || ""}`, `🗳 ${t("todo_vote", { x: tc(v.show) || v.app || "" })}`, jump("votesSec"), [appOnly(v.app || ""), tc(v.title)].filter(Boolean).join(" · ")]),
         wd >= 1 && wd <= 5 && $("radioSec") ? ["radio", `📻 ${t("todo_radio")}`, jump("radioSec")] : null,
         $("fanchantSec") ? ["chant", `📣 ${t("todo_chant")}`, jump("fanchantSec")] : null,
       ].filter(Boolean);
@@ -4520,8 +4520,8 @@ if ("serviceWorker" in navigator) {
         box._sync = sync;
         rows.push(box);
       };
-      votes.filter((v) => now >= kstDate(v.start)).sort((a, b) => kstDate(a.end) - kstDate(b.end)).slice(0, 3)
-        .forEach((v) => row("🗳", [tc(v.show), tc(v.title)].filter(Boolean).join(" · "), t("vote_left", { t: duration(kstDate(v.end) - now) }), voteHref(v) || "#vote", kstDate(v.end) - now < 24 * 3600000, null, `vote:${v.title}`));
+      votes.filter((v) => now >= kstDate(v.start)).sort((a, b) => kstDate(a.end) - kstDate(b.end)).filter((v, i, l) => i < 3 || v.end === l[2].end)  // 3개까지, 마감이 같은 투표는 다 보여 주기
+        .forEach((v) => row("🗳", [tc(v.show), tc(v.title)].filter(Boolean).join(" · "), [appOnly(v.app || ""), t("vote_left", { t: duration(kstDate(v.end) - now) })].filter(Boolean).join(" · "), voteHref(v) || "#vote", kstDate(v.end) - now < 24 * 3600000, null, `vote:${v.title}|${v.app || ""}`));
       (data.events || []).filter((e) => e.type === "음방" && e.date === todayKst)
         .forEach((e) => { const l = liveFor(e.title); row("📺", tc(e.title), [e.time, l ? l.label : ""].filter(Boolean).join(" · "), l?.url || "#cheer"); });
       const bm = data.members.find((x) => x.name === bias);
