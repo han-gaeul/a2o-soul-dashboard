@@ -270,6 +270,7 @@ scheduled_tweets:
 site_news:
   - date: "2026-12-29"
     title: "💜 새 이름은 ON:SOUL이에요"
+    url: https://x.com/A2OSOUL_Tracker/status/2137841586717540815
     body: "X와 샤오홍슈에서 모인 145표로 정했어요. 이름과 아이콘만 바뀌고 주소·계정·기록은 그대로예요"
     image: img/news/2026-12-29.webp
     detail:
