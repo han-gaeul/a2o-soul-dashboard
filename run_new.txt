@@ -1,0 +1,2 @@
+com.a2osoultracker.tracker: 5660
+5660	0	UIKitApplication:com.a2osoultracker.tracker[309b][rb-legacy]

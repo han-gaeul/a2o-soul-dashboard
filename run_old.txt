@@ -1,0 +1,2 @@
+com.a2osoultracker.tracker: 4813
+4813	0	UIKitApplication:com.a2osoultracker.tracker[d11b][rb-legacy]
