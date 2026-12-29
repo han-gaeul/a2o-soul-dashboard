@@ -1,7 +1,7 @@
 {
   "name": "soultracker-app",
   "private": true,
-  "description": "SOUL Tracker 앱 (Capacitor, iOS·Android) — 화면은 a2osoul-tracker.com 을 그대로 띄우고, 알림은 앱 푸시(APNs·FCM)",
+  "description": "ON:SOUL 앱 (Capacitor, iOS·Android) — 화면은 a2osoul-tracker.com 을 그대로 띄우고, 알림은 앱 푸시(APNs·FCM)",
   "scripts": {
     "sync": "cap sync",
     "assets": "capacitor-assets generate --ios --android"

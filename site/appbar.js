@@ -32,7 +32,7 @@
   const el = (t, x) => { const n = document.createElement(t); if (x) n.textContent = x; return n; };
   const bar = el("div"), im = el("img"), tx = el("div"), a = el("a", T[L][1]), x = el("button", "✕");
   bar.className = "appbar" + (moon ? " mnb" : ""); im.src = moon ? "icons/mn-192.png" : "icons/icon-192.png"; im.alt = "";
-  tx.append(el("b", moon ? (L === "ko" ? "문식당 앱" : "MoonSikdang") : L === "ko" ? "SOUL Tracker 앱" : "SOUL Tracker"), el("small", T[L][0]));
+  tx.append(el("b", moon ? (L === "ko" ? "문식당 앱" : "MoonSikdang") : L === "ko" ? "ON:SOUL 앱" : "ON:SOUL"), el("small", T[L][0]));
   a.href = url; a.addEventListener("click", () => { ev(); hide(30); });
   x.type = "button"; x.setAttribute("aria-label", T[L][2]); x.onclick = () => { hide(7); bar.remove(); };
   bar.append(im, tx, a, x); document.head.append(st);

@@ -385,7 +385,7 @@
       el("a", { class: "more", href: "./#play/like" }, t("like")), el("p", { class: "foot" }, t("foot")));
   };
   const render = () => {
-    document.documentElement.lang = LANG; document.title = `${t("title")} · SOUL Tracker`;
+    document.documentElement.lang = LANG; document.title = `${t("title")} · ON:SOUL`;
     if (at === "wait") return; if (typeof at === "number") return ask(at);
     if (cur && (cur.d === today || !OPEN())) result(); else if (!OPEN()) closed(); else home();
   };

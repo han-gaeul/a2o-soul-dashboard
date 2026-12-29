@@ -1,4 +1,4 @@
-"""SOUL Tracker 앱(tracker-app/) 푸시 — 아이폰은 APNs, 안드로이드는 FCM(HTTP v1)으로 직접 보냄.
+"""ON:SOUL 앱(tracker-app/) 푸시 — 아이폰은 APNs, 안드로이드는 FCM(HTTP v1)으로 직접 보냄.
 
 웹 푸시 구독과 같은 목록(Worker /subs)에 {native: {p: "ios"|"android", t: 기기 토큰}}으로 섞여 옴.
 필요한 GitHub Secrets (없으면 그 플랫폼은 건너뜀):

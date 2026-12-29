@@ -29,7 +29,7 @@
     n.append(...kids.flat().filter((x) => x != null && x !== false));
     return n;
   };
-  document.title = t("pl_title") + " · SOUL Tracker";
+  document.title = t("pl_title") + " · ON:SOUL";
   // 사이트 놀이터 탭 안(iframe)에서 열렸을 때: 위 돌아가기 링크 숨기고, 높이를 사이트에 알려 줌
   const EMBED = window.parent !== window && /[?&]embed=1/.test(location.search);
   if (EMBED) {

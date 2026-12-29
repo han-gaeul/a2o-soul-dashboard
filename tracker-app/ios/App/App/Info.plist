@@ -17,7 +17,7 @@
 		<string>remote-notification</string>
 	</array>
 	<key>CFBundleDisplayName</key>
-        <string>SOUL Tracker</string>
+        <string>ON:SOUL</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

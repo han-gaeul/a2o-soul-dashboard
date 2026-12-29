@@ -406,7 +406,7 @@
   if (NATIVE && /MoonSikdang/.test(navigator.userAgent)) { try { window.Capacitor.Plugins?.SystemBars?.setStyle({ style: "LIGHT" })?.catch?.(() => {}); } catch (_) { /* 예전 앱 */ } }
   if (NATIVE) document.querySelector('meta[name="viewport"]')?.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover");  // 앱에선 확대 고정
   // 화면 문구
-  document.title = t("mn_title") + " · SOUL Tracker";
+  document.title = t("mn_title") + " · ON:SOUL";
   document.querySelectorAll("[data-mn]").forEach((n) => { n.textContent = t(n.dataset.mn); });
   // RES_TILES_V1 12/23: 뽑은 뒤 버튼(근처·공유·추천)을 아이콘 칸으로 — '📤 공유하기'처럼 앞에 붙은 이모지를 떼어 위에 크게
   const icoText = (n, s, ico) => {

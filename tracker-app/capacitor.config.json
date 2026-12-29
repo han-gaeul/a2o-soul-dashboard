@@ -1,6 +1,6 @@
 {
   "appId": "com.a2osoultracker.tracker",
-  "appName": "SOUL Tracker",
+  "appName": "ON:SOUL",
   "webDir": "www",
   "server": {
     "url": "https://a2osoul-tracker.com/?src=app",
