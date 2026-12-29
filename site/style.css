@@ -1073,7 +1073,8 @@ h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 .td-ico { font-size: 20px; width: 28px; text-align: center; }
 .td-tx { flex: 1; min-width: 0; display: grid; }
 .td-tx b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.td-tx small { font-size: 12px; color: var(--muted); }
+.td-tx small { font-size: 12px; color: #565666; }  /* 연보라 바탕에서 또렷하게 (대비 6:1) */
+@media (prefers-color-scheme: dark) { .td-tx small { color: var(--muted); } }
 .td-go { color: var(--muted); font-size: 18px; }
 body.home-a #voteHome, body.home-a #pickSec, body.home-b #pickSec { display: none !important; }
 /* B 매거진형 */
