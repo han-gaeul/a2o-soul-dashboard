@@ -6,8 +6,25 @@ permissions:
   contents: write
   actions: read
 jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "app-*", merge-multiple: true, run-id: 52509887097, github-token: "${{ github.token }}" }
+      - run: |
+          for f in *.tgz; do tar xzf $f; done
+          for f in build_*.txt link_*.txt; do echo "FILE $f"; cat $f; done
+          pip install -q lief
+          cat > l.py <<'P'
+          import lief
+          for a in ("old","new"):
+              for b in lief.MachO.parse(a+".app/App"):
+                  print("LINK",a,b.header.cpu_type,[(l.name.split("/")[-1],str(l.command)) for l in b.libraries if "SwiftUI" in l.name])
+          P
+          python3 l.py
   run:
-    runs-on: macos-26
+    runs-on: ${{ matrix.os }}
+    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-15-intel, macos-26-intel] } }
     timeout-minutes: 25
     steps:
       - uses: actions/download-artifact@v4
@@ -15,8 +32,8 @@ jobs:
       - run: |
           set +e; O=$RUNNER_TEMP/out; mkdir -p $O; for f in *.tgz; do tar xzf $f; done; cp build_*.txt link_*.txt $O/; cat build_*.txt link_*.txt
           xcrun simctl list runtimes > $O/runtimes.txt; cat $O/runtimes.txt
-          RT=$(grep "iOS 26" $O/runtimes.txt | tail -1 | grep -oE "com.apple[^ ]+")
-          DEV=$(xcrun simctl create tt "iPhone 17" "$RT"); xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b >/dev/null
+          RT=$(grep "iOS " $O/runtimes.txt | tail -1 | grep -oE "com.apple[^ ]+")
+          DEV=$(xcrun simctl create tt "iPhone 16" "$RT" || xcrun simctl create tt "iPhone 17" "$RT"); xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b >/dev/null
           for a in old new; do
             ID=$(plutil -extract CFBundleIdentifier raw $a.app/Info.plist)
             xcrun simctl install $DEV $a.app; xcrun simctl launch $DEV $ID > $O/run_$a.txt 2>&1; sleep 25
@@ -28,6 +45,6 @@ jobs:
           true
       - if: always()
         run: |
-          cd $RUNNER_TEMP/out && git init -q && git checkout -q -b iostest-out17 && git add -A
+          cd $RUNNER_TEMP/out && git init -q && git checkout -q -b iostest-${{ matrix.os }} && git add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm out --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iostest-out17
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iostest-${{ matrix.os }}
