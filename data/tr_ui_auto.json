@@ -1870,5 +1870,41 @@
 "id": "Perpanjangan Pengajuan Desain Voting Chart Musik SEOHA · Email (Batas 12/30 18:00)",
 "th": "ขยายเวลารับแบบโหวตชาร์ตเพลงของ SEOHA · อีเมล (ปิดรับ 12/30 18:00)",
 "pt": "Prorrogação de envio de propostas para a votação de parada musical do SEOHA · E-mail (prazo 12/30 18:00)"
+},
+"가쿠 가요대제전 응원 · 일산 아이스페이스 전광판 (20초 100회)": {
+"en": "GAKU Gayo Daejeon cheer · Ilsan Icespace electronic billboard (20 sec, 100 times)",
+"ja": "GAKU 歌謡大祭典 応援 · 一山 アイスペース 電光掲示板 (20秒 100回)",
+"zh": "GAKU 歌谒大祭应援 · 一山 Icespace 电子屏 (20秒 100次)",
+"es": "Apoyo GAKU Gayo Daejeon · Pantalla electrónica Icespace de Ilsan (20 s, 100 veces)",
+"id": "Dukungan GAKU Gayo Daejeon · Papan elektronik Icespace Ilsan (20 detik, 100 kali)",
+"th": "กำลังใจ GAKU Gayo Daejeon · จอ LED Icespace อิลซาน (20 วินาที, 100 ครั้ง)",
+"pt": "Torcida GAKU Gayo Daejeon · Painel eletrônico Icespace Ilsan (20 seg, 100 vezes)"
+},
+"서울 서대문구 연세로 13 현대백화점 U-Plex 외부 스크린 및 지하 통로 DID": {
+"en": "Hyundai Department Store U-Plex external screen and underground passage DID, 13 Yonsei-ro, Seodaemun-gu, Seoul",
+"ja": "ソウル 西大門区 延世路13 現代百貨店 U-Plex 外部スクリーン・地下通路 DID",
+"zh": "首尔 西大门区 延世路13 现代百货 U-Plex 外部屏幕及地下通道 DID",
+"es": "Pantalla exterior U-Plex de Hyundai Department Store y DID en pasaje subterráneo, 13 Yonsei-ro, Seodaemun-gu, Seúl",
+"id": "Layar luar U-Plex Hyundai Department Store dan DID lorong bawah tanah, 13 Yonsei-ro, Seodaemun-gu, Seoul",
+"th": "จอภายนอก U-Plex ของห้างฮุนได และจอ DID ทางเดินใต้ดิน 13 Yonsei-ro, Seodaemun-gu, โซล",
+"pt": "Tela externa U-Plex da Hyundai Department Store e DID da passagem subterrânea, 13 Yonsei-ro, Seodaemun-gu, Seul"
+},
+"일산 현대 아이스페이스": {
+"en": "Hyundai Ilsan Icespace",
+"ja": "現代 一山 アイスペース",
+"zh": "现代 一山 Icespace",
+"es": "Hyundai Ilsan Icespace",
+"id": "Hyundai Ilsan Icespace",
+"th": "ฮุนได อิลซาน Icespace",
+"pt": "Hyundai Ilsan Icespace"
+},
+"자이 생일 광고 · 신촌 U-Plex 외부 스크린·DID (22면)": {
+"en": "ZAI birthday ad · Sinchon U-Plex external screen · DID (22 panels)",
+"ja": "ZAI 誕生日広告 · 新村 U-Plex 外部スクリーン・DID (22面)",
+"zh": "ZAI 生日广告 · 新村 U-Plex 外部屏幕·DID (22面)",
+"es": "Anuncio de cumpleaños de ZAI · Pantalla exterior U-Plex de Sinchon · DID (22 paneles)",
+"id": "Iklan ulang tahun ZAI · Layar luar U-Plex Sinchon · DID (22 panel)",
+"th": "โฆษณาวันเกิด ZAI · จอภายนอก U-Plex ซินชน · จอ DID (22 จอ)",
+"pt": "Anúncio de aniversário do ZAI · Tela externa U-Plex de Sinchon · DID (22 painéis)"
 }
 }
