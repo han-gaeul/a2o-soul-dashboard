@@ -134,6 +134,13 @@ supports:
     country: CN
     host: "@Sunnykivi (ZAI_LightBringer)"
     url: https://x.com/Sunnykivi/status/2135693282441297981
+  - kind: 광고
+    title: "에이투오소울 MBC 가요대제전 응원 · 신촌·홍대 대형 전광판 (06:00~24:00)"
+    start: 2026-12-31
+    end: 2026-12-31
+    place: 신촌로 83 현대백화점 신촌점 U-PLEX · 홍대 양화로 151
+    host: "@monofancy_15 (중국 팬 연합)"
+    url: https://x.com/monofancy_15/status/2137608867999801688   # 같은 내용 글: 2137601811293073912
   - kind: 서포트
     member: ZET
     title: "제트 MBC 가요대제전 응원 물품 나눔 · 하트 대왕 부채·미니 부채·손피켓 (16:00 · 1인 1세트 · 웨이보 제트 슈퍼토픽 6레벨 이상+@刘瀚泽_LOG4ZET 팔로우)"

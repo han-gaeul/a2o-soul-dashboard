@@ -240,10 +240,11 @@ def screen(rows, today):
         old = []
     sup = supports()
     hosts = {h.lower() for x in sup for h in re.findall(r"@(\w+)", str(x.get("host") or ""))}
-    have = sup + [o["fields"] for o in old if o.get("fields")]
+    # SUPPORT_DUP_V2 (12/29): 뺀 글과 견줄 땐 '먼저 올라온 글'하고만 — 나중 글이 중복으로 빠진 뒤, 다음 수집 때 남겨 둔 원래 글까지 그 뺀 글과 겹친다고 빠졌음 (12/31 신촌·홍대 전광판)
+    have, past = list(sup), [o for o in old if o.get("fields")]
     keep, out = [], []
     for r in sorted(rows, key=lambda x: str(x.get("at") or "")):  # 먼저 올라온 글을 남김
-        why = "" if "fields" not in r or r.get("again") else skip_reason(r, have, hosts, today)
+        why = "" if "fields" not in r or r.get("again") else skip_reason(r, have + [o["fields"] for o in past if str(o.get("at") or "") < str(r.get("at") or "")], hosts, today)
         if why:
             out.append({k: r.get(k) for k in ("id", "author", "url", "at", "fields")} | {"why": why})
         else:
