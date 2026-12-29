@@ -1,0 +1,45 @@
+name: tapp-ios16
+on:
+  push:
+    branches: ["tapp-ios16"]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults: { run: { working-directory: tracker-app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci --no-audit --no-fund && npx cap sync ios
+      - name: test
+        run: |
+          O=$RUNNER_TEMP/out; mkdir -p $O
+          (xcodebuild -version; xcrun simctl list runtimes; xcrun simctl runtime match list) > $O/env.txt 2>&1
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath $RUNNER_TEMP/dv CODE_SIGNING_ALLOWED=NO build | tail -5
+          D=$(find $RUNNER_TEMP/dv -name App.app -path "*iphoneos*" | head -1)
+          (ls -laR "$D/Frameworks"; otool -L "$D/App"; otool -l "$D/App" | grep -A5 -E "LC_RPATH|LC_BUILD_VERSION"; for f in "$D"/Frameworks/*.framework; do n=$(basename $f .framework); echo "== $n"; otool -L "$f/$n"; plutil -p "$f/Info.plist" | grep -i minimumos; done) > $O/link.txt 2>&1
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath $RUNNER_TEMP/dd CODE_SIGNING_ALLOWED=NO build | tail -5
+          APP=$(find $RUNNER_TEMP/dd -name App.app -path "*iphonesimulator*" | head -1)
+          for V in 16.4 17.5; do
+            (xcodebuild -downloadPlatform iOS -buildVersion $V 2>&1 | tail -3) >> $O/dl.txt
+            R=$(xcrun simctl list runtimes | grep "iOS $V" | grep -oE "com.apple.CoreSimulator.SimRuntime[^ ]+" | head -1)
+            echo "$V => $R" >> $O/dl.txt
+            [ -z "$R" ] && continue
+            DEV=$(xcrun simctl create t$V "iPhone 13" "$R") || continue
+            xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b > /dev/null
+            xcrun simctl install $DEV "$APP"
+            for k in 1 2; do xcrun simctl launch $DEV com.a2osoultracker.tracker >> $O/run$V.txt 2>&1; sleep 25; xcrun simctl spawn $DEV launchctl list 2>/dev/null | grep -i soultracker >> $O/run$V.txt || echo "NOT RUNNING" >> $O/run$V.txt; done
+            xcrun simctl io $DEV screenshot $O/s$V.png || true
+            xcrun simctl shutdown $DEV
+          done
+          find ~/Library/Logs/DiagnosticReports -name "App*" -exec cp {} $O/ \; || true
+      - name: push
+        if: always()
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir -p out && cd out && git init -q && git checkout -q -b tapp-ios16-out && git add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm out --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tapp-ios16-out
