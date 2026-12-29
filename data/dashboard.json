@@ -7740,6 +7740,22 @@
   ],
   "site_news": [
    {
+    "body": "X와 샤오홍슈에서 모인 145표로 정했어요. 이름과 아이콘만 바뀌고 주소·계정·기록은 그대로예요",
+    "date": "2026-12-29",
+    "detail": [
+     [
+      "🗳 투표 결과",
+      "ON:SOUL 47표 · SOUL Tracker 41표 · SOULSYNC 38표 · SOUL.zip 19표"
+     ],
+     [
+      "📱 앱·홈 화면 아이콘",
+      "이미 추가해 둔 아이콘은 한동안 옛 모양일 수 있어요. 지우고 다시 추가하면 바로 바뀌어요"
+     ]
+    ],
+    "image": "img/news/2026-12-29.webp",
+    "title": "💜 새 이름은 ON:SOUL이에요"
+   },
+   {
     "body": "최애가 담임이 되어 올해 내 덕질 성적표를 써 줘요. 단체사진도 찍을 수 있어요 (1/3까지)",
     "date": "2026-12-28",
     "detail": [],
@@ -25896,6 +25912,17 @@
    "th": "แฟนไซน์ Nemoz",
    "zh": "Nemoz 签售会"
   },
+  "ON:SOUL 47표 · SOUL Tracker 41표 · SOULSYNC 38표 · SOUL.zip 19표": {
+   "en": "ON:SOUL 47 · SOUL Tracker 41 · SOULSYNC 38 · SOUL.zip 19",
+   "es": "ON:SOUL 47 · SOUL Tracker 41 · SOULSYNC 38 · SOUL.zip 19",
+   "fil": "ON:SOUL 47 · SOUL Tracker 41 · SOULSYNC 38 · SOUL.zip 19",
+   "id": "ON:SOUL 47 · SOUL Tracker 41 · SOULSYNC 38 · SOUL.zip 19",
+   "ja": "ON:SOUL 47 · SOUL Tracker 41 · SOULSYNC 38 · SOUL.zip 19",
+   "pt": "ON:SOUL 47 · SOUL Tracker 41 · SOULSYNC 38 · SOUL.zip 19",
+   "th": "ON:SOUL 47 · SOUL Tracker 41 · SOULSYNC 38 · SOUL.zip 19",
+   "vi": "ON:SOUL 47 · SOUL Tracker 41 · SOULSYNC 38 · SOUL.zip 19",
+   "zh": "ON:SOUL 47 · SOUL Tracker 41 · SOULSYNC 38 · SOUL.zip 19"
+  },
   "POWERVOCAL Star Incubating Center 출신": {
    "en": "Trained at POWERVOCAL Star Incubating Center",
    "es": "Formado en POWERVOCAL Star Incubating Center",
@@ -26246,6 +26273,17 @@
    "pt": "Seguir no X",
    "th": "ติดตามใน X",
    "zh": "关注X"
+  },
+  "X와 샤오홍슈에서 모인 145표로 정했어요. 이름과 아이콘만 바뀌고 주소·계정·기록은 그대로예요": {
+   "en": "Chosen by 145 votes on X and Xiaohongshu. Only the name and icon change — the address, account and your records stay the same",
+   "es": "Elegido con 145 votos en X y Xiaohongshu. Solo cambian el nombre y el icono; la dirección, la cuenta y tus registros siguen igual",
+   "fil": "Pinili sa 145 boto sa X at Xiaohongshu. Pangalan at icon lang ang nagbago; pareho pa rin ang address, account at mga record mo",
+   "id": "Dipilih lewat 145 suara di X dan Xiaohongshu. Hanya nama dan ikon yang berubah; alamat, akun, dan catatanmu tetap sama",
+   "ja": "Xと小紅書の145票で決まりました。変わるのは名前とアイコンだけで、アドレス・アカウント・記録はそのままです",
+   "pt": "Escolhido com 145 votos no X e no Xiaohongshu. Só mudam o nome e o ícone; o endereço, a conta e seus registros continuam iguais",
+   "th": "เลือกจาก 145 โหวตบน X และ Xiaohongshu เปลี่ยนแค่ชื่อกับไอคอน ที่อยู่เว็บ บัญชี และบันทึกยังเหมือนเดิม",
+   "vi": "Được chọn qua 145 phiếu trên X và Xiaohongshu. Chỉ đổi tên và biểu tượng; địa chỉ, tài khoản và dữ liệu của bạn giữ nguyên",
+   "zh": "由 X 和小红书的 145 票选出。只换名字和图标，网址、账号和记录都不变"
   },
   "a2osoulstation 찾기": {
    "en": "Find a2osoulstation",
@@ -31042,6 +31080,17 @@
    "th": "วิธีใช้ให้คุ้ม",
    "zh": "使用建议"
   },
+  "이미 추가해 둔 아이콘은 한동안 옛 모양일 수 있어요. 지우고 다시 추가하면 바로 바뀌어요": {
+   "en": "Icons you already added may look old for a while. Remove and add again to update right away",
+   "es": "Los iconos ya añadidos pueden verse antiguos un tiempo. Quítalo y añádelo de nuevo para actualizarlo",
+   "fil": "Maaaring luma pa muna ang icon na naidagdag mo na. Alisin at idagdag ulit para magbago agad",
+   "id": "Ikon yang sudah ditambahkan mungkin masih lama untuk sementara. Hapus lalu tambahkan lagi agar langsung berubah",
+   "ja": "追加済みのアイコンはしばらく古いままの場合があります。削除してもう一度追加するとすぐ変わります",
+   "pt": "Ícones já adicionados podem ficar antigos por um tempo. Remova e adicione de novo para atualizar",
+   "th": "ไอคอนที่เพิ่มไว้แล้วอาจยังเป็นแบบเก่าสักพัก ลบแล้วเพิ่มใหม่จะเปลี่ยนทันที",
+   "vi": "Biểu tượng đã thêm có thể vẫn là bản cũ một thời gian. Xóa rồi thêm lại để đổi ngay",
+   "zh": "已添加的图标可能暂时还是旧的。删除后重新添加即可更新"
+  },
   "이용권 계정으로 로그인": {
    "en": "Log in with a paid pass",
    "es": "Inicia sesión con una cuenta con suscripción",
@@ -34102,6 +34151,17 @@
    "th": "💜 ระดับความสนิทของฉัน",
    "zh": "💜 我的亲密度"
   },
+  "💜 새 이름은 ON:SOUL이에요": {
+   "en": "💜 Our new name is ON:SOUL",
+   "es": "💜 Nuestro nuevo nombre es ON:SOUL",
+   "fil": "💜 ON:SOUL na ang bagong pangalan namin",
+   "id": "💜 Nama baru kami ON:SOUL",
+   "ja": "💜 新しい名前は ON:SOUL です",
+   "pt": "💜 Nosso novo nome é ON:SOUL",
+   "th": "💜 ชื่อใหม่ของเราคือ ON:SOUL",
+   "vi": "💜 Tên mới của chúng mình là ON:SOUL",
+   "zh": "💜 新名字是 ON:SOUL"
+  },
   "💜 알림 계정 오픈": {
    "en": "💜 Alert account opened",
    "es": "💜 Abrimos la cuenta de avisos",
@@ -34259,6 +34319,17 @@
    "th": "📱 บันทึก",
    "zh": "📱 记录"
   },
+  "📱 앱·홈 화면 아이콘": {
+   "en": "📱 App & home screen icon",
+   "es": "📱 Icono de la app y la pantalla de inicio",
+   "fil": "📱 Icon ng app at home screen",
+   "id": "📱 Ikon aplikasi & layar utama",
+   "ja": "📱 アプリ・ホーム画面のアイコン",
+   "pt": "📱 Ícone do app e da tela de início",
+   "th": "📱 ไอคอนแอปและหน้าจอโฮม",
+   "vi": "📱 Biểu tượng ứng dụng & màn hình chính",
+   "zh": "📱 应用・主屏幕图标"
+  },
   "📱 투표 앱 13개": {
    "en": "📱 13 voting apps",
    "es": "📱 13 apps de voto",
@@ -34344,6 +34415,17 @@
    "pt": "🖼️ Marque seus photocards",
    "th": "🖼️ ติ๊กโฟโต้การ์ดของฉัน",
    "zh": "🖼️ 勾选我的小卡"
+  },
+  "🗳 투표 결과": {
+   "en": "🗳 Poll results",
+   "es": "🗳 Resultados de la votación",
+   "fil": "🗳 Resulta ng botohan",
+   "id": "🗳 Hasil voting",
+   "ja": "🗳 投票結果",
+   "pt": "🗳 Resultado da votação",
+   "th": "🗳 ผลโหวต",
+   "vi": "🗳 Kết quả bình chọn",
+   "zh": "🗳 投票结果"
   },
   "🥗 가볍게 고르기": {
    "en": "🥗 Light meals",
