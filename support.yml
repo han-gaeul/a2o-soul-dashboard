@@ -370,6 +370,17 @@ supports:
     host: "@Joy080101 (서하네집)"
     url: https://x.com/Joy080101/status/2134846271869599874   # 인증 이벤트 글 2135733861221052868
   - kind: 광고
+    member: ZAI
+    title: "자이 생일 광고 · 인천공항 T1역 공항철도 전광판 (05:00~다음 날 01:00 · 20초 하루 50회)"
+    start: 2027-01-05
+    end: 2027-01-11
+    place: 인천공항 T1역 승강장 중앙 에스컬레이터 근처 (서울 방향)
+    host: "@Sunnykivi (ZAI_LightBringer)"
+    url: https://x.com/Sunnykivi/status/2137714505761329334
+    image:
+      - https://pbs.twimg.com/media/HaqwAcwbAAAfcaa.jpg
+      - https://pbs.twimg.com/media/HaqwAcvbUAE77Vs.jpg
+  - kind: 광고
     member: SEOHA
     title: "서하 생일 광고 · 인천공항 T1역 (20초 · 하루 50회)"
     start: 2026-12-28
