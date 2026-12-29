@@ -1,5 +1,5 @@
 name: tracker-app
-# SOUL Tracker 앱 (tracker-app/) — iOS: 시뮬레이터 빌드·캡처 / TestFlight 업로드, Android: 디버그 APK / 서명된 AAB
+# ON:SOUL 앱 (tracker-app/) — iOS: 시뮬레이터 빌드·캡처 / TestFlight 업로드, Android: 디버그 APK / 서명된 AAB
 on:
   push:
     branches: [main, "tapp-*"]
