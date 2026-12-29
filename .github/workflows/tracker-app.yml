@@ -14,7 +14,7 @@ permissions:
   contents: write
 jobs:
   ios:
-    runs-on: macos-26-intel  # 12/29 arm64 맥이 모자라 대기하다 취소돼서 인텔 맥으로
+    runs-on: macos-26
     defaults: { run: { working-directory: tracker-app } }
     steps:
       - uses: actions/checkout@v4
@@ -57,6 +57,7 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
+          set -o pipefail  # 서명·업로드가 실패하면 초록불로 끝나지 않게 (12/29)
           mkdir -p ~/.appstoreconnect/private_keys
           echo "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8
           BUILD=$(date -u +%y%m%d%H%M)
