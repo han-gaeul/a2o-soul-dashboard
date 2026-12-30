@@ -92,7 +92,7 @@
   "total": 216202,
   "post": "https://x.com/koreansales_twt"
  },
- "checked": "2026-12-30T07:42+09:00",
+ "checked": "2026-12-30T13:51+09:00",
  "hanteo_chart": {
   "ranks": {
    "daily": {
@@ -287,6 +287,11 @@
      "at": "2026-12-29T13:41+09:00",
      "rank": 88,
      "sales": 24
+    },
+    {
+     "at": "2026-12-30T13:51+09:00",
+     "rank": 34,
+     "sales": 63
     }
    ],
    "weekly": [
