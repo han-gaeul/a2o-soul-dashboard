@@ -24912,6 +24912,21 @@
    "url": "https://x.com/HBDSEEONE0210/status/2132745663343657442"
   },
   {
+   "design": "@ninaaa6161",
+   "end": "2099-12-31",
+   "host": "@picnic_kr",
+   "images": [
+    "img/sup/picnic51-sora.webp"
+   ],
+   "kind": "광고",
+   "member": "SORA",
+   "place": "코엑스 별마당길 사이니지",
+   "start": "2099-12-31",
+   "tbd": "True",
+   "title": "피크닠 51주차 위클리 핔차트 우승 광고 (2027년 1월 중 · 10:00~22:00)",
+   "url": "https://x.com/picnic_kr/status/2138198794302841142"
+  },
+  {
    "end": "2099-12-31",
    "host": "@Sunnykivi (ZAI_LightBringer)",
    "images": [
@@ -33789,6 +33804,17 @@
    "pt": "Anúncio da vitória no Pick Chart semanal da Picnic, semana 49 (exibição em dezembro, 10:00~22:00)",
    "th": "โฆษณาผู้ชนะ Weekly Pick Chart ของ Picnic สัปดาห์ที่ 49 (ออกอากาศในเดือนธันวาคม, 10:00~22:00)",
    "zh": "Picnic 第49周 周榜 Pick 冠军广告 (12月期间播放, 10:00~22:00)"
+  },
+  "피크닠 51주차 위클리 핔차트 우승 광고 (2027년 1월 중 · 10:00~22:00)": {
+   "en": "Picnic Week 51 Weekly PicChart winner ad (sometime in January 2027 · 10:00–22:00)",
+   "es": "Anuncio del ganador del PicChart semanal de Picnic, semana 51 (en enero de 2027 · 10:00–22:00)",
+   "fil": "Ad ng nanalo sa Picnic Weekly PicChart, Week 51 (sa loob ng Enero 2027 · 10:00–22:00)",
+   "id": "Iklan pemenang PicChart mingguan Picnic minggu ke-51 (selama Januari 2027 · 10.00–22.00)",
+   "ja": "PICNIC 第51週ウィークリーPicChart優勝広告 (2027年1月中・10:00〜22:00)",
+   "pt": "Anúncio do vencedor do PicChart semanal do Picnic, semana 51 (em janeiro de 2027 · 10h–22h)",
+   "th": "โฆษณาผู้ชนะ PicChart ประจำสัปดาห์ที่ 51 ของ Picnic (ภายในเดือนมกราคม 2027 · 10:00–22:00)",
+   "vi": "Quảng cáo quán quân PicChart tuần 51 của Picnic (trong tháng 1/2027 · 10:00–22:00)",
+   "zh": "Picnic 第51周周榜冠军广告 (2027年1月内 · 10:00~22:00)"
   },
   "피크닠(PICNIC)": {
    "en": "PICNIC",
