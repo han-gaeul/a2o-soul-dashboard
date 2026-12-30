@@ -2815,6 +2815,24 @@
    "permalink": "https://x.com/A2O_SOUL/status/2138108117259047411",
    "timestamp": "2026-12-30T03:01:13.000Z"
   },
+  "x:2138164716103151834": {
+   "caption": "[📍]\n261230 (수) A2O SOUL 2026 MBC 가요대제전 사전녹화 재모임 시간이 변경되었습니다. 시간에 맞춰 사진 속 장소로 모여주시기 바랍니다.\n\n재모임 시간 - PM 5:00\n\n#A2O #A2OSOUL https://twitter.com/a2o_soul/status/2138108117259047411",
+   "excerpt": "[📍]\n261230 (수) A2O SOUL 2026 MBC 가요대제전 사전녹화 재모임 시간이 변경되었습니다. 시간에 맞춰 사진 속 장소로 모여주시기 바랍니다.\n\n재모임 시간 - PM 5:00\n\n#A2O #A2OSOUL https://twitter.co",
+   "items": [
+    {
+     "confidence": 0.9,
+     "date": "2026-12-30",
+     "end_date": null,
+     "kind": "prerec",
+     "place": null,
+     "time": "17:00",
+     "title": "MBC 가요대제전 사전녹화 재모임 (시간 변경)",
+     "url": "https://twitter.com/a2o_soul/status/2138108117259047411"
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2138164716103151834",
+   "timestamp": "2026-12-30T06:46:08.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -8584,7 +8602,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2138108117259047411"
+   "since_id": "2138164716103151834"
   }
  },
  "x_fans": {
@@ -8598,12 +8616,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-30T15:41+09:00",
-  "slow_at": "2026-12-30T15:21+09:00",
+  "at": "2026-12-30T15:50+09:00",
+  "slow_at": "2026-12-30T15:50+09:00",
   "usage_at": "2026-12-30T15:31+09:00"
  },
  "x_media": {
-  "at": "2026-12-30T15:21+09:00",
+  "at": "2026-12-30T15:50+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
