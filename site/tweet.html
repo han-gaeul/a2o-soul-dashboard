@@ -493,7 +493,7 @@
   // 지난 초안: 한 줄
   const line = (d) => {
     const li = document.createElement("div"); li.className = "li";
-    const st = document.createElement("span"); st.className = "st"; st.textContent = d.status === "posted" ? (d.retweet ? "🔁" : d.auto ? "⚡" : "✅") : d.canceled ? "↩️" : "🗑";  // ↩️ 공식 글이 나와서 자동 취소
+    const st = document.createElement("span"); st.className = "st"; st.textContent = d.status === "posted" ? (d.retweet ? "🔁" : d.auto ? "⚡" : "✅") : d.canceled ? "↩️" : d.status === "ended" ? "⌛" : "🗑";  // ↩️ 공식 글이 나와서 자동 취소
     const tx = document.createElement("span"); tx.className = "txt"; tx.textContent = d.text.split("\n").filter((x) => x.trim()).slice(0, 2).join(" · ");
     // 올린·리트윗한 시각 (없으면 초안 만든 시각) — 12/3 13:31
     const t = new Date((d.status === "posted" && d.posted) || d.at), kp = (o) => t.toLocaleString("en-US", { timeZone: "Asia/Seoul", hour12: false, ...o });
@@ -1154,7 +1154,9 @@
       notiState();
       if (!j.ready) { const w = document.createElement("div"); w.className = "warn"; w.textContent = "X 계정이 아직 연결되지 않아서 올리기는 안 돼요 — '연결'을 눌러 올릴 계정으로 로그인해 주세요"; $("warn").append(w); }
       if (!cached && !statsOn) { subStats(); loadVoteTips(); }
-      all = (j.drafts || []).sort((a, b) => b.at - a.at);
+      // VOTE_ENDED_V1 (12/31): 이미 마감된 투표 초안은 '올릴 초안'에서 빼고 '지난 초안'으로 (마감 시각은 초안 key 'vt|YYYY-MM-DD HH:MM|…', 없으면 만든 지 3시간 — 마감 3시간 전에 만들어짐)
+      const voteEnd = (d) => { const m = /^vt\|(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/.exec(d.key || ""); return m ? Date.parse(`${m[1]}T${m[2]}:59+09:00`) : d.at + 3 * 36e5; };
+      all = (j.drafts || []).map((d) => (d.status === "pending" && d.kind === "vote" && !(d.key || "").startsWith("nm|") && voteEnd(d) < Date.now() ? { ...d, status: "ended" } : d)).sort((a, b) => b.at - a.at);
       msg(cached ? "불러오는 중…" : back || "");
       draw();
     }
