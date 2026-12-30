@@ -201,6 +201,7 @@ jobs:
           cp -r site/. _site/
           cp data/dashboard.json data/calendar.ics _site/data/
           [ -f data/support_new.json ] && cp data/support_new.json _site/data/ || true   # 트윗 초안 페이지의 새 생카·광고 글
+          [ -f data/support_add.json ] && cp data/support_add.json _site/data/ || true   # '날짜 미정'으로 넣어 둔 글 (SUPPORT_TBD_V1)
           [ -f data/tr.json ] && cp data/tr.json _site/data/ || true   # 공식 글 번역 (collector/translate.py)
           python collector/og_win.py _site   # 음방 1위 후 7일 동안 링크 미리보기를 축하용으로
           python collector/member_pages.py _site   # 멤버별 검색용 페이지(member/이름.html) + sitemap.xml

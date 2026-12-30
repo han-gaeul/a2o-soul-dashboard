@@ -2272,7 +2272,7 @@ def collect(cfg, rescan=False):
             want = []
             for x in support_add.supports():
                 m_ = re.search(r"(?:x|twitter)\.com/[^/]+/status/(\d+)", str(x.get("url") or ""))
-                if m_ and m_.group(1) not in simg and str(x.get("end") or x.get("start") or "") >= today:
+                if m_ and m_.group(1) not in simg and (x.get("tbd") or str(x.get("end") or x.get("start") or "") >= today):
                     want.append(m_.group(1))
             if want:
                 try:

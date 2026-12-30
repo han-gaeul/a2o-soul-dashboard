@@ -98,6 +98,9 @@
   .su-f { grid-template-columns: 34px minmax(0, 1fr) !important; } .su-f input, .su-f select { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 13px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
   .su-f input[type="date"] { -webkit-appearance: none; appearance: none; display: block; max-width: 100%; height: 37px; }  /* 아이폰: 날짜 칸이 서로 겹치던 것 */
   .su-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; } .su-b { display: flex; gap: 8px; } .su-b .go { flex: 1; }
+  .su-tb { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; justify-self: start; } .su-f .su-tb input { width: 17px; height: 17px; margin: 0; padding: 0; flex: none; accent-color: var(--accent, #3182f6); } .su-f input:disabled { opacity: .4; }
+  .su-tl { display: grid; gap: 12px; max-width: 560px; } .su-tl[hidden] { display: none; } .su-tl > div { display: grid; gap: 6px; font-size: 13px; } .su-tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  .su-tr input { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 37px; box-sizing: border-box; font: inherit; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
   .su-d { display: grid; gap: 4px; font-size: 13px; } .su-d[hidden] { display: none; } .su-d > div { display: flex; align-items: center; gap: 8px; }
   .vt-f { display: grid; grid-template-columns: 70px 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
   .vt-f input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; min-width: 0; }
@@ -1272,15 +1275,20 @@
   const SU_CC = [["", "한국"], ["CN", "중국"], ["JP", "일본"], ["TH", "태국"], ["ID", "인도네시아"], ["TW", "대만"], ["HK", "홍콩"], ["VN", "베트남"], ["PH", "필리핀"], ["US", "미국"]];
   const supSeen = () => { try { return JSON.parse(store.get("sup_seen") || "[]"); } catch (_) { return []; } };
   const supHide = (id) => store.set("sup_seen", JSON.stringify([...supSeen().filter((x) => x !== id), id].slice(-80)));
+  const SU_TBD = "2099-12-31";  // SUPPORT_TBD_V1 (12/30): 날짜 미정 — 이 날짜로 보내면 수집기가 '날짜 미정' 카드로 만듦 (support_add.TBD와 같게)
   let supTry = 0, supT = 0;
+  const supFix = new Set();
   const loadSup = async (jump) => {
-    const [all, done] = await Promise.all([
+    const [all, done, saved] = await Promise.all([
       fetch(`data/support_new.json?t=${Date.now()}`).then((r) => (r.ok ? r.json() : [])).catch(() => []),
-      $("key").value ? call("/tweet/support", { action: "list" }).then((j) => j.items || []).catch(() => []) : []]);
+      $("key").value ? call("/tweet/support", { action: "list" }).then((j) => j.items || []).catch(() => []) : [],
+      fetch(`data/support_add.json?t=${Date.now()}`).then((r) => (r.ok ? r.json() : [])).catch(() => [])]);
+    // 날짜 미정으로 넣어 둔 것: 워커 목록은 7일치라 수집기가 받아 둔 파일도 같이 봄 (방금 고치거나 되돌린 글은 워커 쪽·supFix 우선)
+    const tbds = [...done, ...saved.filter((x) => !done.some((y) => y.id === x.id) && !supFix.has(x.id))].filter((x) => x.status === "ok" && x.start === SU_TBD);
     const seen = supSeen(), dn = new Set(done.map((x) => x.id)), box = $("support");
     const xs = all.filter((x) => !seen.includes(x.id) && !dn.has(x.id) && Date.now() - Date.parse(x.at) < 7 * 864e5);
-    const oks = done.filter((x) => x.status === "ok" && Date.now() - x.at < 864e5);
-    box.hidden = !xs.length && !oks.length && !jump;
+    const oks = done.filter((x) => x.status === "ok" && x.start !== SU_TBD && Date.now() - x.at < 864e5);
+    box.hidden = !xs.length && !oks.length && !tbds.length && !jump;
     const h = document.createElement("div"); h.className = "vt-h";
     h.innerHTML = `<h2>📍 새 생카·광고 글</h2><span class="badge">${xs.length}</span>`;
     const hint = document.createElement("p"); hint.className = "muted small"; hint.style.margin = "0";
@@ -1301,15 +1309,18 @@
       const tx = document.createElement("div"); tx.className = "su-t"; tx.textContent = x.text; pv.append(tx);
       const F = { kind: sel(SU_KIND.map((k) => [k, k]), f.kind || "광고"), member: sel(SU_MEM, f.member), title: inp(f.title), start: inp(f.start, "date"), end: inp(f.end || f.start, "date"), place: inp(f.place), country: sel(SU_CC, f.country) };
       F.start.onchange = () => { if (!F.end.value || F.end.value < F.start.value) F.end.value = F.start.value; };
+      const tbd = Object.assign(document.createElement("input"), { type: "checkbox", checked: !f.start && /\d{1,2}\s?월\s?중(?!국)|추후|미정|\bTB[DA]\b|待定/i.test(x.text || "") });
+      const tl = document.createElement("label"); tl.className = "su-tb"; tl.append(tbd, "날짜 미정");
+      tbd.onchange = () => { F.start.disabled = F.end.disabled = tbd.checked; }; tbd.onchange();
       const two = (p, q) => { const w = document.createElement("div"); w.className = "su-2"; w.append(p, q); return w; };
       const fm = document.createElement("div"); fm.className = "vt-f su-f";
-      [["종류", two(F.kind, F.member)], ["제목", F.title], ["기간", two(F.start, F.end)], ["장소", F.place], ["나라", F.country]].forEach(([l, e]) => { const s = document.createElement("span"); s.textContent = l; fm.append(s, e); });
+      [["종류", two(F.kind, F.member)], ["제목", F.title], ["기간", two(F.start, F.end)], ["", tl], ["장소", F.place], ["나라", F.country]].forEach(([l, e]) => { const s = document.createElement("span"); s.textContent = l; fm.append(s, e); });
       const er = document.createElement("p"); er.className = "err small"; er.style.margin = "0"; er.hidden = true;
       const r = document.createElement("div"); r.className = "su-b";
       const act = async (action) => {
         r.querySelectorAll("button").forEach((b) => { b.disabled = true; }); er.hidden = true;
         try {
-          await call("/tweet/support", { action, id: x.id, fields: { ...Object.fromEntries(Object.entries(F).map(([k, e]) => [k, e.value.trim()])), host: `@${x.author}`, url: `https://x.com/${x.author}/status/${x.id}` } });
+          await call("/tweet/support", { action, id: x.id, fields: { ...Object.fromEntries(Object.entries(F).map(([k, e]) => [k, e.value.trim()])), ...(tbd.checked ? { start: SU_TBD, end: SU_TBD } : {}), host: `@${x.author}`, url: `https://x.com/${x.author}/status/${x.id}` } });
           supHide(x.id); loadSup();
         } catch (e) {
           if (action === "no" && /^404$/.test(e.message)) { supHide(x.id); loadSup(); return; }
@@ -1321,7 +1332,23 @@
     }));
     const dl = document.createElement("div"); dl.className = "su-d"; dl.hidden = !oks.length;
     dl.append(...oks.map((x) => { const s = document.createElement("div"), t = document.createElement("span"); t.textContent = `✅ ${x.title}`; s.append(t, btn("되돌리기", "ghost", async (e) => { e.target.disabled = true; try { await call("/tweet/support", { action: "del", id: x.id }); store.set("sup_seen", JSON.stringify(supSeen().filter((y) => y !== x.id))); loadSup(); } catch (er) { e.target.disabled = false; msg(er.message, true); } })); return s; }));
-    box.replaceChildren(h, hint, grid, dl);
+    // 날짜 미정으로 넣은 것 → 날짜가 나오면 여기서 넣기
+    const tb = document.createElement("div"); tb.className = "panel su-tl"; tb.hidden = !tbds.length;
+    const th = document.createElement("b"); th.textContent = "📅 날짜 미정으로 넣은 글"; tb.append(th, ...tbds.map((x) => {
+      const w = document.createElement("div"), t = document.createElement("span"), s = inp("", "date"), e = inp("", "date"), g = document.createElement("div"), er = document.createElement("p");
+      t.textContent = x.title; g.className = "su-tr"; er.className = "err small"; er.style.margin = "0"; er.hidden = true;
+      s.setAttribute("aria-label", "시작 날짜"); e.setAttribute("aria-label", "끝나는 날짜"); s.onchange = () => { if (!e.value || e.value < s.value) e.value = s.value; };
+      const go = async (b) => {
+        if (b.action === "ok" && !s.value) { er.textContent = "시작 날짜를 넣어 주세요"; er.hidden = false; return; }
+        g.querySelectorAll("button").forEach((q) => { q.disabled = true; }); er.hidden = true;
+        try { await call("/tweet/support", { ...b, id: x.id }); supFix.add(x.id); if (b.action === "del") store.set("sup_seen", JSON.stringify(supSeen().filter((y) => y !== x.id))); loadSup(); }
+        catch (z) { er.textContent = z.message; er.hidden = false; g.querySelectorAll("button").forEach((q) => { q.disabled = false; }); }
+      };
+      const { id: _i, status: _s, at: _a, ...old } = x;
+      g.append(s, e, btn("되돌리기", "ghost", () => go({ action: "del" })), btn("날짜 넣기", "go", () => go({ action: "ok", fields: { ...old, start: s.value, end: e.value } })));
+      w.append(t, g, er); return w;
+    }));
+    box.replaceChildren(h, hint, grid, tb, dl);
     if (jump) { document.querySelector('#vtabs [data-v="draft"]')?.click(); box.scrollIntoView({ block: "start" }); }
     // 알림이 페이지보다 먼저 온 경우: 3분 동안 20초마다 다시 찾아봄
     if (jump) supTry = 9;
