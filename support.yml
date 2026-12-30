@@ -293,6 +293,15 @@ supports:
     image: https://pbs.twimg.com/media/HZg-__8bcAADJEv.jpg
   - kind: 광고
     member: ZET
+    title: "제트 새해 응원 · 중국 8개 도시 쇼핑몰 12곳 대형 스크린 14면 (1/1 동시 점등 · 선전 해상세계·광저우 황푸 다웨후이는 12/31부터)"
+    start: 2026-12-31
+    end: 2027-01-03   # 포스터 특수 시간: 선전 난산 海上世界 12/31~1/3 18:00~22:00(끝 날짜 글씨 흐림) · 광저우 黄埔大悦汇 12/31~1/2 17:40~21:30, 나머지는 1/1 하루
+    place: 선전 · 광저우 · 청두 · 충칭 · 항저우 · 난징 · 톈진 · 샹양
+    country: CN
+    host: "@LOG4ZET (刘瀚泽_LOG4ZET)"
+    url: https://x.com/LOG4ZET/status/2137959371044987342   # 쇼핑몰별 주소는 글 포스터에
+  - kind: 광고
+    member: ZET
     title: "제트 가요대전·연말 응원 · GTX-A 킨텍스역 기둥 광고 (10면 · 30초 하루 200회)"
     start: 2026-12-24
     end: 2027-01-02
