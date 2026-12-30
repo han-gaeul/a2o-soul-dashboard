@@ -73,7 +73,7 @@ supports:
     end: 2027-01-09
     place: 서울 마포구 양화로 176 와이즈파크 5층 하이디라오 홍대점
     host: "@ZAI_Hebeisheng (zai's 河北省)"
-    url: https://x.com/ZAI_Hebeisheng   # 공지 글을 X에서 못 찾아 주최 계정 (운영자가 포스터로 제보) — 글 나오면 바꾸기. 해시태그 #짜이디라오에오세요 #杜嘉一生日快乐呀
+    url: https://x.com/ZAI_Hebeisheng/status/2137929453523407311   # 12/30 X 공지 (RT 추첨 하이디라오 상품권). 해시태그 #짜이디라오에오세요 #杜嘉一生日快乐呀
     image: img/sup/zai-haidilao.webp   # 전체 특전 종이컵·엽서·스티커·젓가락, 선착 핀버튼·키링·메모지
   - kind: 광고
     member: ZAI
@@ -157,6 +157,15 @@ supports:
     place: 일산 MBC 드림센터 인근
     host: "@LOG4ZET (刘瀚泽_LOG4ZET)"
     url: https://x.com/LOG4ZET/status/2137502556310110681
+  - kind: 서포트
+    member: TAI
+    title: "타이 MBC 가요대제전 응원 · 3.5톤 양면 LED 트럭 (12/30 11:30~19:30 · 12/31 12:00~20:00)"
+    start: 2026-12-30
+    end: 2026-12-31
+    place: 12/30 일산 MBC 드림센터 · 12/31 홍대 인근 순회 후 일산 MBC 드림센터
+    host: "池析泰TAI_AetherCedar (공지 @Tai2world)"
+    url: https://x.com/Tai2world/status/2137913654913749043
+    image: https://pbs.twimg.com/media/HatkxwgXYAAzGwI.jpg
   - kind: 서포트
     member: TAI
     title: "타이 MBC 가요대제전 응원 · LED 트럭 (12:00~20:00)"
