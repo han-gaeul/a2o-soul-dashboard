@@ -1,6 +1,6 @@
 {
  "round": 1,
- "as_of": "2026-12-30 22:00",
+ "as_of": "2026-12-30 22:10",
  "rank": 7,
  "rate": 3.03,
  "total": 19,
@@ -9,7 +9,7 @@
    "rank": 6,
    "name": "튜이드",
    "en": "TUIDE",
-   "rate": 3.53
+   "rate": 3.51
   },
   {
    "rank": 7,
@@ -22,7 +22,7 @@
    "rank": 8,
    "name": "키빗업",
    "en": "",
-   "rate": 1.38
+   "rate": 1.37
   }
  ],
  "url": "https://awards.hanteo.com/2026/vote/"
