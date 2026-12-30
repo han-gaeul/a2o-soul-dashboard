@@ -2744,6 +2744,77 @@
    "permalink": "https://x.com/A2O_SOUL/status/2137877909255942617",
    "timestamp": "2026-12-29T11:46:28.000Z"
   },
+  "x:2138108117259047411": {
+   "caption": "[📍]\n261230 (수) A2O SOUL 2026 MBC 가요대제전 사전녹화에 참여하시는 분은 인원 체크 시간에 맞춰 사진 속 장소로 모여주시기 바랍니다.\n\n[인원 체크 시작 시간] \n1번 ~ 100번 : PM 12:40\n101번 ~ 200번 : PM 1:20\n201번 ~ 300번 : PM 2:00\n301번 ~ 400번 : PM 2:40\n401번 ~ 500번 : PM 3:20\n501번 ~ : PM 4:00\n\n#A2O #A2OSOUL",
+   "excerpt": "[📍]\n261230 (수) A2O SOUL 2026 MBC 가요대제전 사전녹화에 참여하시는 분은 인원 체크 시간에 맞춰 사진 속 장소로 모여주시기 바랍니다.\n\n[인원 체크 시작 시간] \n1번 ~ 100번 : PM 12:40\n101번 ~ 200번 : P",
+   "images": [
+    "https://pbs.twimg.com/media/HawV_8Fb0AAFE5D.jpg"
+   ],
+   "items": [
+    {
+     "confidence": 0.95,
+     "date": "2026-12-30",
+     "end_date": null,
+     "kind": "prerec",
+     "place": "사진 속 장소",
+     "time": "12:40",
+     "title": "MBC 가요대제전 사전녹화 인원 체크 (1~100번)",
+     "url": null
+    },
+    {
+     "confidence": 0.95,
+     "date": "2026-12-30",
+     "end_date": null,
+     "kind": "prerec",
+     "place": "사진 속 장소",
+     "time": "13:20",
+     "title": "MBC 가요대제전 사전녹화 인원 체크 (101~200번)",
+     "url": null
+    },
+    {
+     "confidence": 0.95,
+     "date": "2026-12-30",
+     "end_date": null,
+     "kind": "prerec",
+     "place": "사진 속 장소",
+     "time": "14:00",
+     "title": "MBC 가요대제전 사전녹화 인원 체크 (201~300번)",
+     "url": null
+    },
+    {
+     "confidence": 0.95,
+     "date": "2026-12-30",
+     "end_date": null,
+     "kind": "prerec",
+     "place": "사진 속 장소",
+     "time": "14:40",
+     "title": "MBC 가요대제전 사전녹화 인원 체크 (301~400번)",
+     "url": null
+    },
+    {
+     "confidence": 0.95,
+     "date": "2026-12-30",
+     "end_date": null,
+     "kind": "prerec",
+     "place": "사진 속 장소",
+     "time": "15:20",
+     "title": "MBC 가요대제전 사전녹화 인원 체크 (401~500번)",
+     "url": null
+    },
+    {
+     "confidence": 0.95,
+     "date": "2026-12-30",
+     "end_date": null,
+     "kind": "prerec",
+     "place": "사진 속 장소",
+     "time": "16:00",
+     "title": "MBC 가요대제전 사전녹화 인원 체크 (501번~)",
+     "url": null
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2138108117259047411",
+   "timestamp": "2026-12-30T03:01:13.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -8437,7 +8508,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2137877909255942617"
+   "since_id": "2138108117259047411"
   }
  },
  "x_fans": {
@@ -8451,7 +8522,7 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-30T11:51+09:00",
+  "at": "2026-12-30T12:01+09:00",
   "slow_at": "2026-12-30T11:51+09:00",
   "usage_at": "2026-12-30T09:30+09:00"
  },
