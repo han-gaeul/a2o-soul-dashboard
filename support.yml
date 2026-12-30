@@ -94,6 +94,15 @@ supports:
     url: https://x.com/ZAI_Hebeisheng/status/2137929453523407311   # 12/30 X 공지 (RT 추첨 하이디라오 상품권). 해시태그 #짜이디라오에오세요 #杜嘉一生日快乐呀
     image: img/sup/zai-haidilao.webp   # 전체 특전 종이컵·엽서·스티커·젓가락, 선착 핀버튼·키링·메모지
   - kind: 광고
+    member: SORA
+    title: "피크닠 51주차 위클리 핔차트 우승 광고 (2027년 1월 중 · 10:00~22:00)"
+    tbd: true   # 2027년 1월 중 (12/30 시안 공지) — 송출 날짜 나오면 이 줄 빼고 start·end 적기
+    place: 코엑스 별마당길 사이니지
+    host: "@picnic_kr"
+    design: "@ninaaa6161"
+    url: https://x.com/picnic_kr/status/2138198794302841142
+    image: img/sup/picnic51-sora.webp   # 시안 영상 장면
+  - kind: 광고
     member: ZAI
     title: "자이 생일 광고 · 고속터미널 파미에스테이션 전광판 (3일간 · 피크닠 1월 생일 투표 1위 보상)"
     tbd: true   # 날짜 추후 확정 (12/26 공지) — 나오면 이 줄 빼고 start·end 적기
