@@ -1,21 +1,21 @@
 {
  "round": 1,
- "as_of": "2026-12-30 21:50",
+ "as_of": "2026-12-30 22:00",
  "rank": 7,
- "rate": 3.04,
+ "rate": 3.03,
  "total": 19,
  "rows": [
   {
    "rank": 6,
    "name": "튜이드",
    "en": "TUIDE",
-   "rate": 3.54
+   "rate": 3.53
   },
   {
    "rank": 7,
    "name": "A2O SOUL",
    "en": "",
-   "rate": 3.04,
+   "rate": 3.03,
    "me": true
   },
   {
