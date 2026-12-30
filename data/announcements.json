@@ -8656,12 +8656,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-30T17:10+09:00",
-  "slow_at": "2026-12-30T16:51+09:00",
+  "at": "2026-12-30T17:20+09:00",
+  "slow_at": "2026-12-30T17:20+09:00",
   "usage_at": "2026-12-30T15:31+09:00"
  },
  "x_media": {
-  "at": "2026-12-30T16:51+09:00",
+  "at": "2026-12-30T17:20+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
@@ -8759,23 +8759,35 @@
     "permalink": "https://x.com/SBSNOW/status/2136415328947310872",
     "timestamp": "2026-12-25T10:54:41.000Z",
     "video": false
+   },
+   "2138183309003829385": {
+    "author": "StoneMusicEnt",
+    "author_name": "STONE MUSIC",
+    "caption": "2027년 1월 1일 0시! ✨\n\n새해에 처음 듣는 노래가 한 해의 운을 결정짓는다는 이야기.\n스톤지기는 이 이야기를 참 좋아한다.\n\n여러분은 새해 첫 곡을 정하셨나요?\n2027년의 시작을 함께할 노래는 \n무엇인지 댓글로 남겨 주세요! 🎧\n\n#A2OSOUL #A2O #RESCENE #리센느\n#이클립스 #ECLIPSE #선재업고튀어 #OST\n#신승훈",
+    "images": [
+     "https://pbs.twimg.com/media/HaxI_CEaoAEIXz9.jpg",
+     "https://pbs.twimg.com/amplify_video_thumb/2138164213008990208/img/hsgXE-6FgV2GYHSV.jpg",
+     "https://pbs.twimg.com/amplify_video_thumb/2138164291450945536/img/BFb2TSPQ44byaYgL.jpg",
+     "https://pbs.twimg.com/amplify_video_thumb/2138164361214787584/img/6VE01xB2lbvi8ZUc.jpg"
+    ],
+    "permalink": "https://x.com/StoneMusicEnt/status/2138183309003829385",
+    "timestamp": "2026-12-30T08:00:01.000Z",
+    "video": true
    }
   },
-  "since_id": "2136415328947310872"
+  "since_id": "2138183309003829385"
  },
  "x_official_votes": {
-  "at": "2026-12-30T17:01+09:00",
+  "at": "2026-12-30T17:20+09:00",
   "deep": 1,
   "last": {
-   "official": [
-    "KTOPSTAR_offcl"
-   ],
-   "read": 1,
+   "official": [],
+   "read": 2,
    "verified": [
-    "KTOPSTAR_offcl:blue"
+    "picnic_kr:blue"
    ]
   },
-  "since_id": "2138183558095135029",
+  "since_id": "2138184029157335045",
   "v": 2
  },
  "x_show_photos": {
@@ -9335,7 +9347,7 @@
    "id": "1556541258696622080",
    "since_id": "2128675553578537134"
   },
-  "at": "2026-12-30T17:01+09:00",
+  "at": "2026-12-30T17:20+09:00",
   "coogoong": {
    "id": "1549266721516978176",
    "since_id": "2128658041344008606"
@@ -9360,7 +9372,7 @@
    "id": "2999130457",
    "since_id": "2128657226495865243"
   },
-  "since": "2138183558095135029",
+  "since": "2138185447251865893",
   "twt_my1pick": {
    "id": "1139074639374704641",
    "since_id": "2128414902549364861"
