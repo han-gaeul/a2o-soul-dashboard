@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "support_add.json"
 KINDS = ("생일카페", "광고", "서포트", "나눔", "컵홀더", "네컷", "스트리밍 파티", "상영회", "기타")
 MEMBERS = ("MOON", "SORA", "SEOHA", "TEO", "GAKU", "JUNE", "HANSUNG", "LUCIEN", "SEE-ONE", "ALURE", "TAI", "SONO", "ZAI", "AYDEN", "ZET")
+TBD = "2099-12-31"  # SUPPORT_TBD_V1 (12/30): 초안 페이지에서 '날짜 미정'으로 넣은 글 — 워커는 날짜가 꼭 있어야 해서 이 날짜로 보냄
 _items = None
 
 
@@ -69,6 +70,8 @@ def supports():
         end = x.get("end") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x.get("end") or "")) else x["start"]
         d = {"kind": x.get("kind") or "기타", "member": x.get("member"), "title": x["title"], "start": x["start"], "end": max(end, x["start"]),
              "place": x.get("place"), "country": x.get("country"), "host": x.get("host"), "url": x.get("url")}
+        if x["start"] == TBD:
+            d.update(start=None, end=None, tbd=True)
         out.append({k: v for k, v in d.items() if v})
     return out
 
@@ -206,6 +209,8 @@ def is_dup(a, b):
         return False
     if not _spots(a) & _spots(b):
         return False
+    if any(p.get("tbd") and _day(q.get("start")) for p, q in ((a, b), (b, a))):
+        return False  # SUPPORT_TBD_V1: '날짜 미정'으로 넣어 둔 광고의 날짜가 나온 글 — 중복으로 빼지 않고 보여 줌
     pairs = [(_day(a.get(k)), _day(b.get(k))) for k in ("start", "end")]
     return all(x == y for x, y in pairs if x and y)
 
