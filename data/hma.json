@@ -1,29 +1,29 @@
 {
  "idx2": 13,
  "round": 2,
- "as_of": "2026-12-31 13:00",
- "rank": 6,
- "rate": 2.33,
+ "as_of": "2026-12-31 13:10",
+ "rank": 5,
+ "rate": 2.31,
  "total": 19,
  "rows": [
   {
-   "rank": 5,
-   "name": "키빗업",
-   "en": "",
-   "rate": 2.33
+   "rank": 4,
+   "name": "위고식스",
+   "en": "WE GO-6",
+   "rate": 9.35
   },
   {
-   "rank": 6,
+   "rank": 5,
    "name": "A2O SOUL",
    "en": "",
-   "rate": 2.33,
+   "rate": 2.31,
    "me": true
   },
   {
-   "rank": 7,
-   "name": "튜이드",
-   "en": "TUIDE",
-   "rate": 1.46
+   "rank": 6,
+   "name": "키빗업",
+   "en": "",
+   "rate": 2.27
   }
  ],
  "url": "https://awards.hanteo.com/2026/vote/"
