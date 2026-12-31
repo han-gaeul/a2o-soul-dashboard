@@ -25123,6 +25123,19 @@
   },
   {
    "end": "2027-01-06",
+   "host": "@Sunnykivi (ZAI_LightBringer)",
+   "images": [
+    "https://pbs.twimg.com/media/Ha2pihzbYAE2Gzj.jpg"
+   ],
+   "kind": "광고",
+   "member": "ZAI",
+   "place": "서울 중구 한강대로 405 서울역 대합실 2층",
+   "start": "2027-01-06",
+   "title": "자이 생일 광고 · 서울역 KTX 대합실 111m 대형 전광판 (06:00~24:00 · 20초 하루 100회)",
+   "url": "https://x.com/Sunnykivi/status/2138551867869114875"
+  },
+  {
+   "end": "2027-01-06",
    "host": "Wxdddd (샤오홍슈)",
    "images": [
     "img/sup/zai-myeongdong.webp"
@@ -30061,6 +30074,17 @@
    "vi": "Tòa nhà MEGA COFFEE, 74 Namdaemun-ro, Jung-gu, Seoul (đối diện Lotte Department Store)",
    "zh": "首尔中区南大门路74号 MEGA COFFEE（乐天百货总店对面）"
   },
+  "서울 중구 한강대로 405 서울역 대합실 2층": {
+   "en": "Seoul Station concourse 2F, 405 Hangang-daero, Jung-gu, Seoul",
+   "es": "Vestíbulo 2F de la estación de Seúl, 405 Hangang-daero, Jung-gu, Seúl",
+   "fil": "2F concourse ng Seoul Station, 405 Hangang-daero, Jung-gu, Seoul",
+   "id": "Aula lt. 2 Stasiun Seoul, 405 Hangang-daero, Jung-gu, Seoul",
+   "ja": "ソウル中区 漢江大路405 ソウル駅待合室2階",
+   "pt": "Saguão 2F da Estação de Seul, 405 Hangang-daero, Jung-gu, Seul",
+   "th": "โถงชั้น 2 สถานีโซล 405 ฮันกังแดโร จุงกู โซล",
+   "vi": "Sảnh tầng 2 ga Seoul, 405 Hangang-daero, Jung-gu, Seoul",
+   "zh": "首尔中区汉江大路405 首尔站候车大厅2层"
+  },
   "서울 지하철 2호선 신촌역 1번 출구": {
    "en": "Seoul Subway Line 2, Sinchon Station, Exit 1",
    "es": "Metro de Seúl Línea 2, Estación Sinchon, Salida 1",
@@ -32270,6 +32294,17 @@
    "pt": "Anúncio de aniversário de ZAI · Painel LED das lojas CU em Seul (15 seg, mais de 50 vezes por dia)",
    "th": "โฆษณาวันเกิด ZAI · จอ LED ร้านสะดวกซื้อ CU ในโซล (15 วินาที, มากกว่า 50 ครั้งต่อวัน)",
    "zh": "ZAI生日广告 · 首尔CU便利店LED电子屏（15秒，每日50次以上）"
+  },
+  "자이 생일 광고 · 서울역 KTX 대합실 111m 대형 전광판 (06:00~24:00 · 20초 하루 100회)": {
+   "en": "ZAI birthday ad · 111 m LED screen in the KTX hall at Seoul Station (06:00–24:00 · 20 s, 100 times a day)",
+   "es": "Anuncio de cumpleaños de ZAI · pantalla LED de 111 m en el vestíbulo del KTX de la estación de Seúl (06:00–24:00 · 20 s, 100 veces al día)",
+   "fil": "Birthday ad ni ZAI · 111 m LED screen sa KTX hall ng Seoul Station (06:00–24:00 · 20 segundo, 100 beses sa isang araw)",
+   "id": "Iklan ulang tahun ZAI · layar LED 111 m di aula KTX Stasiun Seoul (06.00–24.00 · 20 detik, 100 kali sehari)",
+   "ja": "ZAI誕生日広告・ソウル駅KTX待合室 111m大型LEDビジョン（06:00〜24:00・20秒 1日100回）",
+   "pt": "Anúncio de aniversário do ZAI · telão de LED de 111 m no saguão do KTX da Estação de Seul (6h–24h · 20 s, 100 vezes por dia)",
+   "th": "โฆษณาวันเกิด ZAI · จอ LED ยาว 111 เมตรในโถง KTX สถานีโซล (06:00–24:00 · 20 วินาที วันละ 100 ครั้ง)",
+   "vi": "Quảng cáo sinh nhật ZAI · màn hình LED 111 m tại sảnh KTX ga Seoul (06:00–24:00 · 20 giây, 100 lần/ngày)",
+   "zh": "ZAI 生日应援 · 首尔站KTX候车大厅 111米大长屏（06:00~24:00 · 20秒 每天100次）"
   },
   "자이 생일 광고 · 신용산역 출구 (빅크 1월 생일 투표 1위 보상)": {
    "en": "ZAI birthday ad · Sinyongsan Station exit (BIGC January birthday vote 1st-place reward)",
