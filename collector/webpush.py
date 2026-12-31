@@ -65,6 +65,20 @@ RECAP = {
     "fil": ("🏫 Narito na ang 2026 A2O SOUL Fan Report Card mo", "Bias mo ang teacher mo. Kunin ang grades at magpa-class photo (hanggang Ene 3, KST)"),
     "vi": ("🏫 Học bạ fan A2O SOUL 2026 đã có", "Bias là giáo viên chủ nhiệm. Nhận điểm và chụp ảnh lớp nhé (đến 3/1, giờ Hàn)"),
 }
+# NEWYEAR_V1 (12/31): 신년운세·앱 전용 황금 복주머니 알림 — 1/1 낮 12시 한 번만 (운영자 요청)
+NEWYEAR_FROM, NEWYEAR_UNTIL = "2027-01-01T12:00:00+09:00", "2027-01-01T16:00:00+09:00"
+NEWYEAR = {
+    "ko": ("🧧 새해 복주머니가 도착했어요", "A2O SOUL 멤버가 2027년 운세를 전해 줘요. ON:SOUL 앱에서는 황금 복주머니도 열려요 (1/3까지)"),
+    "en": ("🧧 Your New Year pouch is here", "An A2O SOUL member brings your 2027 fortune. The golden pouch opens only in the ON:SOUL app (until Jan 3, KST)"),
+    "ja": ("🧧 新年の福袋が届きました", "A2O SOULのメンバーが2027年の運勢をお届け。ON:SOULアプリなら金の福袋も開けられます（1/3まで）"),
+    "zh": ("🧧 新年福袋到啦", "A2O SOUL 成员为你送上 2027 运势，在 ON:SOUL App 里还能打开金色福袋（到 1/3）"),
+    "es": ("🧧 Llegó tu bolsita de Año Nuevo", "Un miembro de A2O SOUL trae tu fortuna 2027. La bolsita dorada solo se abre en la app ON:SOUL (hasta el 3/1, KST)"),
+    "id": ("🧧 Kantong Tahun Baru sudah tiba", "Member A2O SOUL membawa ramalan 2027-mu. Kantong emas hanya bisa dibuka di aplikasi ON:SOUL (sampai 3/1, KST)"),
+    "th": ("🧧 ถุงโชคดีปีใหม่มาแล้ว", "เมมเบอร์ A2O SOUL นำดวงปี 2027 มาให้ ถุงทองเปิดได้เฉพาะในแอป ON:SOUL (ถึง 3 ม.ค.)"),
+    "pt": ("🧧 Seu saquinho de Ano Novo chegou", "Um membro do A2O SOUL traz a sua sorte de 2027. O saquinho dourado só abre no app ON:SOUL (até 3/1, KST)"),
+    "fil": ("🧧 Narito na ang New Year pouch mo", "May dalang 2027 fortune ang A2O SOUL member. Sa ON:SOUL app lang nabubuksan ang golden pouch (hanggang Ene 3, KST)"),
+    "vi": ("🧧 Túi may mắn năm mới đã đến", "Thành viên A2O SOUL mang vận may 2027 cho bạn. Túi vàng chỉ mở được trong app ON:SOUL (đến 3/1, giờ Hàn)"),
+}
 # SANTA_V1 (12/24): 산타 놀이 알림 — 한 번만 (운영자 요청)
 SANTA_FROM, SANTA_UNTIL = "2026-12-24T19:08:00+09:00", "2026-12-24T23:30:00+09:00"
 SANTA = {
@@ -447,6 +461,8 @@ def candidates(dash, site, now):
                          "card": card, "url": site + "#cheer", "auto": True, "draft_only": True}))
     if datetime.fromisoformat(RECAP_FROM) <= now < datetime.fromisoformat(RECAP_UNTIL):
         out.append(("recap|2026-12-28", "notice", "recap", {"url": site + "recap.html", "no_draft": True}))
+    if datetime.fromisoformat(NEWYEAR_FROM) <= now < datetime.fromisoformat(NEWYEAR_UNTIL):
+        out.append(("newyear|2027-01-01", "notice", "newyear", {"url": site + "newyear.html", "no_draft": True}))
     if datetime.fromisoformat(SANTA_FROM) <= now < datetime.fromisoformat(SANTA_UNTIL):
         out.append(("santa|2026-12-24", "notice", "santa", {"url": site + "santa.html", "no_draft": True}))
     if now < datetime.fromisoformat(APOLOGY_UNTIL):
@@ -733,6 +749,9 @@ def compose(kind, data, lang, group=None):
         return m["lunch"], m["lunch_body"], data["url"]
     if kind == "recap":
         t, b = RECAP.get(lang) or RECAP["en"]
+        return t, b, data["url"]
+    if kind == "newyear":
+        t, b = NEWYEAR.get(lang) or NEWYEAR["en"]
         return t, b, data["url"]
     if kind == "santa":
         t, b = SANTA.get(lang) or SANTA["en"]
