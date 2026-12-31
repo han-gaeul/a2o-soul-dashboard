@@ -5541,9 +5541,8 @@ if ("serviceWorker" in navigator) {
   const C = window.Capacitor;
   if (!(C && C.isNativePlatform && C.isNativePlatform())) return;
   const IOS = C.getPlatform && C.getPlatform() === "ios";
-  // 12/31 문식당 앱스토어 출시. 1.0은 iOS 16·17에서 켜지지 않아 그 기기는 웹 문식당 그대로 — 1.0.1이 나오면 OLD 지우기
-  const OLD = /iPhone OS 1[67]_/.test(navigator.userAgent);
-  const STORE = IOS ? (OLD ? "" : "https://apps.apple.com/app/id6848460427") : "https://play.google.com/store/apps/details?id=com.a2osoultracker.moonsikdang";
+  // 12/31 문식당 앱스토어 출시 (1/1 1.0.1부터 iOS 16·17도 됨)
+  const STORE = IOS ? "https://apps.apple.com/app/id6848460427" : "https://play.google.com/store/apps/details?id=com.a2osoultracker.moonsikdang";
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest('a[href*="menu.html"]');
     if (!a) return;
