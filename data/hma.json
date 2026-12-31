@@ -1,7 +1,7 @@
 {
  "idx2": 13,
  "round": 2,
- "as_of": "2027-01-01 07:30",
+ "as_of": "2027-01-01 07:40",
  "rank": 5,
  "rate": 4.19,
  "total": 19,
@@ -23,7 +23,7 @@
    "rank": 6,
    "name": "튜이드",
    "en": "TUIDE",
-   "rate": 3.95
+   "rate": 3.94
   }
  ],
  "url": "https://awards.hanteo.com/2026/vote/"
