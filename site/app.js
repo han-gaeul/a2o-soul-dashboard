@@ -5434,8 +5434,9 @@ if ("serviceWorker" in navigator) {
       const groups = {};
       for (const c of (data.charts || []).filter((c) => c.ranks.length)) (groups[[c.service, c.type].filter(Boolean).join(" ")] ||= []).push(c);
       const lastR = (c) => (c.ranks.length ? c.ranks.at(-1)[1] : 999);
+      const ago14 = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10), oldG = (g) => groups[g].every((c) => c.ranks.at(-1)[0] < ago14);  // 2주 넘게 순위 밖인 차트(벅스 옛 기록)는 뒤로
       const names = Object.keys(groups).filter((g) => groups[g].some((c) => c.ranks.length > 1))
-        .sort((a, b) => /주간/.test(a) - /주간/.test(b) || Math.min(...groups[a].map(lastR)) - Math.min(...groups[b].map(lastR)));
+        .sort((a, b) => /주간/.test(a) - /주간/.test(b) || oldG(a) - oldG(b) || Math.min(...groups[a].map(lastR)) - Math.min(...groups[b].map(lastR)));
       let pick = names.includes(pref.get("rankTrend", "")) ? pref.get("rankTrend", "") : names[0];
       let chart;
       const hourly = (data.kcharts || {}).hourly || {};
@@ -5453,6 +5454,9 @@ if ("serviceWorker" in navigator) {
           return b_;
         }) : []));
         $("rankTrendNote").textContent = mode === "hour" ? t("rt_hourly_note") : (/주간/.test(pick) ? "" : t("rt_daily_note"));
+        // KC_PEAK_V1 (12/31): 고른 차트의 곡별 최고 순위와 날짜
+        const peak = groups[pick].map((c) => [c.song, ...c.ranks.reduce((m, r) => (r[1] < m[1] ? r : m))]).sort((a, b) => a[2] - b[2]);
+        $("rankTrendNote").append(el("span", { class: "rt-peak" }, `${t("rt_best")} · ${peak.map(([n, d, r]) => `${n} ${t("rank", { n: r })} (${+d.slice(5, 7)}/${+d.slice(8)})`).join(" · ")}`));
         const series = groups[pick];
         let labels, keys, rowsOf;
         if (mode === "hour") {
@@ -5464,7 +5468,7 @@ if ("serviceWorker" in navigator) {
           const ds = series.flatMap((c) => c.ranks.map((r) => r[0])).sort();
           keys = [];
           for (let d = new Date(`${ds[0]}T00:00:00Z`); d <= new Date(`${ds.at(-1)}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 1)) keys.push(d.toISOString().slice(0, 10));
-          if (!/주간/.test(pick)) keys = recent(keys);  // 일간은 최근 14일 (주간은 그대로)
+          if (!/주간/.test(pick) && !oldG(pick)) keys = recent(keys);  // 일간은 최근 14일 (주간은 그대로)
           labels = keys.map((d) => d.slice(5).replace("-", "/"));
           rowsOf = (c) => c.ranks;
         }
@@ -5473,7 +5477,7 @@ if ("serviceWorker" in navigator) {
           type: "line",
           data: { labels,
                   datasets: [...series.map((c, i) => { const m = Object.fromEntries(rowsOf(c)); return {
-                    label: c.song, data: keys.map((l) => m[l] ?? null), spanGaps: mode === "day",
+                    label: c.song, data: keys.map((l) => m[l] ?? null), spanGaps: mode !== "day" ? false : oldG(pick) ? 4 : true,
                     borderColor: palette[i % palette.length], backgroundColor: palette[i % palette.length], tension: 0.2, pointRadius: 3 }; })] },
           options: { maintainAspectRatio: false, interaction: { mode: "nearest", intersect: false },
                      plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } },

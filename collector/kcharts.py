@@ -16,6 +16,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PATH = ROOT / "data" / "kcharts.json"
+PAST = ROOT / "data" / "kcharts_past.json"  # 손으로 옮긴 옛 기록 (수집기가 안 씀)
 KST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36", "Accept-Language": "ko-KR,ko;q=0.9"}
 RELEASE = date(2026, 10, 1)
@@ -183,7 +184,11 @@ def chart_series():
     """그래프용 → [{song, service, type, ranks:[(날짜, 순위)]}] 날짜마다 그날 최고 순위 + 누적 수의 하루 증가량(streams)"""
     d = load()
     out = []
-    for name, by in (d.get("ranks") or {}).items():
+    # KC_PAST_V1 (12/31): 수집 시작(11/23) 전 기록 — 지난 시간대를 볼 수 있는 벅스에서 옮긴 것. 알림·트윗은 kcharts.json만 보므로 여기서만 합침
+    old = json.loads(PAST.read_text()).get("ranks") or {} if PAST.exists() else {}
+    ranks_ = {n: {k: {**(old.get(n) or {}).get(k, {}), **(d.get("ranks") or {}).get(n, {}).get(k, {})} for k in {**(old.get(n) or {}), **(d.get("ranks") or {}).get(n, {})}}
+              for n in {**(d.get("ranks") or {}), **old}}
+    for name, by in ranks_.items():
         svc, typ = name.split(" ", 1)
         for song, hours in by.items():
             day = {}

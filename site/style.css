@@ -2147,3 +2147,6 @@ h1 .logo { height: .82em; width: auto; vertical-align: -.02em; margin-right: .1e
 h1 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .side-brand .logo { height: 21px; width: auto; display: block; }
 @media (min-width: 1024px) { h1 .logo { display: none; } h1 .sr { position: static; width: auto; height: auto; clip-path: none; } }  /* PC는 왼쪽 메뉴에 로고가 있어서 제목은 A2O SOUL */
+
+/* KC_PEAK_V1: 고른 차트의 최고 순위 */
+.rt-peak { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--text); }
