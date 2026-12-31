@@ -77,6 +77,13 @@
     }
    ],
    "v": 3
+  },
+  "2026-52": {
+   "rank": null,
+   "sales": 0,
+   "out": true,
+   "cut": 388,
+   "v": 3
   }
  },
  "hanteo": {
@@ -92,7 +99,7 @@
   "total": 216202,
   "post": "https://x.com/koreansales_twt"
  },
- "checked": "2026-12-31T08:11+09:00",
+ "checked": "2026-12-31T14:21+09:00",
  "hanteo_chart": {
   "ranks": {
    "daily": {
