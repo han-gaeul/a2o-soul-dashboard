@@ -2784,6 +2784,13 @@ def build(cfg):
         if not old_ or str(n.get("key", "")).split("|")[0] > str(old_.get("key", "")).split("|")[0]:
             uniq[k] = n
     notices = list(uniq.values())
+    # VOTE_WIN_NOT_VOTE_V1 (12/31): 'N월 생일의 주인공 축하드립니다 + 광고 시안 접수' 글이 접수 기한 때문에 투표로 잡힘 → 구글 폼(시안 접수)은 투표가 아님
+    auto_votes = [v for v in auto_votes if not re.search(r"//(forms\.gle|docs\.google\.com/forms)/", v.get("url") or "")]
+    # 제목 끝의 '투표 OPEN!'·'중간 집계 D-1!'은 떼기 ('마감 임박 … 투표 OPEN!'처럼 앞뒤가 안 맞음). 12/31 18:00 마감 투표는 이미 트윗이 나가서 그대로(제목이 바뀌면 또 나감)
+    for v in auto_votes:
+        if v["end"] > "2026-12-31 18:00":
+            t_ = re.sub(r"[\s,·]*(투표\s*)?(OPEN|오픈|(중간\s*집계\s*)?D-\d+)\s*!*\s*$", "", v["title"], flags=re.I).strip()
+            v["title"] = t_ if len(t_) >= 6 else v["title"]
     # VOTE_SAME_LINK_V1 (12/31): 같은 투표를 'OPEN'·'중간집계 D-1'처럼 제목만 바꿔 다시 알린 글이 투표 두 개로 잡혀 마감 트윗도 두 번 나감
     #   → 투표 링크와 마감 시각이 같으면 하나로 (맨 처음 올라온 글). 앱 첫 화면처럼 투표마다 다르지 않은 링크는 제외
     by_link, solo = {}, []
