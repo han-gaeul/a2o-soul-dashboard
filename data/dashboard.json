@@ -5438,10 +5438,46 @@
    "url": "https://x.com/A2O_SOUL/status/2136431766411858177"
   },
   {
+   "credit": "@a2osoulstation",
+   "date": "2026-12-31",
+   "short": "스밍",
+   "time": "15:00",
+   "title": "A2O SOUL MV 단체 스밍 · 가요대제전 전에 조회수 올리기",
+   "type": "행사",
+   "url": "https://x.com/a2osoulstation/status/2138436462773432633"
+  },
+  {
+   "credit": "@a2osoulstation",
+   "date": "2026-12-31",
+   "short": "총공",
+   "time": "20:20",
+   "title": "가요대제전 본방 전 해시태그 총공",
+   "type": "행사",
+   "url": "https://x.com/a2osoulstation/status/2138436462773432633"
+  },
+  {
    "date": "2026-12-31",
    "time": "20:50",
    "title": "MBC 가요대제전 출연",
    "type": "음방"
+  },
+  {
+   "credit": "@a2osoulstation",
+   "date": "2027-01-01",
+   "short": "총공",
+   "time": "00:00",
+   "title": "서하 생일 해시태그 총공 #NewYearWithSeoha",
+   "type": "행사",
+   "url": "https://x.com/a2osoulstation/status/2138436462773432633"
+  },
+  {
+   "credit": "@a2osoulstation",
+   "date": "2027-01-01",
+   "short": "스밍",
+   "time": "08:00",
+   "title": "서하 생일 스트리밍 파티 (~24:00)",
+   "type": "행사",
+   "url": "https://x.com/a2osoulstation/status/2138436462773432633"
   },
   {
    "anniv": true,
@@ -24609,7 +24645,7 @@
    "kind": "스트리밍 파티",
    "member": "SEOHA",
    "start": "2027-01-01",
-   "title": "서하 19번째 생일 프로젝트 · 글로벌 해시태그 트렌드 (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + 스트리밍 파티 (Spotify·유튜브 MV·유튜브 뮤직·애플 뮤직 · 시간표는 12/31 공지)",
+   "title": "서하 19번째 생일 프로젝트 · 해시태그 트렌드 00:00 시작 (#NewYearWithSeoha · 한국어 해시태그는 12/31 오후 공지) + 스트리밍 파티 08:00~24:00 (스테이션헤드·Spotify·애플 뮤직·유튜브·멜론·지니·벅스·FLO)",
    "url": "https://x.com/a2osoulstation/status/2137866224742941050"
   },
   {
@@ -25758,6 +25794,17 @@
    "th": "A2O SOUL Cheer Up! โฆษณาฉลอง",
    "zh": "A2O SOUL Cheer Up! 庆祝广告"
   },
+  "A2O SOUL MV 단체 스밍 · 가요대제전 전에 조회수 올리기": {
+   "en": "A2O SOUL MV streaming party · Boost views before Gayo Daejejeon",
+   "es": "Streaming grupal de los MV de A2O SOUL · Subir vistas antes del Gayo Daejejeon",
+   "fil": "A2O SOUL MV streaming party · Pataasin ang views bago ang Gayo Daejejeon",
+   "id": "Streaming MV A2O SOUL bareng · Naikkan views sebelum Gayo Daejejeon",
+   "ja": "A2O SOUL MV一斉ストリーミング · 歌謡大祭典の前に再生数アップ",
+   "pt": "Streaming coletivo dos MVs do A2O SOUL · Aumentar views antes do Gayo Daejejeon",
+   "th": "สตรีม MV A2O SOUL พร้อมกัน · เพิ่มยอดวิวก่อน Gayo Daejejeon",
+   "vi": "Cùng stream MV A2O SOUL · Tăng lượt xem trước Gayo Daejejeon",
+   "zh": "A2O SOUL MV集体刷播放 · 歌谣大祭典前冲播放量"
+  },
   "A2O SOUL의 태국인 멤버 알루어 소개": {
    "en": "Introducing ALURE, the Thai member of A2O SOUL",
    "es": "Presenta a ALURE, el miembro tailandés de A2O SOUL",
@@ -26724,6 +26771,17 @@
    "pt": "Movimentos leves e precisos",
    "th": "ท่าเต้นเบาและแม่นยำ",
    "zh": "轻盈精准的舞蹈线条"
+  },
+  "가요대제전 본방 전 해시태그 총공": {
+   "en": "Hashtag trend before the Gayo Daejejeon broadcast",
+   "es": "Tendencia de hashtags antes de la emisión del Gayo Daejejeon",
+   "fil": "Hashtag trend bago ang broadcast ng Gayo Daejejeon",
+   "id": "Tren hashtag sebelum siaran Gayo Daejejeon",
+   "ja": "歌謡大祭典 放送前ハッシュタグ総攻",
+   "pt": "Trend de hashtags antes da transmissão do Gayo Daejejeon",
+   "th": "ดันแฮชแท็กก่อนออกอากาศ Gayo Daejejeon",
+   "vi": "Đẩy hashtag trước giờ phát sóng Gayo Daejejeon",
+   "zh": "歌谣大祭典播出前话题标签冲榜"
   },
   "가이드 탭 앨범을 커버와 함께 보고, 누르면 트랙·버전·링크가 나와요": {
    "en": "Albums in the Guide tab now show covers; tap for tracks, versions and links",
@@ -29753,16 +29811,16 @@
    "th": "ซัพพอร์ต",
    "zh": "应援"
   },
-  "서하 19번째 생일 프로젝트 · 글로벌 해시태그 트렌드 (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + 스트리밍 파티 (Spotify·유튜브 MV·유튜브 뮤직·애플 뮤직 · 시간표는 12/31 공지)": {
-   "en": "SEOHA 19th birthday project · Global hashtag trend (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · YouTube MVs · YouTube Music · Apple Music · schedule announced 12/31)",
-   "es": "Proyecto del 19.º cumpleaños de SEOHA · Tendencia global de hashtags (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · MVs de YouTube · YouTube Music · Apple Music · horario se anuncia el 31/12)",
-   "fil": "SEOHA 19th birthday project · Global hashtag trend (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · YouTube MVs · YouTube Music · Apple Music · iaanunsyo ang schedule sa 12/31)",
-   "id": "Proyek ulang tahun ke-19 SEOHA · Tren hashtag global (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · MV YouTube · YouTube Music · Apple Music · jadwal diumumkan 31/12)",
-   "ja": "SEOHA 19歳誕生日プロジェクト · グローバルハッシュタグトレンド（HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해）+ ストリーミングパーティー（Spotify・YouTube MV・YouTube Music・Apple Music · タイムテーブルは12/31告知）",
-   "pt": "Projeto do 19º aniversário do SEOHA · Trend global de hashtags (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · MVs no YouTube · YouTube Music · Apple Music · horários anunciados em 31/12)",
-   "th": "โปรเจกต์วันเกิดครบ 19 ปีของ SEOHA · เทรนด์แฮชแท็กทั่วโลก (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + สตรีมมิงปาร์ตี้ (Spotify · MV YouTube · YouTube Music · Apple Music · ตารางเวลาประกาศ 31/12)",
-   "vi": "Dự án sinh nhật 19 tuổi của SEOHA · Trend hashtag toàn cầu (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · MV YouTube · YouTube Music · Apple Music · lịch công bố ngày 31/12)",
-   "zh": "SEOHA 19岁生日企划 · 全球话题标签趋势（HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해）+ 打榜派对（Spotify·YouTube MV·YouTube Music·Apple Music · 时间表12/31公布）"
+  "서하 19번째 생일 프로젝트 · 해시태그 트렌드 00:00 시작 (#NewYearWithSeoha · 한국어 해시태그는 12/31 오후 공지) + 스트리밍 파티 08:00~24:00 (스테이션헤드·Spotify·애플 뮤직·유튜브·멜론·지니·벅스·FLO)": {
+   "en": "SEOHA 19th birthday project · Hashtag trend from 00:00 KST (#NewYearWithSeoha · Korean hashtag announced on the afternoon of 12/31) + streaming party 08:00–24:00 KST (Stationhead · Spotify · Apple Music · YouTube · Melon · Genie · Bugs · FLO)",
+   "es": "Proyecto del 19.º cumpleaños de SEOHA · Tendencia de hashtags desde las 00:00 KST (#NewYearWithSeoha · el hashtag coreano se anuncia la tarde del 31/12) + streaming party 08:00–24:00 KST (Stationhead · Spotify · Apple Music · YouTube · Melon · Genie · Bugs · FLO)",
+   "fil": "SEOHA 19th birthday project · Hashtag trend simula 00:00 KST (#NewYearWithSeoha · iaanunsyo ang Korean hashtag sa hapon ng 12/31) + streaming party 08:00–24:00 KST (Stationhead · Spotify · Apple Music · YouTube · Melon · Genie · Bugs · FLO)",
+   "id": "Proyek ulang tahun ke-19 SEOHA · Tren hashtag mulai 00.00 KST (#NewYearWithSeoha · hashtag Korea diumumkan 31/12 siang) + streaming party 08.00–24.00 KST (Stationhead · Spotify · Apple Music · YouTube · Melon · Genie · Bugs · FLO)",
+   "ja": "SEOHA 19歳誕生日プロジェクト · ハッシュタグトレンド 00:00開始（#NewYearWithSeoha · 韓国語ハッシュタグは12/31午後に告知）+ ストリーミングパーティー 08:00〜24:00（Stationhead・Spotify・Apple Music・YouTube・Melon・Genie・Bugs・FLO）",
+   "pt": "Projeto do 19º aniversário do SEOHA · Trend de hashtags a partir das 00h KST (#NewYearWithSeoha · hashtag em coreano anunciada na tarde de 31/12) + streaming party 8h–24h KST (Stationhead · Spotify · Apple Music · YouTube · Melon · Genie · Bugs · FLO)",
+   "th": "โปรเจกต์วันเกิดครบ 19 ปีของ SEOHA · เทรนด์แฮชแท็กเริ่ม 00:00 KST (#NewYearWithSeoha · แฮชแท็กภาษาเกาหลีประกาศช่วงบ่าย 31/12) + สตรีมมิงปาร์ตี้ 08:00–24:00 KST (Stationhead · Spotify · Apple Music · YouTube · Melon · Genie · Bugs · FLO)",
+   "vi": "Dự án sinh nhật 19 tuổi của SEOHA · Trend hashtag từ 00:00 KST (#NewYearWithSeoha · hashtag tiếng Hàn công bố chiều 31/12) + streaming party 08:00–24:00 KST (Stationhead · Spotify · Apple Music · YouTube · Melon · Genie · Bugs · FLO)",
+   "zh": "SEOHA 19岁生日企划 · 话题标签趋势 韩国时间00:00开始（#NewYearWithSeoha · 韩语标签12/31下午公布）+ 打榜派对 08:00~24:00（Stationhead·Spotify·Apple Music·YouTube·Melon·Genie·Bugs·FLO）"
   },
   "서하 생일 거리 포스터 · 자카르타 블록M (12/27부터 떼어질 때까지 · 찾으면 #HappySeohaDay)": {
    "en": "SEOHA birthday street poster · Jakarta Blok M (from 12/27 until removed · show it and #HappySeohaDay)",
@@ -29872,6 +29930,17 @@
    "th": "โฆษณาวันเกิด SEOHA · จอ สถานี Hongik Univ. (20 วินาที · 100 ครั้งต่อวัน)",
    "zh": "SEOHA 生日广告 · 弘大入口站 电子屏（20秒 · 每天100次）"
   },
+  "서하 생일 스트리밍 파티 (~24:00)": {
+   "en": "SEOHA birthday streaming party (~24:00 KST)",
+   "es": "Streaming party por el cumpleaños de SEOHA (~24:00 KST)",
+   "fil": "SEOHA birthday streaming party (~24:00 KST)",
+   "id": "Streaming party ulang tahun SEOHA (~24:00 KST)",
+   "ja": "SEOHA誕生日ストリーミングパーティー (~24:00)",
+   "pt": "Streaming party de aniversário do SEOHA (~24:00 KST)",
+   "th": "สตรีมมิงปาร์ตี้วันเกิด SEOHA (~24:00 KST)",
+   "vi": "Streaming party sinh nhật SEOHA (~24:00 KST)",
+   "zh": "SEOHA生日打榜派对 (~24:00)"
+  },
   "서하 생일 포토 케이크 · 도쿄 긴시초 TIG CAFE (평일 11:00~18:00, 토일·공휴일 10:00~18:00 · 12/31~1/8 휴무 · A2O SOUL 케이크는 1/31까지)": {
    "en": "SEOHA birthday photo cake · TIG CAFE, Kinshicho, Tokyo (weekdays 11:00–18:00, weekends & holidays 10:00–18:00 · closed 12/31–1/8 · A2O SOUL cake until 1/31)",
    "es": "Pastel con foto por el cumpleaños de SEOHA · TIG CAFE, Kinshicho, Tokio (lun-vie 11:00–18:00, fines de semana y festivos 10:00–18:00 · cerrado 31/12–8/1 · pastel de A2O SOUL hasta el 31/1)",
@@ -29891,6 +29960,17 @@
    "pt": "Projeto de Aniversário do SEOHA · Festa de Streaming Global (1/1)",
    "th": "โปรเจกต์วันเกิด SEOHA · ปาร์ตี้สตรีมมิ่งทั่วโลก (1/1)",
    "zh": "SEOHA 生日企划 · 全球流媒体派对 (1/1)"
+  },
+  "서하 생일 해시태그 총공 #NewYearWithSeoha": {
+   "en": "SEOHA birthday hashtag trend #NewYearWithSeoha",
+   "es": "Tendencia de hashtags por el cumpleaños de SEOHA #NewYearWithSeoha",
+   "fil": "SEOHA birthday hashtag trend #NewYearWithSeoha",
+   "id": "Tren hashtag ulang tahun SEOHA #NewYearWithSeoha",
+   "ja": "SEOHA誕生日ハッシュタグ総攻 #NewYearWithSeoha",
+   "pt": "Trend de hashtags do aniversário do SEOHA #NewYearWithSeoha",
+   "th": "ดันแฮชแท็กวันเกิด SEOHA #NewYearWithSeoha",
+   "vi": "Đẩy hashtag sinh nhật SEOHA #NewYearWithSeoha",
+   "zh": "SEOHA生日话题标签冲榜 #NewYearWithSeoha"
   },
   "서하 생일카페 XIX: METONIC (12:00~19:00)": {
    "en": "SEOHA Birthday Cafe XIX: METONIC (12:00~19:00)",
@@ -34634,6 +34714,15 @@
    "pt": "🎂 Votação do Aniversariante de Fevereiro, Contagem Parcial D-1!",
    "th": "🎂 โหวตพระเอกวันเกิดเดือนกุมภาพันธ์ ผลรวมระหว่างทาง D-1!",
    "zh": "🎂 2月生日主角投票，中期统计 D-1！"
+  },
+  "🎂 2월 생일의 주인공, 한성(A2O SOUL) ✨": {
+   "en": "🎂 Birthday star of February, HANSUNG (A2O SOUL) ✨",
+   "es": "🎂 La estrella del cumpleaños de febrero, HANSUNG (A2O SOUL) ✨",
+   "id": "🎂 Bintang ulang tahun bulan Februari, HANSUNG (A2O SOUL) ✨",
+   "ja": "🎂 2月生まれの主役、HANSUNG (A2O SOUL) ✨",
+   "pt": "🎂 A estrela do aniversário de fevereiro, HANSUNG (A2O SOUL) ✨",
+   "th": "🎂 ดาวเด่นวันเกิดเดือนกุมภาพันธ์ HANSUNG (A2O SOUL) ✨",
+   "zh": "🎂 二月生日的主角，HANSUNG (A2O SOUL) ✨"
   },
   "🎂 생카·광고·팬 이벤트 모아 보기": {
    "en": "🎂 Birthday cafés, ads & fan events in one place",
