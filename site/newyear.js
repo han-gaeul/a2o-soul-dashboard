@@ -255,11 +255,13 @@ line(x, t("song"), SONG[r.g], 72, 950, W - 144, 86, YEL); line(x, t("food"), pic
     seen.push(M[m][0]); ls.set("ny27_seen", JSON.stringify(seen));
     cur = { d: today, m, f, s, o: rand(FOOD.length), g: rand(SONG.length), k: 1 + rand(27), p, n: nm }; ls.set("ny27", JSON.stringify(cur));
     ev("act:ny.done"); ev("act:ny.m_" + M[m][0]);
-    show(el("div", { class: "wait", role: "status" }, (() => { const [c, x] = canvas(420, 420); c.className = "shake"; sd = 5; pouch(x, 210, 216, 1.7, POUCH[cur.p]); return c; })(), t("wait"))); setTimeout(result, 1300);
+    show(el("div", { class: "wait", role: "status" }, (() => { const [c, x] = canvas(420, 420); c.className = "shake"; sd = 5; pouch(x, 210, 216, 1.7, POUCH[cur.p]); return c; })(), t("wait"))); const lg = LANG, pre = new Promise((o) => setTimeout(o, 120)).then(() => draw(cur)); setTimeout(() => result(LANG === lg ? pre : null), 1300);  // 흔들리는 동안 미리 그림
   };
-  const result = async () => {
-    at = "result"; const r = cur, m = M[r.m], L0 = LANG, c = await draw(r); if (at !== "result" || LANG !== L0) return; keep = null;
-    const blob = await new Promise((o) => c.toBlob(o, "image/png")), files = [new File([blob], `a2osoul-2027-${m[0]}.png`, { type: "image/png" })];
+  // NY_FAST_V2 (12/31): toBlob은 브라우저가 한가할 때까지 미뤄져서(눈 효과 때문에 계속 바쁨) 카드가 안 나오던 것 → 바로 바꾸는 toDataURL로
+  const toPng = (c) => { const b = atob(c.toDataURL("image/png").split(",")[1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Blob([u], { type: "image/png" }); };
+  const result = async (pre) => {
+    at = "result"; const r = cur, m = M[r.m], L0 = LANG, c = await (pre || draw(r)); if (at !== "result" || LANG !== L0) return; keep = null;
+    const blob = toPng(c), files = [new File([blob], `a2osoul-2027-${m[0]}.png`, { type: "image/png" })];
     const txt = "🧧 " + t("text", { m: mname(m), f: pick(F[r.f]) }), txt2 = t("you"), TAGS = "#A2OSOUL #A2O_SOUL #에이투오소울 #에투소", msg = el("p", { class: "tip msg", role: "status" });
     const link = () => (keep ||= wide(r).then((w) => fetch("https://push.a2osoul-tracker.com/share", { method: "POST", headers: { "Content-Type": "application/json", "X-Device": (ls.get("dev") || "x").replace(/"/g, "") }, body: JSON.stringify({ image: w.toDataURL("image/jpeg", 0.86), title: txt, url: URL_ }) })).then((q) => (q.ok ? q.json() : {})).then((j) => j.url || URL_).catch(() => URL_));
     const save = async () => { ev("act:share.ny"); if (PHONE && navigator.canShare && navigator.canShare({ files })) { try { await navigator.share({ files }); return; } catch (e) { if (e.name === "AbortError") return; } } el("a", { href: URL.createObjectURL(blob), download: files[0].name }).click(); };
