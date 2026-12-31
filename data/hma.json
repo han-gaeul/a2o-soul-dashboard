@@ -1,22 +1,22 @@
 {
  "idx2": 13,
  "round": 2,
- "as_of": "2027-01-01 08:30",
+ "as_of": "2027-01-01 08:40",
  "rank": 5,
- "rate": 4.17,
+ "rate": 4.16,
  "total": 19,
  "rows": [
   {
    "rank": 4,
    "name": "코이키즈",
    "en": "KO1KEYZ",
-   "rate": 7.07
+   "rate": 7.04
   },
   {
    "rank": 5,
    "name": "A2O SOUL",
    "en": "",
-   "rate": 4.17,
+   "rate": 4.16,
    "me": true
   },
   {
