@@ -91,6 +91,7 @@ members:
     nationality: 한국
     birth_year: 2008
     birthday: "01-01"
+    birthday_tags: { 2027: [오직다음세션은서하뜻대로, NewYearWithSeoha] }  # @a2osoulstation 최종 안내 2138545704788210122
     mbti: INFP
     match: { animal: [cat], vibe: [], rest: [] }
     position: 메인보컬
