@@ -2890,6 +2890,24 @@
    "permalink": "https://x.com/A2O_SOUL/status/2138576999417512204",
    "timestamp": "2026-12-31T10:04:24.000Z"
   },
+  "x:2138596025179013429": {
+   "caption": "[#가요대제전]\n잠시 후, 8시 50분 '2026 MBC 가요대제전'에 A2O SOUL이 출연합니다.\n팬 여러분의 많은 시청 부탁드립니다.\n\n#A2O #A2OSOUL\n#2026MBC가요대제전",
+   "excerpt": "[#가요대제전]\n잠시 후, 8시 50분 '2026 MBC 가요대제전'에 A2O SOUL이 출연합니다.\n팬 여러분의 많은 시청 부탁드립니다.\n\n#A2O #A2OSOUL\n#2026MBC가요대제전",
+   "items": [
+    {
+     "confidence": 0.9,
+     "date": "2026-12-31",
+     "end_date": null,
+     "kind": "broadcast",
+     "place": "MBC",
+     "time": "20:50",
+     "title": "2026 MBC 가요대제전 출연",
+     "url": null
+    }
+   ],
+   "permalink": "https://x.com/A2O_SOUL/status/2138596025179013429",
+   "timestamp": "2026-12-31T11:20:00.000Z"
+  },
   "xf:2121586007254708290": {
    "caption": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708290/photo/1",
    "excerpt": "[📸] 261114 @A2O_SOUL \n\n2026.11.14\nMBC Show! Music Core\n\n#A2O #A2OSOUL\n#Dancing_in_the_Dark https://x.com/A2OSOULBASE/status/2121586007254708",
@@ -9060,7 +9078,7 @@
  "x": {
   "A2O_SOUL": {
    "id": "1986498790229262336",
-   "since_id": "2138576999417512204"
+   "since_id": "2138596025179013429"
   }
  },
  "x_fans": {
@@ -9074,12 +9092,12 @@
   }
  },
  "x_gate": {
-  "at": "2026-12-31T20:10+09:00",
-  "slow_at": "2026-12-31T19:51+09:00",
+  "at": "2026-12-31T20:21+09:00",
+  "slow_at": "2026-12-31T20:21+09:00",
   "usage_at": "2026-12-31T19:02+09:00"
  },
  "x_media": {
-  "at": "2026-12-31T19:51+09:00",
+  "at": "2026-12-31T20:21+09:00",
   "auto_media": {},
   "auto_since": "2126521303272489128",
   "candidates": {},
