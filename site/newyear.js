@@ -1,4 +1,4 @@
-// NEWYEAR_V1 (12/31) 🧧 2027 신년운세 (12/31~1/3) — 손그림 부분은 santa.js와 같은 코드. 문구는 [ko,en,ja,zh,es,id,th,pt,fil,vi] 순서
+// NEWYEAR_V1 (12/31) 🌅 2027 신년운세 (12/31~1/3) — 손그림 부분은 santa.js와 같은 코드. 문구는 [ko,en,ja,zh,es,id,th,pt,fil,vi] 순서
 (() => {
   const LS = ["ko","en","ja","zh","es","id","th","pt","fil","vi"];
   const T = {
@@ -22,7 +22,7 @@
     num: ["행운의 숫자","Lucky number","ラッキーナンバー","幸运数字","Número","Angka hoki","เลขนำโชค","Número","Lucky number","Số may mắn"],
     cta: ["내 신년운세 보기","Get your fortune","自分の運勢を見る","来看你的运势","Mira tu fortuna","Lihat ramalanmu","ดูดวงของคุณ","Veja a sua sorte","Tingnan ang sa iyo","Xem vận may của bạn"],
     fan: ["팬이 만든 재미용 운세예요 · 멤버가 실제로 한 말이 아니에요","Fan-made, just for fun · not a real quote from the member","ファンが作ったお遊びの運勢です・メンバー本人の言葉ではありません","粉丝自制趣味运势 · 并非成员本人发言","Hecho por fans, solo por diversión · no es una frase real del miembro","Buatan fans, sekadar seru-seruan · bukan ucapan asli member","แฟนคลับทำเพื่อความสนุก · ไม่ใช่คำพูดจริงของเมมเบอร์","Feito por fã, só por diversão · não é uma fala real do membro","Gawa ng fan, pampasaya lang · hindi totoong sinabi ng member","Fan làm cho vui · không phải lời nói thật của thành viên"],
-    again: ["🧧 다른 복주머니 열기","🧧 Open another pouch","🧧 別の福袋を開ける","🧧 再开一个福袋","🧧 Abrir otra bolsita","🧧 Buka kantong lain","🧧 เปิดถุงอื่น","🧧 Abrir outro saquinho","🧧 Magbukas ng iba pa","🧧 Mở túi khác"],
+    again: ["🌅 다른 복주머니 열기","🌅 Open another pouch","🌅 別の福袋を開ける","🌅 再开一个福袋","🌅 Abrir otra bolsita","🌅 Buka kantong lain","🌅 เปิดถุงอื่น","🌅 Abrir outro saquinho","🌅 Magbukas ng iba pa","🌅 Mở túi khác"],
     seen: ["지금까지 만난 멤버 {k}/{a}명","Members met: {k}/{a}","会ったメンバー {k}/{a}人","已遇见 {k}/{a} 位成员","Miembros conocidos: {k}/{a}","Member yang sudah datang: {k}/{a}","เจอเมมเบอร์แล้ว {k}/{a} คน","Membros conhecidos: {k}/{a}","Mga member na nakilala: {k}/{a}","Đã gặp {k}/{a} thành viên"],
     all: ["멤버 {a}명을 모두 만났어요!","You met all {a} members!","メンバー{a}人全員に会いました！","{a} 位成员全都遇见了！","¡Conociste a los {a} miembros!","Kamu sudah bertemu semua {a} member!","เจอเมมเบอร์ครบ {a} คนแล้ว!","Você conheceu todos os {a} membros!","Nakilala mo na ang lahat ng {a} member!","Bạn đã gặp đủ {a} thành viên!"],
     hold: ["이미지를 길게 눌러도 저장돼요","You can also press and hold the image to save it","画像を長押ししても保存できます","长按图片也可以保存","También puedes mantener pulsada la imagen para guardarla","Tekan lama gambar untuk menyimpan","กดค้างที่รูปเพื่อบันทึกได้","Você também pode segurar a imagem para salvar","Pindutin nang matagal ang larawan para i-save","Nhấn giữ ảnh để lưu"],
@@ -198,7 +198,7 @@
   };
   const sun = (x, cx, cy, r) => { for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; P(x, `M${cx + Math.cos(a) * (r + 16)},${cy + Math.sin(a) * (r + 16)}L${cx + Math.cos(a) * (r + (i % 2 ? 34 : 48))},${cy + Math.sin(a) * (r + (i % 2 ? 34 : 48))}`, { s: ORG, w: 7 }); } P(x, EL(cx, cy, r), { f: "#ffc36b" }); };
   const hills = (x, W, by, h) => { P(x, `M-20,${by}Q${W * 0.18},${by - h} ${W * 0.38},${by - h * 0.35}Q${W * 0.6},${by - h * 1.15} ${W * 0.8},${by - h * 0.3}Q${W * 0.92},${by - h * 0.7} ${W + 20},${by - h * 0.4}L${W + 20},${by + 90}L-20,${by + 90}Z`, { f: "#b9cfae" }); };
-  // 🧧 복주머니 — (cx, cy) 가운데, s 배율
+  // 🌅 복주머니 — (cx, cy) 가운데, s 배율
   const pouch = (x, cx, cy, s, [c, c2] = POUCH[0], rot = 0) => {
     x.save(); x.translate(cx, cy); x.rotate(rot * Math.PI / 180); x.scale(s, s);
     P(x, "M-46,-46C-104,-8 -112,92 -30,100C-10,103 10,103 30,100C112,92 104,-8 46,-46Z", { f: c, w: 6 });
@@ -278,7 +278,7 @@ line(x, t("song"), SONG[r.g], 72, 950, W - 144, 86, YEL); line(x, t("food"), pic
   const result = async (pre) => {
     at = "result"; const r = cur, m = M[r.m], L0 = LANG, c = await (pre || draw(r)); if (at !== "result" || LANG !== L0) return; keep = null;
     const blob = toPng(c), files = [new File([blob], `a2osoul-2027-${m[0]}.png`, { type: "image/png" })];
-    const txt = "🧧 " + t("text", { m: mname(m), f: pick(F[r.f]) }), txt2 = t("you"), TAGS = "#A2OSOUL #A2O_SOUL #에이투오소울 #에투소", msg = el("p", { class: "tip msg", role: "status" });
+    const txt = "🌅 " + t("text", { m: mname(m), f: pick(F[r.f]) }), txt2 = t("you"), TAGS = "#A2OSOUL #A2O_SOUL #에이투오소울 #에투소", msg = el("p", { class: "tip msg", role: "status" });
     const link = () => (keep ||= wide(r).then((w) => fetch("https://push.a2osoul-tracker.com/share", { method: "POST", headers: { "Content-Type": "application/json", "X-Device": (ls.get("dev") || "x").replace(/"/g, "") }, body: JSON.stringify({ image: w.toDataURL("image/jpeg", 0.86), title: txt, url: URL_ }) })).then((q) => (q.ok ? q.json() : {})).then((j) => j.url || URL_).catch(() => URL_));
     const save = async () => { ev("act:share.ny"); if (PHONE && navigator.canShare && navigator.canShare({ files })) { try { await navigator.share({ files }); return; } catch (e) { if (e.name === "AbortError") return; } } el("a", { href: URL.createObjectURL(blob), download: files[0].name }).click(); };
     const tweet = async () => {

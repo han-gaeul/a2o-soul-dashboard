@@ -961,9 +961,9 @@
           { member: "멤버 페이지", ep: "음방 영상", cmp: "직캠 비교", post: "커뮤니티 글", week: "이번 주 카드", win: "1위 축하", ny: "신년운세 카드", ny_x: "신년운세 카드 (X)", ny_link: "신년운세 링크 복사", santa: "산타 카드", santa_x: "산타 카드 (X)", santa_link: "산타 링크 복사", recap_record: "생활기록부 저장", recap_record_x: "생활기록부 (X)", recap_photo: "단체사진 저장", recap_photo_x: "단체사진 (X)", like: "닮은 멤버 결과", pcc: "포카 카드" });
         tbl("dvCheer", "💜", "응원 도구", "캘린더 구독·할 일 체크한 기기 수 (12/12부터 셈)", "act:cheer.",
           { cal_apple: "📅 캘린더 구독 (애플)", cal_google: "📅 캘린더 구독 (구글)", cal_copy: "📅 캘린더 주소 복사", todo: "✅ 할 일 체크", appbar: "📱 앱 받기 누름 (트래커)", appbar_mn: "📱 앱 받기 누름 (문식당)" });
-        // 🧧 신년운세 (NEWYEAR_V1, 12/31~1/3)
+        // 🌅 신년운세 (NEWYEAR_V1, 12/31~1/3)
         const NY = { ":ny.start": "시작", ":ny.done": "운세 받음", ":ny.again": "다른 복주머니 열기", ":ny.lock": "웹에서 잠긴 황금 복주머니 누름", ":ny.gold": "황금 복주머니 엶 (앱)", ":share.ny": "이미지 저장·공유", ":share.ny_x": "X에 올리기", ":share.ny_link": "링크 복사", ":ny.app": "앱 받기 누름" };
-        tbl("nyStep", "🧧", "2027 신년운세", "그 단계를 한 기기 수, 괄호는 그날 들어온 기기 중 비율 (12/31 저녁부터). 공유 링크로 들어온 기기는 '들어온 곳'의 신년운세 공유", "act", NY, Object.keys(NY), true, null, (k) => k in NY);
+        tbl("nyStep", "🌅", "2027 신년운세", "그 단계를 한 기기 수, 괄호는 그날 들어온 기기 중 비율 (12/31 저녁부터). 공유 링크로 들어온 기기는 '들어온 곳'의 신년운세 공유", "act", NY, Object.keys(NY), true, null, (k) => k in NY);
         tbl("nyMem", "👝", "운세를 전해 준 멤버", "복주머니에서 그 멤버가 나온 기기 수", "act:ny.m_", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase() : undefined) }));
         // 🏫 생활기록부 (RECAP_V1, 12/28~1/3)
         const RC = { ":recap.rand": "🎲 랜덤 담임 누름", ":recap.start": "등교하기", ":recap.test": "기말고사 채점", ":recap.done": "생활기록부 받음", ":recap.photo": "단체사진 찍음", ":share.recap_record": "기록부 저장·공유", ":share.recap_record_x": "기록부 X에 올리기", ":share.recap_photo": "단체사진 저장·공유", ":share.recap_photo_x": "단체사진 X에 올리기" };
