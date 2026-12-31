@@ -76,6 +76,15 @@ supports:
     country: CN
   - kind: 광고
     member: ZAI
+    title: "자이 생일 광고 · 서울역 KTX 대합실 111m 대형 전광판 (06:00~24:00 · 20초 하루 100회)"
+    start: 2027-01-06
+    end: 2027-01-06
+    place: 서울 중구 한강대로 405 서울역 대합실 2층
+    host: "@Sunnykivi (ZAI_LightBringer)"
+    url: https://x.com/Sunnykivi/status/2138551867869114875
+    image: https://pbs.twimg.com/media/Ha2pihzbYAE2Gzj.jpg
+  - kind: 광고
+    member: ZAI
     title: "자이 생일 광고 · 명동 메가비전 대형 전광판 (06:00~24:00 · 20초 하루 100회)"
     start: 2027-01-06
     end: 2027-01-06
