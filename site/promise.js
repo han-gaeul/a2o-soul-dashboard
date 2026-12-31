@@ -1,4 +1,4 @@
-// PROMISE_V1 (12/31) 📝 2027 소울 다짐서 (1/4~1/6) — 손그림·글꼴은 newyear.js와 같은 코드. 문구는 [ko,en,ja,zh,es,id,th,pt,fil,vi] 순서
+// PROMISE_V1 (12/31) 📝 2027 소울 다짐서 (1/8~1/10) — 손그림·글꼴은 newyear.js와 같은 코드. 문구는 [ko,en,ja,zh,es,id,th,pt,fil,vi] 순서
 (() => {
   const LS = ["ko","en","ja","zh","es","id","th","pt","fil","vi"];
   const T = {
@@ -8,8 +8,8 @@
     ph: ["닉네임","Nickname","ニックネーム","昵称","Apodo","Nama panggilan","ชื่อเล่น","Apelido","Palayaw","Biệt danh"],
     need: ["닉네임을 써 주세요","Please enter a nickname","ニックネームを入力してください","请填写昵称","Escribe un apodo","Isi nama panggilanmu dulu","กรุณาใส่ชื่อเล่น","Escreva um apelido","Ilagay ang palayaw mo","Hãy nhập biệt danh"],
     start: ["다짐서 쓰러 가기","Write my promise","誓約書を書きに行く","去写决心书","Escribir mi promesa","Tulis janjiku","ไปเขียนคำสัญญา","Escrever minha promessa","Isulat ang promise ko","Viết lời hứa"],
-    until: ["1/4부터 1/6 23:59까지 쓸 수 있어요 (한국 시간)","Open Jan 4 – Jan 6, 23:59 KST","1/4〜1/6 23:59（韓国時間）まで","开放时间：1/4 ~ 1/6 23:59（韩国时间）","Del 4 al 6 de enero, 23:59 KST","4 Jan sampai 6 Jan, 23:59 KST","4 ม.ค. ถึง 6 ม.ค. 23:59 น. (เวลาเกาหลี)","De 4/1 a 6/1, 23:59 KST","Ene 4 hanggang Ene 6, 23:59 KST","Từ 4/1 đến 23:59 ngày 6/1 (giờ Hàn Quốc)"],
-    soon: ["1월 4일 0시에 열려요!","Opens Jan 4, 00:00 KST!","1月4日 0:00（韓国時間）オープン！","1 月 4 日 0 点（韩国时间）开放！","¡Abre el 4 de enero a las 00:00 KST!","Dibuka 4 Jan, 00:00 KST!","เปิด 4 ม.ค. 00:00 น. (เวลาเกาหลี)!","Abre em 4/1, às 00:00 KST!","Magbubukas sa Ene 4, 00:00 KST!","Mở lúc 00:00 ngày 4/1 (giờ Hàn Quốc)!"],
+    until: ["1/8부터 1/10 23:59까지 쓸 수 있어요 (한국 시간)","Open Jan 8 – Jan 10, 23:59 KST","1/8〜1/10 23:59（韓国時間）まで","开放时间：1/8 ~ 1/10 23:59（韩国时间）","Del 8 al 10 de enero, 23:59 KST","8 Jan sampai 10 Jan, 23:59 KST","8 ม.ค. ถึง 10 ม.ค. 23:59 น. (เวลาเกาหลี)","De 8/1 a 10/1, 23:59 KST","Ene 8 hanggang Ene 10, 23:59 KST","Từ 8/1 đến 23:59 ngày 10/1 (giờ Hàn Quốc)"],
+    soon: ["1월 8일 0시에 열려요!","Opens Jan 8, 00:00 KST!","1月8日 0:00（韓国時間）オープン！","1 月 8 日 0 点（韩国时间）开放！","¡Abre el 8 de enero a las 00:00 KST!","Dibuka 8 Jan, 00:00 KST!","เปิด 8 ม.ค. 00:00 น. (เวลาเกาหลี)!","Abre em 8/1, às 00:00 KST!","Magbubukas sa Ene 8, 00:00 KST!","Mở lúc 00:00 ngày 8/1 (giờ Hàn Quốc)!"],
     end: ["2027 소울 다짐서가 끝났어요","The 2027 SOUL Promise is closed","2027 SOUL 誓約書は終了しました","2027 SOUL 决心书已结束","La Promesa SOUL 2027 ha terminado","Janji SOUL 2027 sudah berakhir","คำสัญญา SOUL 2027 ปิดแล้ว","A Promessa SOUL 2027 terminou","Tapos na ang 2027 SOUL Promise","Lời hứa SOUL 2027 đã kết thúc"],
     endsub: ["함께해 주셔서 고마워요. 올해 다짐 꼭 지키기!","Thanks for joining. Keep your promises this year!","ご参加ありがとうございました。今年の誓い、守ってね！","谢谢参与，今年的决心一定要做到哦！","Gracias por participar. ¡Cumple tus promesas!","Terima kasih sudah ikut. Tepati janjimu ya!","ขอบคุณที่ร่วมสนุก ปีนี้อย่าลืมทำตามสัญญานะ!","Obrigado por participar. Cumpra suas promessas!","Salamat sa pagsali. Tuparin ang promise mo!","Cảm ơn bạn đã tham gia. Nhớ giữ lời hứa nhé!"],
     q0: ["누구 앞에서 다짐할까요?","Who will be your witness?","誰の前で誓いますか？","要在谁面前立下决心？","¿Quién será tu testigo?","Siapa saksimu?","จะให้ใครเป็นพยาน?","Quem será sua testemunha?","Sino ang magiging witness mo?","Ai sẽ là nhân chứng của bạn?"],
@@ -69,7 +69,7 @@
   const mname = (m) => (LANG === "ko" ? `${m[1]} ${m[2]}` : m[1]);
   const TEST = !/a2osoul-tracker\.com$/.test(location.hostname) && new URLSearchParams(location.search).get("d");  // 미리보기에서 날짜 바꿔 보기
   const today = TEST || new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
-  const OPEN = () => today <= "2027-01-06", SOON = () => today < "2027-01-04";
+  const OPEN = () => today <= "2027-01-10", SOON = () => today < "2027-01-08";
   const C = window.Capacitor, NATIVE = !!(C && C.isNativePlatform && C.isNativePlatform()), UA = navigator.userAgent;
   const PHONE = /Android|iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 

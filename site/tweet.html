@@ -964,9 +964,9 @@
           { member: "멤버 페이지", ep: "음방 영상", cmp: "직캠 비교", post: "커뮤니티 글", week: "이번 주 카드", win: "1위 축하", pr: "다짐서 카드", pr_x: "다짐서 카드 (X)", pr_link: "다짐서 링크 복사", ny: "신년운세 카드", ny_x: "신년운세 카드 (X)", ny_link: "신년운세 링크 복사", santa: "산타 카드", santa_x: "산타 카드 (X)", santa_link: "산타 링크 복사", recap_record: "생활기록부 저장", recap_record_x: "생활기록부 (X)", recap_photo: "단체사진 저장", recap_photo_x: "단체사진 (X)", like: "닮은 멤버 결과", pcc: "포카 카드" });
         tbl("dvCheer", "💜", "응원 도구", "캘린더 구독·할 일 체크한 기기 수 (12/12부터 셈)", "act:cheer.",
           { cal_apple: "📅 캘린더 구독 (애플)", cal_google: "📅 캘린더 구독 (구글)", cal_copy: "📅 캘린더 주소 복사", todo: "✅ 할 일 체크", appbar: "📱 앱 받기 누름 (트래커)", appbar_mn: "📱 앱 받기 누름 (문식당)" });
-        // 📝 다짐서 (PROMISE_V1, 1/4~1/6)
+        // 📝 다짐서 (PROMISE_V1, 1/8~1/10)
         const PRS = { ":pr.start": "시작", ":pr.done": "다짐서 완성", ":share.pr": "이미지 저장·공유", ":share.pr_x": "X에 올리기", ":share.pr_link": "링크 복사", ":pr.app": "앱 받기 누름" };
-        tbl("prStep", "📝", "2027 소울 다짐서", "그 단계를 한 기기 수, 괄호는 그날 들어온 기기 중 비율 (1/4부터). 공유 링크로 들어온 기기는 '들어온 곳'의 다짐서 공유", "act", PRS, Object.keys(PRS), true, null, (k) => k in PRS);
+        tbl("prStep", "📝", "2027 소울 다짐서", "그 단계를 한 기기 수, 괄호는 그날 들어온 기기 중 비율 (1/8부터). 공유 링크로 들어온 기기는 '들어온 곳'의 다짐서 공유", "act", PRS, Object.keys(PRS), true, null, (k) => k in PRS);
         tbl("prMem", "🤝", "다짐서 증인 멤버", "다짐서 증인으로 그 멤버를 고른 기기 수", "act:pr.m_", new Proxy({}, { get: (_, k) => (typeof k === "string" ? k.toUpperCase() : undefined) }));
         tbl("prVow", "✅", "많이 고른 다짐", "그 다짐을 고른 기기 수", "act:pr.v_", { "0": "직캠 하루 하나", "1": "스밍 꾸준히", "2": "투표 빼먹지 않기", "3": "응원법 외우기", "4": "사녹 가기", "5": "팬싸 응모", "6": "포카 충동구매 참기", "7": "최애에게 편지", "8": "덕질 친구 만들기", "9": "밥 잘 챙겨 먹기", "10": "아프지 말고 오래 덕질", x: "직접 씀 (내용은 안 받음)" });
         // 🌅 신년운세 (NEWYEAR_V1, 12/31~1/3)
