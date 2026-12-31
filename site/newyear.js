@@ -34,6 +34,9 @@
     text: ["나의 2027 신년운세: {f}! {m} 복주머니에서 나왔어요","My 2027 fortune from {m}: {f}!","{m}がくれた2027年の運勢：{f}！","{m} 送来的 2027 运势：{f}！","Mi fortuna 2027 con {m}: ¡{f}!","Ramalan 2027-ku dari {m}: {f}!","ดวงปี 2027 ของฉันจาก {m}: {f}!","Minha sorte 2027 com {m}: {f}!","Ang 2027 fortune ko mula kay {m}: {f}!","Vận may 2027 của tôi từ {m}: {f}!"],
     you: ["다들 누구 나왔어?","Who did you get?","あなたは誰だった？","你抽到了谁？","¿Quién te tocó a ti?","Kamu dapat siapa?","แล้วคุณได้ใคร?","E você, quem tirou?","Ikaw, sino ang nakuha mo?","Còn bạn, bạn gặp ai?"],
     app: ["음방 시작과 투표 마감을 알림으로 받아 보세요","Get alerts for music shows and vote deadlines","音楽番組の開始と投票締切を通知でお知らせ","打歌节目开始、投票截止都会提醒你","Avisos de programas musicales y cierres de votación","Notifikasi acara musik dan batas voting","แจ้งเตือนรายการเพลงและเวลาปิดโหวต","Avisos de programas musicais e fim das votações","Alerto para sa music shows at deadline ng boto","Nhận thông báo chương trình âm nhạc và hạn bình chọn"],
+    gold: ["황금 복주머니 · 앱 전용","Golden pouch · app only","金の福袋・アプリ限定","金色福袋 · App 专属","Bolsita dorada · solo en la app","Kantong emas · khusus aplikasi","ถุงทอง · เฉพาะในแอป","Saquinho dourado · só no app","Golden pouch · sa app lang","Túi vàng · chỉ có trong app"],
+    goldin: ["황금 복주머니","Golden pouch","金の福袋","金色福袋","Bolsita dorada","Kantong emas","ถุงทอง","Saquinho dourado","Golden pouch","Túi vàng"],
+    lock: ["황금 복주머니는 ON:SOUL 앱에서 열려요. 별이 가득한 황금 카드가 나와요! 앱이 있으면 앱 첫 화면에서 신년운세를 눌러 주세요.","The golden pouch opens in the ON:SOUL app and gives a gold card full of stars! Already have the app? Tap New Year Fortune on its home screen.","金の福袋はON:SOULアプリで開きます。星いっぱいの金のカードが出ます！アプリをお持ちの方は、アプリのホームから新年運勢をタップしてください。","金色福袋要在 ON:SOUL App 里打开，会出现满是星星的金色卡片！已安装的话，请在 App 首页点击新年运势。","La bolsita dorada se abre en la app ON:SOUL y trae una tarjeta dorada llena de estrellas. ¿Ya tienes la app? Toca Fortuna 2027 en su inicio.","Kantong emas dibuka di aplikasi ON:SOUL dan berisi kartu emas penuh bintang! Sudah punya aplikasinya? Ketuk Ramalan Tahun Baru di beranda.","ถุงทองเปิดได้ในแอป ON:SOUL จะได้การ์ดทองที่เต็มไปด้วยดาว! มีแอปแล้วให้แตะดวงปีใหม่ที่หน้าแรกของแอป","O saquinho dourado abre no app ON:SOUL e traz um cartão dourado cheio de estrelas! Já tem o app? Toque em Sorte de Ano Novo na tela inicial.","Sa ON:SOUL app nagbubukas ang golden pouch, may gold card na puno ng stars! May app ka na? I-tap ang New Year Fortune sa home nito.","Túi vàng mở trong app ON:SOUL và có thiệp vàng đầy sao! Đã có app? Chạm vào Vận may năm mới ở trang chủ của app."],
     get: ["앱 받기","Get app","入手","获取","Obtener","Dapatkan","รับแอป","Baixar","Kunin","Tải app"],
     home: ["ON:SOUL 둘러보기","Visit ON:SOUL","ON:SOULを見る","逛逛 ON:SOUL","Ver ON:SOUL","Kunjungi ON:SOUL","ไปที่ ON:SOUL","Ver o ON:SOUL","Bisitahin ang ON:SOUL","Ghé ON:SOUL"],
     foot: ["팬이 만든 재미용 놀이예요","Just for fun, made by a fan","ファンが作ったお遊びです","粉丝制作的小游戏","Un juego hecho por fans","Hanya untuk seru-seruan, buatan fans","เกมสนุก ๆ จากแฟนคลับ","Brincadeira feita por fã","Pampasaya lang na gawa ng fan","Trò vui do fan làm"]
@@ -74,6 +77,7 @@
   const today = TEST || new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
   const OPEN = () => today <= "2027-01-03", BDAY = today === "2027-01-01";
   const C = window.Capacitor, NATIVE = !!(C && C.isNativePlatform && C.isNativePlatform()), UA = navigator.userAgent;
+  const INAPP = (NATIVE && !/MoonSikdang/.test(UA)) || (!/a2osoul-tracker\.com$/.test(location.hostname) && new URLSearchParams(location.search).get("app") === "1");  // ON:SOUL 앱 안 (뒤는 미리보기용)
   const PHONE = /Android|iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 
   // ---- 방문·이벤트 세기: 본 사이트와 같은 방식 (기기마다 하루 한 번, 이름은 보내지 않음)
@@ -185,10 +189,10 @@
   };
   const pill = (x, str, a, b, w, h, size, f = YEL, col = INK) => { P(x, RR(a, b, w, h, h / 2 - 2), { f, w: 5, j: 1.5, tex: 0.7 }); x.fillStyle = col; x.textAlign = "center"; x.textBaseline = "middle"; ink(x, fit(x, str, w - 44, size), a + w / 2, b + h / 2 + 2); x.textBaseline = "alphabetic"; };
   const text = (x, s, a, y, w, size, col = INK, al = "center", halo = "#fff") => { x.textAlign = al; const o = fit(x, s, w, size); if (halo) { x.lineJoin = "round"; x.strokeStyle = halo; x.lineWidth = Math.max(7, size * 0.17); x.strokeText(o, a, y); } x.fillStyle = col; ink(x, o, a, y); return x.measureText(o).width; };
-  const GOLD = "#f3b94a", ORG = "#f6a868", MOONY = "#8a6f66", POUCH = [["#e8646b", "#f9d777"], ["#8f7fd6", "#fbe6e6"], ["#5fae8c", "#f9d777"]];
+  const GOLD = "#f3b94a", ORG = "#f6a868", MOONY = "#8a6f66", POUCH = [["#e8646b", "#f9d777"], ["#8f7fd6", "#fbe6e6"], ["#5fae8c", "#f9d777"], ["#f2b431", "#fff6d8"]], GOLD_P = 3;  // 3 = 황금 복주머니 (GOLD_V1 12/31): ON:SOUL 앱에서만
   // 🌅 첫 해돋이 배경
-  const dawn = (x, W, H, seed) => {
-    sd = seed * 97 + 13; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#cfc6f5"); g.addColorStop(0.5, "#f3d9e6"); g.addColorStop(1, "#ffe3c2"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const dawn = (x, W, H, seed, gold) => {
+    sd = seed * 97 + 13; const g = x.createLinearGradient(0, 0, 0, H); (gold ? ["#ffe08a", "#fff1c4", "#fbc65a"] : ["#cfc6f5", "#f3d9e6", "#ffe3c2"]).forEach((q, i) => g.addColorStop(i / 2, q)); x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.lineWidth = 3; for (let i = 0; i < W * H / 900; i++) { const a = rnd() * W, b = rnd() * H, q = 10 + rnd() * 26; x.strokeStyle = `rgba(255,255,255,${0.05 + rnd() * 0.13})`; x.beginPath(); x.moveTo(a, b); x.lineTo(a + q, b - q * 0.55); x.stroke(); }
     for (let i = 0; i < 26; i++) P(x, STAR(rnd() * W, rnd() * H * 0.3, 4 + rnd() * 6), { f: "#fff", s: null, tex: 0 });
   };
@@ -209,10 +213,11 @@
     x.fillStyle = INK; x.textAlign = "right"; ink(x, fit(x, v, w - lw - 122, 42), a + w - 26, b + h / 2 + 2); x.textBaseline = "alphabetic";
   };
   const draw = async (r) => {
-    const W = 1080, H = 1350, [c, x] = canvas(W, H), m = M[r.m], im = await load(`img/santa/${m[0]}.webp`), who = t("of", { n: r.n }), f = pick(F[r.f]), hb = r.d === "2027-01-01" && m[0] === "seoha";
-    await fonts(who + f + mname(m) + LUCK.map(pick).join("") + pick(FOOD[r.o]) + ["food", "song", "num", "cta", "fan", "hbd"].map((k) => t(k)).join("") + "0123456789 HAPPY NEW YEAR A2O SOUL a2osoul-tracker.com");
-    dawn(x, W, H, r.m * 31 + r.f + 11); sun(x, W - 116, 116, 52); hills(x, W, H - 60, 120);
-    text(x, "A2O SOUL · HAPPY NEW YEAR 2027", W / 2 - 40, 68, W - 330, 26, "#d1524d"); text(x, who, W / 2 - 40, 142, W - 330, 58);
+    const W = 1080, H = 1350, [c, x] = canvas(W, H), m = M[r.m], im = await load(`img/santa/${m[0]}.webp`), who = t("of", { n: r.n }), f = pick(F[r.f]), hb = r.d === "2027-01-01" && m[0] === "seoha", gd = r.p === GOLD_P;
+    await fonts(who + f + mname(m) + LUCK.map(pick).join("") + pick(FOOD[r.o]) + ["food", "song", "num", "cta", "fan", "hbd"].map((k) => t(k)).join("") + "✦GOLDEN 0123456789 HAPPY NEW YEAR A2O SOUL a2osoul-tracker.com");
+    dawn(x, W, H, r.m * 31 + r.f + 11, gd); sun(x, W - 116, 116, 52); hills(x, W, H - 60, 120);
+    text(x, gd ? "✦ GOLDEN FORTUNE 2027 ✦" : "A2O SOUL · HAPPY NEW YEAR 2027", W / 2 - 40, gd ? 80 : 68, W - 330, gd ? 32 : 26, gd ? "#a8620a" : "#d1524d"); text(x, who, W / 2 - 40, gd ? 150 : 142, W - 330, 58);
+    if (gd) { P(x, RR(18, 18, W - 36, H - 36, 40), { s: "#d9921a", w: 12, j: 2 }); P(x, RR(34, 34, W - 68, H - 68, 32), { s: "#fff6d8", w: 5, j: 1.6 }); P(x, RR(46, 188, 492, 642, 38), { f: "#f2b431", s: "#b97a12", w: 5 }); }
     photo(x, im, 72, 214, 440, 590); if (hb) { pill(x, t("hbd"), 90, 726, 340, 60, 26, PINK); cake(x, 464, 262, 0.92); }
     pouch(x, 526, 730, 0.8, POUCH[r.p], 8);
     P(x, RR(556, 214, 452, 184, 30), { f: "#fff", w: 5, tex: 0.2 }); let fs = 46 * K, L; do { x.font = `${WT} ${fs}px ${FF}`; L = wrap(x, f, 396); } while ((L.length > 2 || L.some((q) => x.measureText(q).width > 398)) && (fs -= 1) > 24);
@@ -220,11 +225,11 @@
     LUCK.forEach((k, i) => { const y = 462 + i * 70; x.textAlign = "left"; x.fillStyle = INK; x.textBaseline = "middle"; ink(x, fit(x, pick(k), 178, 40), 622, y); x.textBaseline = "alphabetic"; stars(x, r.s[i], 826, y - 3, 18); });
     text(x, mname(m), 292, 908, 440, 78); pill(x, `${t("num")} ${r.k}`, 622, 836, 386, 76, 38, YEL);
 line(x, t("song"), SONG[r.g], 72, 950, W - 144, 86, YEL); line(x, t("food"), pick(FOOD[r.o]), 72, 1052, W - 144, 86, ORG);
-    pill(x, `${t("cta")}  a2osoul-tracker.com`, 72, 1166, W - 144, 72, 34, LAV, "#fff"); text(x, t("fan"), W / 2, 1326, W - 120, 22, "#5b4640", "center", null);
+    pill(x, `${t("cta")}  a2osoul-tracker.com`, 72, 1166, W - 144, 72, 34, LAV, "#fff"); text(x, t("fan"), W / 2, gd ? 1296 : 1326, W - 150, 22, "#5b4640", "center", null);
     return c;
   };
   const wide = async (r) => {  // 링크 미리보기 (이름 안 넣음)
-    const W = 1200, H = 630, [c, x] = canvas(W, H), m = M[r.m], f = pick(F[r.f]); dawn(x, W, H, r.m * 31 + r.f + 11); sun(x, W - 110, 106, 46); hills(x, W, H - 30, 70); photo(x, await load(`img/santa/${m[0]}.webp`), 84, 92, 360, 440); pouch(x, 468, 500, 0.7, POUCH[r.p], 8);
+    const W = 1200, H = 630, [c, x] = canvas(W, H), m = M[r.m], f = pick(F[r.f]); dawn(x, W, H, r.m * 31 + r.f + 11, r.p === GOLD_P); sun(x, W - 110, 106, 46); hills(x, W, H - 30, 70); photo(x, await load(`img/santa/${m[0]}.webp`), 84, 92, 360, 440); pouch(x, 468, 500, 0.7, POUCH[r.p], 8);
     text(x, t("my"), 540, 96, 470, 40, "#d1524d", "left"); text(x, mname(m), 538, 172, 470, 72, INK, "left"); pill(x, f, 536, 202, 590, 84, 40, "#fff", "#c2453f"); LUCK.slice(0, 3).forEach((k, i) => { const y = 336 + i * 56; x.textAlign = "left"; x.fillStyle = INK; x.textBaseline = "middle"; ink(x, fit(x, pick(k), 200, 36), 548, y); x.textBaseline = "alphabetic"; stars(x, r.s[i], 790, y - 3, 18); });
     pill(x, t("cta"), 548, 494, 420, 64, 33, LAV, "#fff"); text(x, "a2osoul-tracker.com · " + t("fan"), W / 2, 614, W - 120, 21, "#5b4640", "center", null); return c;
   };
@@ -244,14 +249,25 @@ line(x, t("song"), SONG[r.g], 72, 950, W - 144, 86, YEL); line(x, t("food"), pic
     show(hero("hero"), el("h1", {}, t("title")), el("p", { class: "sub" }, t("sub")), BDAY ? el("p", { class: "bday" }, t("bday")) : null, f, el("p", { class: "foot" }, t("until")), el("p", { class: "foot", style: "margin-top:4px" }, t("foot")));
   };
   const closed = () => { at = "closed"; show(hero("hero"), el("h1", {}, t("end")), el("p", { class: "sub" }, t("endsub")), el("a", { class: "btn pri", href: "./" }, t("home"))); };
+  // GOLD_V1 (12/31): 앱에서는 열리고, 웹에서는 잠겨 있다가 누르면 앱 안내
+  const goldBox = () => {
+    if (!INAPP && /android/i.test(UA) && LANG === "zh") return null;  // 중국 안드로이드는 앱을 받을 수 없음
+    const [c, x] = canvas(480, 480), box = el("div", { class: "gold" }); c.setAttribute("aria-hidden", "true"); sd = 77;
+    for (const [a, b, q] of [[52, 120, 22], [430, 96, 26], [36, 330, 16], [446, 330, 18]]) P(x, STAR(a, b, q), { f: "#ffd95e", w: 4 });
+    pouch(x, 240, 236, 2.05, POUCH[GOLD_P]);
+    if (!INAPP) { P(x, "M330,372V340A34,34 0 0,1 398,340V372", { w: 13 }); P(x, RR(312, 368, 104, 82, 16), { f: "#fff", w: 7, tex: 0 }); P(x, EL(364, 404, 9), { f: INK, w: 3, tex: 0 }); P(x, "M364,408V426", { w: 7 }); }
+    const info = el("div", { class: "lock", role: "status" });
+    box.append(el("button", { type: "button", onclick: () => { if (INAPP) return open(GOLD_P); ev("act:ny.lock"); info.replaceChildren(el("p", {}, t("lock")), el("a", { class: "btn pri", href: "app", onclick: () => ev("act:ny.app") }, t("get"))); info.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, c, el("span", {}, t(INAPP ? "goldin" : "gold"))), info);
+    return box;
+  };
   const choose = () => {
-    at = "pick"; show(el("h2", { class: "q", style: "text-align:center;margin-top:26px" }, t("q0")), el("div", { class: "pouches" }, ...POUCH.map((_, p) => { const [c, x] = canvas(480, 480); c.setAttribute("aria-hidden", "true"); sd = 50 + p; pouch(x, 240, 236, 2.05, POUCH[p]); return el("button", { type: "button", "aria-label": `${p + 1}`, onclick: () => open(p) }, c); })));
+    at = "pick"; show(el("h2", { class: "q", style: "text-align:center;margin-top:26px" }, t("q0")), el("div", { class: "pouches" }, ...POUCH.slice(0, 3).map((_, p) => { const [c, x] = canvas(480, 480); c.setAttribute("aria-hidden", "true"); sd = 50 + p; pouch(x, 240, 236, 2.05, POUCH[p]); return el("button", { type: "button", "aria-label": `${p + 1}`, onclick: () => open(p) }, c); })), goldBox());
   };
   let seen = []; try { seen = JSON.parse(ls.get("ny27_seen") || "[]"); } catch (_) { seen = []; } if (!Array.isArray(seen)) seen = [];
   const open = (p) => {
     at = "wait"; if (seen.length >= M.length) seen = []; const left = M.map((_, i) => i).filter((i) => !seen.includes(M[i][0]) && !(cur && cur.m === i)); const m = left.length ? left[rand(left.length)] : rand(M.length);
     let f = rand(F.length); while (cur && f === cur.f) f = rand(F.length);
-    const s = LUCK.map(() => [2, 3, 3, 4, 4, 4, 5, 5][rand(8)]); s[rand(5)] = 5;  // 별 다섯 개는 꼭 하나
+    const s = LUCK.map(() => [2, 3, 3, 4, 4, 4, 5, 5][rand(8)]); if (p === GOLD_P) { s.forEach((_, i) => { s[i] = 5; }); s[rand(5)] = 4; ev("act:ny.gold"); } s[rand(5)] = 5;  // 별 다섯 개는 꼭 하나
     seen.push(M[m][0]); ls.set("ny27_seen", JSON.stringify(seen));
     cur = { d: today, m, f, s, o: rand(FOOD.length), g: rand(SONG.length), k: 1 + rand(27), p, n: nm }; ls.set("ny27", JSON.stringify(cur));
     ev("act:ny.done"); ev("act:ny.m_" + M[m][0]);
