@@ -579,6 +579,10 @@
     [
      "2026-12-30",
      79
+    ],
+    [
+     "2026-12-31",
+     88
     ]
    ],
    "service": "멜론",
@@ -24565,6 +24569,18 @@
    "url": "https://x.com/GAKU_Bar0904/status/2137886153768677565"
   },
   {
+   "end": "2027-01-01",
+   "host": "@a2osoulstation · A2O SOUL HQ",
+   "images": [
+    "https://pbs.twimg.com/media/Hasyz3UaEAEssNe.jpg"
+   ],
+   "kind": "스트리밍 파티",
+   "member": "SEOHA",
+   "start": "2027-01-01",
+   "title": "서하 19번째 생일 프로젝트 · 글로벌 해시태그 트렌드 (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + 스트리밍 파티 (Spotify·유튜브 MV·유튜브 뮤직·애플 뮤직 · 시간표는 12/31 공지)",
+   "url": "https://x.com/a2osoulstation/status/2137866224742941050"
+  },
+  {
    "country": "CN",
    "end": "2027-01-07",
    "host": "@Sunnykivi (ZAI_LightBringer)",
@@ -24678,18 +24694,6 @@
    "start": "2027-01-01",
    "title": "서하 생일카페 · 베이징 苟市coffee (11:30–17:00)",
    "url": "https://x.com/seohaScone_/status/2137861183688544491"
-  },
-  {
-   "end": "2027-01-01",
-   "host": "@a2osoulstation",
-   "images": [
-    "https://pbs.twimg.com/media/Hasyz3UaEAEssNe.jpg"
-   ],
-   "kind": "스트리밍 파티",
-   "member": "SEOHA",
-   "start": "2027-01-01",
-   "title": "서하 생일 프로젝트 · 글로벌 스트리밍 파티 (1/1)",
-   "url": "https://x.com/a2osoulstation/status/2137866224742941050"
   },
   {
    "end": "2027-01-01",
@@ -25365,6 +25369,17 @@
    "pt": "Prêmio do 1º: Art Canvas do Times Square Yeongdeungpo · 1º no ranking parcial de 22/11 13h",
    "th": "รางวัลอันดับ 1 อาร์ตแคนวาส ไทม์สแควร์ ยองดึงโพ · อันดับ 1 ในอันดับระหว่างทาง 22/11 13:00",
    "zh": "第1名奖励 永登浦时代广场艺术画布 · 11/22 13点中间排名第1"
+  },
+  "1위 보상 2027년 2월 강남 카페 LED 광고": {
+   "en": "1st-place reward: LED screen ad at a Gangnam cafe (February 2027)",
+   "es": "Premio al 1.er puesto: anuncio en pantalla LED en un café de Gangnam (febrero de 2027)",
+   "fil": "Premyo sa 1st place: LED screen ad sa isang café sa Gangnam (Pebrero 2027)",
+   "id": "Hadiah juara 1: iklan layar LED di kafe Gangnam (Februari 2027)",
+   "ja": "1位特典 2027年2月 江南カフェLED広告",
+   "pt": "Prêmio de 1º lugar: anúncio em tela LED em um café de Gangnam (fevereiro de 2027)",
+   "th": "รางวัลอันดับ 1: โฆษณาจอ LED ในคาเฟ่ย่านคังนัม (กุมภาพันธ์ 2027)",
+   "vi": "Phần thưởng hạng 1: quảng cáo màn hình LED tại quán cà phê ở Gangnam (tháng 2/2027)",
+   "zh": "第一名奖励 2027年2月 江南咖啡厅 LED 广告"
   },
   "1위 보상 K탑스타 앱 메인 배너 광고": {
    "en": "1st-place reward: main banner ad in the KTOPSTAR app",
@@ -29677,6 +29692,17 @@
    "th": "สถานีฮับจอง รถไฟใต้ดินโซล",
    "zh": "首尔地铁合井站"
   },
+  "서울 카페 프로모션 Shining Star 투표 (한성 후보)": {
+   "en": "Seoul Cafe Promotion: Shining Star vote (HANSUNG nominated)",
+   "es": "Votación Seoul Cafe Promotion: Shining Star (HANSUNG nominado)",
+   "fil": "Seoul Cafe Promotion: Shining Star vote (nominado si HANSUNG)",
+   "id": "Voting Seoul Cafe Promotion: Shining Star (HANSUNG nominasi)",
+   "ja": "ソウルカフェプロモーション Shining Star 投票（HANSUNGノミネート）",
+   "pt": "Votação Seoul Cafe Promotion: Shining Star (HANSUNG indicado)",
+   "th": "โหวต Seoul Cafe Promotion: Shining Star (HANSUNG เข้าชิง)",
+   "vi": "Bình chọn Seoul Cafe Promotion: Shining Star (đề cử HANSUNG)",
+   "zh": "首尔咖啡厅推广 Shining Star 投票（HANSUNG 候选）"
+  },
   "서울 홍대": {
    "en": "Hongdae, Seoul",
    "es": "Hongdae, Seúl",
@@ -29694,6 +29720,17 @@
    "pt": "Apoio",
    "th": "ซัพพอร์ต",
    "zh": "应援"
+  },
+  "서하 19번째 생일 프로젝트 · 글로벌 해시태그 트렌드 (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + 스트리밍 파티 (Spotify·유튜브 MV·유튜브 뮤직·애플 뮤직 · 시간표는 12/31 공지)": {
+   "en": "SEOHA 19th birthday project · Global hashtag trend (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · YouTube MVs · YouTube Music · Apple Music · schedule announced 12/31)",
+   "es": "Proyecto del 19.º cumpleaños de SEOHA · Tendencia global de hashtags (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · MVs de YouTube · YouTube Music · Apple Music · horario se anuncia el 31/12)",
+   "fil": "SEOHA 19th birthday project · Global hashtag trend (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · YouTube MVs · YouTube Music · Apple Music · iaanunsyo ang schedule sa 12/31)",
+   "id": "Proyek ulang tahun ke-19 SEOHA · Tren hashtag global (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · MV YouTube · YouTube Music · Apple Music · jadwal diumumkan 31/12)",
+   "ja": "SEOHA 19歳誕生日プロジェクト · グローバルハッシュタグトレンド（HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해）+ ストリーミングパーティー（Spotify・YouTube MV・YouTube Music・Apple Music · タイムテーブルは12/31告知）",
+   "pt": "Projeto do 19º aniversário do SEOHA · Trend global de hashtags (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · MVs no YouTube · YouTube Music · Apple Music · horários anunciados em 31/12)",
+   "th": "โปรเจกต์วันเกิดครบ 19 ปีของ SEOHA · เทรนด์แฮชแท็กทั่วโลก (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + สตรีมมิงปาร์ตี้ (Spotify · MV YouTube · YouTube Music · Apple Music · ตารางเวลาประกาศ 31/12)",
+   "vi": "Dự án sinh nhật 19 tuổi của SEOHA · Trend hashtag toàn cầu (HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해) + streaming party (Spotify · MV YouTube · YouTube Music · Apple Music · lịch công bố ngày 31/12)",
+   "zh": "SEOHA 19岁生日企划 · 全球话题标签趋势（HAPPY SEOHA DAY #NewYearWithSeoha #서하야생일축하해）+ 打榜派对（Spotify·YouTube MV·YouTube Music·Apple Music · 时间表12/31公布）"
   },
   "서하 생일 거리 포스터 · 자카르타 블록M (12/27부터 떼어질 때까지 · 찾으면 #HappySeohaDay)": {
    "en": "SEOHA birthday street poster · Jakarta Blok M (from 12/27 until removed · show it and #HappySeohaDay)",
@@ -42890,6 +42927,15 @@
    "start": "2026-12-24 12:30",
    "title": "2월 생일카페 투표 (한성 후보)",
    "url": "https://kookylinkpage.kooky.io/campaign/142"
+  },
+  {
+   "app": "쿠키(KOOKY)",
+   "end": "2027-01-05 11:00",
+   "note": "1위 보상 2027년 2월 강남 카페 LED 광고",
+   "source": "https://x.com/kooky__official/status/2137775654787854360",
+   "start": "2026-12-29 14:00",
+   "title": "서울 카페 프로모션 Shining Star 투표 (한성 후보)",
+   "url": "https://kookylinkpage.kooky.io/campaign/156"
   },
   {
    "app": "유픽(U+PICK)",
