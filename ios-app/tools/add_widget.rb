@@ -18,7 +18,7 @@ w.build_configurations.each do |c|
   s['SWIFT_VERSION'] = '5.0'
   s['TARGETED_DEVICE_FAMILY'] = '1'
   s['IPHONEOS_DEPLOYMENT_TARGET'] = '17.0'
-  s['MARKETING_VERSION'] = '1.0'
+  s['MARKETING_VERSION'] = '1.0.1'  # 앱(project.pbxproj)과 같게
   s['CURRENT_PROJECT_VERSION'] = '1'
   s['LD_RUNPATH_SEARCH_PATHS'] = ['$(inherited)', '@executable_path/Frameworks', '@executable_path/../../Frameworks']
   s['SKIP_INSTALL'] = 'YES'
