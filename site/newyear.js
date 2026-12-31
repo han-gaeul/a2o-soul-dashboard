@@ -115,7 +115,9 @@
     return cssP[css];
   };
   const load = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-  const fonts = (s) => Promise.race([setFont().then(() => Promise.all([document.fonts.load(`${WT} 40px "${(FONTS[LANG] || FONTS.en)[0]}"`, s), document.fonts.load(`700 40px "Pretendard Variable"`, s)])).catch(() => {}), new Promise((r) => setTimeout(r, 7000))]);
+  // NY_FAST_V1 (12/31): 예비 글꼴(프리텐다드 조각)이 늦게 오면 카드가 7초까지 안 나오던 것 → 손글씨 글꼴만 최대 5초, 예비 글꼴은 1초만 기다림
+  const cap = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise((r) => setTimeout(r, ms))]);
+  const fonts = (s) => Promise.all([cap(setFont().then(() => document.fonts.load(`${WT} 40px "${(FONTS[LANG] || FONTS.en)[0]}"`, s)), 5000), cap(document.fonts.load(`700 40px "Pretendard Variable"`, s), 1000)]);
   const INK = "#5b4640", RED = "#ea6a62", CREAM = "#fffaf0", YEL = "#f9d777", GRN = "#7dbb92", BLU = "#9cc3ea", PINK = "#f7b7c0", LAV = "#8f7fd6";
   let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const canvas = (W, H) => { const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); return [c, x]; };
