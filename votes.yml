@@ -54,6 +54,13 @@ votes:
     in_app: true
   - app: 케이탑스타(KTOPSTAR)
     title: "K탑 K-POP 차트 주간 투표"
+    start: "2026-12-30 17:00"
+    end: "2027-01-04 17:00"
+    note: 1위 보상 K탑스타 앱 메인 배너 광고
+    source: https://x.com/KTOPSTAR_offcl/status/2138183558095135029
+    in_app: true
+  - app: 케이탑스타(KTOPSTAR)
+    title: "K탑 K-POP 차트 주간 투표"
     start: "2026-12-23 17:00"
     end: "2026-12-28 17:00"
     note: 1위 보상 K탑스타 앱 메인 배너 광고
