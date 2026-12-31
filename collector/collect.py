@@ -2784,6 +2784,17 @@ def build(cfg):
         if not old_ or str(n.get("key", "")).split("|")[0] > str(old_.get("key", "")).split("|")[0]:
             uniq[k] = n
     notices = list(uniq.values())
+    # VOTE_SAME_LINK_V1 (12/31): 같은 투표를 'OPEN'·'중간집계 D-1'처럼 제목만 바꿔 다시 알린 글이 투표 두 개로 잡혀 마감 트윗도 두 번 나감
+    #   → 투표 링크와 마감 시각이 같으면 하나로 (맨 처음 올라온 글). 앱 첫 화면처럼 투표마다 다르지 않은 링크는 제외
+    by_link, solo = {}, []
+    sid = lambda v: int((re.findall(r"/status/(\d+)", v.get("source") or "") or ["0"])[0])
+    for v in auto_votes:
+        link = re.sub(r"^https?://(www\.)?", "", v.get("url") or "").rstrip("/")
+        if len(link.partition("/")[2]) < 5 or "/status/" in link:
+            solo.append(v)
+        elif (link, v["end"]) not in by_link or sid(v) < sid(by_link[(link, v["end"])]):
+            by_link[(link, v["end"])] = v
+    auto_votes = [v for v in auto_votes if v in solo or v in by_link.values()]
     have = {(v["end"], v.get("show", ""), v.get("title", "")) for v in cfg["votes"]}
     have_app = {(v["end"][:10], v.get("app", "")) for v in cfg["votes"] if v.get("app")}
     cfg["votes"] += [v for v in auto_votes if (v["end"], v["show"], v["title"]) not in have
