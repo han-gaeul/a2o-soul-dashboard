@@ -832,12 +832,12 @@ if ("serviceWorker" in navigator) {
     if (!MOBILE && $("tabs") && (WIDE || chips.length <= 2)) $("tabs").append($("quickLinks"));
   }
   // 📖 스밍·투표 가이드 바로가기 (설문: 가이드 요청 많은데 응원 탭 안쪽이라 못 찾음) — 한 번 열어 보면 숨김
-  // NEWYEAR_V1 (12/31): 🧧 2027 신년운세 띠 — 1/3까지
+  // NEWYEAR_V1 (12/31): 🌅 2027 신년운세 띠 — 1/3까지
   if ($("nyLink") && todayKst <= "2027-01-03") {
     const S = { ko: ["2027 신년운세", "복주머니를 고르면 멤버가 운세를 전해 줘요 · 1/3까지"], en: ["2027 New Year Fortune", "Pick a lucky pouch, meet a member · until Jan 3"], ja: ["2027年 新年運勢", "福袋を選んで運勢を受け取ろう・1/3まで"], zh: ["2027 新年运势", "选一个福袋，看看是哪位成员 · 1/3 截止"],
       es: ["Fortuna 2027", "Elige una bolsita de la suerte · hasta el 3/1"], id: ["Ramalan Tahun Baru 2027", "Pilih kantong hoki · sampai 3/1"], th: ["ดวงปีใหม่ 2027", "เลือกถุงโชคดี · ถึง 3 ม.ค."], pt: ["Sorte de Ano Novo 2027", "Escolha um saquinho da sorte · até 3/1"],
       fil: ["2027 New Year Fortune", "Pumili ng lucky pouch · hanggang Ene 3"], vi: ["Vận may năm mới 2027", "Chọn một túi may mắn · đến 3/1"] }[LANG] || ["2027 New Year Fortune", "Pick a lucky pouch, meet a member · until Jan 3"];
-    $("nyLink").replaceChildren(el("span", { class: "sl-i", "aria-hidden": "true" }, "🧧"), el("span", { class: "sl-t" }, el("b", {}, S[0]), el("small", {}, S[1])), el("span", { "aria-hidden": "true" }, "›"));
+    $("nyLink").replaceChildren(el("span", { class: "sl-i", "aria-hidden": "true" }, "🌅"), el("span", { class: "sl-t" }, el("b", {}, S[0]), el("small", {}, S[1])), el("span", { "aria-hidden": "true" }, "›"));
     $("nyLink").hidden = false;
   }
   // RECAP_V1 (12/28): 🏫 2026 에투소 생활기록부 띠 — 1/3까지
