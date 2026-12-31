@@ -1,29 +1,29 @@
 {
  "idx2": 13,
  "round": 2,
- "as_of": "2026-12-31 13:40",
- "rank": 6,
- "rate": 2.15,
+ "as_of": "2026-12-31 13:50",
+ "rank": 3,
+ "rate": 12.69,
  "total": 19,
  "rows": [
   {
-   "rank": 5,
-   "name": "키빗업",
-   "en": "",
-   "rate": 3.28
+   "rank": 2,
+   "name": "롱샷",
+   "en": "LNGSHOT",
+   "rate": 28.7
   },
   {
-   "rank": 6,
+   "rank": 3,
    "name": "A2O SOUL",
    "en": "",
-   "rate": 2.15,
+   "rate": 12.69,
    "me": true
   },
   {
-   "rank": 7,
-   "name": "튜이드",
-   "en": "TUIDE",
-   "rate": 1.28
+   "rank": 4,
+   "name": "코이키즈",
+   "en": "KO1KEYZ",
+   "rate": 11.56
   }
  ],
  "url": "https://awards.hanteo.com/2026/vote/"
