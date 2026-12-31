@@ -1,7 +1,7 @@
 {
  "idx2": 13,
  "round": 2,
- "as_of": "2027-01-01 03:00",
+ "as_of": "2027-01-01 03:10",
  "rank": 5,
  "rate": 4.34,
  "total": 19,
@@ -23,7 +23,7 @@
    "rank": 6,
    "name": "키빗업",
    "en": "",
-   "rate": 2.15
+   "rate": 2.14
   }
  ],
  "url": "https://awards.hanteo.com/2026/vote/"
