@@ -230,6 +230,8 @@ def vote_items(caption, pday):
     """투표 안내 → [{kind: vote, title, show, app, start, end, url, confidence}]"""
     if not VOTE.search(caption) or PRE_REC.search(caption):
         return []
+    if re.search(r"축하(드립|합)니다|congratulations", caption, re.I) and re.search(r"시안|디자인 (광고 )?모집|접수 (기한|링크)", caption):
+        return []  # 투표 1위 축하 + 광고 시안 접수 글 — 접수 기한을 투표 마감으로 읽지 않게 (VOTE_WIN_NOT_VOTE_V1)
     lines = [ln.strip() for ln in caption.splitlines() if ln.strip()]
     urls = [u for u in URL.findall(caption) if not SKIP_URL.search(u)]
     url = next((u for ln in lines if re.search(r"투표|vote|링크|link", ln, re.I) for u in URL.findall(ln) if u in urls), urls[0] if urls else None)
