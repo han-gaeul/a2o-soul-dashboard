@@ -833,6 +833,9 @@ X_AUTO_VERIFIED = False  # 목록에 없는 인증 계정 자동 찾기 검색 (
 # 생카·광고 검색에 걸린 투표 독려 글 (예: 무빗 연말 투표 '1위 광고' 리워드, '전광판 말고 이걸 투표하자' 글) — 투표앱 공식 계정의 리워드 광고 공지는 그대로
 SUPPORT_VOTE = re.compile(r"투표(?!\s*(?:내역|인증))|\bvot(?:e|es|ing)\b|投票|打投|(?<!放)投(?!放|资|稿)|시위|\bprotest", re.I)  # '투표 내역 인증'은 나눔 조건이라 통과, 시위 트럭은 서포트 아님
 SUPPORT_VOTE_OK = {"bigcchoice", "thekpop", "picnic_kr", "idolchamp_twt", "starplay_kr"}
+# APP_VOTE_CALL_V1 (12/31): 투표앱 계정 글도 '투표하세요'로 표를 모으는 글이면 광고 아님 (피크닠 2월 생일 투표가 한성 생일 광고로 들어옴) — 이미 뽑혀서 광고가 정해진 글(우승·축하·송출 안내)은 그대로
+APP_VOTE_CALL = re.compile(r"투표\s?(?:하세요|해\s?주세요|하러|마감|오픈|OPEN|시작|진행\s?중)|\bvote\s+(?:for|now)\b", re.I)
+APP_VOTE_WON = re.compile(r"축하|우승|당첨|달성|결과|광고가\s?진행|송출\s?(?:공지|안내)|리워드\s?기간|디자인.{0,6}모집|winner|congrat", re.I)
 
 
 # 개인 굿즈 나눔(온라인 추첨·신청 폼)·나눔용 굿즈 제작 광고 — 안 모음. 생카·광고·공연 현장 글에 나눔 얘기가 같이 있는 건 그대로 (NO_GIVEAWAY_V1 12/23)
@@ -855,6 +858,8 @@ def not_support(author, text):
     if RENTAL.search(n_):
         return True
     if GIVEAWAY.search(n_) and not GIVEAWAY_OK.search(n_):
+        return True
+    if (author or "").lower() in SUPPORT_VOTE_OK and APP_VOTE_CALL.search(n_) and not APP_VOTE_WON.search(n_):
         return True
     return (author or "").lower() not in SUPPORT_VOTE_OK and bool(SUPPORT_VOTE.search(re.sub(r"https?://\S+", "", text or "")))
 
