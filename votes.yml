@@ -66,6 +66,13 @@ votes:
     url: https://kookylinkpage.kooky.io/campaign/142
     note: 1위 보상 생일카페 이벤트 지원
     source: https://x.com/kooky__official/status/2135941158736195925
+  - app: 쿠키(KOOKY)
+    title: "서울 카페 프로모션 Shining Star 투표 (한성 후보)"
+    start: "2026-12-29 14:00"   # 시작 시각은 공지에 없어서 공지 글이 올라온 시각
+    end: "2027-01-05 11:00"
+    url: https://kookylinkpage.kooky.io/campaign/156
+    note: 1위 보상 2027년 2월 강남 카페 LED 광고
+    source: https://x.com/kooky__official/status/2137775654787854360
   - app: 유픽(U+PICK)
     title: "2월 생일 아이돌 투표 (한성 후보)"
     start: "2026-12-22 15:00"   # 시작 시각은 공지에 없어서 공지 글이 올라온 시각
