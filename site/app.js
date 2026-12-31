@@ -832,6 +832,14 @@ if ("serviceWorker" in navigator) {
     if (!MOBILE && $("tabs") && (WIDE || chips.length <= 2)) $("tabs").append($("quickLinks"));
   }
   // 📖 스밍·투표 가이드 바로가기 (설문: 가이드 요청 많은데 응원 탭 안쪽이라 못 찾음) — 한 번 열어 보면 숨김
+  // PROMISE_V1 (12/31): 📝 2027 소울 다짐서 띠 — 1/4~1/6
+  if ($("prLink") && todayKst >= "2027-01-04" && todayKst <= "2027-01-06") {
+    const S = { ko: ["2027 소울 다짐서", "최애 앞에서 올해 다짐 세 가지 쓰기 · 1/6까지"], en: ["2027 SOUL Promise", "Three fan promises for your bias · until Jan 6"], ja: ["2027 SOUL 誓約書", "推しの前で3つの誓い・1/6まで"], zh: ["2027 SOUL 决心书", "在本命面前写下三个决心 · 1/6 截止"],
+      es: ["Promesa SOUL 2027", "Tres promesas para tu bias · hasta el 6/1"], id: ["Janji SOUL 2027", "Tiga janji untuk bias-mu · sampai 6/1"], th: ["คำสัญญา SOUL 2027", "สามคำสัญญาต่อหน้าเมน · ถึง 6 ม.ค."], pt: ["Promessa SOUL 2027", "Três promessas para o seu bias · até 6/1"],
+      fil: ["2027 SOUL Promise", "Tatlong promise para sa bias mo · hanggang Ene 6"], vi: ["Lời hứa SOUL 2027", "Ba lời hứa trước bias · đến 6/1"] }[LANG] || ["2027 SOUL Promise", "Three fan promises for your bias · until Jan 6"];
+    $("prLink").replaceChildren(el("span", { class: "sl-i", "aria-hidden": "true" }, "📝"), el("span", { class: "sl-t" }, el("b", {}, S[0]), el("small", {}, S[1])), el("span", { "aria-hidden": "true" }, "›"));
+    $("prLink").hidden = false;
+  }
   // NEWYEAR_V1 (12/31): 🌅 2027 신년운세 띠 — 1/3까지
   if ($("nyLink") && todayKst <= "2027-01-03") {
     const S = { ko: ["2027 신년운세", "복주머니를 고르면 멤버가 운세를 전해 줘요 · 1/3까지"], en: ["2027 New Year Fortune", "Pick a lucky pouch, meet a member · until Jan 3"], ja: ["2027年 新年運勢", "福袋を選んで運勢を受け取ろう・1/3まで"], zh: ["2027 新年运势", "选一个福袋，看看是哪位成员 · 1/3 截止"],
