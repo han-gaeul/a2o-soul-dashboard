@@ -1,29 +1,29 @@
 {
  "idx2": 13,
  "round": 2,
- "as_of": "2027-01-01 13:50",
+ "as_of": "2027-01-01 14:00",
  "rank": 6,
- "rate": 3.76,
+ "rate": 3.73,
  "total": 19,
  "rows": [
   {
    "rank": 5,
    "name": "튜이드",
    "en": "TUIDE",
-   "rate": 5.5
+   "rate": 5.31
   },
   {
    "rank": 6,
    "name": "A2O SOUL",
    "en": "",
-   "rate": 3.76,
+   "rate": 3.73,
    "me": true
   },
   {
    "rank": 7,
    "name": "키빗업",
    "en": "",
-   "rate": 1.75
+   "rate": 1.71
   }
  ],
  "url": "https://awards.hanteo.com/2026/vote/"
