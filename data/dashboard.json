@@ -25100,6 +25100,18 @@
   },
   {
    "end": "2027-01-01",
+   "host": "@hbhjkkya",
+   "images": [
+    "https://pbs.twimg.com/media/Ha4buDpasAA0F1u.jpg"
+   ],
+   "kind": "광고",
+   "member": "SEOHA",
+   "start": "2027-01-01",
+   "title": "서하 생일 광고 · 인스타그램 광고 (베트남·한국)",
+   "url": "https://x.com/hbhjkkya/status/2138677629725323589"
+  },
+  {
+   "end": "2027-01-01",
    "host": "@a2osoulstation · A2O SOUL HQ",
    "images": [
     "https://pbs.twimg.com/media/Hasyz3UaEAEssNe.jpg"
@@ -30343,6 +30355,17 @@
    "pt": "Anúncio de aniversário de SEOHA · Telão MEGA em Myeongdong (06:00~24:00, 20 seg · mais de 100 vezes por dia)",
    "th": "โฆษณาวันเกิด SEOHA · จอ MEGA มยองดง (06:00~24:00, 20 วินาที · มากกว่า 100 ครั้งต่อวัน)",
    "zh": "SEOHA 生日广告 · 明洞 MEGA 电子屏（06:00~24:00，20秒 · 每天100次以上）"
+  },
+  "서하 생일 광고 · 인스타그램 광고 (베트남·한국)": {
+   "en": "SEOHA birthday ad · Instagram ad (Vietnam · Korea)",
+   "es": "Anuncio de cumpleaños de SEOHA · anuncio en Instagram (Vietnam · Corea)",
+   "fil": "Birthday ad ni SEOHA · Instagram ad (Vietnam · Korea)",
+   "id": "Iklan ulang tahun SEOHA · iklan Instagram (Vietnam · Korea)",
+   "ja": "SEOHA お誕生日広告 · Instagram広告 (ベトナム・韓国)",
+   "pt": "Anúncio de aniversário do SEOHA · anúncio no Instagram (Vietnã · Coreia)",
+   "th": "โฆษณาวันเกิด SEOHA · โฆษณาบน Instagram (เวียดนาม · เกาหลี)",
+   "vi": "Quảng cáo sinh nhật SEOHA · quảng cáo Instagram (Việt Nam · Hàn Quốc)",
+   "zh": "SEOHA 生日广告 · Instagram 广告 (越南·韩国)"
   },
   "서하 생일 광고 · 인천공항 T1역 (20초 · 하루 50회)": {
    "en": "SEOHA birthday ad · Incheon Airport Terminal 1 Station (20 sec · 50 times a day)",
