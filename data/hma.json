@@ -1,22 +1,22 @@
 {
  "idx2": 13,
  "round": 2,
- "as_of": "2027-01-01 10:20",
+ "as_of": "2027-01-01 10:30",
  "rank": 6,
- "rate": 4.03,
+ "rate": 4.02,
  "total": 19,
  "rows": [
   {
    "rank": 5,
    "name": "튜이드",
    "en": "TUIDE",
-   "rate": 4.94
+   "rate": 4.93
   },
   {
    "rank": 6,
    "name": "A2O SOUL",
    "en": "",
-   "rate": 4.03,
+   "rate": 4.02,
    "me": true
   },
   {
