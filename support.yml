@@ -20,6 +20,14 @@
 #   같은 내용으로 글이 여러 개면 url 줄 끝 주석에 나머지 글 번호도 적기 — 트윗 초안 페이지 '새 생카·광고 글'에서 빠짐
 #   kind 예: 생일카페 · 서포트 · 광고 · 나눔 · 컵홀더 · 네컷 · 스트리밍 파티 · 상영회 · 기타
 supports:
+  - kind: 광고
+    member: SEOHA
+    title: "서하 생일 광고 · 인스타그램 광고 (베트남·한국)"
+    start: 2027-01-01
+    end: 2027-01-01
+    host: "@hbhjkkya"
+    url: https://x.com/hbhjkkya/status/2138677629725323589
+    image: https://pbs.twimg.com/media/Ha4buDpasAA0F1u.jpg
   - kind: 스트리밍 파티
     member: SEOHA
     title: "서하 19번째 생일 프로젝트 · 해시태그 트렌드 00:00 시작 (#오직다음세션은서하뜻대로 #NewYearWithSeoha) + 스트리밍 파티 08:00~24:00 (스테이션헤드·Spotify·애플 뮤직·유튜브·멜론·지니·벅스·FLO)"
