@@ -1,7 +1,7 @@
 {
  "idx2": 13,
  "round": 2,
- "as_of": "2027-01-01 09:00",
+ "as_of": "2027-01-01 09:10",
  "rank": 5,
  "rate": 4.15,
  "total": 19,
@@ -10,7 +10,7 @@
    "rank": 4,
    "name": "코이키즈",
    "en": "KO1KEYZ",
-   "rate": 7.03
+   "rate": 7.02
   },
   {
    "rank": 5,
@@ -23,7 +23,7 @@
    "rank": 6,
    "name": "튜이드",
    "en": "TUIDE",
-   "rate": 3.92
+   "rate": 3.91
   }
  ],
  "url": "https://awards.hanteo.com/2026/vote/"
