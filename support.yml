@@ -404,6 +404,17 @@ supports:
     host: "@seohalise × @desirenoo × @star___sh"
     url: https://x.com/seohalise/status/2134951796929880276
     country: ID
+  - kind: 서포트
+    member: ZAI
+    title: "자이 생일 거리 포스터 · 자카르타 블록M (1/2부터 · 찾으면 사진 찍어 @seohalise 태그)"
+    start: 2027-01-02
+    end: 2027-01-10        # 종료일 공지 없음 — 화면엔 시작일만, 생일(1/6) 지나고 숨김
+    open_end: true
+    place: 인도네시아 자카르타 남부 블록M 일대
+    host: "@seohalise"
+    url: https://x.com/seohalise/status/2139184832156717145
+    image: https://pbs.twimg.com/media/Ha_pQs4aEAAgErK.jpg
+    country: ID
   - kind: 생일카페
     member: ZAI
     title: "자이 생일카페 · 상하이 (10:00~19:00, 14:30 케이크 커팅)"
