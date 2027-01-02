@@ -166,11 +166,16 @@ def resolve_hanteo(hc):
 
 
 def resolve_hanteo_monthly(hc):
-    """월간 관측 → 집계 달 (본 날의 지난달). 매달 1~2일은 지난달 차트가 아직 안 나왔을 수 있어 건너뜀"""
+    """월간 관측 → 집계 달 (본 날의 지난달). 매달 1~2일은 지난달 차트가 아직 안 나왔을 수 있어 건너뜀
+    단, 앞 관측과 값이 다르면 새 발행본 (관측은 값이 바뀔 때만 적힘) → 1~2일 관측도 씀
+    (2027-01-01 12월 차트 17위 13,434장이 건너뛰어진 뒤 같은 값이라 다시 안 적혀 12월이 빠지던 문제)"""
     out = {}
+    prev = None
     for o in (hc.get("obs") or {}).get("monthly") or []:
         t = datetime.fromisoformat(o["at"])
-        if t.day < 3:
+        stale = prev is None or (prev["rank"], prev["sales"]) == (o["rank"], o["sales"])
+        prev = o
+        if t.day < 3 and stale:
             continue
         m = (t.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
         if m >= RELEASE.strftime("%Y-%m"):
