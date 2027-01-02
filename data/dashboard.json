@@ -25143,6 +25143,21 @@
    "url": "https://x.com/Sunnykivi/status/2136289885388693517"
   },
   {
+   "country": "ID",
+   "end": "2027-01-10",
+   "host": "@seohalise",
+   "images": [
+    "https://pbs.twimg.com/media/Ha_pQs4aEAAgErK.jpg"
+   ],
+   "kind": "서포트",
+   "member": "ZAI",
+   "open_end": "True",
+   "place": "인도네시아 자카르타 남부 블록M 일대",
+   "start": "2027-01-02",
+   "title": "자이 생일 거리 포스터 · 자카르타 블록M (1/2부터 · 찾으면 사진 찍어 @seohalise 태그)",
+   "url": "https://x.com/seohalise/status/2139184832156717145"
+  },
+  {
    "country": "CN",
    "end": "2027-01-03",
    "host": "@Sunnykivi (ZAI_LightBringer)",
@@ -32112,6 +32127,17 @@
    "th": "Inkigayo สด · Hot Stage · Ending Fairy",
    "zh": "Inkigayo 现场直播 · 热门舞台 · 结束仙女"
   },
+  "인도네시아 자카르타 남부 블록M 일대": {
+   "en": "Around Blok M, South Jakarta, Indonesia",
+   "es": "Zona de Blok M, sur de Yakarta, Indonesia",
+   "fil": "Paligid ng Blok M, South Jakarta, Indonesia",
+   "id": "Sekitar Blok M, Jakarta Selatan, Indonesia",
+   "ja": "インドネシア 南ジャカルタ Blok M 周辺",
+   "pt": "Região de Blok M, sul de Jacarta, Indonésia",
+   "th": "ย่าน Blok M จาการ์ตาใต้ อินโดนีเซีย",
+   "vi": "Khu vực Blok M, Nam Jakarta, Indonesia",
+   "zh": "印度尼西亚 雅加达南区 Blok M 一带"
+  },
   "인도네시아 자카르타 남부 블록M 일대 (정확한 위치 추후 공지)": {
    "en": "Blok M area, South Jakarta, Indonesia (exact location to be announced)",
    "es": "Zona de Blok M, sur de Yakarta, Indonesia (ubicación exacta por anunciar)",
@@ -32297,6 +32323,17 @@
    "pt": "Apoio ao ZAI no Gayo Daejeon · banners de Natal em postes (60 faces)",
    "th": "ซัพพอร์ต ZAI งาน Gayo Daejeon · แบนเนอร์เสาไฟธีมคริสต์มาส (60 ด้าน)",
    "zh": "ZAI 歌谣大战应援 · 圣诞路灯道旗 (60面)"
+  },
+  "자이 생일 거리 포스터 · 자카르타 블록M (1/2부터 · 찾으면 사진 찍어 @seohalise 태그)": {
+   "en": "ZAI birthday street posters · Blok M, Jakarta (from Jan 2 · snap a photo and tag @seohalise)",
+   "es": "Pósteres callejeros de cumpleaños de ZAI · Blok M, Yakarta (desde el 2/1 · haz una foto y etiqueta a @seohalise)",
+   "fil": "Birthday street posters ni ZAI · Blok M, Jakarta (mula Enero 2 · kunan ng litrato at i-tag ang @seohalise)",
+   "id": "Poster jalanan ulang tahun ZAI · Blok M, Jakarta (mulai 2/1 · foto dan tag @seohalise)",
+   "ja": "ZAI お誕生日ストリートポスター · ジャカルタ Blok M (1/2から · 見つけたら写真を撮って @seohalise をタグ)",
+   "pt": "Pôsteres de rua do aniversário do ZAI · Blok M, Jacarta (a partir de 2/1 · tire uma foto e marque @seohalise)",
+   "th": "โปสเตอร์วันเกิด ZAI ริมถนน · Blok M จาการ์ตา (ตั้งแต่ 2/1 · เจอแล้วถ่ายรูปแท็ก @seohalise)",
+   "vi": "Poster đường phố mừng sinh nhật ZAI · Blok M, Jakarta (từ 2/1 · chụp ảnh và tag @seohalise)",
+   "zh": "ZAI 生日街头海报 · 雅加达 Blok M (1/2起 · 找到后拍照并标记 @seohalise)"
   },
   "자이 생일 광고 · 강남 도산 대형 전광판 (06:00~23:00 · 30초 하루 100회)": {
    "en": "ZAI birthday ad · Signature Dosan big screen, Gangnam (6 AM–11 PM · 30 sec, 100x/day)",
