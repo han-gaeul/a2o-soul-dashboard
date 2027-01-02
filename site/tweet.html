@@ -1337,16 +1337,21 @@
       F.start.onchange = () => { if (!F.end.value || F.end.value < F.start.value) F.end.value = F.start.value; };
       const tbd = Object.assign(document.createElement("input"), { type: "checkbox", checked: !f.start && /\d{1,2}\s?월\s?중(?!국)|추후|미정|\bTB[DA]\b|待定/i.test(x.text || "") });
       const tl = document.createElement("label"); tl.className = "su-tb"; tl.append(tbd, "날짜 미정");
-      tbd.onchange = () => { F.start.disabled = F.end.disabled = tbd.checked; }; tbd.onchange();
+      // SUPPORT_OPEN_V1 (1/2): 마감 모름 — 시작일만 있는 글(떼어질 때까지 붙는 포스터 등). 끝나는 날을 SU_TBD로 보내면 수집기가 '1/2 ~'로 보여 줌
+      const opn = Object.assign(document.createElement("input"), { type: "checkbox", checked: !!f.start && !f.end && !tbd.checked && /\b(?:start(?:s|ing)?|from|since|mulai)\b|부터|から|起/i.test(x.text || "") });
+      const ol = document.createElement("label"); ol.className = "su-tb"; ol.append(opn, "마감 모름");
+      const tw = document.createElement("div"); tw.style.cssText = "display:flex;gap:18px;flex-wrap:wrap;justify-self:start"; tw.append(tl, ol);
+      const sync = () => { F.start.disabled = tbd.checked; F.end.disabled = tbd.checked || opn.checked; F.end.style.opacity = opn.checked ? ".35" : ""; };
+      tbd.onchange = () => { if (tbd.checked) opn.checked = false; sync(); }; opn.onchange = () => { if (opn.checked) tbd.checked = false; sync(); }; sync();
       const two = (p, q) => { const w = document.createElement("div"); w.className = "su-2"; w.append(p, q); return w; };
       const fm = document.createElement("div"); fm.className = "vt-f su-f";
-      [["종류", two(F.kind, F.member)], ["제목", F.title], ["기간", two(F.start, F.end)], ["", tl], ["장소", F.place], ["나라", F.country]].forEach(([l, e]) => { const s = document.createElement("span"); s.textContent = l; fm.append(s, e); });
+      [["종류", two(F.kind, F.member)], ["제목", F.title], ["기간", two(F.start, F.end)], ["", tw], ["장소", F.place], ["나라", F.country]].forEach(([l, e]) => { const s = document.createElement("span"); s.textContent = l; fm.append(s, e); });
       const er = document.createElement("p"); er.className = "err small"; er.style.margin = "0"; er.hidden = true;
       const r = document.createElement("div"); r.className = "su-b";
       const act = async (action) => {
         r.querySelectorAll("button").forEach((b) => { b.disabled = true; }); er.hidden = true;
         try {
-          await call("/tweet/support", { action, id: x.id, fields: { ...Object.fromEntries(Object.entries(F).map(([k, e]) => [k, e.value.trim()])), ...(tbd.checked ? { start: SU_TBD, end: SU_TBD } : {}), host: `@${x.author}`, url: `https://x.com/${x.author}/status/${x.id}` } });
+          await call("/tweet/support", { action, id: x.id, fields: { ...Object.fromEntries(Object.entries(F).map(([k, e]) => [k, e.value.trim()])), ...(tbd.checked ? { start: SU_TBD, end: SU_TBD } : opn.checked ? { end: SU_TBD } : {}), host: `@${x.author}`, url: `https://x.com/${x.author}/status/${x.id}` } });
           supHide(x.id); loadSup();
         } catch (e) {
           if (action === "no" && /^404$/.test(e.message)) { supHide(x.id); loadSup(); return; }

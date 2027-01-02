@@ -58,6 +58,23 @@ def known():
     return yml_text() + " ".join(str(x.get("id")) for x in load()) + skip
 
 
+def open_until(start, member):
+    """'마감 모름'으로 넣은 글을 목록에서 숨길 날: 시작 2주 뒤. 그 멤버 생일이 한 달 안이면 생일 나흘 뒤까지는 둠 (SUPPORT_OPEN_V1 1/2)"""
+    from datetime import date, timedelta
+    s = date.fromisoformat(start)
+    out = s + timedelta(days=14)
+    try:
+        ms = yaml.safe_load((ROOT / "members.yml").read_text(encoding="utf-8")) or {}
+        bd = next((str(m.get("birthday") or "") for m in ms.get("members") or [] if m.get("name") == member), "")
+        for y in (s.year, s.year + 1):
+            b = date.fromisoformat(f"{y}-{bd}")
+            if s <= b <= s + timedelta(days=31):
+                out = max(out, b + timedelta(days=4))
+    except (ValueError, OSError):
+        pass
+    return out.isoformat()
+
+
 def supports():
     """support.yml + 페이지에서 넣은 것 (같은 글이 yml에 있으면 yml이 우선)"""
     raw = yml_text()
@@ -72,6 +89,8 @@ def supports():
              "place": x.get("place"), "country": x.get("country"), "host": x.get("host"), "url": x.get("url")}
         if x["start"] == TBD:
             d.update(start=None, end=None, tbd=True)
+        elif end == TBD:
+            d.update(end=open_until(x["start"], x.get("member")), open_end=True)  # SUPPORT_OPEN_V1: '마감 모름'
         out.append({k: v for k, v in d.items() if v})
     return out
 
@@ -211,7 +230,7 @@ def is_dup(a, b):
         return False
     if any(p.get("tbd") and _day(q.get("start")) for p, q in ((a, b), (b, a))):
         return False  # SUPPORT_TBD_V1: '날짜 미정'으로 넣어 둔 광고의 날짜가 나온 글 — 중복으로 빼지 않고 보여 줌
-    pairs = [(_day(a.get(k)), _day(b.get(k))) for k in ("start", "end")]
+    pairs = [("" if k == "end" and a.get("open_end") else _day(a.get(k)), "" if k == "end" and b.get("open_end") else _day(b.get(k))) for k in ("start", "end")]  # 마감 모름의 끝나는 날은 숨길 날이라 안 견줌
     return all(x == y for x, y in pairs if x and y)
 
 
