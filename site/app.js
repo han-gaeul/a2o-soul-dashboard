@@ -2804,7 +2804,7 @@ if ("serviceWorker" in navigator) {
       sections.unshift(el("section", { class: "dlg-sec", id: "dlg-events" }, el("h3", { class: "mem-h" }, `🎂 ${t("mem_events")}`),
         ...myEv.map((x) => el("div", { class: `support${(x.images || []).length ? " has-img" : ""}` },
           el("div", {}, el("span", { class: `chip ${x.start <= todayKst ? "chip-on" : ""}` }, tc(x.kind) || "-"), " ", el("b", {}, tc(x.title))),
-          el("div", { class: "muted" }, x.tbd ? tc("날짜 미정") : x.end && x.end !== x.start ? `${dd(x.start)} ~ ${dd(x.end)}` : dd(x.start),
+          el("div", { class: "muted" }, x.tbd ? tc("날짜 미정") : x.open_end ? `${dd(x.start)} ~` : x.end && x.end !== x.start ? `${dd(x.start)} ~ ${dd(x.end)}` : dd(x.start),
             x.place ? ` · ${tc(x.place)}` : "", x.host ? ` · ${t("host", { v: x.host })}` : "", x.credit ? ` · ${t("tip_by", { who: x.credit })}` : ""),
           supThumbs(x), x.url ? ext(x.url, "↗") : null))));
     }
